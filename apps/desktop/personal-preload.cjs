@@ -1,6 +1,8 @@
 const { contextBridge, ipcRenderer } = require("electron");
 // No paths, secrets, raw IPC, arbitrary HTTP or execution capabilities cross this bridge.
 contextBridge.exposeInMainWorld("workanythingPersonal", {
+  setHtmlInput: (nonce, active) =>
+    ipcRenderer.invoke("desktop:html-input", nonce, active),
   onWindowVisibility: (callback) => {
     if (typeof callback !== "function") return () => {};
     let alive = true,

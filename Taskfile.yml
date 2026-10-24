@@ -11,6 +11,11 @@ env:
   WA_TASK_ARGS: '{{.CLI_ARGS}}'
 
 tasks:
+  templates:html:build:
+    desc: 고정 Three.js vendor와 작은 블록 게임에서 단일 HTML 템플릿 생성
+    cmds:
+      - node scripts/dev/html-threejs-template.mjs
+
   ide:host:
     desc: 별도 loopback origin에서 명시 업로드한 웹 IDE snapshot만 제공 (연결 키 필요)
     cmds:

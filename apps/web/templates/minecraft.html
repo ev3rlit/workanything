@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작은 블록 월드 · Three.js</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;overflow:hidden;font:13px/1.5 system-ui;color:#fff;background:#a8d8ee}
+  canvas{display:block;image-rendering:pixelated}#help{position:fixed;top:12px;left:12px;padding:8px 12px;background:#182a22cc;pointer-events:none}
+  #cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;text-shadow:1px 1px #222;pointer-events:none}
+  #bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none}
+  #bar span{padding:8px 12px;background:#182a22bb;border:2px solid transparent}#bar .active{border-color:white}
+  #error{position:fixed;inset:20px;white-space:pre-wrap;background:#fff;color:#822;padding:20px}#error:empty{display:none}
+</style>
+<div id="help"><span id="engine"></span><br>화면 클릭 · 마우스 둘러보기<br>WASD 이동 · Space 점프 · 좌클릭 부수기 · 우클릭 놓기<br>1 풀 · 2 흙 · 3 돌 · Escape 두 번으로 캔버스로</div>
+<div id="cross">+</div>
+<div id="bar"><span class="active">1 풀</span><span>2 흙</span><span>3 돌</span></div>
+<pre id="error"></pre>
+<!-- THREE_VENDOR -->
+<script>
+try {
+  document.getElementById("engine").textContent="Three.js r"+THREE.REVISION+" · 작은 블록 월드";
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xa8d8ee);
+  const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 90);
+  camera.position.set(4, 3, 7); camera.rotation.order = "YXZ";
+  const renderer = new THREE.WebGLRenderer({antialias:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  document.body.append(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x647046, 2.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2);
+  sun.position.set(6, 12, 8); scene.add(sun);
+  const cube = new THREE.BoxGeometry(1, 1, 1);
+  const material = color => new THREE.MeshLambertMaterial({color});
+  const grass = material(0x70ac48), dirt = material(0x98734e), stone = material(0x999e9e);
+  const types = [[dirt,dirt,grass,dirt,dirt,dirt], dirt, stone];
+  const wood = material(0x765133), leaves = material(0x3d873f), blocks = new Map();
+  const key = (x,y,z) => `${x},${y},${z}`;
+  function put(x,y,z,type) {
+    if(blocks.has(key(x,y,z))) return;
+    const mesh = new THREE.Mesh(cube, type); mesh.position.set(x,y,z);
+    blocks.set(key(x,y,z), mesh); scene.add(mesh);
+  }
+  for(let x=-10;x<=10;x++) for(let z=-10;z<=10;z++) {
+    put(x,0,z,types[0]); put(x,-1,z,dirt);
+  }
+  for(const [x,z] of [[-5,-5],[5,-4],[-6,4]]) {
+    for(let y=1;y<=3;y++) put(x,y,z,wood);
+    for(let dx=-1;dx<=1;dx++) for(let dz=-1;dz<=1;dz++) {
+      put(x+dx,4,z+dz,leaves); if(dx||dz) put(x+dx,3,z+dz,leaves);
+    }
+    put(x,5,z,leaves);
+  }
+  const outline = new THREE.Mesh(cube, new THREE.MeshBasicMaterial({color:0x23382b,wireframe:true}));
+  outline.scale.setScalar(1.003); outline.visible=false; scene.add(outline);
+  const ray = new THREE.Raycaster(), center = new THREE.Vector2(), keys = new Set();
+  let choice=0, velocity=0, grounded=false, previous=performance.now(), frame;
+  function hit() { ray.setFromCamera(center,camera); ray.far=5; return ray.intersectObjects([...blocks.values()],false)[0]; }
+  function blocked(p) {
+    for(const x of [p.x-.22,p.x+.22]) for(const z of [p.z-.22,p.z+.22])
+      for(const y of [p.y-1.55,p.y-.8,p.y-.1])
+        if(blocks.has(key(Math.floor(x+.5),Math.floor(y+.5),Math.floor(z+.5)))) return true;
+    return false;
+  }
+  const canvas = renderer.domElement;
+  canvas.onclick = () => { if(document.pointerLockElement!==canvas) canvas.requestPointerLock(); };
+  document.onmousemove = e => {
+    if(document.pointerLockElement!==canvas) return;
+    camera.rotation.y-=e.movementX*.0025;
+    camera.rotation.x=Math.max(-1.5,Math.min(1.5,camera.rotation.x-e.movementY*.0025));
+  };
+  document.onkeydown = e => {
+    if(e.isComposing || e.target.closest("input,textarea,[contenteditable=true]")) return;
+    if(["KeyW","KeyA","KeyS","KeyD","Space"].includes(e.code)){keys.add(e.code);e.preventDefault();}
+    if(/[123]/.test(e.key) && e.key.length===1) {
+      choice=Number(e.key)-1;
+      document.querySelectorAll("#bar span").forEach((s,i)=>s.classList.toggle("active",i===choice));
+    }
+  };
+  document.onkeyup = e => keys.delete(e.code);
+  addEventListener("blur",()=>keys.clear());
+  document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement!==canvas) keys.clear();});
+  canvas.oncontextmenu = e => e.preventDefault();
+  canvas.onmousedown = e => {
+    if(document.pointerLockElement!==canvas) return;
+    const target=hit(); if(!target) return;
+    if(e.button===0) {scene.remove(target.object);blocks.delete(key(...target.object.position.toArray()));}
+    if(e.button===2) {
+      const p=target.object.position.clone().add(target.face.normal);
+      if(Math.abs(p.x-camera.position.x)<.8 && Math.abs(p.z-camera.position.z)<.8 && p.y>camera.position.y-2.1 && p.y<camera.position.y+.4) return;
+      put(p.x,p.y,p.z,types[choice]);
+    }
+  };
+  function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  addEventListener("resize",resize); resize();
+  function tick(now) {
+    frame=requestAnimationFrame(tick);
+    const dt=Math.min((now-previous)/1000,.04); previous=now;
+    const forward=Number(keys.has("KeyW"))-Number(keys.has("KeyS")), side=Number(keys.has("KeyD"))-Number(keys.has("KeyA"));
+    const speed=4*dt/Math.max(1,Math.hypot(forward,side)), yaw=camera.rotation.y;
+    for(const [axis,change] of [["x",(side*Math.cos(yaw)-forward*Math.sin(yaw))*speed],["z",(-side*Math.sin(yaw)-forward*Math.cos(yaw))*speed]]) {
+      camera.position[axis]+=change; if(blocked(camera.position)) camera.position[axis]-=change;
+    }
+    if(grounded && keys.has("Space")) velocity=7;
+    velocity-=18*dt; const oldY=camera.position.y; camera.position.y+=velocity*dt;
+    grounded=false;
+    if(blocked(camera.position)){camera.position.y=oldY;grounded=velocity<0;velocity=0;}
+    if(camera.position.y<-8){camera.position.set(4,3,7);velocity=0;}
+    const target=hit(); outline.visible=!!target; if(target) outline.position.copy(target.object.position);
+    renderer.render(scene,camera);
+  }
+  frame=requestAnimationFrame(tick);
+  addEventListener("pagehide",()=>{cancelAnimationFrame(frame);document.exitPointerLock?.();cube.dispose();for(const m of [grass,dirt,stone,wood,leaves,outline.material])m.dispose();renderer.dispose();renderer.forceContextLoss();},{once:true});
+} catch(error) { document.getElementById("error").textContent="Three.js를 실행하지 못했습니다.\n"+error.message; }
+</script>
+</html>

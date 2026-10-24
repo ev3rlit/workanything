@@ -9,6 +9,9 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
+import type { EditorDockTargets } from "./docking";
+import DockWorkspace from "./DockWorkspace";
 import { EditorActivity, ActiveEditorSurface } from "./EditorActivity";
 import { useEditorPanels } from "./useEditorPanels";
 import {
@@ -67,6 +70,12 @@ import AccountSettings from "./AccountSettings";
 import { renamePersonalCanvas } from "./personalStore";
 import { objectSearchText, revealObject } from "./objectSearch";
 import { DocumentSession } from "./document";
+import {
+  CANVAS_TEMPLATES,
+  loadCanvasTemplateObjects,
+  type CanvasTemplateId,
+} from "./canvasTemplates";
+import "./canvas-templates.css";
 import { documentSaveState, NO_CURRENT_DOCUMENT } from "./saveState";
 import CanvasView from "./CanvasView";
 import Inspector from "./Inspector";
@@ -368,9 +377,10 @@ export function NameDialog({
 }: {
   prompt: Prompt;
   onClose: () => void;
-  onSubmit: (name: string) => Promise<void>;
+  onSubmit: (name: string, template: CanvasTemplateId) => Promise<void>;
 }) {
   const [name, setName] = useState(prompt.value),
+    [template, setTemplate] = useState<CanvasTemplateId>("blank"),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   return (
@@ -379,7 +389,7 @@ export function NameDialog({
         onSubmit={(event) => {
           event.preventDefault();
           setBusy(true);
-          void onSubmit(name.trim())
+          void onSubmit(name.trim(), template)
             .catch((err) =>
               setError(
                 err instanceof Error ? err.message : "요청에 실패했습니다",
@@ -399,6 +409,39 @@ export function NameDialog({
             maxLength={120}
           />
         </label>
+        {prompt.type === "canvas" ? (
+          <fieldset className="canvas-template-picker" disabled={busy}>
+            <legend>템플릿</legend>
+            {CANVAS_TEMPLATES.map((item) => (
+              <label
+                key={item.id}
+                className={`canvas-template-choice ${template === item.id ? "selected" : ""}`}
+              >
+                <input
+                  type="radio"
+                  name="canvas-template"
+                  value={item.id}
+                  checked={template === item.id}
+                  onChange={() => {
+                    if (
+                      !name.trim() ||
+                      name ===
+                        CANVAS_TEMPLATES.find(
+                          (candidate) => candidate.id === template,
+                        )?.title
+                    )
+                      setName(item.title);
+                    setTemplate(item.id);
+                  }}
+                />
+                <span>
+                  <strong>{item.title}</strong>
+                  <small>{item.description}</small>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
         {error ? (
           <p className="field-error" role="alert">
             {error}
@@ -687,6 +730,21 @@ export function PluginDialog({
   );
 }
 
+function EditorPart({
+  docked,
+  target,
+  show = true,
+  children,
+}: {
+  docked: boolean;
+  target?: HTMLElement;
+  show?: boolean;
+  children: ReactNode;
+}) {
+  if (!show) return null;
+  return docked ? (target ? createPortal(children, target) : null) : children;
+}
+
 export function Editor({
   canvas,
   project,
@@ -700,6 +758,9 @@ export function Editor({
   onRoleChange,
   onSession,
   active = true,
+  dock,
+  managedSession,
+  accessAvailable = true,
 }: {
   canvas: Canvas;
   project: Project;
@@ -713,14 +774,23 @@ export function Editor({
   onRoleChange: (projectId: string, role: Role) => void;
   onSession?: (session: DocumentSession) => void;
   active?: boolean;
+  dock?: EditorDockTargets;
+  managedSession?: DocumentSession;
+  accessAvailable?: boolean;
 }) {
   const [session] = useState(() => {
+    if (managedSession) return managedSession;
     const value = new DocumentSession(canvas.id, auth);
     value.setLocalViewOnly(readFrameLink(canvas.id)?.viewOnly ?? false);
     return value;
   });
   const state = useSyncExternalStore(session.subscribe, session.snapshot);
-  const allowedView = state.connection !== "denied";
+  const allowedView = accessAvailable && state.connection !== "denied";
+  useEffect(() => {
+    session.setLocalViewOnly(
+      !accessAvailable || (readFrameLink(canvas.id)?.viewOnly ?? false),
+    );
+  }, [session, canvas.id, accessAvailable]);
   useEffect(() => onSession?.(session), [onSession, session]);
   useEffect(() => {
     if (session.personal) return;
@@ -771,14 +841,21 @@ export function Editor({
     [agentOpen, setAgentOpen] = useState(false),
     [teamOpen, setTeamOpen] = useState(false),
     [designDocumentOpen, setDesignDocumentOpen] = useState(false);
-  useEffect(() => () => session.destroy(), [session]);
+  useEffect(
+    () => () => {
+      if (!managedSession) session.destroy();
+    },
+    [session, managedSession],
+  );
   useEffect(() => {
     if (!active) return;
     const update = () =>
-      session.setLocalViewOnly(readFrameLink(canvas.id)?.viewOnly ?? false);
+      session.setLocalViewOnly(
+        !accessAvailable || (readFrameLink(canvas.id)?.viewOnly ?? false),
+      );
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
-  }, [active, canvas.id, session]);
+  }, [active, canvas.id, session, accessAvailable]);
   useEffect(() => {
     if (session.personal) return;
     const records = readLocal<Record<string, Recovery>>(
@@ -892,431 +969,476 @@ export function Editor({
   return (
     <EditorActivity.Provider value={active}>
       <div
-        className={`editor-shell ${leftOpen ? "" : "left-collapsed"} ${rightOpen ? "" : "right-collapsed"}`}
+        className={
+          dock
+            ? "dock-editor-controller"
+            : `editor-shell ${leftOpen ? "" : "left-collapsed"} ${rightOpen ? "" : "right-collapsed"}`
+        }
       >
-        <header className="editor-header">
-          <div className="header-start">
-            <button
-              className="icon-button"
-              aria-label="문서함으로"
-              onClick={onDashboard}
-            >
-              <ArrowLeft size={17} />
-            </button>
-            <button
-              ref={leftToggle}
-              className="icon-button"
-              aria-label="프로젝트 패널 열기/닫기"
-              aria-expanded={leftOpen}
-              onClick={() => {
-                setLeftOpen(!leftOpen);
-                if (window.innerWidth <= 960) setRightOpen(false);
-              }}
-            >
-              <Menu size={18} />
-            </button>
-            <Brand />
-            <span className="header-project">{project.title}</span>
-            <ChevronRight size={14} className="muted" />
-            <button
-              className="canvas-title"
-              onClick={() => setRename(true)}
-              title="캔버스 이름 변경"
-              disabled={!session.editable}
-            >
-              {canvas.title}
-              <ChevronDown size={13} />
-            </button>
-            <span
-              className={`save-status status-${session.personal ? (state.localError ? "denied" : state.localStored ? "personal" : "connecting") : state.connection}`}
-              role="status"
-              data-wa-save-state={documentSaveState(state)}
-              title={`${statusText} · ${storageDetail}`}
-            >
-              {session.personal ? (
-                state.localError ? (
-                  <CircleAlert size={14} />
-                ) : state.localStored ? (
-                  <HardDrive size={14} />
-                ) : (
-                  <Loader2 size={14} className="spinning" />
-                )
-              ) : state.connection === "offline" ? (
-                <CloudOff size={14} />
-              ) : state.connection === "connecting" ? (
-                <Loader2 size={14} className="spinning" />
-              ) : (
-                <Cloud size={14} />
-              )}
-              <span>
-                {statusText}
-                <small
-                  className="save-detail"
-                  title="기기 저장은 IndexedDB 완료, 서버 저장은 서버 ACK, 참여자 반영은 해당 문서를 적용한 클라이언트의 응답입니다."
-                >
-                  {storageDetail}
-                </small>
-              </span>
-            </span>
-          </div>
-          <div className="header-end">
-            <div className="presence-avatars" title="현재 참여자">
-              <span className="avatar">{auth.user.name.slice(0, 1)}</span>
-              {state.peers.map((peer) => (
-                <span
-                  key={peer.clientId}
-                  className="avatar peer"
-                  title={peer.name}
-                >
-                  {peer.name?.slice(0, 1)}
-                </span>
-              ))}
-            </div>
-            <span className="role-pill">
-              {state.role === "admin"
-                ? "관리자"
-                : state.role === "editor"
-                  ? "편집 가능"
-                  : "보기 전용"}
-            </span>
-            <button
-              className="secondary share-button"
-              disabled={!allowedView}
-              onClick={onShare}
-            >
-              <Share2 size={15} />
-              {session.personal ? "팀에 공유" : "공유"}
-            </button>
-            <button
-              className="icon-button"
-              aria-label="가져오기/내보내기"
-              title="가져오기/내보내기"
-              onClick={() => setTransferOpen(true)}
-              disabled={!allowedView}
-            >
-              <Download size={17} />
-            </button>
-            {!session.personal ? (
+        <EditorPart
+          docked={!!dock}
+          target={dock?.header}
+          show={!dock || active}
+        >
+          <header className="editor-header">
+            <div className="header-start">
               <button
-                className="secondary history-button"
-                aria-label="이력·고정 공유"
-                title="이력·고정 공유"
-                onClick={() => setHistoryOpen(true)}
+                className="icon-button"
+                aria-label="문서함으로"
+                onClick={onDashboard}
+              >
+                <ArrowLeft size={17} />
+              </button>
+              <button
+                ref={leftToggle}
+                className="icon-button"
+                aria-label="프로젝트 패널 열기/닫기"
+                aria-expanded={leftOpen}
+                onClick={() => {
+                  if (dock) {
+                    dock.toggleTool("explorer");
+                    return;
+                  }
+                  setLeftOpen(!leftOpen);
+                  if (window.innerWidth <= 960) setRightOpen(false);
+                }}
+              >
+                <Menu size={18} />
+              </button>
+              <Brand />
+              <span className="header-project">{project.title}</span>
+              <ChevronRight size={14} className="muted" />
+              <button
+                className="canvas-title"
+                onClick={() => setRename(true)}
+                title="캔버스 이름 변경"
+                disabled={!allowedView || !session.editable}
+              >
+                {canvas.title}
+                <ChevronDown size={13} />
+              </button>
+              <span
+                className={`save-status status-${session.personal ? (state.localError ? "denied" : state.localStored ? "personal" : "connecting") : state.connection}`}
+                role="status"
+                data-wa-save-state={documentSaveState(state)}
+                title={`${statusText} · ${storageDetail}`}
+              >
+                {session.personal ? (
+                  state.localError ? (
+                    <CircleAlert size={14} />
+                  ) : state.localStored ? (
+                    <HardDrive size={14} />
+                  ) : (
+                    <Loader2 size={14} className="spinning" />
+                  )
+                ) : state.connection === "offline" ? (
+                  <CloudOff size={14} />
+                ) : state.connection === "connecting" ? (
+                  <Loader2 size={14} className="spinning" />
+                ) : (
+                  <Cloud size={14} />
+                )}
+                <span>
+                  {statusText}
+                  <small
+                    className="save-detail"
+                    title="기기 저장은 IndexedDB 완료, 서버 저장은 서버 ACK, 참여자 반영은 해당 문서를 적용한 클라이언트의 응답입니다."
+                  >
+                    {storageDetail}
+                  </small>
+                </span>
+              </span>
+            </div>
+            <div className="header-end">
+              <div className="presence-avatars" title="현재 참여자">
+                <span className="avatar">{auth.user.name.slice(0, 1)}</span>
+                {state.peers.map((peer) => (
+                  <span
+                    key={peer.clientId}
+                    className="avatar peer"
+                    title={peer.name}
+                  >
+                    {peer.name?.slice(0, 1)}
+                  </span>
+                ))}
+              </div>
+              <span className="role-pill">
+                {state.role === "admin"
+                  ? "관리자"
+                  : state.role === "editor"
+                    ? "편집 가능"
+                    : "보기 전용"}
+              </span>
+              <button
+                className="secondary share-button"
+                disabled={!allowedView}
+                onClick={onShare}
+              >
+                <Share2 size={15} />
+                {session.personal ? "팀에 공유" : "공유"}
+              </button>
+              <button
+                className="icon-button"
+                aria-label="가져오기/내보내기"
+                title="가져오기/내보내기"
+                onClick={() => setTransferOpen(true)}
                 disabled={!allowedView}
               >
-                <HistoryIcon size={17} />
-                <span>이력·고정 공유</span>
+                <Download size={17} />
               </button>
-            ) : null}
-            <button
-              className="secondary history-button"
-              aria-label="내 에이전트 작업"
-              onClick={() => setAgentOpen(true)}
-              disabled={!allowedView}
-            >
-              <Code2 size={16} />
-              <span>에이전트</span>
-            </button>
-            <button
-              ref={rightToggle}
-              className="icon-button"
-              aria-label="속성 패널 열기/닫기"
-              aria-expanded={rightOpen}
-              onClick={() => {
-                setRightOpen(!rightOpen);
-                if (window.innerWidth <= 960) setLeftOpen(false);
-              }}
-            >
-              <Layers size={17} />
-            </button>
-            <button
-              className="secondary history-button"
-              aria-label="실행·검증 비교"
-              onClick={() => setTeamOpen(true)}
-              disabled={!allowedView}
-            >
-              <Check size={16} />
-              <span>실행·검증</span>
-            </button>
-            <details className="editor-mobile-actions">
-              <summary aria-label="문서 작업 더 보기">
-                <MoreHorizontal size={19} />
-              </summary>
-              <div
-                onClick={(event) =>
-                  ((
-                    event.currentTarget.parentElement as HTMLDetailsElement
-                  ).open = false)
-                }
-              >
-                <button onClick={() => setTransferOpen(true)}>
-                  <Download size={16} />
-                  가져오기/내보내기
+              {!session.personal ? (
+                <button
+                  className="secondary history-button"
+                  aria-label="이력·고정 공유"
+                  title="이력·고정 공유"
+                  onClick={() => setHistoryOpen(true)}
+                  disabled={!allowedView}
+                >
+                  <HistoryIcon size={17} />
+                  <span>이력·고정 공유</span>
                 </button>
-                {!session.personal ? (
-                  <button onClick={() => setHistoryOpen(true)}>
-                    <HistoryIcon size={16} />
-                    이력·고정 공유
-                  </button>
-                ) : null}
-                <button onClick={() => setAgentOpen(true)}>
-                  <Code2 size={16} />내 에이전트 작업
-                </button>
-                <button onClick={() => setTeamOpen(true)}>
-                  <Check size={16} />
-                  실행·검증 비교
-                </button>
-              </div>
-            </details>
-          </div>
-        </header>
-        {leftOpen ? (
-          <aside className="editor-sidebar">
-            <button
-              className="mobile-panel-close"
-              aria-label="프로젝트 패널 닫기"
-              onClick={() => closePanel("left")}
-            >
-              <X size={17} />
-              프로젝트 패널 닫기
-            </button>
-            {sidebar}
-            <div className="layers-panel">
-              <div className="panel-heading">
-                <h2>레이어</h2>
-                <span>
-                  {
-                    state.objects.filter(
-                      (item) =>
-                        !METADATA_KINDS.has(item.kind) &&
-                        !isLibraryDefinition(item),
-                    ).length
-                  }
-                </span>
-              </div>
-              <label className="layer-search">
-                <Search size={14} />
-                <input
-                  aria-label="오브젝트 검색"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="제목·본문·코드·의견 검색"
-                />
-              </label>
-              {searchTerm && (
-                <p className="fine-print" role="status">
-                  현재 캔버스 {layers.length}개 결과 · 선택하면 대상 위치로
-                  이동합니다.
-                </p>
-              )}
-              <div
-                className="layers-list"
-                ref={layerList}
-                role="listbox"
-                aria-label="캔버스 오브젝트"
-                aria-multiselectable="true"
-                tabIndex={layers.length ? undefined : 0}
-                onKeyDown={(event) => {
-                  if (event.nativeEvent.isComposing) return;
-                  const target = (
-                    event.target as HTMLElement
-                  ).closest<HTMLElement>('[role="option"]');
-                  if (!target) return;
-                  const index = layers.findIndex(
-                    (o) => o.id === target.dataset.layerId,
-                  );
-                  if (index < 0) return;
-                  if (
-                    ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)
-                  ) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    const next =
-                      event.key === "Home"
-                        ? 0
-                        : event.key === "End"
-                          ? layers.length - 1
-                          : Math.max(
-                              0,
-                              Math.min(
-                                layers.length - 1,
-                                index + (event.key === "ArrowDown" ? 1 : -1),
-                              ),
-                            );
-                    setFocusedLayer(layers[next].id);
-                    layerList.current
-                      ?.querySelectorAll<HTMLElement>('[role="option"]')
-                      [next]?.focus();
-                  } else if (event.key === " ") {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    const id = layers[index].id;
-                    setSelected((current) =>
-                      current.includes(id)
-                        ? current.filter((value) => value !== id)
-                        : [...current, id],
-                    );
-                  } else if (event.key === "Enter") {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    if (!selected.includes(layers[index].id))
-                      setSelected([layers[index].id]);
-                    if (searchTerm) revealObject(layers[index].id);
-                    document
-                      .querySelector<HTMLElement>(
-                        '.canvas-surface[aria-label="편집 캔버스"]',
-                      )
-                      ?.focus();
-                  }
-                }}
-              >
-                {layers.map((object) => (
-                  <button
-                    key={object.id}
-                    role="option"
-                    data-layer-id={object.id}
-                    tabIndex={tabbableLayer === object.id ? 0 : -1}
-                    onFocus={() => setFocusedLayer(object.id)}
-                    aria-selected={selected.includes(object.id)}
-                    className={`layer-row ${selected.includes(object.id) ? "active" : ""}`}
-                    style={{ paddingLeft: object.parentId ? 28 : 12 }}
-                    onClick={(event) => {
-                      setFocusedLayer(object.id);
-                      setSelected(
-                        event.shiftKey
-                          ? selected.includes(object.id)
-                            ? selected.filter((id) => id !== object.id)
-                            : [...selected, object.id]
-                          : [object.id],
-                      );
-                      if (searchTerm) revealObject(object.id);
-                    }}
-                  >
-                    {object.kind === "sticky" ? (
-                      <StickyNote size={15} />
-                    ) : object.kind === "code" ? (
-                      <Code2 size={15} />
-                    ) : object.kind === "section" ? (
-                      <Folder size={15} />
-                    ) : (
-                      <Square size={15} />
-                    )}
-                    <span>{object.title}</span>
-                    {object.data.hidden ? (
-                      <Eye size={12} className="muted" />
-                    ) : null}
-                  </button>
-                ))}
-                {!state.objects.length ? (
-                  <p className="empty-layers">
-                    추가한 오브젝트가
-                    <br />
-                    이곳에 표시됩니다.
-                  </p>
-                ) : null}
-              </div>
-            </div>
-            <div className="sidebar-footer">
-              <span className="avatar small">{auth.user.name.slice(0, 1)}</span>
-              <span>{auth.user.name}</span>
-              <small>{session.personal ? "개인 작업" : "내 계정"}</small>
-            </div>
-          </aside>
-        ) : null}
-        <main className="editor-main">
-          {readFrameLink(canvas.id)?.viewOnly ? (
-            <div className="local-view-banner">
-              보기 링크로 열었습니다. 이 기기에서 문서 입력을 차단합니다. 서버
-              권한은 그대로입니다.
-              <button
-                onClick={() => {
-                  const p = new URLSearchParams(location.hash.slice(1));
-                  p.delete("view");
-                  location.hash = p.toString();
-                }}
-              >
-                내 권한으로 편집 모드
-              </button>
-            </div>
-          ) : null}
-          {allowedView ? (
-            <RecoveryNotice
-              session={session}
-              state={state}
-              onExport={onExport}
-            />
-          ) : null}
-          {state.error || state.localError || state.connection === "denied" ? (
-            <div className="editor-error" role="alert">
-              <CircleAlert size={16} />
-              <span>
-                {state.error ||
-                  state.localError ||
-                  "권한이 변경되었습니다. 로컬 미동기화 변경은 이 기기에 보관됩니다."}
-              </span>
-              {state.connection !== "denied" ? (
-                <button onClick={exportDocument}>로컬 사본 내보내기</button>
               ) : null}
               <button
-                onClick={() =>
-                  session.personal
-                    ? void session.retryStorage()
-                    : session.retryConnection()
-                }
+                className="secondary history-button"
+                aria-label="내 에이전트 작업"
+                onClick={() => setAgentOpen(true)}
+                disabled={!allowedView}
               >
-                {session.personal ? "저장 다시 시도" : "다시 연결"}
+                <Code2 size={16} />
+                <span>에이전트</span>
               </button>
+              <button
+                ref={rightToggle}
+                className="icon-button"
+                aria-label="속성 패널 열기/닫기"
+                aria-expanded={rightOpen}
+                onClick={() => {
+                  if (dock) {
+                    dock.toggleTool("inspector");
+                    return;
+                  }
+                  setRightOpen(!rightOpen);
+                  if (window.innerWidth <= 960) setLeftOpen(false);
+                }}
+              >
+                <Layers size={17} />
+              </button>
+              <button
+                className="secondary history-button"
+                aria-label="실행·검증 비교"
+                onClick={() => setTeamOpen(true)}
+                disabled={!allowedView}
+              >
+                <Check size={16} />
+                <span>실행·검증</span>
+              </button>
+              <details className="editor-mobile-actions">
+                <summary aria-label="문서 작업 더 보기">
+                  <MoreHorizontal size={19} />
+                </summary>
+                <div
+                  onClick={(event) =>
+                    ((
+                      event.currentTarget.parentElement as HTMLDetailsElement
+                    ).open = false)
+                  }
+                >
+                  <button onClick={() => setTransferOpen(true)}>
+                    <Download size={16} />
+                    가져오기/내보내기
+                  </button>
+                  {!session.personal ? (
+                    <button onClick={() => setHistoryOpen(true)}>
+                      <HistoryIcon size={16} />
+                      이력·고정 공유
+                    </button>
+                  ) : null}
+                  <button onClick={() => setAgentOpen(true)}>
+                    <Code2 size={16} />내 에이전트 작업
+                  </button>
+                  <button onClick={() => setTeamOpen(true)}>
+                    <Check size={16} />
+                    실행·검증 비교
+                  </button>
+                </div>
+              </details>
             </div>
-          ) : null}
-          {allowedView ? (
-            <CanvasView
-              session={session}
-              state={state}
-              selected={selected}
-              setSelected={setSelected}
-              plugins={plugins}
-              onExport={exportDocument}
-              projectId={project.id}
-              title={canvas.title}
-              active={active}
-            />
-          ) : (
-            <div className="workspace-access-restricted" role="note">
-              <h2>팀 문서 연결이 제한되었습니다</h2>
-              <p>
-                현재 계정과 권한을 확인하기 전에는 문서와 첨부를 표시하거나
-                내보낼 수 없습니다.
-              </p>
-              <p>
-                미전송 변경 {state.pending}개는 원래 서버·계정의 복구 영역에
-                보관됩니다. 설정의 계정 및 협업에서 같은 계정으로 다시
-                로그인하세요.
-              </p>
-            </div>
-          )}
-        </main>
-        {rightOpen && allowedView ? (
-          <>
-            <button
-              className="mobile-inspector-close"
-              aria-label="속성 패널 닫기"
-              onClick={() => closePanel("right")}
-            >
-              <X size={17} />
-              닫기
-            </button>
-            <PanelBoundary className="inspector">
-              <Inspector
+          </header>
+        </EditorPart>
+        {dock || leftOpen ? (
+          <EditorPart
+            docked={!!dock}
+            target={dock?.explorer}
+            show={!dock || active}
+          >
+            <aside className="editor-sidebar">
+              <button
+                className="mobile-panel-close"
+                aria-label="프로젝트 패널 닫기"
+                onClick={() => closePanel("left")}
+              >
+                <X size={17} />
+                프로젝트 패널 닫기
+              </button>
+              {sidebar}
+              <EditorPart docked={!!dock} target={dock?.layers}>
+                <div className="layers-panel">
+                  <div className="panel-heading">
+                    <h2>레이어</h2>
+                    <span>
+                      {
+                        state.objects.filter(
+                          (item) =>
+                            !METADATA_KINDS.has(item.kind) &&
+                            !isLibraryDefinition(item),
+                        ).length
+                      }
+                    </span>
+                  </div>
+                  <label className="layer-search">
+                    <Search size={14} />
+                    <input
+                      aria-label="오브젝트 검색"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="제목·본문·코드·의견 검색"
+                    />
+                  </label>
+                  {searchTerm && (
+                    <p className="fine-print" role="status">
+                      현재 캔버스 {layers.length}개 결과 · 선택하면 대상 위치로
+                      이동합니다.
+                    </p>
+                  )}
+                  <div
+                    className="layers-list"
+                    ref={layerList}
+                    role="listbox"
+                    aria-label="캔버스 오브젝트"
+                    aria-multiselectable="true"
+                    tabIndex={layers.length ? undefined : 0}
+                    onKeyDown={(event) => {
+                      if (event.nativeEvent.isComposing) return;
+                      const target = (
+                        event.target as HTMLElement
+                      ).closest<HTMLElement>('[role="option"]');
+                      if (!target) return;
+                      const index = layers.findIndex(
+                        (o) => o.id === target.dataset.layerId,
+                      );
+                      if (index < 0) return;
+                      if (
+                        ["ArrowUp", "ArrowDown", "Home", "End"].includes(
+                          event.key,
+                        )
+                      ) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        const next =
+                          event.key === "Home"
+                            ? 0
+                            : event.key === "End"
+                              ? layers.length - 1
+                              : Math.max(
+                                  0,
+                                  Math.min(
+                                    layers.length - 1,
+                                    index +
+                                      (event.key === "ArrowDown" ? 1 : -1),
+                                  ),
+                                );
+                        setFocusedLayer(layers[next].id);
+                        layerList.current
+                          ?.querySelectorAll<HTMLElement>('[role="option"]')
+                          [next]?.focus();
+                      } else if (event.key === " ") {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        const id = layers[index].id;
+                        setSelected((current) =>
+                          current.includes(id)
+                            ? current.filter((value) => value !== id)
+                            : [...current, id],
+                        );
+                      } else if (event.key === "Enter") {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        if (!selected.includes(layers[index].id))
+                          setSelected([layers[index].id]);
+                        if (searchTerm) revealObject(layers[index].id);
+                        (dock?.canvas ?? document)
+                          .querySelector<HTMLElement>(
+                            '.canvas-surface[aria-label="편집 캔버스"]',
+                          )
+                          ?.focus();
+                      }
+                    }}
+                  >
+                    {layers.map((object) => (
+                      <button
+                        key={object.id}
+                        role="option"
+                        data-layer-id={object.id}
+                        tabIndex={tabbableLayer === object.id ? 0 : -1}
+                        onFocus={() => setFocusedLayer(object.id)}
+                        aria-selected={selected.includes(object.id)}
+                        className={`layer-row ${selected.includes(object.id) ? "active" : ""}`}
+                        style={{ paddingLeft: object.parentId ? 28 : 12 }}
+                        onClick={(event) => {
+                          setFocusedLayer(object.id);
+                          setSelected(
+                            event.shiftKey
+                              ? selected.includes(object.id)
+                                ? selected.filter((id) => id !== object.id)
+                                : [...selected, object.id]
+                              : [object.id],
+                          );
+                          if (searchTerm) revealObject(object.id);
+                        }}
+                      >
+                        {object.kind === "sticky" ? (
+                          <StickyNote size={15} />
+                        ) : object.kind === "code" ? (
+                          <Code2 size={15} />
+                        ) : object.kind === "section" ? (
+                          <Folder size={15} />
+                        ) : (
+                          <Square size={15} />
+                        )}
+                        <span>{object.title}</span>
+                        {object.data.hidden ? (
+                          <Eye size={12} className="muted" />
+                        ) : null}
+                      </button>
+                    ))}
+                    {!state.objects.length ? (
+                      <p className="empty-layers">
+                        추가한 오브젝트가
+                        <br />
+                        이곳에 표시됩니다.
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+              </EditorPart>
+              <div className="sidebar-footer">
+                <span className="avatar small">
+                  {auth.user.name.slice(0, 1)}
+                </span>
+                <span>{auth.user.name}</span>
+                <small>{session.personal ? "개인 작업" : "내 계정"}</small>
+              </div>
+            </aside>
+          </EditorPart>
+        ) : null}
+        <EditorPart docked={!!dock} target={dock?.canvas}>
+          <main className="editor-main">
+            {readFrameLink(canvas.id)?.viewOnly ? (
+              <div className="local-view-banner">
+                보기 링크로 열었습니다. 이 기기에서 문서 입력을 차단합니다. 서버
+                권한은 그대로입니다.
+                <button
+                  onClick={() => {
+                    const p = new URLSearchParams(location.hash.slice(1));
+                    p.delete("view");
+                    location.hash = p.toString();
+                  }}
+                >
+                  내 권한으로 편집 모드
+                </button>
+              </div>
+            ) : null}
+            {allowedView ? (
+              <RecoveryNotice
+                session={session}
+                state={state}
+                onExport={onExport}
+              />
+            ) : null}
+            {state.error ||
+            state.localError ||
+            state.connection === "denied" ? (
+              <div className="editor-error" role="alert">
+                <CircleAlert size={16} />
+                <span>
+                  {state.error ||
+                    state.localError ||
+                    "권한이 변경되었습니다. 로컬 미동기화 변경은 이 기기에 보관됩니다."}
+                </span>
+                {state.connection !== "denied" ? (
+                  <button onClick={exportDocument}>로컬 사본 내보내기</button>
+                ) : null}
+                <button
+                  onClick={() =>
+                    session.personal
+                      ? void session.retryStorage()
+                      : session.retryConnection()
+                  }
+                >
+                  {session.personal ? "저장 다시 시도" : "다시 연결"}
+                </button>
+              </div>
+            ) : null}
+            {allowedView ? (
+              <CanvasView
                 session={session}
                 state={state}
                 selected={selected}
+                setSelected={setSelected}
                 plugins={plugins}
-                userName={auth.user.name}
+                onExport={exportDocument}
                 projectId={project.id}
-                readOnly={!session.editable}
+                title={canvas.title}
+                active={active}
               />
-            </PanelBoundary>
-          </>
+            ) : (
+              <div className="workspace-access-restricted" role="note">
+                <h2>
+                  {state.connection === "connecting"
+                    ? "팀 문서 접근 권한을 확인하는 중입니다"
+                    : "팀 문서 연결이 제한되었습니다"}
+                </h2>
+                <p>
+                  현재 계정과 권한을 확인하기 전에는 문서와 첨부를 표시하거나
+                  내보낼 수 없습니다.
+                </p>
+                <p>
+                  미전송 변경 {state.pending}개는 원래 서버·계정의 복구 영역에
+                  보관됩니다. 설정의 계정 및 협업에서 같은 계정으로 다시
+                  로그인하세요.
+                </p>
+              </div>
+            )}
+          </main>
+        </EditorPart>
+        {(dock || rightOpen) && allowedView ? (
+          <EditorPart
+            docked={!!dock}
+            target={dock?.inspector}
+            show={!dock || active}
+          >
+            <>
+              <button
+                className="mobile-inspector-close"
+                aria-label="속성 패널 닫기"
+                onClick={() => closePanel("right")}
+              >
+                <X size={17} />
+                닫기
+              </button>
+              <PanelBoundary className="inspector">
+                <Inspector
+                  session={session}
+                  state={state}
+                  selected={selected}
+                  plugins={plugins}
+                  userName={auth.user.name}
+                  projectId={project.id}
+                  readOnly={!session.editable}
+                />
+              </PanelBoundary>
+            </>
+          </EditorPart>
         ) : null}
         {rename ? (
           <NameDialog
@@ -1663,6 +1785,11 @@ function WorkspaceApp({
   );
   const visibleError = error || Object.values(metadataErrors)[0] || "";
   const currentProject = projects.find((project) => project.id === projectId);
+  const lastDockTarget = useRef<{ canvas: Canvas; project: Project } | null>(
+    null,
+  );
+  if (canvas && currentProject)
+    lastDockTarget.current = { canvas, project: currentProject };
   const updateProjectRole = useCallback((id: string, role: Role) => {
     setProjects((current) =>
       current.some((project) => project.id === id && project.role !== role)
@@ -2125,11 +2252,13 @@ function WorkspaceApp({
   );
   return (
     <>
-      {!dashboardOpen && canvas && currentProject ? (
-        <Editor
-          key={canvas.id}
-          canvas={canvas}
-          project={currentProject}
+      {!dashboardOpen && lastDockTarget.current ? (
+        <DockWorkspace
+          key={authScope(auth)}
+          canvas={canvas ?? lastDockTarget.current.canvas}
+          project={currentProject ?? lastDockTarget.current.project}
+          canvases={canvases}
+          projects={projects}
           auth={auth}
           plugins={plugins}
           sidebar={sidebar}
@@ -2265,7 +2394,7 @@ function WorkspaceApp({
         <NameDialog
           prompt={prompt}
           onClose={() => setPrompt(null)}
-          onSubmit={async (title) => {
+          onSubmit={async (title, template) => {
             if (prompt.type === "project") {
               const result = await api<{ project: Project }>(
                 "/projects",
@@ -2286,45 +2415,34 @@ function WorkspaceApp({
               setCanvas(null);
               setDashboardOpen(true);
             } else if (prompt.type === "canvas") {
+              const initialObjects = await loadCanvasTemplateObjects(template);
+              if (prompt.category)
+                initialObjects.push({
+                  id: CANVAS_INFO_ID,
+                  kind: "canvas-info",
+                  title: "문서 분류",
+                  x: 0,
+                  y: 0,
+                  width: 1,
+                  height: 1,
+                  z: 0,
+                  color: "#ffffff",
+                  text: "",
+                  contentVersion: 1,
+                  data: {
+                    canvasInfo: {
+                      namespace: CANVAS_INFO_NAMESPACE,
+                      status: "draft",
+                      category: prompt.category,
+                    },
+                  },
+                });
               const result = await api<{ canvas: Canvas }>(
                 `/projects/${projectId}/canvases`,
                 auth.token,
                 "POST",
-                { title },
+                { title, ...(initialObjects.length ? { initialObjects } : {}) },
               );
-              if (prompt.category)
-                await api(
-                  `/canvases/${result.canvas.id}/commands`,
-                  auth.token,
-                  "POST",
-                  {
-                    protocolVersion: 1,
-                    schemaVersion: 1,
-                    idempotencyKey: crypto.randomUUID(),
-                    expectedRevision: null,
-                    operations: [
-                      {
-                        type: "create",
-                        object: {
-                          id: CANVAS_INFO_ID,
-                          kind: "canvas-info",
-                          title: "문서 분류",
-                          x: 0,
-                          y: 0,
-                          width: 1,
-                          height: 1,
-                          data: {
-                            canvasInfo: {
-                              namespace: CANVAS_INFO_NAMESPACE,
-                              status: "draft",
-                              category: prompt.category,
-                            },
-                          },
-                        },
-                      },
-                    ],
-                  },
-                );
               setCanvases((current) => [...current, result.canvas]);
               selectCanvas(result.canvas);
             } else if (prompt.type === "rename-project") {

@@ -51,6 +51,7 @@ import {
 import type { CanvasObject, DocumentSession, SessionStatus } from "./document";
 import { copiedData, insertObject } from "./document";
 import { createIdeProject } from "./canvasIde";
+import { createHtmlObject } from "./htmlPreview";
 import {
   BOARD_TEMPLATES,
   DATA_KINDS,
@@ -105,6 +106,7 @@ export const kinds = [
   { kind: "markdown", title: "문서", icon: FileText },
   { kind: "code", title: "코드", icon: Code2 },
   { kind: "ide-project", title: "프로젝트 파일", icon: FolderGit2 },
+  { kind: "html", title: "HTML 화면", icon: AppWindow },
   { kind: "mermaid", title: "Mermaid", icon: Network },
   { kind: "image", title: "이미지", icon: Image },
   { kind: "video", title: "동영상", icon: Video },
@@ -141,6 +143,7 @@ export function createObject(
   plugin?: PluginType,
 ): CanvasObject {
   if (kind === "ide-project") return { ...createIdeProject(), x, y, z };
+  if (kind === "html") return { ...createHtmlObject(), x, y, z };
   if (DATA_KINDS.has(kind)) return createDataObject(kind, x, y, z);
   const dimensions =
     kind === "database" || kind === "terminal" || kind === "markdown"

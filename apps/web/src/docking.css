@@ -1,0 +1,238 @@
+.dock-workspace {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--canvas, #f6f7f9);
+}
+.dock-editor-controller {
+  display: contents;
+}
+.dock-workspace > .dock-slot {
+  flex: 0 0 56px;
+  min-height: 56px;
+}
+.dock-header-slot,
+.dock-header-slot > .editor-header {
+  height: 100%;
+}
+.dock-layout-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 3px 8px;
+  background: var(--surface, #fff);
+  border-bottom: 1px solid var(--line);
+  z-index: 45;
+}
+.dock-layout-toolbar button,
+.dock-layout-toolbar select,
+.dock-layout-toolbar summary {
+  font-size: 13px;
+  min-height: 28px;
+}
+.dock-layout-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+}
+.dock-layout-toolbar select {
+  max-width: 200px;
+}
+.dock-active-name {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  margin-left: auto;
+}
+.dock-layout-menu {
+  position: relative;
+}
+.dock-layout-menu > summary {
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.dock-layout-menu[open] > summary {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  color: #2559d6;
+}
+.dock-layout-menu > div {
+  position: absolute;
+  top: 33px;
+  left: 0;
+  display: grid;
+  width: 240px;
+  max-height: min(680px, 75dvh);
+  overflow: auto;
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 6px 20px #20263126;
+  border-radius: 6px;
+  z-index: 60;
+  gap: 4px;
+}
+.dock-layout-menu p {
+  margin: 2px 0 8px;
+  overflow-wrap: anywhere;
+}
+.dock-layout-menu label {
+  display: grid;
+  gap: 4px;
+}
+.dock-layout-menu button {
+  text-align: left;
+  justify-content: flex-start;
+}
+.dock-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.dock-layout-area {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  --color-background: #fff;
+  --color-text: #202631;
+  --color-splitter: #e1e5eb;
+  --color-splitter-hover: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  --color-tabset-background: #f6f7f9;
+  --color-tabset-background-selected: color-mix(
+    in srgb,
+    var(--accent) 9%,
+    var(--surface)
+  );
+  --color-tab-selected: #2559d6;
+  --font-size: 13px;
+  --font-family: inherit;
+}
+.dock-layout-area .flexlayout__layout {
+  inset: 0;
+}
+.dock-slot,
+.dock-canvas-slot,
+.dock-canvas-root,
+.dock-tool-root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.dock-canvas-slot[data-active="true"] {
+  outline: 1px solid #2559d6;
+  outline-offset: -1px;
+}
+.dock-canvas-root > .editor-main {
+  width: 100%;
+  height: 100%;
+}
+.dock-tool-root {
+  overflow: auto;
+  background: #fff;
+}
+.dock-tool-root > .editor-sidebar {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.dock-tool-root > .layers-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.dock-tool-root > .layers-panel .layers-list {
+  flex: 1;
+  overflow: auto;
+}
+.dock-tool-root .inspector {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.dock-tool-root .mobile-panel-close,
+.dock-tool-root .mobile-inspector-close {
+  display: none;
+}
+.dock-empty,
+.dock-unavailable {
+  padding: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.dock-layout-area .flexlayout__tabset_tabbar_inner_tab_container {
+  min-width: 0;
+}
+.dock-layout-area .flexlayout__tab_button_content {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dock-layout-area .flexlayout__splitter:focus-visible {
+  outline: 2px solid #2559d6;
+  outline-offset: -2px;
+}
+@media (max-width: 959px) {
+  .dock-layout-toolbar {
+    flex-wrap: wrap;
+  }
+  .dock-layout-toolbar .dock-active-name {
+    display: none;
+  }
+  .dock-header-slot > .editor-header {
+    display: flex;
+    min-width: 0;
+    padding: 4px 8px;
+  }
+  .dock-header-slot .header-project,
+  .dock-header-slot .presence-avatars,
+  .dock-header-slot .role-pill,
+  .dock-header-slot .header-end > .history-button,
+  .dock-header-slot .save-detail {
+    display: none;
+  }
+  .dock-header-slot .header-start,
+  .dock-header-slot .header-end {
+    min-width: 0;
+    gap: 5px;
+  }
+  .dock-header-slot .canvas-title {
+    max-width: 150px;
+  }
+  .dock-header-slot .header-start > .save-status {
+    font-size: 13px;
+  }
+  .dock-tool-root > .editor-sidebar,
+  .dock-tool-root .inspector {
+    position: static;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    box-shadow: none;
+  }
+  .dock-tool-root .inspector {
+    display: block;
+  }
+  .dock-layout-toolbar > button > span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock-layout-area * {
+    transition-duration: 0s !important;
+  }
+}

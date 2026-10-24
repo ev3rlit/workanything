@@ -12,8 +12,17 @@ import {
   Pencil,
   Puzzle,
 } from "lucide-react";
-import { Editor, NameDialog, PluginDialog } from "./App";
+import { NameDialog, PluginDialog } from "./App";
+import DockWorkspace from "./DockWorkspace";
 import type { DocumentSession } from "./document";
+import {
+  CANVAS_TEMPLATES,
+  loadCanvasTemplateObjects,
+  type CanvasTemplateId,
+} from "./canvasTemplates";
+import CanvasTemplateThumbnail, {
+  PersonalCanvasThumbnail,
+} from "./CanvasTemplateThumbnail";
 import type { PluginType } from "./content";
 import {
   listPersonalPlugins,
@@ -38,7 +47,7 @@ import TeamCopyDialog from "./TeamCopyDialog";
 import "./personal.css";
 
 type NamePrompt = {
-  type: "project" | "canvas" | "rename-project";
+  type: "project" | "rename-project";
   title: string;
   value: string;
 };
@@ -70,10 +79,15 @@ export default function PersonalWorkspace({
   const [canvases, setCanvases] = useState<Canvas[]>([]);
   const [projectId, setProjectId] = useState("");
   const [canvas, setCanvas] = useState<Canvas | null>(null);
-  const [dashboard, setDashboard] = useState(false);
+  const [dashboard, setDashboard] = useState(true);
   const [prompt, setPrompt] = useState<NamePrompt | null>(null);
   const [error, setError] = useState("");
   const [share, setShare] = useState(false);
+  const [creatingTemplate, setCreatingTemplate] =
+    useState<CanvasTemplateId | null>(null);
+  const [creationError, setCreationError] = useState("");
+  const creating = useRef(false);
+  const pendingCanvasFocus = useRef<string | null>(null);
   const [storageNote, setStorageNote] = useState(
     "문서와 첨부를 이 브라우저에 보관합니다.",
   );
@@ -128,6 +142,10 @@ export default function PersonalWorkspace({
   const [needsRecovery, setNeedsRecovery] = useState(false);
   const [offlineReady, setOfflineReady] = useState(false);
   const session = useRef<DocumentSession | null>(null);
+  const sessions = useRef<DocumentSession[]>([]);
+  const receiveSessions = useCallback((values: DocumentSession[]) => {
+    sessions.current = values;
+  }, []);
   const metadataRetries = useRef(new Map<string, () => Promise<void>>());
   const initStarted = useRef(false);
   const receiveSession = useCallback((value: DocumentSession) => {
@@ -190,6 +208,7 @@ export default function PersonalWorkspace({
       setCanvases([fallback]);
       setCanvas(fallback);
       setNeedsRecovery(true);
+      setDashboard(false);
       setError(
         `${failure instanceof Error ? failure.message : "개인 저장소를 열지 못했습니다."} 현재 캔버스는 메모리에만 있습니다. 문서 입출력에서 첨부와 함께 내보내세요.`,
       );
@@ -304,8 +323,87 @@ export default function PersonalWorkspace({
   const currentCanvases = canvases.filter(
     (item) => item.projectId === projectId,
   );
+  const openHome = useCallback(async (nextProjectId?: string) => {
+    try {
+      await Promise.all(sessions.current.map((value) => value.flushLocal()));
+      session.current = null;
+      pluginSessionCleanup.current?.();
+      pluginSessionCleanup.current = null;
+      pendingCanvasFocus.current = null;
+      if (nextProjectId !== undefined) setProjectId(nextProjectId);
+      setCreationError("");
+      setDashboard(true);
+    } catch (failure) {
+      setError(
+        failure instanceof Error
+          ? failure.message
+          : "현재 문서를 저장한 뒤 개인 작업으로 돌아가세요.",
+      );
+    }
+  }, []);
+  const previouslyActive = useRef(active);
+  useEffect(() => {
+    const returning = active && !previouslyActive.current;
+    previouslyActive.current = active;
+    if (returning) void openHome();
+  }, [active, openHome]);
+  useEffect(() => {
+    if (!active || dashboard || pendingCanvasFocus.current !== canvas?.id)
+      return;
+    const frame = requestAnimationFrame(() => {
+      const surface = document.querySelector<HTMLElement>(
+        `[data-canvas-id="${CSS.escape(canvas?.id ?? "")}"] .canvas-surface`,
+      );
+      surface?.focus({ preventScroll: true });
+      pendingCanvasFocus.current = null;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, dashboard, canvas?.id]);
+  async function createFromTemplate(template: CanvasTemplateId) {
+    if (creating.current || deleting || !auth || !currentProject) return;
+    creating.current = true;
+    setCreatingTemplate(template);
+    setCreationError("");
+    try {
+      await Promise.all(sessions.current.map((value) => value.flushLocal()));
+      const base =
+        template === "blank"
+          ? "새 캔버스"
+          : CANVAS_TEMPLATES.find((item) => item.id === template)!.title;
+      const names = new Set(currentCanvases.map((item) => item.title));
+      let title = base,
+        index = 2;
+      while (names.has(title)) title = `${base} ${index++}`;
+      const created = await createPersonalCanvas(
+        projectId,
+        title,
+        await loadCanvasTemplateObjects(template),
+      );
+      setCanvases((current) => [
+        ...current.filter((item) => item.id !== created.id),
+        created,
+      ]);
+      pendingCanvasFocus.current = created.id;
+      selectCanvas(created);
+    } catch (failure) {
+      setCreationError(
+        failure instanceof Error
+          ? failure.message
+          : "캔버스를 만들지 못했습니다. 카드를 다시 선택해 주세요.",
+      );
+    } finally {
+      creating.current = false;
+      setCreatingTemplate(null);
+    }
+  }
   async function remove(kind: "project" | "canvas") {
-    if (deleting || !currentProject || (kind === "canvas" && !canvas)) return;
+    if (
+      deleting ||
+      creating.current ||
+      !currentProject ||
+      (kind === "canvas" && (!canvas || canvas.projectId !== projectId))
+    )
+      return;
     const target = kind === "project" ? currentProject : canvas!;
     if (
       !window.confirm(
@@ -315,7 +413,7 @@ export default function PersonalWorkspace({
       return;
     setDeleting(true);
     try {
-      await session.current?.flushLocal();
+      await Promise.all(sessions.current.map((value) => value.flushLocal()));
       // Let Editor's cleanup close its document database before deletion.
       setCanvas(null);
       setDashboard(true);
@@ -345,10 +443,16 @@ export default function PersonalWorkspace({
   }
   const sidebar = (
     <div className="project-navigation personal-navigation">
-      <div className="personal-navigation-heading">
+      <button
+        type="button"
+        className="personal-navigation-heading personal-home-link"
+        onClick={() => void openHome()}
+        aria-current={dashboard ? "page" : undefined}
+        disabled={creatingTemplate !== null}
+      >
         <HardDrive size={16} />
         개인 작업
-      </div>
+      </button>
       <p className="personal-storage-note">{storageNote}</p>
       {!hasDesktopPersonalStore() ? (
         <p className="personal-storage-note" role="status">
@@ -357,10 +461,6 @@ export default function PersonalWorkspace({
             : "오프라인 재방문을 준비 중입니다. 지금 열린 캔버스의 개인 편집과 기기 저장은 사용할 수 있습니다."}
         </p>
       ) : null}
-      <button className="canvas-nav-item" onClick={() => setDashboard(true)}>
-        <Folder size={16} />
-        개인 문서함
-      </button>
       <div className="project-picker">
         <Folder size={17} />
         <label className="sr-only" htmlFor="personal-project-choice">
@@ -369,9 +469,9 @@ export default function PersonalWorkspace({
         <select
           id="personal-project-choice"
           value={projectId}
+          disabled={creatingTemplate !== null || deleting}
           onChange={(event) => {
-            setProjectId(event.target.value);
-            setDashboard(true);
+            void openHome(event.target.value);
           }}
         >
           {projects.map((item) => (
@@ -383,6 +483,7 @@ export default function PersonalWorkspace({
         <button
           className="icon-button"
           aria-label="새 개인 프로젝트"
+          disabled={creatingTemplate !== null || deleting}
           onClick={() =>
             setPrompt({ type: "project", title: "새 개인 프로젝트", value: "" })
           }
@@ -392,16 +493,6 @@ export default function PersonalWorkspace({
       </div>
       <div className="canvas-list-heading">
         <span>캔버스</span>
-        <button
-          className="icon-button"
-          aria-label="새 개인 캔버스"
-          onClick={() =>
-            setPrompt({ type: "canvas", title: "새 개인 캔버스", value: "" })
-          }
-          disabled={!currentProject || deleting}
-        >
-          <Plus size={16} />
-        </button>
       </div>
       <nav aria-label="개인 캔버스">
         {currentCanvases.map((item) => (
@@ -409,6 +500,7 @@ export default function PersonalWorkspace({
             key={item.id}
             className={`canvas-nav-item ${item.id === canvas?.id ? "active" : ""}`}
             onClick={() => selectCanvas(item)}
+            disabled={creatingTemplate !== null || deleting}
           >
             <FileText size={15} />
             <span>{item.title}</span>
@@ -446,12 +538,20 @@ export default function PersonalWorkspace({
           </button>
           <button
             onClick={() => void remove("canvas")}
-            disabled={!canvas || deleting}
+            disabled={
+              !canvas ||
+              canvas.projectId !== projectId ||
+              deleting ||
+              creatingTemplate !== null
+            }
           >
             <Trash2 size={14} />
             현재 캔버스 삭제
           </button>
-          <button onClick={() => void remove("project")} disabled={deleting}>
+          <button
+            onClick={() => void remove("project")}
+            disabled={deleting || creatingTemplate !== null}
+          >
             <Trash2 size={14} />
             프로젝트 삭제
           </button>
@@ -475,19 +575,22 @@ export default function PersonalWorkspace({
           <p role="status">이 기기의 개인 작업을 여는 중…</p>
         </main>
       ) : auth && canvas && currentProject && !dashboard ? (
-        <Editor
-          key={canvas.id}
+        <DockWorkspace
+          key={authScope(auth)}
           auth={auth}
           canvas={canvas}
+          canvases={canvases}
+          projects={projects}
           project={currentProject}
           plugins={plugins}
           sidebar={sidebar}
           setSelectedCanvas={selectCanvas}
           onShare={() => (teamAuth ? setShare(true) : onAccount())}
           onExport={download}
-          onDashboard={() => setDashboard(true)}
+          onDashboard={() => void openHome()}
           onRoleChange={noop}
           onSession={receiveSession}
+          onSessions={receiveSessions}
           active={active}
         />
       ) : (
@@ -501,41 +604,114 @@ export default function PersonalWorkspace({
           </header>
           <div className="workspace-home-body">
             <aside>{sidebar}</aside>
-            <main className="personal-document-list">
-              <h1>{currentProject?.title ?? "개인 문서함"}</h1>
-              <p>
-                이 기기에 저장한 개인 캔버스입니다. 팀에 사본을 만들기 전까지
-                계정이나 서버로 전송하지 않습니다.
-              </p>
-              <div className="personal-documents">
-                {currentCanvases.map((item) => (
-                  <button key={item.id} onClick={() => selectCanvas(item)}>
-                    <FileText size={20} />
-                    <span className="personal-document-name">
-                      <strong>{item.title}</strong>
-                      {item.description ? (
-                        <span className="personal-document-description">
-                          {item.description}
-                        </span>
-                      ) : null}
-                    </span>
-                    <small>개인 캔버스</small>
-                  </button>
-                ))}
+            <main
+              className="personal-document-list personal-home"
+              aria-label="개인 작업"
+            >
+              <div className="personal-home-header">
+                <div>
+                  <h1>개인 작업</h1>
+                  <p>빈 캔버스에서 시작하거나 템플릿을 골라 바로 작업하세요.</p>
+                </div>
+                <label className="personal-home-project-picker">
+                  프로젝트
+                  <select
+                    aria-label="작업할 개인 프로젝트"
+                    value={projectId}
+                    disabled={creatingTemplate !== null || deleting}
+                    onChange={(event) => void openHome(event.target.value)}
+                  >
+                    {projects.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               </div>
-              <button
-                className="primary"
-                onClick={() =>
-                  setPrompt({
-                    type: "canvas",
-                    title: "새 개인 캔버스",
-                    value: "",
-                  })
-                }
-                disabled={!currentProject}
-              >
-                <Plus size={16} />새 개인 캔버스
-              </button>
+              <section aria-labelledby="personal-create-heading">
+                <div className="personal-home-section-heading">
+                  <h2 id="personal-create-heading">새로 만들기</h2>
+                </div>
+                <div className="personal-create-grid">
+                  {CANVAS_TEMPLATES.map((item) => (
+                    <button
+                      type="button"
+                      key={item.id}
+                      className="personal-template-tile"
+                      disabled={
+                        !auth ||
+                        !currentProject ||
+                        deleting ||
+                        creatingTemplate !== null
+                      }
+                      aria-busy={creatingTemplate === item.id}
+                      aria-label={
+                        item.id === "blank"
+                          ? "빈 캔버스로 시작"
+                          : `${item.title}로 시작`
+                      }
+                      onClick={() => void createFromTemplate(item.id)}
+                    >
+                      <CanvasTemplateThumbnail template={item.id} />
+                      <strong className="personal-template-title">
+                        {creatingTemplate === item.id
+                          ? "캔버스 만드는 중…"
+                          : item.id === "blank"
+                            ? "새 캔버스"
+                            : item.title}
+                      </strong>
+                      <span className="personal-template-description">
+                        {item.description}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <p
+                  className="personal-create-status"
+                  role={creationError ? "alert" : "status"}
+                  aria-live="polite"
+                >
+                  {creationError ||
+                    (creatingTemplate
+                      ? "선택한 구성으로 새 캔버스를 만들고 있습니다."
+                      : "선택한 카드로 새 캔버스가 바로 열립니다.")}
+                </p>
+              </section>
+              <section aria-labelledby="personal-recent-heading">
+                <div className="personal-home-section-heading">
+                  <h2 id="personal-recent-heading">내 캔버스</h2>
+                  <span>{currentCanvases.length}개</span>
+                </div>
+                <div className="personal-recent-grid">
+                  {currentCanvases.map((item) => (
+                    <button
+                      type="button"
+                      key={item.id}
+                      disabled={creatingTemplate !== null || deleting}
+                      onClick={() => selectCanvas(item)}
+                    >
+                      <PersonalCanvasThumbnail
+                        title={item.title}
+                        description={item.description}
+                      />
+                      <span className="personal-document-name">
+                        <strong>{item.title}</strong>
+                        {item.description ? (
+                          <span className="personal-document-description">
+                            {item.description}
+                          </span>
+                        ) : null}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                {!currentCanvases.length ? (
+                  <p className="personal-home-empty">
+                    아직 캔버스가 없습니다. 위에서 시작할 카드를 선택하세요.
+                  </p>
+                ) : null}
+              </section>
             </main>
           </div>
         </div>
@@ -582,10 +758,6 @@ export default function PersonalWorkspace({
                 "새 캔버스",
               );
               setProjects((current) => [...current, project]);
-              setCanvases((current) => [...current, created]);
-              selectCanvas(created);
-            } else if (prompt.type === "canvas") {
-              const created = await createPersonalCanvas(projectId, title);
               setCanvases((current) => [...current, created]);
               selectCanvas(created);
             } else {

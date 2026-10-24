@@ -1,4 +1,5 @@
 import { personalError, type Auth, type Canvas, type Project } from "./api";
+import type { CanvasObject } from "./document";
 
 /** Personal metadata and attachment bytes are kept apart from authenticated team caches. */
 export const PERSONAL_DATABASE = "workanything.personal.v1";
@@ -218,26 +219,103 @@ export async function listPersonalCanvases(
 export async function createPersonalCanvas(
   projectId: string,
   title: string,
+  initialObjects: CanvasObject[] = [],
 ): Promise<Canvas> {
   if (hasDesktopPersonalStore())
-    return desktopPersonalCall("createPersonalCanvas", { projectId, title });
+    return desktopPersonalCall("createPersonalCanvas", {
+      projectId,
+      title,
+      ...(initialObjects.length ? { initialObjects } : {}),
+    });
   const canvas: PersonalCanvas = {
     id: crypto.randomUUID(),
     projectId,
     title: titleOf(title),
     createdAt: now(),
   };
-  await transaction(
-    ["projects", "canvases", "meta"],
-    "readwrite",
-    async (tx) => {
-      if (!(await request(tx.objectStore("projects").get(projectId))))
-        throw new Error("개인 프로젝트를 찾을 수 없습니다.");
-      await request(tx.objectStore("canvases").put(canvas, canvas.id));
-      await request(tx.objectStore("meta").put(canvas.id, "lastCanvasId"));
-    },
-  );
+  // Prepare the new, still-unpublished document before publishing its metadata.
+  // A failed creation can remove only this freshly allocated database, never an opened canvas.
+  if (initialObjects.length)
+    await initializePersonalCanvasDocument(canvas.id, initialObjects);
+  try {
+    await transaction(
+      ["projects", "canvases", "meta"],
+      "readwrite",
+      async (tx) => {
+        if (!(await request(tx.objectStore("projects").get(projectId))))
+          throw new Error("개인 프로젝트를 찾을 수 없습니다.");
+        await request(tx.objectStore("canvases").put(canvas, canvas.id));
+        await request(tx.objectStore("meta").put(canvas.id, "lastCanvasId"));
+      },
+    );
+  } catch (error) {
+    if (initialObjects.length)
+      await removeUnpublishedCanvasDocument(canvas.id).catch(() => {});
+    throw error;
+  }
   return canvas;
+}
+
+function removeUnpublishedCanvasDocument(id: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const removal = indexedDB.deleteDatabase(personalDocumentName(id));
+    removal.onsuccess = () => resolve();
+    removal.onerror = () => reject(removal.error);
+    removal.onblocked = () =>
+      reject(new Error("새 템플릿 문서 정리가 지연되었습니다."));
+  });
+}
+async function initializePersonalCanvasDocument(
+  id: string,
+  objects: CanvasObject[],
+) {
+  const [Y, { insertObject }] = await Promise.all([
+    import("yjs"),
+    import("./document"),
+  ]);
+  const document = new Y.Doc();
+  let database: IDBDatabase | undefined,
+    created = false;
+  try {
+    document.transact(() =>
+      objects.forEach((object) => insertObject(document, object)),
+    );
+    const update = Y.encodeStateAsUpdate(document);
+    database = await new Promise<IDBDatabase>((resolve, reject) => {
+      const opening = indexedDB.open(personalDocumentName(id), 1);
+      opening.onupgradeneeded = () => {
+        created = true;
+        opening.result.createObjectStore("updates", { autoIncrement: true });
+        opening.result.createObjectStore("custom");
+      };
+      opening.onsuccess = () => {
+        if (!created) {
+          opening.result.close();
+          reject(new Error("새 캔버스 저장 위치가 이미 존재합니다."));
+          return;
+        }
+        resolve(opening.result);
+      };
+      opening.onerror = () => reject(opening.error);
+      opening.onblocked = () =>
+        reject(new Error("새 템플릿 문서 저장이 차단되었습니다."));
+    });
+    await new Promise<void>((resolve, reject) => {
+      const tx = database!.transaction("updates", "readwrite");
+      tx.objectStore("updates").add(update);
+      tx.oncomplete = () => resolve();
+      tx.onerror = tx.onabort = () =>
+        reject(tx.error ?? new Error("템플릿 문서를 저장하지 못했습니다."));
+    });
+  } catch (error) {
+    database?.close();
+    database = undefined;
+    if (created) await removeUnpublishedCanvasDocument(id).catch(() => {});
+    throw error;
+  } finally {
+    database?.close();
+    document.destroy();
+  }
 }
 export async function renamePersonalCanvas(
   id: string,

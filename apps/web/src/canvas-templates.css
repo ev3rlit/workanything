@@ -1,0 +1,58 @@
+.canvas-template-picker {
+  border: 0;
+  padding: 0;
+  margin: 20px 0 0;
+  min-width: 0;
+}
+.canvas-template-picker legend {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 8px;
+}
+.canvas-template-picker .canvas-template-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  margin: 0 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--surface);
+}
+.canvas-template-picker .canvas-template-choice.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.canvas-template-picker .canvas-template-choice input {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--accent);
+  appearance: auto;
+}
+.canvas-template-choice strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.canvas-template-choice small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.canvas-template-choice:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.canvas-template-picker:disabled .canvas-template-choice {
+  cursor: default;
+  opacity: 0.65;
+}

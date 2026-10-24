@@ -47,6 +47,9 @@ import "./object-views.css";
 import ImageViewport from "./ImageViewport";
 import { useAssetSource } from "./useAssetSource";
 const DataObjects = lazy(() => import("./DataObjectView"));
+const HtmlSurface = lazy(() =>
+  import("./HtmlObject").then((module) => ({ default: module.HtmlSurface })),
+);
 const CanvasIdeContent = lazy(() =>
   import("./CanvasIdePanel").then((module) => ({
     default: module.CanvasIdeContent,
@@ -694,6 +697,12 @@ export const ObjectContent = memo(function ObjectContent({
   selectedIds?: string[];
   onSelectObject?: () => void;
 }) {
+  if (object.kind === "html")
+    return (
+      <Suspense fallback={null}>
+        <HtmlSurface session={session} object={object} />
+      </Suspense>
+    );
   if (["ide-project", "ide-view"].includes(object.kind))
     return (
       <Suspense

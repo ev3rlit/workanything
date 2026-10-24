@@ -33,6 +33,7 @@ const CodeReferencePanel = lazy(() => import("./CodeReferencePanel"));
 const CodeExecutionPanel = lazy(() => import("./CodeExecutionPanel"));
 const ImageReviewPanel = lazy(() => import("./ImageReviewPanel"));
 const MediaPanel = lazy(() => import("./MediaPanel"));
+const HtmlInspector = lazy(() => import("./HtmlObject"));
 const CanvasIdeContent = lazy(() =>
   import("./CanvasIdePanel").then((module) => ({
     default: module.CanvasIdeContent,
@@ -297,6 +298,16 @@ export default function Inspector({
         <span className="kind-label">{plugin?.title ?? object.kind}</span>
       </div>
       <div className="inspector-scroll">
+        {object.kind === "html" ? (
+          <Suspense fallback={<p>HTML 편집 준비 중…</p>}>
+            <HtmlInspector
+              key={object.id}
+              session={session}
+              object={object}
+              readOnly={!editable}
+            />
+          </Suspense>
+        ) : null}
         {["ide-project", "ide-view"].includes(object.kind) ? (
           readIdeView(object)?.view === "runtime" ? (
             <section className="inspector-section">
