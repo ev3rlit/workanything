@@ -1,0 +1,39 @@
+{
+  "name": "workanything",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "apps/desktop",
+    "apps/browser-host",
+    "apps/native-host"
+  ],
+  "scripts": {
+    "fmt": "prettier --check apps/web/src apps/web/tests apps/web/*.ts apps/web/*.json apps/web/index.html package.json \"apps/desktop/*.{cjs,js,json,css,html}\" \"apps/desktop/tests/*.cjs\" \"apps/native-host/*.{cjs,mjs,js,json,css,html}\" \"apps/native-host/tests/*.cjs\"",
+    "fmt:write": "prettier --write apps/web/src apps/web/tests apps/web/*.ts apps/web/*.json apps/web/index.html package.json \"apps/desktop/*.{cjs,js,json,css,html}\" \"apps/desktop/tests/*.cjs\" \"apps/native-host/*.{cjs,mjs,js,json,css,html}\" \"apps/native-host/tests/*.cjs\"",
+    "dev": "npm run dev --workspace @workanything/web",
+    "build": "npm run build --workspace @workanything/web",
+    "lint": "npm run lint --workspace @workanything/web",
+    "test:web": "npm run test --workspace @workanything/web",
+    "test:e2e": "playwright test --config apps/web/playwright.config.ts",
+    "test:desktop": "node --test apps/desktop/tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.5",
+    "@types/papaparse": "5.5.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "electron": "44.9.2",
+    "prettier": "3.9.10",
+    "typescript": "7.0.2",
+    "vite": "6.4.4",
+    "vitest": "5.0.5"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

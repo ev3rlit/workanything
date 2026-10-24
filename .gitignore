@@ -1,0 +1,47 @@
+# Rebuildable dependencies, application bundles and release staging.
+/target/
+node_modules/
+/apps/*/dist/
+/dist/
+/release-artifacts/
+*.tsbuildinfo
+
+# Local extraction, verification profiles, caches and test reports at any depth.
+.analysis/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+test-results/
+playwright-report/
+blob-report/
+.DS_Store
+*.log
+# Curated evidence includes original validation logs; preserve them with docs.
+!/docs/**/*.log
+
+# Private application data and machine credentials are never source artifacts.
+/var/
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+personal-owner.key
+*.key
+*.pem
+/.cargo/credentials
+/.cargo/credentials.toml
+/.impeccable/config.local.json
+*.p12
+*.pfx
+*.p8
+*.jks
+*.keystore
+
+# Analysis originals/checkouts are restored separately, not vendored as products.
+/Pen.app/
+/reference/figcraft/
+/reference/desigma/
+/reference/openpencil/

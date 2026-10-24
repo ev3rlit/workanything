@@ -1,0 +1,566 @@
+version: '3'
+
+# Task always runs commands at the repository root, including from docs/.
+dir: '{{.ROOT_DIR}}'
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CARGO_HOME: '{{.ROOT_DIR}}/.cache/cargo'
+  npm_config_cache: '{{.ROOT_DIR}}/.cache/npm'
+  WA_TASK_ARGS: '{{.CLI_ARGS}}'
+
+tasks:
+  db:demo:up:
+    desc: 로컬 PostgreSQL 데모 시작 (127.0.0.1:15432, 데이터 volume 보존)
+    cmds:
+      - docker compose -f deploy/postgres-demo.compose.yml up -d --wait
+
+  db:demo:stop:
+    desc: 로컬 PostgreSQL 데모 정지 (컨테이너·데이터 보존)
+    cmds:
+      - docker compose -f deploy/postgres-demo.compose.yml stop
+
+  db:demo:check:
+    desc: 데모 PostgreSQL TCP 비밀번호 인증·샘플 테이블 조회 확인
+    cmds:
+      - docker compose -f deploy/postgres-demo.compose.yml exec -T -e PGPASSWORD=wa-local-demo-2026 postgres psql -h 127.0.0.1 -U workanything -d workanything_demo -v ON_ERROR_STOP=1 -c 'SELECT * FROM public.tasks ORDER BY id;'
+
+  ci:workflow:lint:
+    desc: 고정 actionlint로 GitHub Actions 문법·타입 검사 (Go 필요, 최초 네트워크)
+    env:
+      GOPATH: '{{.ROOT_DIR}}/.cache/go'
+      GOCACHE: '{{.ROOT_DIR}}/.cache/go-build'
+    cmds:
+      - go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -shellcheck= -pyflakes= .github/workflows/check.yml .github/workflows/release.yml
+
+  ci:setup:
+    desc: CI의 고정 Rust toolchain·Linux native 개발 라이브러리 설치
+    cmds:
+      - python3 scripts/ci/setup.py setup
+
+  ci:browser:install:
+    desc: 고정 Playwright Chromium과 CI OS 의존성 설치
+    cmds:
+      - python3 scripts/ci/setup.py browser
+
+  ci:complete:product:
+    desc: 실제 제품 통합 검사 완료 근거 확인
+    cmds:
+      - node scripts/ci/complete.mjs product
+
+  ci:test:
+    desc: CI 설치·Windows 명령 해석·소스 checkout 문서 검사 회귀
+    cmds:
+      - python3 -m unittest discover -s scripts/ci -p 'test_*.py' -v
+      - python3 -m unittest discover -s scripts/dev -p 'test_*.py' -v
+
+  release:setup:
+    desc: 릴리즈용 고정 Rust·npm 의존성·Chromium 설치 (네트워크)
+    cmds:
+      - python3 scripts/release/release.py setup
+
+  release:test:
+    desc: 태그·커밋·플랫폼 산출물·체크섬·아카이브 계약 검사
+    cmds:
+      - python3 -m unittest discover -s scripts/release -p 'test_*.py' -v
+      - node --test scripts/tests/desktop-package-config.test.mjs
+
+  release:check:
+    desc: 릴리즈 도구·공통 서버/CLI lint·React/데스크톱 단위 검사
+    env:
+      RUSTUP_TOOLCHAIN: '1.88.0'
+    cmds:
+      - task: release:test
+      - task: ci:test
+      - cargo clippy --locked -p wa-server -p wa-cli --bins -- -D warnings
+      - task: lint:web
+      - task: test:web
+      - task: desktop:test
+
+  build:services:release:
+    desc: 배포용 공통 Rust 서버·CLI만 lock 기반 release 빌드
+    env:
+      RUSTUP_TOOLCHAIN: '1.88.0'
+    cmds:
+      - cargo build --locked --release -p wa-server -p wa-cli
+
+  release:build:
+    desc: WA_RELEASE_TAG의 현재 커밋 검증→네이티브 빌드→휴대용 릴리즈 압축
+    cmds:
+      - python3 scripts/release/release.py prepare
+      - task: release:check
+      - task: build:services:release
+      - task: build:web
+      - python3 scripts/release/release.py package
+
+  release:collect:
+    desc: 네 플랫폼의 동일 태그·커밋·SHA256 검사와 릴리즈 목록 생성
+    cmds:
+      - python3 scripts/release/release.py collect
+
+  release:publish:
+    desc: 완성된 네 플랫폼을 원격 태그 확인 후 GitHub Release로 게시
+    cmds:
+      - python3 scripts/release/release.py publish
+
+  build:services:
+    desc: 공통 Rust 서버와 CLI 빌드 (보존한 네이티브 앱 빌드와 분리)
+    cmds:
+      - cargo build -p wa-server -p wa-cli
+
+  rust:font:fixtures:
+    desc: 작은 폰트 WOFF1/WOFF2 회귀 fixture 재생성 (로컬 brotli CLI 필요)
+    cmds:
+      - python3 scripts/dev/font_fixtures.py
+  rust:run:
+    desc: 독립 egui Rust 데스크톱 실행 (기존 앱 보존)
+    cmds:
+      - python3 scripts/dev/rust_desktop.py run
+
+  rust:build:
+    desc: Rust 데스크톱 빌드
+    cmds:
+      - python3 scripts/dev/rust_desktop.py build
+
+  rust:package:
+    desc: 독립 Rust 앱·기기 서버·CLI·Script worker·라이선스 패키지
+    cmds:
+      - python3 scripts/dev/package_rust.py
+
+  rust:check:
+    desc: Rust 데스크톱 컴파일 검사
+    cmds:
+      - python3 scripts/dev/rust_desktop.py check
+
+  rust:test:
+    desc: Rust 데스크톱 테스트
+    cmds:
+      - python3 scripts/dev/rust_desktop.py test
+
+  rust:fmt:
+    desc: Rust workspace 포맷
+    cmds:
+      - python3 scripts/dev/rust_desktop.py fmt
+
+  rust:lint:
+    desc: Rust workspace clippy
+    cmds:
+      - python3 scripts/dev/rust_desktop.py lint
+
+  rust:licenses:
+    desc: 잠긴 Rust 의존성 버전·라이선스·MSRV 목록
+    cmds:
+      - python3 scripts/dev/rust_desktop.py licenses
+
+  rust:fmt:package:
+    desc: 명시한 Rust package만 포맷
+    cmds:
+      - python3 scripts/dev/rust_desktop.py fmt-package
+
+  rust:fmt:files:
+    desc: 명시한 Rust 소스 파일만 포맷
+    cmds:
+      - python3 scripts/dev/rust_desktop.py fmt-files
+
+  rust:lint:package:
+    desc: 명시한 Rust package만 lint
+    cmds:
+      - python3 scripts/dev/rust_desktop.py lint-package
+
+  rust:client:test:
+    desc: Rust 협업 클라이언트 테스트
+    cmds:
+      - python3 scripts/dev/rust_desktop.py client-test
+
+  rust:test:package:
+    desc: 명시한 Rust package·target만 테스트
+    cmds:
+      - python3 scripts/dev/rust_desktop.py test-package
+
+  test:db:
+    desc: Rust DB 드라이버 계약 테스트
+    cmds:
+      - python3 scripts/dev/rust_desktop.py db-test
+
+  default:
+    desc: 사용 가능한 명령 목록
+    cmds:
+      - task --list
+
+  doctor:
+    desc: 문서·Rust·Node 제품 빌드 도구 확인
+    cmds:
+      - python3 scripts/dev/manage.py doctor
+      - python3 scripts/dev/product.py doctor
+
+  deps:rust:
+    desc: 고정 Rust 의존성 다운로드 (네트워크)
+    cmds:
+      - python3 scripts/dev/product.py deps:rust
+
+  deps:web:
+    desc: lock 기반 웹 의존성 설치 (lock이 없으면 최초 npm install)
+    cmds:
+      - python3 scripts/dev/product.py deps:web
+
+  deps:web:add:
+    desc: 검토한 정확한 package 버전을 웹 workspace에 추가하고 lock 갱신
+    cmds:
+      - python3 scripts/dev/product.py deps:web:add
+
+  deps:
+    desc: Rust·웹 의존성 설치 (네트워크)
+    cmds:
+      - python3 scripts/dev/product.py deps
+
+  docs:check:
+    desc: 자체 문서의 UTF-8·로컬 링크·코드 펜스·JSON 검사 (네트워크 없음)
+    cmds:
+      - python3 scripts/dev/manage.py docs-check
+
+  docs:pen:fetch:
+    desc: Pen 공식 공개 문서 수집·메타데이터 기록 (네트워크, 원문은 로컬 분석 캐시)
+    cmds:
+      - python3 scripts/docs/pen_docs.py fetch
+
+  refs:status:
+    desc: 레퍼런스 checkout의 현재 상태와 고정 commit 비교
+    cmds:
+      - python3 scripts/dev/manage.py refs-status
+
+  refs:clone:
+    desc: lock commit으로 누락된 레퍼런스 복원 (네트워크 사용, 기존 checkout 변경 금지)
+    cmds:
+      - python3 scripts/dev/manage.py refs-clone
+
+  analysis:extract:
+    desc: Pen.app 텍스트를 새 .analysis/task-runs 경로로 추출 (앱 실행 없음)
+    cmds:
+      - python3 scripts/dev/manage.py analysis-extract
+
+  analysis:scope:
+    desc: rea-scope.json 해시를 검증하고 새 REA 입력 디렉터리 준비
+    cmds:
+      - python3 scripts/dev/manage.py analysis-scope
+
+  analysis:rea:
+    desc: 준비된 선별 모듈을 REA CLI로 정적 분석 (명시적 실행 전용)
+    cmds:
+      - python3 scripts/dev/manage.py analysis-rea
+
+  analysis:summary:
+    desc: 기존 REA Evidence에서 새 요약 생성 (원본 증거 보존)
+    cmds:
+      - python3 scripts/dev/manage.py analysis-summary
+
+  analysis:feature-source:
+    desc: Pen 추출본의 literal·UTF-8 byte 위치와 제한된 문맥 읽기 (대상 실행 없음)
+    cmds:
+      - python3 scripts/analysis/feature-source.py {{.CLI_ARGS}}
+
+  fmt:
+    desc: Rust·제공된 웹 포맷 검사
+    cmds:
+      - python3 scripts/dev/product.py fmt
+
+  fmt:fix:
+    desc: Rust·제공된 웹 formatter로 파일 포맷 적용
+    cmds:
+      - python3 scripts/dev/product.py format
+
+  fmt:web:files:
+    desc: 지정한 웹 소스만 포맷 (병행 작업자의 다른 파일 보존)
+    cmds:
+      - python3 scripts/dev/product.py web-format-files
+
+  fmt:client:files:
+    desc: 보존한 클라이언트의 지정 파일만 포맷
+    cmds:
+      - python3 scripts/dev/product.py client-format-files
+
+  fmt:rust:files:
+    desc: 지정한 Rust 파일만 포맷 (하위 module과 병행 작업 보존)
+    cmds:
+      - python3 scripts/dev/product.py rust-format-files
+
+  lint:
+    desc: Rust clippy·웹 TypeScript 검사
+    cmds:
+      - python3 scripts/dev/product.py lint
+
+  test:
+    desc: Rust workspace·웹 테스트 (협업 E2E 별도)
+    cmds:
+      - python3 scripts/dev/product.py test
+
+  test:rust:
+    desc: Rust 테스트만 실행 (추가 cargo test 인자 허용)
+    cmds:
+      - python3 scripts/dev/product.py rust-test
+
+  build:
+    desc: Rust workspace·웹 production 빌드
+    cmds:
+      - python3 scripts/dev/product.py build
+
+  build:release:
+    desc: Rust release·웹 production 빌드
+    cmds:
+      - python3 scripts/dev/product.py release
+
+  dev:
+    desc: Rust API와 Vite 개발 앱 동시 실행
+    cmds:
+      - python3 scripts/dev/product.py dev
+
+  server:
+    desc: 협업 API 실행 (기본 127.0.0.1:4780)
+    cmds:
+      - python3 scripts/dev/product.py server
+
+  web:
+    desc: Vite 개발 앱 실행 (별도 API 서버 필요)
+    cmds:
+      - python3 scripts/dev/product.py web
+
+  run:
+    desc: 빌드된 웹 앱과 협업 API 제공
+    cmds:
+      - python3 scripts/dev/product.py run
+
+  cli:
+    desc: 공통 문서 CLI 실행 (task cli -- --help)
+    cmds:
+      - python3 scripts/dev/product.py cli
+
+  backup:
+    desc: 정지된 서버의 문서·계정·권한·자산 백업
+    cmds:
+      - python3 scripts/dev/product.py backup
+
+  restore:
+    desc: 정지된 서버의 백업 복원
+    cmds:
+      - python3 scripts/dev/product.py restore
+
+  diagnose:
+    desc: 정지된 저장 owner의 DB/WAL·CRDT 손상 읽기 전용 진단 (원본 수정·자동복구 없음)
+    cmds:
+      - python3 scripts/dev/product.py diagnose
+
+  e2e:
+    desc: 자체 서버와 실제 협업 클라이언트 실행 검증
+    cmds:
+      - python3 scripts/dev/product.py e2e
+
+  test:web:e2e:
+    desc: Playwright의 실제 브라우저 UI 검증
+    cmds:
+      - python3 scripts/dev/product.py browser-test
+
+  build:web:
+    desc: 웹 앱만 타입 검사·production 빌드
+    cmds:
+      - python3 scripts/dev/product.py web-build
+
+  build:rust:
+    desc: 웹 dist를 변경하지 않는 Rust workspace 빌드
+    cmds:
+      - python3 scripts/dev/product.py rust-build
+
+  lint:web:
+    desc: 웹 앱만 TypeScript 검사
+    cmds:
+      - python3 scripts/dev/product.py web-lint
+
+  test:web:
+    desc: 웹 문서·입출력·디자인 단위 회귀 (실제 브라우저 별도)
+    cmds:
+      - python3 scripts/dev/product.py web-test
+
+  test:identity:
+    desc: 서버 계정·관리자·OIDC 경계의 네트워크 없는 회귀 테스트
+    cmds:
+      - cargo test -p wa-server identity::tests
+
+  test:server:
+    desc: 서버 회귀 테스트 (선택한 테스트 이름 전달 가능)
+    cmds:
+      - python3 scripts/dev/product.py server-test
+
+  desktop:package:
+    desc: 준비된 Rust release·웹 빌드를 현재 OS의 데스크톱 앱으로 패키징
+    cmds:
+      - node scripts/dev/desktop.mjs package
+
+  browser:host:
+    desc: 별도 opt-in sandbox Chromium 실행 host (private 환경 token 필요)
+    cmds:
+      - node apps/browser-host/main.mjs
+
+  test:browser-host:
+    desc: 브라우저 host 정책·실제 격리 세션·입력 공유 검증
+    cmds:
+      - node --test apps/browser-host/tests/*.test.mjs
+
+  native:host:
+    desc: 운영자가 선택한 Linux X11 창만 공유하는 별도 opt-in 실행 호스트
+    cmds:
+      - npm run start --workspace @workanything/native-host
+
+  native:register:
+    desc: 로컬 운영자가 exact X11 창을 명시 등록 (host 재시작 뒤 재등록 필요)
+    env:
+      WA_TASK_ARGS: '{{.CLI_ARGS}}'
+    cmds:
+      - python3 scripts/dev/product.py native-register
+
+  test:native-host:
+    desc: 외부 창 host의 등록·공유·입력 담당자 정책 검사
+    cmds:
+      - node --test apps/native-host/tests/*.test.cjs
+
+  deps:workspace-lock:
+    desc: npm workspace 목록의 lock만 동기화 (설치 스크립트 실행 없음)
+    cmds:
+      - npm install --package-lock-only --ignore-scripts --cache .cache/npm
+
+  desktop:run:
+    desc: 가장 최근에 패키징한 WorkAnything 앱 실행
+    cmds:
+      - node scripts/dev/desktop.mjs run
+
+  desktop:dev:
+    desc: 패키징 없이 Rust 증분 빌드·React 즉시 반영으로 Electron 개발 실행 (별도 개발 프로필)
+    cmds:
+      - node scripts/dev/desktop-dev.mjs
+
+  desktop:test:
+    desc: 데스크톱 endpoint·권한·프로세스 정책 검사
+    cmds:
+      - node scripts/dev/desktop.mjs test
+
+  libraries:fetch:
+    desc: 검토한 shadcn 고정 commit 소스·MIT 고지 수집 (네트워크, 실행 없음)
+    cmds:
+      - python3 scripts/libraries/shadcn.py fetch
+
+  libraries:build:
+    desc: 고정 소스에서 편집 가능한 shadcn 디자인 정의 생성
+    cmds:
+      - python3 scripts/libraries/shadcn.py build
+
+  libraries:native-icons:
+    desc: 고정 원본·고지를 보존하며 네이티브 아이콘 정적 데이터 재생성
+    cmds:
+      - python3 scripts/libraries/native_icons.py
+
+  libraries:native-pdf:
+    desc: 고정 PDF.js 페이지 엔진·폰트·라이선스를 Rust 콘텐츠 자원으로 보존
+    cmds:
+      - python3 scripts/libraries/native_pdf.py
+
+  media:setup:
+    desc: 선택 CPU 배경제거·벡터화 엔진과 고정 경량 모델 설치 (네트워크·기기 전용)
+    cmds:
+      - python3 scripts/dev/product.py media-setup
+
+  media:lock:
+    desc: 선택 CPU 미디어 엔진의 실제 버전·배포 해시 lock 생성
+    cmds:
+      - python3 scripts/dev/product.py media-lock
+
+  media:diagnose:
+    desc: 실제 CPU 배경 제거 결과와 알파 분포를 보존해 검사
+    cmds:
+      - python3 scripts/media/diagnose.py
+
+  deploy:check:
+    desc: Compose·TLS 예제의 설정 검사 (이미지·daemon·네트워크 실행 별도)
+    cmds:
+      - python3 scripts/dev/product.py deploy:check
+
+  deploy:build:
+    desc: Compose 제품 이미지 소스 빌드
+    cmds:
+      - python3 scripts/dev/product.py deploy:build
+
+  deploy:up:
+    desc: 자체 서버 Compose 실행
+    cmds:
+      - python3 scripts/dev/product.py deploy:up
+
+  deploy:tls:
+    desc: 운영자 도메인·ACME 설정으로 TLS reverse proxy와 실행
+    cmds:
+      - python3 scripts/dev/product.py deploy:tls
+
+  deploy:stop:
+    desc: 데이터 volume을 보존하고 자체 서버 정지
+    cmds:
+      - python3 scripts/dev/product.py deploy:stop
+
+  check:
+    desc: 포맷·lint·제품 테스트·빌드·문서 검사 (협업 E2E 별도)
+    cmds:
+      - task: fmt
+      - task: lint
+      - task: test
+      - task: desktop:test
+      - task: test:native-host
+      - task: build
+      - task: docs:check
+
+  agents:models:fetch:
+    desc: 선택적 실제 로컬 모델 검증용 고정 llama.cpp·소형 모델 두 개 받기 (약 1GiB, 네트워크)
+    cmds:
+      - python3 scripts/agents/local_models.py
+
+  agents:models:serve:
+    desc: 명시한 로컬 모델을 loopback에서 실행 (예시 -- coder --port 8089)
+    cmds:
+      - python3 scripts/agents/serve_local.py {{.CLI_ARGS}}
+
+  agents:package:build:
+    desc: 실행 자산·skill 원문에서 어댑터 예제 패키지 재생성
+    cmds:
+      - python3 scripts/agents/package_example.py
+
+  test:agents:
+    desc: 공통 문맥·개인 agent 계약의 네트워크 없는 단위 회귀
+    cmds:
+      - cargo test -p wa-core context::tests
+      - cargo test -p wa-cli --bin wa agent
+      - cargo test -p wa-server agents::tests
+
+  test:cli:
+    desc: 실제 CLI parser·HTTP·0600 저장·출력 계약 회귀
+    cmds:
+      - cargo test -p wa-cli
+
+  agents:vision:fetch:
+    desc: 선택적 실제 이미지 문맥 검증용 256M 모델·projector 받기 (약 279MB)
+    cmds:
+      - python3 scripts/agents/local_models.py --vision
+
+  browser:image:build:
+    desc: 격리 Chromium BrowserHost Linux 이미지 소스 빌드
+    cmds:
+      - node scripts/dev/browser-host.mjs build
+
+  browser:config:
+    desc: 선택 BrowserHost 배포 구성·고지 검사
+    cmds:
+      - node scripts/dev/browser-host.mjs check
+
+  browser:install:
+    desc: 고정 Playwright SDK의 로컬 Chromium 설치 (최초 네트워크)
+    cmds:
+      - node node_modules/playwright/cli.js install chromium
+
+  ci:record:
+    desc: 명시한 실제 테스트 명령의 종료 코드·소스·로그를 0600 파일로 기록 (자동 게시 없음)
+    cmds:
+      - python3 scripts/dev/product.py ci-record
+

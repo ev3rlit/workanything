@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Native Electron releases. Task owns sequencing; this file never creates/pushes tags."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STATE = ROOT / ".analysis/release/state.json"
+OUTPUT = ROOT / "dist/releases"
+TARGETS = {"darwin-arm64", "darwin-x64", "linux-x64", "win32-x64"}
+RUST = "1.88.0"
+
+
+def run(args, *, capture=False, env=None, cwd=ROOT):
+    command = [str(item) for item in args]
+    # Resolve npm.cmd on Windows without a shell command string.
+    command[0] = shutil.which(command[0]) or command[0]
+    result = subprocess.run(command, cwd=cwd, env=env, check=True,
+                            stdout=subprocess.PIPE if capture else None,
+                            text=True, encoding="utf-8")
+    return result.stdout.strip() if capture else None
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def version_from_tag(tag):
+    if not re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?", tag):
+        raise ValueError("태그는 v1.2.3 또는 v1.2.3-rc.1 형식이어야 합니다.")
+    if "-" in tag:
+        for part in tag.split("-", 1)[1].split("."):
+            if part.isdigit() and len(part) > 1 and part.startswith("0"):
+                raise ValueError("숫자 prerelease 식별자는 0으로 시작할 수 없습니다.")
+    return tag[1:]
+
+
+def identity():
+    tag = os.environ.get("WA_RELEASE_TAG") or os.environ.get("GITHUB_REF_NAME", "")
+    version = version_from_tag(tag)
+    commit = run(["git", "rev-parse", "HEAD"], capture=True)
+    if run(["git", "rev-parse", f"refs/tags/{tag}^{{commit}}"], capture=True) != commit:
+        raise ValueError("태그가 현재 HEAD 커밋을 가리키지 않습니다.")
+    expected = os.environ.get("GITHUB_SHA")
+    if expected:
+        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", expected):
+            raise ValueError("이벤트 SHA 형식이 올바르지 않습니다.")
+        # Annotated tags may identify a tag object; compare the peeled commits.
+        if run(["git", "rev-parse", "--verify", f"{expected}^{{commit}}"], capture=True) != commit:
+            raise ValueError("이벤트 커밋과 체크아웃 커밋이 다릅니다.")
+    if run(["git", "status", "--porcelain", "--untracked-files=normal"], capture=True):
+        raise ValueError("릴리즈는 변경·미추적 소스가 없는 커밋에서만 빌드합니다.")
+    return {"tag": tag, "version": version, "commit": commit}
+
+
+def native_target():
+    os_name = {"Darwin": "darwin", "Linux": "linux", "Windows": "win32"}[platform.system()]
+    arch = {"aarch64": "arm64", "arm64": "arm64", "amd64": "x64", "x86_64": "x64"}[platform.machine().lower()]
+    target = f"{os_name}-{arch}"
+    if target not in TARGETS:
+        raise ValueError(f"릴리즈 대상에 없는 호스트: {target}")
+    expected = os.environ.get("WA_RELEASE_TARGET")
+    if expected and expected != target:
+        raise ValueError(f"runner 아키텍처 불일치: {target} != {expected}")
+    return os_name, arch, target
+
+
+def setup():
+    run(["rustup", "toolchain", "install", RUST, "--profile", "minimal", "--component", "clippy,rustfmt"])
+    run(["npm", "ci"])
+    playwright = ["node", "node_modules/playwright/cli.js", "install"]
+    if platform.system() == "Linux":
+        playwright.append("--with-deps")
+    run([*playwright, "chromium"])
+
+
+def prepare():
+    if os.environ.get("CARGO_TARGET_DIR") or os.environ.get("CARGO_BUILD_TARGET"):
+        raise ValueError("릴리즈는 host target/release를 사용합니다. CARGO_TARGET_DIR/CARGO_BUILD_TARGET을 해제하세요.")
+    value = identity()
+    _, _, value["target"] = native_target()
+    if OUTPUT.exists() and any(OUTPUT.iterdir()):
+        raise ValueError("dist/releases가 비어 있지 않습니다. 이전 산출물을 별도 보관한 뒤 다시 실행하세요.")
+    write_json(STATE, value)
+    print(json.dumps(value))
+
+
+def archive_bundle(bundle, output, os_name):
+    if os_name == "win32":
+        with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED) as archive:
+            for file in sorted(bundle.rglob("*")):
+                if file.is_file():
+                    archive.write(file, file.relative_to(bundle.parent).as_posix())
+    else:
+        # Preserve macOS framework symlinks and Unix executable permissions.
+        with tarfile.open(output, "x:gz", dereference=False) as archive:
+            archive.add(bundle, arcname=bundle.name)
+
+
+def verify_bundle(manifest):
+    os_name, arch, _ = native_target()
+    if (manifest["platform"], manifest["arch"]) != (os_name, arch):
+        raise ValueError("현재 호스트에서 실행할 수 없는 패키지입니다.")
+    bundle = Path(manifest["appPath"])
+    resources = bundle / ("Contents/Resources" if os_name == "darwin" else "resources")
+    for name in ["wa-server", "wa"]:
+        filename = name + (".exe" if os_name == "win32" else "")
+        binary = resources / "bin" / filename
+        if digest(binary) != manifest["sources"][f"target/{manifest['rustProfile']}/{filename}"]:
+            raise ValueError("패키지 내 Rust 바이너리 hash 불일치")
+        run([binary, "--help"], capture=True)
+    for name, metadata in manifest["web"].items():
+        file = resources / "web" / name
+        if file.stat().st_size != metadata["bytes"] or digest(file) != metadata["sha256"]:
+            raise ValueError("패키지 내 웹 파일 hash 불일치")
+    print(f"OK: bundled Rust --help/hash, {len(manifest['web'])} web files ({os_name}/{arch})")
+    return bundle
+
+
+def verify_local_bundle():
+    value = os.environ.get("WA_DESKTOP_MANIFEST")
+    if not value:
+        raise ValueError("확인할 WA_DESKTOP_MANIFEST 절대 경로가 필요합니다.")
+    verify_bundle(read_json(Path(value)))
+
+
+def package():
+    state = read_json(STATE)
+    current = identity()
+    os_name, arch, target = native_target()
+    if state != {**current, "target": target}:
+        raise ValueError("빌드 시작 후 태그·커밋·플랫폼이 변경되었습니다.")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="workanything-release-") as temporary:
+        manifest_path = Path(temporary) / "desktop-build.json"
+        env = {**os.environ, "WA_DESKTOP_VERSION": state["version"],
+               "WA_DESKTOP_BINARY_PROFILE": "release", "WA_DESKTOP_MANIFEST": str(manifest_path)}
+        run(["node", "scripts/dev/desktop.mjs", "package"], env=env)
+        manifest = read_json(manifest_path)
+        if (manifest["version"], manifest["platform"], manifest["arch"], manifest["rustProfile"]) != (state["version"], os_name, arch, "release"):
+            raise ValueError("생성된 패키지의 버전·플랫폼·Rust profile이 다릅니다.")
+        bundle = verify_bundle(manifest)
+        if identity() != current:
+            raise ValueError("패키징 도중 소스가 변경되었습니다.")
+        basename = f"workanything-{state['version']}-{target}"
+        filename = basename + (".zip" if os_name == "win32" else ".tar.gz")
+        archive_bundle(bundle, OUTPUT / filename, os_name)
+        # Build provenance contains no machine-local absolute paths.
+        public_manifest = {key: value for key, value in manifest.items() if key not in {"appPath", "executable"}}
+        public_manifest.update(state)
+        public_manifest.update({"archive": filename, "sha256": digest(OUTPUT / filename),
+                                "bytes": (OUTPUT / filename).stat().st_size,
+                                "validation": ["production web manifest hashes", "bundled Rust hashes", "bundled wa-server/wa --help"],
+                                "limits": ["GUI/OS integration is not tested by this packaging job.",
+                                           "macOS uses ad-hoc signing; no Developer ID or notarization.",
+                                           "Windows is unsigned; archives are portable, not installers."]})
+        write_json(OUTPUT / f"{basename}.json", public_manifest)
+        print(f"Release artifact: {OUTPUT / filename}")
+
+
+def validate_artifacts(directory, expected):
+    manifests = sorted(directory.glob("workanything-*.json"))
+    seen, files = set(), []
+    for path in manifests:
+        value = read_json(path)
+        target = value.get("target")
+        if target not in TARGETS or target in seen:
+            raise ValueError("릴리즈 플랫폼이 중복되었거나 지원 대상이 아닙니다.")
+        if any(value.get(key) != item for key, item in expected.items()):
+            raise ValueError("서로 다른 태그·커밋의 산출물이 섞였습니다.")
+        suffix = ".zip" if target == "win32-x64" else ".tar.gz"
+        filename = f"workanything-{expected['version']}-{target}{suffix}"
+        if value.get("archive") != filename or path.name != filename.removesuffix(suffix) + ".json":
+            raise ValueError("예상하지 않은 산출물 이름입니다.")
+        archive = directory / filename
+        if archive.is_symlink() or not archive.is_file() or archive.stat().st_size != value.get("bytes") or digest(archive) != value.get("sha256"):
+            raise ValueError(f"산출물 크기·SHA256 불일치: {filename}")
+        seen.add(target)
+        files.extend([archive, path])
+    if seen != TARGETS:
+        raise ValueError(f"모든 플랫폼이 완료되어야 합니다. 누락: {sorted(TARGETS - seen)}")
+    unexpected = set(directory.iterdir()) - set(files) - {directory / "SHA256SUMS", directory / "RELEASE_NOTES.md"}
+    if unexpected:
+        raise ValueError("릴리즈 디렉터리에 예상하지 않은 파일이 있습니다.")
+    return sorted(files)
+
+
+def collect():
+    expected = identity()
+    files = validate_artifacts(OUTPUT, expected)
+    checksums = OUTPUT / "SHA256SUMS"
+    checksums.write_text("".join(f"{digest(file)}  {file.name}\n" for file in files), encoding="utf-8")
+    (OUTPUT / "RELEASE_NOTES.md").write_text(
+        f"WorkAnything {expected['tag']}\n\n소스 커밋: `{expected['commit']}`\n\n"
+        "macOS Apple Silicon/Intel, Linux x64, Windows x64용 Electron 앱입니다.\n"
+        "macOS/Linux는 tar.gz, Windows는 zip을 풀어 실행하세요. SHA256SUMS로 다운로드를 확인할 수 있습니다.\n\n"
+        "macOS는 ad-hoc 서명이며 Developer ID 공증을 하지 않았습니다. Windows는 서명하지 않았습니다. "
+        "OS의 신뢰 확인이 필요할 수 있습니다. Windows 실기·전체 GUI 검증은 이 빌드에 포함되지 않습니다.\n",
+        encoding="utf-8")
+    print(f"OK: {len(TARGETS)} platforms, {len(files)} files, SHA256SUMS")
+    return expected, [*files, checksums]
+
+
+def publish():
+    expected, files = collect()
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        raise ValueError("GITHUB_REPOSITORY=owner/repo가 필요합니다.")
+    # The commits API peels annotated tags and uses GH_TOKEN for private repositories.
+    remote_commit = run(["gh", "api", f"repos/{repository}/commits/{expected['tag']}", "--jq", ".sha"], capture=True)
+    if remote_commit != expected["commit"]:
+        raise ValueError("원격 태그가 빌드한 커밋과 다릅니다.")
+    # gh creates a draft, uploads all assets, then publishes; failures do not expose a partial release.
+    # No --clobber, tag push, existing-release edit or replacement is performed.
+    args = ["gh", "release", "create", expected["tag"], *files, "--repo", repository,
+            "--verify-tag", "--title", f"WorkAnything {expected['tag']}", "--notes-file", OUTPUT / "RELEASE_NOTES.md"]
+    if "-" in expected["version"]:
+        args.extend(["--prerelease", "--latest=false"])
+    run(args)
+
+
+if __name__ == "__main__":
+    actions = {"setup": setup, "prepare": prepare, "package": package, "collect": collect, "publish": publish, "verify-bundle": verify_local_bundle}
+    try:
+        actions[sys.argv[1]]()
+    except (ValueError, KeyError, IndexError, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(f"Release failed: {error}")
