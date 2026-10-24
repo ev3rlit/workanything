@@ -1,0 +1,64 @@
+.git-patch-review > p {
+  overflow-wrap: anywhere;
+}
+.git-patch-review details > summary {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.git-patch-review .diff-hunk {
+  color: var(--muted);
+  background: #f0f3f8;
+  padding: 6px;
+  white-space: pre-wrap;
+  font-size: 11px;
+}
+.diff-change,
+.diff-context {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+  line-height: 1.6;
+  font-size: 12px;
+}
+.diff-change span,
+.diff-context span {
+  min-width: 30px;
+  color: var(--muted);
+}
+.diff-change code,
+.diff-context code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff-add {
+  background: #e5f4e9;
+  color: #174c2b;
+}
+.diff-del {
+  background: #ffebe9;
+  color: #7c241e;
+}
+.diff-change[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.json-change-review ol {
+  padding-left: 20px;
+}
+.json-change-review pre {
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (forced-colors: active) {
+  .diff-change {
+    border: 1px solid ButtonText;
+  }
+  .diff-change[aria-pressed="true"] {
+    outline-color: Highlight;
+  }
+}

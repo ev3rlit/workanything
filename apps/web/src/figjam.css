@@ -1,0 +1,62 @@
+.canvas-surface.pen-tool,
+.canvas-surface.pen-tool .canvas-object {
+  cursor: crosshair;
+}
+.canvas-surface.pen-tool .canvas-object .object-body,
+.canvas-surface.pen-tool .resize-handle,
+.canvas-surface.pen-tool .connector {
+  pointer-events: none;
+}
+.freehand-draft {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 100000;
+}
+.freehand-draft polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pen-options {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.pen-options input[type="color"] {
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid #d5dce6;
+  border-radius: 5px;
+}
+.pen-options input[type="number"] {
+  width: 48px;
+  padding: 4px;
+}
+.ink-limit {
+  position: absolute;
+  bottom: 60px;
+  left: 24px;
+  background: #fff7db;
+  padding: 8px 12px;
+  max-width: 340px;
+  font-size: 12px;
+  z-index: 20;
+}
+.connector-label {
+  font: 13px sans-serif;
+  text-anchor: middle;
+  fill: #3c4656;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: all;
+}
+.object-shape .collaborative-text {
+  height: 100%;
+}

@@ -1,0 +1,177 @@
+.identity-login,
+.identity-login label {
+  display: grid;
+  gap: 10px;
+}
+.identity-login > button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.identity-login p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.identity-login [role="alert"] {
+  color: var(--error);
+}
+.identity-panel {
+  padding: 22px;
+  display: grid;
+  gap: 20px;
+}
+dialog:has(> .identity-panel) > .dialog-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+.identity-panel section {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.identity-panel h3 {
+  font-size: 14px;
+}
+.identity-panel p {
+  color: var(--muted);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.identity-panel .identity-profile {
+  color: var(--text);
+  font-weight: 600;
+}
+.identity-panel [role="alert"] {
+  color: var(--error);
+}
+.identity-panel form,
+.identity-panel label {
+  display: grid;
+  gap: 8px;
+}
+.identity-panel form {
+  gap: 12px;
+}
+.identity-panel label {
+  font-size: 12px;
+}
+.identity-panel .identity-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.identity-panel input[type="checkbox"] {
+  flex-shrink: 0;
+  margin: 0;
+}
+.identity-panel button {
+  border: 1px solid var(--line);
+  justify-self: start;
+}
+.identity-panel form > button {
+  color: var(--surface);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.identity-users {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.identity-users table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.identity-users th,
+.identity-users td {
+  padding: 10px 8px;
+  text-align: left;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--line);
+}
+.identity-users th {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.identity-users td:first-child {
+  overflow-wrap: anywhere;
+}
+.identity-users td:not(:first-child),
+.identity-users th:not(:first-child) {
+  text-align: center;
+}
+.identity-users tr:last-child td {
+  border-bottom: 0;
+}
+.identity-users small,
+.identity-panel label > small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+.identity-invites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.identity-invites li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.identity-issued-token {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--canvas);
+}
+.identity-token-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.identity-token-list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.identity-token-list li > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.identity-token-list small {
+  color: var(--muted);
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .identity-panel {
+    padding: 16px;
+  }
+  .identity-users th,
+  .identity-users td {
+    padding: 8px 6px;
+  }
+}

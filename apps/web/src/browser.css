@@ -1,0 +1,156 @@
+.browser-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: #e8ecf2;
+  font-size: 11px;
+  color: #40516b;
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  background: #fff;
+  border-bottom: 1px solid #dbe0e8;
+  min-height: 33px;
+  flex-shrink: 0;
+}
+.browser-bar > span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.browser-bar button {
+  font: inherit;
+  border: 1px solid #ccd6e6;
+  border-radius: 4px;
+  background: #fff;
+  color: #40516b;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.browser-bar button[aria-pressed="true"] {
+  background: #eaf0fc;
+  border-color: #2559d6;
+  color: #2559d6;
+}
+.browser-bar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.browser-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #e8ecf2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.browser-stage > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.browser-stage.interact {
+  cursor: default;
+}
+.browser-stage.pick {
+  cursor: crosshair;
+  outline: 2px solid #2559d6;
+  outline-offset: -2px;
+}
+.browser-keyboard {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  opacity: 0;
+  overflow: hidden;
+  resize: none;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.browser-state {
+  font-size: 10px;
+  padding: 3px 7px;
+  background: #fff;
+  flex-shrink: 0;
+  color: #657184;
+}
+.browser-error,
+.browser-panel p[role="alert"] {
+  padding: 8px;
+  background: #fff0f3;
+  color: #a82b3d;
+  font-size: 11px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.browser-panel .browser-source {
+  padding: 9px;
+  border: 1px solid #dbe0e8;
+  border-radius: 5px;
+  font-size: 11px;
+  margin: 12px 0;
+}
+.browser-source p {
+  margin: 5px 0;
+  color: #657184;
+}
+.browser-source code,
+.browser-panel details code {
+  font:
+    10px/1.5 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.browser-consent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin: 15px 0 6px;
+}
+.browser-panel > button {
+  margin: 6px 0;
+}
+.browser-panel .button-row {
+  margin: 8px 0;
+}
+.browser-panel details {
+  font-size: 11px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.browser-pick-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.browser-pick-overlay rect {
+  fill: rgb(37 89 214 / 12%);
+  stroke: #2559d6;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+label.browser-consent {
+  display: flex;
+  align-items: flex-start;
+}
+label.browser-consent > input {
+  width: auto;
+  flex: 0 0 auto;
+  margin-top: 2px;
+}

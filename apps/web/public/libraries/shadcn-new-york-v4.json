@@ -1,0 +1,1070 @@
+{
+  "format": "workanything.library.v1",
+  "title": "shadcn-ui",
+  "revision": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+  "objects": [
+    {
+      "id": "shadcn.token.background",
+      "kind": "variable",
+      "title": "background",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 0,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "background",
+          "type": "color",
+          "value": "oklch(1 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.145 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--background"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.foreground",
+      "kind": "variable",
+      "title": "foreground",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 1,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "foreground",
+          "type": "color",
+          "value": "oklch(0% 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.985 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--foreground"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.primary",
+      "kind": "variable",
+      "title": "primary",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 2,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "primary",
+          "type": "color",
+          "value": "oklch(0% 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.922 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--primary"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.primary-foreground",
+      "kind": "variable",
+      "title": "primary-foreground",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 3,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "primary-foreground",
+          "type": "color",
+          "value": "oklch(0.985 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.205 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--primary-foreground"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.secondary",
+      "kind": "variable",
+      "title": "secondary",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 4,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "secondary",
+          "type": "color",
+          "value": "oklch(0.97 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.269 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--secondary"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.secondary-foreground",
+      "kind": "variable",
+      "title": "secondary-foreground",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 5,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "secondary-foreground",
+          "type": "color",
+          "value": "oklch(0.205 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.985 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--secondary-foreground"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.card",
+      "kind": "variable",
+      "title": "card",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 6,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "card",
+          "type": "color",
+          "value": "oklch(1 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.205 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--card"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.card-foreground",
+      "kind": "variable",
+      "title": "card-foreground",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 7,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "card-foreground",
+          "type": "color",
+          "value": "oklch(0% 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.985 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--card-foreground"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.muted-foreground",
+      "kind": "variable",
+      "title": "muted-foreground",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 8,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "muted-foreground",
+          "type": "color",
+          "value": "oklch(0.556 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.708 0 0)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--muted-foreground"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.destructive",
+      "kind": "variable",
+      "title": "destructive",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 9,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "destructive",
+          "type": "color",
+          "value": "oklch(0.577 0.245 27.325)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(0.704 0.191 22.216)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--destructive"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.border",
+      "kind": "variable",
+      "title": "border",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 10,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "border",
+          "type": "color",
+          "value": "oklch(0.922 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(1 0 0 / 10%)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--border"
+        }
+      }
+    },
+    {
+      "id": "shadcn.token.input",
+      "kind": "variable",
+      "title": "input",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 11,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "variable": {
+          "name": "input",
+          "type": "color",
+          "value": "oklch(0.922 0 0)",
+          "values": {
+            "dark": {
+              "id": "dark",
+              "order": 0,
+              "when": {
+                "mode": "dark"
+              },
+              "value": "oklch(1 0 0 / 15%)"
+            }
+          }
+        },
+        "cssToken": {
+          "name": "--input"
+        }
+      }
+    },
+    {
+      "id": "shadcn.theme",
+      "kind": "theme",
+      "title": "light / dark",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 80,
+      "z": 12,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "theme": {
+          "axes": {
+            "mode": [
+              "light",
+              "dark"
+            ]
+          },
+          "selected": {
+            "mode": "light"
+          }
+        }
+      }
+    },
+    {
+      "id": "shadcn.button.default",
+      "kind": "component",
+      "title": "Button / default",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 36,
+      "z": 13,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 6,
+          "bindings": {
+            "color": "shadcn.token.primary"
+          },
+          "layout": {
+            "direction": "horizontal",
+            "gap": 8,
+            "padding": [
+              8,
+              16,
+              8,
+              16
+            ],
+            "align": "center",
+            "justify": "center"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Button / default"
+        }
+      }
+    },
+    {
+      "id": "shadcn.button.default.label",
+      "kind": "text",
+      "title": "Button",
+      "text": "Button",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 20,
+      "z": 14,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 14,
+            "weight": 500,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.primary-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.button.default"
+    },
+    {
+      "id": "shadcn.button.secondary",
+      "kind": "component",
+      "title": "Button / secondary",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 36,
+      "z": 15,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 6,
+          "bindings": {
+            "color": "shadcn.token.secondary"
+          },
+          "layout": {
+            "direction": "horizontal",
+            "gap": 8,
+            "padding": [
+              8,
+              16,
+              8,
+              16
+            ],
+            "align": "center",
+            "justify": "center"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Button / secondary"
+        }
+      }
+    },
+    {
+      "id": "shadcn.button.secondary.label",
+      "kind": "text",
+      "title": "Button",
+      "text": "Button",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 20,
+      "z": 16,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 14,
+            "weight": 500,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.secondary-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.button.secondary"
+    },
+    {
+      "id": "shadcn.button.outline",
+      "kind": "component",
+      "title": "Button / outline",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 36,
+      "z": 17,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 6,
+          "bindings": {
+            "color": "shadcn.token.background",
+            "design.stroke.color": "shadcn.token.border"
+          },
+          "layout": {
+            "direction": "horizontal",
+            "gap": 8,
+            "padding": [
+              8,
+              16,
+              8,
+              16
+            ],
+            "align": "center",
+            "justify": "center"
+          },
+          "stroke": {
+            "color": "oklch(0.922 0 0)",
+            "width": 1,
+            "align": "inside"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Button / outline"
+        }
+      }
+    },
+    {
+      "id": "shadcn.button.outline.label",
+      "kind": "text",
+      "title": "Button",
+      "text": "Button",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 20,
+      "z": 18,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 14,
+            "weight": 500,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.button.outline"
+    },
+    {
+      "id": "shadcn.button.destructive",
+      "kind": "component",
+      "title": "Button / destructive",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 36,
+      "z": 19,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 6,
+          "bindings": {
+            "color": "shadcn.token.destructive"
+          },
+          "layout": {
+            "direction": "horizontal",
+            "gap": 8,
+            "padding": [
+              8,
+              16,
+              8,
+              16
+            ],
+            "align": "center",
+            "justify": "center"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Button / destructive"
+        }
+      }
+    },
+    {
+      "id": "shadcn.button.destructive.label",
+      "kind": "text",
+      "title": "Button",
+      "text": "Button",
+      "x": 0,
+      "y": 0,
+      "width": 68,
+      "height": 20,
+      "z": 20,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 14,
+            "weight": 500,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.primary-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.button.destructive"
+    },
+    {
+      "id": "shadcn.badge.default",
+      "kind": "component",
+      "title": "Badge / default",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 72,
+      "height": 24,
+      "z": 21,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 999,
+          "bindings": {
+            "color": "shadcn.token.primary"
+          },
+          "layout": {
+            "direction": "horizontal",
+            "gap": 4,
+            "padding": [
+              2,
+              8,
+              2,
+              8
+            ],
+            "align": "center",
+            "justify": "center"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Badge / default"
+        }
+      }
+    },
+    {
+      "id": "shadcn.badge.default.label",
+      "kind": "text",
+      "title": "Badge",
+      "text": "Badge",
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 18,
+      "z": 22,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 12,
+            "weight": 500,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.primary-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.badge.default"
+    },
+    {
+      "id": "shadcn.badge.secondary",
+      "kind": "component",
+      "title": "Badge / secondary",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 72,
+      "height": 24,
+      "z": 23,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 999,
+          "bindings": {
+            "color": "shadcn.token.secondary"
+          },
+          "layout": {
+            "direction": "horizontal",
+            "gap": 4,
+            "padding": [
+              2,
+              8,
+              2,
+              8
+            ],
+            "align": "center",
+            "justify": "center"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Badge / secondary"
+        }
+      }
+    },
+    {
+      "id": "shadcn.badge.secondary.label",
+      "kind": "text",
+      "title": "Badge",
+      "text": "Badge",
+      "x": 0,
+      "y": 0,
+      "width": 56,
+      "height": 18,
+      "z": 24,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 12,
+            "weight": 500,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.secondary-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.badge.secondary"
+    },
+    {
+      "id": "shadcn.input",
+      "kind": "component",
+      "title": "Input / default",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 260,
+      "height": 36,
+      "z": 25,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 6,
+          "bindings": {
+            "color": "shadcn.token.background",
+            "design.stroke.color": "shadcn.token.input"
+          },
+          "layout": {
+            "direction": "none"
+          },
+          "stroke": {
+            "color": "oklch(0.922 0 0)",
+            "width": 1,
+            "align": "inside"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Input / default"
+        }
+      }
+    },
+    {
+      "id": "shadcn.input.placeholder",
+      "kind": "text",
+      "title": "Email",
+      "text": "Email",
+      "x": 12,
+      "y": 8,
+      "width": 232,
+      "height": 20,
+      "z": 26,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 14,
+            "weight": 400,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.muted-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.input"
+    },
+    {
+      "id": "shadcn.card",
+      "kind": "component",
+      "title": "Card / default",
+      "text": "",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 260,
+      "z": 27,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "component": {},
+        "design": {
+          "radius": 12,
+          "bindings": {
+            "color": "shadcn.token.card",
+            "design.stroke.color": "shadcn.token.border"
+          },
+          "layout": {
+            "direction": "none"
+          },
+          "stroke": {
+            "color": "oklch(0.922 0 0)",
+            "width": 1,
+            "align": "inside"
+          }
+        },
+        "sourceRef": {
+          "provider": "shadcn/ui",
+          "commit": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+          "component": "Card / default"
+        }
+      }
+    },
+    {
+      "id": "shadcn.card.title",
+      "kind": "text",
+      "title": "Card title",
+      "text": "Card title",
+      "x": 24,
+      "y": 24,
+      "width": 272,
+      "height": 24,
+      "z": 28,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 18,
+            "weight": 600,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.card-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.card"
+    },
+    {
+      "id": "shadcn.card.description",
+      "kind": "text",
+      "title": "Card description",
+      "text": "Card description",
+      "x": 24,
+      "y": 56,
+      "width": 272,
+      "height": 40,
+      "z": 29,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 14,
+            "weight": 400,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.muted-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.card"
+    },
+    {
+      "id": "shadcn.card.content",
+      "kind": "text",
+      "title": "Your content",
+      "text": "Your content",
+      "x": 24,
+      "y": 112,
+      "width": 272,
+      "height": 64,
+      "z": 30,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "design": {
+          "typography": {
+            "family": "sans-serif",
+            "size": 14,
+            "weight": 400,
+            "lineHeight": 1.4
+          },
+          "bindings": {
+            "design.foreground": "shadcn.token.card-foreground"
+          }
+        }
+      },
+      "parentId": "shadcn.card"
+    },
+    {
+      "id": "shadcn.card.action",
+      "kind": "instance",
+      "title": "Card action",
+      "text": "",
+      "x": 24,
+      "y": 200,
+      "width": 100,
+      "height": 36,
+      "z": 31,
+      "color": "transparent",
+      "contentVersion": 1,
+      "data": {
+        "instance": {
+          "sourceId": "shadcn.button.default"
+        }
+      },
+      "parentId": "shadcn.card"
+    }
+  ],
+  "provenance": {
+    "name": "shadcn/ui new-york-v4",
+    "url": "https://github.com/shadcn-ui/ui/tree/ba1503c64472b82256d9de95e2e62c5901a38e8b",
+    "version": "ba1503c64472b82256d9de95e2e62c5901a38e8b",
+    "license": "MIT",
+    "notice": "MIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "sourceFiles": {
+      "LICENSE.md": {
+        "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+        "bytes": 1063,
+        "url": "https://raw.githubusercontent.com/shadcn-ui/ui/ba1503c64472b82256d9de95e2e62c5901a38e8b/LICENSE.md"
+      },
+      "apps/v4/app/globals.css": {
+        "sha256": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
+        "bytes": 13830,
+        "url": "https://raw.githubusercontent.com/shadcn-ui/ui/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/app/globals.css"
+      },
+      "apps/v4/registry/new-york-v4/ui/button.tsx": {
+        "sha256": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+        "bytes": 2382,
+        "url": "https://raw.githubusercontent.com/shadcn-ui/ui/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/button.tsx"
+      },
+      "apps/v4/registry/new-york-v4/ui/badge.tsx": {
+        "sha256": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+        "bytes": 1766,
+        "url": "https://raw.githubusercontent.com/shadcn-ui/ui/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/badge.tsx"
+      },
+      "apps/v4/registry/new-york-v4/ui/card.tsx": {
+        "sha256": "ef8305b12c3112dab42a4708b41b1ebcc042fa5ab4c20f039da8d45b09ed5059",
+        "bytes": 1977,
+        "url": "https://raw.githubusercontent.com/shadcn-ui/ui/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/card.tsx"
+      },
+      "apps/v4/registry/new-york-v4/ui/input.tsx": {
+        "sha256": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+        "bytes": 952,
+        "url": "https://raw.githubusercontent.com/shadcn-ui/ui/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/input.tsx"
+      }
+    },
+    "conversion": "Editable design definitions derived from the pinned component classes and official light/dark tokens. Nominal sample content boxes; no React event handlers, focus/hover/disabled interactions, responsive breakpoints, asChild, or icon asset redistribution. Original source and MIT notice accompany the package."
+  }
+}

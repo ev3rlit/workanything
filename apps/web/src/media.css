@@ -1,0 +1,71 @@
+.media-panel {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.media-panel p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted, #69717c);
+  margin: 0;
+}
+.media-panel label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.media-panel code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.media-panel select,
+.media-panel textarea {
+  width: 100%;
+  min-width: 0;
+}
+.media-panel textarea {
+  min-height: 80px;
+}
+.media-jobs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 5px;
+  max-height: 180px;
+  overflow: auto;
+}
+.media-jobs button {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+.media-jobs button[aria-pressed="true"] {
+  outline: 2px solid var(--accent, #5270de);
+  outline-offset: -2px;
+}
+.media-preview {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border, #dce1e8);
+  border-radius: 8px;
+}
+.media-preview img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0/16px 16px;
+}
+.media-panel .media-consent {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.6;
+}
+.media-consent input {
+  flex: none;
+  margin-top: 4px;
+}

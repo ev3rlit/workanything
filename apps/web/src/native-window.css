@@ -1,0 +1,91 @@
+.native-window-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: #e8ecf2;
+  color: #40516b;
+  font-size: 11px;
+}
+.native-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  background: #fff;
+  border-bottom: 1px solid #dbe0e8;
+  flex-shrink: 0;
+}
+.native-window-bar > span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.native-window-bar button {
+  font: inherit;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+.native-window-bar button[aria-pressed="true"] {
+  background: #eaf0fc;
+  border-color: #2559d6;
+  color: #2559d6;
+}
+.native-window-bar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.native-window-stage {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.native-window-stage > canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.native-window-stage > p {
+  padding: 16px;
+  line-height: 1.6;
+}
+.native-window-stage.interact {
+  outline: 2px solid #2559d6;
+  outline-offset: -2px;
+  cursor: default;
+}
+.native-window-state {
+  padding: 4px 7px;
+  background: #fff;
+  flex-shrink: 0;
+}
+.native-window-error,
+.native-window-panel p[role="alert"] {
+  padding: 8px;
+  margin: 0;
+  background: #fff0f3;
+  color: #a82b3d;
+  overflow-wrap: anywhere;
+}
+.native-window-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0;
+  font-size: 12px;
+}
+.native-window-consent input {
+  width: auto;
+  margin-top: 2px;
+}
+.native-window-panel > button {
+  margin: 6px 0;
+}
