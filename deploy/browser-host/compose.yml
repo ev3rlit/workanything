@@ -1,0 +1,29 @@
+# Explicit opt-in override; no browser host port is published.
+# docker compose -f deploy/compose.yml -f deploy/browser-host/compose.yml ...
+services:
+  workanything:
+    environment:
+      WA_BROWSER_HOST_URL: http://browser-host:4788
+      WA_BROWSER_HOST_TOKEN: ${WA_BROWSER_HOST_TOKEN:?set a private random token of at least 32 bytes}
+    command: ["--bind", "0.0.0.0:4780", "--data-dir", "/data", "--web-dir", "/app/web", "--workspace-root", "/workspace"]
+    volumes:
+      - ${WA_BROWSER_WORKSPACE:?set an operator-owned workspace directory}:/workspace:ro
+  browser-host:
+    image: ${WA_BROWSER_IMAGE:-workanything-browser:0.1.0}
+    build:
+      context: ..
+      dockerfile: deploy/browser-host/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      WA_BROWSER_HOST_TOKEN: ${WA_BROWSER_HOST_TOKEN:?set a private random token of at least 32 bytes}
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    shm_size: 1gb
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=${WA_BROWSER_SECCOMP_PROFILE:?set the absolute path to deploy/browser-host/seccomp.workanything.json}
+    cap_drop:
+      - ALL
+    stop_grace_period: 10s

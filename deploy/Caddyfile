@@ -1,0 +1,11 @@
+{
+    email {$WA_ACME_EMAIL}
+}
+
+{$WA_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy workanything:4780 {
+        # The reverse proxy upgrades collaborative WebSocket connections.
+        stream_timeout 24h
+    }
+}
