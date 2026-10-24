@@ -466,6 +466,11 @@ tasks:
     cmds:
       - python3 scripts/libraries/shadcn.py build
 
+  libraries:progressive:licenses:
+    desc: 설치·고정된 Progressive UI renderer 의존성의 라이선스·고지 보존
+    cmds:
+      - node scripts/libraries/progressive-licenses.mjs
+
   libraries:native-icons:
     desc: 고정 원본·고지를 보존하며 네이티브 아이콘 정적 데이터 재생성
     cmds:
