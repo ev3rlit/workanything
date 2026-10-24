@@ -833,10 +833,16 @@ export default function CanvasView({
   ]);
 
   useEffect(() => {
-    session.presence({ selection: selected });
+    session.presence(
+      active
+        ? { selection: selected }
+        : { selection: [], editing: null, cursor: null },
+      !active,
+    );
+    if (!active) session.awareness.setLocalStateField("selection", null);
     if (selected.some((id) => !session.objects.has(id)))
       setSelected(selected.filter((id) => session.objects.has(id)));
-  }, [selected, state.objects, session, setSelected]);
+  }, [active, selected, state.objects, session, setSelected]);
   useEffect(() => {
     const node = surface.current;
     if (!node) return;
@@ -966,7 +972,7 @@ export default function CanvasView({
   const pointerMove = (event: ReactPointerEvent) => {
     const point = getPoint(event.clientX, event.clientY),
       position = world(point);
-    session.presence({ cursor: position, selection: selected });
+    if (active) session.presence({ cursor: position, selection: selected });
     if (ink.current) {
       if (event.pointerId !== ink.current.pointerId) return;
       const samples = event.nativeEvent.getCoalescedEvents?.() ?? [];
@@ -994,24 +1000,25 @@ export default function CanvasView({
         });
       return;
     }
-    const active = gesture.current;
-    if (!active) return;
+    const dragGesture = gesture.current;
+    if (!dragGesture) return;
     if (
-      active.type === "move" &&
-      Math.hypot(point.x - active.start.x, point.y - active.start.y) > 3 &&
+      dragGesture.type === "move" &&
+      Math.hypot(point.x - dragGesture.start.x, point.y - dragGesture.start.y) >
+        3 &&
       !surface.current?.hasPointerCapture(event.pointerId)
     )
       surface.current?.setPointerCapture(event.pointerId);
-    const dx = (point.x - active.start.x) / active.camera.zoom,
-      dy = (point.y - active.start.y) / active.camera.zoom;
-    if (active.type === "pan")
+    const dx = (point.x - dragGesture.start.x) / dragGesture.camera.zoom,
+      dy = (point.y - dragGesture.start.y) / dragGesture.camera.zoom;
+    if (dragGesture.type === "pan")
       setCamera({
-        ...active.camera,
-        x: active.camera.x + point.x - active.start.x,
-        y: active.camera.y + point.y - active.start.y,
+        ...dragGesture.camera,
+        x: dragGesture.camera.x + point.x - dragGesture.start.x,
+        y: dragGesture.camera.y + point.y - dragGesture.start.y,
       });
-    else if (active.type === "move") {
-      const base = active.values[0];
+    else if (dragGesture.type === "move") {
+      const base = dragGesture.values[0];
       const adjustX =
         snap && !event.altKey && base
           ? Math.round((base.x + dx) / 8) * 8 - base.x
@@ -1022,14 +1029,14 @@ export default function CanvasView({
           : dy;
       setDrafts(
         Object.fromEntries(
-          active.values.map((o) => [
+          dragGesture.values.map((o) => [
             o.id,
             { x: Math.round(o.x + adjustX), y: Math.round(o.y + adjustY) },
           ]),
         ),
       );
-    } else if (active.type === "resize") {
-      const object = active.values[0];
+    } else if (dragGesture.type === "resize") {
+      const object = dragGesture.values[0];
       let width = Math.max(48, object.width + dx),
         height = Math.max(40, object.height + dy);
       if (event.shiftKey) height = width / (object.width / object.height);
@@ -1038,8 +1045,12 @@ export default function CanvasView({
       });
     } else {
       const start = {
-        x: (active.start.x - active.camera.x) / active.camera.zoom,
-        y: (active.start.y - active.camera.y) / active.camera.zoom,
+        x:
+          (dragGesture.start.x - dragGesture.camera.x) /
+          dragGesture.camera.zoom,
+        y:
+          (dragGesture.start.y - dragGesture.camera.y) /
+          dragGesture.camera.zoom,
       };
       const rect = {
         x: Math.min(start.x, position.x),
@@ -1050,7 +1061,7 @@ export default function CanvasView({
       setMarquee(rect);
       setSelected([
         ...new Set([
-          ...active.baseSelection,
+          ...dragGesture.baseSelection,
           ...state.objects
             .filter(
               (o) =>
