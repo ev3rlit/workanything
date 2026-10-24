@@ -95,7 +95,19 @@ resolution 설명에는 자료 차이가 있다. public effect schema 196행은 
 
 공유 source/uniform 계약과 장치별 animation clock·mouse·GPU cache를 분리해야 한다. shader URL을 특정 장치의 임의 절대 경로로 공유하지 않고 셀프호스팅 자산 ID와 버전으로 해석할 필요가 있다. desktop·CLI·agent가 같은 validation·권한을 사용하고 export의 time/mouse 정책도 명시해야 한다. 이들은 별도 구현 제안이다.
 
-## WorkAnything 구현 계약 — 2026-10-21
+## 현재 React 구현 — 2026-10-24
+
+사용자 결정에 따라 Shader 사용량을 앱의 고정 숫자로 차단하지 않는다. 동시 오브젝트 8개, 전체 초당 GPU 작업 8회, 대기열 32개, 1024² 렌더 크기, 3초 Worker deadline, 채우기 8개·정적 출력 64개, 콘텐츠 효과 체인 4개 제한을 제거했다. 콘텐츠 캡처의 512 DOM 요소·첨부 폰트 개수/크기 제한과 8초 deadline도 제거했다. 원본 길이·문장 수·uniform 개수와 반복문·배열·전처리·보조 함수의 별도 거부 정책을 제거하고 실제 GLSL 컴파일 결과를 사용한다. `mainImage` 진입점, 자동 선언 uniform과 충돌하지 않는 입력 이름, 유한한 크기·숫자, 문서 첨부의 인증·권한 계약은 유지한다.
+
+Shader 원본 오브젝트는 Worker의 `ImageBitmap`을 canvas에 직접 그린다. 이 경로의 매 프레임 PNG 인코딩·CSS 배경 이미지 교체·React 상태 갱신을 제거했다. Shader 원본과 콘텐츠 효과는 `requestAnimationFrame`으로 갱신하며 공유 Worker는 임의 간격 없이 대기 작업을 순서대로 실행한다. 고정 FPS를 보장하거나 장치 처리량을 초과해 프레임을 예약하지 않는다. 화면 밖/비활성 페이지의 갱신은 생략하고, 원본과 연결은 보존한다. 일반 디자인 채우기의 CSS/SVG·정적 출력은 기존 PNG 변환 경로를 사용한다.
+
+렌더 크기는 작성한 크기를 유지하며 지원하지 않는 크기는 WebGL 컨텍스트가 보고한 실제 texture/viewport 능력과 렌더 오류를 표시한다. 원본별 컴파일 성공/실패를 캐시하고 16개 초과 시 매 프레임 재컴파일하던 고정 eviction도 제거했다. 캐시는 Worker 종료·명시 재시작 시 함께 해제된다. GPU 오류와 사용자의 명시적인 재시작, 비트맵·Worker·관찰자·프레임 요청의 해제를 유지한다. JavaScript 실행·파일 접근·임의 네트워크 접근을 Shader에 추가하지 않는다.
+
+비교한 OpenPencil/Jian 원본은 `reference/openpencil/vendor/jian/crates/jian-skia/src/shader_cache.rs`, 부모 commit `d155cd08c09cdb79f4c0a2c733dc5f9376765abd`, Jian commit `338c0ba7356bef76b0cce670d49742ed456df63c`다. 원본 소스별 성공/실패 컴파일 결과를 재사용하는 경계를 참고했으며 소스를 복사하거나 해당 renderer를 실행하지 않았다. 기존 WebGL2·Worker·Canvas API와 설치된 html-to-image를 재사용한다.
+
+이 절은 소스 변경 설명이다. 사용자가 화면 검증을 직접 수행하기로 했으므로 새 실측 FPS·다수 효과 동작·다인 협업·내보내기 통과 근거로 사용하지 않는다. 보존한 Rust 데스크톱/wa-material의 별도 renderer는 이번 React 변경 대상이 아니며 아래 과거 제한을 유지한다.
+
+## 과거 WorkAnything 구현 계약 — 2026-10-21
 
 WorkAnything의 `kind: shader`는 별도 공유 Y.Text 원문과 `data.shader.namespace: workanything.shader.v1`의 안정된 ID별 uniform metadata를 가진다. `Paint.shaderId`와 `Design.shaderEffects`가 이 원본을 참조한다. 입력은 number·boolean·color이며 기존 문서 변수·별칭·테마 해석을 재사용한다. 시간·포인터와 파생 GPU 이미지는 장치별 값이며 공유 원문을 매 프레임 갱신하지 않는다. Script 생성기의 JavaScript/QuickJS 계약과 섞지 않는다.
 

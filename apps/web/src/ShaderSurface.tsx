@@ -2,14 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import type { CanvasObject, DocumentSession } from "./document";
 import { designOf, ordered } from "./design";
 import { Media } from "./content";
-import {
-  acquireMaterialLease,
-  materialInput,
-  renderMaterial,
-} from "./materials";
+import { materialInput, renderMaterial } from "./materials";
 import { effectFingerprint } from "./effectSnapshot";
 import { captureDesignNode } from "./captureDesign";
-import { MATERIAL_LIMITS, shaderInputs } from "./shaderPolicy";
+import { shaderInputs } from "./shaderPolicy";
 export function ShaderEffectSurface({
   object,
   session,
@@ -45,15 +41,8 @@ export function ShaderEffectSurface({
     const canvas = ref.current,
       parent = canvas?.closest<HTMLElement>(".design-node");
     if (!canvas || !parent) return;
-    let release: () => void;
-    try {
-      release = acquireMaterialLease();
-    } catch (reason) {
-      setError(String(reason));
-      return;
-    }
     let alive = true,
-      timer: ReturnType<typeof setTimeout> | undefined,
+      animationFrame: number | undefined,
       frozen = false,
       visible = true,
       version = 0,
@@ -128,6 +117,9 @@ export function ShaderEffectSurface({
     window.addEventListener("workanything:effect-freeze", freeze);
     window.addEventListener("workanything:material-frame", frame);
     parent.addEventListener("pointermove", move);
+    const schedule = () => {
+      animationFrame = requestAnimationFrame(() => void run());
+    };
     const run = async () => {
       if (!alive) return;
       if (
@@ -137,7 +129,7 @@ export function ShaderEffectSurface({
         parent.dataset.materialPending === "true" ||
         parent.dataset.resourcesPending === "true"
       ) {
-        timer = setTimeout(run, 250);
+        schedule();
         return;
       }
       if (
@@ -146,7 +138,7 @@ export function ShaderEffectSurface({
         !usesTime &&
         (!usesPointer || lastPointer === JSON.stringify(pointer))
       ) {
-        timer = setTimeout(run, 250);
+        schedule();
         return;
       }
       let texture: ImageBitmap | undefined;
@@ -166,7 +158,7 @@ export function ShaderEffectSurface({
         parent.dataset.effectBusy = "true";
         const time = performance.now() / 1000;
         texture = await createImageBitmap(base);
-        for (const effect of effects.slice(0, 4)) {
+        for (const effect of effects) {
           const input = materialInput(
             {
               id: effect.id,
@@ -185,12 +177,13 @@ export function ShaderEffectSurface({
         if (!alive) {
           texture.close();
           texture = undefined;
-          if (alive) timer = setTimeout(run, 50);
           return;
         }
-        canvas.width = texture.width;
-        canvas.height = texture.height;
-        canvas.getContext("2d")!.drawImage(texture, 0, 0);
+        if (canvas.width !== texture.width) canvas.width = texture.width;
+        if (canvas.height !== texture.height) canvas.height = texture.height;
+        const context = canvas.getContext("2d")!;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(texture, 0, 0);
         texture.close();
         texture = undefined;
         canvas.dataset.time = String(time);
@@ -205,7 +198,7 @@ export function ShaderEffectSurface({
             detail: { id: object.id, type: "effect" },
           }),
         );
-        timer = setTimeout(run, 1000 / MATERIAL_LIMITS.fps);
+        schedule();
       } catch (reason) {
         texture?.close();
         markPending();
@@ -217,16 +210,15 @@ export function ShaderEffectSurface({
         parent.dataset.effectBusy = "false";
       }
     };
-    void run();
+    schedule();
     return () => {
       alive = false;
-      clearTimeout(timer);
+      if (animationFrame !== undefined) cancelAnimationFrame(animationFrame);
       observer.disconnect();
       intersection.disconnect();
       window.removeEventListener("workanything:effect-freeze", freeze);
       window.removeEventListener("workanything:material-frame", frame);
       parent.removeEventListener("pointermove", move);
-      release();
       markPending();
     };
   }, [key, retry]);

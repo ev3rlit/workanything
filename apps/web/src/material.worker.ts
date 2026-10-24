@@ -2,11 +2,7 @@
 import { meshTriangles, type RGBA } from "./paint";
 import { angularShaderBody } from "./angularShader";
 import type { Paint } from "./design";
-import {
-  materialDimensions,
-  MATERIAL_LIMITS,
-  validateShader,
-} from "./shaderPolicy";
+import { materialDimensions, validateShader } from "./shaderPolicy";
 export type MaterialInput = {
   paint: Paint;
   width: number;
@@ -59,8 +55,6 @@ function program(gl: WebGL2RenderingContext, source: string) {
       source,
       error instanceof Error ? error.message : String(error),
     );
-    if (failedPrograms.size > 16)
-      failedPrograms.delete(failedPrograms.keys().next().value!);
     gl.deleteProgram(p);
     throw error;
   } finally {
@@ -68,17 +62,10 @@ function program(gl: WebGL2RenderingContext, source: string) {
     if (f) gl.deleteShader(f);
   }
   programs.set(source, p);
-  if (programs.size > MATERIAL_LIMITS.maxPrograms) {
-    const first = programs.keys().next().value!;
-    gl.deleteProgram(programs.get(first)!);
-    programs.delete(first);
-  }
   return p;
 }
 async function render(input: MaterialInput): Promise<ImageBitmap> {
   const size = materialDimensions(input.width, input.height);
-  surface.width = size.width;
-  surface.height = size.height;
   const gl = (context ??= surface.getContext("webgl2", {
     alpha: true,
     premultipliedAlpha: false,
@@ -91,6 +78,17 @@ async function render(input: MaterialInput): Promise<ImageBitmap> {
     throw new Error(
       "WebGL2를 사용할 수 없습니다. 저장된 정적 캡처를 사용하세요.",
     );
+  const textureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+  const viewportSize = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;
+  if (
+    size.width > Math.min(textureSize, viewportSize[0]) ||
+    size.height > Math.min(textureSize, viewportSize[1])
+  )
+    throw new Error(
+      `현재 GPU가 ${size.width}×${size.height} 렌더 크기를 지원하지 않습니다.`,
+    );
+  if (surface.width !== size.width) surface.width = size.width;
+  if (surface.height !== size.height) surface.height = size.height;
   gl.viewport(0, 0, size.width, size.height);
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
@@ -141,10 +139,7 @@ async function render(input: MaterialInput): Promise<ImageBitmap> {
       size.width,
       size.height,
     );
-    gl.uniform1f(
-      gl.getUniformLocation(p, "u_time"),
-      Math.max(0, Math.min(86400, input.time ?? 0)),
-    );
+    gl.uniform1f(gl.getUniformLocation(p, "u_time"), input.time ?? 0);
     gl.uniform2f(
       gl.getUniformLocation(p, "u_pointer"),
       (input.pointer?.[0] ?? 0.5) * size.width,
@@ -186,7 +181,6 @@ async function render(input: MaterialInput): Promise<ImageBitmap> {
       );
     gl.uniform1i(gl.getUniformLocation(p, "u_content"), 0);
     gl.drawArrays(gl.TRIANGLES, 0, data.length / 6);
-    gl.finish();
     if (gl.getError() !== gl.NO_ERROR)
       throw new Error("GPU가 효과를 렌더링하지 못했습니다.");
     return surface.transferToImageBitmap();
@@ -210,5 +204,5 @@ self.onmessage = async (
   }
 };
 
-// Initialization is observable separately from a bounded render job.
+// Initialization is observable separately from rendering.
 self.postMessage({ ready: true });

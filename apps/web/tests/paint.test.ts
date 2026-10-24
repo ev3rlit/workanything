@@ -186,27 +186,35 @@ describe("공통 채우기 기하와 실제 메시", () => {
     expect(p[ids[3]].color).toBe("#123456");
   });
 });
-describe("유한 shader와 명시 snapshot 경계", () => {
-  it("accepts native-compiled bounded mainImage and refuses loops/preprocessor/helper bombs", () => {
+describe("Shader 작성과 명시 snapshot 경계", () => {
+  it("allows loops, preprocessor directives, arrays and helper functions for WebGL to compile", () => {
     expect(() => validateShader(DEFAULT_SHADER, ["gain"])).not.toThrow();
     for (const source of [
       DEFAULT_SHADER + "\n#define repeat for",
-      DEFAULT_SHADER.replace("vec2 uv", "for(;;){} vec2 uv"),
+      DEFAULT_SHADER.replace("vec2 uv", "for(int i=0;i<4;i++){} vec2 uv"),
       DEFAULT_SHADER + "\nfloat hidden(){return 1.0;}",
-      DEFAULT_SHADER.replace("vec2 uv", "float huge[999999]; vec2 uv"),
+      DEFAULT_SHADER.replace("vec2 uv", "float samples[32]; vec2 uv"),
     ])
-      expect(() => validateShader(source)).toThrow();
+      expect(() => validateShader(source)).not.toThrow();
     expect(() => validateShader(DEFAULT_SHADER, ["u_time"])).toThrow();
     expect(() =>
-      validateShader(DEFAULT_SHADER, Array(17).fill("gain")),
+      validateShader(
+        DEFAULT_SHADER + `\n/*${"shader".repeat(2000)}*/`,
+        Array.from({ length: 32 }, (_, i) => `gain${i}`),
+      ),
+    ).not.toThrow();
+    expect(() => validateShader(DEFAULT_SHADER, ["gain", "gain"])).toThrow();
+    expect(() =>
+      validateShader(DEFAULT_SHADER, ["gain;void injected(){}"]),
     ).toThrow();
   });
-  it("rejects escaped newline loop tokens without evaluating a custom GLSL parser", () => {
+  it("leaves GLSL syntax validation to the compiler while requiring an entry point", () => {
     expect(() =>
       validateShader(
         DEFAULT_SHADER.replace("vec2 uv", "whi\\\nle(true){} vec2 uv"),
       ),
-    ).toThrow();
+    ).not.toThrow();
+    expect(() => validateShader("float helper(){return 1.0;}")).toThrow();
   });
   it("does not schedule a new frame merely because a shader type exists", () => {
     expect(
@@ -214,11 +222,11 @@ describe("유한 shader와 명시 snapshot 경계", () => {
     ).toEqual({ time: false, pointer: false });
     expect(shaderInputs(DEFAULT_SHADER)).toEqual({ time: true, pointer: true });
   });
-  it("pixel budget scales huge source dimensions and rejects non-finite sizes", () => {
+  it("preserves authored raster dimensions and rejects non-finite sizes", () => {
     expect(materialDimensions(10000, 5000)).toEqual({
-      width: 1024,
-      height: 512,
-      scale: 0.1024,
+      width: 10000,
+      height: 5000,
+      scale: 1,
     });
     expect(() => materialDimensions(Infinity, 4)).toThrow();
   });

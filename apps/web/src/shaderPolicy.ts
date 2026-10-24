@@ -1,58 +1,26 @@
-/** WorkAnything's finite GLSL authoring contract; native WebGL compiles the language. */
-export const MATERIAL_LIMITS = Object.freeze({
-  maxPixels: 1024 * 1024,
-  maxDimension: 1024,
-  maxSource: 8192,
-  maxPrograms: 16,
-  maxQueue: 32,
-  deadlineMs: 3000,
-  fps: 8,
-  maxActive: 8,
-  maxRasterPaints: 8,
-  maxExportPaints: 64,
-});
+/** GLSL entry point and generated input names; WebGL validates shader syntax. */
 export function validateShader(source: string, names: string[] = []): void {
   const plain = source
     .replace(/\/\*[\s\S]*?\*\//g, " ")
     .replace(/\/\/[^\n]*/g, " ");
   if (
-    source.length > MATERIAL_LIMITS.maxSource ||
-    plain.split(/\s+/).length > 2048 ||
-    (plain.match(/;/g)?.length ?? 0) > 128
-  )
-    throw new Error("Shader는 8 KiB·128문장 이내여야 합니다.");
-  if (
-    /#|\\|\[|\]|\b(for|while|do|switch|uniform|layout|buffer|shared|atomic\w*|discard)\b/.test(
-      plain,
-    )
-  )
-    throw new Error("반복문·배열·전처리·외부 리소스 선언은 허용하지 않습니다.");
-  const functions = [
-    ...plain.matchAll(
-      /\b(?:void|float|vec[234]|mat[234]|int|bool)\s+(\w+)\s*\([^)]*\)\s*\{/g,
-    ),
-  ];
-  if (
-    functions.length !== 1 ||
-    functions[0][1] !== "mainImage" ||
     !/void\s+mainImage\s*\(\s*out\s+vec4\s+\w+\s*,\s*(?:in\s+)?vec2\s+\w+\s*\)/.test(
       plain,
     )
   )
     throw new Error(
-      "void mainImage(out vec4 color, in vec2 coord) 함수 하나를 작성하세요.",
+      "void mainImage(out vec4 color, in vec2 coord) 진입 함수를 작성하세요.",
     );
   if (
-    names.length > 16 ||
     new Set(names).size !== names.length ||
     names.some(
       (name) =>
-        !/^[a-zA-Z][a-zA-Z0-9_]{0,31}$/.test(name) ||
+        !/^[a-zA-Z][a-zA-Z0-9_]*$/.test(name) ||
         /^(u_|gl_|mainImage$)/.test(name),
     )
   )
     throw new Error(
-      "입력은 예약 접두사 u_/gl_를 제외한 고유 이름 최대 16개입니다.",
+      "입력에는 예약 접두사 u_/gl_를 제외한 고유한 GLSL 이름을 사용하세요.",
     );
 }
 export function materialDimensions(width: number, height: number) {
@@ -63,16 +31,10 @@ export function materialDimensions(width: number, height: number) {
     height <= 0
   )
     throw new Error("효과의 크기가 올바르지 않습니다.");
-  const scale = Math.min(
-    1,
-    MATERIAL_LIMITS.maxDimension / width,
-    MATERIAL_LIMITS.maxDimension / height,
-    Math.sqrt(MATERIAL_LIMITS.maxPixels / (width * height)),
-  );
   return {
-    width: Math.max(1, Math.round(width * scale)),
-    height: Math.max(1, Math.round(height * scale)),
-    scale,
+    width: Math.max(1, Math.round(width)),
+    height: Math.max(1, Math.round(height)),
+    scale: 1,
   };
 }
 export function shaderInputs(source: string) {

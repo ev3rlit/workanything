@@ -488,7 +488,7 @@ export default function PaintEditor({
         </label>
         <button
           className="secondary"
-          disabled={!shaderId || effects.length >= 4}
+          disabled={!shaderId}
           onClick={() => {
             const id = crypto.randomUUID();
             write(`shaderEffects.${id}`, {

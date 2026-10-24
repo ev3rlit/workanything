@@ -9,11 +9,7 @@ import {
   type ThemeValues,
 } from "./design";
 import { stopsOf, type RGBA } from "./paint";
-import {
-  MATERIAL_LIMITS,
-  materialDimensions,
-  validateShader,
-} from "./shaderPolicy";
+import { materialDimensions, validateShader } from "./shaderPolicy";
 import type { MaterialInput } from "./material.worker";
 export type ShaderUniform = {
   id: string;
@@ -115,23 +111,12 @@ type Job = {
 };
 let worker: Worker | undefined,
   current: Job | undefined,
-  timer: ReturnType<typeof setTimeout> | undefined,
   sequence = 0,
   broken = "",
   lastStarted = 0,
   workerStartedAt = 0,
   workerReadyAt = 0;
 const queue: Job[] = [];
-const leases = new Set<symbol>();
-export function acquireMaterialLease() {
-  if (leases.size >= MATERIAL_LIMITS.maxActive)
-    throw new Error(
-      "동시에 표시하는 효과는 8개 오브젝트까지입니다. 다른 효과를 화면 밖으로 이동하세요.",
-    );
-  const lease = Symbol();
-  leases.add(lease);
-  return () => leases.delete(lease);
-}
 export const materialMetrics = {
   renders: 0,
   errors: 0,
@@ -160,7 +145,6 @@ function fail(message: string) {
   broken = message;
   worker?.terminate();
   worker = undefined;
-  clearTimeout(timer);
   current?.reject(new Error(message));
   current = undefined;
   for (const job of queue.splice(0)) {
@@ -179,12 +163,6 @@ function drain() {
     return;
   if (broken) {
     fail(broken);
-    return;
-  }
-  const delay = 1000 / MATERIAL_LIMITS.fps - (performance.now() - lastStarted);
-  if (delay > 0) {
-    clearTimeout(timer);
-    timer = setTimeout(drain, delay);
     return;
   }
   if (!worker) {
@@ -225,7 +203,6 @@ function drain() {
         event.data.bitmap?.close();
         return;
       }
-      clearTimeout(timer);
       current = undefined;
       const elapsed = performance.now() - lastStarted;
       const renderMs = performance.now() - Math.max(lastStarted, workerReadyAt);
@@ -254,14 +231,6 @@ function drain() {
   }
   current = queue.shift()!;
   lastStarted = performance.now();
-  timer = setTimeout(() => {
-    if (document.visibilityState !== "visible") return;
-    if (workerReadyAt) materialMetrics.renderTimeouts++;
-    else materialMetrics.bootstrapTimeouts++;
-    fail(
-      "효과가 3초 제한을 초과했습니다. GPU Worker를 중지했습니다. 원문을 수정한 후 다시 시도하세요.",
-    );
-  }, MATERIAL_LIMITS.deadlineMs);
   worker.postMessage(
     { id: current.id, input: current.input },
     current.input.content ? [current.input.content] : [],
@@ -269,18 +238,7 @@ function drain() {
 }
 if (typeof document !== "undefined")
   document.addEventListener("visibilitychange", () => {
-    clearTimeout(timer);
-    if (document.visibilityState === "visible") {
-      if (current)
-        timer = setTimeout(
-          () =>
-            fail(
-              "효과가 활성 상태의 3초 제한을 초과했습니다. 원문과 저장 캡처는 보존됩니다.",
-            ),
-          MATERIAL_LIMITS.deadlineMs,
-        );
-      else drain();
-    }
+    if (document.visibilityState === "visible") drain();
   });
 export function resetMaterials() {
   if (current || queue.length) fail("효과를 다시 시작했습니다.");
@@ -294,12 +252,6 @@ export function renderMaterial(input: MaterialInput): Promise<ImageBitmap> {
   if (broken) {
     input.content?.close();
     return Promise.reject(new Error(broken));
-  }
-  if (queue.length >= MATERIAL_LIMITS.maxQueue) {
-    input.content?.close();
-    return Promise.reject(
-      new Error("효과 대기열이 가득 찼습니다. 최대 32개씩 처리합니다."),
-    );
   }
   return new Promise((resolve, reject) => {
     queue.push({ id: ++sequence, input, resolve, reject });
@@ -337,20 +289,12 @@ export async function materializePaints(
 ) {
   const warnings: string[] = [],
     all = options.sourceObjects ?? objects;
-  let exportCount = 0;
   const visit = async (object: CanvasObject): Promise<CanvasObject> => {
     if (object.kind.startsWith("plugin:")) return object;
     options.signal?.throwIfAborted();
     const images: Record<string, string> = {};
     for (const paint of ordered(designOf(object).fills))
       if (isRasterPaint(paint)) {
-        if (exportCount++ >= MATERIAL_LIMITS.maxExportPaints) {
-          if (exportCount === MATERIAL_LIMITS.maxExportPaints + 1)
-            warnings.push(
-              "정적 출력의 고급 채우기는 64개 이내입니다. 나머지 원문은 문서에 보존됩니다.",
-            );
-          continue;
-        }
         try {
           images[paint.id] = bitmapPng(
             await renderMaterial(

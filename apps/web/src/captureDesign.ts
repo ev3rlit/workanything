@@ -21,8 +21,6 @@ async function fontCss(
       (font): font is { family: string; url: string } =>
         !!font && families.some((value) => value.includes(font.family)),
     );
-  if (fonts.length > 8)
-    throw new Error("한 효과의 첨부 폰트는 최대 8개입니다.");
   let cache = fontCache.get(session);
   if (!cache) {
     cache = new Map();
@@ -38,10 +36,6 @@ async function fontCss(
             if (!isStoredAsset(font.url))
               throw new Error("효과 폰트는 자체 서버의 문서 첨부여야 합니다.");
             const blob = await readAsset(font.url, session.auth.token, signal);
-            if (blob.size > 2 * 1024 * 1024)
-              throw new Error(
-                "효과에 포함하는 폰트는 파일별 2 MiB 이내입니다.",
-              );
             materialMetrics.embeddedFontBytes += blob.size;
             const data = await new Promise<string>((resolve, reject) => {
               const reader = new FileReader();
@@ -60,7 +54,7 @@ async function fontCss(
     )
   ).join("\n");
 }
-/** Capture a bounded real DOM subtree. The private clone avoids changing the user's live layer. */
+/** Capture a real DOM subtree without changing the user's live layer. */
 export async function captureDesignNode(
   element: HTMLElement,
   object: CanvasObject,
@@ -72,31 +66,12 @@ export async function captureDesignNode(
     throw new Error(
       "배경 첨부를 읽지 못해 효과를 캡처하지 않았습니다. 연결과 권한을 확인하세요.",
     );
-  if (
-    object.width > 1024 ||
-    object.height > 1024 ||
-    object.width < 1 ||
-    object.height < 1 ||
-    element.querySelectorAll("*").length > 512
-  )
-    throw new Error("콘텐츠 효과는 1024×1024·512 DOM 요소 이내입니다.");
-  const controller = new AbortController(),
-    timeout = setTimeout(() => controller.abort(), 8000);
+  const controller = new AbortController();
   let holder: HTMLDivElement | undefined;
   try {
-    const until = performance.now() + 5000;
-    while (
-      [...element.querySelectorAll("img")].some(
-        (image) => !image.src || !image.complete,
-      )
-    ) {
-      if (performance.now() > until)
-        throw new Error(
-          "첨부 이미지가 아직 준비되지 않았습니다. 연결을 확인하고 다시 시도하세요.",
-        );
-      await new Promise((resolve) => setTimeout(resolve, 30));
-      controller.signal.throwIfAborted();
-    }
+    await Promise.all(
+      [...element.querySelectorAll("img")].map((image) => image.decode()),
+    );
     const css = await fontCss(element, session, controller.signal);
     controller.signal.throwIfAborted();
     const clone = element.cloneNode(true) as HTMLElement;
@@ -148,25 +123,15 @@ export async function captureDesignNode(
     });
     holder.append(clone);
     document.body.append(holder);
-    const operation = toCanvas(clone, {
+    return await toCanvas(clone, {
       width: object.width,
       height: object.height,
       pixelRatio: 1,
+      skipAutoScale: true,
       fontEmbedCSS: css,
       fetchRequestInit: { signal: controller.signal },
     });
-    return await Promise.race([
-      operation,
-      new Promise<never>((_, reject) =>
-        controller.signal.addEventListener(
-          "abort",
-          () => reject(new Error("콘텐츠 캡처의 8초 제한을 초과했습니다.")),
-          { once: true },
-        ),
-      ),
-    ]);
   } finally {
-    clearTimeout(timeout);
     controller.abort();
     holder?.remove();
     const elapsed = performance.now() - started;

@@ -4,19 +4,23 @@ import {
   useRef,
   useState,
   type PointerEvent,
+  type RefObject,
 } from "react";
 import type { CanvasObject } from "./document";
 import { designOf, ordered } from "./design";
 import {
-  acquireMaterialLease,
   bitmapPng,
   isRasterPaint,
   materialInput,
   renderMaterial,
 } from "./materials";
-import { MATERIAL_LIMITS, shaderInputs } from "./shaderPolicy";
+import { shaderInputs } from "./shaderPolicy";
 
-export function useMaterials(nodes: CanvasObject[], objects: CanvasObject[]) {
+export function useMaterials(
+  nodes: CanvasObject[],
+  objects: CanvasObject[],
+  previewCanvas?: RefObject<HTMLCanvasElement | null>,
+) {
   const [images, setImages] = useState<Record<string, Record<string, string>>>(
       {},
     ),
@@ -72,28 +76,13 @@ export function useMaterials(nodes: CanvasObject[], objects: CanvasObject[]) {
         .map((paint) => ({ node, paint })),
     );
     setErrors([]);
-    if (paints.length > MATERIAL_LIMITS.maxRasterPaints) {
-      setErrors([
-        "한 오브젝트 트리의 고급 채우기는 8개 이내입니다. 원문은 보존됩니다.",
-      ]);
-      setRenderedKey(frameKey);
-      return;
-    }
     if (!paints.length) {
       setImages({});
       setErrors([]);
       return;
     }
-    let release: () => void;
-    try {
-      release = acquireMaterialLease();
-    } catch (error) {
-      setErrors([String(error)]);
-      setRenderedKey(frameKey);
-      return;
-    }
     let alive = true,
-      timer: ReturnType<typeof setTimeout> | undefined,
+      frame: number | undefined,
       visible = true;
     const animated = paints.some(({ paint }) => {
       if (paint.type !== "shader") return false;
@@ -111,15 +100,18 @@ export function useMaterials(nodes: CanvasObject[], objects: CanvasObject[]) {
     );
     let lastPointer = "",
       renderedOnce = false;
+    const schedule = () => {
+      frame = requestAnimationFrame(() => void run());
+    };
     const run = async () => {
       if (!alive) return;
       if (document.visibilityState !== "visible" || !visible) {
-        timer = setTimeout(run, 500);
+        schedule();
         return;
       }
       const pointerKey = JSON.stringify(pointer.current ?? [0.5, 0.5]);
       if (animated && !usesTime && renderedOnce && pointerKey === lastPointer) {
-        timer = setTimeout(run, 1000 / MATERIAL_LIMITS.fps);
+        schedule();
         return;
       }
       const next: Record<string, Record<string, string>> = {},
@@ -147,38 +139,49 @@ export function useMaterials(nodes: CanvasObject[], objects: CanvasObject[]) {
             bitmap.close();
             break;
           }
-          (next[node.id] ??= {})[paint.id] = bitmapPng(bitmap);
+          const canvas = previewCanvas?.current;
+          if (canvas) {
+            try {
+              if (canvas.width !== bitmap.width) canvas.width = bitmap.width;
+              if (canvas.height !== bitmap.height)
+                canvas.height = bitmap.height;
+              const context = canvas.getContext("2d");
+              if (!context) throw new Error("Shader 화면을 그릴 수 없습니다.");
+              context.clearRect(0, 0, canvas.width, canvas.height);
+              context.drawImage(bitmap, 0, 0);
+            } finally {
+              bitmap.close();
+            }
+          } else (next[node.id] ??= {})[paint.id] = bitmapPng(bitmap);
         } catch (error) {
           issues.push(error instanceof Error ? error.message : String(error));
         }
       }
       if (alive) {
-        renderedOnce = true;
         lastPointer = pointerKey;
-        setImages(next);
-        setRenderedKey(frameKey);
-        setErrors([...new Set(issues)]);
-        if (animated && !issues.length)
-          timer = setTimeout(run, 1000 / MATERIAL_LIMITS.fps);
+        if (!previewCanvas) setImages(next);
+        if (!renderedOnce) setRenderedKey(frameKey);
+        renderedOnce = true;
+        if (issues.length) setErrors([...new Set(issues)]);
+        if (animated && !issues.length) schedule();
       }
     };
-    const element = document.querySelector(
-        `[data-design-source="${CSS.escape(root.id)}"]`,
-      ),
+    const element =
+        previewCanvas?.current ??
+        document.querySelector(`[data-design-source="${CSS.escape(root.id)}"]`),
       observer = element
         ? new IntersectionObserver((entries) => {
             visible = entries.some((entry) => entry.isIntersecting);
           })
         : undefined;
     if (element) observer?.observe(element);
-    void run();
+    schedule();
     return () => {
       alive = false;
-      clearTimeout(timer);
+      if (frame !== undefined) cancelAnimationFrame(frame);
       observer?.disconnect();
-      release();
     };
-  }, [key, sourceKey, retry]);
+  }, [key, sourceKey, retry, previewCanvas]);
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     pointer.current = [

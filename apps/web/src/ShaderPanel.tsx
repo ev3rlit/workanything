@@ -5,20 +5,12 @@ import type { CanvasObject, DocumentSession } from "./document";
 import { CollaborativeText, Media } from "./content";
 import { designOf, ordered, setSharedPath } from "./design";
 import {
-  acquireMaterialLease,
-  bitmapPng,
-  materialInput,
-  renderMaterial,
   resetMaterials,
   type ShaderSpec,
   type ShaderUniform,
 } from "./materials";
 import { useMaterials } from "./useMaterials";
-import {
-  CONTENT_SHADER,
-  DEFAULT_SHADER,
-  MATERIAL_LIMITS,
-} from "./shaderPolicy";
+import { CONTENT_SHADER, DEFAULT_SHADER } from "./shaderPolicy";
 import "./shader.css";
 import { effectFingerprint, effectSnapshotState } from "./effectSnapshot";
 export function shaderWrite(
@@ -41,6 +33,7 @@ export function ShaderContent({
   object: CanvasObject;
   session: DocumentSession;
 }) {
+  const previewCanvas = useRef<HTMLCanvasElement>(null);
   const preview = {
     ...object,
     data: {
@@ -57,17 +50,18 @@ export function ShaderContent({
       },
     },
   };
-  const result = useMaterials([preview], session.snapshot().objects);
+  const result = useMaterials(
+    [preview],
+    session.snapshot().objects,
+    previewCanvas,
+  );
   return (
-    <div
-      className="shader-preview"
-      onPointerMove={result.onPointerMove}
-      style={{
-        backgroundImage: result.images[object.id]?.preview
-          ? `url("${result.images[object.id].preview}")`
-          : undefined,
-      }}
-    >
+    <div className="shader-preview" onPointerMove={result.onPointerMove}>
+      <canvas
+        ref={previewCanvas}
+        className="shader-preview-canvas"
+        aria-label={`${object.title} Shader 미리보기`}
+      />
       <span className="shader-caption">{object.title} · 시간/포인터 입력</span>
       {result.errors.length ? (
         <p role="alert" className="object-error">
@@ -91,7 +85,8 @@ export default function ShaderPanel({
       <h3>Shader 원본 · GLSL ES 3.0</h3>
       <p className="fine-print">
         원문은 공동 편집됩니다. 시간과 포인터는 이 장치의 미리보기 입력입니다.
-        반복문·배열·전처리·추가 함수는 사용할 수 없습니다.
+        mainImage에서 결과를 출력하며 반복문·배열·보조 함수를 사용할 수
+        있습니다.
       </p>
       <CollaborativeText
         session={session}
@@ -280,9 +275,7 @@ export default function ShaderPanel({
       </button>
       {error ? <p role="alert">{error}</p> : null}
       <p className="fine-print">
-        단일 Worker · 최대 {MATERIAL_LIMITS.maxActive}개 가시 오브젝트 · 총 초당
-        8개 GPU 작업 · 1024² 픽셀 · 프로그램 16개 · 작업 3초 제한. GPU 실패 시
-        원문과 저장 캡처를 보존합니다.
+        원본을 수정하면 연결된 채우기와 콘텐츠 효과에 반영됩니다.
       </p>
     </section>
   );

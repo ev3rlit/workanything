@@ -452,8 +452,12 @@ test("효과 자산·상속 테마·변경 직후 캡처·선택 의존성·작�
   });
   await command([{ type: "create", object: excess }]);
   await a.getByRole("button", { name: "모두 보기", exact: true }).click();
-  await expect(visual(a, "over-budget").locator(".design-issue")).toContainText(
-    "8개 이내",
+  await expect(visual(a, "over-budget")).toHaveAttribute(
+    "data-material-pending",
+    "false",
+  );
+  await expect(visual(a, "over-budget").locator(".design-issue")).toHaveCount(
+    0,
   );
   expect(
     Object.keys(
