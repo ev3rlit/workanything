@@ -1,0 +1,14 @@
+{
+  "id": "my-local-model",
+  "label": "내 로컬 모델",
+  "model": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+  "transport": "local-http",
+  "endpoint": "http://127.0.0.1:8089/v1/chat/completions",
+  "structuredJson": true,
+  "vision": false,
+  "reasoning": false,
+  "timeoutSeconds": 120,
+  "maxTokens": 2048,
+  "inputRate": 0,
+  "outputRate": 0
+}

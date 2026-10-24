@@ -1,0 +1,54 @@
+{
+  "id": "org.workanything.agent-bridge",
+  "title": "사용자 모델 어댑터 예제",
+  "packageVersion": "1.0.0",
+  "hostApiVersion": 1,
+  "schemaVersion": 1,
+  "fields": [],
+  "objectTypes": [],
+  "defaults": {},
+  "dataSchema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "permissions": [],
+  "agentAdapters": [
+    {
+      "id": "node-bridge",
+      "title": "개인 endpoint용 stdio bridge",
+      "transport": "stdio",
+      "entry": "stdio-bridge.mjs"
+    },
+    {
+      "id": "vision-caption",
+      "title": "로컬 이미지 설명 모델의 원문→본문 제안",
+      "transport": "stdio",
+      "vision": true,
+      "entry": "vision-caption.mjs"
+    }
+  ],
+  "skills": [
+    {
+      "id": "review",
+      "title": "선택 문맥 검토",
+      "entry": "review.md"
+    }
+  ],
+  "assets": [
+    {
+      "path": "vision-caption.mjs",
+      "mime": "text/javascript",
+      "text": "// Explicitly trusted optional vision adapter. Model text is preserved verbatim;\n// only its transport envelope is translated to the public reviewed-edit contract.\nlet input = \"\";\nfor await (const chunk of process.stdin) {\n  input += chunk;\n  if (Buffer.byteLength(input) > 12 * 1024 * 1024) throw Error(\"CONTEXT_LIMIT\");\n}\nconst envelope = JSON.parse(input),\n  request = envelope.request;\nif (envelope.protocolVersion !== 1 || !request?.context)\n  throw Error(\"PROTOCOL_INVALID\");\nconst ids = request.context.editableIds;\nif (!Array.isArray(ids) || ids.length !== 1)\n  throw Error(\"SELECT_ONE_TEXT_TARGET\");\nconst images = request.context.images;\nif (!Array.isArray(images) || !images.length || images.length > 4)\n  throw Error(\"SELECT_IMAGE_CONTEXT\");\nconst endpoint = new URL(\n  process.env.WORKANYTHING_AGENT_ENDPOINT ??\n    \"http://127.0.0.1:8091/v1/chat/completions\",\n);\nif (\n  ![\"http:\", \"https:\"].includes(endpoint.protocol) ||\n  endpoint.username ||\n  endpoint.password ||\n  endpoint.search ||\n  endpoint.hash ||\n  (endpoint.protocol === \"http:\" &&\n    ![\"127.0.0.1\", \"localhost\", \"[::1]\"].includes(endpoint.hostname))\n)\n  throw Error(\"ENDPOINT_INVALID\");\nconst content = images.map((image) => ({\n  type: \"image_url\",\n  image_url: { url: `data:${image.mime};base64,${image.base64}` },\n}));\ncontent.push({ type: \"text\", text: request.task });\nconst response = await fetch(endpoint, {\n  method: \"POST\",\n  redirect: \"error\",\n  signal: AbortSignal.timeout(120000),\n  headers: {\n    \"Content-Type\": \"application/json\",\n    ...(process.env.WORKANYTHING_AGENT_KEY\n      ? { Authorization: `Bearer ${process.env.WORKANYTHING_AGENT_KEY}` }\n      : {}),\n  },\n  body: JSON.stringify({\n    model:\n      process.env.WORKANYTHING_AGENT_MODEL ?? \"SmolVLM-256M-Instruct-Q8_0.gguf\",\n    messages: [{ role: \"user\", content }],\n    temperature: 0,\n    max_tokens: 512,\n    stream: false,\n  }),\n});\nif (!response.ok) throw Error(\"MODEL_REJECTED\");\nlet size = 0,\n  chunks = [];\nfor await (const chunk of response.body) {\n  size += chunk.length;\n  if (size > 2 * 1024 * 1024) throw Error(\"MODEL_RESPONSE_LIMIT\");\n  chunks.push(chunk);\n}\nconst result = JSON.parse(Buffer.concat(chunks).toString(\"utf8\")),\n  choice = result.choices?.[0];\nif (choice?.finish_reason === \"length\") throw Error(\"MODEL_OUTPUT_LIMIT\");\nconst text = choice?.message?.content;\nif (typeof text !== \"string\" || !text.trim() || Buffer.byteLength(text) > 65536)\n  throw Error(\"MODEL_TEXT_INVALID\");\nprocess.stdout.write(\n  JSON.stringify({\n    summary: \"이미지 모델이 생성한 원문 본문 제안\",\n    edits: [{ id: ids[0], field: \"text\", value: text }],\n  }),\n);\n"
+    },
+    {
+      "path": "stdio-bridge.mjs",
+      "mime": "text/javascript",
+      "text": "// Optional explicitly trusted adapter. No WorkAnything credential, fallback, or tool execution.\nlet input = \"\";\nfor await (const chunk of process.stdin) {\n  input += chunk;\n  if (Buffer.byteLength(input) > 600000) throw Error(\"INPUT_LIMIT\");\n}\nconst endpoint = new URL(\n  process.env.WORKANYTHING_AGENT_ENDPOINT ??\n    \"http://127.0.0.1:8089/v1/chat/completions\",\n);\nif (\n  ![\"http:\", \"https:\"].includes(endpoint.protocol) ||\n  endpoint.username ||\n  endpoint.password ||\n  endpoint.search ||\n  endpoint.hash ||\n  (endpoint.protocol === \"http:\" &&\n    ![\"127.0.0.1\", \"localhost\", \"[::1]\"].includes(endpoint.hostname))\n)\n  throw Error(\"ENDPOINT_INVALID\");\nconst envelope = JSON.parse(input);\nif (\n  envelope.protocolVersion !== 1 ||\n  typeof envelope.instructions !== \"string\" ||\n  !envelope.request?.context\n)\n  throw Error(\"PROTOCOL_INVALID\");\nconst ids =\n  envelope.request.context.editableIds ??\n  envelope.request.context.objects.map((object) => object.id);\nconst idSchema = { type: \"string\", ...(ids.length ? { enum: ids } : {}) };\nconst schema = {\n  type: \"object\",\n  properties: {\n    summary: { type: \"string\" },\n    edits: {\n      type: \"array\",\n      items: {\n        type: \"object\",\n        properties: {\n          id: idSchema,\n          field: {\n            type: \"string\",\n            enum: [\"title\", \"text\", \"color\", \"x\", \"y\", \"width\", \"height\"],\n          },\n          value: { type: \"string\" },\n        },\n        required: [\"id\", \"field\", \"value\"],\n        additionalProperties: false,\n      },\n    },\n  },\n  required: [\"summary\", \"edits\"],\n  additionalProperties: false,\n};\nconst response = await fetch(endpoint, {\n  method: \"POST\",\n  redirect: \"error\",\n  signal: AbortSignal.timeout(120000),\n  headers: {\n    \"Content-Type\": \"application/json\",\n    ...(process.env.WORKANYTHING_AGENT_KEY\n      ? { Authorization: `Bearer ${process.env.WORKANYTHING_AGENT_KEY}` }\n      : {}),\n  },\n  body: JSON.stringify({\n    model:\n      process.env.WORKANYTHING_AGENT_MODEL ??\n      \"qwen2.5-coder-0.5b-instruct-q4_k_m.gguf\",\n    messages: [\n      { role: \"system\", content: envelope.instructions },\n      { role: \"user\", content: JSON.stringify(envelope.request) },\n    ],\n    temperature: 0,\n    max_tokens: 2048,\n    stream: false,\n    response_format: {\n      type: \"json_schema\",\n      json_schema: { name: \"canvas_edits\", strict: true, schema },\n    },\n  }),\n});\nif (!response.ok) throw Error(\"MODEL_REJECTED\");\nconst data = await response.json();\nprocess.stdout.write(data.choices[0].message.content);\n"
+    },
+    {
+      "path": "review.md",
+      "mime": "text/markdown",
+      "text": "# Review a proposed change\n\nRead the explicitly selected canvas objects and preserve their IDs, comments, and unrelated content. Propose only the user-requested title or text changes. Return JSON edits for human review. Never claim that code ran or tests passed.\n"
+    }
+  ]
+}
