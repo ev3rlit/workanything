@@ -30,7 +30,11 @@ const {
   cliCommand,
   personalCliCommand,
 } = require("./policy.cjs");
-const { installSessionGateway } = require("./gateway.cjs");
+const {
+  installSessionGateway,
+  personalDeviceMethod,
+  deviceFailureMessage,
+} = require("./gateway.cjs");
 const { createDeviceProcess } = require("./device-relay.cjs");
 const { desktopDevelopment } = require("./development.cjs");
 const { createProgressiveStreams } = require("./progressive-stream.cjs");
@@ -275,6 +279,26 @@ function serverEnvironment() {
   if (process.platform === "linux")
     for (const name of ["DISPLAY", "XAUTHORITY"])
       if (process.env[name]) env[name] = process.env[name];
+  // One operator-selected source origin is configuration, never a renderer
+  // grant. Device startup still requires the existing runtime approval/key.
+  if (process.env.WA_IDE_HOST_ORIGIN) {
+    try {
+      const selected = new URL(process.env.WA_IDE_HOST_ORIGIN);
+      if (
+        selected.protocol === "http:" &&
+        selected.hostname === "localhost" &&
+        !selected.username &&
+        !selected.password &&
+        selected.pathname === "/" &&
+        !selected.search &&
+        !selected.hash &&
+        selected.origin === process.env.WA_IDE_HOST_ORIGIN
+      )
+        env.WA_IDE_HOST_ORIGIN = selected.origin;
+    } catch {
+      /* Invalid optional configuration leaves the adapter disabled. */
+    }
+  }
   return { ...env, RUST_LOG: "error", WA_PUBLIC_SIGNUP: "true" };
 }
 async function stopServer() {
@@ -448,6 +472,7 @@ async function connect() {
       authority: () => uiOrigin,
       webDir,
       developmentOrigin: development?.origin,
+      ideHostOrigin: serverEnvironment().WA_IDE_HOST_ORIGIN,
       enabled: () => runtimeApproved,
       ensure: (authorization, authority) =>
         deviceProcess.ensure(authorization, authority),
@@ -493,14 +518,32 @@ function createMainWindow() {
   });
   safeSession(mainWindow.webContents.session);
   protect(mainWindow);
+  const ownedWindow = mainWindow;
+  let lastHidden;
+  const reportVisibility = () => {
+    if (mainWindow !== ownedWindow || ownedWindow.isDestroyed()) return;
+    const hidden = !ownedWindow.isVisible() || ownedWindow.isMinimized();
+    if (hidden === lastHidden) return;
+    lastHidden = hidden;
+    ownedWindow.webContents.send("desktop:window-visibility", hidden);
+  };
+  for (const event of ["hide", "minimize", "show", "restore"])
+    ownedWindow.on(event, reportVisibility);
+  // Some macOS window-manager transitions change the native state without a
+  // BrowserWindow event or a renderer visibilitychange. Only emit the bool on change.
+  const visibilityTimer = setInterval(reportVisibility, 500);
+  visibilityTimer.unref();
   mainWindow.on("closed", () => {
+    clearInterval(visibilityTimer);
     progressiveStreams.stopAll();
     mainWindow = undefined;
   });
   mainWindow.webContents.on(
     "did-start-navigation",
     (_event, _url, inPlace, isMainFrame) => {
-      if (isMainFrame && !inPlace) progressiveStreams.stopAll();
+      if (isMainFrame && !inPlace) {
+        progressiveStreams.stopAll();
+      }
     },
   );
   mainWindow.on("close", (event) => {
@@ -731,6 +774,16 @@ const personalActions = new Set([
   "deletePersonalTransfer",
   "savePersonalRecovery",
 ]);
+ipcMain.handle("desktop:window-visibility-state", async (event) => {
+  if (
+    !mainWindow ||
+    event.sender.id !== mainWindow.webContents.id ||
+    event.senderFrame !== mainWindow.webContents.mainFrame ||
+    new URL(event.senderFrame.url).origin !== uiOrigin
+  )
+    throw new Error("창 상태는 앱의 기본 편집 화면에서만 읽을 수 있습니다.");
+  return !mainWindow.isVisible() || mainWindow.isMinimized();
+});
 ipcMain.handle("desktop:personal", async (event, action, payload) => {
   if (
     !mainWindow ||
@@ -981,10 +1034,12 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
     if (
       !payload ||
       typeof payload.path !== "string" ||
-      !["GET", "POST", "PATCH", "DELETE"].includes(payload.method)
+      typeof payload.method !== "string"
     )
       throw new Error("실행 요청 형식 오류");
     const url = new URL(payload.path, "http://localhost");
+    if (!personalDeviceMethod(payload.method, url.pathname))
+      throw new Error("이 경로에서 허용하지 않는 실행 메서드입니다.");
     const encodedAgentPath =
       url.pathname.startsWith("/agents/") &&
       url.pathname
@@ -1025,9 +1080,7 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
     );
     if (!response.ok) {
       const failure = await response.json().catch(() => ({}));
-      throw new Error(
-        failure.message || `개인 실행 요청 실패 (${response.status})`,
-      );
+      throw new Error(deviceFailureMessage(failure, response.status));
     }
     if (payload.responseType === "blob")
       return {

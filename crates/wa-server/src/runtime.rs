@@ -670,9 +670,13 @@ async fn workspaces(
         .workspaces
         .lock()
         .unwrap()
-        .keys()
-        .filter(|(c, _)| c == &canvas)
-        .map(|(_, id)| json!({"workspaceId":id}))
+        .iter()
+        .filter(|((c, _), _)| c == &canvas)
+        .filter_map(|((_, id), path)| {
+            workspace_binding_id(&app.runtime, path)
+                .ok()
+                .map(|binding| json!({"workspaceId":id,"bindingId":binding}))
+        })
         .collect();
     Ok(Json(
         json!({"workspaces":ids,"runtimeOnly":true,"hostId":app.runtime.host_id}),
@@ -709,14 +713,40 @@ async fn detach_workspace(
 struct FileQuery {
     #[serde(default)]
     path: PathBuf,
+    #[serde(default, rename = "expectedBindingId")]
+    expected_binding_id: Option<String>,
 }
-fn file_path(
+// Opaque runtime-only folder identity. No absolute path leaves the device. The
+// inode component also detects replacement of the selected directory on Unix.
+fn workspace_binding_id(runtime: &Runtime, root: &Path) -> ApiResult<String> {
+    let path = std::fs::canonicalize(root).map_err(|_| ApiError::not_found())?;
+    let mut identity = runtime.host_id.as_bytes().to_vec();
+    identity.push(0);
+    identity.extend_from_slice(path.as_os_str().as_encoded_bytes());
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let metadata = std::fs::metadata(&path).map_err(|_| ApiError::not_found())?;
+        identity.extend_from_slice(&metadata.dev().to_le_bytes());
+        identity.extend_from_slice(&metadata.ino().to_le_bytes());
+    }
+    Ok(store::digest(&identity))
+}
+fn check_workspace_binding(
     runtime: &Runtime,
-    canvas: &str,
-    id: &str,
-    relative: &Path,
-    create: bool,
-) -> ApiResult<PathBuf> {
+    root: &Path,
+    expected: Option<&str>,
+) -> ApiResult<String> {
+    let current = workspace_binding_id(runtime, root)?;
+    if expected.is_some_and(|expected| expected != current) {
+        return Err(ApiError::conflict(
+            "WORKSPACE_CHANGED",
+            "선택한 폴더 연결이 바뀌었습니다. 이전 검토를 반영하지 않았습니다",
+        ));
+    }
+    Ok(current)
+}
+fn file_path_in_root(root: &Path, relative: &Path, create: bool) -> ApiResult<PathBuf> {
     if relative.is_absolute()
         || relative.components().any(|part| {
             !matches!(
@@ -730,7 +760,6 @@ fn file_path(
             "연결 폴더 안의 상대 경로만 허용합니다",
         ));
     }
-    let root = runtime.workspace(canvas, id)?;
     let path = root.join(relative);
     let canonical = if create && !path.exists() {
         let parent = path.parent().ok_or_else(ApiError::forbidden)?;
@@ -740,7 +769,7 @@ fn file_path(
     } else {
         std::fs::canonicalize(path).map_err(|_| ApiError::not_found())?
     };
-    if !canonical.starts_with(&root) {
+    if !canonical.starts_with(root) {
         return Err(ApiError::forbidden());
     }
     Ok(canonical)
@@ -752,7 +781,9 @@ async fn files(
     Query(q): Query<FileQuery>,
 ) -> ApiResult<Json<Value>> {
     access(&app, &h, &canvas, true)?;
-    let path = file_path(&app.runtime, &canvas, &id, &q.path, false)?;
+    let root = app.runtime.workspace(&canvas, &id)?;
+    let binding = check_workspace_binding(&app.runtime, &root, q.expected_binding_id.as_deref())?;
+    let path = file_path_in_root(&root, &q.path, false)?;
     let entries = std::fs::read_dir(path).map_err(|_| ApiError::not_found())?;
     let mut values = Vec::new();
     for entry in entries.take(2001) {
@@ -767,7 +798,9 @@ async fn files(
         values.push(json!({"name":entry.file_name().to_string_lossy(),"directory":metadata.is_dir(),"symlink":metadata.is_symlink()}));
     }
     values.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
-    Ok(Json(json!({"entries":values,"runtimeOnly":true})))
+    Ok(Json(
+        json!({"entries":values,"runtimeOnly":true,"bindingId":binding}),
+    ))
 }
 async fn read_file(
     State(app): State<App>,
@@ -776,7 +809,9 @@ async fn read_file(
     Query(q): Query<FileQuery>,
 ) -> ApiResult<Json<Value>> {
     access(&app, &h, &canvas, true)?;
-    let path = file_path(&app.runtime, &canvas, &id, &q.path, false)?;
+    let root = app.runtime.workspace(&canvas, &id)?;
+    let binding = check_workspace_binding(&app.runtime, &root, q.expected_binding_id.as_deref())?;
+    let path = file_path_in_root(&root, &q.path, false)?;
     let mut file = open_regular(&path)?;
     let mut bytes = Vec::new();
     Read::by_ref(&mut file)
@@ -787,7 +822,7 @@ async fn read_file(
         return Err(ApiError::bad("FILES_LIMIT", "파일 읽기는 최대 1MiB입니다"));
     }
     Ok(Json(
-        json!({"content":STANDARD.encode(&bytes),"encoding":"base64","sha256":store::digest(&bytes),"runtimeOnly":true}),
+        json!({"content":STANDARD.encode(&bytes),"encoding":"base64","sha256":store::digest(&bytes),"runtimeOnly":true,"bindingId":binding}),
     ))
 }
 fn open_regular(path: &Path) -> ApiResult<std::fs::File> {
@@ -814,6 +849,7 @@ struct FileWrite {
     path: PathBuf,
     content: String,
     expected_sha256: Option<String>,
+    expected_binding_id: Option<String>,
     confirm: bool,
 }
 pub(crate) async fn extension_file(
@@ -827,7 +863,10 @@ pub(crate) async fn extension_file(
         State(app.clone()),
         h.clone(),
         RoutePath((canvas.into(), workspace)),
-        Query(FileQuery { path }),
+        Query(FileQuery {
+            path,
+            expected_binding_id: None,
+        }),
     )
     .await?
     .0)
@@ -838,7 +877,10 @@ async fn write_file(
     RoutePath((canvas, id)): RoutePath<(String, String)>,
     Input(q): Input<FileWrite>,
 ) -> ApiResult<Json<Value>> {
-    access(&app, &h, &canvas, true)?;
+    file_write_access(&app, &h, &canvas)?;
+    let root = app.runtime.workspace(&canvas, &id)?;
+    let initial_binding =
+        check_workspace_binding(&app.runtime, &root, q.expected_binding_id.as_deref())?;
     if !q.confirm {
         return Err(ApiError::bad(
             "FILE_CONFIRM_REQUIRED",
@@ -851,7 +893,7 @@ async fn write_file(
     if bytes.len() > 1024 * 1024 {
         return Err(ApiError::bad("FILES_LIMIT", "파일 저장은 최대 1MiB입니다"));
     }
-    let path = file_path(&app.runtime, &canvas, &id, &q.path, true)?;
+    let path = file_path_in_root(&root, &q.path, true)?;
     let _write = app.runtime.file_writes.lock().unwrap();
     let existed = path.exists();
     let permissions = if existed {
@@ -908,6 +950,16 @@ async fn write_file(
     temp.write_all(&bytes)
         .and_then(|()| temp.as_file().sync_all())
         .map_err(|_| ApiError::internal())?;
+    // File replacement is a document-linked write, unlike inspecting an owner's
+    // private checkout. Recheck current authority immediately before publishing.
+    file_write_access(&app, &h, &canvas)?;
+    // Hold the alias map through publication so a concurrent attach/detach cannot
+    // move this alias between the final identity check and persist.
+    let bindings = app.runtime.workspaces.lock().unwrap();
+    let selected = bindings.get(&(canvas.clone(), id.clone())).ok_or_else(|| {
+        ApiError::conflict("WORKSPACE_CHANGED", "선택한 폴더 연결이 해제되었습니다")
+    })?;
+    let binding = check_workspace_binding(&app.runtime, selected, Some(&initial_binding))?;
     if let Some(expected) = expected {
         if store::digest(&read_current()?) != *expected {
             return Err(ApiError::conflict(
@@ -925,8 +977,18 @@ async fn write_file(
         })?;
     }
     Ok(Json(
-        json!({"ok":true,"sha256":store::digest(&bytes),"runtimeOnly":true}),
+        json!({"ok":true,"sha256":store::digest(&bytes),"runtimeOnly":true,"bindingId":binding}),
     ))
+}
+fn file_write_access(app: &App, headers: &HeaderMap, canvas: &str) -> ApiResult<String> {
+    if app.device.is_some() {
+        let identity = crate::device::authorize_blocking(app, headers, canvas)?;
+        identity.require_owner()?;
+        identity.require_write()?;
+        app.runtime.enabled()?;
+        return Ok(identity.user);
+    }
+    access(app, headers, canvas, true)
 }
 fn shells() -> Vec<&'static str> {
     let candidates = if cfg!(windows) {

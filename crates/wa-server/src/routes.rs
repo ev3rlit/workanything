@@ -35,6 +35,13 @@ struct Title {
     title: String,
 }
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct CreateCanvasRequest {
+    title: String,
+    #[serde(default)]
+    initial_objects: Vec<wa_core::Object>,
+}
+#[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Member {
     email: String,
@@ -222,11 +229,15 @@ async fn capabilities(State(app): State<App>) -> Json<Value> {
         "request",
         "decision",
         "board",
+        "ide-project",
+        "ide-file",
+        "ide-view",
         "plugin:*"
     ]);
     value["objectKindList"] = json!(
         "built-in examples; unknown/custom payload is preserved, renderer availability is separate"
     );
+    value["ide"] = json!({"modelVersion":1,"sourceMode":"managed","canonicalText":"same-Object-Y.Text","views":["code","document","table","runtime"],"profiles":[{"kind":"web-static","version":1,"separateHostRequired":true,"automaticStart":false}],"fileTextBytes":1_000_000,"deviceSecretsInDocument":false,"runtimeAvailabilityRequiresExplicitHostAndUserPermission":true});
     value["conditions"] = json!({"serverRenderer":false,"guiRendererRequiredFor":["html","png","jpeg","webp","pdf"],"runtimeOperatorOptIn":app.runtime.enabled().is_ok(),"runtimeConfigurationIsNotExecutionProof":true,"cliDatabaseWriter":false,"closedDocumentOwner":"same-server-directory-lock","localFileIPC":"not-used; server owns storage for open and closed documents"});
     Json(value)
 }
@@ -329,15 +340,20 @@ async fn create_canvas(
     capability: Option<axum::Extension<Arc<crate::personal_owner::Capability>>>,
     h: HeaderMap,
     Path(id): Path<String>,
-    Input(input): Input<Title>,
+    Input(input): Input<CreateCanvasRequest>,
 ) -> ApiResult<Json<Value>> {
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
         return Ok(Json(
-            json!({"canvas":crate::personal_owner::execute(&s.db,"createPersonalCanvas",&json!({"projectId":id,"title":input.title}))?}),
+            json!({"canvas":crate::personal_owner::execute(&s.db,"createPersonalCanvas",&json!({"projectId":id,"title":input.title,"initialObjects":input.initial_objects}))?}),
         ));
     }
-    Ok(Json(s.create_canvas(&auth(&s, &h)?, &id, &input.title)?))
+    let user = auth(&s, &h)?;
+    Ok(Json(if input.initial_objects.is_empty() {
+        s.create_canvas(&user, &id, &input.title)?
+    } else {
+        s.create_canvas_seeded(&user, &id, &input.title, input.initial_objects)?
+    }))
 }
 async fn canvas(
     State(app): State<App>,

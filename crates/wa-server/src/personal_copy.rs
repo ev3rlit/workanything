@@ -90,7 +90,20 @@ fn rewrite(
             }
         }
         Value::Object(fields) => {
-            for item in fields.values_mut() {
+            // Managed source is literal bytes; runtime assets belong to file metadata.
+            // Rewriting asset-looking strings in code corrupts the shared file.
+            let source_file = fields.get("kind").and_then(Value::as_str) == Some("html")
+                || (fields.get("kind").and_then(Value::as_str) == Some("ide-file")
+                    && fields
+                        .get("data")
+                        .and_then(|data| data.get("ideFile"))
+                        .and_then(|file| file.get("namespace"))
+                        .and_then(Value::as_str)
+                        == Some(wa_core::canvas_ide::FILE_NAMESPACE));
+            for (key, item) in fields.iter_mut() {
+                if source_file && key == "text" {
+                    continue;
+                }
                 rewrite(item, mapping, seen)?;
             }
         }
@@ -287,6 +300,71 @@ mod tests {
             s.db.query_row("SELECT count(*) FROM canvases", [], |r| r.get::<_, i64>(0))
                 .unwrap(),
             0
+        );
+    }
+
+    #[test]
+    fn managed_source_is_literal_and_binary_reference_is_copied() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut s = store::Store::open(&dir.path().join("test.db")).unwrap();
+        let a = s
+            .register("ide-owner@example.test", "소유자", "test-password-123")
+            .unwrap();
+        let user = a["user"]["id"].as_str().unwrap();
+        let p = s.create_project(user, "팀").unwrap();
+        let project = p["project"]["id"].as_str().unwrap();
+        let reference = format!("personal-asset:{}", store::id());
+        let literal = format!(
+            "const example = '{reference}';\r\nconst unused = 'personal-asset:literal-only';"
+        );
+        let make = |id: &str, kind: &str, text: &str, data: Value| {
+            serde_json::from_value::<wa_core::Object>(json!({"id":id,"kind":kind,"x":0,"y":0,"width":200,"height":150,"text":text,"data":data})).unwrap()
+        };
+        let request = CopyInput {
+            request_id: store::id(),
+            title: "관리형 프로젝트 사본".into(),
+            objects: vec![
+                make(
+                    "managed-project",
+                    "ide-project",
+                    "",
+                    json!({"ide":{"namespace":wa_core::canvas_ide::PROJECT_NAMESPACE,"version":1,"source":"managed","entries":{},"profiles":{"static":{"id":"static","kind":"web-static","version":1}}}}),
+                ),
+                make(
+                    "source-file",
+                    "ide-file",
+                    &literal,
+                    json!({"ideFile":{"namespace":wa_core::canvas_ide::FILE_NAMESPACE,"projectId":"managed-project","path":"src/main.js","mediaType":"text/javascript","encoding":"utf-8"}}),
+                ),
+                make(
+                    "binary-file",
+                    "ide-file",
+                    "",
+                    json!({"ideFile":{"namespace":wa_core::canvas_ide::FILE_NAMESPACE,"projectId":"managed-project","path":"assets/a.bin","mediaType":"application/octet-stream","encoding":"binary","assetRef":reference}}),
+                ),
+            ],
+            assets: vec![Attachment {
+                reference,
+                name: "a.bin".into(),
+                mime: "application/octet-stream".into(),
+                base64: STANDARD.encode(b"source bytes"),
+            }],
+        };
+        let result = commit(&s, user, project, request).unwrap();
+        let document = s
+            .canvas(user, result["canvas"]["id"].as_str().unwrap())
+            .unwrap();
+        let objects = document["objects"].as_array().unwrap();
+        assert_eq!(
+            objects.iter().find(|o| o["id"] == "source-file").unwrap()["text"],
+            literal
+        );
+        assert!(
+            objects.iter().find(|o| o["id"] == "binary-file").unwrap()["data"]["ideFile"]
+                ["assetRef"]
+                .as_str()
+                .unwrap()
+                .starts_with("/api/assets/")
         );
     }
 }

@@ -1,9 +1,28 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { installSessionGateway } = require("../gateway.cjs");
+const {
+  installSessionGateway,
+  personalDeviceMethod,
+  deviceFailureMessage,
+} = require("../gateway.cjs");
 const { mkdtemp, writeFile, rm } = require("node:fs/promises");
 const path = require("node:path");
 const { tmpdir } = require("node:os");
+
+test("기기 HTTP 충돌의 machine code를 IPC 오류 메시지에서 보존한다", () => {
+  assert.equal(
+    deviceFailureMessage({ code: "FILE_CHANGED", message: "다른 원문" }, 409),
+    "FILE_CHANGED · 다른 원문",
+  );
+  assert.equal(
+    deviceFailureMessage({ code: "NOT_AUTHORIZED", message: "권한 없음" }, 403),
+    "NOT_AUTHORIZED · 권한 없음",
+  );
+  assert.equal(
+    deviceFailureMessage({ code: "bad\ncode", message: {} }, 500),
+    "DEVICE_HTTP_ERROR · 개인 실행 요청 실패 (500)",
+  );
+});
 
 function fixture(options = {}) {
   const handlers = new Map(),
@@ -35,13 +54,111 @@ function fixture(options = {}) {
     ...options,
   });
   const request = (route, initiator, init = {}) => {
-    const req = new Request("https://canvas.example.test" + route, init);
+    const req = new Request(
+      /^https?:/.test(route) ? route : "https://canvas.example.test" + route,
+      init,
+    );
     if (initiator !== undefined)
       Object.defineProperty(req, "initiatorOrigin", { value: initiator });
     return handlers.get("https")(req);
   };
   return { request, calls, gateway, handlers, approvals: () => approvals };
 }
+
+test("a missing Origin is restored only for exact opt-in IDE management requests", async () => {
+  const f = fixture({ ideHostOrigin: "http://localhost:4792" });
+  await f.request("http://localhost:4792/runs", "https://canvas.example.test", {
+    method: "POST",
+    headers: { Authorization: "Bearer explicitly-provided-source-key" },
+    body: "{}",
+  });
+  assert.equal(
+    f.calls[0].request.headers.get("origin"),
+    "https://canvas.example.test",
+  );
+  assert.equal(
+    f.calls[0].request.headers.get("authorization"),
+    "Bearer explicitly-provided-source-key",
+  );
+  assert.equal(f.calls[0].request.headers.get("x-wa-device-key"), null);
+  assert.equal(f.approvals(), 0);
+  for (const origin of [undefined, "null", "https://foreign.example.test"]) {
+    await f.request("http://localhost:4792/runs", origin, {
+      method: "POST",
+      body: "{}",
+    });
+    assert.equal(f.calls.at(-1).request.headers.get("origin"), null);
+    assert.equal(f.calls.at(-1).request.headers.get("authorization"), null);
+    assert.equal(f.calls.at(-1).request.headers.get("x-wa-device-key"), null);
+  }
+  for (const url of [
+    "http://localhost:4793/runs",
+    "http://127.0.0.1:4792/runs",
+    "http://localhost:4792/other",
+    "http://localhost:4792/runs?query=1",
+    "http://localhost:4792/r/" + "c".repeat(64) + "/index.html",
+  ]) {
+    await f.request(url, "https://canvas.example.test");
+    assert.equal(f.calls.at(-1).request.headers.get("origin"), null, url);
+  }
+  await f.request("http://localhost:4792/runs", "https://canvas.example.test", {
+    headers: { Origin: "https://original.example.test" },
+  });
+  assert.equal(
+    f.calls.at(-1).request.headers.get("origin"),
+    "https://original.example.test",
+  );
+  f.gateway.close();
+});
+
+test("an invalid optional IDE origin never enables Origin restoration", async () => {
+  const f = fixture({ ideHostOrigin: "http://private.example:4792" });
+  await f.request(
+    "http://private.example:4792/runs",
+    "https://canvas.example.test",
+  );
+  assert.equal(f.calls[0].request.headers.get("origin"), null);
+  assert.equal(f.calls[0].request.headers.get("authorization"), null);
+  f.gateway.close();
+});
+
+test("personal PUT is limited to the exact logical workspace file route", () => {
+  assert.equal(
+    personalDeviceMethod(
+      "PUT",
+      "/canvases/canvas-id/runtime/workspaces/main/file",
+    ),
+    true,
+  );
+  assert.equal(
+    personalDeviceMethod(
+      "PUT",
+      "/canvases/canvas-id/runtime/workspaces/work.tree-1/file",
+    ),
+    true,
+  );
+  for (const path of [
+    "/runtime/config",
+    "/personal/documents/id",
+    "/canvases/canvas-id/objects",
+    "/canvases/canvas-id/runtime/terminals",
+    "/canvases/canvas-id/runtime/workspaces/main/files",
+    "/canvases/canvas-id/runtime/workspaces/main/file/child",
+    "/canvases/canvas-id/runtime/workspaces/main%2fother/file",
+    "/canvases/canvas-id/runtime/workspaces/main:other/file",
+    "/api/canvases/canvas-id/runtime/workspaces/main/file",
+  ])
+    assert.equal(personalDeviceMethod("PUT", path), false, path);
+  assert.equal(
+    personalDeviceMethod(
+      "OPTIONS",
+      "/canvases/canvas-id/runtime/workspaces/main/file",
+    ),
+    false,
+  );
+  for (const method of ["GET", "POST", "PATCH", "DELETE"])
+    assert.equal(personalDeviceMethod(method, "/runtime/config"), true);
+});
 
 test("opaque, absent and foreign initiating origins cannot obtain a device key", async () => {
   const f = fixture();

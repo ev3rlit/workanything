@@ -1,4 +1,5 @@
 //! Shared document contract. CRDT bytes, not exported JSON, are the source of truth.
+pub mod canvas_ide;
 mod context;
 pub mod media_mime;
 mod object_views;
@@ -66,6 +67,9 @@ pub fn is_builtin_kind(kind: &str) -> bool {
             | "variable"
             | "theme"
             | "ui-screen"
+            | "ide-project"
+            | "ide-file"
+            | "ide-view"
     )
 }
 
@@ -404,6 +408,7 @@ pub fn validate_objects(items: &[Object]) -> Result<()> {
             return Err(Error("오브젝트 좌표·크기가 유효하지 않습니다".into()));
         }
     }
+    canvas_ide::validate(items)?;
     let mut complete = std::collections::HashSet::new();
     for item in items {
         let mut parent = Some(item.id.as_str());

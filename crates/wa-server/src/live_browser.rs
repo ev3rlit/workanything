@@ -71,7 +71,7 @@ fn identity(app: &App, h: &HeaderMap, canvas: &str, write: bool, manage: bool) -
         }
         app.runtime.enabled()?;
         return Ok(
-            json!({"id":i.user,"name":i.name,"editor":i.local_owner||i.role!="viewer","operator":i.local_owner}),
+            json!({"id":i.user,"name":i.name,"editor":i.local_owner||i.role!="viewer","operator":i.local_owner,"documentWritable":i.role!="viewer"}),
         );
     }
     #[cfg(not(test))]
@@ -97,7 +97,9 @@ fn identity(app: &App, h: &HeaderMap, canvas: &str, write: bool, manage: bool) -
                 .query_row("SELECT name FROM users WHERE id=?", [&user], |row| {
                     row.get(0)
                 })?;
-        Ok(json!({"id":user,"name":name,"editor":role!="viewer","operator":operator}))
+        Ok(
+            json!({"id":user,"name":name,"editor":role!="viewer","operator":operator,"documentWritable":role!="viewer"}),
+        )
     }
 }
 async fn rpc(app: &App, body: Value) -> ApiResult<Value> {
@@ -164,7 +166,7 @@ async fn rpc(app: &App, body: Value) -> ApiResult<Value> {
 async fn capabilities(State(app): State<App>, h: HeaderMap) -> ApiResult<Json<Value>> {
     let (_, _, local_owner) = crate::device::actor(&app, &h).await?;
     Ok(Json(
-        json!({"enabled":if app.device.is_some(){crate::content_host::browser_available()}else{app.runtime.enabled().is_ok()&&configuration().is_ok()},"deviceOwned":app.device.is_some(),"localOwner":local_owner,"sandbox":true,"sessionsSharedOnlyByExplicitConsent":true,"default":"private","transport":"authenticated-jpeg-and-typed-input","maxFps":2,"runtimeOnly":true}),
+        json!({"enabled":if app.device.is_some(){crate::content_host::browser_available()}else{app.runtime.enabled().is_ok()&&configuration().is_ok()},"deviceOwned":app.device.is_some(),"localOwner":local_owner,"sandbox":true,"sessionsSharedOnlyByExplicitConsent":true,"default":"private","transport":"authenticated-jpeg-and-typed-input","maxFps":2,"snapshotIsolation":{"enabled":app.device.is_some()&&crate::content_host::snapshot_available(),"kind":"snapshot-only","profile":"web-static","profileVersion":1,"requiresDeviceOwner":true,"heldKeys":false},"runtimeOnly":true}),
     ))
 }
 async fn source(
@@ -237,21 +239,25 @@ async fn create(
     Input(input): Input<Value>,
 ) -> ApiResult<Json<Value>> {
     let actor = identity(&app, &h, &canvas, true, true)?;
+    let snapshot = crate::content_host::snapshot_policy(&input)?;
     let object_id = input["objectId"]
         .as_str()
         .ok_or_else(|| ApiError::bad("BROWSER_OBJECT", "브라우저 오브젝트 ID가 필요합니다"))?;
     {
-        let document = crate::device::authorize(&app, &h, &canvas).await?.document;
-        if !document["objects"].as_array().is_some_and(|objects| {
-            objects.iter().any(|object| {
-                object["id"] == object_id
-                    && ["browser", "preview"].contains(&object["kind"].as_str().unwrap_or(""))
+        let identity = crate::device::authorize(&app, &h, &canvas).await?;
+        if let Some(policy) = &snapshot {
+            identity.require_write()?;
+            validate_snapshot_view(&identity.document, object_id, policy)?;
+        } else if !identity.document["objects"]
+            .as_array()
+            .is_some_and(|objects| {
+                objects.iter().any(|object| {
+                    object["id"] == object_id
+                        && ["browser", "preview"].contains(&object["kind"].as_str().unwrap_or(""))
+                })
             })
-        }) {
-            return Err(ApiError::bad(
-                "BROWSER_OBJECT",
-                "캔버스에 browser/preview 오브젝트를 먼저 만드세요",
-            ));
+        {
+            return Err(ApiError::bad("BROWSER_OBJECT", "캔버스에 browser/preview 오브젝트를 먼저 만드세요. IDE 실행은 snapshot-only 모드가 필요합니다"));
         }
     }
     let mut body = input
@@ -267,6 +273,67 @@ async fn create(
     }
     identity(&app, &h, &canvas, true, true)?;
     Ok(Json(value))
+}
+
+fn validate_snapshot_view(
+    document: &Value,
+    object_id: &str,
+    policy: &crate::content_host::SnapshotPolicy,
+) -> ApiResult<()> {
+    use wa_core::canvas_ide::{
+        FileEncoding, FileView, ManagedFile, ManagedProject, ProfileKind, ViewKind, FILE_NAMESPACE,
+        PROJECT_NAMESPACE, VIEW_NAMESPACE,
+    };
+    let invalid = || {
+        ApiError::bad("BROWSER_SNAPSHOT_OBJECT", "snapshot 실행은 같은 관리형 프로젝트의 runtime 보기·HTML entry·web-static v1 profile에 연결해야 합니다")
+    };
+    let objects = document["objects"].as_array().ok_or_else(invalid)?;
+    let object = objects
+        .iter()
+        .find(|object| object["id"] == object_id && object["kind"] == "ide-view")
+        .ok_or_else(invalid)?;
+    let view: FileView =
+        serde_json::from_value(object["data"]["ideView"].clone()).map_err(|_| invalid())?;
+    let isolation = &policy.isolation;
+    if view.namespace != VIEW_NAMESPACE
+        || !matches!(view.view, ViewKind::Runtime)
+        || view.project_id != isolation.project_id
+        || view.target_id != isolation.entry_id
+    {
+        return Err(invalid());
+    }
+    let object = objects
+        .iter()
+        .find(|object| object["id"] == view.project_id && object["kind"] == "ide-project")
+        .ok_or_else(invalid)?;
+    let project: ManagedProject =
+        serde_json::from_value(object["data"]["ide"].clone()).map_err(|_| invalid())?;
+    let entry = project.entries.get(&view.target_id).ok_or_else(invalid)?;
+    let profile = project
+        .profiles
+        .get(&entry.profile_id)
+        .ok_or_else(invalid)?;
+    let object = objects
+        .iter()
+        .find(|object| object["id"] == entry.file_id && object["kind"] == "ide-file")
+        .ok_or_else(invalid)?;
+    let file: ManagedFile =
+        serde_json::from_value(object["data"]["ideFile"].clone()).map_err(|_| invalid())?;
+    if project.namespace != PROJECT_NAMESPACE
+        || project.version != 1
+        || profile.version != 1
+        || !matches!(profile.kind, ProfileKind::WebStatic)
+        || profile.id != isolation.profile_id
+        || file.namespace != FILE_NAMESPACE
+        || file.project_id != view.project_id
+        || file.deleted == Some(true)
+        || file.encoding != FileEncoding::Utf8
+        || file.media_type != "text/html"
+        || file.path != policy.entry_path
+    {
+        return Err(invalid());
+    }
+    Ok(())
 }
 async fn state(
     State(app): State<App>,
@@ -330,7 +397,8 @@ async fn action(
     Path((canvas, session)): Path<(String, String)>,
     Input(input): Input<Value>,
 ) -> ApiResult<Json<Value>> {
-    let manage = ["share", "control", "close"].contains(&input["type"].as_str().unwrap_or(""));
+    let manage =
+        ["share", "control", "close", "debug"].contains(&input["type"].as_str().unwrap_or(""));
     let actor = identity(&app, &h, &canvas, true, manage)?;
     if input["type"] == "control" {
         let target = input["userId"]
@@ -339,7 +407,14 @@ async fn action(
         let write = app.device.is_none() || actor["id"] != target;
         crate::device::require_member(&app, &h, &canvas, target, write).await?;
     }
-    let mut value=rpc(&app,json!({"action":"action","canvasId":canvas,"sessionId":session,"actor":actor,"operation":input})).await?;
+    let mut body = json!({"action":"action","canvasId":canvas,"sessionId":session,"actor":actor,"operation":input});
+    if body["operation"]["type"] == "debug" {
+        let identity = crate::device::authorize(&app, &h, &canvas).await?;
+        identity.require_owner()?;
+        identity.require_write()?;
+        body["debugDocument"] = identity.document;
+    }
+    let mut value = rpc(&app, body).await?;
     if let Some(session) = value.get_mut("state") {
         check_source(&app, &canvas, session).await;
     }

@@ -6,6 +6,7 @@ mod capabilities;
 mod config;
 mod device_session;
 mod history;
+mod ide;
 mod identity;
 mod media;
 mod native_window;
@@ -73,6 +74,9 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Action {
+    /// 관리형 IDE 파일의 조회·검색과 원문 SHA/revision을 확인한 편집 제안입니다.
+    #[command(subcommand)]
+    Ide(ide::Action),
     /// 로그인 없이 private owner의 개인 문서를 공통 명령으로 조회·편집합니다.
     Personal(personal::Options),
     /// 기존 Electron의 명시 승인 뒤 Rust 개인 실행을 소유합니다. token은 stdin만 사용합니다.
@@ -413,6 +417,7 @@ fn run(cli: Cli) -> Result<Value> {
     let api =
         Api::new(&normalized, token, cli.timeout)?.with_device(cli.device_descriptor.as_deref())?;
     match cli.command {
+        Action::Ide(action) => ide::run(&api, action),
         Action::Personal(_) => unreachable!(),
         Action::Device(_) => unreachable!(),
         Action::Agent(action) => agent::run(&api, action, &path, &mut config),

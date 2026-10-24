@@ -12,11 +12,210 @@ use std::{
     time::{Duration, Instant},
 };
 use tungstenite::{stream::MaybeTlsStream, Message, WebSocket};
+#[path = "content_debugger.rs"]
+mod debugger;
 
 struct Cdp {
     socket: WebSocket<MaybeTlsStream<TcpStream>>,
     next: u64,
     navigation: u64,
+    snapshot: Option<SnapshotPolicy>,
+    blocked_requests: u64,
+    debugger: Option<debugger::DebugSession>,
+}
+
+#[derive(Clone, serde::Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub(crate) struct SnapshotIsolation {
+    kind: String,
+    pub snapshot_id: String,
+    pub project_id: String,
+    pub entry_id: String,
+    pub profile_id: String,
+    profile_version: u32,
+}
+
+#[derive(Clone)]
+pub(crate) struct SnapshotPolicy {
+    pub isolation: SnapshotIsolation,
+    prefix: String,
+    pub entry_path: String,
+}
+
+fn snapshot_origin() -> ApiResult<reqwest::Url> {
+    let configured = std::env::var("WA_IDE_HOST_ORIGIN").map_err(|_| {
+        bad(
+            "BROWSER_SNAPSHOT_DISABLED",
+            "운영자가 WA_IDE_HOST_ORIGIN의 전용 정적 호스트를 명시적으로 연결해야 합니다",
+        )
+    })?;
+    let origin = reqwest::Url::parse(&configured).map_err(|_| {
+        bad(
+            "BROWSER_SNAPSHOT_CONFIG",
+            "전용 정적 호스트 origin을 확인하세요",
+        )
+    })?;
+    if origin.scheme() != "http"
+        || origin.host_str() != Some("localhost")
+        || !origin.username().is_empty()
+        || origin.password().is_some()
+        || origin.path() != "/"
+        || origin.query().is_some()
+        || origin.fragment().is_some()
+        || origin.origin().ascii_serialization() != configured
+    {
+        return Err(bad("BROWSER_SNAPSHOT_CONFIG", "전용 정적 호스트는 정확한 http://localhost:PORT origin이어야 합니다. 앱·다른 기기 주소를 허용하지 않습니다"));
+    }
+    Ok(origin)
+}
+
+pub(crate) fn snapshot_available() -> bool {
+    snapshot_origin().is_ok() && browser_available()
+}
+
+pub(crate) fn snapshot_policy(input: &Value) -> ApiResult<Option<SnapshotPolicy>> {
+    let Some(value) = input.get("isolation") else {
+        return Ok(None);
+    };
+    let isolation: SnapshotIsolation = serde_json::from_value(value.clone()).map_err(|_| {
+        bad(
+            "BROWSER_SNAPSHOT_INPUT",
+            "snapshot 실행 격리 형식을 확인하세요",
+        )
+    })?;
+    if isolation.kind != "snapshot-only"
+        || isolation.profile_version != 1
+        || isolation.snapshot_id.len() != 64
+        || !isolation
+            .snapshot_id
+            .bytes()
+            .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+    {
+        return Err(bad(
+            "BROWSER_SNAPSHOT_INPUT",
+            "web-static v1의 정확한 snapshot 식별이 필요합니다",
+        ));
+    }
+    for value in [
+        &isolation.project_id,
+        &isolation.entry_id,
+        &isolation.profile_id,
+    ] {
+        if value.is_empty()
+            || value.len() > 128
+            || !value
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"_.:-".contains(&b))
+        {
+            return Err(bad(
+                "BROWSER_SNAPSHOT_INPUT",
+                "프로젝트·entry·profile ID 형식을 확인하세요",
+            ));
+        }
+    }
+    let origin = snapshot_origin()?;
+    let target = reqwest::Url::parse(input["url"].as_str().unwrap_or(""))
+        .map_err(|_| bad("BROWSER_SNAPSHOT_URL", "snapshot 실행 URL이 필요합니다"))?;
+    if target.origin() != origin.origin()
+        || !target.username().is_empty()
+        || target.password().is_some()
+        || target.query().is_some()
+        || target.fragment().is_some()
+    {
+        return Err(bad(
+            "BROWSER_SNAPSHOT_URL",
+            "운영자가 연결한 전용 정적 호스트의 snapshot만 실행합니다",
+        ));
+    }
+    let parts: Vec<_> = target.path().split('/').collect();
+    if parts.len() < 4
+        || !parts[0].is_empty()
+        || parts[1] != "r"
+        || parts[2].len() != 64
+        || !parts[2]
+            .bytes()
+            .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+    {
+        return Err(bad(
+            "BROWSER_SNAPSHOT_URL",
+            "한 snapshot의 /r/<capability>/ 상대 파일 URL이 필요합니다",
+        ));
+    }
+    let entry_path = percent_encoding::percent_decode_str(&parts[3..].join("/"))
+        .decode_utf8()
+        .map_err(|_| bad("BROWSER_SNAPSHOT_URL", "UTF-8 entry 경로가 필요합니다"))?
+        .into_owned();
+    if !wa_core::canvas_ide::valid_relative_path(&entry_path) {
+        return Err(bad(
+            "BROWSER_SNAPSHOT_URL",
+            "snapshot entry 상대 경로를 확인하세요",
+        ));
+    }
+    Ok(Some(SnapshotPolicy {
+        isolation,
+        prefix: format!("{}/r/{}/", origin.origin().ascii_serialization(), parts[2]),
+        entry_path,
+    }))
+}
+
+impl SnapshotPolicy {
+    fn allows(&self, target: &str, method: &str) -> bool {
+        if !matches!(method, "GET" | "HEAD" | "OPTIONS") {
+            return false;
+        }
+        reqwest::Url::parse(target).is_ok_and(|url| {
+            url.username().is_empty()
+                && url.password().is_none()
+                && url.as_str().starts_with(&self.prefix)
+        })
+    }
+    fn verify_host(&self, target: &str) -> ApiResult<()> {
+        let client = reqwest::blocking::Client::builder()
+            .timeout(Duration::from_secs(5))
+            .no_proxy()
+            .redirect(reqwest::redirect::Policy::none())
+            .build()
+            .map_err(|_| ApiError::internal())?;
+        let response = client.head(target).send().map_err(|_| {
+            bad(
+                "BROWSER_SNAPSHOT_HOST",
+                "전용 정적 호스트의 snapshot을 확인할 수 없습니다",
+            )
+        })?;
+        let csp = response
+            .headers()
+            .get("content-security-policy")
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("");
+        let directives: Vec<_> = csp.split(';').map(str::trim).collect();
+        if !response.status().is_success()
+            || response
+                .headers()
+                .get("x-wa-ide-snapshot")
+                .and_then(|v| v.to_str().ok())
+                != Some(self.isolation.snapshot_id.as_str())
+            || response
+                .headers()
+                .get("content-type")
+                .and_then(|v| v.to_str().ok())
+                .is_none_or(|v| v.split(';').next() != Some("text/html"))
+            || ![
+                "sandbox allow-scripts",
+                "frame-src 'none'",
+                "worker-src 'none'",
+                "object-src 'none'",
+                "form-action 'none'",
+            ]
+            .iter()
+            .all(|value| directives.contains(value))
+        {
+            return Err(bad("BROWSER_SNAPSHOT_HOST", "호스트의 snapshot ID·HTML·sandbox 정책이 요청과 다릅니다. 실행을 시작하지 않았습니다"));
+        }
+        Ok(())
+    }
+    fn metadata(&self, blocked_requests: u64) -> Value {
+        json!({"kind":"snapshot-only","label":"HTTP snapshot 자원 필터","snapshotId":self.isolation.snapshot_id,"projectId":self.isolation.project_id,"entryId":self.isolation.entry_id,"profileId":self.isolation.profile_id,"profile":"web-static","profileVersion":1,"httpRequestPolicy":"exact-snapshot-prefix","osNetworkIsolation":false,"blockedRequests":blocked_requests,"transport":"authenticated-jpeg-and-typed-input","frameIntervalMs":500,"heldKeys":false,"idleRequests":"paused-until-state-or-frame-pump","runtimeOnly":true})
+    }
 }
 impl Cdp {
     fn connect(url: &str) -> ApiResult<Self> {
@@ -37,6 +236,9 @@ impl Cdp {
             socket,
             next: 0,
             navigation: 0,
+            snapshot: None,
+            blocked_requests: 0,
+            debugger: None,
         })
     }
     fn call(&mut self, method: &str, params: Value) -> ApiResult<Value> {
@@ -49,6 +251,11 @@ impl Cdp {
                     .into(),
             ))
             .map_err(|_| bad("BROWSER_CDP", "브라우저 연결이 끊겼습니다"))?;
+        // Input ACKs can wait for a paused handler to resume. Release events
+        // already belonging to that input are queued without holding the RPC mutex.
+        if self.debug_paused() && method.starts_with("Input.") {
+            return Ok(json!({"queued":true,"paused":true}));
+        }
         let started = Instant::now();
         while started.elapsed() < Duration::from_secs(10) {
             let message = self.socket.read().map_err(|_| {
@@ -62,6 +269,42 @@ impl Cdp {
                     return Err(bad("BROWSER_LIMIT", "콘텐츠 응답 크기 제한 초과"));
                 }
                 let value: Value = serde_json::from_str(&text).map_err(|_| ApiError::internal())?;
+                self.debug_event(&value);
+                if value["method"] == "Debugger.paused" && method.starts_with("Input.") {
+                    return Ok(json!({"accepted":true,"paused":true}));
+                }
+                if value["method"] == "Fetch.requestPaused" {
+                    let request = &value["params"];
+                    let allowed = self.snapshot.as_ref().is_some_and(|policy| {
+                        policy.allows(
+                            request["request"]["url"].as_str().unwrap_or(""),
+                            request["request"]["method"].as_str().unwrap_or(""),
+                        )
+                    });
+                    self.next += 1;
+                    if !allowed {
+                        self.blocked_requests += 1;
+                    }
+                    let (method, params) = if allowed {
+                        (
+                            "Fetch.continueRequest",
+                            json!({"requestId":request["requestId"]}),
+                        )
+                    } else {
+                        (
+                            "Fetch.failRequest",
+                            json!({"requestId":request["requestId"],"errorReason":"BlockedByClient"}),
+                        )
+                    };
+                    self.socket
+                        .send(Message::Text(
+                            json!({"id":self.next,"method":method,"params":params})
+                                .to_string()
+                                .into(),
+                        ))
+                        .map_err(|_| bad("BROWSER_CDP", "snapshot 요청 격리 연결이 끊겼습니다"))?;
+                    continue;
+                }
                 if value["method"] == "Page.frameNavigated"
                     && value["params"]["frame"].get("parentId").is_none()
                 {
@@ -87,6 +330,16 @@ impl Cdp {
             return Err(bad("BROWSER_CONTENT", "페이지 상태를 읽을 수 없습니다"));
         }
         Ok(value["result"]["value"].clone())
+    }
+    fn safe_page_metadata(&mut self) -> ApiResult<Value> {
+        let tree = self.call("Page.getFrameTree", json!({}))?;
+        let history = self.call("Page.getNavigationHistory", json!({}))?;
+        let entry = history["currentIndex"]
+            .as_u64()
+            .and_then(|index| history["entries"].get(index as usize));
+        Ok(
+            json!({"title":entry.and_then(|entry|entry["title"].as_str()).unwrap_or(""),"url":tree["frameTree"]["frame"]["url"],"marker":null}),
+        )
     }
 }
 struct BrowserProcess {
@@ -128,6 +381,7 @@ struct Browser {
     frame: Option<(Instant, Value)>,
     workspace: Option<String>,
     last_pick: Option<Value>,
+    snapshot: Option<SnapshotPolicy>,
 }
 fn browsers() -> &'static Mutex<HashMap<String, Browser>> {
     static VALUE: OnceLock<Mutex<HashMap<String, Browser>>> = OnceLock::new();
@@ -345,12 +599,23 @@ impl Browser {
                 .as_str()
                 .ok_or_else(ApiError::internal)?;
             let mut cdp = Cdp::connect(target)?;
-            if self.tabs.len() >= 3 {
+            if self.tabs.len() >= 3 || (self.snapshot.is_some() && !self.tabs.is_empty()) {
                 let _ = cdp.call("Page.close", json!({}));
                 continue;
             }
             cdp.call("Page.enable", json!({}))?;
             cdp.call("Network.enable", json!({}))?;
+            if let Some(policy) = &self.snapshot {
+                cdp.snapshot = Some(policy.clone());
+                cdp.call("Network.setBypassServiceWorker", json!({"bypass":true}))?;
+                cdp.call("Network.setCacheDisabled", json!({"cacheDisabled":true}))?;
+                // Request-stage interception also covers main-frame navigation;
+                // Network.setBlockedURLs alone does not block that route.
+                cdp.call(
+                    "Fetch.enable",
+                    json!({"patterns":[{"urlPattern":"*","requestStage":"Request"}]}),
+                )?;
+            }
             cdp.call(
                 "Network.setBlockedURLs",
                 json!({"urls":["file://*","ftp://*","chrome://*","devtools://*"]}),
@@ -409,6 +674,16 @@ impl Browser {
         Ok(())
     }
     fn navigate(&mut self, target: &str) -> ApiResult<()> {
+        if self
+            .snapshot
+            .as_ref()
+            .is_some_and(|policy| !policy.allows(target, "GET"))
+        {
+            return Err(bad(
+                "BROWSER_SNAPSHOT_NAVIGATION",
+                "이 실행은 같은 snapshot의 자원만 탐색할 수 있습니다",
+            ));
+        }
         self.tab()?
             .cdp
             .call("Page.navigate", json!({"url":target}))?;
@@ -431,17 +706,40 @@ impl Browser {
     }
     fn state(&mut self, who: &Value, id: &str) -> ApiResult<Value> {
         self.sync_tabs()?;
-        let metadata=self.tab()?.cdp.eval("({title:document.title,url:location.href,marker:document.querySelector('script#workanything-preview[type=\"application/json\"]')?.textContent?.slice(0,65536)??null})")?;
+        let metadata = if self.tab()?.cdp.debug_enabled() {
+            self.tab()?.cdp.safe_page_metadata()?
+        } else {
+            self.tab()?.cdp.eval("({title:document.title,url:location.href,marker:document.querySelector('script#workanything-preview[type=\"application/json\"]')?.textContent?.slice(0,65536)??null})")?
+        };
         let current = metadata["url"].as_str().unwrap_or("");
-        let source=metadata["marker"].as_str().and_then(|text|serde_json::from_str::<Value>(text).ok()).filter(|v|v["schemaVersion"]==1&&v["revision"].as_str().is_some_and(|s|!s.is_empty()&&s.len()<=256)&&v["fingerprint"].as_str().is_some_and(|s|!s.is_empty()&&s.len()<=256)).map(|v|json!({"status":"reported","revision":v["revision"],"fingerprint":v["fingerprint"],"verification":"loaded-page-marker","workspaceId":self.workspace})).unwrap_or_else(||json!({"status":"unknown","workspaceId":self.workspace,"reason":"로드된 페이지에 반영 소스 표식이 없습니다"}));
+        let source = if let Some(policy) = &self.snapshot {
+            if policy.allows(current, "GET") {
+                json!({"status":"reported","revision":policy.isolation.snapshot_id,"fingerprint":policy.isolation.snapshot_id,"snapshotId":policy.isolation.snapshot_id,"verification":"snapshot-host-header","entryId":policy.isolation.entry_id})
+            } else {
+                json!({"status":"unknown","snapshotId":policy.isolation.snapshot_id,"reason":"snapshot 밖 탐색이 차단되었거나 현재 페이지가 로드되지 않았습니다"})
+            }
+        } else {
+            metadata["marker"].as_str().and_then(|text|serde_json::from_str::<Value>(text).ok()).filter(|v|v["schemaVersion"]==1&&v["revision"].as_str().is_some_and(|s|!s.is_empty()&&s.len()<=256)&&v["fingerprint"].as_str().is_some_and(|s|!s.is_empty()&&s.len()<=256)).map(|v|json!({"status":"reported","revision":v["revision"],"fingerprint":v["fingerprint"],"verification":"loaded-page-marker","workspaceId":self.workspace})).unwrap_or_else(||json!({"status":"unknown","workspaceId":self.workspace,"reason":"로드된 페이지에 반영 소스 표식이 없습니다"}))
+        };
         let mut tabs = Vec::new();
         for tab in self.tabs.values_mut() {
-            let info = tab.cdp.eval("({title:document.title,url:location.href})")?;
-            tabs.push(json!({"id":tab.id,"title":info["title"].as_str().unwrap_or("").chars().take(200).collect::<String>(),"url":public_url(info["url"].as_str().unwrap_or(""))}));
+            let info = if tab.cdp.debug_enabled() {
+                tab.cdp.safe_page_metadata()?
+            } else {
+                tab.cdp.eval("({title:document.title,url:location.href})")?
+            };
+            tabs.push(json!({"id":tab.id,"title":info["title"].as_str().unwrap_or("").chars().take(200).collect::<String>(),"url":if self.snapshot.is_some() { String::new() } else { public_url(info["url"].as_str().unwrap_or("")) }}));
         }
-        Ok(
-            json!({"id":id,"objectId":self.object,"owner":self.owner,"ownerName":self.owner_name,"controller":self.controller,"shared":self.shared,"canControl":who["id"]==self.controller&&who["editor"]==true,"canManage":who["id"]==self.owner&&who["operator"]==true,"url":if who["id"]==self.owner||who["id"]==self.controller{current.to_owned()}else{public_url(current)},"publicUrl":public_url(current),"title":metadata["title"],"device":self.device,"revision":self.revision,"tabs":tabs,"activeTab":self.active,"source":source,"runtimeOnly":true}),
-        )
+        let mut state = json!({"id":id,"objectId":self.object,"owner":self.owner,"ownerName":self.owner_name,"controller":self.controller,"shared":self.shared,"canControl":who["id"]==self.controller&&who["editor"]==true,"canManage":who["id"]==self.owner&&who["operator"]==true,"url":if self.snapshot.is_some() {String::new()} else if who["id"]==self.owner||who["id"]==self.controller{current.to_owned()}else{public_url(current)},"publicUrl":if self.snapshot.is_some(){String::new()}else{public_url(current)},"title":metadata["title"],"device":self.device,"revision":self.revision,"tabs":tabs,"activeTab":self.active,"source":source,"runtimeOnly":true});
+        if let Some(policy) = &self.snapshot {
+            let count = self.tabs.values().map(|tab| tab.cdp.blocked_requests).sum();
+            state["isolation"] = policy.metadata(count);
+            if count > 0 {
+                state["notice"] = json!("snapshot 자원 범위 밖 요청을 차단했습니다");
+            }
+        }
+        state["debugger"] = self.tab()?.cdp.debug_summary();
+        Ok(state)
     }
     fn capture(&mut self, format: &str, element: bool) -> ApiResult<Value> {
         self.apply_viewport()?;
@@ -573,6 +871,18 @@ pub fn revoke_canvas(app: &App, canvas: Option<&str>) {
             || canvas.is_some_and(|c| s.canvas != c)
     });
 }
+/// The existing general browser retains its own execution policy. Only the
+/// managed IDE adapter requires the document to remain writable while running.
+pub fn revoke_readonly_snapshots(app: &App, canvas: &str) {
+    browsers().lock().unwrap().retain(|_, s| {
+        s.snapshot.is_none()
+            || s.canvas != canvas
+            || !s
+                .host
+                .upgrade()
+                .is_some_and(|host| Arc::ptr_eq(&host, &app.runtime))
+    });
+}
 pub fn browser_rpc(app: &App, input: Value) -> ApiResult<Value> {
     let who = &input["actor"];
     let actor = valid_id(&who["id"])?;
@@ -587,6 +897,13 @@ pub fn browser_rpc(app: &App, input: Value) -> ApiResult<Value> {
             return Err(bad("BROWSER_LIMIT", "기기당 세션은 최대 4개입니다"));
         }
         let target = url(&input["url"])?;
+        let snapshot = snapshot_policy(&input)?;
+        if snapshot.is_some() && who["documentWritable"] != true {
+            return Err(ApiError::forbidden());
+        }
+        if let Some(policy) = &snapshot {
+            policy.verify_host(&target)?;
+        }
         let object = valid_id(&input["objectId"])?;
         let process = start_process()?;
         let device = viewport(&input)?;
@@ -612,6 +929,7 @@ pub fn browser_rpc(app: &App, input: Value) -> ApiResult<Value> {
             frame: None,
             workspace: input["workspaceId"].as_str().map(str::to_owned),
             last_pick: None,
+            snapshot,
         };
         browser.sync_tabs()?;
         browser.navigate(&target)?;
@@ -645,6 +963,10 @@ pub fn browser_rpc(app: &App, input: Value) -> ApiResult<Value> {
         })
         .ok_or_else(ApiError::not_found)?;
     readable(s, who, &canvas)?;
+    if s.snapshot.is_some() && s.owner == actor && who["documentWritable"] != true {
+        all.remove(&id);
+        return Err(ApiError::forbidden());
+    }
     s.seen = Instant::now();
     match input["action"].as_str().unwrap_or("") {
         "state" => return Ok(json!({"session":s.state(who,&id)?})),
@@ -668,10 +990,68 @@ pub fn browser_rpc(app: &App, input: Value) -> ApiResult<Value> {
     }
     let op = &input["operation"];
     let kind = op["type"].as_str().unwrap_or("");
+    if kind == "debug" {
+        owned(s, who)?;
+        if who["documentWritable"] != true {
+            return Err(ApiError::forbidden());
+        }
+        let policy = s.snapshot.clone().ok_or_else(|| {
+            bad(
+                "BROWSER_DEBUGGER_PROFILE",
+                "디버거는 명시한 IDE snapshot 기기 실행에서만 지원합니다",
+            )
+        })?;
+        let document = input.get("debugDocument").ok_or_else(ApiError::forbidden)?;
+        let objects = document["objects"]
+            .as_array()
+            .ok_or_else(ApiError::forbidden)?;
+        let view = objects
+            .iter()
+            .find(|object| object["id"] == s.object)
+            .ok_or_else(ApiError::forbidden)?;
+        let project = objects
+            .iter()
+            .find(|object| object["id"] == policy.isolation.project_id)
+            .ok_or_else(ApiError::forbidden)?;
+        if view["kind"] != "ide-view"
+            || view["data"]["ideView"]["view"] != "runtime"
+            || view["data"]["ideView"]["projectId"] != policy.isolation.project_id
+            || view["data"]["ideView"]["targetId"] != policy.isolation.entry_id
+            || project["data"]["ide"]["entries"][&policy.isolation.entry_id]["profileId"]
+                != policy.isolation.profile_id
+        {
+            return Err(ApiError::conflict(
+                "BROWSER_DEBUGGER_STALE",
+                "실행 대상이 변경되었습니다. 이전 디버거에 연결하지 않습니다",
+            ));
+        }
+        let value = s.tab()?.cdp.debug_action(op, document, &policy)?;
+        return Ok(json!({"debugger":value,"state":s.state(who,&id)?}));
+    }
     if matches!(kind, "share" | "control" | "close") {
         owned(s, who)?;
     } else {
         controlled(s, who)?;
+    }
+    if s.tab()?.cdp.debug_enabled()
+        && (matches!(
+            kind,
+            "navigate" | "reload" | "back" | "forward" | "tab" | "pick" | "source"
+        ) || (kind == "capture" && op["element"] == true))
+    {
+        return Err(bad(
+            "BROWSER_DEBUGGER_MODE",
+            "디버깅 중 탐색·요소 평가는 제공하지 않습니다. 새 소스는 실행 버튼으로 다시 시작하세요",
+        ));
+    }
+    if s.tab()?.cdp.debug_paused()
+        && matches!(kind, "key" | "text" | "mouse" | "scroll")
+        && !(kind == "mouse" && op["event"] == "up")
+    {
+        return Err(bad(
+            "BROWSER_DEBUGGER_PAUSED",
+            "디버거가 일시정지한 동안 프로젝트 입력을 멈췄습니다",
+        ));
     }
     match kind {
         "share" => {
@@ -1160,6 +1540,7 @@ pub fn measure_import(
         frame: None,
         workspace: None,
         last_pick: None,
+        snapshot: None,
     };
     browser.sync_tabs()?;
     let tree = browser.tab()?.cdp.call("Page.getFrameTree", json!({}))?;
@@ -1193,6 +1574,9 @@ pub fn browser_import(
                     .is_some_and(|host| Arc::ptr_eq(&host, &app.runtime))
         })
         .ok_or_else(ApiError::forbidden)?;
+    if s.snapshot.is_some() {
+        return Err(bad("BROWSER_SNAPSHOT_IMPORT", "관리형 실행의 원문은 프로젝트 파일 보기에서 엽니다. 실행 capability를 가져오기 출처로 공개하지 않습니다"));
+    }
     let state = s
         .tab()?
         .cdp
@@ -1232,6 +1616,12 @@ pub fn browser_import_resource(
                     .is_some_and(|h| Arc::ptr_eq(&h, &app.runtime))
         })
         .ok_or_else(ApiError::forbidden)?;
+    if browser.snapshot.is_some() {
+        return Err(bad(
+            "BROWSER_SNAPSHOT_IMPORT",
+            "관리형 실행의 자산은 프로젝트 파일에서 참조합니다",
+        ));
+    }
     let tree = browser.tab()?.cdp.call("Page.getResourceTree", json!({}))?;
     let resource = tree["frameTree"]["resources"]
         .as_array()
@@ -1258,3 +1648,7 @@ pub fn browser_import_resource(
     }
     Ok((bytes, mime))
 }
+
+#[cfg(test)]
+#[path = "content_host_tests.rs"]
+mod tests;

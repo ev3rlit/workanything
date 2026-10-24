@@ -11,6 +11,27 @@ function devicePath(value) {
     /^\/api\/canvases\/[^/]+\/runtime(?:\/|$)/.test(pathname)
   );
 }
+function personalDeviceMethod(method, pathname) {
+  if (["GET", "POST", "PATCH", "DELETE"].includes(method)) return true;
+  return (
+    method === "PUT" &&
+    /^\/canvases\/[a-zA-Z0-9-]{1,128}\/runtime\/workspaces\/[a-zA-Z0-9._-]{1,128}\/file$/.test(
+      pathname,
+    )
+  );
+}
+function deviceFailureMessage(failure, status) {
+  const code =
+    typeof failure?.code === "string" &&
+    /^[A-Z][A-Z0-9_]{0,63}$/.test(failure.code)
+      ? failure.code
+      : "DEVICE_HTTP_ERROR";
+  const message =
+    typeof failure?.message === "string"
+      ? failure.message.slice(0, 4000)
+      : `개인 실행 요청 실패 (${status})`;
+  return `${code} · ${message}`;
+}
 function equal(a, b) {
   const left = Buffer.from(String(a)),
     right = Buffer.from(String(b));
@@ -288,7 +309,12 @@ async function createGateway(options) {
     },
   };
 }
-module.exports = { createGateway, devicePath };
+module.exports = {
+  createGateway,
+  devicePath,
+  personalDeviceMethod,
+  deviceFailureMessage,
+};
 
 /** Session-local interception preserves the existing authority origin and its
  * IndexedDB/offline data. Only bundled UI is served; network API and WebSocket
@@ -297,6 +323,23 @@ module.exports = { createGateway, devicePath };
  */
 function installSessionGateway(targetSession, options) {
   const abort = new AbortController();
+  const ideHostOrigin = (() => {
+    try {
+      const url = new URL(options.ideHostOrigin);
+      return url.protocol === "http:" &&
+        url.hostname === "localhost" &&
+        !url.username &&
+        !url.password &&
+        url.pathname === "/" &&
+        !url.search &&
+        !url.hash &&
+        url.origin === options.ideHostOrigin
+        ? url.origin
+        : null;
+    } catch {
+      return null;
+    }
+  })();
   let closed = false;
   const denied = (code, message, status = 403) =>
     new Response(JSON.stringify({ ok: false, code, message }), {
@@ -326,6 +369,22 @@ function installSessionGateway(targetSession, options) {
       url.pathname === "/api/logout" &&
       request.method === "POST" &&
       request.initiatorOrigin === authority.origin;
+    // protocol.handle -> session.fetch can lose Chromium's generated Origin.
+    // Restore only a missing header for one explicit source-management origin,
+    // using Chromium's unforgeable initiator; never grant an opaque run origin.
+    if (
+      ideHostOrigin &&
+      url.origin === ideHostOrigin &&
+      !url.search &&
+      !url.hash &&
+      /^\/(?:health|runs(?:\/[a-f0-9]{32})?)$/.test(url.pathname) &&
+      request.initiatorOrigin === authority.origin &&
+      !request.headers.has("origin")
+    ) {
+      const headers = new Headers(request.headers);
+      headers.set("origin", authority.origin);
+      return fetchNetwork(new Request(request, { headers }));
+    }
     if (
       url.origin !== authority.origin &&
       !devicePath(request.url) &&

@@ -1,6 +1,28 @@
 const { contextBridge, ipcRenderer } = require("electron");
 // No paths, secrets, raw IPC, arbitrary HTTP or execution capabilities cross this bridge.
 contextBridge.exposeInMainWorld("workanythingPersonal", {
+  onWindowVisibility: (callback) => {
+    if (typeof callback !== "function") return () => {};
+    let alive = true,
+      observed = false;
+    const listener = (_event, hidden) => {
+      if (alive && typeof hidden === "boolean") {
+        observed = true;
+        callback(hidden);
+      }
+    };
+    ipcRenderer.on("desktop:window-visibility", listener);
+    void ipcRenderer
+      .invoke("desktop:window-visibility-state")
+      .then((hidden) => {
+        if (alive && !observed && typeof hidden === "boolean") callback(hidden);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+      ipcRenderer.removeListener("desktop:window-visibility", listener);
+    };
+  },
   call: (action, payload) =>
     ipcRenderer.invoke("desktop:personal", action, payload),
   onProgressiveChunk: (callback) => {

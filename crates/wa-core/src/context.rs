@@ -85,6 +85,85 @@ pub fn scoped_context(all: &[Object], selected: &[String]) -> Result<ContextScop
         if !fresh || object.kind.starts_with("plugin:") {
             continue;
         }
+        // Views are not source copies. Dependency context does not grant edit
+        // scope: callers explicitly select canonical file IDs to propose edits.
+        if object.kind == "ide-view"
+            && object
+                .data
+                .pointer("/ideView/namespace")
+                .and_then(Value::as_str)
+                == Some(crate::canvas_ide::VIEW_NAMESPACE)
+        {
+            let view = &object.data["ideView"];
+            if let Some(project) = view["projectId"].as_str() {
+                queue.push_back((project.into(), "ide-project-metadata", false, false));
+                if let Some(target) = view["targetId"].as_str() {
+                    if view["view"] == "runtime" {
+                        if let Some(file) = index
+                            .get(project)
+                            .and_then(|project| project.data["ide"]["entries"].get(target))
+                            .and_then(|entry| entry["fileId"].as_str())
+                        {
+                            queue.push_back((file.into(), "ide-entry-source", false, false));
+                        }
+                    } else {
+                        queue.push_back((target.into(), "ide-source-file", false, false));
+                    }
+                }
+            }
+        }
+        if object.kind == "ide-file"
+            && object
+                .data
+                .pointer("/ideFile/namespace")
+                .and_then(Value::as_str)
+                == Some(crate::canvas_ide::FILE_NAMESPACE)
+        {
+            if let Some(project) = object
+                .data
+                .pointer("/ideFile/projectId")
+                .and_then(Value::as_str)
+            {
+                queue.push_back((project.into(), "ide-project-metadata", false, false));
+            }
+        }
+        if object.kind == "ide-project"
+            && object
+                .data
+                .pointer("/ide/namespace")
+                .and_then(Value::as_str)
+                == Some(crate::canvas_ide::PROJECT_NAMESPACE)
+        {
+            if selected.contains(&object.id) {
+                for file in all.iter().filter(|file| {
+                    file.kind == "ide-file"
+                        && file
+                            .data
+                            .pointer("/ideFile/namespace")
+                            .and_then(Value::as_str)
+                            == Some(crate::canvas_ide::FILE_NAMESPACE)
+                        && file
+                            .data
+                            .pointer("/ideFile/projectId")
+                            .and_then(Value::as_str)
+                            == Some(object.id.as_str())
+                        && file.data.pointer("/ideFile/deleted") != Some(&Value::Bool(true))
+                }) {
+                    queue.push_back((file.id.clone(), "ide-project-source", false, false));
+                }
+            }
+            for profile in object
+                .data
+                .pointer("/ide/profiles")
+                .and_then(Value::as_object)
+                .into_iter()
+                .flat_map(|profiles| profiles.values())
+            {
+                if let Some(lock) = profile["lockFileId"].as_str() {
+                    queue.push_back((lock.into(), "ide-lock", false, false));
+                }
+            }
+        }
         if object
             .data
             .pointer("/libraryMember/namespace")
@@ -298,6 +377,71 @@ mod tests {
     use serde_json::json;
     fn object(id: &str, kind: &str, parent: Option<&str>, data: Value) -> Object {
         serde_json::from_value(json!({"id":id,"kind":kind,"parentId":parent,"x":0,"y":0,"width":100,"height":100,"data":data})).unwrap()
+    }
+    #[test]
+    fn ide_view_context_reads_canonical_source_without_widening_edit_scope() {
+        let all = vec![
+            object(
+                "project",
+                "ide-project",
+                None,
+                json!({"ide":{"namespace":crate::canvas_ide::PROJECT_NAMESPACE,"version":1,"source":"managed","entries":{"main":{"id":"main","fileId":"html","profileId":"static"}},"profiles":{"static":{"id":"static","kind":"web-static","version":1,"lockFileId":"lock"}}}}),
+            ),
+            object(
+                "html",
+                "ide-file",
+                None,
+                json!({"ideFile":{"namespace":crate::canvas_ide::FILE_NAMESPACE,"projectId":"project","path":"index.html","encoding":"utf-8","mediaType":"text/html"}}),
+            ),
+            object(
+                "code",
+                "ide-file",
+                None,
+                json!({"ideFile":{"namespace":crate::canvas_ide::FILE_NAMESPACE,"projectId":"project","path":"src/main.js","encoding":"utf-8","mediaType":"text/javascript"}}),
+            ),
+            object(
+                "lock",
+                "ide-file",
+                None,
+                json!({"ideFile":{"namespace":crate::canvas_ide::FILE_NAMESPACE,"projectId":"project","path":"lock.json","encoding":"utf-8","mediaType":"application/json"}}),
+            ),
+            object(
+                "deleted",
+                "ide-file",
+                None,
+                json!({"ideFile":{"namespace":crate::canvas_ide::FILE_NAMESPACE,"projectId":"project","path":"old.js","encoding":"utf-8","mediaType":"text/javascript","deleted":true}}),
+            ),
+            object(
+                "view",
+                "ide-view",
+                None,
+                json!({"ideView":{"namespace":crate::canvas_ide::VIEW_NAMESPACE,"projectId":"project","targetId":"code","view":"code"}}),
+            ),
+            object(
+                "runtime",
+                "ide-view",
+                None,
+                json!({"ideView":{"namespace":crate::canvas_ide::VIEW_NAMESPACE,"projectId":"project","targetId":"main","view":"runtime"}}),
+            ),
+        ];
+        let view = scoped_context(&all, &["view".into()]).unwrap();
+        assert_eq!(view.editable_ids, vec!["view"]);
+        assert_eq!(
+            view.objects
+                .iter()
+                .map(|object| object.id.as_str())
+                .collect::<BTreeSet<_>>(),
+            BTreeSet::from(["code", "lock", "project", "view"])
+        );
+        let explicit = scoped_context(&all, &["view".into(), "code".into()]).unwrap();
+        assert_eq!(explicit.editable_ids, vec!["code", "view"]);
+        let project = scoped_context(&all, &["project".into()]).unwrap();
+        assert_eq!(project.editable_ids, vec!["project"]);
+        assert_eq!(project.objects.len(), 4);
+        assert!(!project.objects.iter().any(|object| object.id == "deleted"));
+        let runtime = scoped_context(&all, &["runtime".into()]).unwrap();
+        assert!(runtime.objects.iter().any(|object| object.id == "html"));
+        assert!(!runtime.objects.iter().any(|object| object.id == "code"));
     }
     #[test]
     fn shader_dependencies_are_read_only_and_do_not_reinterpret_script_inputs() {

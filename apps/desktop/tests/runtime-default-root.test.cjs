@@ -16,7 +16,7 @@ const { tmpdir } = require("node:os");
 const path = require("node:path");
 const vm = require("node:vm");
 
-async function fixture(t, saved) {
+async function fixture(t, saved, environment = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), "wa-runtime-root-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const profile = path.join(directory, "profile");
@@ -70,7 +70,7 @@ async function fixture(t, saved) {
       settingsEvent() { return { sender: { id: 10 }, senderFrame: { url: settingsUrl } }; },
       mainEvent() {
         const frame = { url: 'http://127.0.0.1:4780/' };
-        mainWindow = { webContents: { id: 20, mainFrame: frame } };
+        mainWindow = { isVisible:()=>true, isMinimized:()=>false, webContents: { id: 20, mainFrame: frame } };
         uiOrigin = 'http://127.0.0.1:4780';
         state = { status: 'error', endpoint: uiOrigin };
         return { sender: { id: 20 }, senderFrame: frame };
@@ -80,7 +80,7 @@ async function fixture(t, saved) {
     `(function(require, module, exports, __filename, __dirname) { ${source}\n})`,
     {
       process: {
-        env: {},
+        env: environment,
         platform: process.platform,
         versions: process.versions,
       },
@@ -139,8 +139,68 @@ async function fixture(t, saved) {
       handlers.get("desktop:personal")(event, action),
     counters: () => ({ closes, spawns, opens }),
     deviceRoot: () => deviceOptions.workspaceRoot(),
+    deviceEnvironment: () => deviceOptions.environment(),
+    visibility: (event) =>
+      handlers.get("desktop:window-visibility-state")(event),
   };
 }
+
+test("window visibility is a read-only main-frame value without device approval", async (t) => {
+  const f = await fixture(t),
+    event = f.api.mainEvent();
+  assert.equal(await f.visibility(event), false);
+  assert.equal(f.api.snapshot().runtimeApproved, false);
+  await assert.rejects(
+    () =>
+      f.visibility({
+        sender: event.sender,
+        senderFrame: { url: event.senderFrame.url },
+      }),
+    /기본 편집 화면/,
+  );
+  await assert.rejects(
+    () => f.visibility({ ...event, sender: { id: 99 } }),
+    /기본 편집 화면/,
+  );
+  event.senderFrame.url = "https://foreign.example.test";
+  await assert.rejects(() => f.visibility(event), /기본 편집 화면/);
+  assert.deepEqual(f.counters(), { closes: 0, spawns: 0, opens: 0 });
+});
+
+test("only an exact optional IDE origin crosses the private environment whitelist", async (t) => {
+  const valid = await fixture(t, undefined, {
+    PATH: "/safe/path",
+    WA_IDE_HOST_ORIGIN: "http://localhost:4792",
+    WA_IDE_HOST_TOKEN: "private-ide-key",
+    WA_BROWSER_HOST_TOKEN: "private-browser-key",
+    ARBITRARY_SECRET: "secret",
+  });
+  const env = valid.deviceEnvironment();
+  assert.equal(env.WA_IDE_HOST_ORIGIN, "http://localhost:4792");
+  assert.equal(env.PATH, "/safe/path");
+  assert.equal(env.WA_IDE_HOST_TOKEN, undefined);
+  assert.equal(env.WA_BROWSER_HOST_TOKEN, undefined);
+  assert.equal(env.ARBITRARY_SECRET, undefined);
+  assert.equal(valid.api.snapshot().runtimeApproved, false);
+  for (const origin of [
+    "http://127.0.0.1:4792",
+    "https://localhost:4792",
+    "http://localhost:4792/path",
+    "http://localhost:4792/",
+    "http://localhost:4792?token=secret",
+    "http://localhost:4792#cap",
+    "http://user:secret@localhost:4792",
+    "http://private.example:4792",
+    "not a URL",
+  ]) {
+    const invalid = await fixture(t, undefined, { WA_IDE_HOST_ORIGIN: origin });
+    assert.equal(
+      invalid.deviceEnvironment().WA_IDE_HOST_ORIGIN,
+      undefined,
+      origin,
+    );
+  }
+});
 
 test("fresh startup persists a private dedicated workspace without starting a PTY", async (t) => {
   const f = await fixture(t);

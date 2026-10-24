@@ -497,7 +497,14 @@ pub fn watch(app: App) {
             crate::extension_device::expire();
             let leases = app.device.as_ref().unwrap().leases.lock().unwrap().clone();
             for (canvas, headers) in leases {
-                if authorize(&app, &headers, &canvas).await.is_err() {
+                let authority = authorize(&app, &headers, &canvas).await;
+                if authority
+                    .as_ref()
+                    .is_ok_and(|identity| identity.role == "viewer")
+                {
+                    crate::content_host::revoke_readonly_snapshots(&app, &canvas);
+                }
+                if authority.is_err() {
                     app.runtime.revoke_canvas(&canvas);
                     crate::code_runner::revoke_canvas(&app, Some(&canvas));
                     crate::workers::revoke_canvas(&app, Some(&canvas));

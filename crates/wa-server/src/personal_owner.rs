@@ -253,7 +253,38 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
             .into_iter()
             .filter(|c| p["projectId"].is_null() || c["projectId"] == p["projectId"])
             .collect::<Vec<_>>()),
-        "createPersonalCanvas" => new_canvas(db, field(p, "projectId")?, field(p, "title")?)?,
+        "createPersonalCanvas" => {
+            let initial_objects: Vec<wa_core::Object> = p
+                .get("initialObjects")
+                .map(|value| serde_json::from_value(value.clone()))
+                .transpose()
+                .map_err(|_| ApiError::bad("VALIDATION_FAILED", "초기 오브젝트 형식을 확인하세요"))?
+                .unwrap_or_default();
+            let canvas = new_canvas(db, field(p, "projectId")?, field(p, "title")?)?;
+            if !initial_objects.is_empty() {
+                let id = canvas["id"].as_str().ok_or_else(ApiError::internal)?;
+                let empty = wa_core::state(&wa_core::new_doc());
+                let command = wa_core::Command {
+                    protocol_version: wa_core::PROTOCOL_VERSION,
+                    schema_version: wa_core::SCHEMA_VERSION,
+                    idempotency_key: format!("canvas-seed:{id}"),
+                    expected_revision: None,
+                    operations: initial_objects
+                        .into_iter()
+                        .map(|object| wa_core::Operation::Create { object })
+                        .collect(),
+                };
+                let (state, _, objects) = wa_core::command(&empty, &command)?;
+                crate::plugins::validate_personal_change(db, id, &empty, &objects, Some(&command))?;
+                // execute owns the surrounding transaction, including the new
+                // canvas metadata and last-canvas pointer created above.
+                db.execute(
+                    "INSERT INTO personal_documents(id,state,revision) VALUES(?,?,?)",
+                    params![id, state, store::id()],
+                )?;
+            }
+            canvas
+        }
         "deletePersonalCanvas" => {
             delete_canvas(db, field(p, "id")?)?;
             Value::Null

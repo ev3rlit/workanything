@@ -11,6 +11,16 @@ env:
   WA_TASK_ARGS: '{{.CLI_ARGS}}'
 
 tasks:
+  ide:host:
+    desc: 별도 loopback origin에서 명시 업로드한 웹 IDE snapshot만 제공 (연결 키 필요)
+    cmds:
+      - node apps/ide-host/main.mjs
+
+  test:ide-host:
+    desc: 정적 웹 IDE 실행 호스트의 snapshot·격리·진단·종료 검사
+    cmds:
+      - node --test apps/ide-host/tests/*.test.mjs
+
   db:demo:up:
     desc: 로컬 PostgreSQL 데모 시작 (127.0.0.1:15432, 데이터 volume 보존)
     cmds:
@@ -509,6 +519,7 @@ tasks:
       - task: test
       - task: desktop:test
       - task: test:native-host
+      - task: test:ide-host
       - task: build
       - task: docs:check
 

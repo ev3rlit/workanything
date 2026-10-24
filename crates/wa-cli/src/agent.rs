@@ -678,12 +678,11 @@ pub fn normalize(raw: &Value, job: &Value) -> Result<Value> {
                 .as_str()
                 .ok_or_else(|| Failure::input("text는 문자열이어야 합니다"))?;
             if text != object.text {
-                let length = object.text.encode_utf16().count();
-                if length > 0 {
-                    ops.push(json!({"type":"textDelete","id":id,"index":0,"length":length}));
-                }
-                if !text.is_empty() {
-                    ops.push(json!({"type":"textInsert","id":id,"index":0,"text":text}));
+                for operation in wa_core::text_edit_operations(id, &object.text, text) {
+                    ops.push(
+                        serde_json::to_value(operation)
+                            .map_err(|_| Failure::input("본문 변경 직렬화 실패"))?,
+                    );
                 }
             }
         } else if matches!(field, "title" | "color" | "x" | "y" | "width" | "height") {

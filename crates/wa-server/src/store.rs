@@ -242,11 +242,42 @@ impl Store {
         Ok(json!({"canvases":rows}))
     }
     pub fn create_canvas(&self, user: &str, project: &str, title: &str) -> ApiResult<Value> {
+        self.create_canvas_seeded(user, project, title, Vec::new())
+    }
+    pub fn create_canvas_seeded(
+        &self,
+        user: &str,
+        project: &str,
+        title: &str,
+        initial_objects: Vec<wa_core::Object>,
+    ) -> ApiResult<Value> {
         self.role(user, project, true)?;
         valid_title(title)?;
         let canvas = id();
         let revision = id();
-        let state = wa_core::state(&wa_core::load(&[])?);
+        let empty = wa_core::state(&wa_core::new_doc());
+        let state = if initial_objects.is_empty() {
+            empty
+        } else {
+            let command = wa_core::Command {
+                protocol_version: wa_core::PROTOCOL_VERSION,
+                schema_version: wa_core::SCHEMA_VERSION,
+                idempotency_key: format!("canvas-seed:{canvas}"),
+                expected_revision: None,
+                operations: initial_objects
+                    .into_iter()
+                    .map(|object| wa_core::Operation::Create { object })
+                    .collect(),
+            };
+            let (state, _, objects) = wa_core::command(&empty, &command)?;
+            // Templates are untrusted input and use the same extension boundary
+            // as an ordinary command. No package is installed or run here.
+            crate::plugins::validate_change(&self.db, &canvas, &empty, &objects, Some(&command))?;
+            crate::review::validate_change(&self.db, &canvas, user, &[], &objects, false)?;
+            state
+        };
+        // Validate the whole seed before the only write: an invalid template
+        // cannot leave a partially created team canvas behind.
         self.db.execute(
             "INSERT INTO canvases VALUES(?,?,?,?,?,?)",
             params![canvas, project, title.trim(), state, revision, now()],

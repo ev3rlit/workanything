@@ -5,6 +5,211 @@ use axum::{
 };
 use tower::ServiceExt;
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn native_file_write_follows_current_document_role_without_widening_owner_reads() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let fixture = Fixture::new();
+    let source = fixture.app.clone();
+    let counter = Arc::new(AtomicUsize::new(usize::MAX));
+    let gate = counter.clone();
+    let project = fixture.project.clone();
+    let owner = fixture.admin.clone();
+    let editor_id = fixture.editor_id.clone();
+    // Both role transitions use normal Store membership rules, with a second
+    // administrator retained. The gate injects revocation between two HTTP checks.
+    {
+        let store = fixture.app.store.lock().unwrap();
+        let admin_id = store.authenticate(&fixture.admin).unwrap();
+        store
+            .member(&admin_id, &fixture.project, "editor@example.test", "admin")
+            .unwrap();
+    }
+    let authority_router = crate::routes::router(fixture.app.clone(), Path::new("/missing-web"))
+        .layer(axum::middleware::from_fn(
+            move |request: axum::extract::Request, next: axum::middleware::Next| {
+                let source = source.clone();
+                let gate = gate.clone();
+                let project = project.clone();
+                let owner = owner.clone();
+                let editor_id = editor_id.clone();
+                async move {
+                    if request.uri().path() == "/api/projects"
+                        && request
+                            .headers()
+                            .get("authorization")
+                            .and_then(|value| value.to_str().ok())
+                            == Some(format!("Bearer {owner}").as_str())
+                        && gate.load(Ordering::SeqCst) != usize::MAX
+                        && gate.fetch_add(1, Ordering::SeqCst) == 1
+                    {
+                        source
+                            .store
+                            .lock()
+                            .unwrap()
+                            .member(&editor_id, &project, "admin@example.test", "viewer")
+                            .unwrap();
+                    }
+                    next.run(request).await
+                }
+            },
+        ));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let endpoint = format!("http://{}", listener.local_addr().unwrap());
+    let authority_task = tokio::spawn(async move {
+        axum::serve(listener, authority_router).await.unwrap();
+    });
+    let key = "native-file-fixture-key-01234567890123456789";
+    let key_file = fixture.root.join("native-file.key");
+    std::fs::write(&key_file, key).unwrap();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&key_file, std::fs::Permissions::from_mode(0o600)).unwrap();
+    }
+    let authority =
+        crate::device::Authority::new(&endpoint, &key_file, "native-file-device".into()).unwrap();
+    authority.bind_owner(&fixture.admin).await.unwrap();
+    let (events, _) = broadcast::channel(16);
+    let app = App {
+        device: Some(authority),
+        assets: crate::assets::Storage::sqlite(),
+        identity: Arc::new(crate::identity::Identity::disabled()),
+        store: Arc::new(Mutex::new(
+            Store::open(&fixture.root.join("native-file-adapter.db")).unwrap(),
+        )),
+        events,
+        connections: Arc::new(AtomicUsize::new(0)),
+        runtime: Runtime::new_device(Some(fixture.root.clone())).unwrap(),
+    };
+    let router = super::router().with_state(app);
+    async fn native_call(
+        router: &Router,
+        canvas: &str,
+        token: &str,
+        key: &str,
+        method: &str,
+        suffix: &str,
+        body: Option<Value>,
+    ) -> (u16, Value) {
+        let response = router
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method(method)
+                    .uri(format!("/canvases/{canvas}/runtime/{suffix}"))
+                    .header("Authorization", format!("Bearer {token}"))
+                    .header("X-WA-Device-Key", key)
+                    .header("Content-Type", "application/json")
+                    .body(Body::from(
+                        body.map(|value| value.to_string()).unwrap_or_default(),
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        let status = response.status().as_u16();
+        let bytes = to_bytes(response.into_body(), 2 * 1024 * 1024)
+            .await
+            .unwrap();
+        (status, serde_json::from_slice(&bytes).unwrap())
+    }
+    let call = |method: &'static str, suffix: &'static str, body: Option<Value>| {
+        native_call(
+            &router,
+            &fixture.canvas,
+            &fixture.admin,
+            key,
+            method,
+            suffix,
+            body,
+        )
+    };
+    let target = fixture.root.join("checked.txt");
+    std::fs::write(&target, b"before").unwrap();
+    assert_eq!(
+        call(
+            "POST",
+            "workspaces",
+            Some(json!({"workspaceId":"repo","path":fixture.root}))
+        )
+        .await
+        .0,
+        200
+    );
+    assert_eq!(
+        native_call(
+            &router,
+            &fixture.canvas,
+            &fixture.editor,
+            key,
+            "GET",
+            "workspaces/repo/file?path=checked.txt",
+            None
+        )
+        .await
+        .0,
+        403
+    );
+    assert_eq!(
+        native_call(
+            &router,
+            &fixture.canvas,
+            &fixture.admin,
+            "wrong-key",
+            "GET",
+            "workspaces/repo/file?path=checked.txt",
+            None
+        )
+        .await
+        .0,
+        403
+    );
+    fixture
+        .app
+        .store
+        .lock()
+        .unwrap()
+        .member(
+            &fixture.editor_id,
+            &fixture.project,
+            "admin@example.test",
+            "viewer",
+        )
+        .unwrap();
+    assert_eq!(
+        call("GET", "workspaces/repo/file?path=checked.txt", None)
+            .await
+            .0,
+        200
+    );
+    let body = json!({"path":"checked.txt","content":STANDARD.encode(b"after"),"expectedSha256":crate::store::digest(b"before"),"confirm":true});
+    assert_eq!(
+        call("PUT", "workspaces/repo/file", Some(body.clone()))
+            .await
+            .0,
+        403
+    );
+    assert_eq!(std::fs::read(&target).unwrap(), b"before");
+    fixture
+        .app
+        .store
+        .lock()
+        .unwrap()
+        .member(
+            &fixture.editor_id,
+            &fixture.project,
+            "admin@example.test",
+            "editor",
+        )
+        .unwrap();
+    counter.store(0, Ordering::SeqCst);
+    assert_eq!(call("PUT", "workspaces/repo/file", Some(body)).await.0, 403);
+    assert!(counter.load(Ordering::SeqCst) >= 2);
+    assert_eq!(std::fs::read(&target).unwrap(), b"before");
+    authority_task.abort();
+    let _ = authority_task.await;
+}
+
 struct Fixture {
     root: PathBuf,
     app: App,
@@ -129,6 +334,103 @@ impl Drop for Fixture {
         }
         let _ = std::fs::remove_dir_all(&self.root);
     }
+}
+
+#[tokio::test]
+async fn file_binding_rejects_rebound_checkout_with_identical_git_head_and_bytes() {
+    let fixture = Fixture::new();
+    let a = fixture.root.join("checkout-a");
+    let b = fixture.root.join("checkout-b");
+    std::fs::create_dir_all(&a).unwrap();
+    std::fs::write(a.join("same.txt"), b"unchanged source\r\n").unwrap();
+    let git = |root: &Path, args: &[&str]| {
+        let output = Command::new("git")
+            .args(args)
+            .current_dir(root)
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        String::from_utf8(output.stdout).unwrap()
+    };
+    git(&a, &["init", "-b", "main"]);
+    git(&a, &["add", "same.txt"]);
+    git(
+        &a,
+        &[
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.test",
+            "commit",
+            "-m",
+            "isolated fixture",
+        ],
+    );
+    git(
+        &fixture.root,
+        &["clone", "--local", a.to_str().unwrap(), b.to_str().unwrap()],
+    );
+    assert_eq!(
+        git(&a, &["rev-parse", "HEAD"]),
+        git(&b, &["rev-parse", "HEAD"])
+    );
+    let attach = |path: PathBuf| {
+        fixture.call(
+            "POST",
+            "workspaces",
+            &fixture.admin,
+            Some(json!({"workspaceId":"same-alias","path":path})),
+        )
+    };
+    assert_eq!(attach(a.clone()).await.0, 200);
+    let (status, read) = fixture
+        .call(
+            "GET",
+            "workspaces/same-alias/file?path=same.txt",
+            &fixture.admin,
+            None,
+        )
+        .await;
+    assert_eq!(status, 200);
+    let old_binding = read["bindingId"].as_str().unwrap();
+    assert_eq!(old_binding.len(), 64);
+    assert!(!read.to_string().contains(fixture.root.to_str().unwrap()));
+    assert_eq!(attach(b.clone()).await.0, 200);
+    let (status, body) = fixture.call("PUT", "workspaces/same-alias/file", &fixture.admin, Some(json!({"path":"same.txt","content":STANDARD.encode(b"reviewed replacement"),"expectedSha256":read["sha256"],"expectedBindingId":old_binding,"confirm":true}))).await;
+    assert_eq!(status, 409, "{body}");
+    assert_eq!(body["code"], "WORKSPACE_CHANGED");
+    let (status, _) = fixture
+        .call(
+            "GET",
+            &format!("workspaces/same-alias/file?path=same.txt&expectedBindingId={old_binding}"),
+            &fixture.admin,
+            None,
+        )
+        .await;
+    assert_eq!(status, 409);
+    for root in [&a, &b] {
+        assert_eq!(
+            std::fs::read(root.join("same.txt")).unwrap(),
+            b"unchanged source\r\n"
+        );
+    }
+    // Legacy clients remain compatible and still use their old per-file SHA CAS.
+    let (status, _) = fixture.call("PUT", "workspaces/same-alias/file", &fixture.admin, Some(json!({"path":"legacy-new.txt","content":STANDARD.encode(b"legacy compatible"),"confirm":true}))).await;
+    assert_eq!(status, 200);
+    assert!(!a.join("legacy-new.txt").exists());
+    assert_eq!(
+        std::fs::read(b.join("legacy-new.txt")).unwrap(),
+        b"legacy compatible"
+    );
 }
 
 #[tokio::test]
