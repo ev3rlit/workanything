@@ -19,6 +19,7 @@ import { setInstanceOverride } from "./design";
 import { ReviewComments } from "./ReviewObjects";
 import { DATA_KINDS } from "./dataObjects";
 import { codeReference } from "./objectViews";
+import { readIdeView } from "./canvasIde";
 import { uploadAsset } from "./importExport";
 import "./data-objects.css";
 const DesignPanel = lazy(() => import("./DesignPanel"));
@@ -32,6 +33,11 @@ const CodeReferencePanel = lazy(() => import("./CodeReferencePanel"));
 const CodeExecutionPanel = lazy(() => import("./CodeExecutionPanel"));
 const ImageReviewPanel = lazy(() => import("./ImageReviewPanel"));
 const MediaPanel = lazy(() => import("./MediaPanel"));
+const CanvasIdeContent = lazy(() =>
+  import("./CanvasIdePanel").then((module) => ({
+    default: module.CanvasIdeContent,
+  })),
+);
 
 function NumberField({
   label,
@@ -291,6 +297,26 @@ export default function Inspector({
         <span className="kind-label">{plugin?.title ?? object.kind}</span>
       </div>
       <div className="inspector-scroll">
+        {["ide-project", "ide-view"].includes(object.kind) ? (
+          readIdeView(object)?.view === "runtime" ? (
+            <section className="inspector-section">
+              <strong>웹 실행 보기</strong>
+              <p>
+                캔버스의 실행 화면에서 시작·입력·중지합니다. 속성 선택은 별도
+                실행을 만들지 않습니다.
+              </p>
+              <code>{readIdeView(object)?.targetId} · web-static v1</code>
+            </section>
+          ) : (
+            <Suspense fallback={<p>프로젝트 파일 준비 중…</p>}>
+              <CanvasIdeContent
+                key={object.id}
+                object={object}
+                session={session}
+              />
+            </Suspense>
+          )
+        ) : null}
         <fieldset disabled={!editable}>
           <section className="inspector-section">
             <label className="field-label">
@@ -342,12 +368,16 @@ export default function Inspector({
                   <span>{object.color}</span>
                 </div>
               </label>
-              <NumberField
-                label="불투명도"
-                value={Number(object.data.opacity ?? 1)}
-                min={0}
-                onChange={(value) => data({ opacity: Math.min(1, value) })}
-              />
+              {!["ide-project", "ide-file", "ide-view"].includes(
+                object.kind,
+              ) ? (
+                <NumberField
+                  label="불투명도"
+                  value={Number(object.data.opacity ?? 1)}
+                  min={0}
+                  onChange={(value) => data({ opacity: Math.min(1, value) })}
+                />
+              ) : null}
             </div>
             <div className="button-row">
               <button

@@ -9,6 +9,16 @@ import { insertObject, libraryMemberOf } from "./document";
 import { imageView, imageViewBox } from "./objectViews";
 import { readScreen } from "./progressiveUi";
 import {
+  assertIdeObjectSet,
+  ideFiles,
+  readIdeFile,
+  readIdeProject,
+  readIdeView,
+  IDE_FILE_NAMESPACE,
+  IDE_PROJECT_NAMESPACE,
+  IDE_VIEW_NAMESPACE,
+} from "./canvasIde";
+import {
   connectorGeometry,
   flattenConnectorScene,
   resolvedConnectorChildren,
@@ -177,6 +187,53 @@ export function remapObjects(
   return objects.map((o) => {
     const cloned = jsonClone(o);
     const rewrite = (value: unknown, key = ""): unknown => {
+      // File source bytes and historical run references are never rewritten by
+      // incidental property names. Only the explicit IDE wire schema is mapped.
+      if (key === "ideResult") return value;
+      if (value && typeof value === "object" && !Array.isArray(value)) {
+        const item = value as Record<string, unknown>;
+        if (key === "ide" && item.namespace === IDE_PROJECT_NAMESPACE) {
+          const project = readIdeProject(o);
+          if (project)
+            return {
+              ...project,
+              entries: Object.fromEntries(
+                Object.entries(project.entries).map(([id, entry]) => [
+                  id,
+                  { ...entry, fileId: ids.get(entry.fileId) ?? entry.fileId },
+                ]),
+              ),
+              profiles: Object.fromEntries(
+                Object.entries(project.profiles).map(([id, profile]) => [
+                  id,
+                  {
+                    ...profile,
+                    ...(profile.lockFileId
+                      ? {
+                          lockFileId:
+                            ids.get(profile.lockFileId) ?? profile.lockFileId,
+                        }
+                      : {}),
+                  },
+                ]),
+              ),
+            };
+        }
+        if (key === "ideFile" && item.namespace === IDE_FILE_NAMESPACE)
+          return {
+            ...item,
+            projectId: ids.get(String(item.projectId)) ?? item.projectId,
+          };
+        if (key === "ideView" && item.namespace === IDE_VIEW_NAMESPACE)
+          return {
+            ...item,
+            projectId: ids.get(String(item.projectId)) ?? item.projectId,
+            targetId:
+              item.view === "runtime"
+                ? item.targetId
+                : (ids.get(String(item.targetId)) ?? item.targetId),
+          };
+      }
       // Script inputs are primitive user values, never document references.
       if (key === "script" || key === "scriptArchive") return value;
       if (
@@ -319,6 +376,7 @@ export function applyImported(
   const safe = normalizeImportedReviews(objects);
   const values = preserveIds ? safe : remapObjects(safe);
   validateImport(values);
+  assertIdeObjectSet(values);
   if (values.some((o) => session.objects.has(o.id)))
     throw new Error("이미 존재하는 오브젝트 ID가 있습니다.");
   session.undoManager.stopCapturing();
@@ -484,17 +542,24 @@ async function sha(bytes: Uint8Array) {
 }
 function assetReferences(objects: CanvasObject[]) {
   const refs = new Set<string>();
-  mapStrings(objects, (s) => {
-    for (const ref of s.match(/personal-asset:[\da-f-]{36}/gi) ?? [])
-      refs.add(ref);
-    if (
-      /^\/api\/(?:assets|snapshots\/[a-zA-Z0-9-]+\/versions\/\d+\/assets)\/[a-zA-Z0-9-]+$/.test(
-        s,
+  mapStrings(
+    objects.map((object) =>
+      ["ide-file", "html"].includes(object.kind)
+        ? { ...object, text: "" }
+        : object,
+    ),
+    (s) => {
+      for (const ref of s.match(/personal-asset:[\da-f-]{36}/gi) ?? [])
+        refs.add(ref);
+      if (
+        /^\/api\/(?:assets|snapshots\/[a-zA-Z0-9-]+\/versions\/\d+\/assets)\/[a-zA-Z0-9-]+$/.test(
+          s,
+        )
       )
-    )
-      refs.add(s);
-    return s;
-  });
+        refs.add(s);
+      return s;
+    },
+  );
   for (const object of objects) {
     if (object.kind.startsWith("plugin:")) continue;
     const style = object.data.importStyle;
@@ -512,6 +577,12 @@ function mapDocumentAssets(
   const copied = mapStrings(objects, (value) =>
     lookup(value).replace(/personal-asset:[\da-f-]{36}/gi, lookup),
   ) as CanvasObject[];
+  // Managed UTF-8 files are source artifacts. Runtime assets are connected by
+  // file metadata, while an asset-shaped string in user code remains literal.
+  copied.forEach((object, index) => {
+    if (["ide-file", "html"].includes(object.kind))
+      object.text = objects[index].text;
+  });
   for (const object of copied) {
     if (object.kind.startsWith("plugin:")) continue;
     const style = object.data.importStyle;
@@ -553,6 +624,32 @@ export function dependencyClosure(
     for (const id of [...ids]) {
       const o = index.get(id)!;
       if (o.kind.startsWith("plugin:")) continue;
+      const project = readIdeProject(o),
+        file = readIdeFile(o),
+        view = readIdeView(o);
+      if (project) {
+        for (const dependency of ideFiles(all, o.id, true)) add(dependency.id);
+        for (const dependency of all)
+          if (readIdeView(dependency)?.projectId === o.id) add(dependency.id);
+      }
+      const projectId = file?.projectId ?? view?.projectId;
+      // IDE document review links include current files/entries and immutable
+      // results. Broken references remain literal; source text is never parsed.
+      if (file) {
+        const review = o.data.review as
+          | { namespace?: string; relatedIds?: Record<string, boolean> }
+          | undefined;
+        if (review?.namespace === "workanything.review.v1")
+          for (const [relatedId, linked] of Object.entries(
+            review.relatedIds ?? {},
+          ))
+            if (linked && index.has(relatedId)) add(relatedId);
+      }
+      // Missing references remain recoverable literal references. Existing
+      // project dependencies include their file set, entries, locks and views.
+      if (projectId && index.has(projectId)) add(projectId);
+      if (view && view.view !== "runtime" && index.has(view.targetId))
+        add(view.targetId);
       const screen = readScreen(o);
       if (screen)
         for (const interaction of Object.values(screen.interactions ?? {})) {
@@ -652,12 +749,26 @@ export async function portableBundle(
   objects: CanvasObject[],
   context: TransferContext,
 ): Promise<Uint8Array> {
+  const captured = context.session.snapshot();
   const selectedIds = objects.map((o) => o.id);
-  const closure = dependencyClosure(
-    context.session.snapshot().objects ?? objects,
-    objects,
-  );
-  objects = closure.objects;
+  const closure = dependencyClosure(captured.objects ?? objects, objects);
+  objects = jsonClone(closure.objects);
+  assertIdeObjectSet(objects, { allowOversizedText: true });
+  // Freeze source/history before any asset I/O. An edit during export must not
+  // label older file bytes with a newer revision or merge history.
+  const complete =
+    objects.length === context.session.objects.size &&
+    objects.every((object) => context.session.objects.has(object.id));
+  let originalState: Uint8Array;
+  if (complete) originalState = Y.encodeStateAsUpdate(context.session.doc);
+  else {
+    const scoped = new Y.Doc();
+    scoped.transact(() =>
+      objects.forEach((object) => insertObject(scoped, object)),
+    );
+    originalState = Y.encodeStateAsUpdate(scoped);
+    scoped.destroy();
+  }
   const files: Record<string, Uint8Array> = {},
     refs: Record<string, string> = {},
     assets: { path: string; mime: string; hash: string }[] = [];
@@ -679,7 +790,9 @@ export async function portableBundle(
     schemaVersion: 1,
     title: context.title,
     sourceCanvas: context.session.canvasId,
-    revision: context.session.snapshot().revision,
+    revision: captured.revision,
+    pendingChanges: captured.pending ?? 0,
+    sourceStateSha256: await sha(originalState),
     objects: mapDocumentAssets(objects, (s) => refs[s] ?? s),
     selectedIds,
     dependencyIds: closure.dependencyIds,
@@ -688,17 +801,7 @@ export async function portableBundle(
   };
   files["document.json"] = strToU8(JSON.stringify(json, null, 2));
   // Preserve the original merge history as a separate, integrity-checked artifact.
-  const complete =
-    objects.length === context.session.objects.size &&
-    objects.every((o) => context.session.objects.has(o.id));
-  if (complete)
-    files["state.ydoc"] = Y.encodeStateAsUpdate(context.session.doc);
-  else {
-    const scoped = new Y.Doc();
-    scoped.transact(() => objects.forEach((o) => insertObject(scoped, o)));
-    files["state.ydoc"] = Y.encodeStateAsUpdate(scoped);
-    scoped.destroy();
-  }
+  files["state.ydoc"] = originalState;
   files["manifest.json"] = strToU8(
     JSON.stringify({
       format: "workanything.bundle",
@@ -771,9 +874,19 @@ export async function readBundle(
     source: doc.title,
     warnings: [
       "가져오기는 새 ID의 독립 사본을 추가합니다. 원본 CRDT 이력은 Bundle의 state.ydoc에 보존되며 이 캔버스의 과거 이력과 합치지 않습니다.",
+      ...(doc.pendingChanges
+        ? [
+            "내보내기 당시 서버 확인을 기다리던 변경을 포함한 기기 snapshot입니다. 원본 bytes는 sourceStateSha256과 manifest로 식별합니다.",
+          ]
+        : []),
       ...(doc.dependencyIds?.length
         ? [
-            `컴포넌트·변수·테마·폰트 참조를 보존하기 위해 의존성 ${doc.dependencyIds.length}개를 함께 추가합니다.`,
+            `프로젝트 파일·보기·lock 및 컴포넌트·변수·테마·폰트 참조를 보존하기 위해 의존성 ${doc.dependencyIds.length}개를 함께 추가합니다.`,
+          ]
+        : []),
+      ...(objects.some((object) => object.data.ideResult)
+        ? [
+            "고정 실행 결과는 원본 snapshot 참조를 유지합니다. 가져온 프로젝트의 새 실행과 같다고 표시하지 않으며, 당시 전체 소스 snapshot이 없는 결과는 이미지와 참조만 보존됩니다.",
           ]
         : []),
     ],

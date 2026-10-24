@@ -19,7 +19,11 @@ import {
 } from "./markdownCommands";
 import { MarkdownToolbar } from "./MarkdownToolbar";
 import "./markdown-editor.css";
-import { yCollab, yUndoManagerKeymap } from "y-codemirror.next";
+import {
+  yCollab,
+  ySyncAnnotation,
+  yUndoManagerKeymap,
+} from "y-codemirror.next";
 import type * as Y from "yjs";
 import {
   AlertCircle,
@@ -34,11 +38,20 @@ import type { CanvasObject, DocumentSession } from "./document";
 import { isDesignObject } from "./design";
 import { isStoredAsset, readAsset } from "./assetSource";
 import { DATA_KINDS } from "./dataObjects";
+import { IDE_TEXT_LIMIT } from "./canvasIde";
+import { ideTextEol, ideTextEolLabel, type IdeTextEol } from "./ideTextEol";
+import "./ide-text-eol.css";
+import { ideLanguageExtension } from "./ideLanguageClient";
 import { codeReference } from "./objectViews";
 import "./object-views.css";
 import ImageViewport from "./ImageViewport";
 import { useAssetSource } from "./useAssetSource";
 const DataObjects = lazy(() => import("./DataObjectView"));
+const CanvasIdeContent = lazy(() =>
+  import("./CanvasIdePanel").then((module) => ({
+    default: module.CanvasIdeContent,
+  })),
+);
 const ShaderContent = lazy(() =>
   import("./ShaderPanel").then((module) => ({ default: module.ShaderContent })),
 );
@@ -78,6 +91,8 @@ export function CollaborativeText({
   language,
   startLine = 1,
   label = "오브젝트 본문",
+  reveal,
+  ideViewId,
 }: {
   session: DocumentSession;
   objectId: string;
@@ -89,8 +104,13 @@ export function CollaborativeText({
   language?: string;
   startLine?: number;
   label?: string;
+  reveal?: { line: number; column: number; requestId: number };
+  ideViewId?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [editError, setEditError] = useState("");
+  const [eol, setEol] = useState<IdeTextEol>("none");
+  const managedFile = session.objects.get(objectId)?.get("kind") === "ide-file";
   const initialAutoFocus = useRef(autoFocus);
   const editorRef = useRef<EditorView | null>(null),
     syntax = useRef(new Compartment());
@@ -104,12 +124,53 @@ export function CollaborativeText({
     const text = session.objects.get(objectId)?.get("text") as
       Y.Text | undefined;
     if (!text || !ref.current) return;
+    setEditError("");
+    if (managedFile) setEol(ideTextEol(text.toString()));
     const compositionOwner = Symbol("native-ime-editor");
     const editor = new EditorView({
       parent: ref.current,
       state: EditorState.create({
         doc: text.toString(),
         extensions: [
+          ...(managedFile && code && ideViewId
+            ? [ideLanguageExtension(session, objectId, ideViewId)]
+            : []),
+          ...(managedFile
+            ? [
+                EditorState.transactionFilter.of((transaction) => {
+                  // The Yjs document is authoritative for remote/undo updates. Filtering
+                  // those would fork this view from its shared canonical text.
+                  if (
+                    !transaction.docChanged ||
+                    transaction.annotation(ySyncAnnotation)
+                  )
+                    return transaction;
+                  if (readOnly || !session.editable) {
+                    setEditError(
+                      "편집 권한이 없어 입력을 적용하지 않았습니다. 파일 원문은 유지됩니다.",
+                    );
+                    return [];
+                  }
+                  if (
+                    new TextEncoder().encode(transaction.newDoc.toString())
+                      .length > IDE_TEXT_LIMIT
+                  ) {
+                    setEditError(
+                      transaction.isUserEvent("input.paste")
+                        ? "붙여넣기를 적용하지 않았습니다. UTF-8 텍스트는 최대 1,000,000바이트입니다. 기존 파일과 클립보드 원문은 그대로 유지됩니다."
+                        : "입력을 적용하지 않았습니다. UTF-8 텍스트는 최대 1,000,000바이트입니다. 기존 파일을 보존했으며, 본문을 한도 이내로 줄이면 편집을 계속할 수 있습니다.",
+                    );
+                    return [];
+                  }
+                  setEditError("");
+                  return transaction;
+                }),
+              ]
+            : []),
+          ...(!markdown &&
+          session.objects.get(objectId)?.get("kind") === "ide-file"
+            ? [EditorState.lineSeparator.of("\n")]
+            : []),
           ...(markdown
             ? [
                 // Keep CRLF bytes as CR + LF so CM and canonical Y.Text share
@@ -142,6 +203,14 @@ export function CollaborativeText({
                   releaseImage: (url) => {
                     if (url.startsWith("blob:")) URL.revokeObjectURL(url);
                   },
+                }),
+              ]
+            : []),
+          ...(managedFile
+            ? [
+                EditorView.updateListener.of((update) => {
+                  if (update.docChanged)
+                    setEol(ideTextEol(update.state.doc.toString()));
                 }),
               ]
             : []),
@@ -219,12 +288,38 @@ export function CollaborativeText({
       session.endComposition(compositionOwner, true);
       editorRef.current = null;
     };
-  }, [session, objectId, code, markdown, readOnly, inheritFont, label]);
+  }, [
+    session,
+    objectId,
+    code,
+    markdown,
+    readOnly,
+    inheritFont,
+    label,
+    ideViewId,
+    managedFile,
+  ]);
   useEffect(() => {
     editorRef.current?.dispatch({
       effects: syntax.current.reconfigure(code ? syntaxExtensions() : []),
     });
   }, [language, startLine, code]);
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (!editor || !reveal) return;
+    const line = editor.state.doc.line(
+      Math.max(1, Math.min(reveal.line, editor.state.doc.lines)),
+    );
+    const anchor = Math.min(
+      line.to,
+      line.from + Math.max(0, reveal.column - 1),
+    );
+    editor.dispatch({
+      selection: { anchor },
+      effects: EditorView.scrollIntoView(anchor, { y: "center" }),
+    });
+    editor.focus();
+  }, [reveal, objectId]);
   const editor = (
     <div
       className="collaborative-text"
@@ -233,6 +328,25 @@ export function CollaborativeText({
       onDoubleClick={(e) => e.stopPropagation()}
     />
   );
+  const errorNotice = editError ? (
+    <p role="alert" className="field-error ide-text-input-error">
+      {editError}
+    </p>
+  ) : null;
+  const eolNotice = managedFile ? (
+    <details className="ide-text-eol-policy" aria-label="파일 줄바꿈 정책">
+      <summary>{ideTextEolLabel(eol)}</summary>
+      <p>
+        기존 CRLF·LF·CR 원문을 자동 변환하지 않습니다. 새 Enter는 LF이므로 CRLF
+        원문과 섞일 수 있습니다.
+      </p>
+      <p>
+        붙여넣기는 브라우저가 전달한 text/plain을 사용합니다. OS 클립보드의 원래
+        바이트·인코딩까지 보장하지 않습니다. Backspace로 CRLF 경계의 줄을 합치면
+        LF만 지워지고 CR이 남을 수 있습니다.
+      </p>
+    </details>
+  ) : null;
   return markdown ? (
     <div
       className="markdown-editor"
@@ -246,7 +360,9 @@ export function CollaborativeText({
             if (
               !view ||
               !session.editable ||
-              session.objects.get(objectId)?.get("kind") !== "markdown"
+              !["markdown", "ide-file"].includes(
+                String(session.objects.get(objectId)?.get("kind")),
+              )
             )
               return;
             session.undoManager.stopCapturing();
@@ -256,10 +372,16 @@ export function CollaborativeText({
           }}
         />
       )}
+      {errorNotice}
+      {eolNotice}
       {editor}
     </div>
   ) : (
-    editor
+    <>
+      {errorNotice}
+      {eolNotice}
+      {editor}
+    </>
   );
 }
 
@@ -561,6 +683,7 @@ export const ObjectContent = memo(function ObjectContent({
   viewOnly = session.viewOnly,
   plugin,
   selectedIds = [],
+  onSelectObject,
 }: {
   object: CanvasObject;
   session: DocumentSession;
@@ -569,7 +692,16 @@ export const ObjectContent = memo(function ObjectContent({
   viewOnly?: boolean;
   plugin?: PluginType;
   selectedIds?: string[];
+  onSelectObject?: () => void;
 }) {
+  if (["ide-project", "ide-view"].includes(object.kind))
+    return (
+      <Suspense
+        fallback={<div className="object-error">프로젝트 파일 준비 중…</div>}
+      >
+        <CanvasIdeContent object={object} session={session} />
+      </Suspense>
+    );
   if (object.kind === "shader")
     return (
       <Suspense fallback={<div className="object-error">Shader 준비 중…</div>}>

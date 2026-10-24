@@ -50,6 +50,7 @@ import {
 } from "lucide-react";
 import type { CanvasObject, DocumentSession, SessionStatus } from "./document";
 import { copiedData, insertObject } from "./document";
+import { createIdeProject } from "./canvasIde";
 import {
   BOARD_TEMPLATES,
   DATA_KINDS,
@@ -103,6 +104,7 @@ export const kinds = [
   { kind: "shape", title: "사각형", icon: Square },
   { kind: "markdown", title: "문서", icon: FileText },
   { kind: "code", title: "코드", icon: Code2 },
+  { kind: "ide-project", title: "프로젝트 파일", icon: FolderGit2 },
   { kind: "mermaid", title: "Mermaid", icon: Network },
   { kind: "image", title: "이미지", icon: Image },
   { kind: "video", title: "동영상", icon: Video },
@@ -138,6 +140,7 @@ export function createObject(
   z: number,
   plugin?: PluginType,
 ): CanvasObject {
+  if (kind === "ide-project") return { ...createIdeProject(), x, y, z };
   if (DATA_KINDS.has(kind)) return createDataObject(kind, x, y, z);
   const dimensions =
     kind === "database" || kind === "terminal" || kind === "markdown"
@@ -1586,7 +1589,11 @@ export default function CanvasView({
               if (
                 (event.target as Element).matches(
                   "input,textarea,select,[contenteditable=true]",
-                )
+                ) ||
+                (["ide-project", "ide-view"].includes(object.kind) &&
+                  (event.target as Element).matches(
+                    "button,summary,a,[tabindex]",
+                  ))
               ) {
                 setFocusedBody(object.id);
                 if (object.kind === "markdown" && !selected.includes(object.id))
@@ -1664,6 +1671,7 @@ export default function CanvasView({
                     viewOnly={session.viewOnly}
                     plugin={plugins.find((p) => p.kind === object.kind)}
                     selectedIds={selected}
+                    onSelectObject={() => setSelected([object.id])}
                   />
                 </DataObjectBoundary>
               ) : (
@@ -1725,7 +1733,13 @@ export default function CanvasView({
             </div>
           ))}
       </div>
-      {selected.length > 0 && editable ? (
+      {selected.length > 0 &&
+      editable &&
+      !(
+        selected.length === 1 &&
+        selected[0] === focusedBody &&
+        ["ide-project", "ide-view"].includes(selectedObject?.kind ?? "")
+      ) ? (
         <div
           className="selection-actions"
           onPointerDown={(e) => e.stopPropagation()}

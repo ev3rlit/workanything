@@ -1,0 +1,84 @@
+.ide-debugger {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 7px;
+  max-height: 400px;
+  overflow: auto;
+  padding: 10px;
+  border-top: 1px solid #e1e5eb;
+  background: #fff;
+  color: #202631;
+  font-size: 11px;
+}
+.ide-debugger p,
+.ide-debugger h4,
+.ide-debugger dl,
+.ide-debugger ul,
+.ide-debugger ol {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ide-debugger > label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.ide-debugger > label :is(input, select) {
+  min-width: 0;
+  min-height: 28px;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  padding: 4px 6px;
+  background: #fff;
+  color: #202631;
+  font: inherit;
+}
+.ide-debugger > label input {
+  width: 90px;
+}
+.ide-debugger > label select {
+  flex: 1;
+}
+.ide-debugger button {
+  min-height: 28px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #202631;
+  padding: 4px 7px;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ide-debugger button:hover:not(:disabled) {
+  background: #edf2ff;
+}
+.ide-debugger :is(button, input, select):focus-visible {
+  outline: 2px solid #2559d6;
+  outline-offset: 1px;
+}
+.ide-debugger dl > div {
+  display: grid;
+  grid-template-columns: minmax(70px, 25%) minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  border-bottom: 1px solid #f0f2f5;
+  padding: 3px 0;
+}
+.ide-debugger dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.ide-debugger h4 {
+  margin-top: 7px;
+}
+.ide-debugger [role="alert"] {
+  color: #8d241b;
+  background: #fff5f3;
+  padding: 7px;
+}

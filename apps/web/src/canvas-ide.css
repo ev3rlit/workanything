@@ -1,0 +1,513 @@
+.canvas-ide-panel,
+.canvas-ide-file-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  color: var(--text, #202631);
+  background: #fff;
+  font-size: 12px;
+}
+.canvas-ide-panel {
+  padding: 10px;
+  gap: 8px;
+}
+.ide-project-heading,
+.ide-save-state,
+.ide-file-actions,
+.ide-file-heading,
+.ide-file-toolbar,
+.ide-entry-actions,
+.ide-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ide-project-heading > span,
+.ide-save-state > span,
+.ide-file-heading > span {
+  color: #606b7b;
+  font-size: 11px;
+}
+.ide-project-heading > span {
+  margin-left: auto;
+}
+.ide-save-state {
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+.ide-save-state > button {
+  margin-left: auto;
+}
+.canvas-ide-panel .secondary,
+.canvas-ide-file-view .secondary {
+  min-height: 28px;
+  padding: 4px 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.canvas-ide-panel input:not([hidden]),
+.canvas-ide-panel select,
+.canvas-ide-file-view input {
+  min-width: 0;
+  min-height: 28px;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: #202631;
+  background: #fff;
+}
+.canvas-ide-panel input:focus-visible,
+.canvas-ide-panel select:focus-visible,
+.canvas-ide-file-view input:focus-visible {
+  outline: 2px solid #2559d6;
+  outline-offset: 1px;
+}
+.ide-file-actions > input,
+.ide-search > input {
+  flex: 1;
+  width: 100px;
+}
+.ide-workbench {
+  display: grid;
+  grid-template-columns: minmax(115px, 27%) minmax(0, 1fr);
+  flex: 1;
+  min-height: 230px;
+  border-top: 1px solid #e1e5eb;
+  border-bottom: 1px solid #e1e5eb;
+}
+.ide-file-list {
+  overflow: auto;
+  border-right: 1px solid #e1e5eb;
+  padding: 6px 6px 6px 0;
+}
+.ide-file-list > button,
+.ide-file-list details > button {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: 4px;
+  text-align: left;
+  color: #202631;
+  background: transparent;
+}
+.ide-file-list button > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ide-file-list > button:hover {
+  background: #f6f7f9;
+}
+.ide-file-list > button.ide-file-selected {
+  background: #edf2ff;
+  color: #1749b5;
+}
+.ide-file-list p {
+  color: #606b7b;
+  line-height: 1.6;
+  padding: 4px;
+}
+.ide-file-list details {
+  margin-top: 14px;
+}
+.ide-file-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 230px;
+}
+.ide-file-heading {
+  min-height: 30px;
+  padding: 5px 8px;
+  border-bottom: 1px solid #e1e5eb;
+}
+.ide-file-heading > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ide-file-heading > span {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.ide-file-toolbar {
+  flex-wrap: wrap;
+  padding: 5px 8px;
+}
+.ide-source-editor {
+  flex: 1;
+  min-height: 140px;
+  overflow: auto;
+}
+.ide-source-editor > .collaborative-text,
+.ide-source-editor > .markdown-editor {
+  height: 100%;
+}
+.ide-source-editor .cm-editor {
+  min-height: 140px;
+}
+.ide-file-empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 20px;
+  flex: 1;
+  color: #606b7b;
+}
+.ide-document-references {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e1e5eb;
+  font-size: 12px;
+  flex-shrink: 0;
+  max-height: 40%;
+  overflow: auto;
+}
+.ide-document-references p {
+  margin: 6px 0;
+  color: #606b7b;
+}
+.ide-document-references ul {
+  padding-left: 16px;
+  margin: 6px 0;
+}
+.ide-document-references li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+.ide-document-references li > .text-button {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ide-reference-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ide-reference-actions select {
+  min-width: 0;
+  flex: 1;
+}
+.ide-file-diagnostic {
+  padding: 9px;
+  background: #fff5f3;
+  color: #8d241b;
+  line-height: 1.5;
+}
+.ide-file-diagnostic p {
+  margin: 4px 0;
+}
+.ide-entry-actions {
+  padding: 6px 8px;
+  border-top: 1px solid #e1e5eb;
+  flex-wrap: wrap;
+}
+.ide-entry-actions input {
+  width: 100px;
+  flex: 1;
+}
+.ide-table-view {
+  padding: 6px 8px;
+  overflow: auto;
+  flex: 1;
+}
+.ide-table-scroll {
+  overflow: auto;
+}
+.ide-table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ide-table-scroll th,
+.ide-table-scroll td {
+  padding: 0;
+  border: 1px solid #e1e5eb;
+  text-align: left;
+}
+.ide-table-scroll th {
+  padding: 6px;
+  background: #f6f7f9;
+  font-weight: 600;
+}
+.ide-table-scroll td input {
+  width: 100%;
+  min-width: 80px;
+  border: 0;
+  border-radius: 0;
+}
+.ide-table-scroll td input[data-stale] {
+  background: #fff1d6;
+}
+.ide-cell details {
+  padding: 5px;
+  color: #8d241b;
+}
+.ide-cell-state {
+  display: block;
+  padding: 3px 5px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #8d241b;
+}
+.ide-cell textarea {
+  width: 100%;
+  min-height: 50px;
+}
+.ide-search-results {
+  padding: 0;
+  list-style: none;
+  max-height: 135px;
+  overflow: auto;
+  margin: 0;
+}
+.ide-search-results button {
+  width: 100%;
+  text-align: left;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 0;
+  border-bottom: 1px solid #e1e5eb;
+  background: transparent;
+  color: #202631;
+}
+.ide-search-results code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  white-space: nowrap;
+  color: #606b7b;
+}
+.ide-search-results button:disabled {
+  color: #606b7b;
+  opacity: 0.75;
+}
+.canvas-ide-file-view > .ide-save-state {
+  padding: 4px 8px;
+}
+.canvas-ide-panel .fine-print {
+  margin: 5px 8px;
+}
+.inspector .canvas-ide-panel .ide-workbench {
+  display: flex;
+  flex-direction: column;
+}
+.inspector .canvas-ide-panel .ide-file-list {
+  max-height: 110px;
+  border-right: 0;
+  border-bottom: 1px solid #e1e5eb;
+}
+.inspector .canvas-ide-panel .ide-file-actions {
+  flex-wrap: wrap;
+}
+.inspector .canvas-ide-panel {
+  height: auto;
+}
+@container (max-width: 400px) {
+  .ide-workbench {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+  .ide-file-actions {
+    flex-wrap: wrap;
+  }
+}
+.ide-runtime {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  background: #fff;
+  color: #202631;
+  padding: 8px;
+  gap: 7px;
+}
+.ide-runtime-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ide-runtime-controls button,
+.ide-runtime figcaption button {
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #202631;
+  padding: 5px 8px;
+  min-height: 29px;
+  font-size: 11px;
+}
+.ide-runtime-controls button:hover:not(:disabled),
+.ide-runtime figcaption button:hover:not(:disabled) {
+  background: #edf2ff;
+}
+.ide-runtime-controls button[aria-pressed="true"] {
+  background: #edf2ff;
+  border-color: #2559d6;
+  color: #1749b5;
+}
+.ide-runtime-controls button:focus-visible,
+.ide-runtime figcaption button:focus-visible {
+  outline: 2px solid #2559d6;
+  outline-offset: 1px;
+}
+.ide-runtime-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+.ide-runtime-controls label input {
+  margin: 0;
+}
+.ide-runtime-controls button {
+  min-height: 28px;
+  font-size: 11px;
+  padding: 4px 7px;
+}
+.ide-runtime-controls label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+.ide-runtime > p,
+.ide-host-settings p {
+  margin: 2px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #606b7b;
+}
+.ide-host-settings {
+  padding: 8px;
+  background: #f6f7f9;
+  border-radius: 4px;
+}
+.ide-host-settings > label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0;
+}
+.ide-host-settings input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  padding: 5px 7px;
+}
+.ide-runtime-frame {
+  position: relative;
+  min-height: 240px;
+  flex: 1;
+  background: #f6f7f9;
+}
+.ide-runtime-frame iframe {
+  display: block;
+  height: 100%;
+  min-height: 240px;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+.ide-runtime-frame.input-active {
+  outline: 2px solid #2559d6;
+  outline-offset: -2px;
+}
+.ide-runtime-frame .ide-input-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-width: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+}
+.ide-runtime-frame .ide-input-cover:active,
+.ide-runtime-frame .browser-stage[data-ide-canvas-drag="true"]:active {
+  cursor: grabbing;
+}
+.ide-runtime-frame .browser-stage[data-ide-canvas-drag="true"] {
+  cursor: grab;
+}
+.ide-runtime-frame .ide-input-cover:hover {
+  background: transparent;
+}
+.ide-runtime-frame .ide-input-cover:focus-visible {
+  outline: 2px solid #2559d6;
+  outline-offset: -2px;
+}
+.ide-runtime-empty {
+  display: grid;
+  place-content: center;
+  min-height: 240px;
+  color: #606b7b;
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+}
+.ide-diagnostics {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-height: 140px;
+  overflow: auto;
+}
+.ide-diagnostics button {
+  font-size: 11px;
+  text-align: left;
+  color: #8d241b;
+  background: #fff5f3;
+  padding: 6px;
+  border: 0;
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ide-runtime pre {
+  max-height: 130px;
+  overflow: auto;
+  font-size: 11px;
+  background: #f6f7f9;
+  padding: 8px;
+}
+.ide-runtime figure {
+  margin: 0;
+}
+.ide-runtime figure img {
+  max-width: 100%;
+  display: block;
+}
+.ide-runtime figcaption {
+  margin-top: 5px;
+  color: #606b7b;
+  font-size: 11px;
+}
+.ide-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0;
+}
+.ide-example-actions > span {
+  color: #606b7b;
+  font-size: 11px;
+  width: 100%;
+}

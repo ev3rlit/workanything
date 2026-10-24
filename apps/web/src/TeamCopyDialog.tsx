@@ -23,8 +23,17 @@ export function personalAssetReferences(value: unknown): Set<string> {
       for (const match of item.matchAll(/personal-asset:[\da-f-]{36}/gi))
         refs.add(match[0]);
     else if (Array.isArray(item)) item.forEach(visit);
-    else if (item && typeof item === "object")
-      Object.values(item).forEach(visit);
+    else if (item && typeof item === "object") {
+      const object = item as Partial<CanvasObject>;
+      const sourceFile =
+        object.kind === "html" ||
+        (object.kind === "ide-file" &&
+          (object.data?.ideFile as { namespace?: string } | undefined)
+            ?.namespace === "workanything.ide-file.v1");
+      for (const [key, value] of Object.entries(item)) {
+        if (!(sourceFile && key === "text")) visit(value);
+      }
+    }
   }
   visit(value);
   return refs;

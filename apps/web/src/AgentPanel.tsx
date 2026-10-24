@@ -18,6 +18,8 @@ import { desktopPersonalCall, hasDesktopPersonalStore } from "./personalStore";
 import type { CanvasObject, DocumentSession } from "./document";
 import { Dialog } from "./App";
 import { METADATA_KINDS, isLibraryDefinition } from "./design";
+import { ideAgentFileChoices } from "./canvasIdeAgentScope";
+import { readIdeFile } from "./canvasIde";
 import "./agent.css";
 type Adapter = {
   id: string;
@@ -102,6 +104,11 @@ type Scope = {
   }[];
 };
 const dependencyNames: Record<string, string> = {
+  "ide-source-file": "IDE 보기의 파일 정본 · 읽기 전용",
+  "ide-project-source": "선택한 IDE 프로젝트의 파일 · 읽기 전용",
+  "ide-project-metadata": "IDE entry·profile 정의",
+  "ide-entry-source": "실행 entry의 HTML 정본 · 읽기 전용",
+  "ide-lock": "IDE 의존성 lock · 읽기 전용",
   "selected-descendant": "선택 영역의 하위 오브젝트",
   "instance-source": "인스턴스 원본",
   "component-descendant": "컴포넌트 하위 정의",
@@ -208,6 +215,7 @@ export default function AgentPanel({
         : state.connection === "online") &&
       !state.pending;
   const chosen = state.objects.filter((o) => ids.includes(o.id));
+  const ideFileChoices = ideAgentFileChoices(state.objects, ids);
   const selectionKey = chosen
     .map((o) => o.id)
     .sort()
@@ -756,6 +764,38 @@ export default function AgentPanel({
                       </label>
                     ))}
                 </div>
+                {ideFileChoices.length ? (
+                  <fieldset className="agent-context">
+                    <legend>IDE 파일 변경 제안 범위</legend>
+                    <p>
+                      보기의 연결 파일은 기본으로 읽기 전용 문맥입니다. 변경을
+                      제안받을 파일 정본을 직접 선택하세요. 실행 권한은 추가되지
+                      않습니다.
+                    </p>
+                    <div className="agent-object-list">
+                      {ideFileChoices.map((file) => (
+                        <label key={file.id}>
+                          <input
+                            type="checkbox"
+                            aria-label={`${readIdeFile(file)!.path} 변경 제안 허용`}
+                            checked={ids.includes(file.id)}
+                            onChange={(event) =>
+                              setIds((old) =>
+                                event.target.checked
+                                  ? [...new Set([...old, file.id])]
+                                  : old.filter((id) => id !== file.id),
+                              )
+                            }
+                          />
+                          <span>
+                            {readIdeFile(file)!.path}
+                            <small>파일 정본 · {file.id}</small>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                ) : null}
                 {!composeReady ? (
                   <p className="agent-note" role="status">
                     현재 선택의 전달 범위를 확인하는 중…

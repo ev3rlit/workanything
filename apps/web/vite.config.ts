@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import pdfAssets from "./pdfAssets";
 import tailwindcss from "@tailwindcss/vite";
 import progressiveFrameAssets from "./progressiveFrameAssets";
+import ideLanguageAssets from "./ideLanguageAssets";
 
 export default defineConfig(({ command }) => {
   const target = new URL(
@@ -17,13 +18,20 @@ export default defineConfig(({ command }) => {
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     throw new Error("WA_DEV_PORT는 1~65535 포트 번호여야 합니다.");
   return {
-    plugins: [react(), pdfAssets(), tailwindcss(), progressiveFrameAssets()],
+    plugins: [
+      react(),
+      pdfAssets(),
+      tailwindcss(),
+      progressiveFrameAssets(),
+      ideLanguageAssets(),
+    ],
     server: {
       port,
       strictPort: true,
       proxy: { "/api": { target: target.origin, ws: true } },
     },
     build: { sourcemap: true, manifest: true },
-    worker: { format: "es" },
+    optimizeDeps: { include: ["typescript-language-service"] },
+    worker: { format: "es", plugins: () => [ideLanguageAssets()] },
   };
 });

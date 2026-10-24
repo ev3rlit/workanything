@@ -97,7 +97,7 @@ export type Peer = {
   userId: string;
   name: string;
   clientId: string;
-  cursor?: { x: number; y: number };
+  cursor?: { x: number; y: number } | null;
   selection?: string[];
   editing?: string | null;
   color?: string;

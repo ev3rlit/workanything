@@ -1,0 +1,18 @@
+.ide-text-eol-policy {
+  flex-shrink: 0;
+  border-bottom: 1px solid #e1e5eb;
+  padding: 4px 8px;
+  color: #606b7b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ide-text-eol-policy summary {
+  cursor: pointer;
+}
+.ide-text-eol-policy p {
+  margin: 5px 0;
+}
+.ide-text-eol-policy summary:focus-visible {
+  outline: 2px solid #2559d6;
+  outline-offset: 1px;
+}

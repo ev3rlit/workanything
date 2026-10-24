@@ -15,6 +15,7 @@ import {
   type Member,
 } from "./api";
 import type { CanvasObject, DocumentSession } from "./document";
+import type { IdeSnapshot } from "./canvasIde";
 import { Media } from "./content";
 import { patchData, reviewData } from "./dataObjects";
 import { ReviewComments } from "./ReviewObjects";
@@ -27,6 +28,7 @@ type Source = {
   workspaceId?: string;
   reason?: string;
   verification?: string;
+  snapshotId?: string;
   checkedAt?: number;
   current?: { revision: string; fingerprint: string };
 };
@@ -38,7 +40,7 @@ type Pick = {
   revision: number;
   source: Source;
 };
-type BrowserSession = {
+export type BrowserSession = {
   id: string;
   objectId: string;
   owner: string;
@@ -56,6 +58,11 @@ type BrowserSession = {
   activeTab: string;
   notice: string;
   source: Source;
+  isolation?: {
+    snapshotId: string;
+    label: string;
+    osNetworkIsolation: boolean;
+  };
 };
 type Capture = {
   image: string;
@@ -85,8 +92,15 @@ type RecordValue = {
   create: (body: unknown) => Promise<void>;
   act: (
     operation: Record<string, unknown>,
-  ) => Promise<{ state: BrowserSession; pick?: Pick; capture?: Capture }>;
+  ) => Promise<{
+    state: BrowserSession;
+    pick?: Pick;
+    capture?: Capture;
+    debugger?: unknown;
+  }>;
   remove: () => Promise<void>;
+  adopt: (session: BrowserSession) => void;
+  detach: (id: string) => void;
 };
 const sessionRecords = new WeakMap<DocumentSession, Map<string, RecordValue>>();
 function browserRecord(
@@ -127,7 +141,8 @@ function browserRecord(
     timer: ReturnType<typeof setInterval> | undefined,
     request: Promise<void> | undefined,
     actions: Promise<unknown> = Promise.resolve(),
-    disposed: ReturnType<typeof setTimeout> | undefined;
+    disposed: ReturnType<typeof setTimeout> | undefined,
+    epoch = 0;
   const patch = (value: Partial<RecordState>) => {
     state = { ...state, ...value };
     record.state = state;
@@ -135,6 +150,7 @@ function browserRecord(
   };
   const refresh = async () => {
     if (request) return request;
+    const observed = epoch;
     request = (async () => {
       try {
         const cap = await api<{
@@ -142,6 +158,7 @@ function browserRecord(
           deviceOwned?: boolean;
           localOwner?: boolean;
         }>("/runtime/browser", session.auth.token);
+        if (observed !== epoch) return;
         if (!cap.enabled) {
           patch({
             enabled: false,
@@ -165,6 +182,7 @@ function browserRecord(
             matching.find((item) => item.owner === session.auth.user.id) ??
             matching.find((item) => item.shared) ??
             null;
+        if (observed !== epoch) return;
         patch({
           enabled: true,
           localOwner: cap.deviceOwned === true && cap.localOwner === true,
@@ -175,6 +193,7 @@ function browserRecord(
           metrics: result.metrics,
         });
       } catch (error) {
+        if (observed !== epoch) return;
         patch({
           enabled: false,
           localOwner: false,
@@ -211,6 +230,7 @@ function browserRecord(
     snapshot: () => state,
     refresh,
     choose(id) {
+      epoch++;
       binding = id;
       writeLocal(key, id);
       patch({
@@ -225,14 +245,13 @@ function browserRecord(
         "POST",
         body,
       );
-      binding = result.session.id;
-      writeLocal(key, binding);
-      patch({ active: result.session, error: "", enabled: true });
+      record.adopt(result.session);
       await refresh();
     },
     async act(operation) {
       // Preserve pointer-down/up and text order even when HTTP requests have different latency.
       const targetId = state.active?.id;
+      const observed = epoch;
       const work = actions.then(async () => {
         if (!state.active) throw new Error("연결된 브라우저 세션이 없습니다");
         if (state.active.id !== targetId)
@@ -242,12 +261,15 @@ function browserRecord(
             state: BrowserSession;
             pick?: Pick;
             capture?: Capture;
+            debugger?: unknown;
           }>(
             `${root}/${state.active.id}/actions`,
             session.auth.token,
             "POST",
             operation,
           );
+          if (observed !== epoch || state.active?.id !== targetId)
+            throw new Error("브라우저 세션이 바뀌었습니다");
           patch({
             active: result.state,
             error: "",
@@ -255,6 +277,7 @@ function browserRecord(
           });
           return result;
         } catch (error) {
+          if (observed !== epoch) throw error;
           patch({
             error:
               error instanceof Error ? error.message : "브라우저 작업 실패",
@@ -266,12 +289,36 @@ function browserRecord(
       return work;
     },
     async remove() {
-      if (state.active)
-        await api(`${root}/${state.active.id}`, session.auth.token, "DELETE");
+      const id = state.active?.id;
+      if (id) await api(`${root}/${id}`, session.auth.token, "DELETE");
+      if (id) record.detach(id);
+      await refresh();
+    },
+    adopt(value) {
+      epoch++;
+      binding = value.id;
+      writeLocal(key, binding);
+      patch({
+        active: value,
+        sessions: [
+          ...state.sessions.filter((item) => item.id !== value.id),
+          value,
+        ],
+        error: "",
+        enabled: true,
+        loading: false,
+      });
+    },
+    detach(id) {
+      if (state.active?.id !== id) return;
+      epoch++;
       binding = "";
       writeLocal(key, "");
-      patch({ active: null, pick: null });
-      await refresh();
+      patch({
+        active: null,
+        sessions: state.sessions.filter((item) => item.id !== id),
+        pick: null,
+      });
     },
   };
   localRecords.set(key, record);
@@ -298,8 +345,179 @@ type Props = {
   object: CanvasObject;
   session: DocumentSession;
   readOnly?: boolean;
+  snapshotSurface?: boolean;
+  expectedSessionId?: string;
+  expectedSnapshotId?: string;
+  inputActive?: boolean;
+  onFrame?: (source: {
+    sessionId: string;
+    snapshotId?: string;
+    revision: number;
+  }) => void;
+  onFailure?: (message: string) => void;
+  onEscape?: () => void;
 };
-export function BrowserContent({ object, session, readOnly = false }: Props) {
+function matchesIdeSnapshot(
+  value: BrowserSession | undefined,
+  snapshotId: string,
+) {
+  return (
+    value?.isolation?.snapshotId === snapshotId &&
+    value.source?.verification === "snapshot-host-header" &&
+    value.source.snapshotId === snapshotId &&
+    value.source.fingerprint === snapshotId
+  );
+}
+export async function startIdeSnapshotBrowser(
+  session: DocumentSession,
+  objectId: string,
+  url: string,
+  snapshot: IdeSnapshot,
+  options: { signal?: AbortSignal; width?: number; height?: number } = {},
+) {
+  const root = `/canvases/${session.canvasId}/runtime/browsers`;
+  let provisional: string | undefined;
+  const allowed = () => {
+    if (options.signal?.aborted || !session.editable)
+      throw new DOMException("실행 준비가 취소되었습니다.", "AbortError");
+  };
+  try {
+    allowed();
+    const cap = await api<{
+      enabled: boolean;
+      localOwner?: boolean;
+      deviceOwned?: boolean;
+      snapshotIsolation?: { enabled: boolean };
+    }>("/runtime/browser", session.auth.token);
+    if (
+      !cap.enabled ||
+      !cap.deviceOwned ||
+      !cap.localOwner ||
+      !cap.snapshotIsolation?.enabled
+    )
+      throw Error(
+        "내 기기 실행을 승인하고 전용 정적 호스트 origin을 연결하세요. 일반 브라우저 실행은 선택할 수 있습니다.",
+      );
+    allowed();
+    const value = await api<{ session: BrowserSession }>(
+      root,
+      session.auth.token,
+      "POST",
+      {
+        objectId,
+        url,
+        width: options.width ?? 720,
+        height: options.height ?? 460,
+        isolation: {
+          kind: "snapshot-only",
+          snapshotId: snapshot.id,
+          projectId: snapshot.projectId,
+          entryId: snapshot.entryId,
+          profileId: snapshot.profileId,
+          profileVersion: snapshot.profileVersion,
+        },
+      },
+    );
+    provisional = value.session.id;
+    allowed();
+    if (!matchesIdeSnapshot(value.session, snapshot.id))
+      throw Error("기기 브라우저의 실행 snapshot이 요청과 다릅니다.");
+    const response = await fetchApi(
+      `${root}/${provisional}/frame`,
+      session.auth.token,
+      { signal: options.signal },
+    );
+    if (!response.ok) throw Error("기기 실행의 첫 화면을 확인하지 못했습니다.");
+    const pixels = await response.blob();
+    if (!pixels.size || pixels.type !== "image/jpeg")
+      throw Error("기기 실행의 화면 형식을 확인하지 못했습니다.");
+    const { session: active } = await api<{ session: BrowserSession }>(
+      `${root}/${provisional}/state`,
+      session.auth.token,
+    );
+    allowed();
+    if (active.id !== provisional || !matchesIdeSnapshot(active, snapshot.id))
+      throw Error("첫 화면의 source snapshot이 변경되었습니다.");
+    browserRecord(session, objectId).adopt(active);
+    return active.id;
+  } catch (error) {
+    if (provisional)
+      await api(`${root}/${provisional}`, session.auth.token, "DELETE").catch(
+        () => {},
+      );
+    throw error;
+  }
+}
+export async function stopIdeSnapshotBrowser(
+  session: DocumentSession,
+  objectId: string,
+  id: string,
+) {
+  const record = browserRecord(session, objectId);
+  try {
+    await api(
+      `/canvases/${session.canvasId}/runtime/browsers/${id}`,
+      session.auth.token,
+      "DELETE",
+    );
+  } finally {
+    record.detach(id);
+  }
+}
+export async function captureIdeSnapshotBrowser(
+  session: DocumentSession,
+  objectId: string,
+  id: string,
+  snapshotId: string,
+) {
+  const record = browserRecord(session, objectId);
+  if (record.state.active?.id !== id)
+    throw Error("기기 실행이 바뀌었습니다. 현재 화면을 확인하세요.");
+  const result = await record.act({ type: "capture", element: false });
+  if (
+    record.state.active?.id !== id ||
+    result.state.id !== id ||
+    !matchesIdeSnapshot(result.state, snapshotId) ||
+    !result.capture ||
+    result.capture.mime !== "image/png" ||
+    result.capture.source?.fingerprint !== snapshotId ||
+    result.capture.source?.snapshotId !== snapshotId ||
+    result.capture.source?.verification !== "snapshot-host-header"
+  )
+    throw Error(
+      "현재 화면의 source snapshot을 확인하지 못했습니다. 캡처를 저장하지 않았습니다.",
+    );
+  return `data:${result.capture.mime};base64,${result.capture.image}`;
+}
+export async function debugIdeSnapshotBrowser(
+  session: DocumentSession,
+  objectId: string,
+  id: string,
+  snapshotId: string,
+  operation: Record<string, unknown>,
+) {
+  const record = browserRecord(session, objectId);
+  if (record.state.active?.id !== id || !session.editable)
+    throw Error("현재 쓰기 권한이 있는 내 기기 실행에서만 디버깅합니다.");
+  const result = await record.act({ ...operation, type: "debug", snapshotId });
+  if (result.state.id !== id || !matchesIdeSnapshot(result.state, snapshotId))
+    throw Error("디버거의 실행 snapshot이 바뀌었습니다.");
+  return result.debugger;
+}
+export function BrowserContent({
+  object,
+  session,
+  readOnly = false,
+  snapshotSurface = false,
+  expectedSessionId,
+  expectedSnapshotId,
+  inputActive,
+  onFrame,
+  onFailure,
+  onEscape,
+}: Props) {
+  const callbacks = useRef({ onFrame, onFailure, onEscape });
+  callbacks.current = { onFrame, onFailure, onEscape };
   const { record, state } = useBrowser(object, session),
     [mode, setMode] = useState<"move" | "interact" | "pick">("move"),
     [frame, setFrame] = useState<{
@@ -308,6 +526,8 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
       height: number;
       zoom: number;
       revision: number;
+      sessionId: string;
+      snapshotId?: string;
     } | null>(null),
     [error, setError] = useState(""),
     stage = useRef<HTMLDivElement>(null),
@@ -326,9 +546,37 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
     pollMode = useRef(mode);
   pollMode.current = mode;
   useEffect(() => {
+    if (!snapshotSurface || inputActive === undefined) return;
+    setMode(inputActive ? "interact" : "move");
+    if (inputActive) keyboard.current?.focus({ preventScroll: true });
+    else keyboard.current?.blur();
+  }, [snapshotSurface, inputActive]);
+  useEffect(() => {
+    if (!snapshotSurface || !expectedSessionId || state.loading) return;
+    if (
+      state.active?.id !== expectedSessionId ||
+      (expectedSnapshotId &&
+        !matchesIdeSnapshot(state.active, expectedSnapshotId))
+    )
+      callbacks.current.onFailure?.(
+        state.error ||
+          "기기 실행의 snapshot이나 연결 권한을 확인할 수 없습니다.",
+      );
+  }, [
+    snapshotSurface,
+    expectedSessionId,
+    expectedSnapshotId,
+    state.active,
+    state.loading,
+    state.error,
+  ]);
+  useEffect(() => {
     setFrame(null);
     setError("");
-    if (!active) return;
+    if (!active || (expectedSessionId && active.id !== expectedSessionId))
+      return;
+    if (expectedSnapshotId && !matchesIdeSnapshot(active, expectedSnapshotId))
+      return;
     let alive = true,
       url = "",
       timer: ReturnType<typeof setTimeout>;
@@ -362,14 +610,19 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
           height: Number(response.headers.get("x-wa-frame-height")),
           zoom: Number(response.headers.get("x-wa-frame-zoom")),
           revision: Number(response.headers.get("x-wa-frame-revision")),
+          sessionId: active.id,
+          snapshotId: active.isolation?.snapshotId,
         });
         setError("");
       } catch (error) {
         if (alive) {
+          callbacks.current.onFailure?.(
+            error instanceof Error ? error.message : "기기 화면 연결 실패",
+          );
           setError(
             error instanceof Error ? error.message : "브라우저 연결 실패",
           );
-          setFrame(null);
+          if (!snapshotSurface) setFrame(null);
         }
       }
       if (alive)
@@ -387,7 +640,13 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
       controller.abort();
       if (url) URL.revokeObjectURL(url);
     };
-  }, [active?.id, session]);
+  }, [
+    active?.id,
+    session,
+    expectedSessionId,
+    expectedSnapshotId,
+    snapshotSurface,
+  ]);
   useEffect(() => {
     if (!active?.canControl) setMode("move");
   }, [active?.canControl]);
@@ -449,25 +708,31 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
         <span title={active.publicUrl}>
           {active.shared ? "팀 공유" : "개인"} ·{" "}
           {active.canControl ? "내 입력" : "관찰 전용"} ·{" "}
-          {sourceLabel(active.source)}
+          {snapshotSurface
+            ? "HTTP snapshot 자원 필터"
+            : sourceLabel(active.source)}
         </span>
-        <button
-          aria-pressed={mode === "interact"}
-          disabled={!active.canControl}
-          onClick={() => {
-            setMode(mode === "interact" ? "move" : "interact");
-            keyboard.current?.focus({ preventScroll: true });
-          }}
-        >
-          페이지 조작
-        </button>
-        <button
-          aria-pressed={mode === "pick"}
-          disabled={!active.canControl}
-          onClick={() => setMode(mode === "pick" ? "move" : "pick")}
-        >
-          요소 선택
-        </button>
+        {!snapshotSurface ? (
+          <button
+            aria-pressed={mode === "interact"}
+            disabled={!active.canControl}
+            onClick={() => {
+              setMode(mode === "interact" ? "move" : "interact");
+              keyboard.current?.focus({ preventScroll: true });
+            }}
+          >
+            페이지 조작
+          </button>
+        ) : null}
+        {!snapshotSurface ? (
+          <button
+            aria-pressed={mode === "pick"}
+            disabled={!active.canControl}
+            onClick={() => setMode(mode === "pick" ? "move" : "pick")}
+          >
+            요소 선택
+          </button>
+        ) : null}
       </div>
       {state.error || error ? (
         <p role="alert" className="browser-error">
@@ -477,6 +742,9 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
       <div
         ref={stage}
         className={`browser-stage ${mode}`}
+        data-ide-canvas-drag={
+          snapshotSurface && mode === "move" ? "true" : undefined
+        }
         onPointerDown={(event) => {
           if (mode === "move") return;
           event.stopPropagation();
@@ -550,8 +818,23 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
             src={frame.url}
             data-frame-zoom={frame.zoom}
             data-frame-revision={frame.revision}
+            data-browser-session-id={frame.sessionId}
+            data-source-snapshot={frame.snapshotId}
             alt={active.title || "실제 브라우저 화면"}
             draggable={false}
+            onLoad={() => {
+              if (frame.sessionId === active.id)
+                callbacks.current.onFrame?.({
+                  sessionId: frame.sessionId,
+                  snapshotId: frame.snapshotId,
+                  revision: frame.revision,
+                });
+            }}
+            onError={() =>
+              callbacks.current.onFailure?.(
+                "기기 화면 이미지를 표시하지 못했습니다.",
+              )
+            }
           />
         ) : (
           <p>실제 페이지 프레임을 불러오는 중…</p>
@@ -575,16 +858,24 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
           ref={keyboard}
           aria-label="웹 페이지 키보드 입력"
           className="browser-keyboard"
+          tabIndex={snapshotSurface && !inputActive ? -1 : 0}
           onCompositionStart={() => {
             composing.current = true;
           }}
           onCompositionEnd={(event) => {
             composing.current = false;
-            if (event.data) send({ type: "text", text: event.data });
+            if (
+              event.data &&
+              mode === "interact" &&
+              active.canControl &&
+              (!snapshotSurface || inputActive)
+            )
+              send({ type: "text", text: event.data });
             event.currentTarget.value = "";
           }}
           onPaste={(event) => {
             event.preventDefault();
+            if (mode !== "interact" || !active.canControl) return;
             send({
               type: "text",
               text: event.clipboardData.getData("text/plain").slice(0, 16384),
@@ -592,9 +883,16 @@ export function BrowserContent({ object, session, readOnly = false }: Props) {
           }}
           onKeyDown={(event) => {
             event.stopPropagation();
+            if (
+              composing.current ||
+              event.nativeEvent.isComposing ||
+              event.key === "Process"
+            )
+              return;
             if (event.key === "Escape") {
               event.preventDefault();
               setMode("move");
+              callbacks.current.onEscape?.();
               return;
             }
             if (

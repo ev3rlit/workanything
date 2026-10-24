@@ -1,0 +1,83 @@
+.ide-css-inspector {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  border-top: 1px solid #e1e5eb;
+  background: #fff;
+  font-size: 11px;
+  color: #202631;
+  max-height: 340px;
+  overflow: auto;
+}
+.ide-css-heading,
+.ide-css-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ide-css-heading strong {
+  margin-right: auto;
+}
+.ide-css-inspector p {
+  margin: 0;
+  color: #606b7b;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ide-css-inspector label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ide-css-inspector label input,
+.ide-css-inspector label select {
+  flex: 1;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #202631;
+  font: inherit;
+}
+.ide-css-inspector button {
+  min-height: 28px;
+  padding: 4px 7px;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #202631;
+  font: inherit;
+}
+.ide-css-inspector button:hover:not(:disabled) {
+  background: #edf2ff;
+}
+.ide-css-inspector :is(button, input, select):focus-visible {
+  outline: 2px solid #2559d6;
+  outline-offset: 1px;
+}
+.ide-css-rule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.ide-css-error {
+  color: #8d241b !important;
+  background: #fff5f3;
+  padding: 7px;
+  border-radius: 4px;
+}
+.ide-css-inspector pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 100px;
+  overflow: auto;
+  background: #f6f7f9;
+  padding: 7px;
+  margin: 5px 0;
+}

@@ -194,6 +194,7 @@ export const METADATA_KINDS = new Set([
   "font",
   "library",
   "canvas-info",
+  "ide-file",
 ]);
 export const isLibraryDefinition = (object: CanvasObject) =>
   Boolean(libraryMemberOf(object));
