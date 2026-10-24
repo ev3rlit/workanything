@@ -6,12 +6,9 @@
 
 **2026-10-24 개인 홈 후속 UX:** 별도 새 개인 캔버스 버튼·생성 모달을 없애고, 개인 작업 홈에 새 캔버스/쇼케이스 썸네일의 원클릭 생성과 기존 문서 그리드를 구현했다. 자동 이름과 생성 후 이름 변경을 사용한다. 이전 초기 진입·목록 검증을 새 그리드 UX의 통과 근거로 재사용하지 않으며 기능 테스트는 사용자에게 맡긴다. [최신 개인 작업 계약](docs/design/react-personal-workspace.md).
 
-- [ ] DOCK-01~02 **기반(개인·팀 웹 구현):** FlexLayout 0.11.1을 고정하고 세션·도구 슬롯·개인 배치를 분리했다. 다른 프로젝트 선택과 목록 갱신에도 열린 세션을 유지하고 같은 서버/계정의 접근 확인 뒤 복원한다. [새 구현·선정·검증 기록](docs/features/docking-layout/implementation.md).
-- [ ] DOCK-03~04 **기본 도킹(개인·팀 웹 구현):** 탭 드래그·합치기·2/4분할·크기 조절과 탐색·레이어·속성 슬롯·활성 문맥을 제공한다. 새 브라우저에서 4분할·교차 편집·사용자 undo·탭 닫기/재열기를 확인했다. 입력 경계 전체 인수는 남는다.
-- [ ] DOCK-05~06 **보존·실제 평가(일부 확인):** 개인 배치 복원·손상 방어·좁은 창의 넓은 배치 보존, 개인 Electron 종료/재시작, 실제 두 사용자 배치 독립·동시 수렴·undo·오프라인/재접속·viewer/권한 회수·서버 재시작을 확인했다. 팀 Electron 전체 입력·OS IME·단일/2/4분할 성능 등 전체 인수는 미완료다.
-- [ ] DOCK-07~08 **후속 도킹:** 같은 문서의 여러 보기·속성 고정, 기존 도구·확장 패널 수용.
-- [ ] IDE-PLAN/SOURCE/PROOF **구현 진행:** 범위·재사용 계약을 확정하고 관리형 파일/CSV/JSON·정적 웹·Three.js/HUD·일반 웹, 두 사용자/CLI/권한/재시작/번들 복원을 [새 근거](docs/features/canvas-ide/validation.md)로 확인했다. [피처 TODO](docs/features/canvas-ide/TODO.md)의 네트워크 완전 차단·입력/성능·별도 설치·언어/디버거/Git/에이전트 통합은 남아 있다. 도킹과 완료 조건을 합치지 않는다.
-- [ ] IDE 대표 시연: [Three.js 예제](docs/features/canvas-ide/example-threejs.md)의 문서·코드·CSV·게임·HUD 연결과 일반 웹 대조 예제를 확인한다. 게임은 시연용이며 코어를 게임 전용으로 제한하지 않는다. 예제/문서 작성만으로 구현·검증 완료 처리하지 않는다.
+**2026-10-24 Progressive UI:** PUI-01~PUI-06의 제품 구현과 새 검증을 [별도 기록](docs/features/progressive-ui/implementation.md)에 추적한다. 실제 설치 버전은 [의존성 기록](docs/features/progressive-ui/dependencies.md), 독립 renderer·성능·화면은 [실행 범위](docs/features/progressive-ui/renderer-validation.md), 별도 Linux 폐쇄망 설치·백업/복원은 [자체 설치 기록](docs/features/progressive-ui/selfhosting-validation.md)을 따른다. 후속 테스트는 사용자가 직접 수행한다. 실제 대상 사용자 과제 관찰(V14)·Windows 실기와 문서에 명시한 미실행 항목은 완료로 표시하지 않는다.
+
+**2026-10-24 표현 개선:** 사용자 요청에 따라 앱 테마와 독립된 시안 스타일·내장 이미지·반응형 레이아웃과 원본/가변 너비 Play를 [표현 계약](docs/features/progressive-ui/presentation.md)에 추가한다. 네 폭의 Chromium 배치와 기존 경로 회귀를 별도 검사하며 모바일 실기·새 표현 필드의 다인 협업·대상 사용자 평가를 이 결과로 완료 처리하지 않는다.
 
 **2026-10-24 명령 정리:** 사용자 요청으로 `verify` 계열 및 전용 검증 준비·수집 태스크를 제거했다. 아래의 해당 명령과 실행 결과는 과거 기록으로 보존하며, 현재 실행 가능한 명령은 루트 Taskfile의 `task --list`를 기준으로 한다. 일반 빌드·테스트·운영 명령은 유지한다.
 
@@ -32,6 +29,15 @@
 제품의 중심은 **FigJam처럼 다양한 오브젝트를 놓고 팀원과 함께 편집·공유하는 캔버스**다. UI 디자인 편집은 이 캔버스의 한 오브젝트 영역이며, **플러그인·확장 기능도 필수 제품 요구**다. 필수 오브젝트를 단계적으로 구현하되 모든 종류가 첫 실험부터 완성됐다고 간주하지 않는다.
 
 상태: 제품 workspace 구현 중. 체크박스는 실제 동작과 검증 증거가 있을 때만 완료한다. 문서 작성, 라이브러리 선정, 빌드 성공만으로 협업 기능을 완료 처리하지 않는다. 필수 오브젝트와 추가 후보는 [노드·창 카탈로그](docs/design/canvas-node-catalog.md), 기술 후보는 [실시간 협업 조사](docs/design/realtime-collaboration.md)를 참고한다.
+
+## 신규 피처 — 도킹 레이아웃 우선·IDE 후속 (2026-10-24)
+
+- [ ] DOCK-01~02 **기반(개인·팀 웹 구현):** FlexLayout 0.11.1을 고정하고 세션·도구 슬롯·개인 배치를 분리했다. 다른 프로젝트 선택과 목록 갱신에도 열린 세션을 유지하고 같은 서버/계정의 접근 확인 뒤 복원한다. [새 구현·선정·검증 기록](docs/features/docking-layout/implementation.md).
+- [ ] DOCK-03~04 **기본 도킹(개인·팀 웹 구현):** 탭 드래그·합치기·2/4분할·크기 조절과 탐색·레이어·속성 슬롯·활성 문맥을 제공한다. 새 브라우저에서 4분할·교차 편집·사용자 undo·탭 닫기/재열기를 확인했다. 입력 경계 전체 인수는 남는다.
+- [ ] DOCK-05~06 **보존·실제 평가(일부 확인):** 개인 배치 복원·손상 방어·좁은 창의 넓은 배치 보존, 개인 Electron 종료/재시작, 실제 두 사용자 배치 독립·동시 수렴·undo·오프라인/재접속·viewer/권한 회수·서버 재시작을 확인했다. 팀 Electron 전체 입력·OS IME·단일/2/4분할 성능 등 전체 인수는 미완료다.
+- [ ] DOCK-07~08 **후속 도킹:** 같은 문서의 여러 보기·속성 고정, 기존 도구·확장 패널 수용.
+- [ ] IDE-PLAN/SOURCE/PROOF **구현 진행:** 범위·재사용 계약을 확정하고 관리형 파일/CSV/JSON·정적 웹·Three.js/HUD·일반 웹, 두 사용자/CLI/권한/재시작/번들 복원을 [새 근거](docs/features/canvas-ide/validation.md)로 확인했다. [피처 TODO](docs/features/canvas-ide/TODO.md)의 네트워크 완전 차단·입력/성능·별도 설치·언어/디버거/Git/에이전트 통합은 남아 있다. 도킹과 완료 조건을 합치지 않는다.
+- [ ] IDE 대표 시연: [Three.js 예제](docs/features/canvas-ide/example-threejs.md)의 문서·코드·CSV·게임·HUD 연결과 일반 웹 대조 예제를 확인한다. 게임은 시연용이며 코어를 게임 전용으로 제한하지 않는다. 예제/문서 작성만으로 구현·검증 완료 처리하지 않는다.
 
 ## P0 — 로그인 없는 개인 작업·설정 로그인 (2026-10-23)
 
@@ -300,6 +306,7 @@
 - [x] **Code on Canvas:** 입력을 받아 노드를 생성하는 Script node, typed input controls, 변경 시 재생성·오류 표시·일반 레이어 변환을 제공한다. 근거: [실제 QuickJS/WASM·두 사용자·5타입 입력·오프라인·HTML·레이어 전환](docs/design/evidence/2026-10-21-scripts.json). 지원 노드·스타일과 자원 한도는 [Script 계약](docs/design/frame-model.md)에 명시한다.
 - [x] **Script 협업:** 원문·입력은 공유하고 생성 결과는 파생 상태로 다루며, 결정성·자원 제한·undo 범위를 검증한다. 근거: [실제 무한 루프·메모리·재귀 제한·독립 입력 병합·개인 undo·일반 레이어 전환/복원](docs/design/evidence/2026-10-21-scripts.json). 문서 API·네트워크·프로세스 접근은 Script VM에 제공하지 않는다.
 - [x] **Shader fill/effect:** time·pointer·변수 입력과 snapshot·export 동작을 검증한다. 근거: [실제 제한 GLSL·typed 입력·인증 이미지/첨부 폰트·상속 theme·적용 프레임 고정·실패/복구·HTML/PDF/ZIP](docs/design/evidence/2026-10-21-effects.json), [화면](docs/screenshots/product-effects-2026-10-21/README.md). 자원 상한·원문/개인 파생 이미지·과거 캡처와 미지원 입력은 [Shader 계약](docs/features/shaders.md)에 명시한다.
+- [ ] **2026-10-24 React Shader 후속:** 사용자 결정으로 고정 개수·FPS·크기·작성 제한을 제거하고 원본 미리보기를 직접 canvas 갱신으로 변경했다. [현재 계약](docs/features/shaders.md#현재-react-구현--2026-10-24)을 따르며, 과거 검증을 새 경로의 완료 근거로 재사용하지 않는다. 화면·실측 성능 검증은 사용자가 직접 진행한다.
 - [x] **미디어 가공:** 배경 제거·벡터화·생성 공급자를 선택 기능으로 연결한다. 없어도 핵심 편집은 동작한다. 근거: [실제 사진 rembg/u2netp·806-path vtracer·외부 도구 신규 생성 파일/CLI·두 앱·승인/개인 undo·중단/권한/Bundle/새 설치 복원 11경로](docs/design/evidence/2026-10-21-media.json), [원본·결과·화면](docs/screenshots/product-media-2026-10-21/README.md). 선택 CPU 환경과 기존 외부 도구를 사용하며 필수 키·AI 중개·유료 fallback을 만들지 않는다. 모델 미설치·실패 후에도 수동 협업을 검사했다. 사진/모델·플랫폼 한계는 [계약](docs/design/frame-model.md#선택-미디어-가공과-외부-생성-도구--2026-10-21)에 기록한다.
 - [x] **Live browser:** device preset·zoom·scroll·screenshot과 페이지/요소 선택을 캔버스에서 다룬다. [실제 8경로](docs/design/evidence/2026-10-21-browser-ui.json)와 [화면](docs/screenshots/product-browser-2026-10-21/README.md): phone390×844·zoom150%·scroll·pick·PNG·HTML/PDF/ZIP·macOS 셸125%/clip/가림/hit test를 확인했다. 사용자 간 실제 세션 공유는 아래 별도 계약·측정으로 추적한다.
 - [x] **문서 대시보드:** 최근 문서·초안·디자인 시스템, grid/list·정렬·복수 선택과 복구 상태를 제공한다. 근거: [실제 GUI/모바일·문서별 CAS 분류/되돌리기·서버 ACL 최근 ID·CRDT 색인 재생성](docs/design/evidence/2026-10-21-team.json). 복구 표시는 이 기기의 마지막 확인이며 현재 상태는 열어 다시 검증한다.

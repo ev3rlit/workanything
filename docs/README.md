@@ -1,6 +1,10 @@
 # WorkAnything 문서
 
-[Progressive UI 기획](features/progressive-ui/README.md)은 shadcn·json-render로 화면이 실시간 조립되는 목업과 화면 연결·시연, 저장·협업·취소/복구의 요구 및 검증 기준을 정의한다. [원자료](features/progressive-ui/sources.md)와 함께 읽으며 현재는 기획·설계안이다.
+[도킹 레이아웃](features/docking-layout/README.md)은 여러 캔버스와 탐색·레이어·속성의 탭 이동·합치기·2분할/4분할·개인 배치 복원을 제공한다. **도킹을 우선**하며 실제 파일 편집·언어 지원·디버깅은 별도 [캔버스 IDE](features/canvas-ide/README.md) 피처로 분리한다. 개인 React 도킹과 관리형 IDE 파일·정적 실행을 구현 중이며 새 [도킹 기록](features/docking-layout/implementation.md)·[IDE 검증 기록](features/canvas-ide/validation.md)으로 확인한 범위를 추적한다. 기존 Rust 검증을 새 React 완료 근거로 사용하지 않는다.
+
+캔버스 IDE는 게임·일반 웹 등 프로젝트 유형에 독립적인 파일·보기·실행 코어를 다룬다. [README](features/canvas-ide/README.md)에 코어·런타임 구현 구조, [Three.js 예제](features/canvas-ide/example-threejs.md)에 시각적인 대표 시연, [피처 TODO](features/canvas-ide/TODO.md)에 단계별 작업과 완료 기준을 분리한다.
+
+[Progressive UI 기획](features/progressive-ui/README.md)은 shadcn·json-render로 화면이 실시간 조립되는 목업과 화면 연결·시연, 저장·협업·취소/복구의 요구 및 검증 기준을 정의한다. 기획 당시 [원자료](features/progressive-ui/sources.md)와 후속 [제품 구현·검증 기록](features/progressive-ui/implementation.md)을 구분해 읽는다. 별도 설치·실제 대상 사용자 평가 등의 미실행 범위는 완료로 표시하지 않는다.
 
 [패키징 없는 데스크톱 개발 실행](development/desktop-dev.md)은 `task desktop:dev`의 Rust 증분 빌드·React 즉시 반영·개발 프로필·종료 절차와 실제 Electron 검증을 설명한다.
 
@@ -235,8 +239,3 @@ REA 증거와 대상 해시는 [evidence/](analysis/evidence/)에 보관한다. 
 [JSON·표·OpenAPI·의사결정·보드 상세 UX](design/object-data-ux-2026-10-23.md)는 깊은 검색·CSV 왕복·두 사용자 변경·좁은 창과 표 헤더 개선의 실제 근거다.
 
 [개인 확장의 실제 브라우저·Electron 평가](design/personal-extensions-ux-2026-10-23.md)는 무로그인 명시 설치·SDK 편집·버전 변환·오프라인·과거 원문 복원과 portable 재설치의 양모드 22단계 근거다.
-
-
-[도킹 레이아웃](features/docking-layout/README.md)은 여러 캔버스와 탐색·레이어·속성의 탭 이동·합치기·2분할/4분할·개인 배치 복원을 제공한다. **도킹을 우선**하며 실제 파일 편집·언어 지원·디버깅은 별도 [캔버스 IDE](features/canvas-ide/README.md) 피처로 분리한다. 개인 React 도킹과 관리형 IDE 파일·정적 실행을 구현 중이며 새 [도킹 기록](features/docking-layout/implementation.md)·[IDE 검증 기록](features/canvas-ide/validation.md)으로 확인한 범위를 추적한다. 기존 Rust 검증을 새 React 완료 근거로 사용하지 않는다.
-
-캔버스 IDE는 게임·일반 웹 등 프로젝트 유형에 독립적인 파일·보기·실행 코어를 다룬다. [README](features/canvas-ide/README.md)에 코어·런타임 구현 구조, [Three.js 예제](features/canvas-ide/example-threejs.md)에 시각적인 대표 시연, [피처 TODO](features/canvas-ide/TODO.md)에 단계별 작업과 완료 기준을 분리한다.

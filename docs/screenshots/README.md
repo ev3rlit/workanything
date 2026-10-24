@@ -1,5 +1,17 @@
 # 화면 참고 자료
 
+[HTML 오브젝트 실제 입력·블록 게임 후속](html-input-2026-10-25/README.md)은 구 main/신 preload 원인과 같은 프로필의 실제 이동·점프·좌/우클릭 블록 편집·두 번 Escape 포커스 복귀를 기록한다.
+
+[2026-10-25 실제 JavaScript 기기 디버거](canvas-ide-debugger-2026-10-25/README.md)는 source SHA를 확인한 중단점·지역 변수·범위·step·stale·새 snapshot과 paused 실행의 정리를 확인한 후속 화면이다. 기존 native·일반 Browser/Preview 회귀와 문서 role 변경의 별도 근거를 함께 기록했다.
+
+[2026-10-25 실제 CanvasView·Electron 기기 IDE](canvas-ide-device-2026-10-25/README.md)는 편집/입력 경계와 native PNG·당시 소스 ZIP 보존, 캡처 버튼의 가림 개선 전후 화면이다. 기기 승인·창 숨김/최소화·일반 browser/preview 회귀의 실행 조건을 함께 기록했다.
+
+[캔버스 IDE 파일·게임·HUD·일반 웹](canvas-ide-2026-10-24/README.md)은 같은 파일의 표·코드·실제 snapshot 화면과 오류·캡처의 새 브라우저 근거다. [IDE 검증 기록](../features/canvas-ide/validation.md)에 협업·권한·복원과 남은 제한을 구분한다.
+
+[Progressive UI 별도 Linux 자체 설치](progressive-ui-selfhost-2026-10-24/README.md)는 외부 통신 차단 환경의 production UI 편집·저장·시연과 새 볼륨 복원 결과다. [실행 환경과 한계](../features/progressive-ui/selfhosting-validation.md)를 함께 확인한다.
+
+[Progressive UI 독립 renderer](progressive-ui-renderer-2026-10-24/README.md)는 3개 화면 크기·CSS 배율·모달·빈/오류 상태의 캡처다. 실제 Electron·모델·협업 결과는 [별도 구현 기록](../features/progressive-ui/implementation.md)과 구분한다.
+
 [제목 바 제거 후 본문 클릭 선택 수정](object-selection-2026-10-24/README.md)은 실제 Electron 터미널의 클릭 선택·입력과 Mermaid 확대 읽기의 선택 복구 화면이다.
 
 [Electron 개발 실행](desktop-dev-2026-10-24/README.md)은 패키징 없이 소스를 읽는 실제 창에서 즉시 반영·개인 저장과 프로세스 재실행을 확인한 화면이다.
@@ -153,12 +165,12 @@ WorkAnything의 실제 [2026-10-21 제품 브라우저 실행 캡처](product-20
 
 [새 평가 화면과 전후 근거](product-object-ux-2026-10-23/README.md): 실제 기본 크기의 전종 fixture, 개별 입력·스크롤·선택·크기와 작은 창의 관찰을 새 실행으로 수집한다. 과거 기능 화면과 분리하며 미실행 상태를 통과로 세지 않는다.
 
+- [Progressive UI 실제 Electron 최종 화면](progressive-ui-electron-2026-10-24/README.md): 고정 fixture와 실제 모델의 종료 전 조립, 모드 입력·화면 연결·Play·저장 재열기·카탈로그 원문/undo와 물리 좌표 입력 근거를 구분한다.
+# Progressive UI 반응형 후속
 
-[2026-10-25 실제 JavaScript 기기 디버거](canvas-ide-debugger-2026-10-25/README.md)는 source SHA를 확인한 중단점·지역 변수·범위·step·stale·새 snapshot과 paused 실행의 정리를 확인한 후속 화면이다. 기존 native·일반 Browser/Preview 회귀와 문서 role 변경의 별도 근거를 함께 기록했다.
+[하루장 반응형·독립 사용자 스타일](progressive-ui-responsive-2026-10-24/README.md)은 320·390·768·1200px의 실제 Chromium 렌더와 다른 사용자 색상·서체를 비교한다. [실행 범위와 사용자에게 남긴 Electron 확인](../features/progressive-ui/presentation-validation.md)을 함께 읽는다.
 
-[2026-10-25 실제 CanvasView·Electron 기기 IDE](canvas-ide-device-2026-10-25/README.md)는 편집/입력 경계와 native PNG·당시 소스 ZIP 보존, 캡처 버튼의 가림 개선 전후 화면이다. 기기 승인·창 숨김/최소화·일반 browser/preview 회귀의 실행 조건을 함께 기록했다.
-
-[캔버스 IDE 파일·게임·HUD·일반 웹](canvas-ide-2026-10-24/README.md)은 같은 파일의 표·코드·실제 snapshot 화면과 오류·캡처의 새 브라우저 근거다. [IDE 검증 기록](../features/canvas-ide/validation.md)에 협업·권한·복원과 남은 제한을 구분한다.
+## 2026-10-24 개인 웹 도킹
 
 [네 캔버스 배치와 개선 전후](docking-layout-2026-10-24/README.md)는 개인 IndexedDB·새 Chromium 프로필의 4분할 실제 화면이다. 탭·교차 편집·배치 복원을 확인한 범위와 미실행인 팀/Electron·성능 인수를 구분한다.
 
@@ -166,5 +178,6 @@ WorkAnything의 실제 [2026-10-21 제품 브라우저 실행 캡처](product-20
 
 [개인 Git checkout의 실제 승인·반영·충돌·재열기](canvas-ide-checkout-2026-10-25/README.md)는 별도 임시 Git 저장소와 production Electron에서 UTF-8/바이너리 관리형 사본, 선택 SHA 저장, 외부 변경 거부와 private 원문/영수증 보존을 확인한 후속 근거다. Git branch 생성·전환이나 Linux 새 설치를 검증했다는 뜻은 아니다.
 
-[별도 Linux 캔버스 IDE 설치·복원](canvas-ide-selfhost-2026-10-25/README.md)은 새 source image·두 named volume·외부 route 없는 namespace의 실제 production Three.js/HUD·일반 웹·파일/CSV/CSS와 source ZIP/WAzip 복원 화면이다. 같은 Mac Linux VM·software WebGL·단일 운영자의 검사이며 다른 물리 서버·전체 UX·성능 완료와 구분한다.
+[실제 두 사용자의 팀 도킹·권한·복구](docking-collaboration-2026-10-24/README.md)는 사용자별 배치 독립·동시 편집·undo·프로젝트 전환/재열기·오프라인/재접속·권한 회수와 서버 재시작을 확인한다. 팀 Electron·OS IME·성능 비교·별도 설치는 남아 있다.
 
+[별도 Linux 캔버스 IDE 설치·복원](canvas-ide-selfhost-2026-10-25/README.md)은 새 source image·두 named volume·외부 route 없는 namespace의 실제 production Three.js/HUD·일반 웹·파일/CSV/CSS와 source ZIP/WAzip 복원 화면이다. 같은 Mac Linux VM·software WebGL·단일 운영자의 검사이며 다른 물리 서버·전체 UX·성능 완료와 구분한다.
