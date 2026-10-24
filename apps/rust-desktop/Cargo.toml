@@ -1,0 +1,46 @@
+[package]
+name = "wa-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+wa-core = { path = "../../crates/wa-core" }
+wa-client = { path = "../../crates/wa-client" }
+wa-canvas = { path = "../../crates/wa-canvas" }
+wa-webview = { path = "../../crates/wa-webview" }
+wa-render = { path = "../../crates/wa-render" }
+wa-import = { path = "../../crates/wa-import" }
+wa-material = { path = "../../crates/wa-material" }
+wa-device = { path = "../../crates/wa-device" }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+clap.workspace = true
+base64.workspace = true
+eframe = { version = "=0.33.3", default-features = false, features = ["default_fonts", "glow", "x11", "wayland", "accesskit", "persistence"] }
+egui = { version = "=0.33.3", features = ["serde"] }
+egui_extras = { version = "=0.33.3", default-features = false, features = ["image", "svg"] }
+egui_code_editor = "=0.2.21"
+egui_commonmark = { version = "=0.22.0", default-features = false }
+pulldown-cmark = { version = "=0.13.4", default-features = false }
+egui_dock = { version = "=0.18.0", features = ["serde"] }
+egui-snarl = { version = "=0.9.0", features = ["serde"] }
+egui-wgpu = { version = "=0.33.3", default-features = false }
+wgpu = { version = "=27.0.1", default-features = false, features = ["std", "parking_lot", "metal", "vulkan", "gles", "wgsl"] }
+pollster = "0.4"
+mermaid-rs-renderer = { version = "=0.3.1", default-features = false }
+alacritty_terminal = "=0.25.1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+rfd = "0.15"
+directories = "6"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+sha2 = "0.10"
+url = "2"
+tempfile = "3"
+csv = "=1.4.0"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+jsonschema = { version = "=0.33.0", default-features = false }
+fs2 = "0.4"
+similar = { version = "=2.7.0", default-features = false, features = ["text"] }
