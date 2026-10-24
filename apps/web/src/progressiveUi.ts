@@ -1,7 +1,15 @@
+import {
+  validDesign,
+  validStyle,
+  validResponsive,
+  validImage,
+  type UiDesign,
+  type UiImage,
+} from "./progressivePresentation";
 import type { CanvasObject, ObjectData } from "./document";
 
 export const UI_FORMAT = "workanything.progressive-ui.v1";
-export const UI_CATALOG = { id: "wa.shadcn.mockup", version: "1.0.0" } as const;
+export const UI_CATALOG = { id: "wa.shadcn.mockup", version: "1.1.0" } as const;
 export const UI_LIMITS = {
   elements: 1000,
   depth: 48,
@@ -25,6 +33,7 @@ export const UI_COMPONENTS = [
   "Tabs",
   "Dialog",
   "Skeleton",
+  "Image",
 ] as const;
 export type UiElement = {
   type: string;
@@ -51,6 +60,9 @@ export type UiScreen = {
   interactions: Record<string, UiInteraction>;
   theme: "light" | "dark";
   start?: boolean;
+  viewport?: { width: number; height: number };
+  design?: UiDesign;
+  images?: Record<string, UiImage>;
 };
 export type UiPlayer = {
   screens: UiScreen[];
@@ -143,9 +155,24 @@ const rules: Record<string, Record<string, Rule>> = {
   },
   Tabs: { tabs: required(strings), value: optional(text) },
   Dialog: { title: required(text), description: optional(text) },
+  Image: {
+    assetId: required(validId),
+    fit: optional(choices("cover", "contain")),
+    alt: optional(text),
+  },
   Skeleton: { height: optional((v) => integer(v, 1, 1000)) },
 };
+for (const definition of Object.values(rules)) {
+  definition.style = optional(validStyle);
+  definition.responsive = optional(validResponsive);
+}
+export const supportedUiCatalog = (
+  catalog: { id?: string; version?: string } | undefined,
+) =>
+  catalog?.id === UI_CATALOG.id &&
+  ["1.0.0", UI_CATALOG.version].includes(catalog.version ?? "");
 const leaf = new Set([
+  "Image",
   "Heading",
   "Text",
   "Separator",
@@ -225,17 +252,24 @@ export function validateScreen(
   if (bytes > UI_LIMITS.bytes) return ["UI 화면 크기 제한을 초과했습니다"];
   unknownKeys(
     value,
-    ["format", "screenId", "catalog", "ui", "interactions", "theme", "start"],
+    [
+      "format",
+      "screenId",
+      "catalog",
+      "ui",
+      "interactions",
+      "theme",
+      "start",
+      "design",
+      "viewport",
+      "images",
+    ],
     "screen",
     errors,
   );
   if (value.format !== UI_FORMAT || !validId(value.screenId))
     errors.push("화면 형식·ID가 유효하지 않습니다");
-  if (
-    !record(value.catalog) ||
-    value.catalog.id !== UI_CATALOG.id ||
-    value.catalog.version !== UI_CATALOG.version
-  )
+  if (!record(value.catalog) || !supportedUiCatalog(value.catalog))
     errors.push(
       "지원하지 않는 카탈로그입니다. 원문을 보존하고 호환 버전을 선택하세요",
     );
@@ -245,11 +279,39 @@ export function validateScreen(
     (value.start !== undefined && typeof value.start !== "boolean")
   )
     errors.push("테마·시작 화면 설정이 유효하지 않습니다");
+  if (value.design !== undefined && !validDesign(value.design))
+    errors.push("design: 시안 스타일 오류");
+  if (
+    value.viewport !== undefined &&
+    (!record(value.viewport) ||
+      Object.keys(value.viewport).some(
+        (k) => !["width", "height"].includes(k),
+      ) ||
+      !integer(value.viewport.width, 240, 2560) ||
+      !integer(value.viewport.height, 240, 4096))
+  )
+    errors.push("viewport: 화면 크기 오류");
+  if (
+    value.images !== undefined &&
+    (!record(value.images) ||
+      Object.keys(value.images).length > 32 ||
+      Object.entries(value.images).some(
+        ([id, image]) => !validId(id) || !validImage(image),
+      ))
+  )
+    errors.push("images: 이미지 데이터 오류");
+  if (
+    record(value.catalog) &&
+    value.catalog.version === "1.0.0" &&
+    (value.design || value.images || value.viewport)
+  )
+    errors.push("1.1.0 카탈로그로 변경한 뒤 시안 표현 기능을 사용하세요");
   if (!record(value.ui) || !record(value.ui.elements))
     return [...errors, "ui/elements: 요소 map이 필요합니다"];
   unknownKeys(value.ui, ["root", "elements"], "ui", errors);
   const elements = value.ui.elements;
   const ids = Object.keys(elements);
+  const parents = new Map<string, string>();
   if (ids.length > UI_LIMITS.elements)
     return [...errors, "요소 수 제한을 초과했습니다"];
   if ((!partial || value.ui.root !== undefined) && !validId(value.ui.root))
@@ -277,6 +339,19 @@ export function validateScreen(
     if (!record(node.props)) {
       if (!partial) errors.push(`elements/${id}/props: 속성 map이 필요합니다`);
     } else {
+      if (
+        node.type === "Image" &&
+        !partial &&
+        (!record(value.images) ||
+          !Object.hasOwn(value.images, String(node.props.assetId)))
+      )
+        errors.push(`elements/${id}: 이미지가 없습니다`);
+      if (
+        record(value.catalog) &&
+        value.catalog.version === "1.0.0" &&
+        (node.type === "Image" || node.props.style || node.props.responsive)
+      )
+        errors.push("1.1.0 카탈로그가 필요합니다");
       for (const [key, property] of Object.entries(node.props))
         if (!Object.hasOwn(definition, key) || !definition[key].check(property))
           errors.push(
@@ -305,6 +380,15 @@ export function validateScreen(
       for (const child of node.children)
         if (!Object.hasOwn(elements, child))
           errors.push(`elements/${id}/children: 누락된 요소 ${String(child)}`);
+    for (const child of node.children)
+      if (typeof child === "string") {
+        const parent = parents.get(child);
+        if (parent !== undefined && parent !== id)
+          errors.push(
+            `elements/${child}: 요소는 한 부모에서만 렌더링할 수 있습니다`,
+          );
+        parents.set(child, id);
+      }
   }
   // Memoized subtree heights bound DAG traversal while still checking every possible deep path.
   const heights = new Map<string, number>();
@@ -403,6 +487,42 @@ export function screenData(screen: UiScreen): ObjectData {
     },
   };
 }
+export type UiCatalogMigration = {
+  original: UiScreen;
+  candidate: UiScreen;
+  baseCanonical: string;
+  diff: { path: "/catalog/version"; before: string; after: string };
+};
+/** Explicit metadata-only adoption after checking the entire candidate against the installed catalog. */
+export function prepareUiCatalogMigration(
+  screen: UiScreen,
+): UiCatalogMigration {
+  if (
+    screen.catalog?.id !== UI_CATALOG.id ||
+    typeof screen.catalog.version !== "string" ||
+    !screen.catalog.version ||
+    screen.catalog.version.length > 128 ||
+    screen.catalog.version === UI_CATALOG.version
+  )
+    throw Error("같은 카탈로그의 다른 버전 화면만 검토할 수 있습니다.");
+  const original = structuredClone(screen);
+  const candidate = {
+    ...structuredClone(screen),
+    catalog: { ...screen.catalog, version: UI_CATALOG.version },
+  };
+  const errors = validateScreen(candidate);
+  if (errors.length) throw Error(errors.join("\n"));
+  return {
+    original,
+    candidate,
+    baseCanonical: JSON.stringify(original),
+    diff: {
+      path: "/catalog/version",
+      before: original.catalog.version,
+      after: candidate.catalog.version,
+    },
+  };
+}
 export function readScreen(object: CanvasObject): UiScreen | null {
   const value = object.data.progressiveUi;
   if (
@@ -428,7 +548,10 @@ export function readScreen(object: CanvasObject): UiScreen | null {
         return [id, raw];
       const { childOrder, ...node } = raw;
       const children = Object.entries(childOrder)
-        .sort(([a, n], [b, m]) => Number(n) - Number(m) || (a < b ? -1 : a > b ? 1 : 0))
+        .sort(
+          ([a, n], [b, m]) =>
+            Number(n) - Number(m) || (a < b ? -1 : a > b ? 1 : 0),
+        )
         .map(([child]) => child);
       return [id, { ...node, children }];
     }),
@@ -441,6 +564,7 @@ export function createUiScreen(id: string = crypto.randomUUID()): CanvasObject {
     screenId: id,
     catalog: { ...UI_CATALOG },
     theme: "light",
+    viewport: { width: 420, height: 560 },
     ui: {
       root: "layout",
       elements: {
@@ -501,7 +625,7 @@ export function demoUiScreens(): CanvasObject[] {
           index === 3
             ? { title }
             : { direction: "vertical", gap: 16, padding: 24 },
-        children: ["title", ...children],
+        children: index === 3 ? children : ["title", ...children],
       },
       title: {
         type: "Heading",

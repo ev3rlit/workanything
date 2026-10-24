@@ -370,6 +370,9 @@ fn main() {
             "{}",
             json!({"protocolVersion":1,"requestId":request_id,"ok":true,"result":result})
         ),
+        Err(error) if progressive && error.code == "UI_STREAM_ENDED" => {
+            std::process::exit(error.exit)
+        }
         Err(error) => emit_failure(&request_id, error),
     }
 }

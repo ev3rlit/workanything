@@ -55,6 +55,11 @@ const CanvasIdeContent = lazy(() =>
     default: module.CanvasIdeContent,
   })),
 );
+const ProgressiveContent = lazy(() =>
+  import("./ProgressivePanel").then((module) => ({
+    default: module.ProgressiveContent,
+  })),
+);
 const ShaderContent = lazy(() =>
   import("./ShaderPanel").then((module) => ({ default: module.ShaderContent })),
 );
@@ -709,6 +714,17 @@ export const ObjectContent = memo(function ObjectContent({
         fallback={<div className="object-error">프로젝트 파일 준비 중…</div>}
       >
         <CanvasIdeContent object={object} session={session} />
+      </Suspense>
+    );
+  if (object.kind === "ui-screen")
+    return (
+      <Suspense fallback={<div className="object-error">UI 화면 준비 중…</div>}>
+        <ProgressiveContent
+          object={object}
+          session={session}
+          selected={selectedIds.includes(object.id)}
+          onSelectObject={onSelectObject}
+        />
       </Suspense>
     );
   if (object.kind === "shader")

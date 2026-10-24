@@ -17,6 +17,7 @@ import {
   createUiScreen,
   demoUiScreens,
   readScreen,
+  prepareUiCatalogMigration,
   screenData,
   stepPlayer,
   validateScreen,
@@ -27,6 +28,36 @@ import type { DocumentSession } from "./document";
 
 const getScreen = () => readScreen(createUiScreen())!;
 describe("Progressive UI document boundary", () => {
+  it("prepares an explicit catalog diff without changing UI, links, theme, IDs or the original", () => {
+    const original = readScreen(demoUiScreens()[0])!;
+    original.catalog.version = "0.9.0";
+    original.theme = "dark";
+    const before = structuredClone(original);
+    const plan = prepareUiCatalogMigration(original);
+    expect(plan.diff).toEqual({
+      path: "/catalog/version",
+      before: "0.9.0",
+      after: "1.1.0",
+    });
+    expect(plan.baseCanonical).toBe(JSON.stringify(before));
+    expect(plan.candidate).toEqual({
+      ...before,
+      catalog: { id: "wa.shadcn.mockup", version: "1.1.0" },
+    });
+    expect(plan.original).toEqual(before);
+    expect(original).toEqual(before);
+    expect(validateScreen(plan.candidate)).toEqual([]);
+  });
+  it("blocks incompatible catalog adoption before producing a preview", () => {
+    const screen = getScreen();
+    expect(() => prepareUiCatalogMigration(screen)).toThrow("다른 버전");
+    screen.catalog = { id: "unknown", version: "0.9.0" };
+    expect(() => prepareUiCatalogMigration(screen)).toThrow("같은 카탈로그");
+    screen.catalog = { id: "wa.shadcn.mockup", version: "0.9.0" };
+    screen.ui.elements.button.props.onClick = "arbitrary-code";
+    expect(() => prepareUiCatalogMigration(screen)).toThrow("허용되지 않은");
+    expect(screen.catalog.version).toBe("0.9.0");
+  });
   it("roundtrips normalized edge maps and preserves unavailable catalogs for recovery", () => {
     const screen = getScreen();
     const object = createUiScreen();
@@ -61,7 +92,17 @@ describe("Progressive UI document boundary", () => {
         s.ui.elements.layout.children.push("button");
       },
       (s) => {
-        s.ui.elements.constructor = s.ui.elements.layout;
+        s.ui.elements.duplicateParent = {
+          type: "Stack",
+          props: {},
+          children: ["button"],
+        };
+      },
+      (s) => {
+        Object.defineProperty(s.ui.elements, "constructor", {
+          value: s.ui.elements.layout,
+          enumerable: true,
+        });
       },
       (s) => {
         s.interactions.go = {

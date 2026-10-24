@@ -1,0 +1,226 @@
+.pui-canvas-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.object-ui-screen .object-body {
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.pui-canvas-content iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.pui-canvas-hit-area {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+.pui-draft-mark {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  pointer-events: none;
+  background: #e8f0ff;
+  color: #1747a6;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.pui-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pui-panel h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.pui-panel p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.pui-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.pui-modes,
+.pui-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pui-modes button {
+  flex: 1;
+  padding: 7px 5px;
+  font-size: 12px;
+}
+.pui-modes .active {
+  background: #e8f0ff;
+  color: #1747a6;
+  box-shadow: inset 0 0 0 1px #a9c4fa;
+}
+.pui-panel textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.pui-json textarea,
+.pui-properties textarea {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  min-height: 160px;
+  tab-size: 2;
+}
+.pui-json textarea {
+  min-height: 300px;
+}
+.pui-panel details {
+  border-top: 1px solid var(--line, #e1e5eb);
+  padding-top: 12px;
+}
+.pui-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.pui-panel details[open] > * + * {
+  margin-top: 10px;
+}
+.pui-connect,
+.pui-draft,
+.pui-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.pui-draft {
+  background: #f3f6fc;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.pui-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.pui-panel .field-error {
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+dialog.pui-player {
+  width: min(1360px, calc(100vw - 32px));
+  height: calc(100dvh - 32px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  color: #202631;
+  background: #f6f7f9;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 16px 56px #14213b33;
+}
+.pui-player-toolbar {
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  border-bottom: 1px solid #e1e5eb;
+}
+.pui-player-toolbar strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.pui-player-toolbar span {
+  flex: 1;
+  font-size: 12px;
+  color: #606b7b;
+}
+.pui-player-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px;
+}
+.pui-player-scroll {
+  position: absolute;
+  inset: 52px 0 0;
+  overflow: auto;
+  padding: 20px;
+}
+.pui-player-stage {
+  margin: auto;
+  background: white;
+  flex: none;
+}
+.pui-preview-width {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-right: auto;
+  font-size: 12px;
+}
+.pui-player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.pui-overlay-backdrop {
+  position: absolute;
+  inset: 53px 0 0;
+  background: #14213b66;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.pui-overlay {
+  position: fixed;
+  width: min(480px, calc(100vw - 32px));
+  height: min(430px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px #14213b33;
+}
+.pui-overlay::backdrop {
+  background: #14213b66;
+}
+.pui-overlay-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  padding: 6px;
+  background: white;
+}
+@media (max-width: 600px) {
+  .pui-player-toolbar span {
+    display: none;
+  }
+  .pui-player-toolbar strong {
+    flex: 1;
+  }
+  .pui-player-scroll {
+    padding: 8px;
+  }
+}

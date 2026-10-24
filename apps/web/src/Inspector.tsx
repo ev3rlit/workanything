@@ -33,6 +33,7 @@ const CodeReferencePanel = lazy(() => import("./CodeReferencePanel"));
 const CodeExecutionPanel = lazy(() => import("./CodeExecutionPanel"));
 const ImageReviewPanel = lazy(() => import("./ImageReviewPanel"));
 const MediaPanel = lazy(() => import("./MediaPanel"));
+const ProgressivePanel = lazy(() => import("./ProgressivePanel"));
 const HtmlInspector = lazy(() => import("./HtmlObject"));
 const CanvasIdeContent = lazy(() =>
   import("./CanvasIdePanel").then((module) => ({
@@ -327,6 +328,15 @@ export default function Inspector({
               />
             </Suspense>
           )
+        ) : null}
+        {object.kind === "ui-screen" ? (
+          <Suspense fallback={<p>UI 편집 준비 중…</p>}>
+            <ProgressivePanel
+              key={object.id}
+              object={object}
+              session={session}
+            />
+          </Suspense>
         ) : null}
         <fieldset disabled={!editable}>
           <section className="inspector-section">

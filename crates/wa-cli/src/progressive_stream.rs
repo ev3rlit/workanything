@@ -345,10 +345,11 @@ async fn stdio(profile: &Profile, prompt: &str, out: &mut Emitter<'_>) -> Result
     Ok(())
 }
 
-pub fn run(profile: Profile, run_id: &str, prompt: &str) -> Result<Value> {
+pub fn run(mut profile: Profile, run_id: &str, prompt: &str) -> Result<Value> {
     if !valid_id(run_id) {
         return Err(Failure::input("UI 생성 실행 ID 형식 오류"));
     }
+    profile.validate(profile.allow_process)?;
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .worker_threads(2)
@@ -379,7 +380,13 @@ pub fn run(profile: Profile, run_id: &str, prompt: &str) -> Result<Value> {
         out.total = LIMIT;
     }
     out.emit("", true, result.as_ref().err().map(|e| e.message.as_str()))?;
-    Ok(json!({"runId":run_id,"completed":result.is_ok(),"automaticFallback":false}))
+    if let Err(mut error) = result {
+        // The safe terminal event is already on stdout. Preserve a failure exit
+        // without adding a second non-stream response envelope.
+        error.code = "UI_STREAM_ENDED".into();
+        return Err(error);
+    }
+    Ok(json!({"runId":run_id,"completed":true,"automaticFallback":false}))
 }
 
 #[cfg(test)]

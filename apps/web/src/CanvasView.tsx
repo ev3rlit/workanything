@@ -50,6 +50,7 @@ import {
 } from "lucide-react";
 import type { CanvasObject, DocumentSession, SessionStatus } from "./document";
 import { copiedData, insertObject } from "./document";
+import { createUiScreen } from "./progressiveUi";
 import { createIdeProject } from "./canvasIde";
 import { createHtmlObject } from "./htmlPreview";
 import {
@@ -120,6 +121,7 @@ export const kinds = [
   { kind: "preview", title: "소스 프리뷰", icon: Globe },
   { kind: "native-window", title: "외부 OS 창", icon: AppWindow },
   { kind: "frame", title: "디자인 프레임", icon: Frame },
+  { kind: "ui-screen", title: "UI 화면", icon: AppWindow },
   { kind: "path", title: "Bezier 경로", icon: PenTool },
   { kind: "icon", title: "아이콘", icon: Component },
   { kind: "json", title: "JSON 트리", icon: Code2 },
@@ -142,6 +144,7 @@ export function createObject(
   z: number,
   plugin?: PluginType,
 ): CanvasObject {
+  if (kind === "ui-screen") return { ...createUiScreen(), x, y, z };
   if (kind === "ide-project") return { ...createIdeProject(), x, y, z };
   if (kind === "html") return { ...createHtmlObject(), x, y, z };
   if (DATA_KINDS.has(kind)) return createDataObject(kind, x, y, z);

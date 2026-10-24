@@ -32,6 +32,12 @@ struct Screen {
     theme: String,
     #[serde(default)]
     start: Option<bool>,
+    #[serde(default)]
+    design: Option<Value>,
+    #[serde(default)]
+    viewport: Option<Value>,
+    #[serde(default)]
+    images: Option<BTreeMap<String, Value>>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -100,6 +106,130 @@ fn integer(value: &Value, low: f64, high: f64) -> bool {
 fn choice(value: &Value, options: &[&str]) -> bool {
     value.as_str().is_some_and(|s| options.contains(&s))
 }
+fn number(value: &Value, min: f64, max: f64) -> bool {
+    value
+        .as_f64()
+        .is_some_and(|n| n.is_finite() && n >= min && n <= max)
+}
+fn color(value: &Value) -> bool {
+    value.as_str().is_some_and(|s| {
+        s == "transparent"
+            || s.strip_prefix('#').is_some_and(|hex| {
+                [3, 4, 6, 8].contains(&hex.len()) && hex.bytes().all(|c| c.is_ascii_hexdigit())
+            })
+    })
+}
+fn valid_style(value: &Value) -> bool {
+    static RULES: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    let rules = RULES.get_or_init(|| {
+        serde_json::from_str(include_str!("ui-presentation-rules.json"))
+            .expect("static presentation rules")
+    });
+    value.as_object().is_some_and(|map| {
+        map.iter().all(|(key, value)| {
+            let Some(rule) = rules.get(key) else {
+                return false;
+            };
+            if let Some(options) = rule["enum"].as_array() {
+                return options.contains(value);
+            }
+            match rule["kind"].as_str() {
+                Some("color") => color(value),
+                Some("size") if value.is_string() => value.as_str().is_some_and(|s| {
+                    ["auto", "fit-content"].contains(&s)
+                        || s.strip_suffix('%').is_some_and(|percent| {
+                            let mut parts = percent.split('.');
+                            let whole = parts.next().unwrap_or("");
+                            let fraction = parts.next();
+                            !whole.is_empty()
+                                && (whole.len() <= 2 || whole == "100")
+                                && whole.bytes().all(|b| b.is_ascii_digit())
+                                && fraction.is_none_or(|f| {
+                                    !f.is_empty()
+                                        && f.len() <= 2
+                                        && f.bytes().all(|b| b.is_ascii_digit())
+                                })
+                                && parts.next().is_none()
+                                && percent
+                                    .parse::<f64>()
+                                    .is_ok_and(|n| (0.0..=100.0).contains(&n))
+                        })
+                }),
+                Some(kind) => {
+                    number(
+                        value,
+                        rule["min"].as_f64().unwrap_or(0.0),
+                        rule["max"].as_f64().unwrap_or(0.0),
+                    ) && (kind != "integer" || value.as_f64().is_some_and(|n| n.fract() == 0.0))
+                }
+                None => false,
+            }
+        })
+    })
+}
+fn valid_design(value: &Value) -> bool {
+    value.as_object().is_some_and(|map| {
+        map.iter().all(|(key, value)| match key.as_str() {
+            "colors" => value.as_object().is_some_and(|colors| {
+                colors.iter().all(|(name, c)| {
+                    [
+                        "background",
+                        "foreground",
+                        "card",
+                        "primary",
+                        "primaryForeground",
+                        "secondary",
+                        "muted",
+                        "border",
+                    ]
+                    .contains(&name.as_str())
+                        && color(c)
+                })
+            }),
+            "fontFamily" => choice(value, &["sans", "serif", "mono"]),
+            "fontSize" => number(value, 10.0, 32.0),
+            "lineHeight" => number(value, 1.0, 2.5),
+            "radius" | "padding" => number(value, 0.0, 96.0),
+            _ => false,
+        })
+    })
+}
+fn valid_image(value: &Value) -> bool {
+    value.as_object().is_some_and(|map| {
+        if map
+            .keys()
+            .any(|key| !["src", "alt"].contains(&key.as_str()))
+            || !value["alt"]
+                .as_str()
+                .is_some_and(|s| s.encode_utf16().count() <= 500)
+        {
+            return false;
+        }
+        value["src"].as_str().is_some_and(|s| {
+            if s.len() > 240_000 {
+                return false;
+            }
+            let Some((header, data)) = s.split_once(',') else {
+                return false;
+            };
+            [
+                "data:image/png;base64",
+                "data:image/jpeg;base64",
+                "data:image/webp;base64",
+            ]
+            .contains(&header)
+                && ["iVBORw0KGgo", "/9j/", "UklGR"]
+                    .iter()
+                    .any(|prefix| data.starts_with(prefix))
+                && data.len() > 4
+                && data
+                    .trim_end_matches('=')
+                    .bytes()
+                    .all(|c| c.is_ascii_alphanumeric() || b"+/".contains(&c))
+                && data.len() - data.trim_end_matches('=').len() <= 2
+        })
+    })
+}
 fn valid_props(kind: &str, props: &Map<String, Value>) -> bool {
     let (allowed, required): (&[&str], &[&str]) = match kind {
         "Stack" => (&["direction", "gap", "padding"], &[]),
@@ -126,10 +256,21 @@ fn valid_props(kind: &str, props: &Map<String, Value>) -> bool {
         "Tabs" => (&["tabs", "value"], &["tabs"]),
         "Dialog" => (&["title", "description"], &["title"]),
         "Skeleton" => (&["height"], &[]),
+        "Image" => (&["assetId", "fit", "alt"], &["assetId"]),
         _ => return false,
     };
     required.iter().all(|key| props.contains_key(*key))
         && props.iter().all(|(key, value)| {
+            if key == "style" {
+                return valid_style(value);
+            }
+            if key == "responsive" {
+                return value.as_object().is_some_and(|map| {
+                    map.iter().all(|(bp, style)| {
+                        ["xs", "sm", "md", "lg"].contains(&bp.as_str()) && valid_style(style)
+                    })
+                });
+            }
             if !allowed.contains(&key.as_str()) {
                 return false;
             }
@@ -145,6 +286,8 @@ fn valid_props(kind: &str, props: &Map<String, Value>) -> bool {
                 ),
                 "disabled" | "muted" | "checked" => value.is_boolean(),
                 "name" => value.as_str().is_some_and(id),
+                "assetId" => value.as_str().is_some_and(id),
+                "fit" => choice(value, &["cover", "contain"]),
                 "options" | "tabs" | "columns" => strings(value),
                 "rows" => value.as_array().is_some_and(|rows| {
                     rows.len() <= 100
@@ -228,7 +371,9 @@ pub fn validate(object: &Object) -> Result<()> {
     }
     // Unavailable versions remain opaque, portable, read-only recovery data.
     // Only this catalog version may execute in the renderer.
-    if value["catalog"]["id"] != CATALOG || value["catalog"]["version"] != "1.0.0" {
+    if value["catalog"]["id"] != CATALOG
+        || !["1.0.0", "1.1.0"].contains(&value["catalog"]["version"].as_str().unwrap_or(""))
+    {
         return Ok(());
     }
     let screen: Screen =
@@ -236,12 +381,35 @@ pub fn validate(object: &Object) -> Result<()> {
     if screen.format != FORMAT
         || !id(&screen.screen_id)
         || screen.catalog.id != CATALOG
-        || screen.catalog.version != "1.0.0"
+        || !["1.0.0", "1.1.0"].contains(&screen.catalog.version.as_str())
         || !["light", "dark"].contains(&screen.theme.as_str())
     {
         return Err(invalid("버전·테마 오류"));
     }
     let _ = screen.start;
+    if screen.design.as_ref().is_some_and(|d| !valid_design(d))
+        || screen.viewport.as_ref().is_some_and(|v| {
+            !v.as_object().is_some_and(|m| {
+                m.len() == 2
+                    && m.keys().all(|k| ["width", "height"].contains(&k.as_str()))
+                    && integer(&v["width"], 240.0, 2560.0)
+                    && integer(&v["height"], 240.0, 4096.0)
+            })
+        })
+        || screen.images.as_ref().is_some_and(|images| {
+            images.len() > 32
+                || images
+                    .iter()
+                    .any(|(key, image)| !id(key) || !valid_image(image))
+        })
+    {
+        return Err(invalid("시안 스타일·화면·이미지 데이터 형식 오류"));
+    }
+    if screen.catalog.version == "1.0.0"
+        && (screen.design.is_some() || screen.images.is_some() || screen.viewport.is_some())
+    {
+        return Err(invalid("표현 확장에는 1.1.0 카탈로그가 필요합니다"));
+    }
     if screen.ui.elements.len() > 1000
         || !id(&screen.ui.root)
         || !screen.ui.elements.contains_key(&screen.ui.root)
@@ -249,8 +417,23 @@ pub fn validate(object: &Object) -> Result<()> {
     {
         return Err(invalid("루트·요소·동작 수 제한 오류"));
     }
+    let mut parents = HashMap::new();
     for (key, element) in &screen.ui.elements {
         let children = element.children()?;
+        if screen.catalog.version == "1.0.0"
+            && (element.r#type == "Image"
+                || element.props.contains_key("style")
+                || element.props.contains_key("responsive"))
+        {
+            return Err(invalid("표현 확장에는 1.1.0 카탈로그가 필요합니다"));
+        }
+        if element.r#type == "Image"
+            && !screen.images.as_ref().is_some_and(|images| {
+                images.contains_key(element.props["assetId"].as_str().unwrap_or(""))
+            })
+        {
+            return Err(invalid("참조한 이미지가 없습니다"));
+        }
         if !id(key)
             || !valid_props(&element.r#type, &element.props)
             || children.len() > 128
@@ -263,6 +446,11 @@ pub fn validate(object: &Object) -> Result<()> {
             && !children.is_empty()
         {
             return Err(invalid("자식을 가질 수 없는 컴포넌트입니다"));
+        }
+        for child in children {
+            if parents.insert(child, key).is_some() {
+                return Err(invalid("요소는 한 부모에서만 렌더링할 수 있습니다"));
+            }
         }
     }
     let mut memo = HashMap::new();
@@ -286,6 +474,41 @@ pub fn validate(object: &Object) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn responsive_presentation_uses_shared_rules_and_rejects_executable_values() {
+        use serde_json::json;
+        assert!(valid_style(
+            &json!({"width":"100%","color":"#174b3a","flexGrow":1,"columns":2})
+        ));
+        for style in [
+            json!({"color":"red;display:none"}),
+            json!({"backgroundImage":"url(x)"}),
+            json!({"position":"fixed"}),
+            json!({"fontSize":900}),
+        ] {
+            assert!(!valid_style(&style));
+        }
+        assert!(valid_design(
+            &json!({"colors":{"primary":"#174b3a"},"fontFamily":"serif"})
+        ));
+        assert!(!valid_image(
+            &json!({"src":"https://example.com/x.png","alt":"x"})
+        ));
+        assert!(!valid_image(
+            &json!({"src":"data:image/svg+xml;base64,PHN2Zz4=","alt":"x"})
+        ));
+        let mut object = object();
+        object.data["progressiveUi"]["catalog"]["version"] = json!("1.1.0");
+        object.data["progressiveUi"]["design"] =
+            json!({"colors":{"primary":"#174b3a"},"radius":18});
+        object.data["progressiveUi"]["viewport"] = json!({"width":390,"height":844});
+        object.data["progressiveUi"]["ui"]["elements"]["root"]["props"]["responsive"] =
+            json!({"md":{"columns":3}});
+        assert!(validate(&object).is_ok());
+        object.data["progressiveUi"]["ui"]["elements"]["root"]["props"]["style"] =
+            json!({"backgroundImage":"url(x)"});
+        assert!(validate(&object).is_err());
+    }
     use serde_json::json;
     fn object() -> Object {
         serde_json::from_value(json!({"id":"screen","kind":"ui-screen","x":0,"y":0,"width":420,"height":560,"data":{"progressiveUi":{"format":FORMAT,"screenId":"screen","catalog":{"id":CATALOG,"version":"1.0.0"},"theme":"light","ui":{"root":"root","elements":{"root":{"type":"Stack","props":{"gap":16},"childOrder":{"button":0}},"button":{"type":"Button","props":{"label":"한글 이동"},"childOrder":{}}}},"interactions":{"go":{"id":"go","elementId":"button","event":"press","action":{"type":"navigate","screenId":"detail"}}}}}})).unwrap()
