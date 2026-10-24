@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T05:10:07.583Z",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "freeze complete web server CLI and browser host",
+      "status": "passed",
+      "durationMs": 1131
+    },
+    {
+      "name": "operator opt-in private RPC and current project ACL",
+      "status": "passed",
+      "durationMs": 3897
+    },
+    {
+      "name": "same browser DOM shared between two open apps and one input controller",
+      "status": "passed",
+      "durationMs": 4369,
+      "details": {
+        "sameSession": true,
+        "exclusiveController": true
+      }
+    },
+    {
+      "name": "device zoom scrolling element picking Korean input and explicit shared PNG snapshot",
+      "status": "passed",
+      "durationMs": 4082,
+      "details": {
+        "snapshotAssetId": "52886956-3855-47d5-9fb8-c75650b9952a",
+        "device": "390×844",
+        "pageZoom": 1.5,
+        "composition": "CDP DOM composition, not physical OS IME"
+      }
+    },
+    {
+      "name": "explicit PNG stays self-contained in HTML PDF and portable ZIP without a live session",
+      "status": "passed",
+      "durationMs": 1283,
+      "details": {
+        "pngSha256": "5261e5796444636b8da7b65aff6ca91975ec503a170b6459599556e8f0dd63c9",
+        "htmlBytes": 5551,
+        "pdfBytes": 31934,
+        "zipBytes": 5533,
+        "selfContained": true
+      }
+    },
+    {
+      "name": "packaged macOS shell composes actual browser frames with zoom clip occlusion and input",
+      "status": "passed",
+      "durationMs": 4164,
+      "details": {
+        "packageBuiltAt": "2026-10-21T02:18:21.214Z",
+        "packageExecutableSha256": "ec5c9f4b6d3b41cbfc54636d105cee9c489ad95055ed72301d40dbf325fe1a90",
+        "serverWeb": "9e5c706273a28ddee32deaae78c5f0e7948ad2ff782745382d4a27a6294796e7",
+        "geometry": {
+          "overflow": "hidden",
+          "frame": {
+            "width": 814.3679809570312,
+            "height": 567.93603515625
+          },
+          "stage": {
+            "width": 814.3679809570312,
+            "height": 567.93603515625
+          },
+          "nodeBridge": "undefined",
+          "focus": null
+        },
+        "scope": "Actual packaged macOS shell loading this frozen web from an independent selfhost endpoint; authenticated image composition, not a native child WebView"
+      }
+    },
+    {
+      "name": "actual source fingerprint stale unknown and provider version convergence",
+      "status": "passed",
+      "durationMs": 4958
+    },
+    {
+      "name": "unshare revocation personal cookie boundary runtime restart keeps document snapshot",
+      "status": "passed",
+      "durationMs": 2958,
+      "details": {
+        "privateCookiesIsolated": true,
+        "aclRevocationImmediate": true,
+        "documentSnapshotSurvivesRuntimeDisconnect": true
+      }
+    }
+  ],
+  "limits": [
+    "Fresh isolated Chromium context; same actual session is shared only by consent. No app credentials are injected.",
+    "Headless GUI automation and DOM/composition are tested; physical OS IME and arbitrary native window capture are not.",
+    "Source metadata is provider-declared and compared with bounded Git HEAD/dirty-content fingerprint; it is not a cryptographic build attestation."
+  ],
+  "webBuild": "9e5c706273a28ddee32deaae78c5f0e7948ad2ff782745382d4a27a6294796e7",
+  "imeComposition": {
+    "events": [
+      {
+        "type": "compositionstart",
+        "data": "",
+        "trusted": true
+      },
+      {
+        "type": "compositionupdate",
+        "data": "ㅎ",
+        "trusted": true
+      },
+      {
+        "type": "compositionupdate",
+        "data": "한글",
+        "trusted": true
+      },
+      {
+        "type": "compositionupdate",
+        "data": "한글",
+        "trusted": true
+      },
+      {
+        "type": "compositionend",
+        "data": "한글",
+        "trusted": false
+      }
+    ],
+    "physicalOSInputMethodVerified": false
+  },
+  "browserCosts": {
+    "actions": 17,
+    "frameBytes": 160957,
+    "frameMs": 221,
+    "frames": 12,
+    "requests": 69,
+    "startedAt": "2026-10-21T05:10:10.524Z",
+    "meanFrameBytes": 13413.083333333334,
+    "meanCaptureMs": 18.416666666666668,
+    "measurement": "JPEG payload bytes and screenshot CPU wall time; excludes HTTP/TLS headers and internal base64 inflation"
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T05:10:35.983Z",
+  "sources": {
+    "apps/browser-host/engine.mjs": "de44bd5e71fe41680c7dac28b9b4c587221d37f46212a75f095699deafaeb46a",
+    "apps/browser-host/main.mjs": "a13b5e86c2742012ef6139241116b7284aec127ed0e9d0432c08a19318607f8f",
+    "apps/browser-host/policy.mjs": "7e9193e5b7e2ff4ddb717b507aba87b0c0bdd535b149e3bdde0a610bdccd94af",
+    "apps/web/src/BrowserPanel.tsx": "530cddb4021518bd81704b21ee906e11ee0b42a532f78c9fc5a650c6ae8bcaf7",
+    "apps/web/src/browser.css": "be334ca5fb44a6635690c6f227614f147c8f4936bf62cd7573163fdc963f8d9d",
+    "apps/web/src/CanvasView.tsx": "b65f8ede83249255aa3768760989e2e483f4308bd70d5e4c13db1c34431b98dd",
+    "apps/web/src/Inspector.tsx": "cb3122f28c92a42fe7178ba27059e39179e5541e322c153bd297f3b5400d76a2",
+    "apps/web/src/content.tsx": "21c31d9aa6df043aff434466fbd8311ed84aead92e1a9398ad996dc232129382",
+    "crates/wa-server/src/live_browser.rs": "1de291af939d6469fd541a622957ad29e03098d871de855f1f7a571db65d2b46",
+    "crates/wa-server/src/runtime.rs": "1ef06ebc8ed6ab4a078ad872d37e5b5fd48bba258d41ed3231d5844e47ac2df4",
+    "crates/wa-cli/src/browser.rs": "b5ab2e51699bc823bf03846c9f3403790c4263e07401451e80f08eb93317e511",
+    "scripts/tests/browser-ui.mjs": "8690e9c51c81b7455c1bc49eca49079d266c22c49e7133043ab127936be493b8",
+    "package-lock.json": "70faff49fa74c2ffd4b363cc509fb7bf70f40227f7671b1c88d406b79dc4e882",
+    "binary:wa-server": "63d1000731d634880d99b5c3abbb44c56c0e9b08a7cd25c9eeece81cb92e1152",
+    "binary:wa": "09b031f21a3b71072ddd55334427174af3c6110b267c068d519eb8d170805dd6"
+  },
+  "sourceChangedDuringRun": [],
+  "rawEvidence": {
+    "path": ".analysis/product-runs/2026-10-21T05-10-07-575Z-browser-ui-dfb2d4f0/browser-ui.json",
+    "sha256": "e370ab8c1123a88b00941fcfa2234b23d06afa683607886130313813022b7f62"
+  },
+  "scopeNotes": [
+    "The final case stops the BrowserHost and checks the persisted fixed snapshot; it does not restart the Rust server. Rust server restart recovery has separate core/desktop evidence.",
+    "Native step uses an existing packaged macOS shell against this independently frozen selfhost web build. It is authenticated image composition, not a native child WebView or OS window capture.",
+    "Host unit test was separately reported as 4/4 passed including decoded390×844 regression; this JSON is the actual8-case product run."
+  ]
+}

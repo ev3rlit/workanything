@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "mode": "native",
+  "results": [
+    {
+      "name": "새 개인 문서640×460·즉시 입력·영속 raw정본",
+      "status": "passed",
+      "detail": {
+        "objectId": "baaffe6b-6c13-476d-b6bd-0c13ddb98e7f",
+        "defaultWidth": 640,
+        "defaultHeight": 460,
+        "rawExact": true,
+        "noDoubleClick": true
+      }
+    },
+    {
+      "name": "제목·강조·목록·인용은실제CSS서식과숨겨진마커",
+      "status": "passed",
+      "detail": {
+        "heading": true,
+        "strong": true,
+        "emphasis": true,
+        "listIndent": true,
+        "quote": true,
+        "markersHidden": true,
+        "imageDecode": true,
+        "sourceExact": true
+      }
+    },
+    {
+      "name": "링크 modifier 클릭과원문보존·플랫폼열기정책",
+      "status": "passed",
+      "detail": {
+        "rawExact": true,
+        "popup": "not-executed",
+        "reason": "native OS 확인창/기본 브라우저는 이 fixture에서 조작하지 않음"
+      }
+    },
+    {
+      "name": "checkbox직전입력을undo가보존하고한글자표시만복원",
+      "status": "passed",
+      "detail": {
+        "singleCharacterChange": true,
+        "precedingInputRetained": true,
+        "ownUndo": true,
+        "inputToCheckMs": 38,
+        "within400ms": true
+      }
+    },
+    {
+      "name": "숨김marker경계Backspace와방향/End/전체선택/목록Enter",
+      "status": "passed",
+      "detail": {
+        "boldPairBackspace": true,
+        "codePairBackspace": true,
+        "arrowAndEnd": true,
+        "listEnterContinuation": true,
+        "selectAllReplacesSource": true
+      }
+    },
+    {
+      "name": "toolbar9종은선택wrap·한번undo·Y.Text원문보존",
+      "status": "passed",
+      "detail": {
+        "formats": [
+          "제목",
+          "굵게",
+          "기울임",
+          "글머리 목록",
+          "번호 목록",
+          "체크 목록",
+          "인용",
+          "코드",
+          "링크"
+        ],
+        "actualPointer": true,
+        "singleUndoEach": true
+      }
+    },
+    {
+      "name": "외부원문CRLF·링크·이미지·표·fence는보기만으로변경안됨",
+      "status": "passed",
+      "detail": {
+        "utf8Sha256": "af7fbd39c719f0a4154e8a43ce52d7235245258704283686317cf002b670d142",
+        "crlf": true,
+        "escape": true,
+        "escapeLiteralVisible": true,
+        "escapeBackslashHidden": true,
+        "link": true,
+        "image": true,
+        "privateAssetDecode": true,
+        "table": true,
+        "actualTableHeaders": [
+          "A",
+          "B"
+        ],
+        "actualTableCells": [
+          "1",
+          "2"
+        ],
+        "fencedSource": true,
+        "noOpExact": true
+      }
+    },
+    {
+      "name": "CRLF문서의실제부분입력·저장·undo도offset손실없이보존",
+      "status": "passed",
+      "detail": {
+        "actualKoreanAndAstralInsertion": true,
+        "exactAppendedSource": true,
+        "durableAck": true,
+        "ownUndoExact": true,
+        "originalSha256": "af7fbd39c719f0a4154e8a43ce52d7235245258704283686317cf002b670d142"
+      }
+    },
+    {
+      "name": "참조링크·개인이미지·entity·구분선은표현과원문을보존",
+      "status": "passed",
+      "detail": {
+        "escapedLiteral": "*표시*",
+        "decodedEntities": "& 🧪 © 한글",
+        "referenceLinkDestinationExact": true,
+        "referencePrivateAssetDecoded": true,
+        "actualSeparator": true,
+        "definitionsHidden": true,
+        "canonicalExactSha256": "aae8be40e161f21d40b048950c442ba83d8762944524fe3434d3d8ca050195c2"
+      }
+    },
+    {
+      "name": "좁은폭·읽기/선택·재열기에도원문exact보존",
+      "status": "passed",
+      "detail": {
+        "narrowWidth": 390,
+        "documentWidth": 320,
+        "persistentProfileReopened": true,
+        "noOpRawSha256": "af7fbd39c719f0a4154e8a43ce52d7235245258704283686317cf002b670d142"
+      }
+    },
+    {
+      "name": "보기전용은본문·toolbar·checkbox변경을차단",
+      "status": "passed",
+      "detail": {
+        "bodyReadOnly": true,
+        "toolbarGuard": true,
+        "checkboxDisabled": true,
+        "rawUnchanged": true,
+        "compatibilityOutputReadOnly": true
+      }
+    }
+  ],
+  "screenshots": [
+    "native-direct-rich-input.png",
+    "native-inline-image-preview.png",
+    "native-live-css-and-widgets.png",
+    "native-marker-boundary-and-navigation.png",
+    "native-toolbar-selection-undo.png",
+    "native-source-preserved-noop.png",
+    "native-crlf-partial-edit-undo.png",
+    "native-compatibility-reference-entity-rule.png",
+    "native-narrow-390.png",
+    "native-profile-reopened.png",
+    "native-readonly.png",
+    "native-readonly-compatibility.png"
+  ],
+  "pageErrors": [],
+  "ime": "keyboard.insertText; 실제 OS IME 미실행",
+  "imageTransport": "소유한 실제 localhost HTTP fixture, 외부서비스 가용성 검증 아님"
+}

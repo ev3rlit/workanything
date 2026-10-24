@@ -1,0 +1,307 @@
+{
+  "config": {
+    "argv": [
+      "/Users/danghamo/.nvm/versions/node/v22.16.0/bin/node",
+      "/Users/danghamo/Documents/gituhb/workanything/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "apps/web/playwright.config.ts",
+      "snapshot-ui.e2e.ts",
+      "transfer.e2e.ts",
+      "history-snapshots.e2e.ts"
+    ],
+    "configFile": "/Users/danghamo/Documents/gituhb/workanything/apps/web/playwright.config.ts",
+    "rootDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.e2e.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "snapshotDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.e2e.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4987",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "history-snapshots.e2e.ts",
+      "file": "history-snapshots.e2e.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "실제 CLI 이력 복원·두 앱 수렴·개인 undo·고정 공유 갱신과 회수",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-21T02:20:52.222Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "458a711804fe2364a40c-15b7355aa4d46da7dfe7",
+          "file": "history-snapshots.e2e.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "고정 공유·검토 작성자·세션을 SIGKILL 뒤 백업하고 새 서버에서 복구해 재편집",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1260,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-21T02:20:55.911Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "458a711804fe2364a40c-0729580b5c8234ee784e",
+          "file": "history-snapshots.e2e.ts",
+          "line": 437,
+          "column": 1
+        },
+        {
+          "title": "개인 CLI token 발급·stdin 저장·회수와 logout의 로컬/원격 결과를 실제 서버에서 구분한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-21T02:20:57.176Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "458a711804fe2364a40c-a36252d3737e14b14595",
+          "file": "history-snapshots.e2e.ts",
+          "line": 736,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "snapshot-ui.e2e.ts",
+      "file": "snapshot-ui.e2e.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "실제 GUI 이력 복원·익명 고정 캔버스·첨부와 정적 HTML·권한 회수",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9720,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-21T02:20:58.300Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "374034a070b905af3271-cf282c57d9258912b54e",
+          "file": "snapshot-ui.e2e.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "transfer.e2e.ts",
+      "file": "transfer.e2e.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "실제 입출력: HTML·SVG 레이어와 Bundle·이미지·PDF·HTML",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-21T02:21:08.037Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9623d746eb0a21755f2c-9bec9c4a33f8f76ad3b4",
+          "file": "transfer.e2e.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-21T02:20:51.551Z",
+    "duration": 29067.482,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T16:06:11.989Z",
+  "package": {
+    "builtAt": "2026-10-21T16:01:28.182Z",
+    "manifest": "apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "cf2befe197df084c58f6fed7525012b66eb7a05057af328c4f07e27f20487ddd",
+    "manifestSha256": "b08b6ed41045012d28659e3850bcfd91ef4fc20bafd79830b280b37efc5eab85"
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T16:06:20.481Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T16:06:26.261Z",
+          "rendererAt": 1792598786250,
+          "connection": "unknown",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "pagehide",
+          "receivedAt": "2026-10-21T16:06:26.282Z",
+          "rendererAt": 1792598786265,
+          "connection": "unknown",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:26.346Z",
+          "rendererAt": 1792598786345,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:26.413Z",
+          "rendererAt": 1792598786411,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:26.491Z",
+          "rendererAt": 1792598786488,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:28.469Z",
+          "rendererAt": 1792598788464,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:28.546Z",
+          "rendererAt": 1792598788545,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T16:06:21.011Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T16:06:30.068Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T16:06:31.024Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T16:06:31.028Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 20422,
+      "serverPid": 20429,
+      "ready": true,
+      "instanceId": "23942c29-6996-4128-9cec-3e27a4e3327e",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.5657999997138977,
+      "gpu": {
+        "effectTimeBefore": 0.5657999997138977,
+        "effectTimeAfter": 1.9283999996185304,
+        "metrics": {
+          "renders": 12,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 145.30000066757202,
+          "maxMs": 109,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 33.30000019073486,
+          "captureMaxMs": 33.30000019073486,
+          "encodeTotalMs": 19.59999990463257,
+          "encodeMaxMs": 7.600000381469727,
+          "encodedBytes": 125176
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-1.png",
+        "screenshotSha256": "84cf72a8cc53bd70156c902bb81c5bd0fe5446af81863bb9cfb6ae70b30c05ba"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "b127ab19-424a-4d7d-bed2-5a2b43deecea",
+        "appliedRevision": "e95e096e-5b04-49e6-bb41-327473bd030c",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T16:06:30.068Z",
+        "files": [],
+        "durationMs": 10.647292000001471,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T16:06:28.546Z",
+        "rendererAt": 1792598788545,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 960.3162910000028,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T16:06:31.232Z",
+        "files": [],
+        "durationMs": 202.7114999999976,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T16:06:31.232Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:32.867Z",
+          "rendererAt": 1792598792865,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:32.898Z",
+          "rendererAt": 1792598792893,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:32.914Z",
+          "rendererAt": 1792598792903,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:32.960Z",
+          "rendererAt": 1792598792959,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T16:06:32.989Z",
+          "rendererAt": 1792598792987,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:33.085Z",
+          "rendererAt": 1792598793043,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:33.100Z",
+          "rendererAt": 1792598793093,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:33.101Z",
+          "rendererAt": 1792598793098,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:33.140Z",
+          "rendererAt": 1792598793138,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:35.019Z",
+          "rendererAt": 1792598795018,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:35.101Z",
+          "rendererAt": 1792598795100,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T16:06:31.776Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T16:06:36.624Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T16:06:36.917Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T16:06:36.917Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 20515,
+      "serverPid": 20522,
+      "ready": true,
+      "instanceId": "e9c0d894-8ac4-4c1c-85af-27e7af4eadf4",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.4787999997138977,
+      "gpu": {
+        "effectTimeBefore": 0.4787999997138977,
+        "effectTimeAfter": 1.8725999999046326,
+        "metrics": {
+          "renders": 12,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 196.20000076293945,
+          "maxMs": 166.40000009536743,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 29.799999713897705,
+          "captureMaxMs": 29.799999713897705,
+          "encodeTotalMs": 17.09999942779541,
+          "encodeMaxMs": 3.799999713897705,
+          "encodedBytes": 125120
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-2.png",
+        "screenshotSha256": "01c758618ec22c5a644405d9aa604496d3d79e6640c3bd48244c8187c2c37aad"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "68a330b9-f9a2-4313-940e-a21d6041fde6",
+        "appliedRevision": "2bc73401-19b9-4aca-bc7a-9ed4197d85dd",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T16:06:36.624Z",
+        "files": [],
+        "durationMs": 10.53979199999958,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T16:06:35.101Z",
+        "rendererAt": 1792598795100,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 292.7172499999979,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T16:06:36.922Z",
+        "files": [],
+        "durationMs": 5.258249999998952,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T16:06:36.923Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:38.597Z",
+          "rendererAt": 1792598798560,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:38.622Z",
+          "rendererAt": 1792598798619,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:38.640Z",
+          "rendererAt": 1792598798637,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:38.656Z",
+          "rendererAt": 1792598798654,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T16:06:39.221Z",
+          "rendererAt": 1792598799219,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:39.266Z",
+          "rendererAt": 1792598799265,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:39.296Z",
+          "rendererAt": 1792598799289,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:39.299Z",
+          "rendererAt": 1792598799295,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:39.367Z",
+          "rendererAt": 1792598799360,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:42.971Z",
+          "rendererAt": 1792598802969,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T16:06:43.055Z",
+          "rendererAt": 1792598803051,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T16:06:37.188Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T16:06:44.570Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T16:06:44.866Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T16:06:44.866Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 20633,
+      "serverPid": 20656,
+      "ready": true,
+      "instanceId": "54bd9cb7-9c8b-4365-bda9-cbb59bd6d079",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.3894000000953674,
+      "gpu": {
+        "effectTimeBefore": 0.3894000000953674,
+        "effectTimeAfter": 3.532800000190735,
+        "metrics": {
+          "renders": 23,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 407.9000005722046,
+          "maxMs": 367.30000019073486,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 17.09999990463257,
+          "captureMaxMs": 17.09999990463257,
+          "encodeTotalMs": 24.199999809265137,
+          "encodeMaxMs": 2.299999713897705,
+          "encodedBytes": 145560
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-3.png",
+        "screenshotSha256": "d925c0837017094e2999340188d5bec9408697179cb723396ef775d48a230cb1"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "858bc6f9-323c-4db5-ace6-b33fc29f88e2",
+        "appliedRevision": "f611e2a7-c949-457e-b3fe-fe4d4a20e83c",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T16:06:44.570Z",
+        "files": [],
+        "durationMs": 6.25720800000272,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T16:06:43.055Z",
+        "rendererAt": 1792598803051,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 295.9894579999964,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T16:06:44.872Z",
+        "files": [],
+        "durationMs": 5.5801250000004075,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "ownerRecordRemoved": true
+    }
+  ],
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "cf9e7987134b9cc44fd749a1622c979524e5c3f2ea372c23fcbd2ee31c31d98c",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "samplePolicy": {
+    "mode": "after-deadline",
+    "collectionSeconds": 1,
+    "toolDeadlineMs": 15000,
+    "normalExitDeadlineMs": 12000
+  },
+  "profilePolicyObservation": {
+    "database": "declarative_performance_observer.db",
+    "expectAbsent": true,
+    "expectationSource": "Explicit package runtimePolicy.declarativePerformanceObserver=disabled-on-macos",
+    "scope": "Own disposable profile names/stat only, no DB open. Normal OS ps argv cannot verify Electron app.commandLine.appendSwitch; only the explicit diagnostic CLI comparison checks its supplied argv."
+  },
+  "sdk": {
+    "version": "1.64.1",
+    "coreBundleSha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "contract": "Installed connectOverCDPImpl supplies browserProcess.close=doClose; doClose awaits transport closeAndWait and artifact cleanup. Public Browser.close disconnects this connection, rather than issuing Electron app.quit."
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T16:06:44.933Z",
+  "changedSources": [],
+  "scope": "3/3 normal quit rounds passed. The planned probe reuses one private local-server profile and GPU-active shared canvas. No Node inspector. Renderer CDP observes time shader/effect progress, then public Browser.close disconnects. Independent authenticated peer observes the same native client applying a new revision after detach. Only normal exact-PID AppKit quit with exit0/server-owner cleanup counts as pass; no product hook/GPU or sandbox disabling/physical input claim.",
+  "diagnosticLimits": [
+    "Save-state and renderer unload observers send only status codes/booleans to this fixture-owned loopback receiver after CDP detach. They do not prevent unload, autoaccept dialogs, replace product methods or wait for device durability before the original quit request.",
+    "An after-deadline own-PID sample and renderer-CDP reattachment never turn the original 12s failure into a pass. Native modal/quit events remain unobserved without a main-process diagnostic hook.",
+    "No process sampling runs before the original12s normal-exit deadline. Only after a recorded failure, one1-second sample of the exact owned app allows15s for the diagnostic tool to finish symbolication; this cannot convert the original failure into a pass."
+  ]
+}

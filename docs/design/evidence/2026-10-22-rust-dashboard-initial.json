@@ -1,0 +1,27 @@
+{
+  "cases": [
+    "39-document member-scoped paging",
+    "title sorting",
+    "literal unicode wildcard search query encoding",
+    "draft design-system filter",
+    "recent ID ordering with server ACL",
+    "multi-document partial CAS classification",
+    "foreign namespace and nested metadata preserved",
+    "classification undo rejects intervening edit",
+    "viewer classification denied",
+    "derived index rebuild preserves document state/revision",
+    "native session visited hint persists without token",
+    "private profile server-user isolation",
+    "concurrent visit updates preserve both entries",
+    "private 0700/0600 file permissions",
+    "unsupported private format preserves original",
+    "scope close clears account-specific state"
+  ],
+  "elapsedMs": 3824,
+  "panelSourceSha256": "8f08e86d22038cf3429e8ad2b99e2686a731dbbdd1824278e14b07b862a10286",
+  "schema": 1,
+  "scope": "Rust Dashboard background API/private profile persistence against fresh actual authority and an actual native DocumentSession; pointer/IME excluded",
+  "secrets": "Credentials excluded",
+  "serverBinarySha256": "5403182fa9dc432067df109eb575ffc1ce79895c44e110c3c30c49e121ccbd2d",
+  "success": true
+}

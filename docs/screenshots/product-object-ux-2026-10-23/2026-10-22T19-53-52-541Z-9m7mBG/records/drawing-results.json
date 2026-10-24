@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "stage": "new polygon",
+  "results": [
+    {
+      "todo": "OBJ-19",
+      "checks": [
+        "50% 실제 in제어점 pointer drag→정규좌표변경",
+        "Arrow1px·Shift10px(zoom과 독립)"
+      ],
+      "screenshots": [
+        "design-path-in-50.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V01",
+      "checks": [
+        "50% 실제 native-pointer13+점 획·7두께",
+        "획 실제선택/Delete→정규삭제·undo복원",
+        "그리는 도중Esc→원문추가없음"
+      ],
+      "screenshots": [
+        "design-pen-50-7px.png",
+        "design-pen-50-undo-cancel.png"
+      ]
+    },
+    {
+      "todo": "OBJ-19",
+      "checks": [
+        "200% 실제 in제어점 pointer drag→정규좌표변경",
+        "Arrow1px·Shift10px(zoom과 독립)"
+      ],
+      "screenshots": [
+        "design-path-in-200.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V01",
+      "checks": [
+        "200% 실제 native-pointer13+점 획·7두께",
+        "획 실제선택/Delete→정규삭제·undo복원",
+        "그리는 도중Esc→원문추가없음"
+      ],
+      "screenshots": [
+        "design-pen-200-7px.png",
+        "design-pen-200-undo-cancel.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V02",
+      "checks": [
+        "실제7꼭짓점 생성·닫힘",
+        "300×260 resize",
+        "double-click 점편집→키보드변경"
+      ],
+      "screenshots": [
+        "design-polygon-new-seven.png"
+      ]
+    }
+  ],
+  "limits": [
+    "zoom설정은 canvas wheel event 경로; 획과handle은 실제 pointer·키보드입력",
+    "물리펜 압력/터치장치는 별도후속"
+  ]
+}

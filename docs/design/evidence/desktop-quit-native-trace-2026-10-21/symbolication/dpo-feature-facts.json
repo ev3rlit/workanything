@@ -1,0 +1,1042 @@
+{
+  "version": "152.0.7977.167",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "sha256": "5392a91cb03f5d0a427d5e0a0a06c9c1ef4f00cc8499dbce28fd7eec3a5a6e02",
+      "bytes": 238195,
+      "matchedLines": [
+        {
+          "line": 125,
+          "text": "    //"
+        },
+        {
+          "line": 126,
+          "text": "    // The default value of the base::Feature instance is:"
+        },
+        {
+          "line": 127,
+          "text": "    //  base::FEATURE_ENABLED_BY_DEFAULT if 'status' field is 'stable\", and"
+        },
+        {
+          "line": 128,
+          "text": "    //  base::FEATURE_DISABLED_BY_DEFAULT otherwise."
+        },
+        {
+          "line": 129,
+          "text": "    // It can be overridden by 'base_feature_status' field."
+        },
+        {
+          "line": 130,
+          "text": "    //"
+        },
+        {
+          "line": 131,
+          "text": "    // If the flag should be associated with a feature not in blink::features,"
+        },
+        {
+          "line": 132,
+          "text": "    // we need to specify `base_feature: \"none\"` and map the features in"
+        },
+        {
+          "line": 133,
+          "text": "    // content/child/runtime_features.cc. `base_feature: \"none\"` is strongly"
+        },
+        {
+          "line": 143,
+          "text": "    // If the field is missing or \"\", the default value depends on the 'status'"
+        },
+        {
+          "line": 144,
+          "text": "    // field.  See the comment above."
+        },
+        {
+          "line": 145,
+          "text": "    // \"disabled\" sets base::FEATURE_DISABLED_BY_DEFAULT, and \"enabled\" sets"
+        },
+        {
+          "line": 146,
+          "text": "    // base::FEATURE_ENABLED_BY_DEFAULT."
+        },
+        {
+          "line": 147,
+          "text": "    base_feature_status: {"
+        },
+        {
+          "line": 148,
+          "text": "      valid_type: \"str\","
+        },
+        {
+          "line": 149,
+          "text": "      valid_values: [\"\", \"disabled\", \"enabled\"],"
+        },
+        {
+          "line": 150,
+          "text": "      default: \"\","
+        },
+        {
+          "line": 151,
+          "text": "    },"
+        },
+        {
+          "line": 2225,
+          "text": "      status: \"experimental\","
+        },
+        {
+          "line": 2226,
+          "text": "      depends_on: [\"DocumentPatching\"],"
+        },
+        {
+          "line": 2227,
+          "text": "    },"
+        },
+        {
+          "line": 2228,
+          "text": "    {"
+        },
+        {
+          "line": 2229,
+          "text": "      name: \"DeclarativePerformanceObserver\","
+        },
+        {
+          "line": 2230,
+          "text": "      origin_trial_feature_name: \"DeclarativePerformanceObserver\","
+        },
+        {
+          "line": 2231,
+          "text": "      status: \"experimental\","
+        },
+        {
+          "line": 2232,
+          "text": "      // base_feature is meant as kill-switch. This runtime-enabled feature"
+        },
+        {
+          "line": 2233,
+          "text": "      // should follow the Origin Trial unless explicitly overriden by Finch or"
+        },
+        {
+          "line": 2234,
+          "text": "      // commandline flags."
+        },
+        {
+          "line": 2235,
+          "text": "      base_feature_status: \"enabled\","
+        },
+        {
+          "line": 2236,
+          "text": "      // Enables the Blink feature only when the base::Feature is overridden by"
+        },
+        {
+          "line": 2237,
+          "text": "      // field trial or command line."
+        },
+        {
+          "line": 2238,
+          "text": "      copied_from_base_feature_if: \"overridden\","
+        },
+        {
+          "line": 2239,
+          "text": "    },"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/third_party/blink/renderer/build/scripts/make_runtime_features.py",
+      "sha256": "ad02ebf43130161970598a9fa6811f9005186a5a4285d09fbfe5f16a2bc13d7c",
+      "bytes": 9062,
+      "matchedLines": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/content/browser/declarative_performance_observer/declarative_performance_observer.cc",
+      "sha256": "7ecc2a64424eecfa6af7f9d600dda575a1a43634e5b4dcaf98876e354829ca34",
+      "bytes": 18615,
+      "matchedLines": [
+        {
+          "line": 25,
+          "text": "namespace content {"
+        },
+        {
+          "line": 26,
+          "text": ""
+        },
+        {
+          "line": 27,
+          "text": "namespace {"
+        },
+        {
+          "line": 28,
+          "text": "constexpr char kDeclarativePerformanceObserverReportType[] ="
+        },
+        {
+          "line": 29,
+          "text": "    \"performance-observer\";"
+        },
+        {
+          "line": 30,
+          "text": "}  // namespace"
+        },
+        {
+          "line": 31,
+          "text": ""
+        },
+        {
+          "line": 32,
+          "text": "DeclarativePerformanceObserver::DeclarativePerformanceObserver("
+        },
+        {
+          "line": 33,
+          "text": "    RenderFrameHost* rfh,"
+        },
+        {
+          "line": 34,
+          "text": "    NavigationHandle* navigation_handle)"
+        },
+        {
+          "line": 35,
+          "text": "    : DocumentUserData<DeclarativePerformanceObserver>(rfh) {"
+        },
+        {
+          "line": 36,
+          "text": "  GetContentClient()->browser()->LogWebFeatureForCurrentPage("
+        },
+        {
+          "line": 37,
+          "text": "      rfh, blink::mojom::WebFeature::kDeclarativePerformanceObserver);"
+        },
+        {
+          "line": 38,
+          "text": ""
+        },
+        {
+          "line": 39,
+          "text": "  const network::mojom::DeclarativePerformanceObserverPolicy* policy ="
+        },
+        {
+          "line": 40,
+          "text": "      navigation_handle->GetDeclarativePerformanceObserverPolicy();"
+        },
+        {
+          "line": 41,
+          "text": "  CHECK(policy);"
+        },
+        {
+          "line": 42,
+          "text": "  reporting_endpoint_ = *policy->reporting_endpoint;"
+        },
+        {
+          "line": 43,
+          "text": "  enabled_types_ = base::flat_set<network::mojom::PerformanceEntryType>("
+        },
+        {
+          "line": 44,
+          "text": "      policy->entry_types.begin(), policy->entry_types.end());"
+        },
+        {
+          "line": 45,
+          "text": "  if (policy->include_user_timing) {"
+        },
+        {
+          "line": 55,
+          "text": ""
+        },
+        {
+          "line": 56,
+          "text": "  network_anonymization_key_ ="
+        },
+        {
+          "line": 57,
+          "text": "      rfh->GetIsolationInfoForSubresources().network_anonymization_key();"
+        },
+        {
+          "line": 58,
+          "text": "  reporting_source_ = rfh->GetReportingSource();"
+        },
+        {
+          "line": 59,
+          "text": ""
+        },
+        {
+          "line": 60,
+          "text": "  WebContents* web_contents = WebContents::FromRenderFrameHost(rfh);"
+        },
+        {
+          "line": 61,
+          "text": "  started_in_foreground_ ="
+        },
+        {
+          "line": 120,
+          "text": "  // default partition."
+        },
+        {
+          "line": 121,
+          "text": "  auto* partition ="
+        },
+        {
+          "line": 122,
+          "text": "      static_cast<StoragePartitionImpl*>(rfh->GetStoragePartition());"
+        },
+        {
+          "line": 123,
+          "text": "  DeclarativePerformanceObserverStore* store ="
+        },
+        {
+          "line": 124,
+          "text": "      partition ? partition->GetDeclarativePerformanceObserverStore() : nullptr;"
+        },
+        {
+          "line": 125,
+          "text": ""
+        },
+        {
+          "line": 126,
+          "text": "  if (store) {"
+        },
+        {
+          "line": 127,
+          "text": "    url::Origin origin = url::Origin::Create(committed_url_);"
+        },
+        {
+          "line": 128,
+          "text": "    store->SetEarlyFailurePolicy(origin, policy->capture_early_failures);"
+        },
+        {
+          "line": 129,
+          "text": "    store->TakeEarlyFailureReports("
+        },
+        {
+          "line": 130,
+          "text": "        origin, base::BindOnce("
+        },
+        {
+          "line": 131,
+          "text": "                    &DeclarativePerformanceObserver::OnEarlyFailureReportsTaken,"
+        },
+        {
+          "line": 132,
+          "text": "                    weak_factory_.GetWeakPtr()));"
+        },
+        {
+          "line": 133,
+          "text": "  }"
+        },
+        {
+          "line": 134,
+          "text": "}"
+        },
+        {
+          "line": 135,
+          "text": ""
+        },
+        {
+          "line": 136,
+          "text": "DeclarativePerformanceObserver::~DeclarativePerformanceObserver() {"
+        },
+        {
+          "line": 137,
+          "text": "  if (render_frame_host().GetLifecycleState() !="
+        },
+        {
+          "line": 138,
+          "text": "      RenderFrameHost::LifecycleState::kPrerendering) {"
+        },
+        {
+          "line": 139,
+          "text": "    EndSessionAndFlush();"
+        },
+        {
+          "line": 140,
+          "text": "  }"
+        },
+        {
+          "line": 141,
+          "text": "  base::UmaHistogramMemoryKB(\"DeclarativePerformanceObserver.PeakBufferSize\","
+        },
+        {
+          "line": 142,
+          "text": "                             peak_buffer_bytes_ / 1024);"
+        },
+        {
+          "line": 143,
+          "text": "  base::UmaHistogramBoolean("
+        },
+        {
+          "line": 144,
+          "text": "      \"DeclarativePerformanceObserver.BufferLimitExceeded\","
+        },
+        {
+          "line": 145,
+          "text": "      buffer_limit_exceeded_);"
+        },
+        {
+          "line": 146,
+          "text": "}"
+        },
+        {
+          "line": 147,
+          "text": ""
+        },
+        {
+          "line": 148,
+          "text": "void DeclarativePerformanceObserver::OnDidFinishNavigation("
+        },
+        {
+          "line": 149,
+          "text": "    NavigationHandle* navigation_handle) {"
+        },
+        {
+          "line": 150,
+          "text": "  DCHECK_EQ(navigation_handle->GetRenderFrameHost(), &render_frame_host());"
+        },
+        {
+          "line": 151,
+          "text": "  DCHECK(navigation_handle->IsServedFromBackForwardCache());"
+        },
+        {
+          "line": 179,
+          "text": "  }"
+        },
+        {
+          "line": 180,
+          "text": "}"
+        },
+        {
+          "line": 181,
+          "text": ""
+        },
+        {
+          "line": 182,
+          "text": "void DeclarativePerformanceObserver::OnPrerenderActivation("
+        },
+        {
+          "line": 183,
+          "text": "    NavigationHandle* navigation_handle) {"
+        },
+        {
+          "line": 184,
+          "text": "  DCHECK_EQ(navigation_handle->GetRenderFrameHost(), &render_frame_host());"
+        },
+        {
+          "line": 185,
+          "text": "  DCHECK(navigation_handle->IsPrerenderedPageActivation());"
+        },
+        {
+          "line": 208,
+          "text": "  }"
+        },
+        {
+          "line": 209,
+          "text": "}"
+        },
+        {
+          "line": 210,
+          "text": ""
+        },
+        {
+          "line": 211,
+          "text": "void DeclarativePerformanceObserver::OnVisibilityChanged("
+        },
+        {
+          "line": 212,
+          "text": "    Visibility visibility) {"
+        },
+        {
+          "line": 213,
+          "text": "  CHECK(render_frame_host().IsActive());"
+        },
+        {
+          "line": 214,
+          "text": "  if (enabled_types_.contains("
+        },
+        {
+          "line": 223,
+          "text": "  }"
+        },
+        {
+          "line": 224,
+          "text": "}"
+        },
+        {
+          "line": 225,
+          "text": ""
+        },
+        {
+          "line": 226,
+          "text": "void DeclarativePerformanceObserver::OnFrameDeleted() {"
+        },
+        {
+          "line": 227,
+          "text": "  EndSessionAndFlush();"
+        },
+        {
+          "line": 228,
+          "text": "}"
+        },
+        {
+          "line": 229,
+          "text": ""
+        },
+        {
+          "line": 230,
+          "text": "void DeclarativePerformanceObserver::OnEnterBFCache() {"
+        },
+        {
+          "line": 231,
+          "text": "  EndSessionAndFlush();"
+        },
+        {
+          "line": 232,
+          "text": "}"
+        },
+        {
+          "line": 233,
+          "text": ""
+        },
+        {
+          "line": 234,
+          "text": "void DeclarativePerformanceObserver::SetStoragePartitionForTesting(  // IN-TEST"
+        },
+        {
+          "line": 235,
+          "text": "    StoragePartition* storage_partition) {"
+        },
+        {
+          "line": 236,
+          "text": "  storage_partition_for_testing_ = storage_partition;"
+        },
+        {
+          "line": 237,
+          "text": "}"
+        },
+        {
+          "line": 238,
+          "text": ""
+        },
+        {
+          "line": 239,
+          "text": "void DeclarativePerformanceObserver::FlushMetrics() {"
+        },
+        {
+          "line": 240,
+          "text": "  if (buffered_entries_.empty()) {"
+        },
+        {
+          "line": 241,
+          "text": "    return;"
+        },
+        {
+          "line": 242,
+          "text": "  }"
+        },
+        {
+          "line": 252,
+          "text": "          : render_frame_host().GetStoragePartition();"
+        },
+        {
+          "line": 253,
+          "text": ""
+        },
+        {
+          "line": 254,
+          "text": "  if (storage_partition) {"
+        },
+        {
+          "line": 255,
+          "text": "    storage_partition->GetNetworkContext()->QueueReport("
+        },
+        {
+          "line": 256,
+          "text": "        kDeclarativePerformanceObserverReportType, reporting_endpoint_,"
+        },
+        {
+          "line": 257,
+          "text": "        committed_url_, reporting_source_, network_anonymization_key_,"
+        },
+        {
+          "line": 258,
+          "text": "        std::move(body));"
+        },
+        {
+          "line": 259,
+          "text": "  }"
+        },
+        {
+          "line": 260,
+          "text": "}"
+        },
+        {
+          "line": 261,
+          "text": ""
+        },
+        {
+          "line": 262,
+          "text": "void DeclarativePerformanceObserver::AppendSessionEndEntry() {"
+        },
+        {
+          "line": 263,
+          "text": "  if (is_session_ended_) {"
+        },
+        {
+          "line": 264,
+          "text": "    return;"
+        },
+        {
+          "line": 265,
+          "text": "  }"
+        },
+        {
+          "line": 279,
+          "text": "  }"
+        },
+        {
+          "line": 280,
+          "text": "}"
+        },
+        {
+          "line": 281,
+          "text": ""
+        },
+        {
+          "line": 282,
+          "text": "void DeclarativePerformanceObserver::EndSessionAndFlush() {"
+        },
+        {
+          "line": 283,
+          "text": "  if (is_session_ended_) {"
+        },
+        {
+          "line": 284,
+          "text": "    return;"
+        },
+        {
+          "line": 285,
+          "text": "  }"
+        },
+        {
+          "line": 287,
+          "text": "  FlushMetrics();"
+        },
+        {
+          "line": 288,
+          "text": "}"
+        },
+        {
+          "line": 289,
+          "text": ""
+        },
+        {
+          "line": 290,
+          "text": "void DeclarativePerformanceObserver::AddEntryToBuffer(base::DictValue entry) {"
+        },
+        {
+          "line": 291,
+          "text": "  size_t max_entries = max_buffered_entries_for_testing_"
+        },
+        {
+          "line": 292,
+          "text": "                           ? max_buffered_entries_for_testing_"
+        },
+        {
+          "line": 293,
+          "text": "                           : kMaxBufferedEntries;"
+        },
+        {
+          "line": 305,
+          "text": "}"
+        },
+        {
+          "line": 306,
+          "text": ""
+        },
+        {
+          "line": 307,
+          "text": "// static"
+        },
+        {
+          "line": 308,
+          "text": "void DeclarativePerformanceObserver::Bind("
+        },
+        {
+          "line": 309,
+          "text": "    RenderFrameHost* rfh,"
+        },
+        {
+          "line": 310,
+          "text": "    mojo::PendingReceiver<blink::mojom::DeclarativePerformanceObserverHost>"
+        },
+        {
+          "line": 311,
+          "text": "        receiver) {"
+        },
+        {
+          "line": 312,
+          "text": "  auto* observer = DeclarativePerformanceObserver::GetForCurrentDocument(rfh);"
+        },
+        {
+          "line": 313,
+          "text": "  if (observer) {"
+        },
+        {
+          "line": 314,
+          "text": "    observer->BindReceiver(std::move(receiver));"
+        },
+        {
+          "line": 315,
+          "text": "  }"
+        },
+        {
+          "line": 316,
+          "text": "}"
+        },
+        {
+          "line": 317,
+          "text": ""
+        },
+        {
+          "line": 318,
+          "text": "void DeclarativePerformanceObserver::BindReceiver("
+        },
+        {
+          "line": 319,
+          "text": "    mojo::PendingReceiver<blink::mojom::DeclarativePerformanceObserverHost>"
+        },
+        {
+          "line": 320,
+          "text": "        receiver) {"
+        },
+        {
+          "line": 321,
+          "text": "  if (receiver_.is_bound()) {"
+        },
+        {
+          "line": 322,
+          "text": "    mojo::ReportBadMessage("
+        },
+        {
+          "line": 323,
+          "text": "        \"DeclarativePerformanceObserver rebinding is prohibited.\");"
+        },
+        {
+          "line": 324,
+          "text": "    return;"
+        },
+        {
+          "line": 325,
+          "text": "  }"
+        },
+        {
+          "line": 326,
+          "text": "  receiver_.Bind(std::move(receiver));"
+        },
+        {
+          "line": 327,
+          "text": "}"
+        },
+        {
+          "line": 328,
+          "text": ""
+        },
+        {
+          "line": 329,
+          "text": "void DeclarativePerformanceObserver::DidObservePerformanceEntries("
+        },
+        {
+          "line": 330,
+          "text": "    std::vector<blink::mojom::DeclarativePerformanceEntryPtr> entries) {"
+        },
+        {
+          "line": 331,
+          "text": "  for (auto& entry : entries) {"
+        },
+        {
+          "line": 332,
+          "text": "    switch (entry->which()) {"
+        },
+        {
+          "line": 379,
+          "text": "  }"
+        },
+        {
+          "line": 380,
+          "text": "}"
+        },
+        {
+          "line": 381,
+          "text": ""
+        },
+        {
+          "line": 382,
+          "text": "void DeclarativePerformanceObserver::RecordEarlyNavigationFailure("
+        },
+        {
+          "line": 383,
+          "text": "    NavigationHandle* handle,"
+        },
+        {
+          "line": 384,
+          "text": "    StoragePartition* partition,"
+        },
+        {
+          "line": 385,
+          "text": "    int net_error) {"
+        },
+        {
+          "line": 386,
+          "text": "  if (!base::FeatureList::IsEnabled("
+        },
+        {
+          "line": 387,
+          "text": "          blink::features::kDeclarativePerformanceObserver) ||"
+        },
+        {
+          "line": 388,
+          "text": "      !blink::features::"
+        },
+        {
+          "line": 389,
+          "text": "           kDeclarativePerformanceObserverSupportCaptureEarlyFailures.Get()) {"
+        },
+        {
+          "line": 390,
+          "text": "    return;"
+        },
+        {
+          "line": 391,
+          "text": "  }"
+        },
+        {
+          "line": 392,
+          "text": ""
+        },
+        {
+          "line": 400,
+          "text": "  // Early failures are captured before a document commits or any observer can"
+        },
+        {
+          "line": 401,
+          "text": "  // register on the page. We consult the persistent partition-scoped policy"
+        },
+        {
+          "line": 402,
+          "text": "  // cache to check if the target origin previously opted into capture."
+        },
+        {
+          "line": 403,
+          "text": "  auto* store = partition_impl->GetDeclarativePerformanceObserverStore();"
+        },
+        {
+          "line": 404,
+          "text": "  if (!store || !store->HasEarlyFailurePolicy(origin)) {"
+        },
+        {
+          "line": 405,
+          "text": "    return;"
+        },
+        {
+          "line": 406,
+          "text": "  }"
+        },
+        {
+          "line": 473,
+          "text": "  store->StoreEarlyFailureReport(origin, std::move(entry));"
+        },
+        {
+          "line": 474,
+          "text": "}"
+        },
+        {
+          "line": 475,
+          "text": ""
+        },
+        {
+          "line": 476,
+          "text": "void DeclarativePerformanceObserver::OnEarlyFailureReportsTaken("
+        },
+        {
+          "line": 477,
+          "text": "    base::ListValue reports) {"
+        },
+        {
+          "line": 478,
+          "text": "  StoragePartition* storage_partition ="
+        },
+        {
+          "line": 479,
+          "text": "      storage_partition_for_testing_"
+        },
+        {
+          "line": 494,
+          "text": "      entries_list.Append(base::Value(std::move(entry)));"
+        },
+        {
+          "line": 495,
+          "text": "      report_body.Set(\"entries\", std::move(entries_list));"
+        },
+        {
+          "line": 496,
+          "text": ""
+        },
+        {
+          "line": 497,
+          "text": "      storage_partition->GetNetworkContext()->QueueReport("
+        },
+        {
+          "line": 498,
+          "text": "          kDeclarativePerformanceObserverReportType, reporting_endpoint_,"
+        },
+        {
+          "line": 499,
+          "text": "          failed_url, reporting_source_, network_anonymization_key_,"
+        },
+        {
+          "line": 500,
+          "text": "          std::move(report_body));"
+        },
+        {
+          "line": 501,
+          "text": "    }"
+        },
+        {
+          "line": 502,
+          "text": "  }"
+        },
+        {
+          "line": 503,
+          "text": "}"
+        },
+        {
+          "line": 504,
+          "text": ""
+        },
+        {
+          "line": 505,
+          "text": "DOCUMENT_USER_DATA_KEY_IMPL(DeclarativePerformanceObserver);"
+        },
+        {
+          "line": 506,
+          "text": ""
+        },
+        {
+          "line": 507,
+          "text": "}  // namespace content"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/content/browser/declarative_performance_observer/declarative_performance_observer.h",
+      "sha256": "f90fdd9d0ec471043a70c87692e586ff4589bf4ca557148ce1422ceadb6e559d",
+      "bytes": 5252,
+      "matchedLines": [
+        {
+          "line": 1,
+          "text": "// Copyright 2026 The Chromium Authors"
+        },
+        {
+          "line": 2,
+          "text": "// Use of this source code is governed by a BSD-style license that can be"
+        },
+        {
+          "line": 3,
+          "text": "// found in the LICENSE file."
+        },
+        {
+          "line": 27,
+          "text": "// Observes and buffers performance timeline entries (navigation timing,"
+        },
+        {
+          "line": 28,
+          "text": "// visibility state changes, and performance marks) for a single committed"
+        },
+        {
+          "line": 29,
+          "text": "// document."
+        },
+        {
+          "line": 30,
+          "text": "//"
+        },
+        {
+          "line": 31,
+          "text": "// Created per-document when a navigation commits with a valid"
+        },
+        {
+          "line": 32,
+          "text": "// Performance-Observer policy. Buffers entries in memory up to a session quota"
+        },
+        {
+          "line": 33,
+          "text": "// (or session end) and queues reporting beacons via the NetworkContext. Relies"
+        },
+        {
+          "line": 34,
+          "text": "// on DeclarativePerformanceObserverCoordinator to forward tab-scoped"
+        },
+        {
+          "line": 35,
+          "text": "// WebContentsObserver lifecycle updates (visibility flips, BFCache"
+        },
+        {
+          "line": 36,
+          "text": "// transitions)."
+        },
+        {
+          "line": 48,
+          "text": "  // Called by DeclarativePerformanceObserverCoordinator:"
+        },
+        {
+          "line": 55,
+          "text": "  // blink::mojom::DeclarativePerformanceObserverHost:"
+        },
+        {
+          "line": 69,
+          "text": "  void SetStoragePartitionForTesting(  // IN-TEST"
+        },
+        {
+          "line": 97,
+          "text": "  // Enforce a maximum entry count to prevent OOM. While the 640KB memory limit"
+        },
+        {
+          "line": 98,
+          "text": "  // would normally be sufficient, memory tracking only accounts for dynamic"
+        },
+        {
+          "line": 99,
+          "text": "  // heap allocations. We need to prevent memory exhaustion from the overhead"
+        },
+        {
+          "line": 100,
+          "text": "  // of the objects themselves when spammed with empty or tiny entries."
+        },
+        {
+          "line": 101,
+          "text": "  // A typical entry takes ~256 bytes (meaning the 640KB limit accommodates"
+        },
+        {
+          "line": 102,
+          "text": "  // around 2,500 entries). We set the entry count limit to 10,000 to ensure"
+        },
+        {
+          "line": 103,
+          "text": "  // legitimate websites hit the memory limit first, while capping the maximum"
+        },
+        {
+          "line": 104,
+          "text": "  // object overhead to under 2MB."
+        },
+        {
+          "line": 128,
+          "text": "}  // namespace content"
+        },
+        {
+          "line": 130,
+          "text": "#endif  // CONTENT_BROWSER_DECLARATIVE_PERFORMANCE_OBSERVER_DECLARATIVE_PERFORMANCE_OBSERVER_H_"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/third_party/blink/renderer/core/timing/performance_observer.idl",
+      "sha256": "a6dae1b6d61d52d2e309cf893a5b99ec965448a7d5978cc134431f83b54bac21",
+      "bytes": 942,
+      "text": "// Copyright 2015 The Chromium Authors\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\n// https://w3c.github.io/performance-timeline/#dom-performanceobservercallback\ncallback PerformanceObserverCallback = void (PerformanceObserverEntryList entries, PerformanceObserver observer, optional PerformanceObserverCallbackOptions options = {});\n\n// https://w3c.github.io/performance-timeline/#the-performanceobserver-interface\n[\n    ActiveScriptWrappable,\n    Exposed=(Window,Worker)\n] interface PerformanceObserver {\n    [CallWith=ScriptState] constructor(PerformanceObserverCallback callback);\n    [RaisesException, CallWith=ScriptState] void observe(optional PerformanceObserverInit options = {});\n    void disconnect();\n    PerformanceEntryList takeRecords();\n    [SameObject, SaveSameObject, CallWith=ScriptState] static readonly attribute FrozenArray<DOMString> supportedEntryTypes;\n};\n"
+    }
+  ]
+}

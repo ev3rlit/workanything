@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "partial-native-flow-verification-with-observed-product-failures",
+  "date": "2026-10-22",
+  "sourceReport": ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/report.json",
+  "flowSummary": ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/flow-summary.json",
+  "buildProfile": "release",
+  "imageId": "sha256:f12e54a4047c85d56892a29d76a8ac24c3c483755383d5cdaabd0b3a7b1f2703",
+  "participants": {
+    "alice": { "serverAdmin": false, "projectRole": "editor", "freshPrivateProfile": true },
+    "bob": { "serverAdmin": false, "projectRole": "editor", "freshPrivateProfile": true }
+  },
+  "passed": [
+    "Actual native login, dashboard and same document open in both Rust apps",
+    "Actual Alice device service, private SQLite connection and table row display",
+    "Actual Bob device service and separate native TLS MySQL 8.4/PostgreSQL 17 connections",
+    "Bob native catalog and Korean row display in both remote engines",
+    "Bob native descending 103-row paging, exact second page IDs 3,2,1, NULL distinction, banana filter and literal underscore filter in both engines",
+    "Bob native SQL 42, cancellation, timeout, write rejection, 500-row/64KiB-cell/2MiB-result limits and SQL 43 recovery in both engines",
+    "Independent actual DB backend inspection found no active reader query immediately after native cancellation and timeout",
+    "Bob native code workspace connection, source/command review, explicit Python execution and actual stdout label display",
+    "Bob native PDF initial open, actual integrated PDF.js ready state and red first-page pixels"
+  ],
+  "observedFailures": [
+    {
+      "kind": "product-accessibility-deadlock",
+      "actor": "alice",
+      "trigger": "Second native SQLite table-control traversal after the first successful row display",
+      "evidence": [
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/alice-hang-diagnostic.png",
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/alice-native-stack-symbols.txt",
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/resource-controller-20261022T135523Z-5536e6/result.json"
+      ],
+      "finding": "AccessKit AT-SPI PlatformNode::state holds an initial tree read guard and requests a second read guard while the UI Adapter::update waits for a write guard. The actual main and worker stacks show write_contended/read_contended; Alice frame trace stopped before its size bound."
+    },
+    {
+      "kind": "product-terminal-input-loss-candidate",
+      "actor": "bob",
+      "evidence": [
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/bob-terminal-progress.png",
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/bob-terminal-copy-progress.png"
+      ],
+      "finding": "First native ANSI command printed colored output. A repeated XTest command reached the shell only in part. The frozen DevicePanel request path drops a terminal-input body while the same request key is pending. A subsequent fixed-source rapid-key regression is required."
+    },
+    {
+      "kind": "product-glx-reopen-hang",
+      "actor": "bob",
+      "trigger": "Close and reopen the previously successful native PDF content window",
+      "evidence": [
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/bob-media-review-progress.png",
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/bob-media-review-main-stack.txt",
+        ".analysis/task-runs/rust-desktop-linux-20261022T135130Z-7a301e0a65/resource-controller-20261022T141239Z-34ecda/result.json"
+      ],
+      "finding": "The child PDF still rendered red pixels, but the egui content-window chrome did not arrive. AT-SPI remained responsive. Main-thread stack waited in Mesa swrast/libGLX through glutin::last_glx_error and GlowWinitApp::run_ui_and_paint. This is separate from the Alice AccessKit deadlock."
+    }
+  ],
+  "controllerFailuresPreserved": [
+    "First PTY observation omitted base64 decoding of real terminal output",
+    "PTY rendered-copy predicate referenced a variable before assignment; independent OS clipboard read confirmed the native copy had output",
+    "An overlapping attempted code action was rejected by the exclusive native input lock; the subsequent serialized code action passed"
+  ],
+  "cleanup": {
+    "nativeFixtureExplicitlyStopped": true,
+    "ownedDebugContainerRemoved": true,
+    "tlsDbReport": ".analysis/task-runs/wa-native-gui-db-4816ddbea0dd/report.json",
+    "ownedDbContainersVolumesNetworkRemoved": true,
+    "otherUserContainersUnchanged": true
+  },
+  "scope": "Actual Linux X11 native controls and isolated fixture servers only. The fixture preparation exit is not full GUI success. New AccessKit/PTY/GLX/dock/Markdown/HTTP source changes require fresh frozen product binaries. Physical keyboard, macOS unlock, Windows, Wayland and physical sound output are not asserted."
+}

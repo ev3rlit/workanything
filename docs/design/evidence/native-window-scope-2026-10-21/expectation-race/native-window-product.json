@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T16:04:26.041Z",
+  "status": "failed",
+  "cases": [
+    {
+      "name": "start exact own four windows native host and namespace-aware Rust",
+      "status": "passed",
+      "details": {
+        "ownWindows": 4,
+        "namespaceOpaque": true,
+        "receivers": 0
+      },
+      "milliseconds": 5711
+    },
+    {
+      "name": "four real captures deleted with their canvases free all slots and preserve original OS windows",
+      "status": "passed",
+      "details": {
+        "captures": 4,
+        "actualCliJpegBytes": 3992,
+        "slotsReusedForFifth": true,
+        "receivers": 0,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 15088
+    },
+    {
+      "name": "object deletion preserves owner CLI list and close while project deletion cleans captures",
+      "status": "passed",
+      "details": {
+        "objectOwnerClosePreserved": true,
+        "projectCapturesClosed": 2,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 717
+    },
+    {
+      "name": "host transport outage does not fail document deletion and reconnect reconciles the orphan",
+      "status": "passed",
+      "details": {
+        "deleteMs": 3,
+        "statusReturned200": true,
+        "reconciledAfterReconnect": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 13822
+    },
+    {
+      "name": "server restart reuses namespace and reclaims a deletion made while the host was unreachable",
+      "status": "passed",
+      "details": {
+        "namespacePreserved": true,
+        "orphanReclaimed": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 480
+    },
+    {
+      "name": "fresh database scope cleanup cannot enumerate or close another installation private capture",
+      "status": "passed",
+      "details": {
+        "freshNamespacesDiffer": true,
+        "otherCaptureSurvived": true,
+        "inventoryHasOnlyOpaqueScopeCounts": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 953
+    },
+    {
+      "name": "scope deletion cancels an actual capture whose own receiver navigation is pending",
+      "status": "passed",
+      "details": {
+        "lateSessionPublished": false,
+        "actualPendingReceiverClosed": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 332
+    },
+    {
+      "name": "request delayed before host arrival is cleaned after deleted-canvas revalidation",
+      "status": "failed",
+      "error": "{\"code\":\"NATIVE_SCOPE_GONE\",\"message\":\"native window host가 작업을 거부했습니다. 운영자 진단을 확인하세요\",\"ok\":false,\"type\":\"error\"}\n\n400 !== 404\n"
+    }
+  ],
+  "scope": "Actual current Rust/CLI and native capture receivers for four explicitly approved own X11 windows. Real HTTP document deletion, transport interruption, restart and delayed receiver navigation.",
+  "limits": [
+    "Dedicated own Xvfb display and fixture only; no external-user windows or profiles.",
+    "No product GUI/keyboard behavior or one-hour stability claim.",
+    "Electron public webRequest delays only the new own capture receiver navigation in the pending-open fault case; media APIs and product methods are not replaced.",
+    "Fresh databases have separate installation namespaces. Simultaneous backup clones sharing a private host token remain the same logical installation."
+  ],
+  "installationNamespaceSha256": "567f9d25495035ab9fd58fa5db4f248d74e7b679eafc94bf752ba0b2153314a8",
+  "error": "AssertionError [ERR_ASSERTION]: {\"code\":\"NATIVE_SCOPE_GONE\",\"message\":\"native window host가 작업을 거부했습니다. 운영자 진단을 확인하세요\",\"ok\":false,\"type\":\"error\"}\n\n400 !== 404\n\n    at request (file:///app/scripts/native-window/scope-lifecycle.mjs:24:362)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)",
+  "cleanup": {
+    "ownedTestProcessesStopped": true,
+    "explicitTestExit": true,
+    "productNormalQuitNotClaimed": true
+  },
+  "finishedAt": "2026-10-21T16:05:03.639Z"
+}

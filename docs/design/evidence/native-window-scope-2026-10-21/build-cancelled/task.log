@@ -1,0 +1,10 @@
+task: [verify:native-window:scope] node scripts/native-window/run.mjs
+Build frozen current Linux server/CLI
+ERROR: failed to build: failed to solve: Canceled: context canceled
+ERROR: failed to build: failed to solve: Canceled: context canceled
+
+
+130 !== 0
+
+Evidence: .analysis/product-runs/2026-10-21T15-51-00-813Z-native-window-cef6d9b5/native-window.json
+task: Failed to run task "verify:native-window:scope": exit status 1

@@ -1,0 +1,30 @@
+{
+  "count": 8,
+  "date": "2026-10-22",
+  "elapsedMs": 9551,
+  "kind": "native-json-review-real-server",
+  "limitations": [
+    "Headless native APIs and common commands; no OS egui pointer/IME input claimed",
+    "JSON Schema UI remains separately verified by data_panel"
+  ],
+  "passed": [
+    "two non-admin Rust WS participants",
+    "RFC6901escapedpath selected apply with source/targetSHA and baseline revision",
+    "observed unrelated peer JSON fields preserved",
+    "actual server CAS ACK and private undo preserves peer change",
+    "fixed json-change comment author,sourceSHA,revision,path shared to other participant",
+    "unobserved peer change rejects serverCAS without optimistic replacement",
+    "forged comment author rejected by server policy",
+    "viewer cannot apply reviewed changes"
+  ],
+  "serverBinarySha256": "9dddb6a0fdd0a3c6b7bcb6461c41decde22874db6bdcf7d3f6af686416a06396",
+  "sourceSha256": {
+    "Cargo.lock": "1f2aaebf916810695ab3bb725735e86b56817a9da176f92549550b09334a686d",
+    "apps/rust-desktop/src/json_panel.rs": "6d98c857bc0f024941257edda603d9bc0ce31fee0d09f9f4a050c9351d67757c",
+    "crates/wa-canvas/src/json_review.rs": "ede0498fc2c5d5dd6d6b1b2f2f16742c1a09167b1dbed6f508186b3b2daf37e5",
+    "crates/wa-client/src/session.rs": "ae290b2069024c2153570f857eac131efba2fd76b88865a2c9b2aa857b5c4c30",
+    "crates/wa-server/src/review.rs": "547f521d6d4238ea2b6e9c8b3b3ce5b8c8a9d0da6b012cc993ab41fe1d5d075b",
+    "crates/wa-server/src/socket.rs": "1ca93a886da159bb973f2f9d7510518df2b11370e30b75c079b9aa46f757c75b"
+  },
+  "testBinarySha256": "69361c17a023d0949f80291be1a4044caae9a15338e3958b7c1136912eef4f94"
+}

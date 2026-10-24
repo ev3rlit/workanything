@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "command": "task verify:rust-db",
+  "exitCode": 0,
+  "elapsedSeconds": 50.992,
+  "engines": {
+    "mysql": "sha256:0f51e63e537a1f176423fa03ef559aabe6fa4372a53160a44bc7e75da7d15364",
+    "postgres": "sha256:a63c1ea3f6a3a5a1621f97d2aba3b30faecfab4224c1b0000cc85ced57bb1939"
+  },
+  "sourceSha256": {
+    "crates/wa-db/Cargo.toml": "536019010ae5b7acb9c3d4686f4fb9f3a97a7e2a55d57b3c52bf91e9fbafb793",
+    "crates/wa-db/README.md": "2f3e6f7c714cb92254c85048d72187469b3069017e8933de863d8eac71cd3681",
+    "crates/wa-db/src/config.rs": "cee6bb1e19a913822cf82e3ae07b5528e5587f2143482caad0c3b23720ea5961",
+    "crates/wa-db/src/lib.rs": "d8cc6f85dcd5a9c0fe376174db9ae88a13f684073063cb8f929457e92a06c69c",
+    "crates/wa-db/src/remote.rs": "ac6d2b0f04beadd240f76d899d5ff2ba9fa1b60f90063982f0774c0073ca4cde",
+    "crates/wa-db/src/sql.rs": "a323d4f8c81306c78176ee7fe5fa8b04394430d6aa210c2df148add119ff1fae",
+    "crates/wa-db/src/sqlite.rs": "8f464a2d148206ff094e991ff45b86ebc889378ec2471194d47ac8516f29cf93",
+    "crates/wa-db/tests/remote.rs": "e353821d4bc3ff7a009f86ddd82eee1662cd456f1b2cef915179993c74b5ae4b",
+    "crates/wa-db/tests/sqlite.rs": "3ce79f8947dcb6f09789a7c0eed0923b879d5f229ffaa5e525d629f3ef4dd23d"
+  },
+  "sourceUnchangedDuringTest": true,
+  "environment": "isolated Docker containers on this Mac; random loopback ports; self-signed test CA; minimal SELECT accounts",
+  "scope": "Rust driver API verification; native egui app interaction and multi-user collaboration are separate",
+  "secrets": "DSNs/passwords excluded; credentials never persisted by DbClient"
+}

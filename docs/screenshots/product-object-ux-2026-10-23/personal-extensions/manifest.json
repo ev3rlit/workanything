@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "run": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de",
+  "webBuildSha256": "6d581b1c0c0f1490345bcd9a26d30c8e74e7044ac658017be51529cb477586e8",
+  "runtime": {
+    "chromiumVersion": "156.0.8078.4",
+    "nodeVersion": "v22.16.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "electron": {
+      "electron": "44.9.2",
+      "chrome": "152.0.7977.167",
+      "node": "24.22.0"
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 968,
+      "devicePixelRatio": 2,
+      "visualViewportScale": 1,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) WorkAnything/0.1.0 Chrome/152.0.7977.167 Electron/44.9.2 Safari/537.36"
+    },
+    "versionProbeSeparateFromFeatureRun": true
+  },
+  "browserViewport": {
+    "width": 1440,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "canvasZoom": "100%",
+  "files": [
+    {
+      "file": "browser-installed-renderer.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-installed-renderer.png",
+      "sha256": "8aefe1aca5d44622faf188f911719692f00facc262be08ea7d93f3e1e99e38b4",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-offline-reopened.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-offline-reopened.png",
+      "sha256": "024e7224e9db8ee19e6aeafb1a3954a965a7b62c888845b9d1efdc4a2503c7cb",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-disabled-preserved.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-disabled-preserved.png",
+      "sha256": "af526eafe9c11b6ede4ab43d6aa3a0bf535dffb54f73fb600d59246af92fa465",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-migration-preview.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-migration-preview.png",
+      "sha256": "802492cce038d1cb6bf336c538aec31bdc19cadb9de562d539a55f35754243e4",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-invalid-patch-rejected.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-invalid-patch-rejected.png",
+      "sha256": "702f59ae7f3adb4600365acf1e10031610e3fb6484f0547005fcad3147dd80b2",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-renderer-error.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-renderer-error.png",
+      "sha256": "22fc2a3ac6e39a91aadea3dfc8b27bff600ebbc3723f1ef63bded0db4a72e8fb",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-renderer-recovered.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-renderer-recovered.png",
+      "sha256": "44374be4536719a0b1d48ab74923da01880b97d6937aff108bc04136f0300d23",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-bundle-no-auto-install.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-bundle-no-auto-install.png",
+      "sha256": "d6b7fc11c9596c07725050a706106a9c957aaab7cfa85bc3aae29645d41cfd22",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "browser-portable-reinstalled.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/browser/browser-portable-reinstalled.png",
+      "sha256": "ea51929e1914ffb876600e64599adbf4cc2cb73ed9985d6d0b607bf4b8fc4faa",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "electron-installed-renderer.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-installed-renderer.png",
+      "sha256": "31b5a332e048096a5be124973b8ec455a6139fffe6221874957ca5d7c72bec8e",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-offline-reopened.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-offline-reopened.png",
+      "sha256": "3bae0281dcfb23d0ae3295887c5cb1de11902f86e66c1e2d4445e9f8a8383947",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-disabled-preserved.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-disabled-preserved.png",
+      "sha256": "33ff17f61e0bfca87ba893a69168e14273441efa08f35724731ebd318ef089c0",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-migration-preview.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-migration-preview.png",
+      "sha256": "cab7bcd152b0e8f58ce547c9bfbe23cf7bd58d77f6043005c3793147f930cd01",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-invalid-patch-rejected.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-invalid-patch-rejected.png",
+      "sha256": "18a6d13e6602ccf64639666807435422ca73bd7f1e0da67be311d978b9993c6e",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-renderer-error.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-renderer-error.png",
+      "sha256": "1d2db11a50f5a44e2ab9d012512ee54e752fe1e399e8601ff7a9cca38bdbb57c",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-renderer-recovered.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-renderer-recovered.png",
+      "sha256": "bcfbd532b0e31b222d72145cf4ddadac99f60084d3740e6d0638815635014391",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-bundle-no-auto-install.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-bundle-no-auto-install.png",
+      "sha256": "9a22f4a7ad20acf6bcb80ef98c33b6f5cec9f82f3e77b02af818cde04aaf49d7",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "electron-portable-reinstalled.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/electron/electron-portable-reinstalled.png",
+      "sha256": "6c9b6c1dcf96b55ac9accd249271f176e67b9d403acf2930d8458fd3e10f8cb7",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "before-native-command-rejected.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-12-12-047Z-bc674aa4/electron/electron-failure.png",
+      "sha256": "d39ea2dcb7d63bb9944855d010ca6144d58b818a57c07426f5dd55a317aa66e4",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "before-native-renderer-version-mismatch.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T19-20-53-590Z-8e5d1bbf/electron/electron-failure.png",
+      "sha256": "730dc6e59b6638af9fbdc5c2f77b90e10d16ecb923e3ec60a3a398da47b6174a",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/browser-installed-renderer.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-installed-renderer.png",
+      "sha256": "8aefe1aca5d44622faf188f911719692f00facc262be08ea7d93f3e1e99e38b4",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-offline-reopened.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-offline-reopened.png",
+      "sha256": "1505d151d90ce473b7be5e3091a4b42cc7c4b4e622c50b10228e1f0f51541737",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-disabled-preserved.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-disabled-preserved.png",
+      "sha256": "52ad4a6cc3153d4607b3afd4c4d6430a019e5e12d176dc93794a1e1bf6b1ac3f",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-migration-preview.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-migration-preview.png",
+      "sha256": "be52c86c14dd6ec72b63cf6a90f62392940c4d86a1fbf6f59dfe47f66e4cf123",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-invalid-patch-rejected.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-invalid-patch-rejected.png",
+      "sha256": "e7c8dbe77f66a69d49ef54f6df63d10e73b6a5fe7a7685513b43f4bd02dd4af2",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-renderer-error.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-renderer-error.png",
+      "sha256": "d27cf1022cb52e948ff011e8cb6f98d4e019da76ae2b2f58c5a44d48922850f7",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-renderer-recovered.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-renderer-recovered.png",
+      "sha256": "f5d97b2ea701ebe1fcc83201c0e2e4df881a219e9874796c9f5c42c6ee14d88b",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-bundle-no-auto-install.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-bundle-no-auto-install.png",
+      "sha256": "d6b7fc11c9596c07725050a706106a9c957aaab7cfa85bc3aae29645d41cfd22",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-portable-reinstalled.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-portable-reinstalled.png",
+      "sha256": "ea51929e1914ffb876600e64599adbf4cc2cb73ed9985d6d0b607bf4b8fc4faa",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-legacy-invalid-undo-reopened.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-legacy-invalid-undo-reopened.png",
+      "sha256": "1e8d7f16d8806849e14c9bedfddb2426ce2959dda691d4937452d3b39704f203",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/browser-new-invalid-import-rejected.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/browser/browser-new-invalid-import-rejected.png",
+      "sha256": "43978c60f8d1261072428b3cc9b3129af740005acb44d423e1f95795d05db0e8",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "verified22-6d/electron-installed-renderer.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-installed-renderer.png",
+      "sha256": "31b5a332e048096a5be124973b8ec455a6139fffe6221874957ca5d7c72bec8e",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-offline-reopened.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-offline-reopened.png",
+      "sha256": "3bae0281dcfb23d0ae3295887c5cb1de11902f86e66c1e2d4445e9f8a8383947",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-disabled-preserved.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-disabled-preserved.png",
+      "sha256": "d50bf298bf38dcced7bd8fb2abafe44f065998fef1cdfa1a3363e83efae0316f",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-migration-preview.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-migration-preview.png",
+      "sha256": "db177497991680e58c8e0bd53c227873f55dafdef995f1290b4c54f83fc3f263",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-invalid-patch-rejected.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-invalid-patch-rejected.png",
+      "sha256": "e410ed165f93cf1d6b9d900d830b55555b94837865ddac94209551fe7e853a82",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-renderer-error.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-renderer-error.png",
+      "sha256": "e718778ea2d44b10cd388fb92545c7cb144a22664bf2ad6c41e86c8ff3f59dbf",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-renderer-recovered.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-renderer-recovered.png",
+      "sha256": "a9c7bce8f7597d1d720c172bbe6ef923ed9de8f65e2390c4c3ef05b9eb5fb9da",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-bundle-no-auto-install.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-bundle-no-auto-install.png",
+      "sha256": "9a22f4a7ad20acf6bcb80ef98c33b6f5cec9f82f3e77b02af818cde04aaf49d7",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-portable-reinstalled.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-portable-reinstalled.png",
+      "sha256": "6c9b6c1dcf96b55ac9accd249271f176e67b9d403acf2930d8458fd3e10f8cb7",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-legacy-invalid-undo-reopened.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-legacy-invalid-undo-reopened.png",
+      "sha256": "b2dc6a9b1e0191d986bb6b823c3f4adea40abe6a6a3f2009afb26107b771d4dc",
+      "width": 2880,
+      "height": 1936
+    },
+    {
+      "file": "verified22-6d/electron-new-invalid-import-rejected.png",
+      "source": ".analysis/personal-extensions/runs/2026-10-22T20-05-05-559Z-0f11c1de/electron/electron-new-invalid-import-rejected.png",
+      "sha256": "a68666a1b959ac843c02a9b6ce32c5f5b3b9692dddad4e09ab7480ddc0f40c84",
+      "width": 2880,
+      "height": 1936
+    }
+  ],
+  "limits": [
+    "완료된 production 웹·서버·CLI를 자체 디렉터리에 동결한다.",
+    "브라우저 IDB와 실제 Electron 개인 owner/CLI 결과를 구분하며 기존 사용자 프로필은 사용하지 않는다."
+  ],
+  "previousRun": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9"
+}

@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-21",
+  "result": "passed",
+  "scope": "Actual Rust server and CLI processes, two independent production Chromium apps, stored SQLite/CRDT corruption and original-byte preservation; no repair/reset",
+  "actualRun": ".analysis/product-runs/2026-10-21T09-19-47-030Z-storage-integrity-0aa74dfb/storage-integrity.json",
+  "command": "task verify:integrity",
+  "tests": 7,
+  "durationSeconds": 7.32,
+  "startedAt": "2026-10-21T09:19:47.031Z",
+  "finishedAt": "2026-10-21T09:19:54.351Z",
+  "artifacts": {
+    "serverSha256": "c120e24e2a49bbc59fd6375c2e4ca9bbc81ccaf3c64bf23f91d29716496b88d3",
+    "cliSha256": "a6ca7e03973ce2c95d8ab4a7bc48cf6208dce80043f7b601518b485dbe2a82de",
+    "webBuildSha256": "36653a75d07f30c479bfdfcb3cb4f228f65b833e8b6fc6301a5106f38bcb50b6",
+    "webBuiltAt": "2026-10-21T09:10:07.722Z",
+    "runnerSha256": "869d6afea1bb3ef0b192c2e7abb97637fff1e8021c7f477fc695b33587fa6efc",
+    "frozen": true
+  },
+  "cases": [
+    {
+      "name": "actual CLI plus two apps distinguish server commit, local device and peer display",
+      "status": "passed",
+      "milliseconds": 1863,
+      "detail": {
+        "actualCLI": true,
+        "actualApps": 2,
+        "guiAckSameStorageContract": true,
+        "offlinePeerInitiallyUnchanged": true,
+        "receiptDoesNotInventDeviceOrPeer": true,
+        "idempotentOldRevisionStable": true,
+        "privateExportFile": "0600"
+      }
+    },
+    {
+      "name": "valid backup and read-only diagnosis retain the original committed database",
+      "status": "passed",
+      "milliseconds": 168,
+      "detail": {
+        "healthyDocuments": 2,
+        "sqliteAndCRDTChecked": true,
+        "sourceHashUnchanged": true
+      }
+    },
+    {
+      "name": "unrecoverable stored CRDT is diagnosed; backup and new-target restore refuse without modifying bytes",
+      "status": "passed",
+      "milliseconds": 424,
+      "detail": {
+        "code": "DOCUMENT_CORRUPT",
+        "readonlyDiagnose": true,
+        "backupOutputAbsent": true,
+        "newRestoreOutputAbsent": true,
+        "existingTargetPreserved": true,
+        "badArchivePreserved": true,
+        "zeroByteCRDTNotReset": true
+      }
+    },
+    {
+      "name": "actual server API WS and CLI expose stored corruption without resetting it; healthy canvas still edits",
+      "status": "passed",
+      "milliseconds": 252,
+      "detail": {
+        "apiHTTP500": true,
+        "actualCLIError": true,
+        "actualWebSocketError": true,
+        "badBlobAndRevisionAndReceiptsUnchanged": true,
+        "healthyCanvasEditable": true
+      }
+    },
+    {
+      "name": "history and published snapshot damage are also rejected while current document bytes survive",
+      "status": "passed",
+      "milliseconds": 325,
+      "detail": {
+        "historyChecked": true,
+        "snapshotGenerationsChecked": true,
+        "currentStatePreserved": true
+      }
+    },
+    {
+      "name": "actual truncated and non-SQLite processes fail before initializing or overwriting original files",
+      "status": "passed",
+      "milliseconds": 108,
+      "detail": {
+        "zeroByteNotReset": true,
+        "invalidSQLiteNotReset": true,
+        "diagnoseAndStartupAndBackupAndRestoreRefused": true
+      }
+    },
+    {
+      "name": "validated archive restores in a new directory; original corrupt bytes stay intact and two apps reopen good data",
+      "status": "passed",
+      "milliseconds": 1062,
+      "detail": {
+        "twoActualAppsReopened": true,
+        "originalHealthyAndDamagedCopySeparate": true,
+        "verifiedArchiveRecoveredOriginalContent": true,
+        "noResetOfCorruptSource": true
+      }
+    }
+  ],
+  "receiptContract": {
+    "sameContract": "HTTP command response and GUI WebSocket ACK use the committed Store result",
+    "server": "Committed SQLite transaction and saved revision; synchronous FULL policy",
+    "device": "not-observed for mutation; only actual CLI output reports file-written",
+    "peerDisplay": "not-observed, waited=false even after other participants later display the change",
+    "replay": "Same key/payload preserves original revision and storage receipt after later edits and reconnect",
+    "actualProof": ".analysis/product-runs/2026-10-21T09-19-47-030Z-storage-integrity-0aa74dfb/commit-receipts.json"
+  },
+  "diagnosisBoundary": {
+    "owner": "Stopped server, same exclusive data-dir lock; running owner refuses maintenance",
+    "source": "Private copy of authoritative DB and WAL, source DB/WAL/SHM not changed",
+    "physical": "SQLite quick_check at open; integrity_check during explicit diagnosis/backup/restore",
+    "documents": "Yrs/core validation of current canvases, retained history and published snapshot generations; not a new CRDT implementation",
+    "report": "Record IDs, bytes and SHA-256; no document body or credentials; at most100 issue details",
+    "repairAttempted": false
+  },
+  "regressionsFixed": [
+    "Existing CLI JSON output used default0644 permissions; now existing private atomic save helper writes0600",
+    "Tracing ERROR output polluted diagnose stdout before JSON; server logging now uses stderr",
+    "Stored zero-byte CRDT was distinguishable from valid encoded empty canvas only after explicit persisted-state guard"
+  ],
+  "unitRegression": {
+    "integrityTests": 5,
+    "operationsTests": 8,
+    "command": "CARGO_NET_OFFLINE=true task test:rust -- -p wa-server integrity; operations module separately",
+    "lint": "CARGO_NET_OFFLINE=true task lint passed (Rust clippy and web TypeScript)"
+  },
+  "screenshots": "docs/screenshots/product-storage-integrity-2026-10-21/manifest.json",
+  "retainedFailures": [
+    ".analysis/product-runs/2026-10-21T09-11-53-879Z-storage-integrity-8bb3fb91",
+    ".analysis/product-runs/2026-10-21T09-16-16-738Z-storage-integrity-597e8ec3",
+    ".analysis/product-runs/diagnose-stdout-probe-1792574279728"
+  ],
+  "cleanup": {
+    "remaining": [],
+    "privateFixtureRemoved": true
+  },
+  "notClaimed": [
+    "Temporary synthetic databases and independent Chromium accounts on one macOS host",
+    "Corrupt fixtures are intentionally removed only by final test cleanup after source-byte preservation assertions",
+    "Commit receipts do not observe browser device durability or peer rendering; UI observations are separate",
+    "No power-loss or hardware-storage guarantee; commit metadata records server transaction completion",
+    "No automatic reconstruction of damaged content or claim covering every possible SQLite/CRDT corruption",
+    "No live diagnosis alongside external writers bypassing the data-dir lock",
+    "Future-schema refusal and migration rollback are separate operations evidence"
+  ]
+}

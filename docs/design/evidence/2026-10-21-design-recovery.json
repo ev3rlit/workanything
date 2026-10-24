@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T08:45:34.273Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+    "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+    "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+    "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+    "apps/web/src/designValidation.ts": "aff121a50dc1d32a99c249f0b18c99a4ea99beb49606d2d0abca4a91f1d502f7",
+    "apps/web/src/design.ts": "fe21d1ea32f85aa6b40282339babd862495d30072ac8747aa3b9fa1c2e4edee9",
+    "apps/web/src/DesignContent.tsx": "f2eb1bdda254bf6e77c880bd0ec97e44afc97a84f4a534cfb5d3816edb80e22b",
+    "apps/web/src/DesignPanel.tsx": "50113c9dc23e2f8a0bf609bdc6dfe981eebb9cf62090e88e597245c5893d5805",
+    "apps/web/src/Inspector.tsx": "4e6cf89d5d0b0626b7d3c325d273580f37bedb6da269c419b50e1b3c15454836",
+    "apps/web/src/paint.ts": "fb8232d25f3e6200844a37534c2babe031356316e23ff598b842b256376592b3",
+    "apps/web/src/materials.ts": "9efedffa4f08f95f47172c30a58d5f83c76b18799d8d02aeda561d10e700f354",
+    "apps/web/src/effectSnapshot.ts": "797aababc7e85f7465816d5b64e8977915b6e45834f45d25e6d95a64aefbbb91",
+    "apps/web/src/importExport.ts": "fe3629b7232a31e7de858a45c930545dcfb742ddbd575a9bede0ad41137f5d7a",
+    "apps/web/src/figjamDrawing.ts": "3f795affe9684b7b9f9dfdd54ce4d6b4c57e9607b82d0f84cc41a5995ddd5982",
+    "apps/web/tests/design-recovery.e2e.ts": "deeb4c1ff0e3d768344683f0f7acb0c92c91ccb75683827fc5b47f728136f958",
+    "apps/web/src/App.tsx": "e0a0b0a3ad0bcf76fa782b226795c2c3871996728af2e431cd4c6cb9ab1d15cc"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "87d085326fec0ef772fbdac07301d19b1db9c26efd16bb98ea39f81fd6c54e30",
+    "webBuildSha256": "3c88f09ea3b0df2cdbfb9379beef6df6f2607a57e39bc8c75194056b73cfde00",
+    "webBuiltAt": "2026-10-21T08:41:45.237Z",
+    "cliSha256": "3ddbf43d62f776f6d4f110c55d6b81acc2d9862f956138bec2ac9ea769ae4592"
+  },
+  "filter": null,
+  "cases": {
+    "startTime": "2026-10-21T08:45:39.277Z",
+    "duration": 6519.1990000000005,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T08:45:45.840Z",
+  "changedSources": [],
+  "sourceRun": ".analysis/product-runs/2026-10-21T08-45-34-266Z-recovery-fd802abe",
+  "verification": [
+    "실제 CLI apply가 fills.bad:null을 저장한 뒤 두 앱의 기본 표시·경고·원문 보존",
+    "Inspector 초안은 다른 오브젝트 변경에도 유지, 같은 데이터의 원격 변경 시 적용 차단·명시적 최신값 불러오기",
+    "복구·개인 undo/redo 후 상대 위치 변경·미래 필드·본문 보존"
+  ],
+  "visualFollowup": {
+    "sourceRun": ".analysis/product-runs/2026-10-21T09-11-08-329Z-render-00b50831",
+    "suiteStatus": "failed",
+    "suiteFailure": "native 모델 비교의 CSS 색 표기 기대값; recovery와 별도 case",
+    "caseStatus": "passed",
+    "durationMs": 3848,
+    "assertions": [
+      "양쪽 앱의 경고가 Inspector 내부 bbox에 놓임",
+      "같은 실제 CLI·초안 충돌·복구·개인 undo 경로 재통과"
+    ],
+    "webBuildSha256": "36653a75d07f30c479bfdfcb3cb4f228f65b833e8b6fc6301a5106f38bcb50b6",
+    "changedSources": []
+  }
+}

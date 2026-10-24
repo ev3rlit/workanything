@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-renderer-initial.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-02-28-570Z-native-window-soak-d3b960bd/native-soak.json",
+      "bytes": 29936,
+      "sha256": "794a0935a106de04c2d5d9c432afa3b92fd05f4e39a01f7eb026eb0aef896fbc"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-renderer-initial-observation.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-02-28-570Z-native-window-soak-d3b960bd/failure-observation.json",
+      "bytes": 3398,
+      "sha256": "d272d3a25ede089d9a7b787accd32a909c2a97841ab530d83a2106bcc0f3607e"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-renderer-initial-samples.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-02-28-570Z-native-window-soak-d3b960bd/samples.ndjson",
+      "bytes": 13032,
+      "sha256": "1b3997fdef36e43ad66face32f80cc08ed441e0aa8bf200bf46d26dcca0edec7"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-renderer-initial-rounds.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-02-28-570Z-native-window-soak-d3b960bd/rounds.ndjson",
+      "bytes": 1980,
+      "sha256": "f13ad8d33246b5a3429f0e15ba24af533c5907e0a1225cad3f2cac65043b91cd"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-renderer-initial-state.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-02-28-570Z-native-window-soak-d3b960bd/terminal-state.json",
+      "bytes": 224,
+      "sha256": "a31309b0d35872dc815fa9ea3d52ae9eb0ccb54c94d319c08c5c22340fc65fe2"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-renderer-initial-progress.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-02-28-570Z-native-window-soak-d3b960bd/progress.json",
+      "bytes": 707,
+      "sha256": "d9c4c137b4cc6af8b821b02218f5756b2194263442f402af994cc7fa09267c0b"
+    }
+  ],
+  "secretShapeMatches": 0,
+  "scope": "Exact copies of the current-image181.447second failed run and before-cleanup diagnostics. Target renderer crashed; no one-hour pass, OOM attribution or restart claim."
+}

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "name": "참조링크/이미지·entity·구분선은두사용자출력과서버원문을보존",
+      "status": "passed",
+      "detail": {
+        "canonicalExactSha256": "ff0b372f8596978a29927632c4d8ea12c56a60f7e3acd32974d683d5fa2dff0e",
+        "actualImageDecode": true
+      }
+    },
+    {
+      "name": "실제 두 사용자 동시 입력·정규원문/표시수렴",
+      "status": "passed"
+    },
+    {
+      "name": "작성자 undo는상대변경보존",
+      "status": "passed"
+    },
+    {
+      "name": "참여자재접속복구",
+      "status": "passed"
+    },
+    {
+      "name": "viewer현재권한본문/checkbox차단",
+      "status": "passed"
+    }
+  ],
+  "screenshots": [
+    "collaboration-0.png",
+    "collaboration-1.png"
+  ],
+  "errors": [],
+  "scope": "별도서버의두인증브라우저 실제CM/Yjs입력; OS IME미실행"
+}

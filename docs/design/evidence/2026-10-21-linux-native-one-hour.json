@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "Actual3600seconds, one own selected X11 source/host session and two product GUIs; no Windows/macOS/Wayland or multi-stream/physical-keyboard claim.",
+  "sourceImage": "sha256:5bd8af69a7e861af7c3e3e01011fec74a032bc0fd0b9313ba2de9afd81a31dab",
+  "sourceProof": "2026-10-21-linux-native-product-canonical.json",
+  "sourceProofSha256": "bac4e96b8f8b0ad9b2e6d722bb70f93e6b50c33405b40258d658d76aa3e5cf22",
+  "harnessHashes": {
+    "scripts/native-window/soak.mjs": "4c148eb49caf3010c633cbf70746810f32192980fd9b9c9eaf96c9911f890aa5",
+    "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+    "scripts/native-window/soak-run.mjs": "9f26def20a7d8df584c5ecf5c8bac2ebbf694250a393ad2e1723c49bfde6f1e0",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "startedAt": "2026-10-21T15:13:38.082Z",
+  "completedAt": "2026-10-21T16:13:38.167Z",
+  "actualContinuousSeconds": 3600.055657561,
+  "rounds": 60,
+  "samples": 240,
+  "events": [
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:23:38.105Z",
+      "elapsedSeconds": 600.0190565660001,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1059.356958999997
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T15:28:38.138Z",
+      "elapsedSeconds": 900.0505385790001,
+      "result": {
+        "client": "peer",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 594.171250000014
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:33:38.182Z",
+      "elapsedSeconds": 1200.09275359,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1207.7672089999542
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:43:38.157Z",
+      "elapsedSeconds": 1800.057667533,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1110.0956669999287
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T15:43:39.269Z",
+      "elapsedSeconds": 1801.169207075,
+      "result": {
+        "client": "owner",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 601.6507090001833
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:53:38.241Z",
+      "elapsedSeconds": 2400.139246638,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 2567.9066679999232
+    },
+    {
+      "type": "peer-network-offline-reconnect",
+      "at": "2026-10-21T15:58:38.167Z",
+      "elapsedSeconds": 2700.0837280250003,
+      "result": {
+        "actualOfflineMs": 9657.35296300007,
+        "hostRestarted": false
+      },
+      "durationMs": 9736.233671000227
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T16:03:38.238Z",
+      "elapsedSeconds": 3000.13282937,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 2522.019667999819
+    }
+  ],
+  "trafficDuring": {
+    "owner": {
+      "frames": 6456,
+      "bytes": 100666546,
+      "jpegChanges": 3602
+    },
+    "peer": {
+      "frames": 6436,
+      "bytes": 100363143,
+      "jpegChanges": 3593
+    }
+  },
+  "decodedTotals": {
+    "owner": 6491,
+    "peer": 6437
+  },
+  "memoryFirst": {
+    "processRssBytes": 3106512896,
+    "processCount": 43,
+    "threadCount": 359,
+    "cgroup": {
+      "memory.current": "930836480\n",
+      "memory.peak": "961335296\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "359\n",
+      "pids.max": "384\n",
+      "pids.peak": "369\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 232504,
+        "bavail": 232504,
+        "files": 2044506,
+        "ffree": 2044370,
+        "totalBytes": 1073741824,
+        "usedBytes": 121405440,
+        "availableBytes": 952336384,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255993,
+        "bavail": 255993,
+        "files": 2044506,
+        "ffree": 2043881,
+        "totalBytes": 1073741824,
+        "usedBytes": 25194496,
+        "availableBytes": 1048547328,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryLast": {
+    "processRssBytes": 4033089536,
+    "processCount": 43,
+    "threadCount": 362,
+    "cgroup": {
+      "memory.current": "1862770688\n",
+      "memory.peak": "1897242624\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "362\n",
+      "pids.max": "384\n",
+      "pids.peak": "369\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 124878,
+        "bavail": 124878,
+        "files": 2044506,
+        "ffree": 2044264,
+        "totalBytes": 1073741824,
+        "usedBytes": 562241536,
+        "availableBytes": 511500288,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255624,
+        "bavail": 255624,
+        "files": 2044506,
+        "ffree": 2043825,
+        "totalBytes": 1073741824,
+        "usedBytes": 26705920,
+        "availableBytes": 1047035904,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "cgroupCurrentGrowthBytes": 931934208,
+  "cgroupPeakBytes": 1897242624,
+  "sharedMemoryPeakBytes": 569581568,
+  "pidPeak": 369,
+  "focusObservation": {
+    "count": 62,
+    "queries": 62,
+    "allSingleQuery": true,
+    "meaning": "Existing400ms observer policy reused; the missing-property branch did not occur in this one-hour run. Earlier unit/fault/failed-run evidence remains separate."
+  },
+  "inputStartToBothGuiObservedMs": {
+    "median": 963.1472299999878,
+    "p95NearestRank": 1523.2863339995965,
+    "max": 3299.8911260003224,
+    "meaning": "CLI text call start through OS focus verification and actual two-canvas pixel observation; includes CLI/RPC overhead and polling, not physical display latency."
+  },
+  "finalSnapshot": {
+    "snapshotBytes": 24999,
+    "sha256": "0275a5c9fa6b2ebf274188fd3e65a263aa6798c2a0cc7bd19501830220800e7d",
+    "width": 720,
+    "height": 480,
+    "bothGuiFallbackDecoded": true,
+    "restartRegistrations": 0,
+    "restartSessions": 0,
+    "oldSession404": true
+  },
+  "raw": "native-one-hour-2026-10-21/native-soak.json",
+  "manifest": "native-one-hour-2026-10-21/manifest.json",
+  "limits": [
+    "Own test fixture and dedicated X11 display only. XTest is OS-generated input, not physical hardware.",
+    "No Windows/macOS/Wayland/PipeWire or arbitrary external-user window support claim.",
+    "Global X11 input focus can race other local apps; use a dedicated trusted X11 session.",
+    "Earlier A/B/C runs used img-load observation with an extra canvas copy/readback per frame; this D observer also changes that measurement overhead. A memory difference is not attributable to the product UI change alone.",
+    "The immutable image includes canonical desktop main99820118; remote-mode streaming and explicit test app.exit cleanup do not verify normal desktop quit or the separate macOS package.",
+    "A separate namespace/document-deletion cleanup fix was implemented after this image. This one-hour run covers the frozen active-stream snapshot, not that later cleanup path.",
+    "Cgroup current memory grew during the hour. This establishes the recorded single-stream hour within fixed limits, not zero memory growth or stability beyond one hour."
+  ]
+}

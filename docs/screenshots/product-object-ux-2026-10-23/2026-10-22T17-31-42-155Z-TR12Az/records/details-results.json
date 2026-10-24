@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "stage": "variable/theme/font boundary UI",
+  "results": [
+    {
+      "todo": "OBJ-19",
+      "checks": [
+        "실제 anchor 드래그",
+        "Bezier outX 입력",
+        "닫힘 전환",
+        "점 추가"
+      ],
+      "screenshots": [
+        "details-bezier-edited.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V02",
+      "checks": [
+        "다각형 점 추가·삭제",
+        "열린 경로 전환"
+      ],
+      "screenshots": [
+        "details-polygon.png"
+      ]
+    },
+    {
+      "todo": "OBJ-34",
+      "checks": [
+        "하위 라벨 override",
+        "원본 불변",
+        "override 해제"
+      ],
+      "screenshots": [
+        "details-instance-override.png"
+      ]
+    },
+    {
+      "todo": "OBJ-35",
+      "checks": [
+        "인스턴스 슬롯 삽입",
+        "슬롯 콘텐츠 표시"
+      ],
+      "screenshots": [
+        "details-slot-content.png"
+      ]
+    },
+    {
+      "todo": "OBJ-34",
+      "checks": [
+        "실제 detach→독립 frame",
+        "문구·슬롯 내용 보존"
+      ],
+      "screenshots": [
+        "details-instance-detach.png"
+      ]
+    },
+    {
+      "todo": "OBJ-32",
+      "checks": [
+        "대상 실제 위치 이동→기하 갱신",
+        "레이블 실제 입력",
+        "대상 삭제 후 연결선 원문 보존"
+      ],
+      "screenshots": [
+        "details-connector-missing-target.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V01",
+      "checks": [
+        "실제 pointer 13점 pen 획",
+        "획 한 번 undo"
+      ],
+      "screenshots": [
+        "details-freehand-undo.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M01",
+      "checks": [
+        "실제 두 변수 별칭 순환·오류",
+        "순환 해제",
+        "참조 변수 삭제→누락 오류",
+        "직접 값으로 복구"
+      ],
+      "screenshots": [
+        "details-variable-cycle.png",
+        "details-variable-missing.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M02",
+      "checks": [
+        "빈 축 입력에서 추가 비활성",
+        "새 축·값 추가",
+        "문서 테마 값 선택"
+      ],
+      "screenshots": [
+        "details-theme-axis.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M03",
+      "checks": [
+        "실제 잘못된 TTF 업로드→FontFace 오류",
+        "유효 TTF 첨부→복구",
+        "실제 첨부404→이름 있는 오류",
+        "누락 font 참조 제거→오류 해제"
+      ],
+      "screenshots": [
+        "details-font-invalid.png",
+        "details-font-missing.png"
+      ]
+    }
+  ],
+  "limits": [
+    "Bezier 제어점 canvas 직접 드래그는 현 UI 미지원; out/in 수치 편집만 확인",
+    "컴포넌트 원본 누락·중첩·슬롯 교체와 개인 undo 다인 동시성은 별도 검증",
+    "import 결과 편집·media 오류 상태는 별도 검증"
+  ]
+}

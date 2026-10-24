@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T05:19:29.408Z",
+  "project": "wa-install-ingress-dafbc457",
+  "endpoint": "http://127.0.0.1:4796",
+  "cases": [
+    {
+      "name": "verify frozen source build and production bridge Compose",
+      "status": "passed",
+      "durationMs": 1128,
+      "result": {
+        "sourceFrozen": true,
+        "imageNonroot": true,
+        "nativeHostPublishedReadiness": true,
+        "normalBridge": true
+      }
+    },
+    {
+      "name": "two native browser UI signups project canvas and team sharing",
+      "status": "passed",
+      "durationMs": 1518,
+      "result": {
+        "independentAccounts": 2,
+        "independentBrowserStores": 2,
+        "createdThroughUI": true
+      }
+    },
+    {
+      "name": "native browsers concurrently edit the Linux document",
+      "status": "passed",
+      "durationMs": 354,
+      "result": {
+        "simultaneousEditsConverged": true,
+        "durableServerDocumentRead": true
+      }
+    },
+    {
+      "name": "native CLI uses the same published endpoint and browser document",
+      "status": "passed",
+      "durationMs": 733,
+      "result": {
+        "nativeCli": true,
+        "serverProtocolVersion": 1,
+        "cliMutationVisibleToBothBrowsers": true
+      }
+    },
+    {
+      "name": "authenticated Linux asset bytes and native browser PNG decode",
+      "status": "passed",
+      "durationMs": 256,
+      "result": {
+        "assetSha256": "a168b567b1536a0016e1af5ba0fafa2c81eaaff53361fba1ce3033f9012891e4",
+        "authenticatedBytesEqual": true,
+        "anonymousDenied": true,
+        "decodedWidth": 32,
+        "decodedHeight": 24
+      }
+    }
+  ],
+  "environment": {
+    "node": "v22.16.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "chromium": "156.0.8078.4"
+  },
+  "limits": [
+    "Fresh production Compose bridge installation in this Mac-owned Docker Linux VM, not a new human operator or a separate physical server.",
+    "Native host Chromium and CLI use the published loopback HTTP endpoint; TLS/closed-network/hour-long WSS have separate evidence.",
+    "Only the recorded frozen product source/image is validated; later source changes are not included. This normal bridge is not an egress-blocked network proof."
+  ],
+  "sourceSha256": "06202ed53633e6d3c5375f0e58f1552b6d3f84b66ea940a1ae5af35ec523b08f",
+  "sourceCapturedAt": "2026-10-21T04:31:15.428Z",
+  "image": {
+    "reference": "workanything:installation-8d608b4a",
+    "id": "sha256:6006c99d0d4f78e063775f5ec974008fe64c0b40c1c2afc8ca2ef21cf8d467f0",
+    "os": "linux",
+    "architecture": "arm64",
+    "user": "10001:10001"
+  },
+  "nativeCliSha256": "8024ea134f2a45422ece82afd25d8e3d1d1068cf0256645e75b9a3091e3188ec",
+  "testScriptSha256": "08143b05fb09029f561aaa1e613464c13a3f923762d2f6ec8785df09ab56ac58",
+  "network": {
+    "name": "wa-install-ingress-dafbc457-default",
+    "driver": "bridge",
+    "internal": false
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T05:19:34.422Z"
+}

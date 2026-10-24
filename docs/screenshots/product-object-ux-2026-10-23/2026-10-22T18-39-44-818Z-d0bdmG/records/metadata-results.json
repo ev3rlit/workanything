@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "stage": "presentation information",
+  "results": [
+    {
+      "todo": "OBJ-M01",
+      "checks": [
+        "4타입 변수 생성/기본값 실제 입력",
+        "number→실제 글자24/32px",
+        "string→파생문구·정규Y.Text보존",
+        "boolean 숨김/표시",
+        "color light/dark테마값 실제반영"
+      ],
+      "screenshots": [
+        "design-metadata-typed-variables.png",
+        "design-metadata-bindings.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M02",
+      "checks": [
+        "문서light→부모dark→자식상속",
+        "자식light override→제거→부모dark복귀",
+        "정규 원문 불변"
+      ],
+      "screenshots": [
+        "design-theme-parent-inheritance.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M05",
+      "checks": [
+        "팀/문서 title breadcrumb 보존",
+        "발표범위에 metadata 빈카드 미포함",
+        "선택한 프레임 제목·1/1 순서 표시·정적미리보기·종료"
+      ],
+      "screenshots": [
+        "design-metadata-presentation-info.png"
+      ]
+    }
+  ]
+}

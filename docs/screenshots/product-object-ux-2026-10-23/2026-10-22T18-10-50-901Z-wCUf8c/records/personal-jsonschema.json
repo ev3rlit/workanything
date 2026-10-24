@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "checks": [
+    "무로그인 개인 생성",
+    "Schema/JSON 실제 입력",
+    "오류 위치/상태 표시",
+    "원문 변경 후 오래된 결과 표시",
+    "수정 후 일치 판정",
+    "개인 저장·재열기",
+    "validate-json 네트워크 요청 없음"
+  ],
+  "limits": [
+    "실제 한글 IME·스크린리더·Electron은 별도 검증"
+  ]
+}

@@ -1,0 +1,1462 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent agent document-based operator reproduction",
+  "humanOperator": false,
+  "priorFixtureScenarioUsed": false,
+  "startedAt": "2026-10-21T09:22:04.970418+00:00",
+  "completedAt": "2026-10-21T09:46:28.020012+00:00",
+  "ok": true,
+  "summary": {
+    "passed": 9,
+    "failed": 0
+  },
+  "source": {
+    "sourceContext": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+    "sourceDigest": "8b228f1d9cd86d4ae84e6a524ffb0b50a5b4e458245dc0ebb96826044c5703cd",
+    "manifestSha256": "c8cf3b7dc23e75fac0365e030de10686e4f3a9d4b9e8c3905c5597765d12066a",
+    "checkedFiles": 288,
+    "mismatches": [],
+    "ok": true
+  },
+  "image": {
+    "id": "sha256:c2c61b444c21ce67a61a47b70d6850addc916be5fb08f852e934cf58b2a3e693",
+    "tagDuringRun": "workanything:operator-400878cb",
+    "binarySha256": {
+      "/usr/local/bin/wa-server": "1b4004d0a103b8e016b28a51ec6050c7f3f1728a081dce98bc6f6793b540c8ba",
+      "/usr/local/bin/wa": "afc826892a9cb7ba540ce88184d196922fa25cf1a04ebd3f2a5f516e4a2b89fb"
+    },
+    "tagRemovedAfterVerification": true
+  },
+  "environment": {
+    "client": {
+      "os": "macOS arm64",
+      "chromium": "156.0.8078.4",
+      "independentContexts": 2,
+      "externalHttpPolicy": "Only original and restored loopback origins allowed"
+    },
+    "server": "Docker Desktop Linux arm64, UID/GID 10001",
+    "original": {
+      "composeProject": "wa-operator-400878cb-original",
+      "port": 4816
+    },
+    "restored": {
+      "composeProject": "wa-operator-400878cb-restored",
+      "port": 4817
+    }
+  },
+  "cases": [
+    {
+      "name": "documented-source-build-and-nonroot-health",
+      "ok": true,
+      "buildSeconds": 248.24016879219562,
+      "runtimeUser": "uid=10001(workanything) gid=10001(workanything) groups=10001(workanything)"
+    },
+    {
+      "name": "bootstrap-admin-private-invite-and-gui-signup",
+      "ok": true,
+      "guiInviteSignup": {
+        "guiInviteSignup": true,
+        "email": "gui-editor-400878cb@example.test",
+        "canvasId": "1a54f946-7377-467a-a7cd-e508dd657a30",
+        "pageErrors": [],
+        "failedRequests": []
+      },
+      "cliCredentialsSaved": true,
+      "publicSignupConfigured": false
+    },
+    {
+      "name": "two-independent-gui-accounts-share-and-concurrent-body",
+      "ok": true,
+      "pureBody": "공동 편집 시작 운영자A 편집자B",
+      "bothEqual": true,
+      "statuses": [
+        "서버에 저장됨\n기기에 저장됨 · 참여자 반영 1/1",
+        "서버에 저장됨\n기기에 저장됨 · 참여자 반영 1/1"
+      ]
+    },
+    {
+      "name": "code-lines-and-owned-attachment-integrity",
+      "ok": true,
+      "code": {
+        "exactBodies": [
+          "const selfHosted = true;\nconsole.log(\"operator installation\");",
+          "const selfHosted = true;\nconsole.log(\"operator installation\");"
+        ]
+      },
+      "attachment": {
+        "decodedByIndependentAccounts": [
+          {
+            "sha256": "2c97f9e8d626beda641748922ca032a5663e9293f3a0699e25bef657b692cb83",
+            "bytes": 229,
+            "width": 96,
+            "height": 64
+          },
+          {
+            "sha256": "2c97f9e8d626beda641748922ca032a5663e9293f3a0699e25bef657b692cb83",
+            "bytes": 229,
+            "width": 96,
+            "height": 64
+          }
+        ],
+        "reference": "/api/assets/154164fe-084c-472c-b770-a6d5d8037f70"
+      }
+    },
+    {
+      "name": "stopped-tar-backup-and-original-restart",
+      "ok": true,
+      "stoppedProcessExitCode": 143,
+      "backup": {
+        "method": "documented stopped data-volume tar; not SQLite single-file backup API",
+        "sha256": "5aa28685197029fb94d9eea988f679d08a17c42141c545284e9061153148fe00",
+        "bytes": 52381,
+        "mode": "0o600",
+        "members": [
+          {
+            "path": ".",
+            "bytes": 0,
+            "mode": "0o700",
+            "uid": 10001,
+            "gid": 10001
+          },
+          {
+            "path": "./owner.lock",
+            "bytes": 0,
+            "mode": "0o600",
+            "uid": 10001,
+            "gid": 10001
+          },
+          {
+            "path": "./owner.json",
+            "bytes": 157,
+            "mode": "0o600",
+            "uid": 10001,
+            "gid": 10001
+          },
+          {
+            "path": "./workanything.db-wal",
+            "bytes": 910552,
+            "mode": "0o600",
+            "uid": 10001,
+            "gid": 10001
+          },
+          {
+            "path": "./workanything.db",
+            "bytes": 299008,
+            "mode": "0o600",
+            "uid": 10001,
+            "gid": 10001
+          },
+          {
+            "path": "./workanything.db-shm",
+            "bytes": 32768,
+            "mode": "0o600",
+            "uid": 10001,
+            "gid": 10001
+          }
+        ]
+      },
+      "originalRestartBodies": [
+        "공동 편집 시작 운영자A 편집자B",
+        "공동 편집 시작 운영자A 편집자B"
+      ]
+    },
+    {
+      "name": "empty-new-volume-and-existing-accounts-policy-objects-restore",
+      "ok": true,
+      "newVolumeWasAbsentAndEmpty": true,
+      "restored": {
+        "code": [
+          "const selfHosted = true;\nconsole.log(\"operator installation\");",
+          "const selfHosted = true;\nconsole.log(\"operator installation\");"
+        ],
+        "publicSignup": false,
+        "serverAdmin": true,
+        "users": [
+          "이름·이메일서버 관리자비활성",
+          "설치 운영자operator-400878cb@example.test",
+          "협업 편집자editor-400878cb@example.test",
+          "화면 가입 편집자gui-editor-400878cb@example.test"
+        ],
+        "editorRole": "editor",
+        "asset": {
+          "decodedByIndependentAccounts": [
+            {
+              "sha256": "2c97f9e8d626beda641748922ca032a5663e9293f3a0699e25bef657b692cb83",
+              "bytes": 229,
+              "width": 96,
+              "height": 64
+            },
+            {
+              "sha256": "2c97f9e8d626beda641748922ca032a5663e9293f3a0699e25bef657b692cb83",
+              "bytes": 229,
+              "width": 96,
+              "height": 64
+            }
+          ],
+          "reference": "/api/assets/154164fe-084c-472c-b770-a6d5d8037f70"
+        }
+      },
+      "anonymousAssetStatus": 401
+    },
+    {
+      "name": "restored-concurrent-reedit-personal-undo-redo",
+      "ok": true,
+      "edited": [
+        "복원A 공동 편집 시작 운영자A 편집자B 복원B",
+        "복원A 공동 편집 시작 운영자A 편집자B 복원B"
+      ],
+      "undone": [
+        "공동 편집 시작 운영자A 편집자B 복원B",
+        "공동 편집 시작 운영자A 편집자B 복원B"
+      ],
+      "redone": [
+        "복원A 공동 편집 시작 운영자A 편집자B 복원B",
+        "복원A 공동 편집 시작 운영자A 편집자B 복원B"
+      ],
+      "statuses": [
+        "서버에 저장됨\n기기에 저장됨 · 참여자 반영 1/1",
+        "서버에 저장됨\n기기에 저장됨 · 참여자 반영 1/1"
+      ],
+      "screenshots": [
+        "restored-0.png",
+        "restored-1.png"
+      ]
+    },
+    {
+      "name": "browser-core-editing-without-external-service",
+      "ok": true,
+      "recordedRequests": 510,
+      "pageErrors": [],
+      "externalHttpAttempts": [],
+      "serverEgressBlocked": false,
+      "optionalServicesConfigured": []
+    },
+    {
+      "name": "scoped-cleanup-and-public-secret-audit",
+      "ok": true,
+      "cleanup": {
+        "composeProjects": [
+          "wa-operator-400878cb-original",
+          "wa-operator-400878cb-restored"
+        ],
+        "remainingOwnedResources": [],
+        "ownedImageTagRemoved": true,
+        "imageIdBeforeRemoval": "sha256:c2c61b444c21ce67a61a47b70d6850addc916be5fb08f852e934cf58b2a3e693",
+        "privateDirectoryRemoved": true,
+        "privateArchiveRemoved": true,
+        "browserClosed": true,
+        "browserDriverExitCode": 0,
+        "scope": "Only named operator projects, unique operator image tag and validated private temporary directory removed",
+        "ok": true
+      },
+      "audit": {
+        "scope": "Exact synthetic passwords, invitation values and primary browser session tokens compared with every evidence file; no secret values emitted",
+        "filesScanned": 91,
+        "distinctSecretsChecked": 9,
+        "matchingFiles": [],
+        "ok": true
+      }
+    }
+  ],
+  "operatorCorrections": [
+    {
+      "label": "owner-login",
+      "error": "locator.waitFor: Error: strict mode violation: getByRole('button', { name: '로그아웃', exact: true }) resolved to 2 elements:\n    1) <button class=\"secondary\">…</button> aka getByRole('banner').getByRole('button', { name: '로그아웃' })\n    2) <button>…</button> aka getByRole('complementary').getByRole('button', { name: '로그아웃' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '로그아웃', exact: true }) to be visible\u001b[22m\n"
+    },
+    {
+      "label": "create-project",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('문서 기반 설치 검증 400878cb', { exact: true }).first() to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <option value=\"bd942a1c-f89e-43d0-b7e3-eba183b4ddc0\">문서 기반 설치 검증 400878cb</option>\u001b[22m\n"
+    },
+    {
+      "label": "owner-relogin-account",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '계정', exact: true })\u001b[22m\n"
+    },
+    {
+      "label": "project-share-editor",
+      "error": "locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: '프로젝트 공유' }) to be hidden\u001b[22m\n\u001b[2m    14 × locator resolved to visible <dialog open=\"\" aria-label=\"프로젝트 공유\">…</dialog>\u001b[22m\n"
+    }
+  ],
+  "signupObservationCorrection": {
+    "initialSnapshot": "Read before lazy identity policy/form settled; invitation field appeared after condition wait in a fresh context",
+    "settled": {
+      "inviteField": true,
+      "body": "WorkAnything\n아이디어에서 실행까지,\n같은 캔버스에서.\n\n메모, 문서, 코드와 자료를 모으고\n팀원과 실시간으로 함께 편집하세요.\n\n어떤 문제를\n함께 풀까요?\n기획과 맥락\nidea → build → share\n실시간 공동 편집\n내 서버에서 운영\n사용 중인 에이전트 연결\n함께할 계정 만들기\n\n현재 연결된 WorkAnything 서버의 계정으로 시작합니다.\n\n이름\n이메일\n비밀번호\n초대 토큰 (선택)\n\n이 서버는 초대된 사용자만 새 계정을 만들 수 있습니다.\n\n계정 만들기\n이미 계정이 있나요?\n로그인\n\nAI 연결 없이도 사용할 수 있습니다.\n개인 모델·계정은 공유 문서에 저장하지 않습니다.\n\nWorkAnything · 팀이 소유하는 협업 작업 공간",
+      "events": {
+        "errors": [],
+        "failed": [],
+        "identityChunks": [
+          {
+            "path": "/assets/IdentityPanel-ZmeVewco.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/IdentityPanel-CTmIWda3.js",
+            "status": 200
+          }
+        ]
+      }
+    },
+    "productChangeNeeded": false
+  },
+  "driverTransportCorrection": "One oversized terminal input was cleared before execution; long incremental actions were then saved as files. Product source was unchanged.",
+  "scopeLimits": [
+    "Same Mac Docker Linux VM; no separate physical server",
+    "Loopback HTTP secure context; no public TLS certificate",
+    "Synthetic accounts and browser automation; no human novice operator",
+    "No backend egress blocking claim; browser HTTP requests are restricted",
+    "No 1-hour or multi-day soak claim",
+    "Optional OIDC, S3, AI, native execution hosts and BrowserHost not configured"
+  ],
+  "rawEvidenceDirectory": ".analysis/product-runs/2026-10-21T08-22-12-operator-400878cb",
+  "artifacts": {
+    "add-attachment.js": {
+      "sha256": "b8fa7eea2cc5e9b7049b9b87f406da51475886903898bc97317ae1db6708a582",
+      "bytes": 1122
+    },
+    "add-code.js": {
+      "sha256": "b35d5a88d430b81bc2498d5f29d873552ba6d368ee99c4c8277170d9c9ea9c47",
+      "bytes": 1024
+    },
+    "anonymous-asset.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "anonymous-asset.stdout.log": {
+      "sha256": "dcaadad1cfce437735b81ab025f776e5857e48558c47f6960e6a5f2595664a85",
+      "bytes": 3
+    },
+    "archive-metadata.json": {
+      "sha256": "cb97616ac977b2bef927665587beb3e1f4b1684ddbd678a939f92d956d332906",
+      "bytes": 989
+    },
+    "archive-metadata.py": {
+      "sha256": "35981ef4370928b2664552a7d63b0d85c54f0eae187a12da21b12c53eb0a456f",
+      "bytes": 697
+    },
+    "audit-public.py": {
+      "sha256": "f15e75d0ad585c2b571beaf58f644f2dcb6bb1c51441a6e757093e140286a302",
+      "bytes": 1718
+    },
+    "backup-stop.stderr.log": {
+      "sha256": "e9d1375fa40ed344b1a785a3cd48e11a569056c4f4522a88d36527f9f8d26186",
+      "bytes": 238
+    },
+    "backup-stop.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bootstrap-admin.stderr.log": {
+      "sha256": "be98fe4919d3a162296244eca15b715608a7ecfc900a4282a983144fa30d98a0",
+      "bytes": 405
+    },
+    "bootstrap-admin.stdout.log": {
+      "sha256": "68309926028c876a489b954a1ecae3dc96ef43e8c18537e3e8bc1dafa2f611a0",
+      "bytes": 79
+    },
+    "browser-actions.jsonl": {
+      "sha256": "17097143ba42a1929b45ca7a216ce3e3fd933864298b5f51686f7c78ba817cfc",
+      "bytes": 63178
+    },
+    "browser-network.json": {
+      "sha256": "8af77eb05256f3321628155f67f217c4a4d907541cae08b7447660ac8fa984d4",
+      "bytes": 65355
+    },
+    "browser-result.json": {
+      "sha256": "4e58f8e40c0cca478509a1828d279e378336a7cdddcac7a74a3df3a5f7586afb",
+      "bytes": 4283
+    },
+    "browser-session.mjs": {
+      "sha256": "2ff53f351da374b1d61f22bdeb6a2b8e73251cc2d8cd3a5b7072e96126c059dd",
+      "bytes": 3839
+    },
+    "build.stderr.log": {
+      "sha256": "f6eb48294a30eebdaaf0802001c2caf482690eff3909335d1aec9fe353cff932",
+      "bytes": 203
+    },
+    "build.stdout.log": {
+      "sha256": "c40b7a52a94319cd86ac6ca9116a040763bae642987d4e02eec288a6f8f6c3ce",
+      "bytes": 66201
+    },
+    "cleanup-original.stderr.log": {
+      "sha256": "1f77065903c8ba73cf64de42b66d7af29fbc723043bb89aa966061c16bb94869",
+      "bytes": 506
+    },
+    "cleanup-original.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "cleanup-restored.stderr.log": {
+      "sha256": "ea5ce0c2c101429854b222394954403a3bc48888a14ae5a68b465f0e9ee143ba",
+      "bytes": 506
+    },
+    "cleanup-restored.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "cleanup.json": {
+      "sha256": "a6090b1eb0bc814224f6c40fdcaf3312b5b2108e0baecb879f4be8709a122121",
+      "bytes": 526
+    },
+    "cleanup.py": {
+      "sha256": "6dd037e78d7120f147b09afb9a9e537caea812596886ac4bd3405fd8beb85c4c",
+      "bytes": 2068
+    },
+    "commands.jsonl": {
+      "sha256": "e42a548195a287d897f82a2b980d0e8a08d0a354415abca5c9c05e86d51ce1a5",
+      "bytes": 26191
+    },
+    "deploy-config.stderr.log": {
+      "sha256": "ffdc252ce3f1f89857e8ab11717e0ff2540449db962670ac7fa692bdbbbdeb22",
+      "bytes": 119
+    },
+    "deploy-config.stdout.log": {
+      "sha256": "0aa936337163987599603694e48224b80b2cbe9aab385062e7ea4806aecf127c",
+      "bytes": 108
+    },
+    "diagnose-signup.js": {
+      "sha256": "12c58a59c1474f1d19f9591d9765071c18c9099ac69d3229cb4fceb44aae9e66",
+      "bytes": 1478
+    },
+    "expected-state.json": {
+      "sha256": "43e6d620e5e26ac389f38484080d3294b85785e76b46eba62e6fbbd425bdf0f8",
+      "bytes": 651
+    },
+    "finalize.py": {
+      "sha256": "93b31a00f341aee0743481f3258439e5a865cc3728f64caba69ea324c91ff3c4",
+      "bytes": 6053
+    },
+    "gui-invite-signup.js": {
+      "sha256": "5642c47e2cd17a033ec2e3f8af5eda0e1ecbb429044875600049bc64886be8af",
+      "bytes": 1992
+    },
+    "image-binaries.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "image-binaries.stdout.log": {
+      "sha256": "61cb1691810eab96304344679ee0d335b25ee7c8b92d2bb14a1a2f6891e9141f",
+      "bytes": 175
+    },
+    "image-id.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "image-id.stdout.log": {
+      "sha256": "2dc486d05c3b81fef76d82b3f9d25f9ea3af2b0a88ab408694f3b1389f9b1ea7",
+      "bytes": 74
+    },
+    "initial-stop.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "initial-stop.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "invite-register.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "invite-register.stdout.log": {
+      "sha256": "2c06320b4aebe33e9b9140c147d389428932147b747cfb5a11a453416d8861b0",
+      "bytes": 273
+    },
+    "operator-notes.md": {
+      "sha256": "c8211772b88e0dbd4f62c7a17cc1451a80c9fc5b52613fcaea588ba1b8f2cbcb",
+      "bytes": 5415
+    },
+    "original-0.png": {
+      "sha256": "558b41960c43619f19b186d7485c3e3e9581413ca5b3b92b87a800d9e4f03dd3",
+      "bytes": 138002
+    },
+    "original-1.png": {
+      "sha256": "0ee501fe6d14577026d03f3919f5c39d3c263446e36670eeaacf669071edbcf7",
+      "bytes": 136836
+    },
+    "original-health.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-health.stdout.log": {
+      "sha256": "e4002430dbb9ca5cd6e831b604fac7fe4c5289926000f2f3327cf2fb789f9840",
+      "bytes": 49
+    },
+    "original-logs.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-logs.stdout.log": {
+      "sha256": "9535ab6b81d51471a9b10162a78a4ac237432f5ed1cd9c3d2a59a07e84d1ca2d",
+      "bytes": 304
+    },
+    "original-ps.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-ps.stdout.log": {
+      "sha256": "277c10363ff70e15583bbe321a0d2d40ad96c466b10d708fce46b18076b778bc",
+      "bytes": 1549
+    },
+    "original-ready.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-ready.stdout.log": {
+      "sha256": "e4002430dbb9ca5cd6e831b604fac7fe4c5289926000f2f3327cf2fb789f9840",
+      "bytes": 49
+    },
+    "original-restart-after-backup.stderr.log": {
+      "sha256": "dc93f1b85db7b5af0bd0b70d3b0f3c85ca71fa4859bdeecfc9b6e255e42b803c",
+      "bytes": 131
+    },
+    "original-restart-after-backup.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "original-up.stderr.log": {
+      "sha256": "8bfff1b2242ac7fce0a4b7d5d4de5ea8759f63de405b16a547d62fdb8c71cc71",
+      "bytes": 366
+    },
+    "original-up.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "public-secret-audit.json": {
+      "sha256": "3d2344b34bb32db4010fe5a5a0d8d21f78c8dd2f766d22b3688fdc2216e762bf",
+      "bytes": 246
+    },
+    "register-help.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "register-help.stdout.log": {
+      "sha256": "3a916db782c971dc3301ce52da7b8037349be6c18e6d392304bf437255819299",
+      "bytes": 1351
+    },
+    "restore-login.js": {
+      "sha256": "8f90d48919ad2e78f18c4f7edb814940cebb72b40dd7e532c3985cbdd4f2dedd",
+      "bytes": 1450
+    },
+    "restored-0.png": {
+      "sha256": "eea8f26cd96f4348a8f64a4c3dab65918505f11110eb7fd69eae70a9fa00c574",
+      "bytes": 141546
+    },
+    "restored-1.png": {
+      "sha256": "aa83642e51b231ee326ba0480e5da30bf4607be75f1f7a2e612973f0e569091d",
+      "bytes": 142408
+    },
+    "restored-create.stderr.log": {
+      "sha256": "bdfc5e305bfe0a3c8225f415e6330a7efec34aa92ff99da651ac2f09c6a7ac38",
+      "bytes": 375
+    },
+    "restored-create.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-data.js": {
+      "sha256": "17556ed792c9373cfbe9c9573825019d6587176c0b71c0120c64663852ae65b4",
+      "bytes": 1836
+    },
+    "restored-empty-volume.stderr.log": {
+      "sha256": "225d2d87a8b3a60d4f062b135cd98184b2a1463a319627021bd01b51a51dcd00",
+      "bytes": 161
+    },
+    "restored-empty-volume.stdout.log": {
+      "sha256": "e9ddc9e0e34160a9324aecba2f8261efd690fad137df6fbc9531c42269f7e217",
+      "bytes": 127
+    },
+    "restored-health.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-health.stdout.log": {
+      "sha256": "e4002430dbb9ca5cd6e831b604fac7fe4c5289926000f2f3327cf2fb789f9840",
+      "bytes": 49
+    },
+    "restored-image.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-image.stdout.log": {
+      "sha256": "11d91e0069e13ae06754bf0d9c216c9710b4b3798c67bc5f0c7de526c4063307",
+      "bytes": 72
+    },
+    "restored-logs.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-logs.stdout.log": {
+      "sha256": "e7b7ae263e93cf1463ea0562329c94298cf1a40b4452a849102c0063d98e35eb",
+      "bytes": 152
+    },
+    "restored-ps.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-ps.stdout.log": {
+      "sha256": "f238b9a5b0c0596a3d5c73f72daef0b056b5f3180247241935d61893cdd640f2",
+      "bytes": 1547
+    },
+    "restored-ready.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-ready.stdout.log": {
+      "sha256": "e4002430dbb9ca5cd6e831b604fac7fe4c5289926000f2f3327cf2fb789f9840",
+      "bytes": 49
+    },
+    "restored-reedit.js": {
+      "sha256": "f5a6753dec94ede408c69f86c15b4b5bc89638a9e362413778ab83dffa1b2cf0",
+      "bytes": 2000
+    },
+    "restored-up.stderr.log": {
+      "sha256": "ed7489de2b03db43b1214c0fbb96bca7f26314975cf669156694360f01774288",
+      "bytes": 235
+    },
+    "restored-up.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-volume-absent.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "restored-volume-absent.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run-command.py": {
+      "sha256": "6c471a58793f2bd77f76257ffd8cf5768de71322b7f43ab28663cc9bee017532",
+      "bytes": 2609
+    },
+    "run-meta.json": {
+      "sha256": "9a4f4dfe55ce1bf5c21dec46d8f89b3a942a19d388fb1b9f11ef34fa39f0be54",
+      "bytes": 2075
+    },
+    "runtime-user.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "runtime-user.stdout.log": {
+      "sha256": "74a2d22e5deb9811dfcec32971e3d223b98ea032da72dce7f0605d1338a8ce8a",
+      "bytes": 75
+    },
+    "signup-settled.png": {
+      "sha256": "b94c4cd2a2605d86b20ea8d1ae0209b4a5799fe2479edad0a7dce158c541632a",
+      "bytes": 82852
+    },
+    "source-lock-after.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "source-lock-after.stdout.log": {
+      "sha256": "95c940c621b4fcf9202a6c026c77f65f17b1ca456a43108100dd0297e41a2316",
+      "bytes": 366
+    },
+    "stopped-ps.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stopped-ps.stdout.log": {
+      "sha256": "495c2ea6a607750fbd273d54c573d39ea757ce33c937e1406622c1d8c2e122c8",
+      "bytes": 1451
+    },
+    "tar-backup.stderr.log": {
+      "sha256": "2adca52425f8ce599d32d82f195c854940e91c0a1a7e5c45e131138f8ab2ef8f",
+      "bytes": 161
+    },
+    "tar-restore.stderr.log": {
+      "sha256": "fe3988ecd2c2f61035147828c1aa57ca1ed1ba362c2915a2de1da3776e92c912",
+      "bytes": 161
+    },
+    "tar-restore.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verify-attachment.js": {
+      "sha256": "fcfa54fc081af4ac23247198041122eb61fb55b470a7656cb6a821b1bd17d1dc",
+      "bytes": 1231
+    },
+    "verify-source.py": {
+      "sha256": "3ebd98cdb515989c7fcc202cf8b39c85c1280da129535c9e5a1c2fdf0520f09e",
+      "bytes": 847
+    }
+  },
+  "commands": [
+    {
+      "label": "deploy-config",
+      "command": [
+        "task",
+        "deploy:check"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T08:23:14.510744+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.282369333319366,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/deploy-config.stdout.log",
+      "stderrFile": "deploy-config.stderr.log"
+    },
+    {
+      "label": "build",
+      "command": [
+        "task",
+        "deploy:build"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:22:04.970418+00:00",
+      "exitCode": 0,
+      "durationSeconds": 248.24016879219562,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/build.stdout.log",
+      "stderrFile": "build.stderr.log"
+    },
+    {
+      "label": "initial-stop",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "stop",
+        "workanything"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:43.012917+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.15800154209136963,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/initial-stop.stdout.log",
+      "stderrFile": "initial-stop.stderr.log"
+    },
+    {
+      "label": "bootstrap-admin",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "run",
+        "--rm",
+        "--no-deps",
+        "-e",
+        "WA_BOOTSTRAP_PASSWORD",
+        "workanything",
+        "--data-dir",
+        "/data",
+        "bootstrap-admin",
+        "--email",
+        "operator-400878cb@example.test",
+        "--name",
+        "설치 운영자"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:43.260336+00:00",
+      "exitCode": 0,
+      "durationSeconds": 1.178871207870543,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/bootstrap-admin.stdout.log",
+      "stderrFile": "bootstrap-admin.stderr.log"
+    },
+    {
+      "label": "original-up",
+      "command": [
+        "task",
+        "deploy:up"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:44.540841+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.8377902507781982,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/original-up.stdout.log",
+      "stderrFile": "original-up.stderr.log"
+    },
+    {
+      "label": "original-health",
+      "command": [
+        "curl",
+        "--fail",
+        "--silent",
+        "http://127.0.0.1:4816/api/health"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:55.511126+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.09493220970034599,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/original-health.stdout.log",
+      "stderrFile": "original-health.stderr.log"
+    },
+    {
+      "label": "original-ready",
+      "command": [
+        "curl",
+        "--fail",
+        "--silent",
+        "http://127.0.0.1:4816/api/ready"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:55.501738+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.10439408384263515,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/original-ready.stdout.log",
+      "stderrFile": "original-ready.stderr.log"
+    },
+    {
+      "label": "image-id",
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "workanything:operator-400878cb",
+        "--format",
+        "{{json .Id}}"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:55.501750+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.16870912443846464,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/image-id.stdout.log",
+      "stderrFile": "image-id.stderr.log"
+    },
+    {
+      "label": "original-ps",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:55.501673+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.3050905419513583,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/original-ps.stdout.log",
+      "stderrFile": "original-ps.stderr.log"
+    },
+    {
+      "label": "runtime-user",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "exec",
+        "-T",
+        "workanything",
+        "id"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:55.503796+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.3967470834031701,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/runtime-user.stdout.log",
+      "stderrFile": "runtime-user.stderr.log"
+    },
+    {
+      "label": "image-binaries",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "sha256sum",
+        "workanything:operator-400878cb",
+        "/usr/local/bin/wa-server",
+        "/usr/local/bin/wa"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:26:55.501528+00:00",
+      "exitCode": 0,
+      "durationSeconds": 1.2461707079783082,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/image-binaries.stdout.log",
+      "stderrFile": "image-binaries.stderr.log"
+    },
+    {
+      "label": "register-help",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "exec",
+        "-T",
+        "workanything",
+        "wa",
+        "register",
+        "--help"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:30:22.893653+00:00",
+      "exitCode": 0,
+      "durationSeconds": 1.1075660418719053,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/register-help.stdout.log",
+      "stderrFile": "register-help.stderr.log"
+    },
+    {
+      "label": "invite-register",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "exec",
+        "-T",
+        "-e",
+        "WA_INVITE",
+        "workanything",
+        "wa",
+        "register",
+        "--name",
+        "협업 편집자",
+        "--email",
+        "editor-400878cb@example.test",
+        "--password-stdin",
+        "--save",
+        "--config",
+        "/tmp/operator-cli.json"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:30:48.841206+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.9804519582539797,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/invite-register.stdout.log",
+      "stderrFile": "invite-register.stderr.log"
+    },
+    {
+      "label": "backup-stop",
+      "command": [
+        "task",
+        "deploy:stop"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:09.593184+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.8622072925791144,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/backup-stop.stdout.log",
+      "stderrFile": "backup-stop.stderr.log"
+    },
+    {
+      "label": "stopped-ps",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "ps",
+        "--all",
+        "--format",
+        "json"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:10.551656+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.11175916623324156,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/stopped-ps.stdout.log",
+      "stderrFile": "stopped-ps.stderr.log"
+    },
+    {
+      "label": "tar-backup",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "--entrypoint",
+        "tar",
+        "workanything",
+        "-C",
+        "/data",
+        "-czf",
+        "-",
+        "."
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:10.742797+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.9413241250440478,
+      "stdoutFile": "/var/folders/71/g8r1q34n1_7dnyt30v2221kc0000gn/T/wa-operator-400878cb-0WRPfZ/workanything-data.tar.gz",
+      "stderrFile": "tar-backup.stderr.log"
+    },
+    {
+      "label": "original-restart-after-backup",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "start",
+        "workanything"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:11.768337+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.6169023336842656,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/original-restart-after-backup.stdout.log",
+      "stderrFile": "original-restart-after-backup.stderr.log"
+    },
+    {
+      "label": "restored-volume-absent",
+      "command": [
+        "docker",
+        "volume",
+        "ls",
+        "--filter",
+        "name=wa-operator-400878cb-restored_workanything-data",
+        "--format",
+        "json"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:36.330370+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.052742124535143375,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-volume-absent.stdout.log",
+      "stderrFile": "restored-volume-absent.stderr.log"
+    },
+    {
+      "label": "restored-create",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "create",
+        "workanything"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:36.465006+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.5254368325695395,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-create.stdout.log",
+      "stderrFile": "restored-create.stderr.log"
+    },
+    {
+      "label": "restored-empty-volume",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "--entrypoint",
+        "ls",
+        "workanything",
+        "-la",
+        "/data"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:37.078002+00:00",
+      "exitCode": 0,
+      "durationSeconds": 1.5803092494606972,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-empty-volume.stdout.log",
+      "stderrFile": "restored-empty-volume.stderr.log"
+    },
+    {
+      "label": "tar-restore",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "run",
+        "--rm",
+        "-T",
+        "--no-deps",
+        "--entrypoint",
+        "tar",
+        "workanything",
+        "-C",
+        "/data",
+        "--no-same-owner",
+        "--no-same-permissions",
+        "-xzf",
+        "-"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:38.743989+00:00",
+      "exitCode": 0,
+      "durationSeconds": 1.373119500465691,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/tar-restore.stdout.log",
+      "stderrFile": "tar-restore.stderr.log"
+    },
+    {
+      "label": "restored-up",
+      "command": [
+        "task",
+        "deploy:up"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:37:40.202801+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.643022459000349,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-up.stdout.log",
+      "stderrFile": "restored-up.stderr.log"
+    },
+    {
+      "label": "restored-health",
+      "command": [
+        "curl",
+        "--fail",
+        "--silent",
+        "http://127.0.0.1:4817/api/health"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:40:06.398051+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.04584112484008074,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-health.stdout.log",
+      "stderrFile": "restored-health.stderr.log"
+    },
+    {
+      "label": "restored-ready",
+      "command": [
+        "curl",
+        "--fail",
+        "--silent",
+        "http://127.0.0.1:4817/api/ready"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:40:06.397834+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.04731162544339895,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-ready.stdout.log",
+      "stderrFile": "restored-ready.stderr.log"
+    },
+    {
+      "label": "anonymous-asset",
+      "command": [
+        "curl",
+        "--silent",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "http://127.0.0.1:4817/api/assets/154164fe-084c-472c-b770-a6d5d8037f70"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:40:06.397780+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.04739762470126152,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/anonymous-asset.stdout.log",
+      "stderrFile": "anonymous-asset.stderr.log"
+    },
+    {
+      "label": "restored-ps",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:40:06.397940+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.2998740002512932,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-ps.stdout.log",
+      "stderrFile": "restored-ps.stderr.log"
+    },
+    {
+      "label": "restored-image",
+      "command": [
+        "docker",
+        "container",
+        "inspect",
+        "wa-operator-400878cb-restored-workanything-1",
+        "--format",
+        "{{.Image}}"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:41:33.355294+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.06482458300888538,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-image.stdout.log",
+      "stderrFile": "restored-image.stderr.log"
+    },
+    {
+      "label": "source-lock-after",
+      "command": [
+        "python3",
+        "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/verify-source.py",
+        "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/source-context.json"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:41:33.355039+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.529856875538826,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/source-lock-after.stdout.log",
+      "stderrFile": "source-lock-after.stderr.log"
+    },
+    {
+      "label": "original-logs",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "logs",
+        "--tail=100",
+        "workanything"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:41:33.355041+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.619766958989203,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/original-logs.stdout.log",
+      "stderrFile": "original-logs.stderr.log"
+    },
+    {
+      "label": "restored-logs",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "logs",
+        "--tail=100",
+        "workanything"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:41:33.354968+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.6206422923132777,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/restored-logs.stdout.log",
+      "stderrFile": "restored-logs.stderr.log"
+    },
+    {
+      "label": "cleanup-original",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "down",
+        "--volumes",
+        "--remove-orphans"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-original",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4816"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:42:18.484728+00:00",
+      "exitCode": 0,
+      "durationSeconds": 1.419506416656077,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/cleanup-original.stdout.log",
+      "stderrFile": "cleanup-original.stderr.log"
+    },
+    {
+      "label": "cleanup-restored",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "deploy/compose.yml",
+        "down",
+        "--volumes",
+        "--remove-orphans"
+      ],
+      "cwd": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T09-21-41-151Z-installation-8722ff3d/context",
+      "environment": {
+        "COMPOSE_PROJECT_NAME": "wa-operator-400878cb-restored",
+        "WA_IMAGE": "workanything:operator-400878cb",
+        "WA_HTTP_PORT": "4817"
+      },
+      "environmentPolicy": "Inherited WA_, MINIO_, COMPOSE_ variables removed; only listed overrides supplied",
+      "startedAt": "2026-10-21T09:42:20.007867+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.9693748746067286,
+      "stdoutFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T08-22-12-operator-400878cb/cleanup-restored.stdout.log",
+      "stderrFile": "cleanup-restored.stderr.log"
+    }
+  ]
+}

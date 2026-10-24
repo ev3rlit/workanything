@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "mode": "one-hour",
+  "requestedSeconds": 3600,
+  "imageId": "sha256:5bd8af69a7e861af7c3e3e01011fec74a032bc0fd0b9313ba2de9afd81a31dab",
+  "sourceProof": {
+    "path": ".analysis/product-runs/2026-10-21T14-59-54-494Z-native-window-234d585a/native-window.json",
+    "sha256": "bac4e96b8f8b0ad9b2e6d722bb70f93e6b50c33405b40258d658d76aa3e5cf22"
+  },
+  "sourceHashes": {
+    "scripts/native-window/soak.mjs": "4c148eb49caf3010c633cbf70746810f32192980fd9b9c9eaf96c9911f890aa5",
+    "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+    "scripts/native-window/soak-run.mjs": "9f26def20a7d8df584c5ecf5c8bac2ebbf694250a393ad2e1723c49bfde6f1e0",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "container": {
+    "running": false,
+    "exitCode": 0,
+    "oomKilled": false
+  },
+  "report": {
+    "actualContinuousSeconds": 3600.055657561,
+    "rounds": 60,
+    "samples": 240,
+    "finishedAt": "2026-10-21T16:13:42.419Z"
+  },
+  "collectedAt": "2026-10-21T16:14:33.578Z",
+  "containerRemoved": true
+}

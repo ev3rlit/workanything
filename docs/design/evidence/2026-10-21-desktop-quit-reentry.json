@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "verifiedAt": "2026-10-21T14:57:46.729263+00:00",
+  "scope": "동시에 들어온 실제 두 app.quit 요청이 하나의 저장 확인·종료 처리·저장 owner 정리를 공유하도록 고친 독립 재진입 회귀 검증. 이전 실패 2개와 수정 후 통과 2개를 함께 보존한다.",
+  "invariant": "앱이 exit code 0/signal null로 종료됐을 때 그 앱이 소유한 Rust 저장 owner가 정지 상태로 살아남아 부모 PID 1에 고아 프로세스로 남아서는 안 된다.",
+  "platform": {
+    "os": "macOS",
+    "arch": "arm64",
+    "electron": "44.9.2"
+  },
+  "actualAppRuns": 4,
+  "expectedBaselineFailures": 2,
+  "fixedPasses": 2,
+  "requestCount": 2,
+  "appExitDeadlineMs": 12000,
+  "faultInjection": {
+    "actualOwnedRustServer": true,
+    "identityChecks": [
+      "앱 PID와 private userData 일치",
+      "parent-managed owner.json PID",
+      "서버의 부모 PID가 해당 앱",
+      "서버 실행 명령에 정확한 패키지 서버 경로와 private profile 포함"
+    ],
+    "signal": "SIGSTOP",
+    "stoppedStateObserved": "T",
+    "trigger": "하나의 실제 Electron main-process 평가 콜백에서 app.quit() 두 번 호출",
+    "nodeInspectorAttached": true,
+    "serverMocked": false,
+    "productMethodsReplaced": false,
+    "newUserData": true
+  },
+  "runs": [
+    {
+      "label": "baseline-diagnostic",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-27-10-293Z-desktop-quit-reentry-8ac8001e",
+      "status": "failed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 673.4739999999999
+      },
+      "serverAtAppExit": {
+        "pid": 49381,
+        "parent": 1,
+        "state": "T",
+        "command": "[verified private child]"
+      },
+      "parentExitedBeforeServer": true,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "baseline-diagnostic/report.json",
+        "bytes": 21126,
+        "sha256": "71b479c003ea0f3f8979bdb532259eb353749684fbd161d6006a5f22e9a95bc0"
+      },
+      "nativeOutput": {
+        "path": "baseline-diagnostic/native-output.log",
+        "bytes": 12886,
+        "sha256": "39bb5eed69ac6b70f8e102cc1de4fd66715f89bb311db1b26813b87604c1a3c3"
+      },
+      "harness": {
+        "path": "baseline-diagnostic/harness-source.mjs",
+        "bytes": 8161,
+        "sha256": "e667d61b791006fb1d47d77593d3bc011139ef32a08dff19f85cc96e9024d9de"
+      },
+      "main": {
+        "path": "sources/main-baseline-diagnostic.cjs",
+        "bytes": 22006,
+        "sha256": "b8b42abfe0fe071dfe02137d2e983c63407b02fcf011c982da5ad657dec41a69"
+      },
+      "packageIdentity": {
+        "path": "baseline-diagnostic/package-identity.json",
+        "bytes": 987,
+        "sha256": "81cbb7fdc4b23b7a5b7182031c8e30ea8744631782f0bbc532dc46c86bbf36b9"
+      }
+    },
+    {
+      "label": "baseline-product",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-49-00-768Z-desktop-quit-reentry-2e8b7b3a",
+      "status": "failed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 279.3276250000001
+      },
+      "serverAtAppExit": {
+        "pid": 63647,
+        "parent": 1,
+        "state": "T",
+        "command": "[verified private child]"
+      },
+      "parentExitedBeforeServer": true,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "baseline-product/report.json",
+        "bytes": 2326,
+        "sha256": "a5426ee0830f4dd9391de27af0a99d2f055159b4e82e9a6fe5235c9874ec15ac"
+      },
+      "nativeOutput": {
+        "path": "baseline-product/native-output.log",
+        "bytes": 42,
+        "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c"
+      },
+      "harness": {
+        "path": "baseline-product/harness-source.mjs",
+        "bytes": 8754,
+        "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+      },
+      "main": {
+        "path": "sources/main-baseline-product.cjs",
+        "bytes": 15981,
+        "sha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe"
+      },
+      "packageIdentity": {
+        "path": "baseline-product/package-identity.json",
+        "bytes": 1047,
+        "sha256": "136501206309e38b77a80cef1a122b445e42a8167d520b82aafadbcb51faa10a"
+      }
+    },
+    {
+      "label": "fixed-coalescing",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-33-17-515Z-desktop-quit-reentry-3882c8f5",
+      "status": "passed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 6365.989458999999
+      },
+      "serverAtAppExit": null,
+      "parentExitedBeforeServer": false,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "fixed-coalescing/report.json",
+        "bytes": 1906,
+        "sha256": "5dd1548da407ea5f5d2634def5f9e1c5c4fd7ea0ced4d409e4a279e4adf3af4c"
+      },
+      "nativeOutput": {
+        "path": "fixed-coalescing/native-output.log",
+        "bytes": 42,
+        "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c"
+      },
+      "harness": {
+        "path": "fixed-coalescing/harness-source.mjs",
+        "bytes": 8754,
+        "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+      },
+      "main": {
+        "path": "sources/main-fixed-coalescing.cjs",
+        "bytes": 16546,
+        "sha256": "d018efe3f689c54ee26a735155f7cd480138f6cec254aed641b4a6c3e8f9478b"
+      },
+      "packageIdentity": {
+        "path": "fixed-coalescing/package-identity.json",
+        "bytes": 1047,
+        "sha256": "b0631aa98bd5821e921274d7ab7bb80eecc37a1b630ed44bb67b91a476a01509"
+      }
+    },
+    {
+      "label": "fixed-latest-policy",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-52-39-684Z-desktop-quit-reentry-35d1e118",
+      "status": "passed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 6294.219709000001
+      },
+      "serverAtAppExit": null,
+      "parentExitedBeforeServer": false,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "fixed-latest-policy/report.json",
+        "bytes": 1906,
+        "sha256": "5e5af2af832522bacc77ffa0c3d957b4a49cb4bcd1a9b58a0688f9301580db5c"
+      },
+      "nativeOutput": {
+        "path": "fixed-latest-policy/native-output.log",
+        "bytes": 42,
+        "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c"
+      },
+      "harness": {
+        "path": "fixed-latest-policy/harness-source.mjs",
+        "bytes": 8754,
+        "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+      },
+      "main": {
+        "path": "sources/main-fixed-latest-policy.cjs",
+        "bytes": 17132,
+        "sha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf"
+      },
+      "packageIdentity": {
+        "path": "fixed-latest-policy/package-identity.json",
+        "bytes": 1050,
+        "sha256": "dc798fdaba9a1a14fff73ab18a1453dc9beb2dd57dc651f0e36ba9105982196f"
+      }
+    }
+  ],
+  "diagnosticTrace": {
+    "requestStarts": 2,
+    "stopStarts": 2,
+    "quitReadyWhileStopping": true,
+    "firstStopStdinEndedSequence": 18,
+    "secondStopStartedSequence": 23,
+    "quitReadySequence": 25,
+    "normalExitDidNotAwaitFirstStop": true,
+    "source": "baseline-diagnostic/report.json"
+  },
+  "implementation": {
+    "sourceSha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+    "coalescingOnlyMainSha256": "d018efe3f689c54ee26a735155f7cd480138f6cec254aed641b4a6c3e8f9478b",
+    "baselineProductMainSha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+    "gates": [
+      {
+        "name": "quitRequest",
+        "behavior": "동시 종료 요청은 한 저장 상태 조회와 한 확인 대화상자를 공유한다. 취소 후에는 다음 종료 요청을 허용한다."
+      },
+      {
+        "name": "stoppingTask",
+        "behavior": "server 참조를 분리한 뒤 들어온 다음 stopServer도 진행 중인 자식 정리 Promise를 기다린다. 완료/실패 시 stopping 상태와 Promise를 정리한다."
+      },
+      {
+        "name": "quitShutdown",
+        "behavior": "before-quit가 재진입해도 창 파괴와 서버 정리는 한 번만 시작하며, 그 정리 이후에만 quitReady를 세운다."
+      }
+    ],
+    "sourceDelta": "desktop-quit-reentry-2026-10-21/sources/reentry-only.patch",
+    "latestPackageAdditionalPolicy": "최신 9fa 패키지는 macOS의 실험적 DeclarativePerformanceObserver 제외 정책도 포함한다. 재진입 수정만 포함한 dfd 패키지의 별도 통과를 보존하여 두 변경을 구분한다.",
+    "stopPolicySource": "stdin EOF 이후 최대 약 4초, SIGINT 이후 약 2초 대기한 뒤 필요 시 SIGKILL을 보내는 기존 상한을 유지한다. 제품 패키지의 개별 signal 발송은 이 추적 없는 실행에서 별도 계측하지 않았다."
+  },
+  "unitVerification": {
+    "command": "task desktop:test",
+    "status": "passed",
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "log": "desktop-quit-reentry-2026-10-21/validation/desktop-tests.log",
+    "lifecycleBehaviors": 3,
+    "macPolicyChecks": 1,
+    "otherDesktopPoliciesAndBuildChecks": 4,
+    "scope": "실제 main.cjs 모듈을 Electron·timer·dialog stub을 둔 VM에서 실행한 정책 검사다. 실제 native modal 조작이나 renderer 무응답 종료 상한 검증은 아니다.",
+    "sourceHashes": {
+      "apps/desktop/main.cjs": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+      "apps/desktop/tests/lifecycle.test.cjs": "a7cade69324ebd1b67ab5f4049a348c78948d462c37022bbbd12a01e49757d89",
+      "apps/desktop/tests/policy.test.cjs": "eee3b36dccfd4ae9b49b06fc15ddebc6a2d7ad57d01416865b7d1d82c748cbfd",
+      "apps/desktop/tests/web-build.test.cjs": "9329bce0a64b582203593a188a8ebadf8206bf09bd2e6205e7346a6c3f4b17a6",
+      "scripts/dev/desktop.mjs": "62b1ed59d16a8e0316e0fe98317e974dabfddf11993e56b1018ccd2bd5b43043",
+      "scripts/tests/desktop-quit-reentry.mjs": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+    },
+    "snapshotBoundary": "main과 lifecycle.test는 검사 전 공개 snapshot 및 검사 후 현재 소스 SHA가 일치한다. 다른 검사 파일 SHA는 성공한 task 후 기록했다."
+  },
+  "cleanup": {
+    "allFourPrivateProfilesRemoved": true,
+    "allFourOwnedServersAbsentAfterCleanup": true,
+    "baselineFailureCleanup": "두 baseline의 SIGCONT는 앱 종료 후 고아로 남은 정확한 테스트 자식 정리를 위한 후속 조치다. 이 정리를 정상 종료 통과로 계산하지 않는다.",
+    "fixedNormalExit": "수정 후 두 실행은 앱 종료 관측 시 이미 서버 PID가 없었으며 SIGCONT 정리를 사용하지 않았다.",
+    "originalRunsAndPackagesPreserved": true,
+    "userProcessesProfilesAndVarTouched": false
+  },
+  "limits": [
+    "실제 앱 실행은 Node inspector를 붙인 fault injection이다. AppKit 단일 종료·Node inspector 없는 종료·GPU 장면 종료 검증으로 확대하지 않는다.",
+    "78499f88의 단일 요청 뒤 C++ 종료 대기와 별개인 JavaScript 재진입 결함이다. 이 근거만으로 Chromium ThreadPool·DPO·NetworkService·GPU cache 종료 지연이 해결됐다고 주장하지 않는다.",
+    "저장 확인·대화상자 병합/취소는 VM stub 검사다. 실제 미저장 문서나 native modal의 사용자 조작을 수행한 것은 아니다.",
+    "renderer가 저장 상태 질의에 응답하지 않는 경우의 무기한 대기는 이 변경/검증의 완료 주장에 포함하지 않는다.",
+    "실행마다 한 번의 중복 종료 요청만 검사했다. 모든 OS·임의 호출 간격·모든 종료 조합을 보장하지 않는다.",
+    "원본 report/log/harness 및 앱 main snapshot을 보존했으며 원본 JSON의 failed 상태와 수치는 수정하지 않았다."
+  ],
+  "evidenceRoot": "desktop-quit-reentry-2026-10-21",
+  "copyProvenance": "desktop-quit-reentry-2026-10-21/copy-provenance.json",
+  "manifest": "desktop-quit-reentry-2026-10-21/manifest.json"
+}

@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-21",
+  "result": "passed",
+  "scope": "Actual production web, self-hosted temporary server, real CLI processes and two independent browser accounts; complete project/multi-canvas CRUD and live permission changes",
+  "actualRun": ".analysis/product-runs/2026-10-21T07-28-17-404Z-crud-a28e1ad6/crud.json",
+  "tests": 1,
+  "durationSeconds": 5.1,
+  "command": "task verify:crud",
+  "artifacts": {
+    "serverSha256": "6ffdee12682401b651f0da2fae020bbe71b3f55dcb932b11b910ab18a2afa809",
+    "cliSha256": "d93cc46b9498eb3f31ce4d5682d4ffcdc6871bf0af6e90543cd181a49bedacd4",
+    "webBuildSha256": "ea6c60e7282fc63cc5870aa92ce0780697b223198374c46a502315d65630146f",
+    "webBuiltAt": "2026-10-21T07:26:23.583Z"
+  },
+  "changedSources": [],
+  "verified": [
+    "Actual GUI and independent CLI project create/read/rename/delete with same account/ACL; project deletion cascades to child canvases",
+    "Multiple canvases created/renamed/opened/deleted by GUI and CLI; deleted canvas returns NOT_FOUND",
+    "New project created while another document hash is active stays selected after online refresh; same-project picker event preserves list",
+    "Already signed-in account with empty project list opens a newly shared canvas through same-page hash; project discovery revalidated",
+    "GUI shares project to registered editor; editor can create canvas but cannot delete project or change membership",
+    "Live editor-to-viewer disables document tools and navigation new-canvas action; CLI rename/create/delete authorization exit3",
+    "Full membership revocation shows active access error and denies CLI read/list; another unshared project denied even with same object ID",
+    "Same stable ID in three separate documents: rapid GUI switches/Inspector edits preserve per-canvas values and untouched third-canvas revision",
+    "Project picker supersedes previous canvas hash; online metadata refresh preserves selected project",
+    "CLI deletes explicitly opened canvas: GUI shows error, reload preserves missing-link diagnosis, explicit other-canvas selection clears obsolete background error",
+    "GUI project deletion clears old hash/list without false missing-document error; final CLI deletion leaves actual GUI empty workspace",
+    "No browser page errors; artifacts frozen before execution; private fixture removed"
+  ],
+  "regressionsFixed": [
+    "Hash navigation kept stale projects[], preventing newly shared editor opening",
+    "Project selection retained previous canvas hash, allowing refresh to reopen another project",
+    "New project/successful deletion retained stale document link and canvas list",
+    "Viewer role reached document session but project navigation retained cached editor role"
+  ],
+  "navigationRegression": ".analysis/product-runs/2026-10-21T07-19-29-502Z-navigation-c1644b4d/navigation.json",
+  "navigationTestsPassed": 2,
+  "navigationDurationSeconds": 5.7,
+  "screenshots": "docs/screenshots/product-crud-2026-10-21/manifest.json",
+  "retainedFailures": [
+    ".analysis/product-runs/2026-10-21T07-12-04-343Z-crud-0e3516f9",
+    ".analysis/product-runs/2026-10-21T07-20-02-920Z-crud-9d28ce26",
+    ".analysis/product-runs/2026-10-21T07-22-54-880Z-crud-48753885",
+    ".analysis/product-runs/2026-10-21T07-27-39-329Z-crud-dd2359d6"
+  ],
+  "testCorrections": "Authorization exit3, missing canvas exit1, conflict exit4; external deletion explicitly opens target instead of assuming mutable list order; actions and cleanup bounded",
+  "notClaimed": [
+    "Project/canvas deletion is an explicit admin operation, not recovered by document undo",
+    "Navigation metadata may need revalidation after another client's changes; document edits and role revocation use realtime channel",
+    "Screenshots show earlier baseline success; final strict viewer-navigation checks are in final run",
+    "No long-offline or every-OS claim from this short CRUD run"
+  ]
+}

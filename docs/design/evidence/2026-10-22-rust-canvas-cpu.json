@@ -1,0 +1,77 @@
+{
+  "binarySha256": "6bf27275ce967214a66afe4a40f07c854decf710181b640e725b1fd0678874f4",
+  "build": "debug test",
+  "canvasSourceSha256": "516eba50e57002208accaa4b77b1adc25ea6a0ec70448a80bb56373c4ecebe61",
+  "cases": [
+    {
+      "coldCpuMs": 981.426208,
+      "coldTextureUpdates": 41,
+      "coldVertices": 160,
+      "objects": 100,
+      "singleChangedColorCpuMs": 45.9055,
+      "singleChangedColorTextureUpdates": 1,
+      "viewport": [
+        1280,
+        900
+      ],
+      "warmP50Ms": 2.417417,
+      "warmP95Ms": 22.401457999999998,
+      "warmSamples": [
+        2.316375,
+        2.325917,
+        2.3337499999999998,
+        2.35875,
+        2.361125,
+        2.388625,
+        2.417417,
+        2.451791,
+        2.4575,
+        2.4659579999999997,
+        2.491292,
+        22.401457999999998
+      ],
+      "warmTextureUpdates": 0
+    },
+    {
+      "coldCpuMs": 1935.502458,
+      "coldTextureUpdates": 57,
+      "coldVertices": 224,
+      "objects": 1000,
+      "singleChangedColorCpuMs": 263.632208,
+      "singleChangedColorTextureUpdates": 1,
+      "viewport": [
+        1280,
+        900
+      ],
+      "warmP50Ms": 20.96775,
+      "warmP95Ms": 282.25183300000003,
+      "warmSamples": [
+        20.0805,
+        20.253125,
+        20.296917,
+        20.435624999999998,
+        20.606375,
+        20.823917,
+        20.96775,
+        21.313166000000002,
+        21.574125,
+        22.431333000000002,
+        24.919,
+        282.25183300000003
+      ],
+      "warmTextureUpdates": 0
+    }
+  ],
+  "contentSourceSha256": "2b75d6e19bf9264fd6b6945cca34f837d70a4fc40afc0a6e95db14219f3ad3a5",
+  "correctness": "passed",
+  "latencyTargetEvaluated": false,
+  "limitations": [
+    "system font database is process-global, so per-case cold Canvas caches do not mean a fresh OS font cache",
+    "no injected network delay or display acknowledgement",
+    "headless viewport culls invisible raster layers but computes the full source model"
+  ],
+  "lockSha256": "584eeed5756b15b8617a84dc5866eac39d69d87b5e4e98e36c6be1b780dc1e95",
+  "scope": "actual CanvasView::show in egui Context::run + tessellation, no OS input/window/GPU presentation or peer synchronization",
+  "status": "measured",
+  "testSourceSha256": "a23d6bad80acb620b7a2c4cfc7f2dcf5091163896fe0a3dcfe467e9b2949bb25"
+}

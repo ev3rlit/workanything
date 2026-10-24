@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T16:06:44.757Z",
+  "status": "failed",
+  "cases": [
+    {
+      "name": "start exact own four windows native host and namespace-aware Rust",
+      "status": "passed",
+      "details": {
+        "ownWindows": 4,
+        "namespaceOpaque": true,
+        "receivers": 0
+      },
+      "milliseconds": 5801
+    },
+    {
+      "name": "four real captures deleted with their canvases free all slots and preserve original OS windows",
+      "status": "passed",
+      "details": {
+        "captures": 4,
+        "actualCliJpegBytes": 3992,
+        "slotsReusedForFifth": true,
+        "receivers": 0,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 3883
+    },
+    {
+      "name": "object deletion preserves owner CLI list and close while project deletion cleans captures",
+      "status": "passed",
+      "details": {
+        "objectOwnerClosePreserved": true,
+        "projectCapturesClosed": 2,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 2116
+    },
+    {
+      "name": "host transport outage does not fail document deletion and reconnect reconciles the orphan",
+      "status": "passed",
+      "details": {
+        "deleteMs": 1,
+        "statusReturned200": true,
+        "reconciledAfterReconnect": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 9002
+    },
+    {
+      "name": "server restart reuses namespace and reclaims a deletion made while the host was unreachable",
+      "status": "passed",
+      "details": {
+        "namespacePreserved": true,
+        "orphanReclaimed": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 1234
+    },
+    {
+      "name": "fresh database scope cleanup cannot enumerate or close another installation private capture",
+      "status": "passed",
+      "details": {
+        "freshNamespacesDiffer": true,
+        "otherCaptureSurvived": true,
+        "inventoryHasOnlyOpaqueScopeCounts": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 1113
+    },
+    {
+      "name": "scope deletion cancels an actual capture whose own receiver navigation is pending",
+      "status": "passed",
+      "details": {
+        "lateSessionPublished": false,
+        "actualPendingReceiverClosed": true,
+        "originals": {
+          "windows": 4,
+          "pidUnchanged": true
+        }
+      },
+      "milliseconds": 395
+    },
+    {
+      "name": "request delayed before host arrival is cleaned after deleted-canvas revalidation",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    }
+  ],
+  "scope": "Actual current Rust/CLI and native capture receivers for four explicitly approved own X11 windows. Real HTTP document deletion, transport interruption, restart and delayed receiver navigation.",
+  "limits": [
+    "Dedicated own Xvfb display and fixture only; no external-user windows or profiles.",
+    "No product GUI/keyboard behavior or one-hour stability claim.",
+    "Electron public webRequest delays only the new own capture receiver navigation in the pending-open fault case; media APIs and product methods are not replaced.",
+    "Fresh databases have separate installation namespaces. Simultaneous backup clones sharing a private host token remain the same logical installation."
+  ],
+  "installationNamespaceSha256": "cdcbc6d53e8fe8a5d0d9d3ae7cc4a3db2a13e10e98a8539e2b9dda86923cfb2d",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///app/scripts/native-window/scope-lifecycle.mjs:72:503\n    at async step (file:///app/scripts/native-window/scope-lifecycle.mjs:23:120)\n    at async file:///app/scripts/native-window/scope-lifecycle.mjs:71:2",
+  "cleanup": {
+    "ownedTestProcessesStopped": true,
+    "explicitTestExit": true,
+    "productNormalQuitNotClaimed": true
+  },
+  "finishedAt": "2026-10-21T16:07:08.894Z"
+}

@@ -1,0 +1,20 @@
+{
+  "binarySha256": "be339c2fb0d687610ecd79fbb7cdceb6bf393c692a96936c13166822776c9577",
+  "canvasSha256": "c842294fb2175ab132b703e5756b93937342dfc2c3fecaf000129a5e04120a63",
+  "cases": 8,
+  "lockSha256": "50321478f20eda4b7befe779ce467b95e0f45233bcf1e0ee2d5a95ef4d500487",
+  "passed": [
+    "two nonadmin actual WS editors",
+    "offline point coordinate edits preserve another point/foreign peer data",
+    "personal undo reverts only own point",
+    "concurrent point deletion wins; no resurrection",
+    "server atomic stale revision rejects SVG scalar rewrite",
+    "SVG multiple contours and original archive preserved",
+    "one undo removes own normalized SVG/archive",
+    "peer SVG metadata/title survive undo"
+  ],
+  "scope": "actual native DocumentSession/common-core/server transport; headless egui pointer test separately; no OS presented GUI/input claim",
+  "serverSha256": "84cad06e944086a2b0503ce3e50cfb2efb1f58ac1c387df292be71855407da4b",
+  "sourceSha256": "19d181a0205f1fca78112547798b13008de644d840d443b99018c3d4e4fb271e",
+  "status": "passed"
+}

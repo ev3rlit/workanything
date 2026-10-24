@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-21T16:31:48.076Z",
+  "algorithm": "sha256",
+  "summary": {
+    "path": "docs/design/evidence/2026-10-21-desktop-save-guard.json",
+    "bytes": 9248,
+    "sha256": "3a1de0db2a2ab4f0bcb2e584b465bafd26f333c69f49c517dac90f12234b2676"
+  },
+  "files": [
+    {
+      "path": "passed/desktop-save-guard.json",
+      "bytes": 75347,
+      "sha256": "c865e46c21a1e5395e3b08c01e6f297265043fdde17f51ae75875230e19c4e28",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/desktop-save-guard.json"
+    },
+    {
+      "path": "passed/mock-dialogs.jsonl",
+      "bytes": 266,
+      "sha256": "9cea0395243e851a061d80b03dfaefaaa9a72f082f5c35f5a9093765f8702ceb",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/mock-dialogs.jsonl"
+    },
+    {
+      "path": "passed/guard-predicate-source.cjs",
+      "bytes": 953,
+      "sha256": "676a7dde0f9f9e93766dfc821aeaa9938a82c33c117a85fd80fc8a1dda9de8ad",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/guard-predicate-source.cjs"
+    },
+    {
+      "path": "passed/01-denied-pending.png",
+      "bytes": 91678,
+      "sha256": "bd717b6eebbf551f59398ae782c9d0f4c8c118d73e7386261d36697148f4893e",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/01-denied-pending.png"
+    },
+    {
+      "path": "passed/02-connecting-pending.png",
+      "bytes": 86662,
+      "sha256": "846666bd5b52dc8c88a4df17faa2ec226cccccacf1da4b400fdc2b3a65bfe752",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/02-connecting-pending.png"
+    },
+    {
+      "path": "passed/03-server-and-device-saved.png",
+      "bytes": 90743,
+      "sha256": "b0fa1d35f5664a29cf8536766f012e6fb37f13df7e34245c536f91ba5433c714",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/03-server-and-device-saved.png"
+    },
+    {
+      "path": "passed/04-dashboard.png",
+      "bytes": 62027,
+      "sha256": "9d6746d8a44d29e242dfd67cd4b9b70ad1116723501c1a2860bc17e46181f20b",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/04-dashboard.png"
+    },
+    {
+      "path": "passed/task.log",
+      "bytes": 675,
+      "sha256": "d559185c11d5ddc557719c676914d4035b67cc0baaa9adea2fb18596e44800a7",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/actual-product-final.log"
+    },
+    {
+      "path": "setup-failed-1/desktop-save-guard.json",
+      "bytes": 73661,
+      "sha256": "890a08b733aba83ca08c8e3850402c51bd0729346b7cdf5d07eebd087f6a553a",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-28-45-855Z-desktop-save-guard-b4a4d509/desktop-save-guard.json"
+    },
+    {
+      "path": "setup-failed-1/harness-source.mjs",
+      "bytes": 13975,
+      "sha256": "ec1013bb706c0d69d6e64d4d24e0d67f3d3f7e43df2f143b5cce0800e74d573c",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-28-45-855Z-desktop-save-guard-b4a4d509/sources/scripts/tests/desktop-save-guard.mjs"
+    },
+    {
+      "path": "setup-failed-1/task.log",
+      "bytes": 931,
+      "sha256": "826a92bd8a7e49685ebefaa38eb50dac28b039020c718ddd171498f39f17a30b",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/actual-product.log"
+    },
+    {
+      "path": "setup-failed-2/desktop-save-guard.json",
+      "bytes": 74557,
+      "sha256": "6071a94f67af6cb3b4e190dadba9d4dc6af06d94aab8a0ce47359674e6e51c76",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-29-37-467Z-desktop-save-guard-a356db9d/desktop-save-guard.json"
+    },
+    {
+      "path": "setup-failed-2/harness-source.mjs",
+      "bytes": 14403,
+      "sha256": "81cd531b5d20751d72e81b55bfef9c1a0fdb1b19f1d59974ca194761efa550bf",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-29-37-467Z-desktop-save-guard-a356db9d/sources/scripts/tests/desktop-save-guard.mjs"
+    },
+    {
+      "path": "setup-failed-2/task.log",
+      "bytes": 931,
+      "sha256": "bbd0a295a8c069c71d6ac7e79c2f8929060c10c901d7707cd07b6bc0a55f12dc",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/actual-product-diagnostic.log"
+    },
+    {
+      "path": "setup-failed-2/failure.png",
+      "bytes": 80777,
+      "sha256": "b4ebe0a4652e2a1f86b42fdedb6a6dfb4d288ee2d303d1d445aa5a7446b636ec",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-29-37-467Z-desktop-save-guard-a356db9d/failure.png"
+    },
+    {
+      "path": "before/main.cjs",
+      "bytes": 17132,
+      "sha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/before/main.cjs"
+    },
+    {
+      "path": "before/policy.cjs",
+      "bytes": 1241,
+      "sha256": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/before/policy.cjs"
+    },
+    {
+      "path": "before/App.tsx",
+      "bytes": 64522,
+      "sha256": "e0a0b0a3ad0bcf76fa782b226795c2c3871996728af2e431cd4c6cb9ab1d15cc",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/before/App.tsx"
+    },
+    {
+      "path": "before/lifecycle.test.cjs",
+      "bytes": 5972,
+      "sha256": "a7cade69324ebd1b67ab5f4049a348c78948d462c37022bbbd12a01e49757d89",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/before/lifecycle.test.cjs"
+    },
+    {
+      "path": "before/baseline-regression.test.cjs",
+      "bytes": 7603,
+      "sha256": "1b0187e69f9286096549e6445f8ad0b0fbf3974f62cbec60ea952661773f4e4c",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/baseline-regression.test.cjs"
+    },
+    {
+      "path": "before/baseline-tests.log",
+      "bytes": 5528,
+      "sha256": "239664337ea2ff4d08dfb7e8376f967296b0250ea5bf64dde6dad46b91cd1891",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/baseline-tests.log"
+    },
+    {
+      "path": "sources/apps/web/src/App.tsx",
+      "bytes": 64863,
+      "sha256": "26da424b10c87005caca1045914235829d206d57efbd2e63c755791b282a7eeb",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/sources/apps/web/src/App.tsx"
+    },
+    {
+      "path": "sources/apps/web/src/saveState.ts",
+      "bytes": 696,
+      "sha256": "49d70c31d9a865ef5882df1f112b99b55142a645c6acb3bb7eebb143fa681955",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/sources/apps/web/src/saveState.ts"
+    },
+    {
+      "path": "sources/apps/desktop/main.cjs",
+      "bytes": 18277,
+      "sha256": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/sources/apps/desktop/main.cjs"
+    },
+    {
+      "path": "sources/apps/desktop/tests/lifecycle.test.cjs",
+      "bytes": 10011,
+      "sha256": "554360bf4f4863b131b4ea2edaccae43c328929c7c89b24dae45318aabaa9469",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/sources/apps/desktop/tests/lifecycle.test.cjs"
+    },
+    {
+      "path": "sources/scripts/tests/desktop-save-guard.mjs",
+      "bytes": 14423,
+      "sha256": "8b94d250b0d8430bf237ac2a289be27fb70c65d48e8cb3f0971553b9285d2826",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/sources/scripts/tests/desktop-save-guard.mjs"
+    },
+    {
+      "path": "sources/apps/web/tests/saveState.test.ts",
+      "bytes": 1481,
+      "sha256": "8d5c15de5a71ce8753be5a1955000b9f6d730721568e14a5cab34f4be0791575",
+      "exactCopyOf": "apps/web/tests/saveState.test.ts"
+    },
+    {
+      "path": "sources/Taskfile.yml",
+      "bytes": 26392,
+      "sha256": "abf172c262f5f18230f40504726f335b4ceada63236284c298cf48d287484e2d",
+      "exactCopyOf": "Taskfile.yml"
+    },
+    {
+      "path": "validation/task-check.log",
+      "bytes": 54210,
+      "sha256": "ed6ab542d1dd8ebf6f620b12a65d62773a9741a6977fa8e73a7f8ab4cc6d0f3a",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/task-check.log"
+    },
+    {
+      "path": "validation/desktop-tests.log",
+      "bytes": 3240,
+      "sha256": "0aa310d48942824296d90941e8adb376d3bef45f47ab71cfe401c913cbff9400",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/fixed-tests.log"
+    },
+    {
+      "path": "validation/package.log",
+      "bytes": 748,
+      "sha256": "6ef9de1a6601a970859fa7a1dec61c619fda544ff60603c6f6aeabc94308bf49",
+      "exactCopyOf": ".analysis/experiments/desktop-save-guard-20261022/package.log"
+    },
+    {
+      "path": "passed/desktop-build.json",
+      "bytes": 67042,
+      "sha256": "582bb37b892315730ac6c075446190ca9d2aca628155f51ce5557b17cf9bdf7b",
+      "exactCopyOf": "apps/desktop/dist/2026-10-21T16-28-00-507Z-370475fd/desktop-build.json"
+    },
+    {
+      "path": "source-verification.json",
+      "bytes": 1366,
+      "sha256": "11a9ea348bba47cf6b218b0280d29ff542b77688c1603b83914c0583479971b1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2394,
+      "sha256": "169536ab05d12ed23ac3d9758c84eb6e53a5e764690f9a4b1920c5bef4174944"
+    },
+    {
+      "path": "validation/docs-check.log",
+      "bytes": 224,
+      "sha256": "595a151c62e22b9ec67bfbc3d93cf9cf13b1527f429e3611b63c88c925099b2c"
+    }
+  ]
+}

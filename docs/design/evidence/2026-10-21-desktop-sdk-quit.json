@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "sourceRun": ".analysis/product-runs/2026-10-21T11-44-47-815Z-desktop-sdk-quit-763c5e47",
+  "sourceReportSha256": "8162126cef3888a73f2ca91aee1472ff609e8f75b159e9ff53d5a03d6d0e0ca2",
+  "package": {
+    "manifest": "apps/desktop/dist/2026-10-21T11-31-44-513Z-4a6d51f1/desktop-build.json",
+    "builtAt": "2026-10-21T11:32:01.697Z",
+    "electron": "44.9.2",
+    "manifestSha256": "b3f3e6bd9d6014dbb39d38baacad7f413fd5781d655cd7c1c439b96d695a1bf0",
+    "executableSha256": "ad2afb2440c68acdb85eaa0f086480187f2e9526756dbc52a50bef693b64bdb5"
+  },
+  "sourceHashes": {
+    "scripts/tests/desktop-sdk-quit-probe.mjs": "a294957b1baf0272cf835aa76e60d4bcd87f62938a2c179f9941ceeac42e9cd0",
+    "node_modules/playwright-core/lib/coreBundle.js": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d"
+  },
+  "sdk": {
+    "version": "1.64.1",
+    "sourceEvidence": [
+      {
+        "file": "node_modules/playwright-core/lib/coreBundle.js",
+        "lineStart": 45599,
+        "lineEnd": 45605,
+        "sha256": "0c341880d0ae2bb61a392d30c9ec636027b82299d51eab5a11ff1e29595ca66a",
+        "snippet": "        this._browserContext.setCustomCloseHandler(async () => {\n          const electronHandle = await this._nodeElectronHandlePromise;\n          await electronHandle.evaluate(({ app }) => app.quit()).catch(() => {\n          });\n          this._nodeConnection.close();\n          await appClosePromise;\n        });"
+      },
+      {
+        "file": "node_modules/playwright-core/lib/coreBundle.js",
+        "lineStart": 45738,
+        "lineEnd": 45738,
+        "sha256": "15109051ab5cf6e7f8e2a33962d356c824c7b29d5cc60bf78e3bf94d17d6dce8",
+        "snippet": "        const debuggerDisconnectPromise = waitForLine(progress2, launchedProcess, /Waiting for the debugger to disconnect\\.\\.\\./);"
+      },
+      {
+        "file": "node_modules/playwright-core/lib/coreBundle.js",
+        "lineStart": 45743,
+        "lineEnd": 45746,
+        "sha256": "c9572dc802829262a326c6814dbfe098309fdbf2b627195a147f754ee74f56a7",
+        "snippet": "          debuggerDisconnectPromise.then(() => {\n            nodeTransport.close();\n          }).catch(() => {\n          });"
+      },
+      {
+        "file": "node_modules/playwright-core/lib/coreBundle.js",
+        "lineStart": 10072,
+        "lineEnd": 10080,
+        "sha256": "e9fc4e5e8a44e786ac3bf645bfddb806e8eadea7bccb9aae0a67c3aa6d280733",
+        "snippet": "  spawnedProcess.once(\"close\", (exitCode, signal) => {\n    options.log(`[pid=${spawnedProcess.pid}] <process did exit: exitCode=${exitCode}, signal=${signal}>`);\n    processClosed = true;\n    gracefullyCloseSet.delete(gracefullyClose);\n    killSet.delete(killProcessAndCleanup);\n    removeProcessHandlersIfNeeded();\n    options.onExit(exitCode, signal);\n    cleanup().then(fulfillCleanup);\n  });"
+      }
+    ],
+    "publicApi": "https://playwright.dev/docs/api/class-electronapplication#electron-application-close",
+    "nodeInspector": "https://nodejs.org/api/inspector.html#inspectorurl",
+    "childClose": "https://nodejs.org/api/child_process.html#event-close"
+  },
+  "hypothesis": "Direct app.quit does not invoke ElectronApplication's custom close handler; it relies on the stderr-triggered Node-inspector disconnect path. The probe distinguishes real PID exit, stdio close and debugger visibility. It does not assume this is the cause.",
+  "hypothesisStatus": "The intermittent12s failure did not reproduce in these two small single-attempt arms. No causal claim or product shutdown fix.",
+  "arms": [
+    {
+      "mode": "manual-app-quit",
+      "status": "passed",
+      "normalChecksMs": 258.41741699999966,
+      "processExitMsFromQuitRequest": 246.06229199999962,
+      "stdioCloseMsFromQuitRequest": 246.61866699999973,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "cleanup": {
+        "forced": false,
+        "remaining": []
+      },
+      "runtime": {
+        "versions": {
+          "node": "24.22.0",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.8",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "149",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026d",
+          "undici": "7.29.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.2.124.43-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "44.9.2",
+          "chrome": "152.0.7977.167"
+        },
+        "resourceTypes": [
+          "PipeWrap",
+          "PipeWrap",
+          "PipeWrap",
+          "ProcessWrap",
+          "PipeWrap",
+          "Timeout"
+        ],
+        "nodeInspectorActive": true
+      },
+      "mainEvents": [
+        {
+          "event": "observers-installed",
+          "time": 1792583088753,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "ProcessWrap",
+            "PipeWrap",
+            "Timeout"
+          ]
+        },
+        {
+          "event": "before-quit",
+          "time": 1792583091569,
+          "windows": 2,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "ProcessWrap",
+            "PipeWrap"
+          ],
+          "defaultPrevented": true
+        },
+        {
+          "event": "before-quit",
+          "time": 1792583091589,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "SimpleShutdownWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "ProcessWrap",
+            "PipeWrap",
+            "Timeout"
+          ],
+          "defaultPrevented": true
+        },
+        {
+          "event": "before-quit",
+          "time": 1792583091693,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "defaultPrevented": false
+        },
+        {
+          "event": "will-quit",
+          "time": 1792583091694,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "defaultPrevented": false
+        },
+        {
+          "event": "node-process-exit",
+          "time": 1792583091694,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "code": 0
+        },
+        {
+          "event": "quit",
+          "time": 1792583091694,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "defaultPrevented": false,
+          "code": 0
+        }
+      ],
+      "eventOrder": [
+        "stderr",
+        "child-exit",
+        "sdk-context-close",
+        "child-stdio-close",
+        "sdk-electron-close"
+      ],
+      "stderrObservation": "Waiting for the debugger to disconnect... before actual exit",
+      "nodeInspectorTcpBeforeQuit": {
+        "available": false,
+        "error": null
+      }
+    },
+    {
+      "mode": "public-sdk-close",
+      "status": "passed",
+      "normalChecksMs": 244.7383749999999,
+      "processExitMsFromQuitRequest": 233.27904099999978,
+      "stdioCloseMsFromQuitRequest": 233.60070799999994,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "cleanup": {
+        "forced": false,
+        "remaining": []
+      },
+      "runtime": {
+        "versions": {
+          "node": "24.22.0",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.8",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "149",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026d",
+          "undici": "7.29.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.2.124.43-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "44.9.2",
+          "chrome": "152.0.7977.167"
+        },
+        "resourceTypes": [
+          "PipeWrap",
+          "PipeWrap",
+          "PipeWrap",
+          "ProcessWrap",
+          "PipeWrap",
+          "Timeout"
+        ],
+        "nodeInspectorActive": true
+      },
+      "mainEvents": [
+        {
+          "event": "observers-installed",
+          "time": 1792583092269,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "ProcessWrap",
+            "PipeWrap",
+            "Timeout"
+          ]
+        },
+        {
+          "event": "before-quit",
+          "time": 1792583093270,
+          "windows": 2,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "ProcessWrap",
+            "PipeWrap"
+          ],
+          "defaultPrevented": true
+        },
+        {
+          "event": "before-quit",
+          "time": 1792583093290,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "SimpleShutdownWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "PipeWrap",
+            "ProcessWrap",
+            "PipeWrap",
+            "Timeout"
+          ],
+          "defaultPrevented": true
+        },
+        {
+          "event": "before-quit",
+          "time": 1792583093392,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "defaultPrevented": false
+        },
+        {
+          "event": "will-quit",
+          "time": 1792583093392,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "defaultPrevented": false
+        },
+        {
+          "event": "node-process-exit",
+          "time": 1792583093392,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "code": 0
+        },
+        {
+          "event": "quit",
+          "time": 1792583093392,
+          "windows": 0,
+          "inspectorActive": true,
+          "resources": [
+            "PipeWrap"
+          ],
+          "defaultPrevented": false,
+          "code": 0
+        }
+      ],
+      "eventOrder": [
+        "stderr",
+        "child-exit",
+        "child-stdio-close",
+        "sdk-electron-close",
+        "sdk-context-close",
+        "public-close-resolved"
+      ],
+      "stderrObservation": "Debugger ending on own private Node-inspector endpoint before actual exit",
+      "nodeInspectorTcpBeforeQuit": {
+        "states": {
+          "LISTEN": 1,
+          "ESTABLISHED": 1
+        },
+        "available": true,
+        "scope": "TCP states for this exact app PID and its own Node-inspector port only; no new debugger attachment"
+      }
+    }
+  ],
+  "changedSources": [],
+  "privateFixtureRemoved": true,
+  "priorOwnerFailure": ".analysis/product-runs/2026-10-21T11-32-22-907Z-owner-1021c8a5/owner.json",
+  "detachedGpuQuitSamePackage": ".analysis/product-runs/2026-10-21T11-34-25-726Z-desktop-gpu-quit-3f30f7d3/desktop-gpu-quit.json",
+  "limits": [
+    "Each arm runs once; a successful small arm does not disprove an intermittent failure in the complete owner flow.",
+    "Only documented SDK APIs/public process and inspector observations are used. No extra debugger connection, private SDK manipulation, product hook, app.exit or forced cleanup is counted as success.",
+    "The manual arm retains any original12s failure even when a later diagnostic public close releases the process. Browser-context events, process exit and stdio close are separate observations.",
+    "Public summary omits the now-closed private Node-inspector WebSocket address. Complete original stderr/event/sample data remains in the immutable local run above.",
+    "The manual arm TCP enumeration was unavailable; no connection count is inferred. The SDK arm observed LISTEN1/ESTABLISHED1 before shutdown. Inspector URL active indicates its server, not whether the SDK connection still exists.",
+    "Normal checks timing includes PID/server/owner assertions; the process-exit and stdio-close times are separately calculated from observed ChildProcess events."
+  ],
+  "rawPublicEvidence": "docs/design/evidence/2026-10-21-desktop-sdk-quit-raw.json",
+  "rawPublicCopySha256": "8162126cef3888a73f2ca91aee1472ff609e8f75b159e9ff53d5a03d6d0e0ca2",
+  "rawPublicCopyNote": "The exact original includes already-closed private fixture debugger endpoints; no live credentials, tokens or user profile are part of the document contract.",
+  "ownerHarnessFollowup": {
+    "status": "passed",
+    "cases": 11,
+    "evidence": "docs/design/evidence/2026-10-21-owner-sdk-close.json",
+    "sourceRun": ".analysis/product-runs/2026-10-21T11-47-20-623Z-owner-1e278b7f",
+    "sourceReportSha256": "f7685cc94d805cdc7688d6176a59cfb9d70c261e304f6c391ae098b9b6fe3645",
+    "harness": "scripts/tests/owner.mjs",
+    "harnessSha256": "3c49cfd5d04f7dc6bb4e149f25e8594d655fec9e74f0695ea315de6dc06359f6",
+    "normalCloses": [
+      {
+        "publicSdkClose": true,
+        "milliseconds": 304.0836250000002,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true
+      },
+      {
+        "publicSdkClose": true,
+        "milliseconds": 940.1612920000007,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true
+      }
+    ],
+    "cleanup": {
+      "bounded": true,
+      "trackedChildren": 36,
+      "remaining": [],
+      "profileProcessesTerminated": 0,
+      "privateFixtureRemoved": true
+    },
+    "productChange": false,
+    "correction": "Use public ElectronApplication.close with actual exit0/PID/server/owner assertions inside the original12s bound. Earlier manual app.quit path and failed original remain preserved.",
+    "causality": "This full owner run passes after harness correction. The intermittent12s original failure was not reproduced by the small two-arm probe, so its cause is not established."
+  }
+}

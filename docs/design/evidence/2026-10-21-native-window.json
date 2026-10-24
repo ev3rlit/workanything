@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "blocked",
+  "platform": "darwin",
+  "arch": "arm64",
+  "electron": "44.9.2",
+  "phase": "decode-own-frame",
+  "screenPermission": "granted",
+  "selection": {
+    "sourceCount": 4,
+    "matchedById": true,
+    "matchedByTitle": true,
+    "visible": true,
+    "focused": false,
+    "minimized": false,
+    "ownTitleMatches": true
+  },
+  "stillCapture": {
+    "status": "blocked",
+    "reason": "screencapture -l exact own window: could not create image from window"
+  },
+  "stream": {
+    "status": "blocked",
+    "created": true,
+    "firstDecodedFrame": false,
+    "videoReadyState": 0,
+    "videoWidth": 0,
+    "videoHeight": 0,
+    "trackReadyState": "live",
+    "trackMuted": false,
+    "documentVisibility": "visible",
+    "hasFocus": false
+  },
+  "osInput": {
+    "status": "unverified",
+    "attempted": false
+  },
+  "unrelatedWindowPixelsRequested": false,
+  "deadlines": {
+    "operationMs": 25000,
+    "hardProcessMs": 35000,
+    "note": "The outer hard deadline leaves 10 seconds for startup diagnostics, report flush and process cleanup."
+  },
+  "sourceSha256": "c1f0ccbf857e8edb796fc3367e8b6784467f32873f4cf1a4eb455431fbcfa30c",
+  "rawEvidence": {
+    "path": ".analysis/product-runs/2026-10-21T04-43-39-861Z-native-capture-be5f04b0/native-capture.json",
+    "sha256": "22412d3759e1424cdc1fbbccc1a7bf2a98f812a538efc87a11580d665b9a0d48"
+  },
+  "limits": [
+    "Own disposable window only. No OS permission changes, no physical IME/input or other-window capture.",
+    "No still or decoded streaming image was obtained. Do not infer native OS capture support from browser/CDP screenshots.",
+    "Do not repeat without a new cause or environment change."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-product-current.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window.json",
+      "bytes": 30981,
+      "sha256": "f3165e5cc55271386f3b1888d9cf3878fa54617dab8ae2126c2775599bb173fa"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-product-current-flow.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window-product.json",
+      "bytes": 19013,
+      "sha256": "8729988ae7b5f0dc53c963cdc3857e8680df2f37cb78c10ed685e42f5812d658"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-product-pixel-initial.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T12-51-06-717Z-native-window-7980a2fc/native-window.json",
+      "bytes": 25356,
+      "sha256": "96e3fcd8676613135cac3a9015c014a154043a06ed7bb8783cb50e32ed108db5"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/current-native-window-shared.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window-shared.png",
+      "bytes": 149452,
+      "sha256": "2227504e17804e0fb68415b97c28ed65485e6d08401ef0885083afb2fe1e0a4f"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/current-native-window-peer.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window-peer.png",
+      "bytes": 149650,
+      "sha256": "961c3425676e0ea3d713071af1581b81f733f23650738625a420a3ef7280574f"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/current-native-window-fixed.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window-fixed.png",
+      "bytes": 17512,
+      "sha256": "a32d6b49a92b23d120d86b162e442a5a796ea4c9b54dc33d58cc6b241718dbd2"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/current-native-window-after-restart.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window-after-restart.png",
+      "bytes": 164400,
+      "sha256": "f1a43cd145c01e1d4800723702c944e6887451d0719b846a28d481dbd2fc7c1f"
+    }
+  ],
+  "secretShapeMatches": 0,
+  "scope": "Exact current lifecycle/focus/registration full7product run d753130c, its four own-fixture images, and preceding first-white-frame failure7980a2fc. Not a one-hour pass."
+}

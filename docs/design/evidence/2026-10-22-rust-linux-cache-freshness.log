@@ -1,0 +1,60 @@
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.04kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/workanything-native-binaries:136977b4e849
+#2 DONE 0.4s
+
+#3 [internal] load metadata for docker.io/library/workanything-rust-material:c6afab25
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 DONE 0.2s
+
+#5 [stage-1 1/3] FROM docker.io/library/workanything-rust-material:c6afab25@sha256:1945efe6472f9df81ebb1712864763bfc98c4896705156569bb84ae43f98ca58
+#5 resolve docker.io/library/workanything-rust-material:c6afab25@sha256:1945efe6472f9df81ebb1712864763bfc98c4896705156569bb84ae43f98ca58 0.2s done
+#5 DONE 0.2s
+
+#6 [build 1/5] FROM docker.io/library/workanything-native-binaries:136977b4e849@sha256:7b60b80066e514516686745dcba0bf53ce4bf3690967282ea0df37e256d9d956
+#6 resolve docker.io/library/workanything-native-binaries:136977b4e849@sha256:7b60b80066e514516686745dcba0bf53ce4bf3690967282ea0df37e256d9d956 0.2s done
+#6 DONE 0.2s
+
+#7 [internal] load build context
+#7 transferring context: 968.55kB 0.1s done
+#7 DONE 0.2s
+
+#8 [build 2/5] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/5] COPY Cargo.toml Cargo.lock ./
+#9 CACHED
+
+#10 [build 4/5] COPY crates/ ./crates/
+#10 DONE 0.5s
+
+#11 [build 5/5] RUN --mount=type=cache,id=wa-rust-material-registry,target=/usr/local/cargo/registry --mount=type=cache,id=wa-rust-material-target,target=/src/target cargo build -p wa-material --bin wa-material-worker --example verify_material && mkdir -p /out && cp target/debug/wa-material-worker target/debug/examples/verify_material /out/
+#11 2.588    Compiling wa-render v0.1.0 (/src/crates/wa-render)
+#11 3.682 error[E0609]: no field `anywhere` on type `&TextSpec`
+#11 3.686   --> crates/wa-render/src/text_layout.rs:90:21
+#11 3.686    |
+#11 3.686 90 |             if spec.anywhere {
+#11 3.686    |                     ^^^^^^^^ unknown field
+#11 3.686    |
+#11 3.686    = note: available fields are: `id`, `text`, `x`, `y`, `width` ... and 10 others
+#11 3.686 
+#11 4.099 For more information about this error, try `rustc --explain E0609`.
+#11 4.112 error: could not compile `wa-render` (lib) due to 1 previous error
+#11 ERROR: process "/bin/sh -c cargo build -p wa-material --bin wa-material-worker --example verify_material && mkdir -p /out && cp target/debug/wa-material-worker target/debug/examples/verify_material /out/" did not complete successfully: exit code: 101
+------
+ > [build 5/5] RUN --mount=type=cache,id=wa-rust-material-registry,target=/usr/local/cargo/registry --mount=type=cache,id=wa-rust-material-target,target=/src/target cargo build -p wa-material --bin wa-material-worker --example verify_material && mkdir -p /out && cp target/debug/wa-material-worker target/debug/examples/verify_material /out/:
+3.682 error[E0609]: no field `anywhere` on type `&TextSpec`
+3.686   --> crates/wa-render/src/text_layout.rs:90:21
+3.686    |
+3.686 90 |             if spec.anywhere {
+3.686    |                     ^^^^^^^^ unknown field
+3.686    |
+3.686    = note: available fields are: `id`, `text`, `x`, `y`, `width` ... and 10 others
+3.686 
+4.099 For more information about this error, try `rustc --explain E0609`.
+4.112 error: could not compile `wa-render` (lib) due to 1 previous error
+------

@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "source": ".analysis/product-runs/2026-10-21T14-39-28-227Z-desktop-gpu-quit-c068f4db/desktop-gpu-quit.json",
+  "rawManifest": "docs/design/evidence/desktop-quit-native-trace-2026-10-21/performance-comparison/manifest.json",
+  "diagnosticOnly": true,
+  "package": {
+    "builtAt": "2026-10-21T14:18:18.670Z",
+    "manifest": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/diagnostic-desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "86028a6dbb0a8b246ea7914951d38b211c096f8b3c0c62011cb68f9b85f5c31d",
+    "manifestSha256": "9de7295affde7a27a182e3ab81bade859e47fea2d4ba94f94c7c60e913949344",
+    "diagnosticOnly": true,
+    "originalManifestSha256": "62ea47e96185f187aa55792b28c3c4ffb5207b476aed11731b666dc7ba20d3dc",
+    "originalMainSha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+    "diagnosticMainSha256": "b8b42abfe0fe071dfe02137d2e983c63407b02fcf011c982da5ad657dec41a69"
+  },
+  "comparison": {
+    "feature": "DeclarativePerformanceObserver",
+    "argument": "--disable-features=DeclarativePerformanceObserver",
+    "fixedPackageManifestSha256": "9de7295affde7a27a182e3ab81bade859e47fea2d4ba94f94c7c60e913949344",
+    "chromiumCommit": "dd78960ccd8a03a2fe1f629543d27783885b78e9",
+    "guardSources": [
+      {
+        "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/content/browser/storage_partition_impl.cc",
+        "sha256": "4b6338ca50957ea1ff759ace79aa048178d8161b049a7b65c6bc6015eb39626e",
+        "lines": "1613-1617"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+        "sha256": "5392a91cb03f5d0a427d5e0a0a06c9c1ef4f00cc8499dbce28fd7eec3a5a6e02",
+        "lines": "2228-2238"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/content/browser/declarative_performance_observer/declarative_performance_observer_store.cc",
+        "sha256": "bb381cfaa0d644b01be42f0364b3dd4a5c8c3c9a2042580e45de7745378b13c9",
+        "lines": "36-37,375-397,551-566"
+      }
+    ],
+    "scope": "Diagnostic feature comparison only. Original-phase main, GPU scene, sandbox/security,12s deadline and normal quit assertions are unchanged. This is not a canonical product feature decision."
+  },
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "b3d0d42c5bd68e1c56a0f728c1257f97a977d63190fbb1f62e49b47f1caa008a",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "changedSources": [],
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "appPid": 57346,
+      "serverPid": 57350,
+      "exitMs": 1541.9045419999984,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "comparisonArgv": {
+        "appPid": 57346,
+        "spawnArgs": [
+          "--remote-debugging-port=0",
+          "--remote-debugging-address=127.0.0.1",
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "observedFeatureArguments": [
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "gpuSecuritySwitchesUnchanged": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:39:41.541Z",
+        "files": [],
+        "durationMs": 7.533041999999114,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:39:43.087Z",
+        "files": [],
+        "durationMs": 4.305749999999534,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "documentSurvivedDetach": {
+        "nativeClientId": "a82aa9b7-8529-4453-8b1d-367c3182dd2b",
+        "appliedRevision": "30271a07-f874-4fc1-8084-d3021ad463b7",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "traceCount": 26,
+      "requestCount": 1,
+      "stopCount": 1,
+      "saveQueryResult": {
+        "event": "save-query-result",
+        "sequence": 8,
+        "at": 1792593582048,
+        "pid": 57346,
+        "requestSequence": 1,
+        "stopSequence": 0,
+        "beforeQuitSequence": 1,
+        "quitting": false,
+        "quitReady": false,
+        "stopping": false,
+        "serverPid": 57350,
+        "serverExitCode": null,
+        "mainPresent": true,
+        "mainDestroyed": false,
+        "settingsPresent": true,
+        "windowCount": 2,
+        "resourceTypes": [
+          "PipeWrap",
+          "PipeWrap",
+          "PipeWrap",
+          "ProcessWrap",
+          "PipeWrap"
+        ],
+        "requestId": 1,
+        "queryCompleted": true,
+        "statusPresent": true,
+        "guardWouldWarn": false,
+        "offline": false,
+        "saving": false,
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false
+      },
+      "firstBeforeQuitToQuitEventMs": 109,
+      "gpuErrors": 0,
+      "angularRasterKinds": [
+        "gpu-angular",
+        "gpu-angular-zero",
+        "gpu-angular-turn",
+        "gpu-angular-negative"
+      ],
+      "gpuTimeAdvanced": true,
+      "actualChildExit": {
+        "event": "child-exit",
+        "at": "2026-10-21T14:39:43.082Z",
+        "stage": "normal-appkit-termination",
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "appPid": 57408,
+      "serverPid": 57417,
+      "exitMs": 509.2775839999995,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "comparisonArgv": {
+        "appPid": 57408,
+        "spawnArgs": [
+          "--remote-debugging-port=0",
+          "--remote-debugging-address=127.0.0.1",
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "observedFeatureArguments": [
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "gpuSecuritySwitchesUnchanged": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:39:47.697Z",
+        "files": [],
+        "durationMs": 6.463458000001992,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:39:48.212Z",
+        "files": [],
+        "durationMs": 5.443416000001889,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "documentSurvivedDetach": {
+        "nativeClientId": "277be08c-4d11-4deb-8252-871d4c6885be",
+        "appliedRevision": "42e04e44-6518-4d1a-bacb-e10bf7fc84d6",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "traceCount": 23,
+      "requestCount": 1,
+      "stopCount": 1,
+      "saveQueryResult": {
+        "event": "save-query-result",
+        "sequence": 7,
+        "at": 1792593587731,
+        "pid": 57408,
+        "requestSequence": 1,
+        "stopSequence": 0,
+        "beforeQuitSequence": 1,
+        "quitting": false,
+        "quitReady": false,
+        "stopping": false,
+        "serverPid": 57417,
+        "serverExitCode": null,
+        "mainPresent": true,
+        "mainDestroyed": false,
+        "settingsPresent": false,
+        "windowCount": 1,
+        "resourceTypes": [
+          "PipeWrap",
+          "PipeWrap",
+          "PipeWrap",
+          "ProcessWrap",
+          "PipeWrap"
+        ],
+        "requestId": 1,
+        "queryCompleted": true,
+        "statusPresent": true,
+        "guardWouldWarn": false,
+        "offline": false,
+        "saving": false,
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false
+      },
+      "firstBeforeQuitToQuitEventMs": 111,
+      "gpuErrors": 0,
+      "angularRasterKinds": [
+        "gpu-angular",
+        "gpu-angular-zero",
+        "gpu-angular-turn",
+        "gpu-angular-negative"
+      ],
+      "gpuTimeAdvanced": true,
+      "actualChildExit": {
+        "event": "child-exit",
+        "at": "2026-10-21T14:39:48.206Z",
+        "stage": "normal-appkit-termination",
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "appPid": 57463,
+      "serverPid": 57466,
+      "exitMs": 209.3906670000033,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "comparisonArgv": {
+        "appPid": 57463,
+        "spawnArgs": [
+          "--remote-debugging-port=0",
+          "--remote-debugging-address=127.0.0.1",
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "observedFeatureArguments": [
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "gpuSecuritySwitchesUnchanged": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:39:52.577Z",
+        "files": [],
+        "durationMs": 4.38445800000045,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:39:52.793Z",
+        "files": [],
+        "durationMs": 6.7583750000012515,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "documentSurvivedDetach": {
+        "nativeClientId": "477caa8c-7007-4176-8d89-20ed25082670",
+        "appliedRevision": "c9a7514b-431c-4c0b-99a0-fecccf7c2f94",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "traceCount": 23,
+      "requestCount": 1,
+      "stopCount": 1,
+      "saveQueryResult": {
+        "event": "save-query-result",
+        "sequence": 7,
+        "at": 1792593592617,
+        "pid": 57463,
+        "requestSequence": 1,
+        "stopSequence": 0,
+        "beforeQuitSequence": 1,
+        "quitting": false,
+        "quitReady": false,
+        "stopping": false,
+        "serverPid": 57466,
+        "serverExitCode": null,
+        "mainPresent": true,
+        "mainDestroyed": false,
+        "settingsPresent": false,
+        "windowCount": 1,
+        "resourceTypes": [
+          "PipeWrap",
+          "PipeWrap",
+          "PipeWrap",
+          "ProcessWrap",
+          "PipeWrap"
+        ],
+        "requestId": 1,
+        "queryCompleted": true,
+        "statusPresent": true,
+        "guardWouldWarn": false,
+        "offline": false,
+        "saving": false,
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false
+      },
+      "firstBeforeQuitToQuitEventMs": 110,
+      "gpuErrors": 0,
+      "angularRasterKinds": [
+        "gpu-angular",
+        "gpu-angular-zero",
+        "gpu-angular-turn",
+        "gpu-angular-negative"
+      ],
+      "gpuTimeAdvanced": true,
+      "actualChildExit": {
+        "event": "child-exit",
+        "at": "2026-10-21T14:39:52.786Z",
+        "stage": "normal-appkit-termination",
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "baseline": {
+    "evidence": "2026-10-21-desktop-quit-native-trace.json",
+    "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/desktop-gpu-quit.json",
+    "status": "failed",
+    "appExitExceededMs": 12000,
+    "sameDiagnosticManifestSha256": "9de7295affde7a27a182e3ab81bade859e47fea2d4ba94f94c7c60e913949344"
+  },
+  "observed": [
+    "Same immutable diagnostic package/original single-request phase. The only feature-disabling launch argument was DeclarativePerformanceObserver, verified using exact owned PID ps args.",
+    "All three original GPU fill/effect/time/Angular pixel and post-CDP-detach same-client peer revision checks passed; main tracing retained one request/one stop and saved state with no warning dialog.",
+    "All three normal exact-PID AppKit exits passed with0/null signal; own app/server disappeared and owner record was removed. No forced cleanup counted as success.",
+    "All six own-profile read-only filename/stat observations found no DPO database/journal/wal/shm files. Inspection took4.3-7.6ms each and never opened the database.",
+    "No slow-tail sample was triggered because all exits completed below2s."
+  ],
+  "interpretation": "The targeted comparison supports avoiding the DPO persistent-store BLOCK_SHUTDOWN initialization path identified in the exact-symbolicated baseline sample. It does not identify why the underlying OS __open syscall stalled, nor establish long-run or all-process shutdown stability.",
+  "limits": [
+    "Three repeated rounds in one subsequent run, not a statistical or long-duration stability claim.",
+    "Diagnostic package with insertion-only logging and test observation overhead, not the canonical normal product binary. The comparison additionally observes argv and profile metadata.",
+    "Database absence alone does not expose internal FeatureList state; the verified launch switch and immutable upstream guard supply the mechanism evidence.",
+    "No GPU/security/sandbox disable, Node inspector, app.exit or extended12s deadline. General JavaScript PerformanceObserver is separate from this experimental HTTP performance-policy/reporting feature.",
+    "Separate reentry fixes were not present in the fixed diagnostic package and must not be attributed to this comparison."
+  ],
+  "canonicalProductDecision": {
+    "scope": "macOS only, opt out of the unused experimental DPO reporting backend while preserving existing disabled-feature entries.",
+    "status": "Root source implementation and unit verification are separate; fresh normal-product package runtime validation is pending.",
+    "runtimeExpectationMetadata": "runtimePolicy.declarativePerformanceObserver=disabled-on-macos"
+  },
+  "normalProductFollowup": {
+    "evidence": "2026-10-21-desktop-quit-policy.json",
+    "package": "9fa40686",
+    "status": "passed",
+    "gpuQuitRounds": 3,
+    "ordinaryPerformanceObserver": "pending separate owner regression"
+  },
+  "sourceSymbolication": {
+    "evidence": "2026-10-21-desktop-quit-native-trace.json",
+    "field": "symbolicationFollowup",
+    "interpretation": "desktop-quit-native-trace-2026-10-21/symbolication/interpretation.json"
+  }
+}

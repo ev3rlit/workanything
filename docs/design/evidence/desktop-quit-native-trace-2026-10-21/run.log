@@ -1,0 +1,3 @@
+task: [verify:desktop-gpu-quit] node scripts/tests/desktop-gpu-quit.mjs
+Evidence: .analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/desktop-gpu-quit.json
+task: Failed to run task "verify:desktop-gpu-quit": exit status 1

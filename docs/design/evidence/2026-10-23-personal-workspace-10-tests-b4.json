@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "dateKst": "2026-10-23",
+  "status": "passed",
+  "command": "task verify:personal-workspace",
+  "run": ".analysis/personal-workspace/runs/2026-10-22T18-43-00-982Z-c25jsO",
+  "rawReport": ".analysis/personal-workspace/runs/2026-10-22T18-43-00-982Z-c25jsO/tests/results.json",
+  "environment": ".analysis/personal-workspace/runs/2026-10-22T18-43-00-982Z-c25jsO/environment.json",
+  "webBuildSha256": "b4db2a8ba4f8e958777410fb67a71f317efac7abfcdd4a8537e06bd3318e6631",
+  "webBuiltAt": "2026-10-22T18:41:18.274Z",
+  "serverBinarySha256": "67218c313bdf69e0a923ff892fc374d0cce4ed5c39d727e0b80ca42dd0bd9817",
+  "playwrightVersion": "1.64.1",
+  "stats": {
+    "startTime": "2026-10-22T18:43:08.431Z",
+    "duration": 36087.727,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "name": "새 프로필: 무로그인 생성·첨부·보기위치·재실행·오프라인·프로젝트 CRUD",
+      "status": "passed",
+      "durationMs": 4671
+    },
+    {
+      "name": "설정 로그인 보존·명시적 첨부 사본·실패 재시도·두 사용자·로그아웃",
+      "status": "passed",
+      "durationMs": 9194
+    },
+    {
+      "name": "미준비 패널 로딩 실패: 캔버스와 편집 보존",
+      "status": "passed",
+      "durationMs": 1776
+    },
+    {
+      "name": "새 공유 링크: 공개·팀원 전용·회수·설정 로그인·개인 작업 복귀",
+      "status": "passed",
+      "durationMs": 3515
+    },
+    {
+      "name": "저장소 거부: 메모리 편집·실패 표시·동일 문서 복구·새로고침",
+      "status": "passed",
+      "durationMs": 733
+    },
+    {
+      "name": "390px 화면: 패널 배타 열기·닫기·Escape·문서 도구 접근",
+      "status": "passed",
+      "durationMs": 682
+    },
+    {
+      "name": "두 서버·두 계정 전환: 개인 원본 유지·팀 목록과 캐시 격리",
+      "status": "passed",
+      "durationMs": 3500
+    },
+    {
+      "name": "실제 복제 ID: 두 서버·계정·대기변경 격리와 legacy 이행의 현재 ACL",
+      "status": "passed",
+      "durationMs": 7347
+    },
+    {
+      "name": "지속 프로필: 브라우저 정상 종료·오프라인 재실행·SIGKILL 후 문서/첨부/보기 복원",
+      "status": "passed",
+      "durationMs": 2433
+    },
+    {
+      "name": "부분 초기화 실패: 기존 개인 작업자와 의견 작성자 ID 보존",
+      "status": "passed",
+      "durationMs": 1015
+    }
+  ],
+  "screenshots": "docs/screenshots/product-personal-2026-10-23/verified10-b4/manifest.json",
+  "implementationChoices": [
+    "개인 Editor를 유지하고 활성 UI만 전역 입력과 dialog에 반응한다.",
+    "설정 로그인은 개인 저장 위치나 문서 전송을 바꾸지 않는다.",
+    "팀 사본 요청과 receipt를 원래 endpoint·계정·프로젝트에 보관하며 성공 응답 후에도 명시적 새 사본 요청 전까지 유지한다.",
+    "공개 build 자산의 Service Worker cache만 ignoreVary를 사용하고 인증 API는 캐시하지 않는다.",
+    "같은 ID fixture는 서버를 정지한 뒤 저장 owner backup/restore로 만들며 원본 SQLite를 직접 수정하지 않는다.",
+    "개인 작업자 조회만 성공하고 metadata 초기화가 실패해도 성공한 기존 작업자를 재사용해 의견 작성자 ID를 보존한다."
+  ],
+  "limits": [
+    "이 JSON은 production Chromium 개인·협업 UI 검증이다. Electron·OS IME·기기 실행·DB·CLI·agent 검증은 별도 실행 근거를 따른다.",
+    "저장소 거부·QuotaExceeded·이행 transaction abort는 브라우저 API 실패 주입이며 실제 디스크를 가득 채운 실험은 아니다.",
+    "두 서버는 같은 macOS 호스트의 별도 포트·데이터 디렉터리에서 실행했다. 별도 외부 환경 셀프호스팅 설치 완료를 뜻하지 않는다.",
+    "비밀번호 계정의 설정 로그인과 링크 접근을 실행했다. 외부 OIDC 제공자의 실제 redirect 로그인은 이 실행에서 수행하지 않았다."
+  ],
+  "secretHandling": "fixture 계정·토큰·비밀번호·문서 원문은 이 summary에 포함하지 않았다.",
+  "previousEvidence": "docs/design/evidence/2026-10-23-personal-workspace-10-tests-a30.json"
+}

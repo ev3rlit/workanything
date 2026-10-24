@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "Registration lifetime policy and the current-source Linux32-capture short flow only. Original native product7-case and fixed-image1h runs are separate.",
+  "manifest": "docs/design/evidence/native-registration-2026-10-21/manifest.json",
+  "unitRegistrationFix": {
+    "red": {
+      "passed": 7,
+      "failed": 6,
+      "evidence": "docs/design/evidence/native-registration-2026-10-21/unit-red.log"
+    },
+    "greenFocused": {
+      "passed": 13,
+      "failed": 0,
+      "evidence": "docs/design/evidence/native-registration-2026-10-21/unit-green.log"
+    },
+    "parentFullTask": {
+      "task": "task test:native-host",
+      "passed": 14,
+      "failed": 0,
+      "evidence": "docs/design/evidence/native-registration-2026-10-21/parent-task14.log"
+    },
+    "sourcePhaseMetadata": "docs/design/evidence/native-registration-2026-10-21/unit.json",
+    "cases": "32 successful register/create/close cycles;32 failed-open explicit registrations;16 outstanding cap;4 sessions+pending cap;replay404 even at capacity;invalid-object-before-open;partial capture cleanup;existing permission/capture-alive policies."
+  },
+  "currentPolicy": {
+    "maxUnusedRegistrations": 16,
+    "maxCurrentSessionsAndPending": 4,
+    "idLifetime": "Consume/delete after valid input/cap/duplicate checks and before first open await; failed opens cannot replay. Prior IDs404; explicit re-registration issues fresh UUID.",
+    "policySha256": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e"
+  },
+  "runs": [
+    {
+      "id": "21b24413",
+      "status": "failed",
+      "actualRounds": 32,
+      "outerEvidence": "docs/design/evidence/native-registration-2026-10-21/21b24413-native-registration.json",
+      "innerEvidence": "docs/design/evidence/native-registration-2026-10-21/21b24413-registration-cycle.json",
+      "changedSources": [],
+      "classification": "All32 actual fresh captures/decodes/close assertions passed, but final harness called app.process() after SDK disposal and both cleanup checks failed. Overall run remains failed."
+    },
+    {
+      "id": "96a1d1d3",
+      "status": "failed",
+      "actualRounds": 0,
+      "outerEvidence": "docs/design/evidence/native-registration-2026-10-21/96a1d1d3-native-registration.json",
+      "innerEvidence": "docs/design/evidence/native-registration-2026-10-21/96a1d1d3-registration-cycle.json",
+      "changedSources": [],
+      "classification": "No32-cycle round started. A15s HTTP timeout occurred during the injected receiver-destruction prelude; original report had no exact stage. Both corrected normal-cleanup checks passed."
+    },
+    {
+      "id": "f181aa4d",
+      "status": "failed",
+      "actualRounds": 0,
+      "outerEvidence": "docs/design/evidence/native-registration-2026-10-21/f181aa4d-native-registration.json",
+      "innerEvidence": "docs/design/evidence/native-registration-2026-10-21/f181aa4d-registration-cycle.json",
+      "changedSources": [],
+      "classification": "No32-cycle round started. Added read-only observers proved file load completed, then receiver was destroyed, yet create returned no headers/body before15s timeout. Both normal cleanups passed. Exact inner getDisplayMedia/video.play await not isolated."
+    },
+    {
+      "id": "0f5ff8c6",
+      "status": "passed",
+      "actualRounds": 32,
+      "outerEvidence": "docs/design/evidence/native-registration-2026-10-21/0f5ff8c6-native-registration.json",
+      "innerEvidence": "docs/design/evidence/native-registration-2026-10-21/0f5ff8c6-registration-cycle.json",
+      "changedSources": [],
+      "classification": "Final current-host overlay run passed: invalid object rejected before open, destroyed receiver cancelled, oldID404,32 new-UUID actual captures/decodes/closes and both normal cleanups."
+    }
+  ],
+  "finalRun": {
+    "id": "0f5ff8c6",
+    "startedAt": "2026-10-21T12:49:14.699Z",
+    "finishedAt": "2026-10-21T12:49:28.684Z",
+    "baseImageId": "sha256:ca6e3676865c0b4dc3417a048bcf2aae31dafc364e3f283b67c862e412c36379",
+    "currentHostSourceOverlay": {
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/capture.js": "f8e5eef5c3ecd1d1ebca8de8cbed22a86c8d9c17d3f237909fea389122be3a48",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+      "scripts/native-window/registration-cycle.mjs": "bcf3e6eaeac12f7ce45a6a4b1ef31c3e9fb16bc7038eb41e30c6b220900f0f7e",
+      "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+    },
+    "isolation": {
+      "nonRoot": true,
+      "readOnlyRoot": true,
+      "network": "none",
+      "sandboxEnabled": true,
+      "capDropAll": true,
+      "noNewPrivileges": true
+    },
+    "container": {
+      "exitCode": 0,
+      "oomKilled": false
+    },
+    "containerRemoved": true,
+    "privateFixtureRemoved": true,
+    "changedSources": [],
+    "actualCycles": 32,
+    "distinctNewRegistrationIds": 32,
+    "totalExplicitIdsIncludingFailedOpen": 33,
+    "frameDimensions": [
+      720,
+      480
+    ],
+    "frameByteRange": [
+      8831,
+      8831
+    ],
+    "decodedPixels": [
+      [
+        37,
+        89,
+        211,
+        255
+      ]
+    ],
+    "cycleWallMsRange": [
+      132.77229199999965,
+      896.7739170000004
+    ],
+    "normalCleanup": [
+      {
+        "normalClose": true,
+        "exitCode": 0,
+        "signal": null,
+        "pidGone": true
+      },
+      {
+        "normalClose": true,
+        "exitCode": 0,
+        "signal": null,
+        "pidGone": true
+      }
+    ],
+    "inputScope": "The overlaid focus helper source is hashed, but this registration-only flow never dispatches OS input and does not validate that helper."
+  },
+  "openCancellationObservation": {
+    "result": {
+      "actualReceiverDestroyedDuringOpen": true,
+      "code": "NATIVE_OPEN_CANCELLED",
+      "receiverGone": true,
+      "sessionCount": 0,
+      "registrationCount": 0,
+      "consumedIdReplay404": true,
+      "invalidObjectOpenedNothing": true
+    },
+    "requestToResponseMs": 118.10358299999962,
+    "destroyToResponseWallMs": 3,
+    "finalReceiverBeforeDestroy": {
+      "time": 1792586956266,
+      "windowId": 1,
+      "url": "file:///app/native-host/capture.html",
+      "isLoading": true,
+      "isLoadingMainFrame": true,
+      "isDestroyed": false
+    },
+    "originalHangingReceiverBeforeDestroy": {
+      "time": 1792586554500,
+      "windowId": 1,
+      "url": "file:///app/native-host/capture.html",
+      "isLoading": false,
+      "isLoadingMainFrame": false,
+      "isDestroyed": false
+    },
+    "phaseDifference": "The hangingf181 receiver had completed loading; the successful0f receiver was still loading. The32-cycle final flow proves actual open cancellation plus registration cleanup, not an actual replay of that exact post-load cancellation phase. Internal promise-lifetime unit tests and any deterministic post-load followup are separate evidence."
+  },
+  "limits": [
+    "The unchanged base image still contains the older used-registration lifetime cap; this run binds a frozen current-source host overlay. Its image1h results do not automatically cover the new policy.",
+    "The first32-round result remains overall failed due to cleanup instrumentation; the two0-round timeouts are never combined into a passing32-round run.",
+    "JPEG source content is intentionally constant; same frame hash is expected. Each fresh actual capture was opened, decoded, sampled and closed. No new shared-content change/input or two-GUI regression is claimed.",
+    "Only Linux X11 own test fixture; no Windows/macOS/Wayland support or new1h durability/memory result."
+  ],
+  "postLoadFollowup": {
+    "status": "passed",
+    "sourceRun": ".analysis/product-runs/2026-10-21T12-58-05-722Z-native-registration-c4764241",
+    "outerEvidence": "docs/design/evidence/native-registration-2026-10-21/c4764241-native-registration.json",
+    "innerEvidence": "docs/design/evidence/native-registration-2026-10-21/c4764241-registration-cycle.json",
+    "manifest": "docs/design/evidence/native-registration-2026-10-21/post-load-manifest.json",
+    "sourceReportSha256": "cbb4b4e1d79276d268f9edf0447f59bd9c481e9f56d7848718d3a526ccd22a99",
+    "productHostSourcesUnchangedFrom0f": true,
+    "sourceHashes": {
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/capture.js": "f8e5eef5c3ecd1d1ebca8de8cbed22a86c8d9c17d3f237909fea389122be3a48",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+      "scripts/native-window/registration-cycle.mjs": "3b5e99da49c8e0d8e84405012fd2de7a2e2d65f0ae9b2ba28f97126b92a0763c",
+      "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+    },
+    "httpStatus": 400,
+    "code": "NATIVE_OPEN_CANCELLED",
+    "requestPendingAtDestroy": true,
+    "didFinishToScheduledDestroyMs": 0.807291,
+    "afterDestroyToResponseBodyMs": 2.190667,
+    "requestToResponseBodyMs": 136.090292,
+    "beforeDestroy": {
+      "windowId": 2,
+      "url": "file:///app/native-host/capture.html",
+      "isLoading": false,
+      "isLoadingMainFrame": false
+    },
+    "receiverGone": true,
+    "sessionCount": 0,
+    "registrationCount": 0,
+    "consumedIdReplay404": true,
+    "normalCleanup": [
+      {
+        "normalClose": true,
+        "exitCode": 0,
+        "signal": null,
+        "pidGone": true
+      },
+      {
+        "normalClose": true,
+        "exitCode": 0,
+        "signal": null,
+        "pidGone": true
+      }
+    ],
+    "initialClosePreserved": {
+      "actualReceiverDestroyedDuringOpen": true,
+      "code": "NATIVE_OPEN_CANCELLED",
+      "receiverGone": true,
+      "sessionCount": 0,
+      "registrationCount": 0,
+      "consumedIdReplay404": true,
+      "invalidObjectOpenedNothing": true
+    },
+    "positiveActualCycles": 32,
+    "explicitRegistrationIds": 34,
+    "privateFixtureRemoved": true,
+    "containerRemoved": true,
+    "container": {
+      "exitCode": 0,
+      "oomKilled": false
+    },
+    "changedSources": [],
+    "method": "Before create, observe the next exact private capture receiver with browser-window-created, once did-finish-load, then setImmediate destroy; no media/production function replacement. Compare shared Linux monotonic timestamps for request<destroy<HTTP response. A200 or completed-before-destroy condition fails.",
+    "limits": "One deterministic actual post-load cancellation closes the original phase gap, alongside separate earlier0f in-loading cancellation. Does not identify which getDisplayMedia/video.play internal promise was pending in the historical hang or replace full two-GUI/input/1h checks."
+  }
+}

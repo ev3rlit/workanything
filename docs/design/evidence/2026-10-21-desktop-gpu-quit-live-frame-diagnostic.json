@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "source": ".analysis/product-runs/2026-10-21T13-57-05-041Z-desktop-gpu-quit-74bbfce9/desktop-gpu-quit.json",
+  "publicRaw": "docs/design/evidence/2026-10-21-desktop-gpu-quit-live-frame-diagnostic-raw.json",
+  "rawSha256": "42da74e8c5a42b54579ccf4a825f81367075cac652f000a61905ba0593ce9830",
+  "package": {
+    "builtAt": "2026-10-21T13:49:45.931Z",
+    "manifest": "apps/desktop/dist/2026-10-21T13-49-38-428Z-70d39b4a/desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "8730241035018524b2d0fb2159763acd4f7d12f6a278b43bf2eee92a66789b4b",
+    "manifestSha256": "62ea47e96185f187aa55792b28c3c4ffb5207b476aed11731b666dc7ba20d3dc"
+  },
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "ae2dcb3169a74a39f08051aed064c70c975740d77f6b1e9018efe2c7b3f9990a",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "changedSources": [],
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "exitMs": 5673.221165999999,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T13:57:18.238Z",
+        "rendererAt": 1792591038237,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "serverGoneBeforeAppExitObserved": true,
+      "firstServerGoneAppAlive": {
+        "event": "quit-wait-state",
+        "at": "2026-10-21T13:57:20.847Z",
+        "stage": "normal-appkit-termination",
+        "appAlive": true,
+        "serverAlive": false,
+        "exitCode": null,
+        "signal": null
+      }
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "exitMs": 2009.6844999999994,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T13:57:28.627Z",
+        "rendererAt": 1792591048626,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "serverGoneBeforeAppExitObserved": true,
+      "firstServerGoneAppAlive": {
+        "event": "quit-wait-state",
+        "at": "2026-10-21T13:57:30.672Z",
+        "stage": "normal-appkit-termination",
+        "appAlive": true,
+        "serverAlive": false,
+        "exitCode": null,
+        "signal": null
+      }
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "exitMs": 523.2829579999998,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T13:57:35.285Z",
+        "rendererAt": 1792591055283,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "serverGoneBeforeAppExitObserved": false,
+      "firstServerGoneAppAlive": null
+    }
+  ],
+  "limitations": [
+    "The original d645d612 12-second failure remains failed and was not reproduced in this single three-round observation run.",
+    "No Node inspector or main-process product change. Renderer-only save-state observations carry codes and booleans to the own fixture receiver.",
+    "Main quit events and native save-confirmation dialogs were not directly observed. The sample/post-deadline CDP reattachment failure branch was not executed because all three rounds passed.",
+    "The same native client applied a new peer revision after renderer CDP disconnect; quit retained the original 1500ms delay and 12s exit bound.",
+    "App/server/owner-record removal were required; no forced failure cleanup occurred."
+  ],
+  "previousFailure": {
+    "source": ".analysis/product-runs/2026-10-21T13-50-07-444Z-desktop-gpu-quit-d645d612/desktop-gpu-quit.json",
+    "publicRaw": "docs/design/evidence/2026-10-21-desktop-gpu-quit-live-frame-failed.json",
+    "status": "failed",
+    "cause": "Unconfirmed; the uninstrumented deadline had no save-state or main-event evidence."
+  },
+  "observation": "All three were deviceStored=true/guardWouldWarn=false before quit. The first two showed the server already gone while the app PID remained alive, then exit0/stdio close at 5673ms and 2010ms; the third exited at523ms. These normal tails do not identify the earlier failure cause.",
+  "slowTailFollowup": {
+    "status": "passed",
+    "source": ".analysis/product-runs/2026-10-21T14-00-53-263Z-desktop-gpu-quit-d4373217/desktop-gpu-quit.json",
+    "publicRaw": "docs/design/evidence/2026-10-21-desktop-gpu-quit-live-frame-slow-tail-raw.json",
+    "sha256": "75ed09f6fce3c43d22b436ec414daffbbfff3c2a3056f6c3d30fdd26c79e6a90",
+    "sourceHashes": {
+      "scripts/tests/desktop-gpu-quit.mjs": "2d752eb53a9b7f545193d5789a69c298d7a639b7c052a2939532a6831d285042",
+      "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+      "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+    },
+    "changedSources": [],
+    "rounds": [
+      {
+        "index": 1,
+        "status": "passed",
+        "exitMs": 1278.2107080000005,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true,
+        "rendererStateAtQuitRequest": {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:04.705Z",
+          "rendererAt": 1792591264703,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      },
+      {
+        "index": 2,
+        "status": "passed",
+        "exitMs": 278.9367499999971,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true,
+        "rendererStateAtQuitRequest": {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:10.564Z",
+          "rendererAt": 1792591270563,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      },
+      {
+        "index": 3,
+        "status": "passed",
+        "exitMs": 229.45758299999943,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true,
+        "rendererStateAtQuitRequest": {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:15.211Z",
+          "rendererAt": 1792591275209,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      }
+    ],
+    "slowTailSample": {
+      "status": "not-triggered",
+      "invocations": 0,
+      "thresholdMs": 2000,
+      "reason": "Each actual app exited before2s; the sampling condition was never met."
+    },
+    "limits": [
+      "One subsequent three-round run only; no further repeated execution.",
+      "The proposed exact-own-PID1s sample with2.5s tool deadline was not invoked, so no native wait stack was collected.",
+      "Original12s timeout/exit0/server/owner cleanup assertions unchanged; all actual termination requests began deviceStored=true/guardWouldWarn=false.",
+      "No product main change/Node inspector/dialog autoaccept/timeout extension/forced-success. Original d645d612 failure remains unresolved."
+    ]
+  }
+}

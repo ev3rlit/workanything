@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-21T14:36:46.490942+00:00",
+  "status": "exact-uuid-symbolication-with-bounded-observations",
+  "sampleSha256": "6ca19cdeb9618e2678b032189b14e3382a5dcd3e6d63c8cf555defc4122e584f",
+  "frameworkUuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+  "dsymUuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+  "frameworkLoadAddress": "0x1109d8000",
+  "officialSymbols": {
+    "release": "https://api.github.com/repos/electron/electron/releases/tags/v44.9.2",
+    "tag": "v44.9.2",
+    "checksumFileSha256": "55018c8af6b86672a7abb078e130d5b9b296fbd6f34eb45dd0c6dc588b482942",
+    "asset": {
+      "id": 660018972,
+      "name": "electron-v44.9.2-darwin-arm64-dsym.tar.xz",
+      "size": 1472681156,
+      "digest": "sha256:07401751779bc4a0d720856dfaca929998e1e220fd89fa4e4a2695d8ba6b2610",
+      "browser_download_url": "https://github.com/electron/electron/releases/download/v44.9.2/electron-v44.9.2-darwin-arm64-dsym.tar.xz"
+    },
+    "checksumEntry": "07401751779bc4a0d720856dfaca929998e1e220fd89fa4e4a2695d8ba6b2610 *electron-v44.9.2-darwin-arm64-dsym.tar.xz"
+  },
+  "officialArchiveVerification": {
+    "verifiedAt": "2026-10-21T14:28:23.376064+00:00",
+    "name": "electron-v44.9.2-darwin-arm64-dsym.tar.xz",
+    "bytes": 1472681156,
+    "actualSha256": "07401751779bc4a0d720856dfaca929998e1e220fd89fa4e4a2695d8ba6b2610",
+    "officialApiDigestMatches": true,
+    "officialSHASUMSEntryMatches": true
+  },
+  "dwarf": {
+    "archiveMember": "Electron Framework.dSYM/Contents/Resources/DWARF/Electron Framework",
+    "cachePath": ".cache/electron-symbols/44.9.2-darwin-arm64/Electron Framework.framework.dSYM/Contents/Resources/DWARF/Electron Framework",
+    "bytes": 6030015688,
+    "sha256": "1efd8efa4ae70424e29cc67215d5f93a9685e9249f543404c7a1eb15f5ffa341"
+  },
+  "licenses": [
+    {
+      "name": "Electron-LICENSE",
+      "url": "https://raw.githubusercontent.com/electron/electron/v44.9.2/LICENSE",
+      "bytes": 1096,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+      "artifact": "upstream-licenses/Electron-LICENSE"
+    },
+    {
+      "name": "Chromium-LICENSE",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/LICENSE",
+      "bytes": 1536,
+      "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+      "artifact": "upstream-licenses/Chromium-LICENSE"
+    }
+  ],
+  "bundledChromiumNotices": {
+    "path": "node_modules/electron/dist/LICENSES.chromium.html",
+    "bytes": 20115518,
+    "sha256": "3375e2a9bd7bc631738fde10be6548a76efe8cf5e4b8826b8140ba8b0c4d6353"
+  },
+  "licenseScope": "Electron root MIT and Chromium root BSD-style notices are recorded separately. These do not generalize the whole Framework/dSYM bundle to one license. No upstream source was copied into product code. Symbols remain a local diagnostic cache.",
+  "sampleObservations": [
+    {
+      "thread": "com.apple.main-thread",
+      "samples": 778,
+      "branches": [
+        {
+          "samples": 584,
+          "path": "BrowserMainRunnerImpl::Shutdown -> BrowserMainLoop::ShutdownThreadsAndCleanUp -> TaskTracker::CompleteShutdown -> WaitableEvent::Wait/TimedWait -> mach_msg"
+        },
+        {
+          "samples": 185,
+          "path": "BrowserProcessIOThread::ProcessHostCleanUp -> Process::WaitForExitWithTimeout -> usleep/nanosleep"
+        },
+        {
+          "samples": 9,
+          "path": "BrowserProcessIOThread::ProcessHostCleanUp -> BrowserChildProcessHostImpl::TerminateAll -> GpuProcessHost/GpuHostImpl/GpuDiskCache/disk_cache::BackendImpl destructors"
+        }
+      ]
+    },
+    {
+      "thread": "ThreadPoolBackgroundWorker Thread_104193001",
+      "samples": 778,
+      "path": "DeclarativePerformanceObserverStore::Backend::LoadPoliciesOnDbSequence -> InitOnDbSequence -> sql::Database::Open -> SQLite robust_open -> __open",
+      "meaning": "Observed native file-open call in a Chromium browser-profile database initialization task. The sample does not expose the open filename argument or explain OS syscall latency."
+    }
+  ],
+  "sourceConnections": [
+    {
+      "file": "base/task/thread_pool/task_tracker.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/base/task/thread_pool/task_tracker.cc",
+      "function": "TaskTracker::CompleteShutdown",
+      "upstreamLines": "215-226",
+      "contract": "Waits for shutdown-blocking tasks to finish.",
+      "immutableUrl": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/base/task/thread_pool/task_tracker.cc"
+    },
+    {
+      "file": "content/browser/browser_process_io_thread.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/content/browser/browser_process_io_thread.cc",
+      "function": "BrowserProcessIOThread::ProcessHostCleanUp",
+      "upstreamLines": "98-133",
+      "contract": "Waits for the NetworkService child to flush cookies/cache; normal non-profiling/non-ChromeOS branch has a 10-second wait, then remaining browser child hosts are terminated.",
+      "immutableUrl": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/content/browser/browser_process_io_thread.cc"
+    },
+    {
+      "file": "content/browser/declarative_performance_observer/declarative_performance_observer_store.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/content/browser/declarative_performance_observer/declarative_performance_observer_store.cc",
+      "upstreamLines": "375-398,546-566",
+      "contract": "Construction schedules LoadPolicies on MayBlock/BEST_EFFORT/BLOCK_SHUTDOWN sequence. Initialization synchronously creates parent directory and opens SQLite; no explicit cancellation/deadline around that open is present here.",
+      "immutableUrl": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/content/browser/declarative_performance_observer/declarative_performance_observer_store.cc"
+    },
+    {
+      "file": "content/browser/storage_partition_impl.cc",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/content/browser/storage_partition_impl.cc",
+      "upstreamLines": "1613-1617",
+      "contract": "Store is constructed during storage partition initialization when blink::features::kDeclarativePerformanceObserver is enabled; this gate does not require a document policy to exist.",
+      "immutableUrl": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/content/browser/storage_partition_impl.cc"
+    },
+    {
+      "file": "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "upstreamLines": "125-150,2228-2239",
+      "contract": "DeclarativePerformanceObserver is an experimental Origin Trial renderer feature while its generated base feature is explicitly enabled by default as a kill switch; copied to the renderer when overridden.",
+      "immutableUrl": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+    }
+  ],
+  "candidateIsolation": {
+    "feature": "DeclarativePerformanceObserver",
+    "notApplied": true,
+    "sourceLevelEffectOfDisable": "Prevents this feature-gated partition store from being created and gates early-navigation-failure collection. Disables the experimental declarative Performance-Observer policy/reporting path; the ordinary JavaScript PerformanceObserver interface has its own unguarded IDL. This is not a global GPU or sandbox switch.",
+    "productRisk": "Opting out removes this experimental browser declarative reporting capability. Any adoption should retain a recorded technical decision and real regression evidence; no user approval or product change was performed by this investigation."
+  },
+  "limits": [
+    "This sample covers 778 main-thread observations in one bounded failed quit interval, not every moment of the 12-second deadline.",
+    "The sample locates Chromium shutdown waits; it does not prove an indefinite deadlock or the OS-level reason for the file-open latency.",
+    "No App Nap, background I/O throttling, filesystem lock, DNS or Node inspector causality is inferred.",
+    "DWARF lines are retained verbatim in symbolication.json. Some are 0 or differ from stock Chromium file line numbers; source connections are by exact function and pinned upstream contract, not an assertion that patched build lines equal upstream raw lines.",
+    "No product code, original app/framework or source sample was modified. No new app execution was performed."
+  ],
+  "chromiumSourceRevision": {
+    "tag": "152.0.7977.167",
+    "commit": "dd78960ccd8a03a2fe1f629543d27783885b78e9",
+    "officialMirrorRefApi": "https://api.github.com/repos/chromium/chromium/git/ref/tags/152.0.7977.167"
+  }
+}

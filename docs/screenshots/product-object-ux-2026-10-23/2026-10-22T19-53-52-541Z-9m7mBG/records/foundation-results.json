@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "stage": "mermaid error recovery",
+  "results": [
+    {
+      "todo": "OBJ-01",
+      "checks": [
+        "새 생성 즉시 본문 초점·첫키 입력",
+        "한글/영문·여러줄·Esc 정규저장",
+        "기본220×200",
+        "기본색 본문 대비4.5 이상"
+      ],
+      "screenshots": [
+        "design-sticky-first-input.png"
+      ]
+    },
+    {
+      "todo": "OBJ-02",
+      "checks": [
+        "새 텍스트 첫본문·줄바꿈",
+        "24px·1.8행간·오른쪽정렬 실제편집",
+        "320×220 안에서 영어 줄바꿈"
+      ],
+      "screenshots": [
+        "design-text-typography.png"
+      ]
+    },
+    {
+      "todo": "OBJ-03",
+      "checks": [
+        "rectangle 텍스트 가로/세로 가운데정렬·단색fill·3px테두리",
+        "실제 크기 변경"
+      ],
+      "screenshots": [
+        "design-shape-rectangle.png"
+      ]
+    },
+    {
+      "todo": "OBJ-03",
+      "checks": [
+        "ellipse 텍스트 가로/세로 가운데정렬·단색fill·3px테두리",
+        "실제 크기 변경"
+      ],
+      "screenshots": [
+        "design-shape-ellipse.png"
+      ]
+    },
+    {
+      "todo": "OBJ-09",
+      "checks": [
+        "복합ZWJ/피부색+여러이모지 실제 교체",
+        "50% 선택·베이스라인·클립 화면검토"
+      ],
+      "screenshots": [
+        "design-emoji-50.png"
+      ]
+    },
+    {
+      "todo": "OBJ-09",
+      "checks": [
+        "복합ZWJ/피부색+여러이모지 실제 교체",
+        "200% 선택·베이스라인·클립 화면검토"
+      ],
+      "screenshots": [
+        "design-emoji-200.png"
+      ]
+    },
+    {
+      "todo": "OBJ-06",
+      "checks": [
+        "기존 오류원문→실제 수정→렌더복구",
+        "canvas 원문/렌더 전환·초점·Esc"
+      ],
+      "screenshots": [
+        "design-mermaid-recovered.png"
+      ]
+    }
+  ],
+  "limits": [
+    "한글 insertText는 실제OS IME의 증거가 아니며 별도 IBus 기록 참조"
+  ]
+}

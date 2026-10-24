@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T10:05:50.882Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+    "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+    "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+    "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+    "apps/web/tests/crud.e2e.ts": "2f9c2cd5ab2dd5ace91b23b5f12c134128c4bd0886c43a4fedf1d6806ffca4a0",
+    "apps/web/src/App.tsx": "e0a0b0a3ad0bcf76fa782b226795c2c3871996728af2e431cd4c6cb9ab1d15cc"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "0f6e9d41dbd8474259efea4e0ba70e1367ddb4f7cfbdded32a3d268b7d044ada",
+    "webBuildSha256": "ef1833c2a84b56d3e2d6f5aece810f96368d19bdbef8a1f5bd5ecffb73b366d6",
+    "webBuiltAt": "2026-10-21T10:02:59.422Z",
+    "cliSha256": "efba783a3ddb2331f3eda8f54f6fd3333511e1c7b4fbb620135b94dbc21a7dbc"
+  },
+  "filter": null,
+  "cases": {
+    "startTime": "2026-10-21T10:05:57.445Z",
+    "duration": 9924.955,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T10:06:07.549Z",
+  "changedSources": []
+}

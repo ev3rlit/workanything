@@ -1,0 +1,95 @@
+task: [test:native-host] node --test apps/native-host/tests/*.test.cjs
+TAP version 13
+# Subtest: registration is opaque, create is private, only shared controller can input and revoke resets controller
+ok 1 - registration is opaque, create is private, only shared controller can input and revoke resets controller
+  ---
+  duration_ms: 2.822
+  type: 'test'
+  ...
+# Subtest: ended target cannot receive input, session IDs and registrations never survive host restart
+ok 2 - ended target cannot receive input, session IDs and registrations never survive host restart
+  ---
+  duration_ms: 0.645584
+  type: 'test'
+  ...
+# Subtest: revocation is checked after queued input and duplicate target has exactly one session
+ok 3 - revocation is checked after queued input and duplicate target has exactly one session
+  ---
+  duration_ms: 0.474583
+  type: 'test'
+  ...
+# Subtest: concurrent create reserves the target before opening a capture and invalid object opens nothing
+ok 4 - concurrent create reserves the target before opening a capture and invalid object opens nothing
+  ---
+  duration_ms: 1.752875
+  type: 'test'
+  ...
+# Subtest: 32 explicit register/create/close cycles do not consume the outstanding-registration budget
+ok 5 - 32 explicit register/create/close cycles do not consume the outstanding-registration budget
+  ---
+  duration_ms: 3.102958
+  type: 'test'
+  ...
+# Subtest: 16 currently unused registrations remain bounded and consuming one frees its slot
+ok 6 - 16 currently unused registrations remain bounded and consuming one frees its slot
+  ---
+  duration_ms: 0.397584
+  type: 'test'
+  ...
+# Subtest: four current sessions or pending opens remain bounded; replay is404 even at capacity
+ok 7 - four current sessions or pending opens remain bounded; replay is404 even at capacity
+  ---
+  duration_ms: 0.358333
+  type: 'test'
+  ...
+# Subtest: failed opens consume their one-shot IDs, release pending targets and permit32 explicit retries
+ok 8 - failed opens consume their one-shot IDs, release pending targets and permit32 explicit retries
+  ---
+  duration_ms: 2.197
+  type: 'test'
+  ...
+# Subtest: a failure after a capture handle is allocated closes it and never revives its consumed ID
+ok 9 - a failure after a capture handle is allocated closes it and never revives its consumed ID
+  ---
+  duration_ms: 0.449583
+  type: 'test'
+  ...
+# Subtest: bounded queue cannot postpone immediate sharing revocation and queued peer frames are denied
+ok 10 - bounded queue cannot postpone immediate sharing revocation and queued peer frames are denied
+  ---
+  duration_ms: 0.685208
+  type: 'test'
+  ...
+# Subtest: control revocation during OS focus preparation is checked immediately before XTest dispatch
+ok 11 - control revocation during OS focus preparation is checked immediately before XTest dispatch
+  ---
+  duration_ms: 0.245
+  type: 'test'
+  ...
+# Subtest: ended capture blocks input even while process/window identity still matches and registration cannot be reused
+ok 12 - ended capture blocks input even while process/window identity still matches and registration cannot be reused
+  ---
+  duration_ms: 0.181042
+  type: 'test'
+  ...
+# Subtest: display permission is limited to pending own local main frame and rejects camera/audio/other origins
+ok 13 - display permission is limited to pending own local main frame and rejects camera/audio/other origins
+  ---
+  duration_ms: 0.117292
+  type: 'test'
+  ...
+# Subtest: Task registration preserves an exact quoted title as data
+ok 14 - Task registration preserves an exact quoted title as data
+  ---
+  duration_ms: 195.8255
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249.965

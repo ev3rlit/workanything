@@ -1,0 +1,35 @@
+{
+  "adapter": "Apple M1 Max · Metal",
+  "cases": [
+    "real-native-gpu-glsl-naga-solid-color-uniform-png-readback",
+    "standalone-shader-canvas-object-produces-native-frame-with-original-source-preserved",
+    "native-top-left-coordinates-time-and-pointer-inputs",
+    "content-texture-four-stage-ordered-effect-chain",
+    "finite-policy-and-actual-glsl-errors-rejected-worker-recovery",
+    "explicit-shutdown-revokes-native-worker",
+    "native-shader-paint-clipped-ellipse-and-four-effects-compose-through-cpu-content",
+    "fresh-export-materialization-preserves-original-source-separate-from-private-frames",
+    "existing-typed-variable-color-and-boolean-uniforms-render-real-gpu-pixels",
+    "offset-subtree-fixed-crop-does-not-stretch-overflowing-child-content",
+    "local-content-identity-applies-own-rotation-and-opacity-once-with-world-bounds",
+    "ancestor-rotation-and-clip-preserved-after-local-gpu-content",
+    "own-outer-shadow-extents-and-pixels-survive-gpu-content-effect",
+    "object-local-shared-snapshot-recomposes-identical-world-pixels-without-gpu",
+    "private-live-widget-pixels-enter-preview-only-and-stale-source-is-rejected",
+    "long-instance-virtual-child-effect-overrides-remain-separate-from-original-document",
+    "full-5000-object-document-plus-approved-script-preview-has-independent-gpu-export-budget",
+    "explicit-shared-png-fallback-works-after-worker-shutdown-with-source-and-widget-children-preserved",
+    "owned-stalled-worker-hard-deadline-process-group-cleanup"
+  ],
+  "hostSourceSha256": "10d66886778b006cc6b4c348f0b7b057552095a12aef4e39033513661d6e9aca",
+  "limits": [
+    "Actual native GPU pixels and isolated worker; egui GUI and exported document snapshots are separate",
+    "No historical WebGL proof reused"
+  ],
+  "platform": "macos",
+  "schemaVersion": 1,
+  "status": "passed",
+  "verifierSha256": "c091cea21120f76d62ae39da5251b048d43e32bd461c93a0cad950dbb8fe913f",
+  "verifierSourceSha256": "4f12ffc70f6a19d8e9260001228597701c6218e68d26c10c94ba8c2a8757be58",
+  "workerSha256": "1e394ade3cc6c576d3c3ee7dbdae43f60a92868e0a478256a29ce0c15b4119f6"
+}

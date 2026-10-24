@@ -1,0 +1,29 @@
+{
+  "cases": [
+    "review-install-source-without-execution",
+    "pinned insertion and renderer resolve",
+    "native payload CAS and two-user convergence",
+    "SemVer recommendation preserves old object pin",
+    "owner-only immutable lifecycle",
+    "unsupported filesystem permission rejected",
+    "migration preview without document mutation",
+    "stale migration rejected",
+    "viewer apply denied",
+    "actual WS CAS migration and remote convergence",
+    "personal migration undo/redo preserves another user geometry",
+    "uninstall preserves data and geometry access",
+    "missing renderer payload mutation rejected",
+    "delete undo preserves missing-package data",
+    "archived portable package export/read/reinstall",
+    "unknown nested payload preserved",
+    "remote plugin metadata event invalidates renderer availability"
+  ],
+  "elapsedMs": 5198,
+  "panelSourceSha256": "6f4186fd461cc619de264aaee78dbef82e5a577916c5cb80ae073118aed7b119",
+  "permissions": "Existing manifest document.read/write and project role retained; no implicit new grant and no private device capability granted",
+  "schema": 1,
+  "scope": "Rust ExtensionPanel background API and two native DocumentSession WS clients against frozen fresh authority; renderer pointer interaction and new GUI are not executed on locked Mac",
+  "secrets": "No credential or source profile printed",
+  "serverBinarySha256": "6687f6394160439ba449f1d59fb13b69156cf0b2e2a9f889cc992c108d0fd107",
+  "success": true
+}

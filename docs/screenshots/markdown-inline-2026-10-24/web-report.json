@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "mode": "web",
+  "startedAt": "2026-10-24T04:22:19.782Z",
+  "run": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-inline/runs/2026-10-24T04-22-19-765Z-web-11648156",
+  "scope": "실제 입력·DOM CSS·정규 원문·개인 저장/재열기 검증",
+  "limits": [
+    "격리된 허구 문서·브라우저/앱 프로필·임시 저장소만 사용한다.",
+    "keyboard.insertText와 실제 키보드/포인터 조작이며 OS 한글 IME·합성 composition 이벤트는 실행하지 않는다.",
+    "native는 이 호스트의 지정한 packaged executable이며 다른 플랫폼·설치/공증·게시 성공을 뜻하지 않는다.",
+    "이미지는 소유한 localhost HTTP 서버, 웹 링크는 소유한 HTTPS route fixture다. 외부 서비스 가용성 검증이 아니다."
+  ],
+  "workspaceSourceHashes": {
+    "apps/web/src/content.tsx": "259857dd27aaeeb067a0d98bbe35746aaef31602787c4264ddd1c5ebe8748b92",
+    "apps/web/src/CanvasView.tsx": "f0f6a67aa42506903585a2bbf31b19c3d219297c3509d506531d2974006c2e7a",
+    "apps/web/src/MarkdownToolbar.tsx": "9e51b8cfc469299b4dd99ddc911fffcbe9e6936a7691e7a477b0a734a3c8eda2",
+    "apps/web/src/markdown-editor.css": "0807a8f02eb1c1f063c464870c6c28b6ab4702d16cae8b624ca577ecc9d3700b",
+    "apps/web/src/markdownCommands.ts": "ac51827ad6e26822f24ba966815e2d6841d981ab5d7124b611126fccb3b56372",
+    "apps/web/src/markdownLive.test.ts": "4d4cebe55b8256f79cf25b5bf4dab73a877cc199dca8ab6e3588e5c08901e0d3",
+    "apps/web/src/markdownLive.ts": "d6a74004b44d3ba9a42731cc4e0f3247f400227f0a7cfccf38bfe5b43617975e",
+    "apps/web/tests/markdown-inline.e2e.ts": "d1b3c332e19825a62663a5beba677d5f78c972f9d2efcff7f85a5265957cda0f",
+    "scripts/verify/markdown_inline.mjs": "898832d98c432ff22078319ae7eb44f84cf19a9229e990ece33b5d7494d4e214"
+  },
+  "build": {
+    "webSha256": "307846e6dbf24721612480647a83e2618edb62e858a9994b46bb66a2c54e1f9a",
+    "webBuiltAt": "2026-10-24T04:22:01.490Z",
+    "binarySha256": "86dff36f6c048e140845558fb12a64ab6a41c013687974970bd57398539d31c9"
+  },
+  "tests": {
+    "personal-results.json": {
+      "status": "passed",
+      "cases": 11
+    },
+    "collaboration-results.json": {
+      "status": "passed",
+      "cases": 5
+    }
+  },
+  "imageFixture": {
+    "transport": "실제 격리 localhost HTTP; Playwright route interception 없음",
+    "url": "http://127.0.0.1:54904/image.svg",
+    "requests": 4
+  },
+  "baseUrl": "http://127.0.0.1:54907",
+  "serverPid": 72465,
+  "exitCode": 0,
+  "finishedAt": "2026-10-24T04:22:34.504Z"
+}

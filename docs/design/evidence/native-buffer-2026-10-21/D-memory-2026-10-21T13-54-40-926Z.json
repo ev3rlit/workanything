@@ -1,0 +1,1481 @@
+{
+  "at": "2026-10-21T13:54:40.926Z",
+  "processes": [
+    {
+      "pid": 397,
+      "parent": 194,
+      "role": "native-host",
+      "type": "renderer",
+      "rssBytes": 645722112,
+      "threads": 13,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=f1007232-841b-4d03-b99b-0b49cd05fe07,no_channel --user-data-dir=/tmp/wa-native-soak/host-7eddd1c9-3f56-43e2-ac66-263c83c5edcb --enable-sandbox --app-path=/app/native-host --enable-sandbox --ozone-platform=x11 --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77226304420 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,9511901680316619458,9074634336573900223,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6005550944249065340,17146129455797987948,4 --trace-process-track-uuid=3190708990060038890"
+      ],
+      "sharedFiles": [
+        {
+          "fd": 100,
+          "link": "/dev/shm/.org.chromium.Chromium.2vrXAX (deleted)",
+          "bytes": 4198400,
+          "inode": 1392
+        },
+        {
+          "fd": 101,
+          "link": "/dev/shm/.org.chromium.Chromium.NPXM2A (deleted)",
+          "bytes": 4198400,
+          "inode": 1404
+        },
+        {
+          "fd": 102,
+          "link": "/dev/shm/.org.chromium.Chromium.nWH6PZ (deleted)",
+          "bytes": 4198400,
+          "inode": 1416
+        },
+        {
+          "fd": 103,
+          "link": "/dev/shm/.org.chromium.Chromium.vvtwzw (deleted)",
+          "bytes": 4198400,
+          "inode": 1428
+        },
+        {
+          "fd": 104,
+          "link": "/dev/shm/.org.chromium.Chromium.RIdKBG (deleted)",
+          "bytes": 4198400,
+          "inode": 1440
+        },
+        {
+          "fd": 105,
+          "link": "/dev/shm/.org.chromium.Chromium.JuQlBL (deleted)",
+          "bytes": 4198400,
+          "inode": 1452
+        },
+        {
+          "fd": 106,
+          "link": "/dev/shm/.org.chromium.Chromium.uPhMez (deleted)",
+          "bytes": 4198400,
+          "inode": 1464
+        },
+        {
+          "fd": 107,
+          "link": "/dev/shm/.org.chromium.Chromium.xT9tFC (deleted)",
+          "bytes": 4198400,
+          "inode": 1476
+        },
+        {
+          "fd": 108,
+          "link": "/dev/shm/.org.chromium.Chromium.imoYvT (deleted)",
+          "bytes": 4198400,
+          "inode": 1488
+        },
+        {
+          "fd": 109,
+          "link": "/dev/shm/.org.chromium.Chromium.Hm73rq (deleted)",
+          "bytes": 4198400,
+          "inode": 1500
+        },
+        {
+          "fd": 110,
+          "link": "/dev/shm/.org.chromium.Chromium.0vipBF (deleted)",
+          "bytes": 4198400,
+          "inode": 1512
+        },
+        {
+          "fd": 111,
+          "link": "/dev/shm/.org.chromium.Chromium.HLZ6de (deleted)",
+          "bytes": 4198400,
+          "inode": 1527
+        },
+        {
+          "fd": 112,
+          "link": "/dev/shm/.org.chromium.Chromium.puEiOZ (deleted)",
+          "bytes": 4198400,
+          "inode": 1539
+        },
+        {
+          "fd": 113,
+          "link": "/dev/shm/.org.chromium.Chromium.HJgmIi (deleted)",
+          "bytes": 4198400,
+          "inode": 1551
+        },
+        {
+          "fd": 114,
+          "link": "/dev/shm/.org.chromium.Chromium.EV7u7h (deleted)",
+          "bytes": 4198400,
+          "inode": 1575
+        },
+        {
+          "fd": 115,
+          "link": "/dev/shm/.org.chromium.Chromium.JE6Zjr (deleted)",
+          "bytes": 4198400,
+          "inode": 1593
+        },
+        {
+          "fd": 116,
+          "link": "/dev/shm/.org.chromium.Chromium.OfQE1V (deleted)",
+          "bytes": 4198400,
+          "inode": 1605
+        },
+        {
+          "fd": 117,
+          "link": "/dev/shm/.org.chromium.Chromium.YfygiM (deleted)",
+          "bytes": 4198400,
+          "inode": 1617
+        },
+        {
+          "fd": 118,
+          "link": "/dev/shm/.org.chromium.Chromium.YNvLJn (deleted)",
+          "bytes": 4198400,
+          "inode": 1631
+        },
+        {
+          "fd": 119,
+          "link": "/dev/shm/.org.chromium.Chromium.BKeAUp (deleted)",
+          "bytes": 4198400,
+          "inode": 1643
+        },
+        {
+          "fd": 120,
+          "link": "/dev/shm/.org.chromium.Chromium.1ZCC8a (deleted)",
+          "bytes": 4198400,
+          "inode": 1655
+        },
+        {
+          "fd": 121,
+          "link": "/dev/shm/.org.chromium.Chromium.NfAMtD (deleted)",
+          "bytes": 4198400,
+          "inode": 1667
+        },
+        {
+          "fd": 122,
+          "link": "/dev/shm/.org.chromium.Chromium.nhz8EL (deleted)",
+          "bytes": 4198400,
+          "inode": 1679
+        },
+        {
+          "fd": 123,
+          "link": "/dev/shm/.org.chromium.Chromium.iaT7dA (deleted)",
+          "bytes": 4198400,
+          "inode": 1691
+        },
+        {
+          "fd": 124,
+          "link": "/dev/shm/.org.chromium.Chromium.vI8Dzb (deleted)",
+          "bytes": 4198400,
+          "inode": 1704
+        },
+        {
+          "fd": 125,
+          "link": "/dev/shm/.org.chromium.Chromium.oag6Cp (deleted)",
+          "bytes": 4198400,
+          "inode": 1716
+        },
+        {
+          "fd": 126,
+          "link": "/dev/shm/.org.chromium.Chromium.B406MV (deleted)",
+          "bytes": 4198400,
+          "inode": 1728
+        },
+        {
+          "fd": 127,
+          "link": "/dev/shm/.org.chromium.Chromium.xiUC0x (deleted)",
+          "bytes": 4198400,
+          "inode": 1740
+        },
+        {
+          "fd": 128,
+          "link": "/dev/shm/.org.chromium.Chromium.j0Fqf6 (deleted)",
+          "bytes": 4198400,
+          "inode": 1752
+        },
+        {
+          "fd": 129,
+          "link": "/dev/shm/.org.chromium.Chromium.obqSY8 (deleted)",
+          "bytes": 4198400,
+          "inode": 1764
+        },
+        {
+          "fd": 130,
+          "link": "/dev/shm/.org.chromium.Chromium.hHNS9b (deleted)",
+          "bytes": 4198400,
+          "inode": 1778
+        },
+        {
+          "fd": 131,
+          "link": "/dev/shm/.org.chromium.Chromium.dRkh1u (deleted)",
+          "bytes": 4198400,
+          "inode": 1790
+        },
+        {
+          "fd": 132,
+          "link": "/dev/shm/.org.chromium.Chromium.ktL3ek (deleted)",
+          "bytes": 4198400,
+          "inode": 1802
+        },
+        {
+          "fd": 133,
+          "link": "/dev/shm/.org.chromium.Chromium.ulNQ3F (deleted)",
+          "bytes": 4198400,
+          "inode": 1814
+        },
+        {
+          "fd": 134,
+          "link": "/dev/shm/.org.chromium.Chromium.oN3yOd (deleted)",
+          "bytes": 4198400,
+          "inode": 1826
+        },
+        {
+          "fd": 135,
+          "link": "/dev/shm/.org.chromium.Chromium.taW7yF (deleted)",
+          "bytes": 4198400,
+          "inode": 1838
+        },
+        {
+          "fd": 136,
+          "link": "/dev/shm/.org.chromium.Chromium.cj2ZCN (deleted)",
+          "bytes": 4198400,
+          "inode": 1850
+        },
+        {
+          "fd": 137,
+          "link": "/dev/shm/.org.chromium.Chromium.VvVBQK (deleted)",
+          "bytes": 4198400,
+          "inode": 1862
+        },
+        {
+          "fd": 138,
+          "link": "/dev/shm/.org.chromium.Chromium.yaZD7U (deleted)",
+          "bytes": 4198400,
+          "inode": 1874
+        },
+        {
+          "fd": 139,
+          "link": "/dev/shm/.org.chromium.Chromium.B8PhwJ (deleted)",
+          "bytes": 4198400,
+          "inode": 1886
+        },
+        {
+          "fd": 140,
+          "link": "/dev/shm/.org.chromium.Chromium.JxTjw6 (deleted)",
+          "bytes": 4198400,
+          "inode": 1898
+        },
+        {
+          "fd": 141,
+          "link": "/dev/shm/.org.chromium.Chromium.BoDpS9 (deleted)",
+          "bytes": 4198400,
+          "inode": 1910
+        },
+        {
+          "fd": 142,
+          "link": "/dev/shm/.org.chromium.Chromium.Xzhb77 (deleted)",
+          "bytes": 4198400,
+          "inode": 1922
+        },
+        {
+          "fd": 143,
+          "link": "/dev/shm/.org.chromium.Chromium.EHvd09 (deleted)",
+          "bytes": 4198400,
+          "inode": 1934
+        },
+        {
+          "fd": 144,
+          "link": "/dev/shm/.org.chromium.Chromium.mlWH6O (deleted)",
+          "bytes": 4198400,
+          "inode": 1946
+        },
+        {
+          "fd": 145,
+          "link": "/dev/shm/.org.chromium.Chromium.VvZa0I (deleted)",
+          "bytes": 4198400,
+          "inode": 1960
+        },
+        {
+          "fd": 146,
+          "link": "/dev/shm/.org.chromium.Chromium.hB4Phc (deleted)",
+          "bytes": 4198400,
+          "inode": 1972
+        },
+        {
+          "fd": 147,
+          "link": "/dev/shm/.org.chromium.Chromium.h4F0c7 (deleted)",
+          "bytes": 4198400,
+          "inode": 1984
+        },
+        {
+          "fd": 148,
+          "link": "/dev/shm/.org.chromium.Chromium.ZCni4Y (deleted)",
+          "bytes": 4198400,
+          "inode": 1996
+        },
+        {
+          "fd": 149,
+          "link": "/dev/shm/.org.chromium.Chromium.VYQfew (deleted)",
+          "bytes": 4198400,
+          "inode": 2008
+        },
+        {
+          "fd": 150,
+          "link": "/dev/shm/.org.chromium.Chromium.EpdnDY (deleted)",
+          "bytes": 4198400,
+          "inode": 2020
+        },
+        {
+          "fd": 151,
+          "link": "/dev/shm/.org.chromium.Chromium.zJNcSF (deleted)",
+          "bytes": 4198400,
+          "inode": 2043
+        },
+        {
+          "fd": 152,
+          "link": "/dev/shm/.org.chromium.Chromium.UfHDRT (deleted)",
+          "bytes": 4198400,
+          "inode": 2061
+        },
+        {
+          "fd": 153,
+          "link": "/dev/shm/.org.chromium.Chromium.XKq5FS (deleted)",
+          "bytes": 4198400,
+          "inode": 2073
+        },
+        {
+          "fd": 154,
+          "link": "/dev/shm/.org.chromium.Chromium.f0LTEU (deleted)",
+          "bytes": 4198400,
+          "inode": 2085
+        },
+        {
+          "fd": 155,
+          "link": "/dev/shm/.org.chromium.Chromium.u6Mhx6 (deleted)",
+          "bytes": 4198400,
+          "inode": 2097
+        },
+        {
+          "fd": 156,
+          "link": "/dev/shm/.org.chromium.Chromium.XO3tpl (deleted)",
+          "bytes": 4198400,
+          "inode": 2109
+        },
+        {
+          "fd": 29,
+          "link": "/dev/shm/.org.chromium.Chromium.907jRX (deleted)",
+          "bytes": 4198400,
+          "inode": 2121
+        },
+        {
+          "fd": 30,
+          "link": "/dev/shm/.org.chromium.Chromium.c5MCzP (deleted)",
+          "bytes": 4198400,
+          "inode": 2133
+        },
+        {
+          "fd": 31,
+          "link": "/dev/shm/.org.chromium.Chromium.KJfYYD (deleted)",
+          "bytes": 4198400,
+          "inode": 2147
+        },
+        {
+          "fd": 32,
+          "link": "/dev/shm/.org.chromium.Chromium.6jtGaG (deleted)",
+          "bytes": 4198400,
+          "inode": 2159
+        },
+        {
+          "fd": 33,
+          "link": "/dev/shm/.org.chromium.Chromium.ELK8Bx (deleted)",
+          "bytes": 4198400,
+          "inode": 2171
+        },
+        {
+          "fd": 34,
+          "link": "/dev/shm/.org.chromium.Chromium.mmh6UT (deleted)",
+          "bytes": 4198400,
+          "inode": 2183
+        },
+        {
+          "fd": 35,
+          "link": "/dev/shm/.org.chromium.Chromium.raY7NM (deleted)",
+          "bytes": 4198400,
+          "inode": 2195
+        },
+        {
+          "fd": 36,
+          "link": "/dev/shm/.org.chromium.Chromium.HQd03n (deleted)",
+          "bytes": 4198400,
+          "inode": 2207
+        },
+        {
+          "fd": 37,
+          "link": "/dev/shm/.org.chromium.Chromium.xquGsC (deleted)",
+          "bytes": 4198400,
+          "inode": 2219
+        },
+        {
+          "fd": 38,
+          "link": "/dev/shm/.org.chromium.Chromium.RmPk9m (deleted)",
+          "bytes": 4198400,
+          "inode": 2231
+        },
+        {
+          "fd": 39,
+          "link": "/dev/shm/.org.chromium.Chromium.hOKQ2I (deleted)",
+          "bytes": 4198400,
+          "inode": 2243
+        },
+        {
+          "fd": 40,
+          "link": "/dev/shm/.org.chromium.Chromium.zs87bt (deleted)",
+          "bytes": 4198400,
+          "inode": 2255
+        },
+        {
+          "fd": 41,
+          "link": "/dev/shm/.org.chromium.Chromium.5nFgwJ (deleted)",
+          "bytes": 4198400,
+          "inode": 2267
+        },
+        {
+          "fd": 42,
+          "link": "/dev/shm/.org.chromium.Chromium.kcgEGv (deleted)",
+          "bytes": 4198400,
+          "inode": 2279
+        },
+        {
+          "fd": 43,
+          "link": "/dev/shm/.org.chromium.Chromium.MEgRas (deleted)",
+          "bytes": 4198400,
+          "inode": 2291
+        },
+        {
+          "fd": 44,
+          "link": "/dev/shm/.org.chromium.Chromium.dzoIXJ (deleted)",
+          "bytes": 4198400,
+          "inode": 2303
+        },
+        {
+          "fd": 45,
+          "link": "/dev/shm/.org.chromium.Chromium.qYVRs0 (deleted)",
+          "bytes": 4198400,
+          "inode": 2315
+        },
+        {
+          "fd": 46,
+          "link": "/dev/shm/.org.chromium.Chromium.ArLitq (deleted)",
+          "bytes": 4198400,
+          "inode": 2330
+        },
+        {
+          "fd": 47,
+          "link": "/dev/shm/.org.chromium.Chromium.wclxNN (deleted)",
+          "bytes": 4198400,
+          "inode": 2342
+        },
+        {
+          "fd": 48,
+          "link": "/dev/shm/.org.chromium.Chromium.gAY4u5 (deleted)",
+          "bytes": 4198400,
+          "inode": 2354
+        },
+        {
+          "fd": 49,
+          "link": "/dev/shm/.org.chromium.Chromium.wIN3rK (deleted)",
+          "bytes": 4198400,
+          "inode": 2366
+        },
+        {
+          "fd": 50,
+          "link": "/dev/shm/.org.chromium.Chromium.8EABP3 (deleted)",
+          "bytes": 4198400,
+          "inode": 2379
+        },
+        {
+          "fd": 51,
+          "link": "/dev/shm/.org.chromium.Chromium.g7Nq4T (deleted)",
+          "bytes": 4198400,
+          "inode": 2393
+        },
+        {
+          "fd": 52,
+          "link": "/dev/shm/.org.chromium.Chromium.0FfqGy (deleted)",
+          "bytes": 4198400,
+          "inode": 2405
+        },
+        {
+          "fd": 53,
+          "link": "/dev/shm/.org.chromium.Chromium.UJxXRk (deleted)",
+          "bytes": 4198400,
+          "inode": 2417
+        },
+        {
+          "fd": 54,
+          "link": "/dev/shm/.org.chromium.Chromium.ALpPMZ (deleted)",
+          "bytes": 4198400,
+          "inode": 2429
+        },
+        {
+          "fd": 55,
+          "link": "/dev/shm/.org.chromium.Chromium.uBAody (deleted)",
+          "bytes": 4198400,
+          "inode": 2441
+        },
+        {
+          "fd": 56,
+          "link": "/dev/shm/.org.chromium.Chromium.oyK6xG (deleted)",
+          "bytes": 4198400,
+          "inode": 2453
+        },
+        {
+          "fd": 57,
+          "link": "/dev/shm/.org.chromium.Chromium.Rz1o4k (deleted)",
+          "bytes": 4198400,
+          "inode": 2465
+        },
+        {
+          "fd": 58,
+          "link": "/dev/shm/.org.chromium.Chromium.F4mNcA (deleted)",
+          "bytes": 4198400,
+          "inode": 2477
+        },
+        {
+          "fd": 59,
+          "link": "/dev/shm/.org.chromium.Chromium.s10IFR (deleted)",
+          "bytes": 4198400,
+          "inode": 2489
+        },
+        {
+          "fd": 60,
+          "link": "/dev/shm/.org.chromium.Chromium.MiM0tq (deleted)",
+          "bytes": 4198400,
+          "inode": 2524
+        },
+        {
+          "fd": 61,
+          "link": "/dev/shm/.org.chromium.Chromium.H2Y5cr (deleted)",
+          "bytes": 4198400,
+          "inode": 2536
+        },
+        {
+          "fd": 62,
+          "link": "/dev/shm/.org.chromium.Chromium.gen0u7 (deleted)",
+          "bytes": 4198400,
+          "inode": 2548
+        },
+        {
+          "fd": 63,
+          "link": "/dev/shm/.org.chromium.Chromium.SqCTR2 (deleted)",
+          "bytes": 4198400,
+          "inode": 2560
+        },
+        {
+          "fd": 64,
+          "link": "/dev/shm/.org.chromium.Chromium.qg1bvs (deleted)",
+          "bytes": 4198400,
+          "inode": 2573
+        },
+        {
+          "fd": 65,
+          "link": "/dev/shm/.org.chromium.Chromium.c7vveA (deleted)",
+          "bytes": 4198400,
+          "inode": 2585
+        },
+        {
+          "fd": 66,
+          "link": "/dev/shm/.org.chromium.Chromium.mrWUbv (deleted)",
+          "bytes": 4198400,
+          "inode": 2597
+        },
+        {
+          "fd": 67,
+          "link": "/dev/shm/.org.chromium.Chromium.wSAn5S (deleted)",
+          "bytes": 4198400,
+          "inode": 2611
+        },
+        {
+          "fd": 68,
+          "link": "/dev/shm/.org.chromium.Chromium.IpVVFz (deleted)",
+          "bytes": 4198400,
+          "inode": 2623
+        },
+        {
+          "fd": 69,
+          "link": "/dev/shm/.org.chromium.Chromium.0cHeck (deleted)",
+          "bytes": 4198400,
+          "inode": 2635
+        },
+        {
+          "fd": 70,
+          "link": "/dev/shm/.org.chromium.Chromium.W5MfAJ (deleted)",
+          "bytes": 4198400,
+          "inode": 2647
+        },
+        {
+          "fd": 71,
+          "link": "/dev/shm/.org.chromium.Chromium.xji1Rc (deleted)",
+          "bytes": 4198400,
+          "inode": 2659
+        },
+        {
+          "fd": 72,
+          "link": "/dev/shm/.org.chromium.Chromium.4HKxm6 (deleted)",
+          "bytes": 4198400,
+          "inode": 2671
+        },
+        {
+          "fd": 73,
+          "link": "/dev/shm/.org.chromium.Chromium.Wcvsjy (deleted)",
+          "bytes": 4198400,
+          "inode": 2683
+        },
+        {
+          "fd": 74,
+          "link": "/dev/shm/.org.chromium.Chromium.bOA10v (deleted)",
+          "bytes": 4198400,
+          "inode": 2695
+        },
+        {
+          "fd": 75,
+          "link": "/dev/shm/.org.chromium.Chromium.iY0Grr (deleted)",
+          "bytes": 4198400,
+          "inode": 2707
+        },
+        {
+          "fd": 76,
+          "link": "/dev/shm/.org.chromium.Chromium.bJHAXW (deleted)",
+          "bytes": 4198400,
+          "inode": 2719
+        },
+        {
+          "fd": 77,
+          "link": "/dev/shm/.org.chromium.Chromium.s91oHs (deleted)",
+          "bytes": 4198400,
+          "inode": 2731
+        },
+        {
+          "fd": 78,
+          "link": "/dev/shm/.org.chromium.Chromium.C3lVRy (deleted)",
+          "bytes": 4198400,
+          "inode": 2743
+        },
+        {
+          "fd": 79,
+          "link": "/dev/shm/.org.chromium.Chromium.uxbzsp (deleted)",
+          "bytes": 4198400,
+          "inode": 2755
+        },
+        {
+          "fd": 80,
+          "link": "/dev/shm/.org.chromium.Chromium.U9GSLD (deleted)",
+          "bytes": 4198400,
+          "inode": 2767
+        },
+        {
+          "fd": 81,
+          "link": "/dev/shm/.org.chromium.Chromium.8umZmN (deleted)",
+          "bytes": 4198400,
+          "inode": 2779
+        },
+        {
+          "fd": 82,
+          "link": "/dev/shm/.org.chromium.Chromium.iBUbRL (deleted)",
+          "bytes": 4198400,
+          "inode": 1172
+        },
+        {
+          "fd": 83,
+          "link": "/dev/shm/.org.chromium.Chromium.918WSE (deleted)",
+          "bytes": 4198400,
+          "inode": 1184
+        },
+        {
+          "fd": 84,
+          "link": "/dev/shm/.org.chromium.Chromium.Yhfr0C (deleted)",
+          "bytes": 4198400,
+          "inode": 1196
+        },
+        {
+          "fd": 85,
+          "link": "/dev/shm/.org.chromium.Chromium.6udZ7o (deleted)",
+          "bytes": 4198400,
+          "inode": 1208
+        },
+        {
+          "fd": 86,
+          "link": "/dev/shm/.org.chromium.Chromium.QiGUiC (deleted)",
+          "bytes": 4198400,
+          "inode": 1220
+        },
+        {
+          "fd": 87,
+          "link": "/dev/shm/.org.chromium.Chromium.p7pmOZ (deleted)",
+          "bytes": 4198400,
+          "inode": 1233
+        },
+        {
+          "fd": 88,
+          "link": "/dev/shm/.org.chromium.Chromium.X57zi6 (deleted)",
+          "bytes": 4198400,
+          "inode": 1245
+        },
+        {
+          "fd": 89,
+          "link": "/dev/shm/.org.chromium.Chromium.uoHM9h (deleted)",
+          "bytes": 4198400,
+          "inode": 1257
+        },
+        {
+          "fd": 90,
+          "link": "/dev/shm/.org.chromium.Chromium.n8SUUr (deleted)",
+          "bytes": 4198400,
+          "inode": 1269
+        },
+        {
+          "fd": 91,
+          "link": "/dev/shm/.org.chromium.Chromium.EcG7Vi (deleted)",
+          "bytes": 4198400,
+          "inode": 1281
+        },
+        {
+          "fd": 92,
+          "link": "/dev/shm/.org.chromium.Chromium.UNVmRR (deleted)",
+          "bytes": 4198400,
+          "inode": 1293
+        },
+        {
+          "fd": 93,
+          "link": "/dev/shm/.org.chromium.Chromium.UEnlZg (deleted)",
+          "bytes": 4198400,
+          "inode": 1305
+        },
+        {
+          "fd": 94,
+          "link": "/dev/shm/.org.chromium.Chromium.i3bJhO (deleted)",
+          "bytes": 4198400,
+          "inode": 1317
+        },
+        {
+          "fd": 95,
+          "link": "/dev/shm/.org.chromium.Chromium.Pr9sHN (deleted)",
+          "bytes": 4198400,
+          "inode": 1329
+        },
+        {
+          "fd": 96,
+          "link": "/dev/shm/.org.chromium.Chromium.bBdnNH (deleted)",
+          "bytes": 4198400,
+          "inode": 1343
+        },
+        {
+          "fd": 97,
+          "link": "/dev/shm/.org.chromium.Chromium.wbj5TB (deleted)",
+          "bytes": 4198400,
+          "inode": 1355
+        },
+        {
+          "fd": 98,
+          "link": "/dev/shm/.org.chromium.Chromium.iFbRrl (deleted)",
+          "bytes": 4198400,
+          "inode": 1367
+        },
+        {
+          "fd": 99,
+          "link": "/dev/shm/.org.chromium.Chromium.wDLcj0 (deleted)",
+          "bytes": 4198400,
+          "inode": 1379
+        }
+      ],
+      "smapsRollup": "00010000-ffffea3ed000 ---p 00000000 00:00 0                              [rollup]\nRss:              630588 kB\nPss:              551822 kB\nPss_Dirty:        535694 kB\nPss_Anon:          21985 kB\nPss_File:          16127 kB\nPss_Shmem:        513709 kB\nShared_Clean:      84992 kB\nShared_Dirty:      12124 kB\nPrivate_Clean:      2276 kB\nPrivate_Dirty:    531196 kB\nReferenced:       623732 kB\nAnonymous:         28336 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:         0 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 157,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 343,
+      "parent": 293,
+      "role": "product-electron",
+      "type": "renderer",
+      "rssBytes": 206413824,
+      "threads": 13,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=dd396512-5252-4848-8362-4022a2417bee,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --app-path=/app/product-desktop --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77224304280 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1643768985232034951,17611884743865471096,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCre"
+      ],
+      "sharedFiles": [
+        {
+          "fd": 33,
+          "link": "/dev/shm/.org.chromium.Chromium.IFjdCS (deleted)",
+          "bytes": 131000,
+          "inode": 205
+        },
+        {
+          "fd": 34,
+          "link": "/dev/shm/.org.chromium.Chromium.dfib1e (deleted)",
+          "bytes": 4198400,
+          "inode": 194
+        },
+        {
+          "fd": 35,
+          "link": "/dev/shm/.org.chromium.Chromium.C61cz3 (deleted)",
+          "bytes": 131000,
+          "inode": 206
+        }
+      ],
+      "smapsRollup": "00010000-ffffd762d000 ---p 00000000 00:00 0                              [rollup]\nRss:              201576 kB\nPss:              105379 kB\nPss_Dirty:         78174 kB\nPss_Anon:          70453 kB\nPss_File:          27204 kB\nPss_Shmem:          7721 kB\nShared_Clean:     102428 kB\nShared_Dirty:      24660 kB\nPrivate_Clean:      7084 kB\nPrivate_Dirty:     67404 kB\nReferenced:       195588 kB\nAnonymous:         76756 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:         0 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 36,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 515,
+      "parent": 461,
+      "role": "peer-browser",
+      "type": "renderer",
+      "rssBytes": 194056192,
+      "threads": 14,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=renderer --headless=old --disable-dev-shm-usage --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --ozone-platform=headless --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77242323535 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,17388270928549484262,900422216628245700,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeEle"
+      ],
+      "sharedFiles": [
+        {
+          "fd": 29,
+          "link": "/memfd:shared-memory-region (deleted)",
+          "bytes": 131000,
+          "inode": 41835
+        },
+        {
+          "fd": 37,
+          "link": "/memfd:shared-memory-region (deleted)",
+          "bytes": 4198400,
+          "inode": 46088
+        },
+        {
+          "fd": 38,
+          "link": "/memfd:shared-memory-region (deleted)",
+          "bytes": 131000,
+          "inode": 41836
+        }
+      ],
+      "smapsRollup": "00010000-ffffea256000 ---p 00000000 00:00 0                              [rollup]\nRss:              189508 kB\nPss:              136185 kB\nPss_Dirty:         71173 kB\nPss_Anon:          62951 kB\nPss_File:          65010 kB\nPss_Shmem:          8223 kB\nShared_Clean:      58352 kB\nShared_Dirty:      20568 kB\nPrivate_Clean:     48512 kB\nPrivate_Dirty:     62076 kB\nReferenced:       185460 kB\nAnonymous:         67764 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:         0 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 39,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 82,
+      "parent": 11,
+      "role": "harness",
+      "type": "main",
+      "rssBytes": 175779840,
+      "threads": 11,
+      "command": [
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    },
+    {
+      "pid": 188,
+      "parent": 82,
+      "role": "native-host",
+      "type": "main",
+      "rssBytes": 171331584,
+      "threads": 34,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron /app/native-host/main.cjs"
+      ]
+    },
+    {
+      "pid": 287,
+      "parent": 82,
+      "role": "product-electron",
+      "type": "main",
+      "rssBytes": 169095168,
+      "threads": 36,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/product-desktop"
+      ]
+    },
+    {
+      "pid": 105,
+      "parent": 82,
+      "role": "source-fixture",
+      "type": "main",
+      "rssBytes": 155217920,
+      "threads": 32,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/soak/soak-fixture.cjs"
+      ]
+    },
+    {
+      "pid": 319,
+      "parent": 290,
+      "role": "product-electron",
+      "type": "gpu-process",
+      "rssBytes": 149536768,
+      "threads": 21,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=dd396512-5252-4848-8362-4022a2417bee,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,1643768985232034951,17611884743865471096,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-"
+      ],
+      "sharedFiles": [
+        {
+          "fd": 22,
+          "link": "/dev/shm/.org.chromium.Chromium.vELo2N (deleted)",
+          "bytes": 4,
+          "inode": 30
+        },
+        {
+          "fd": 35,
+          "link": "/dev/shm/.org.chromium.Chromium.J9AFWR (deleted)",
+          "bytes": 16,
+          "inode": 45
+        },
+        {
+          "fd": 36,
+          "link": "/dev/shm/.org.chromium.Chromium.aOLa9W (deleted)",
+          "bytes": 16,
+          "inode": 46
+        }
+      ],
+      "smapsRollup": "00010000-ffffc4698000 ---p 00000000 00:00 0                              [rollup]\nRss:              146032 kB\nPss:               47007 kB\nPss_Dirty:         34819 kB\nPss_Anon:          21892 kB\nPss_File:          12188 kB\nPss_Shmem:         12927 kB\nShared_Clean:      93648 kB\nShared_Dirty:      35128 kB\nPrivate_Clean:         0 kB\nPrivate_Dirty:     17256 kB\nReferenced:       137828 kB\nAnonymous:         26528 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:         0 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 37,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 149,
+      "parent": 111,
+      "role": "source-fixture",
+      "type": "renderer",
+      "rssBytes": 130895872,
+      "threads": 11,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=db70eb66-e19e-43ae-9524-335cf9fc97cd,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --app-path=/app/soak --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77222619392 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,6393266093091603599,12445857372547542523,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCRE"
+      ],
+      "sharedFiles": [],
+      "smapsRollup": "00010000-ffffc7114000 ---p 00000000 00:00 0                              [rollup]\nRss:              127832 kB\nPss:               44821 kB\nPss_Dirty:         27419 kB\nPss_Anon:          25858 kB\nPss_File:          17402 kB\nPss_Shmem:          1561 kB\nShared_Clean:      91400 kB\nShared_Dirty:      12288 kB\nPrivate_Clean:      1308 kB\nPrivate_Dirty:     22836 kB\nReferenced:       121180 kB\nAnonymous:         32192 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:         0 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 31,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 136,
+      "parent": 108,
+      "role": "source-fixture",
+      "type": "gpu-process",
+      "rssBytes": 127672320,
+      "threads": 21,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=db70eb66-e19e-43ae-9524-335cf9fc97cd,no_channel --user-data-dir=/tmp/native-window-soak-fixture --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,6393266093091603599,12445857372547542523,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareR"
+      ],
+      "sharedFiles": [
+        {
+          "fd": 24,
+          "link": "/dev/shm/.org.chromium.Chromium.FvxVct (deleted)",
+          "bytes": 4,
+          "inode": 2
+        },
+        {
+          "fd": 35,
+          "link": "/dev/shm/.org.chromium.Chromium.Wluerj (deleted)",
+          "bytes": 16,
+          "inode": 13
+        },
+        {
+          "fd": 36,
+          "link": "/dev/shm/.org.chromium.Chromium.CKwLV8 (deleted)",
+          "bytes": 16,
+          "inode": 14
+        }
+      ],
+      "smapsRollup": "00010000-ffffd857e000 ---p 00000000 00:00 0                              [rollup]\nRss:              124680 kB\nPss:               36272 kB\nPss_Dirty:         24119 kB\nPss_Anon:          21634 kB\nPss_File:          12153 kB\nPss_Shmem:          2485 kB\nShared_Clean:      93456 kB\nShared_Dirty:      14208 kB\nPrivate_Clean:         0 kB\nPrivate_Dirty:     17016 kB\nReferenced:       116480 kB\nAnonymous:         26268 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:         0 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 37,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 216,
+      "parent": 191,
+      "role": "native-host",
+      "type": "gpu-process",
+      "rssBytes": 120524800,
+      "threads": 21,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=f1007232-841b-4d03-b99b-0b49cd05fe07,no_channel --user-data-dir=/tmp/wa-native-soak/host-7eddd1c9-3f56-43e2-ac66-263c83c5edcb --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,9511901680316619458,9074634336573900223,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6005550944249065340,17146129455797987948,4 --trace-process-track-uuid=3190708988185955192"
+      ],
+      "sharedFiles": [
+        {
+          "fd": 26,
+          "link": "/dev/shm/.org.chromium.Chromium.gRRmlJ (deleted)",
+          "bytes": 4,
+          "inode": 26
+        },
+        {
+          "fd": 31,
+          "link": "/dev/shm/.org.chromium.Chromium.F5W3QT (deleted)",
+          "bytes": 16,
+          "inode": 29
+        },
+        {
+          "fd": 35,
+          "link": "/dev/shm/.org.chromium.Chromium.tRGEAv (deleted)",
+          "bytes": 16,
+          "inode": 455
+        }
+      ],
+      "smapsRollup": "00010000-ffffebb93000 ---p 00000000 00:00 0                              [rollup]\nRss:              117700 kB\nPss:               33809 kB\nPss_Dirty:         22063 kB\nPss_Anon:          21556 kB\nPss_File:          11746 kB\nPss_Shmem:           507 kB\nShared_Clean:      90776 kB\nShared_Dirty:       9592 kB\nPrivate_Clean:        64 kB\nPrivate_Dirty:     17268 kB\nReferenced:       109448 kB\nAnonymous:         26192 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:         0 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 37,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 455,
+      "parent": 82,
+      "role": "peer-browser",
+      "type": "main",
+      "rssBytes": 115314688,
+      "threads": 25,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --user-data-dir=/tmp/playwright_chromiumdev_profile-iFbiV5 --remote-debugging-pipe --no-startup-window"
+      ]
+    },
+    {
+      "pid": 14,
+      "parent": 11,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 93048832,
+      "threads": 1,
+      "command": [
+        "Xvfb",
+        ":97",
+        "-screen",
+        "0",
+        "1600x1100x24",
+        "-nolisten",
+        "tcp"
+      ]
+    },
+    {
+      "pid": 478,
+      "parent": 458,
+      "role": "peer-browser",
+      "type": "gpu-process",
+      "rssBytes": 87224320,
+      "threads": 17,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless --ozone-platform=headless --use-angle=swiftshader-webgl --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAASAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,17388270928549484262,900422216628245700,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,Dest"
+      ],
+      "sharedFiles": [
+        {
+          "fd": 15,
+          "link": "/memfd:shared-memory-region (deleted)",
+          "bytes": 4,
+          "inode": 42286
+        },
+        {
+          "fd": 21,
+          "link": "/memfd:shared-memory-region (deleted)",
+          "bytes": 16,
+          "inode": 42287
+        },
+        {
+          "fd": 22,
+          "link": "/memfd:shared-memory-region (deleted)",
+          "bytes": 16,
+          "inode": 44050
+        }
+      ],
+      "smapsRollup": "00010000-ffffd4f0e000 ---p 00000000 00:00 0                              [rollup]\nRss:               85180 kB\nPss:               43299 kB\nPss_Dirty:         20418 kB\nPss_Anon:          13914 kB\nPss_File:          22880 kB\nPss_Shmem:          6505 kB\nShared_Clean:      41312 kB\nShared_Dirty:      20140 kB\nPrivate_Clean:     13380 kB\nPrivate_Dirty:     10348 kB\nReferenced:        79064 kB\nAnonymous:         17512 kB\nKSM:                   0 kB\nLazyFree:              0 kB\nAnonHugePages:      2048 kB\nShmemPmdMapped:        0 kB\nFilePmdMapped:         0 kB\nShared_Hugetlb:        0 kB\nPrivate_Hugetlb:       0 kB\nSwap:                  0 kB\nSwapPss:               0 kB\nLocked:                0 kB\n",
+      "descriptorCount": 24,
+      "descriptorsTruncated": false
+    },
+    {
+      "pid": 322,
+      "parent": 287,
+      "role": "product-electron",
+      "type": "utility",
+      "rssBytes": 83132416,
+      "threads": 10,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=dd396512-5252-4848-8362-4022a2417bee,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1643768985232034951,17611884743865471096,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,13714318323317569812,10753963040113691118,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 50,
+      "parent": 42,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 82350080,
+      "threads": 4,
+      "command": [
+        "/usr/libexec/ibus-extension-gtk3"
+      ]
+    },
+    {
+      "pid": 482,
+      "parent": 455,
+      "role": "peer-browser",
+      "type": "utility",
+      "rssBytes": 81809408,
+      "threads": 11,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --disable-dev-shm-usage --use-angle=swiftshader-webgl --use-gl=angle --mute-audio --headless=old --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,17388270928549484262,900422216628245700,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7,i,14570514590141113681,15331243889180930132,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 219,
+      "parent": 188,
+      "role": "native-host",
+      "type": "utility",
+      "rssBytes": 77230080,
+      "threads": 10,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=f1007232-841b-4d03-b99b-0b49cd05fe07,no_channel --user-data-dir=/tmp/wa-native-soak/host-7eddd1c9-3f56-43e2-ac66-263c83c5edcb --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,9511901680316619458,9074634336573900223,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6005550944249065340,17146129455797987948,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 141,
+      "parent": 105,
+      "role": "source-fixture",
+      "type": "utility",
+      "rssBytes": 77053952,
+      "threads": 10,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=db70eb66-e19e-43ae-9524-335cf9fc97cd,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,6393266093091603599,12445857372547542523,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,13467329979760361934,2648945235968341349,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 54,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 72556544,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/ibus-x11",
+        "--kill-daemon"
+      ]
+    },
+    {
+      "pid": 109,
+      "parent": 105,
+      "role": "source-fixture",
+      "type": "zygote",
+      "rssBytes": 55975936,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 291,
+      "parent": 287,
+      "role": "product-electron",
+      "type": "zygote",
+      "rssBytes": 55599104,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 108,
+      "parent": 105,
+      "role": "source-fixture",
+      "type": "zygote",
+      "rssBytes": 55451648,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 192,
+      "parent": 188,
+      "role": "native-host",
+      "type": "zygote",
+      "rssBytes": 55435264,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 191,
+      "parent": 188,
+      "role": "native-host",
+      "type": "zygote",
+      "rssBytes": 55033856,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 290,
+      "parent": 287,
+      "role": "product-electron",
+      "type": "zygote",
+      "rssBytes": 54939648,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 459,
+      "parent": 455,
+      "role": "peer-browser",
+      "type": "zygote",
+      "rssBytes": 42037248,
+      "threads": 1,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ]
+    },
+    {
+      "pid": 458,
+      "parent": 455,
+      "role": "peer-browser",
+      "type": "zygote",
+      "rssBytes": 41787392,
+      "threads": 1,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --no-zygote-sandbox --headless"
+      ]
+    },
+    {
+      "pid": 272,
+      "parent": 82,
+      "role": "rust-server",
+      "type": "main",
+      "rssBytes": 40144896,
+      "threads": 8,
+      "command": [
+        "/app/bin/wa-server",
+        "--bind",
+        "127.0.0.1:41085",
+        "--data-dir",
+        "/tmp/wa-native-soak/data",
+        "--web-dir",
+        "/app/product-desktop/resources/web",
+        "--workspace-root",
+        "/tmp/wa-native-soak/workspace"
+      ]
+    },
+    {
+      "pid": 24,
+      "parent": 11,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 23633920,
+      "threads": 1,
+      "command": [
+        "openbox"
+      ]
+    },
+    {
+      "pid": 111,
+      "parent": 109,
+      "role": "source-fixture",
+      "type": "zygote",
+      "rssBytes": 14692352,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 293,
+      "parent": 291,
+      "role": "product-electron",
+      "type": "zygote",
+      "rssBytes": 14692352,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 194,
+      "parent": 192,
+      "role": "native-host",
+      "type": "zygote",
+      "rssBytes": 14426112,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 461,
+      "parent": 459,
+      "role": "peer-browser",
+      "type": "zygote",
+      "rssBytes": 11526144,
+      "threads": 1,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ]
+    },
+    {
+      "pid": 42,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 10874880,
+      "threads": 3,
+      "command": [
+        "ibus-daemon",
+        "--daemonize",
+        "--replace",
+        "--xim",
+        "--panel",
+        "disable"
+      ]
+    },
+    {
+      "pid": 65,
+      "parent": 42,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 7307264,
+      "threads": 4,
+      "command": [
+        "/usr/libexec/ibus-engine-hangul",
+        "--ibus"
+      ]
+    },
+    {
+      "pid": 57,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 6275072,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/ibus-portal"
+      ]
+    },
+    {
+      "pid": 49,
+      "parent": 42,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 6029312,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/ibus-memconf"
+      ]
+    },
+    {
+      "pid": 32,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 5320704,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/dconf-service"
+      ]
+    },
+    {
+      "pid": 10,
+      "parent": 7,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 3829760,
+      "threads": 1,
+      "command": [
+        "dbus-daemon",
+        "--nofork",
+        "--print-address",
+        "4",
+        "--session"
+      ]
+    },
+    {
+      "pid": 7,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 2064384,
+      "threads": 1,
+      "command": [
+        "dbus-run-session",
+        "--",
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    },
+    {
+      "pid": 11,
+      "parent": 7,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 1490944,
+      "threads": 1,
+      "command": [
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    },
+    {
+      "pid": 1,
+      "parent": 0,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 479232,
+      "threads": 1,
+      "command": [
+        "/sbin/docker-init",
+        "--",
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    }
+  ],
+  "cgroup": {
+    "memory.current": "1422381056\n",
+    "memory.peak": "1422381056\n",
+    "memory.max": "3221225472\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "memory.stat": "anon 750923776\nfile 619245568\nkernel 47120384\nkernel_stack 6045696\npagetables 24895488\nsec_pagetables 0\npercpu 93632\nsock 0\nvmalloc 65536\nshmem 619130880\nzswap 0\nzswapped 0\nfile_mapped 582377472\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 37748736\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 1373843456\ninactive_file 45056\nactive_file 69632\nunevictable 0\nslab_reclaimable 4932408\nslab_unreclaimable 10349432\nslab 15281840\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 0\npgsteal 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgfault 2753739\npgmajfault 1\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 156\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0\n",
+    "pids.current": "370\n",
+    "pids.max": "384\n",
+    "pids.peak": "371\n",
+    "pids.events": "max 0\n"
+  },
+  "schemaVersion": 1,
+  "scope": "Read-only /proc in the isolated owned Docker PID namespace; summed RSS can double-count shared pages.",
+  "imageId": "sha256:7b7a8c9861fc1ab9780d76add3f037741ba0a59cf3d1b06485edc965949d581e",
+  "diagnosticProgramSha256": "846caeae3744ad25d78762e2b326f725320dbdca505ae054db75c38b0bb47b25",
+  "roles": {
+    "native-host:renderer": 645722112,
+    "product-electron:renderer": 206413824,
+    "peer-browser:renderer": 194056192,
+    "harness:main": 175779840,
+    "native-host:main": 171331584,
+    "product-electron:main": 169095168,
+    "source-fixture:main": 155217920,
+    "product-electron:gpu-process": 149536768,
+    "source-fixture:renderer": 130895872,
+    "source-fixture:gpu-process": 127672320,
+    "native-host:gpu-process": 120524800,
+    "peer-browser:main": 115314688,
+    "system:main": 315260928,
+    "peer-browser:gpu-process": 87224320,
+    "product-electron:utility": 83132416,
+    "peer-browser:utility": 81809408,
+    "native-host:utility": 77230080,
+    "source-fixture:utility": 77053952,
+    "source-fixture:zygote": 126119936,
+    "product-electron:zygote": 125231104,
+    "native-host:zygote": 124895232,
+    "peer-browser:zygote": 95350784,
+    "rust-server:main": 40144896
+  }
+}

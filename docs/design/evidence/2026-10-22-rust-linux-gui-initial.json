@@ -1,0 +1,130 @@
+{
+  "status": "partial-native-gui-verification",
+  "scope": "Actual own Linux X11 Rust preparation snapshot. Fresh two-profile login, two non-admin editor roles and Rust IME passed. SQL IME failed; remaining resources and latest product source not verified.",
+  "frozenProductReport": ".analysis/task-runs/rust-desktop-linux-replay-20261021T230941Z-d8d2f740d5/report.json",
+  "frozenProductReportSha256": "10d54a67b53f6ddc6f8f345b53f9854b57e32729508066bd9d7489096adbb236",
+  "frozenImageId": "sha256:bd5ed62045bf1cd8563a7b97f6d2906f81a247203c278fa37bb92e8be7c59818",
+  "runtimeImageId": "sha256:12c6ccf2adc48dec858b1208a51f6bafc5bf73cea829b972db27ec57366b202a",
+  "binaries": {
+    "wa-desktop": "784d193452595897862b67dcaff3d5512c5a9ee5437baec886afbc9270bab623",
+    "wa-server": "9ef5cbde516886d3c5f4bae0e8eb67d3e6c14aef156f9e74b7d5c4f941c573b4",
+    "wa": "bd3f270c919ab140aa158ac89348c361aa032ccb528025b29762c7bfb4ce5073",
+    "wa-script-worker": "e2f20271feb29c6fffafa0190cd797eb845c700bcbca3f5ab499b1dc34c0467b",
+    "wa-material-worker": "0bcd8e9164e9ead72d92ac8703a445f7e4ed500339cef4a7f4935b3540e0497f"
+  },
+  "roles": {
+    "participants": {
+      "alice": {
+        "serverAdmin": false,
+        "memberRole": "editor",
+        "listedRole": "editor"
+      },
+      "bob": {
+        "serverAdmin": false,
+        "memberRole": "editor",
+        "listedRole": "editor"
+      }
+    },
+    "distinctAccounts": true,
+    "stateSecretAbsent": true,
+    "scope": "After separate operator became project admin. Initial Alice dashboard admin screenshot predates this and is excluded from non-admin proof."
+  },
+  "rustIme": {
+    "status": "passed-own-native-ime-flow",
+    "scope": "Own X11 XTest and IBus Hangul through actual Rust code editor; peer CLI common mutation while composing, then second native editor. Debug frozen preparation binary; no physical keyboard/release latency/Windows/Mac claim.",
+    "scenario": "rust",
+    "observations": [
+      {
+        "stage": "native XTest source edit reached authority",
+        "elapsedMs": 6769
+      },
+      {
+        "stage": "actual Hangul preedit visible and absent from shared document",
+        "elapsedMs": 7005
+      },
+      {
+        "stage": "peer CLI common command committed during native composition",
+        "elapsedMs": 7309
+      },
+      {
+        "stage": "native IME commit and peer prefix converge",
+        "elapsedMs": 7780
+      },
+      {
+        "stage": "both actual native editors and authority contain final exact text",
+        "elapsedMs": 14983
+      }
+    ],
+    "finalTextSha256": "e7ef4d312adc9108d26caedb0f3d3424afff0b74df3fff4e0499f2e34fa06d69",
+    "controllerSha256": "9f500e5d51bc8126c5dd1209568f68ac6e2a5cb883e77be5bad568cf301d777b"
+  },
+  "sqlIme": {
+    "status": "failed",
+    "scenario": "sql",
+    "observations": [
+      {
+        "stage": "native XTest source edit reached authority",
+        "elapsedMs": 10795
+      }
+    ],
+    "errorType": "RuntimeError",
+    "message": "native fixture timeout: actual Hangul preedit",
+    "controllerSha256": "478b65f52df527010201d014f12c0c22ef9a6a3c39f98511390f737b1ba02572"
+  },
+  "loginInputTimings": {
+    "alice": [
+      {
+        "label": "이메일",
+        "characters": 24,
+        "typeToCommittedMs": 8828,
+        "totalMs": 31505,
+        "secret": false,
+        "input": "XTest20ms; wait for measured focus/clear/committed value before next control"
+      },
+      {
+        "label": "비밀번호",
+        "characters": 48,
+        "typeToCommittedMs": 14920,
+        "totalMs": 15615,
+        "secret": true,
+        "input": "XTest20ms; wait for measured focus/clear/committed value before next control"
+      }
+    ],
+    "bob": [
+      {
+        "label": "이메일",
+        "characters": 22,
+        "typeToCommittedMs": 10432,
+        "totalMs": 11784,
+        "secret": false,
+        "input": "XTest20ms; wait for measured focus/clear/committed value before next control"
+      },
+      {
+        "label": "이메일",
+        "characters": 22,
+        "typeToCommittedMs": 7544,
+        "totalMs": 21908,
+        "secret": false,
+        "input": "XTest20ms; wait for measured focus/clear/committed value before next control"
+      },
+      {
+        "label": "비밀번호",
+        "characters": 48,
+        "typeToCommittedMs": 13342,
+        "totalMs": 14959,
+        "secret": true,
+        "input": "XTest20ms; wait for measured focus/clear/committed value before next control"
+      }
+    ]
+  },
+  "limitations": [
+    "debug snapshot before latest fonts, explicit input IDs, JS syntax, media MIME and InitializeReview changes",
+    "Mac release build and another Docker build overlapped initial input timing; no release performance claim",
+    "Initial Alice dashboard admin screenshot predates separate operator setup and is excluded from non-admin proof",
+    "Initial Bob automation overlapped another XTest click and timed out; successful serial retry used exclusive controller lock",
+    "XTest type LF and SQL option parsing fixture failures preserved; they do not count as product failures",
+    "Actual SQL preedit did not become visible; hypothesis about same-frame empty/nonempty preedit order requires event telemetry",
+    "PTY/DB/media/plugin/image actions prepared but not exercised through full native UI in this snapshot",
+    "No physical keyboard, Mac unlock, Windows or sound-output claim"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "mode": "smoke",
+  "status": "passed",
+  "phase": "complete",
+  "at": "2026-10-21T15:12:36.641Z",
+  "targetSeconds": 60,
+  "elapsedSeconds": 62.34197286199999,
+  "traffic": {
+    "owner": {
+      "responses": 151,
+      "bytes": 2202872,
+      "jpegChanges": 79,
+      "lastSha": "52696e7ea8691757c015fd8556d4bef65e0ae05f37b4198528e07251cde97419",
+      "errors": 0,
+      "statuses": {
+        "200": 151,
+        "400": 2
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:12:36.639Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 108,
+      "bytes": 1627616,
+      "jpegChanges": 63,
+      "lastSha": "52696e7ea8691757c015fd8556d4bef65e0ae05f37b4198528e07251cde97419",
+      "errors": 0,
+      "statuses": {
+        "200": 108,
+        "400": 1,
+        "403": 1
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:12:36.641Z",
+      "fetchErrors": 5
+    }
+  },
+  "rounds": 6,
+  "events": 5,
+  "actualContinuousSeconds": 60.172741861000006,
+  "oneHourVerified": false
+}

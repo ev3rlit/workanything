@@ -1,0 +1,348 @@
+{
+  "date": "2026-10-23",
+  "status": "passed-scoped-evaluation",
+  "command": "task verify:object-data-ux",
+  "run": ".analysis/object-ux/runs/2026-10-22T18-48-18-651Z-VT8jaZ",
+  "webBuildManifestSha256": "d5d7cf87cb77bb1d66746ce1aca23fb22617d35b66a1b3f5c85209eda1be4d91",
+  "serverSha256": "67218c313bdf69e0a923ff892fc374d0cce4ed5c39d727e0b80ca42dd0bd9817",
+  "tests": 5,
+  "passed": 5,
+  "results": [
+    {
+      "todo": "OBJ-21",
+      "stage": "completed",
+      "status": "passed",
+      "checks": [
+        "깊이15 트리 접기·숨은 키/값/없는 결과 검색·JSON Patch 경로 의견 저장",
+        "잘못된 원문 오류→실제 수정→저장·재열기·깊은 값 검색 복구"
+      ],
+      "screenshots": [
+        "obj-21-before.png",
+        "obj-21-deep-search.png",
+        "obj-21-path-review.png",
+        "obj-21-invalid.png",
+        "obj-21-recovered.png"
+      ],
+      "views": [
+        {
+          "file": "obj-21-before.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-21-deep-search.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-21-path-review.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-21-invalid.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-21-recovered.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        }
+      ],
+      "source": {
+        "helperSha256": "7a68a5af9d7be83df1042be6658c83ff39e24c93b280f4153c5fb9f47127c9ef",
+        "testSha256": "ef8f9a34245ab0b222e25eb00d8f25f06eda1ab49186741aaa4434460198fd25"
+      },
+      "canvasId": "6c37c540-75d8-401e-aecd-ecdf02a1d5a9",
+      "sourceCanvasId": "526809d8-6e15-44e7-8f43-cb854a621f54",
+      "environment": {
+        "browser": "156.0.8078.4",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "deviceScaleFactor": 1
+      },
+      "error": ""
+    },
+    {
+      "todo": "OBJ-23",
+      "stage": "completed",
+      "status": "passed",
+      "checks": [
+        "80×12 실제 양방향 wheel 뒤 고정 열 헤더 위치/hit/focus·정렬·필터·쉼표/인용/줄바꿈 CSV 왕복과 원본 보존·두 사용자 셀 수렴과 내 undo"
+      ],
+      "screenshots": [
+        "obj-23-before.png",
+        "obj-23-scrolled.png",
+        "obj-23-filter.png",
+        "obj-23-two-user-undo.png"
+      ],
+      "views": [
+        {
+          "file": "obj-23-before.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-23-scrolled.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-23-filter.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-23-two-user-undo.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        }
+      ],
+      "source": {
+        "helperSha256": "7a68a5af9d7be83df1042be6658c83ff39e24c93b280f4153c5fb9f47127c9ef",
+        "testSha256": "ef8f9a34245ab0b222e25eb00d8f25f06eda1ab49186741aaa4434460198fd25"
+      },
+      "canvasId": "f755e4ce-f53f-4b1a-a81b-53014ba210e0",
+      "sourceCanvasId": "526809d8-6e15-44e7-8f43-cb854a621f54",
+      "environment": {
+        "browser": "156.0.8078.4",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "deviceScaleFactor": 1
+      },
+      "error": ""
+    },
+    {
+      "todo": "OBJ-24",
+      "stage": "completed",
+      "status": "passed",
+      "checks": [
+        "검색 결과 없음 안내·local ref의 요청/응답 schema 실제 펼치기·명시 요청 템플릿·원문 오류→수정 저장"
+      ],
+      "screenshots": [
+        "obj-24-before.png",
+        "obj-24-empty-search.png",
+        "obj-24-request-schema.png",
+        "obj-24-invalid.png",
+        "obj-24-recovered.png"
+      ],
+      "views": [
+        {
+          "file": "obj-24-before.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-24-empty-search.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-24-request-schema.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-24-invalid.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-24-recovered.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        }
+      ],
+      "source": {
+        "helperSha256": "7a68a5af9d7be83df1042be6658c83ff39e24c93b280f4153c5fb9f47127c9ef",
+        "testSha256": "ef8f9a34245ab0b222e25eb00d8f25f06eda1ab49186741aaa4434460198fd25"
+      },
+      "canvasId": "792c0d43-969c-4550-90ba-38bec3913653",
+      "sourceCanvasId": "526809d8-6e15-44e7-8f43-cb854a621f54",
+      "environment": {
+        "browser": "156.0.8078.4",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "deviceScaleFactor": 1
+      },
+      "error": ""
+    },
+    {
+      "todo": "OBJ-28",
+      "stage": "completed",
+      "status": "passed",
+      "checks": [
+        "상태·실제 팀 담당·관련 객체·검토 revision 저장·대안2개와 사용자별 투표/undo·동시 의견·viewer 차단"
+      ],
+      "screenshots": [
+        "obj-28-before.png",
+        "obj-28-status-votes-revision.png",
+        "obj-28-decision-votes-comments.png"
+      ],
+      "views": [
+        {
+          "file": "obj-28-before.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-28-status-votes-revision.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-28-decision-votes-comments.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        }
+      ],
+      "source": {
+        "helperSha256": "7a68a5af9d7be83df1042be6658c83ff39e24c93b280f4153c5fb9f47127c9ef",
+        "testSha256": "ef8f9a34245ab0b222e25eb00d8f25f06eda1ab49186741aaa4434460198fd25"
+      },
+      "canvasId": "68757df8-22ce-4061-9318-8c107f15c71a",
+      "sourceCanvasId": "526809d8-6e15-44e7-8f43-cb854a621f54",
+      "environment": {
+        "browser": "156.0.8078.4",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "deviceScaleFactor": 1
+      },
+      "error": ""
+    },
+    {
+      "todo": "OBJ-29",
+      "stage": "completed",
+      "status": "passed",
+      "checks": [
+        "25개 카드·빈 열·새 열/카드 생성·이동/팀담당/객체참조·두 사용자 변경/자기undo·320폭 board의390px 실제 수평 wheel"
+      ],
+      "screenshots": [
+        "obj-29-before.png",
+        "obj-29-card-move-reference.png",
+        "obj-29-390-horizontal.png"
+      ],
+      "views": [
+        {
+          "file": "obj-29-before.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-29-card-move-reference.png",
+          "width": 1440,
+          "height": 1000,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "100%"
+        },
+        {
+          "file": "obj-29-390-horizontal.png",
+          "width": 390,
+          "height": 844,
+          "deviceScaleFactor": 1,
+          "canvasZoom": "91%"
+        }
+      ],
+      "source": {
+        "helperSha256": "7a68a5af9d7be83df1042be6658c83ff39e24c93b280f4153c5fb9f47127c9ef",
+        "testSha256": "ef8f9a34245ab0b222e25eb00d8f25f06eda1ab49186741aaa4434460198fd25"
+      },
+      "canvasId": "47763497-6a36-4d91-b032-0a9330f4c6bd",
+      "sourceCanvasId": "526809d8-6e15-44e7-8f43-cb854a621f54",
+      "environment": {
+        "browser": "156.0.8078.4",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "deviceScaleFactor": 1
+      },
+      "error": ""
+    }
+  ],
+  "source": {
+    "apps/web/src/ApiObjects.tsx": "9ffab120167f3386f5d721c669ad381a577f3d20cde0e24ba3d1adfd2feef6d2",
+    "apps/web/src/JsonChangeReview.tsx": "922ad9d52c93d50ab9b2099f925e67ccfec0346580a0df596c599dea45f6e7b0",
+    "apps/web/src/JsonObject.tsx": "61367986d7422270b7a53c91cbc6871fccfec6cc34b5277c513d4f0aef819f33",
+    "apps/web/src/ReviewObjects.tsx": "30302a82929c02666363b0176a8f17ab8f7b77d86d2522b940e568b79bbac001",
+    "apps/web/src/TableObject.tsx": "bbec732265f3e3744f76acc0aec2165c9643cc08e5236ebf23bae749ef195f5a",
+    "apps/web/src/data-objects.css": "78c878060ef57efbe711b209bd538c46679ec5157d269dde9108771cc8a24301",
+    "apps/web/src/dataObjects.ts": "c6410e179fb69b15b5fbee65d763aaa9b9c0a32f0e84946708608076493900ee",
+    "apps/web/src/jsonSearch.ts": "cea2694226e5f584a44672ce5505b8dbe662a4709eecd965350da83453426a3b"
+  },
+  "screenshots": "docs/screenshots/product-object-ux-2026-10-23/data-detail/manifest.json",
+  "diagnostics": [
+    {
+      "run": ".analysis/object-ux/runs/2026-10-22T18-35-34-959Z-jzasDL",
+      "status": "failed",
+      "reason": "기존 소유자 투표의 정상 undo 복원을 표수 감소로 잘못 가정했고 resize 뒤 닫힌 레이어에 접근하던 테스트 오류"
+    },
+    {
+      "run": ".analysis/object-ux/runs/2026-10-22T18-38-36-873Z-1k8O7H",
+      "status": "failed",
+      "reason": "resize effect가 닫은 drawer를 isVisible 직후 누르던 테스트 경쟁. 실제 Escape와 닫힘 확인으로 재검증"
+    }
+  ],
+  "limits": [
+    "새 보조 캔버스의 5종 상세 평가다. 전종35개 전체 완료나 최신 source 전체의 검증 선언이 아니다.",
+    "원래 fixture의 투표·의견을 보존하며 실행 취소는 원래 본인 투표로 복원되는지 대조했다.",
+    "일반브라우저 Chromium의 실제 입력·저장 readback이며 Electron·기기HTTP실행은 별도 native request 근거다.",
+    "기본 1440×1000·DPR1·100%, 좁은 보드390×844·object320너비·91%를 상태별 views에 기록했다.",
+    "인증 상태·토큰·비밀번호·서버DB·private profile·trace는 공개 evidence/화면에 복사하지 않았다."
+  ],
+  "previousEvidence": "docs/design/evidence/2026-10-23-object-data-ux-before-sticky.json",
+  "issues": [
+    {
+      "todo": "OBJ-23",
+      "severity": "P2",
+      "observation": "양방향 스크롤 뒤 열 이름이 보이지 않아 열을 식별하기 어려움",
+      "fix": "thead sticky top:0·배경·z-index",
+      "verification": "동일80×12 표 wheel 뒤 header bbox가 scroll 영역 안에 있음, elementFromPoint 실제 hit·입력 focus·표 내용과 CSV/협업 회귀"
+    }
+  ]
+}

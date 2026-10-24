@@ -1,0 +1,4466 @@
+{
+  "palette": [
+    "sticky",
+    "text",
+    "shape",
+    "markdown",
+    "code",
+    "mermaid",
+    "image",
+    "video",
+    "emoji",
+    "section",
+    "terminal",
+    "database",
+    "git",
+    "workspace",
+    "browser",
+    "preview",
+    "native-window",
+    "frame",
+    "path",
+    "icon",
+    "json",
+    "jsonschema",
+    "table",
+    "openapi",
+    "request",
+    "pdf",
+    "audio",
+    "decision",
+    "board",
+    "script",
+    "shader"
+  ],
+  "cases": [
+    {
+      "id": "ux-obj-01-0",
+      "todo": "OBJ-01",
+      "kind": "sticky",
+      "variant": "대표",
+      "defaultWidth": 220,
+      "defaultHeight": 200
+    },
+    {
+      "id": "ux-obj-02-1",
+      "todo": "OBJ-02",
+      "kind": "text",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-03-2",
+      "todo": "OBJ-03",
+      "kind": "shape",
+      "variant": "대표",
+      "defaultWidth": 220,
+      "defaultHeight": 140
+    },
+    {
+      "id": "ux-obj-04-3",
+      "todo": "OBJ-04",
+      "kind": "markdown",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-05-4",
+      "todo": "OBJ-05",
+      "kind": "code",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-06-5",
+      "todo": "OBJ-06",
+      "kind": "mermaid",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-07-6",
+      "todo": "OBJ-07",
+      "kind": "image",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-08-7",
+      "todo": "OBJ-08",
+      "kind": "video",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-09-8",
+      "todo": "OBJ-09",
+      "kind": "emoji",
+      "variant": "대표",
+      "defaultWidth": 120,
+      "defaultHeight": 120
+    },
+    {
+      "id": "ux-obj-10-9",
+      "todo": "OBJ-10",
+      "kind": "section",
+      "variant": "대표",
+      "defaultWidth": 600,
+      "defaultHeight": 420
+    },
+    {
+      "id": "ux-obj-11-10",
+      "todo": "OBJ-11",
+      "kind": "terminal",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-12-11",
+      "todo": "OBJ-12",
+      "kind": "database",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-13-12",
+      "todo": "OBJ-13",
+      "kind": "git",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-14-13",
+      "todo": "OBJ-14",
+      "kind": "workspace",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-15-14",
+      "todo": "OBJ-15",
+      "kind": "browser",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-16-15",
+      "todo": "OBJ-16",
+      "kind": "preview",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-17-16",
+      "todo": "OBJ-17",
+      "kind": "native-window",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-18-17",
+      "todo": "OBJ-18",
+      "kind": "frame",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-19-18",
+      "todo": "OBJ-19",
+      "kind": "path",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-20-19",
+      "todo": "OBJ-20",
+      "kind": "icon",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-21-20",
+      "todo": "OBJ-21",
+      "kind": "json",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-22-21",
+      "todo": "OBJ-22",
+      "kind": "jsonschema",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-23-22",
+      "todo": "OBJ-23",
+      "kind": "table",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-24-23",
+      "todo": "OBJ-24",
+      "kind": "openapi",
+      "variant": "대표",
+      "defaultWidth": 640,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-25-24",
+      "todo": "OBJ-25",
+      "kind": "request",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-26-25",
+      "todo": "OBJ-26",
+      "kind": "pdf",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 680
+    },
+    {
+      "id": "ux-obj-27-26",
+      "todo": "OBJ-27",
+      "kind": "audio",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 260
+    },
+    {
+      "id": "ux-obj-28-27",
+      "todo": "OBJ-28",
+      "kind": "decision",
+      "variant": "대표",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-29-28",
+      "todo": "OBJ-29",
+      "kind": "board",
+      "variant": "대표",
+      "defaultWidth": 760,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-30-29",
+      "todo": "OBJ-30",
+      "kind": "script",
+      "variant": "대표",
+      "defaultWidth": 520,
+      "defaultHeight": 340
+    },
+    {
+      "id": "ux-obj-31-30",
+      "todo": "OBJ-31",
+      "kind": "shader",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-03-31",
+      "todo": "OBJ-03",
+      "kind": "shape",
+      "variant": "타원",
+      "defaultWidth": 220,
+      "defaultHeight": 140
+    },
+    {
+      "id": "ux-obj-01-32",
+      "todo": "OBJ-01",
+      "kind": "sticky",
+      "variant": "긴 본문",
+      "defaultWidth": 220,
+      "defaultHeight": 200
+    },
+    {
+      "id": "ux-obj-02-33",
+      "todo": "OBJ-02",
+      "kind": "text",
+      "variant": "긴 URL·한글",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-05-34",
+      "todo": "OBJ-05",
+      "kind": "code",
+      "variant": "긴 코드",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v03-35",
+      "todo": "OBJ-V03",
+      "kind": "mermaid",
+      "variant": "흐름도",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v03-36",
+      "todo": "OBJ-V03",
+      "kind": "mermaid",
+      "variant": "시퀀스",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v03-37",
+      "todo": "OBJ-V03",
+      "kind": "mermaid",
+      "variant": "ERD",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v03-38",
+      "todo": "OBJ-V03",
+      "kind": "mermaid",
+      "variant": "상태도",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v03-39",
+      "todo": "OBJ-V03",
+      "kind": "mermaid",
+      "variant": "마인드맵",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v03-40",
+      "todo": "OBJ-V03",
+      "kind": "mermaid",
+      "variant": "시스템 구성도",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v03-41",
+      "todo": "OBJ-V03",
+      "kind": "mermaid",
+      "variant": "구문 오류",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-04-42",
+      "todo": "OBJ-04",
+      "kind": "markdown",
+      "variant": "긴 문서",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-21-43",
+      "todo": "OBJ-21",
+      "kind": "json",
+      "variant": "깊은 JSON",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-21-44",
+      "todo": "OBJ-21",
+      "kind": "json",
+      "variant": "구문 오류",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-22-45",
+      "todo": "OBJ-22",
+      "kind": "jsonschema",
+      "variant": "검증 계약",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-23-46",
+      "todo": "OBJ-23",
+      "kind": "table",
+      "variant": "50행·12열",
+      "defaultWidth": 540,
+      "defaultHeight": 400
+    },
+    {
+      "id": "ux-obj-33-47",
+      "todo": "OBJ-33",
+      "kind": "component",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 200
+    },
+    {
+      "id": "ux-obj-35-48",
+      "todo": "OBJ-35",
+      "kind": "slot",
+      "variant": "대표",
+      "defaultWidth": 140,
+      "defaultHeight": 100
+    },
+    {
+      "id": "ux-obj-34-49",
+      "todo": "OBJ-34",
+      "kind": "instance",
+      "variant": "대표",
+      "defaultWidth": 360,
+      "defaultHeight": 200
+    },
+    {
+      "id": "ux-obj-32-50",
+      "todo": "OBJ-32",
+      "kind": "connector",
+      "variant": "대표",
+      "defaultWidth": 300,
+      "defaultHeight": 100
+    },
+    {
+      "id": "ux-obj-v01-51",
+      "todo": "OBJ-V01",
+      "kind": "path",
+      "variant": "자유선",
+      "defaultWidth": 205,
+      "defaultHeight": 75
+    },
+    {
+      "id": "ux-obj-v02-52",
+      "todo": "OBJ-V02",
+      "kind": "path",
+      "variant": "다각형",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v05-53",
+      "todo": "OBJ-V05",
+      "kind": "section",
+      "variant": "feature",
+      "defaultWidth": 1280,
+      "defaultHeight": 920
+    },
+    {
+      "id": "ux-obj-v05-54",
+      "todo": "OBJ-V05",
+      "kind": "section",
+      "variant": "api",
+      "defaultWidth": 1280,
+      "defaultHeight": 920
+    },
+    {
+      "id": "ux-obj-v05-55",
+      "todo": "OBJ-V05",
+      "kind": "section",
+      "variant": "bug",
+      "defaultWidth": 1280,
+      "defaultHeight": 920
+    },
+    {
+      "id": "ux-obj-c01-56",
+      "todo": "OBJ-C01",
+      "kind": "html",
+      "variant": "html",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-c01-57",
+      "todo": "OBJ-C01",
+      "kind": "svg",
+      "variant": "svg",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-c01-58",
+      "todo": "OBJ-C01",
+      "kind": "ink",
+      "variant": "ink",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-c01-59",
+      "todo": "OBJ-C01",
+      "kind": "group",
+      "variant": "group",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-c01-60",
+      "todo": "OBJ-C01",
+      "kind": "comment",
+      "variant": "comment",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-c01-61",
+      "todo": "OBJ-C01",
+      "kind": "vote",
+      "variant": "vote",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-c01-62",
+      "todo": "OBJ-C01",
+      "kind": "future-widget",
+      "variant": "future-widget",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v04-63",
+      "todo": "OBJ-V04",
+      "kind": "section",
+      "variant": "HTML/CSS",
+      "defaultWidth": 1264,
+      "defaultHeight": 132.734375
+    },
+    {
+      "id": "ux-obj-v04-64",
+      "todo": "OBJ-V04",
+      "kind": "section",
+      "variant": "Tailwind",
+      "defaultWidth": 1264,
+      "defaultHeight": 67.90625
+    },
+    {
+      "id": "ux-obj-v04-65",
+      "todo": "OBJ-V04",
+      "kind": "section",
+      "variant": "SVG",
+      "defaultWidth": 240,
+      "defaultHeight": 180
+    },
+    {
+      "id": "ux-obj-v04-66",
+      "todo": "OBJ-V04",
+      "kind": "section",
+      "variant": "Figma JSON",
+      "defaultWidth": 360,
+      "defaultHeight": 200
+    },
+    {
+      "id": "ux-obj-v06-67",
+      "todo": "OBJ-V06",
+      "kind": "frame",
+      "variant": "solid",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v06-68",
+      "todo": "OBJ-V06",
+      "kind": "frame",
+      "variant": "linear",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v06-69",
+      "todo": "OBJ-V06",
+      "kind": "frame",
+      "variant": "radial",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v06-70",
+      "todo": "OBJ-V06",
+      "kind": "frame",
+      "variant": "angular",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v06-71",
+      "todo": "OBJ-V06",
+      "kind": "frame",
+      "variant": "mesh",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-obj-v06-72",
+      "todo": "OBJ-V06",
+      "kind": "frame",
+      "variant": "shader",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    },
+    {
+      "id": "ux-plugin-0",
+      "todo": "OBJ-X01",
+      "kind": "plugin:org.workanything.ux.c011bf10",
+      "variant": "org.workanything.ux.c011bf10@1.0.0",
+      "defaultWidth": 360,
+      "defaultHeight": 240
+    }
+  ],
+  "objects": [
+    {
+      "id": "ux-obj-01-0",
+      "kind": "sticky",
+      "title": "OBJ-01 대표 · 포스트잇",
+      "x": 80,
+      "y": 100,
+      "width": 220,
+      "height": 200,
+      "z": 0,
+      "color": "#fff1a8",
+      "text": "배포 전 함께 확인할 사항\n담당자와 검토 날짜를 정합니다.",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-02-1",
+      "kind": "text",
+      "title": "OBJ-02 대표 · 텍스트",
+      "x": 1680,
+      "y": 100,
+      "width": 360,
+      "height": 240,
+      "z": 1,
+      "color": "#ffffff",
+      "text": "기획부터 구현까지 함께 편집합니다.",
+      "data": {
+        "design": {
+          "typography": {
+            "family": "Fixture Inter",
+            "size": 14
+          },
+          "bindings": {
+            "design.foreground": "ux-meta-variable"
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-03-2",
+      "kind": "shape",
+      "title": "OBJ-03 대표 · 사각형",
+      "x": 3280,
+      "y": 100,
+      "width": 220,
+      "height": 140,
+      "z": 2,
+      "color": "#ffffff",
+      "text": "검토 대기",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-04-3",
+      "kind": "markdown",
+      "title": "OBJ-04 대표 · 문서",
+      "x": 4880,
+      "y": 100,
+      "width": 360,
+      "height": 240,
+      "z": 3,
+      "color": "#ffffff",
+      "text": "# 로그인 없는 개인 작업\n\n문서를 저장하고 다시 열어 이어서 편집합니다.\n\n- 변경 보존\n- 팀에 선택 공유\n\n[평가 자료](https://example.test/review)",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-05-4",
+      "kind": "code",
+      "title": "OBJ-05 대표 · 코드",
+      "x": 6480,
+      "y": 100,
+      "width": 360,
+      "height": 240,
+      "z": 4,
+      "color": "#ffffff",
+      "text": "export function review(title: string) {\n  return `검토: ${title}`;\n}",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-06-5",
+      "kind": "mermaid",
+      "title": "OBJ-06 대표 · Mermaid",
+      "x": 80,
+      "y": 1300,
+      "width": 360,
+      "height": 240,
+      "z": 5,
+      "color": "#ffffff",
+      "text": "flowchart LR\n  아이디어 --> 함께편집 --> 실행",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-07-6",
+      "kind": "image",
+      "title": "OBJ-07 대표 · 이미지",
+      "x": 1680,
+      "y": 1300,
+      "width": 360,
+      "height": 240,
+      "z": 6,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "url": "/api/assets/b1b31108-fe0a-499f-944f-6d48069d6d9e"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-08-7",
+      "kind": "video",
+      "title": "OBJ-08 대표 · 동영상",
+      "x": 3280,
+      "y": 1300,
+      "width": 540,
+      "height": 400,
+      "z": 7,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "media": {},
+        "url": "/api/assets/a90a5a8f-1912-4abf-86b9-7aba1ebd3a03"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-09-8",
+      "kind": "emoji",
+      "title": "OBJ-09 대표 · 이모지",
+      "x": 4880,
+      "y": 1300,
+      "width": 120,
+      "height": 120,
+      "z": 8,
+      "color": "#ffffff",
+      "text": "💡✨",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-10-9",
+      "kind": "section",
+      "title": "OBJ-10 대표 · 섹션",
+      "x": 6480,
+      "y": 1300,
+      "width": 600,
+      "height": 420,
+      "z": 9,
+      "color": "#edf2ff",
+      "text": "",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-11-10",
+      "kind": "terminal",
+      "title": "OBJ-11 대표 · 터미널",
+      "x": 80,
+      "y": 2500,
+      "width": 520,
+      "height": 340,
+      "z": 10,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "workspaceRef": "main"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-12-11",
+      "kind": "database",
+      "title": "OBJ-12 대표 · DB 테이블",
+      "x": 1680,
+      "y": 2500,
+      "width": 520,
+      "height": 340,
+      "z": 11,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "workspaceRef": "main"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-13-12",
+      "kind": "git",
+      "title": "OBJ-13 대표 · Git 히스토리",
+      "x": 3280,
+      "y": 2500,
+      "width": 520,
+      "height": 340,
+      "z": 12,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "workspaceRef": "main"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-14-13",
+      "kind": "workspace",
+      "title": "OBJ-14 대표 · 작업 공간",
+      "x": 4880,
+      "y": 2500,
+      "width": 520,
+      "height": 340,
+      "z": 13,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "workspaceRef": "main"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-15-14",
+      "kind": "browser",
+      "title": "OBJ-15 대표 · 실행 브라우저",
+      "x": 6480,
+      "y": 2500,
+      "width": 520,
+      "height": 340,
+      "z": 14,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "workspaceRef": "main"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-16-15",
+      "kind": "preview",
+      "title": "OBJ-16 대표 · 소스 프리뷰",
+      "x": 80,
+      "y": 3700,
+      "width": 520,
+      "height": 340,
+      "z": 15,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "workspaceRef": "main"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-17-16",
+      "kind": "native-window",
+      "title": "OBJ-17 대표 · 외부 OS 창",
+      "x": 1680,
+      "y": 3700,
+      "width": 520,
+      "height": 340,
+      "z": 16,
+      "color": "#ffffff",
+      "text": "",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-18-17",
+      "kind": "frame",
+      "title": "OBJ-18 대표 · 디자인 프레임",
+      "x": 3280,
+      "y": 3700,
+      "width": 360,
+      "height": 240,
+      "z": 17,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "layout": {
+            "direction": "none",
+            "widthMode": "fixed",
+            "heightMode": "fixed",
+            "clip": false
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-19-18",
+      "kind": "path",
+      "title": "OBJ-19 대표 · Bezier 경로",
+      "x": 4880,
+      "y": 3700,
+      "width": 360,
+      "height": 240,
+      "z": 18,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "path": {
+            "closed": false,
+            "points": {
+              "start": {
+                "id": "start",
+                "order": 0,
+                "x": 24,
+                "y": 180,
+                "outX": 80,
+                "outY": -170
+              },
+              "end": {
+                "id": "end",
+                "order": 1,
+                "x": 300,
+                "y": 60,
+                "inX": -80,
+                "inY": 140
+              }
+            }
+          },
+          "stroke": {
+            "color": "#2559d6",
+            "width": 3,
+            "align": "center"
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-20-19",
+      "kind": "icon",
+      "title": "OBJ-20 대표 · 아이콘",
+      "x": 6480,
+      "y": 3700,
+      "width": 360,
+      "height": 240,
+      "z": 19,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "icon": "star",
+          "foreground": "#2559d6"
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-21-20",
+      "kind": "json",
+      "title": "OBJ-21 대표 · JSON 트리",
+      "x": 80,
+      "y": 4900,
+      "width": 540,
+      "height": 400,
+      "z": 20,
+      "color": "#ffffff",
+      "text": "{}",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-22-21",
+      "kind": "jsonschema",
+      "title": "OBJ-22 대표 · JSON Schema",
+      "x": 1680,
+      "y": 4900,
+      "width": 540,
+      "height": 400,
+      "z": 21,
+      "color": "#ffffff",
+      "text": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\"\n}",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-23-22",
+      "kind": "table",
+      "title": "OBJ-23 대표 · 표·CSV",
+      "x": 3280,
+      "y": 4900,
+      "width": 540,
+      "height": 400,
+      "z": 22,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "table": {
+          "columns": {
+            "a6bc4355-f772-4652-874c-d6b76da95095": {
+              "id": "a6bc4355-f772-4652-874c-d6b76da95095",
+              "label": "항목",
+              "order": 0
+            },
+            "1785e4dd-f63b-4229-823e-5630529c8d71": {
+              "id": "1785e4dd-f63b-4229-823e-5630529c8d71",
+              "label": "내용",
+              "order": 1
+            }
+          },
+          "rows": {
+            "9aaf272e-fb4f-4ed5-b81a-0a9ad54188bb": {
+              "id": "9aaf272e-fb4f-4ed5-b81a-0a9ad54188bb",
+              "order": 0,
+              "cells": {
+                "a6bc4355-f772-4652-874c-d6b76da95095": "",
+                "1785e4dd-f63b-4229-823e-5630529c8d71": ""
+              }
+            }
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-24-23",
+      "kind": "openapi",
+      "title": "OBJ-24 대표 · OpenAPI 명세",
+      "x": 4880,
+      "y": 4900,
+      "width": 640,
+      "height": 400,
+      "z": 23,
+      "color": "#ffffff",
+      "text": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\n    \"title\": \"평가 API\",\n    \"version\": \"1.0\"\n  },\n  \"paths\": {\n    \"/reviews/{id}\": {\n      \"get\": {\n        \"summary\": \"검토 읽기\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"검토 문서\"\n          }\n        }\n      }\n    }\n  }\n}",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-25-24",
+      "kind": "request",
+      "title": "OBJ-25 대표 · API 요청",
+      "x": 6480,
+      "y": 4900,
+      "width": 540,
+      "height": 400,
+      "z": 24,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "request": {
+          "method": "GET",
+          "urlTemplate": "",
+          "snapshots": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-26-25",
+      "kind": "pdf",
+      "title": "OBJ-26 대표 · PDF 문서",
+      "x": 80,
+      "y": 6100,
+      "width": 540,
+      "height": 680,
+      "z": 25,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "media": {},
+        "url": "/api/assets/b0331814-8f98-4187-aafb-fa81f6e3ecd4"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-27-26",
+      "kind": "audio",
+      "title": "OBJ-27 대표 · 오디오",
+      "x": 1680,
+      "y": 6100,
+      "width": 540,
+      "height": 260,
+      "z": 26,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "media": {},
+        "url": "/api/assets/f48c1315-8aee-480c-8c2b-94911f4ba574"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-28-27",
+      "kind": "decision",
+      "title": "OBJ-28 대표 · 검토와 의사결정",
+      "x": 3280,
+      "y": 6100,
+      "width": 540,
+      "height": 400,
+      "z": 27,
+      "color": "#ffffff",
+      "text": "개인 문서를 선택해서 팀에 공유할까요? 저장 위치와 대상 팀을 확인합니다.",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {
+            "99808708-9280-422f-99cf-07ebfa9a2475": {
+              "id": "99808708-9280-422f-99cf-07ebfa9a2475",
+              "title": "채택",
+              "order": 0
+            },
+            "989cd089-f542-49d4-8056-f07a0537f910": {
+              "id": "989cd089-f542-49d4-8056-f07a0537f910",
+              "title": "보완 필요",
+              "order": 1
+            }
+          },
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-29-28",
+      "kind": "board",
+      "title": "OBJ-29 대표 · 작업 보드",
+      "x": 4880,
+      "y": 6100,
+      "width": 760,
+      "height": 400,
+      "z": 28,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "board": {
+          "columns": {
+            "todo": {
+              "id": "todo",
+              "title": "할 일",
+              "order": 0
+            },
+            "doing": {
+              "id": "doing",
+              "title": "진행 중",
+              "order": 1
+            },
+            "done": {
+              "id": "done",
+              "title": "완료",
+              "order": 2
+            }
+          },
+          "cards": {
+            "card0": {
+              "id": "card0",
+              "title": "검토 1 · 저장과 복구",
+              "columnId": "todo",
+              "order": 0
+            },
+            "card1": {
+              "id": "card1",
+              "title": "검토 2 · 저장과 복구",
+              "columnId": "todo",
+              "order": 1
+            },
+            "card2": {
+              "id": "card2",
+              "title": "검토 3 · 저장과 복구",
+              "columnId": "todo",
+              "order": 2
+            },
+            "card3": {
+              "id": "card3",
+              "title": "검토 4 · 저장과 복구",
+              "columnId": "todo",
+              "order": 3
+            },
+            "card4": {
+              "id": "card4",
+              "title": "검토 5 · 저장과 복구",
+              "columnId": "todo",
+              "order": 4
+            },
+            "card5": {
+              "id": "card5",
+              "title": "검토 6 · 저장과 복구",
+              "columnId": "todo",
+              "order": 5
+            },
+            "card6": {
+              "id": "card6",
+              "title": "검토 7 · 저장과 복구",
+              "columnId": "todo",
+              "order": 6
+            },
+            "card7": {
+              "id": "card7",
+              "title": "검토 8 · 저장과 복구",
+              "columnId": "doing",
+              "order": 7
+            },
+            "card8": {
+              "id": "card8",
+              "title": "검토 9 · 저장과 복구",
+              "columnId": "doing",
+              "order": 8
+            },
+            "card9": {
+              "id": "card9",
+              "title": "검토 10 · 저장과 복구",
+              "columnId": "doing",
+              "order": 9
+            },
+            "card10": {
+              "id": "card10",
+              "title": "검토 11 · 저장과 복구",
+              "columnId": "doing",
+              "order": 10
+            },
+            "card11": {
+              "id": "card11",
+              "title": "검토 12 · 저장과 복구",
+              "columnId": "doing",
+              "order": 11
+            }
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-30-29",
+      "kind": "script",
+      "title": "OBJ-30 대표 · Script 생성기",
+      "x": 6480,
+      "y": 6100,
+      "width": 520,
+      "height": 340,
+      "z": 29,
+      "color": "#ffffff",
+      "text": "function generate(input, canvas) {\n  const nodes = [];\n  for (let i = 0; i < input.count; i++) {\n    nodes.push({ id: \"card-\" + i, kind: \"shape\", x: i * 130, y: 12,\n      width: 116, height: 76, color: input.color,\n      text: input.label + \" \" + (i + 1), data: { design: { radius: 8 } } });\n  }\n  return nodes;\n}",
+      "data": {
+        "script": {
+          "namespace": "workanything.script.v1",
+          "inputs": {
+            "count": {
+              "id": "count",
+              "label": "개수",
+              "type": "number",
+              "default": 3,
+              "min": 1,
+              "max": 12
+            },
+            "label": {
+              "id": "label",
+              "label": "문구",
+              "type": "string",
+              "default": "아이디어"
+            },
+            "color": {
+              "id": "color",
+              "label": "색",
+              "type": "color",
+              "default": "#dce9ff"
+            }
+          },
+          "values": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-31-30",
+      "kind": "shader",
+      "title": "OBJ-31 대표 · Shader 원본",
+      "x": 80,
+      "y": 7300,
+      "width": 360,
+      "height": 240,
+      "z": 30,
+      "color": "#ffffff",
+      "text": "void mainImage(out vec4 color, in vec2 coord) {\n  vec2 uv = coord / u_resolution;\n  float wave = 0.5 + 0.5 * sin(uv.x * 9.0 + u_time);\n  float mouse = 1.0 - clamp(distance(coord, u_pointer) / u_resolution.x, 0.0, 1.0);\n  color = vec4(uv.x, wave * 0.65 + mouse * 0.2, 0.8, 1.0);\n}",
+      "data": {
+        "shader": {
+          "namespace": "workanything.shader.v1",
+          "uniforms": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-03-31",
+      "kind": "shape",
+      "title": "OBJ-03 타원 · 사각형",
+      "x": 1680,
+      "y": 7300,
+      "width": 220,
+      "height": 140,
+      "z": 31,
+      "color": "#ffffff",
+      "text": "결정",
+      "data": {
+        "shape": "ellipse"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-01-32",
+      "kind": "sticky",
+      "title": "OBJ-01 긴 본문 · 포스트잇",
+      "x": 3280,
+      "y": 7300,
+      "width": 220,
+      "height": 200,
+      "z": 32,
+      "color": "#fff1a8",
+      "text": "긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title 긴 한글 검토 제목과 English title \n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n사용자 입력과 저장 상태를 확인합니다.\n",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-02-33",
+      "kind": "text",
+      "title": "OBJ-02 긴 URL·한글 · 텍스트",
+      "x": 4880,
+      "y": 7300,
+      "width": 360,
+      "height": 240,
+      "z": 33,
+      "color": "#ffffff",
+      "text": "https://example.test/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/very-long-no-break-url/\n한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 한글 줄바꿈 ",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-05-34",
+      "kind": "code",
+      "title": "OBJ-05 긴 코드 · 코드",
+      "x": 6480,
+      "y": 7300,
+      "width": 360,
+      "height": 240,
+      "z": 34,
+      "color": "#ffffff",
+      "text": "const longLine = 'long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/long-path/';\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n// code line\n",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v03-35",
+      "kind": "mermaid",
+      "title": "OBJ-V03 흐름도 · Mermaid",
+      "x": 80,
+      "y": 8500,
+      "width": 360,
+      "height": 240,
+      "z": 35,
+      "color": "#ffffff",
+      "text": "flowchart LR\n A[검토] --> B[결정]",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v03-36",
+      "kind": "mermaid",
+      "title": "OBJ-V03 시퀀스 · Mermaid",
+      "x": 1680,
+      "y": 8500,
+      "width": 360,
+      "height": 240,
+      "z": 36,
+      "color": "#ffffff",
+      "text": "sequenceDiagram\n 사용자->>캔버스: 문서 편집\n 캔버스-->>사용자: 저장됨",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v03-37",
+      "kind": "mermaid",
+      "title": "OBJ-V03 ERD · Mermaid",
+      "x": 3280,
+      "y": 8500,
+      "width": 360,
+      "height": 240,
+      "z": 37,
+      "color": "#ffffff",
+      "text": "erDiagram\n PROJECT ||--o{ CANVAS : contains\n CANVAS { string title }",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v03-38",
+      "kind": "mermaid",
+      "title": "OBJ-V03 상태도 · Mermaid",
+      "x": 4880,
+      "y": 8500,
+      "width": 360,
+      "height": 240,
+      "z": 38,
+      "color": "#ffffff",
+      "text": "stateDiagram-v2\n [*] --> 편집\n 편집 --> 저장\n 저장 --> 편집",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v03-39",
+      "kind": "mermaid",
+      "title": "OBJ-V03 마인드맵 · Mermaid",
+      "x": 6480,
+      "y": 8500,
+      "width": 360,
+      "height": 240,
+      "z": 39,
+      "color": "#ffffff",
+      "text": "mindmap\n root((검토))\n   사용자\n   저장\n   협업",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v03-40",
+      "kind": "mermaid",
+      "title": "OBJ-V03 시스템 구성도 · Mermaid",
+      "x": 80,
+      "y": 9700,
+      "width": 360,
+      "height": 240,
+      "z": 40,
+      "color": "#ffffff",
+      "text": "architecture-beta\n group work(cloud)[Workspace]\n service api(server)[API] in work\n service db(database)[Database] in work\n api:R -- L:db",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v03-41",
+      "kind": "mermaid",
+      "title": "OBJ-V03 구문 오류 · Mermaid",
+      "x": 1680,
+      "y": 9700,
+      "width": 360,
+      "height": 240,
+      "z": 41,
+      "color": "#ffffff",
+      "text": "flowchart LR\n A[broken --> B",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-04-42",
+      "kind": "markdown",
+      "title": "OBJ-04 긴 문서 · 문서",
+      "x": 3280,
+      "y": 9700,
+      "width": 360,
+      "height": 240,
+      "z": 42,
+      "color": "#ffffff",
+      "text": "# 긴 문서\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n본문을 선택하고 스크롤하며 검토합니다. [긴 링크](https://example.test/a)\n\n",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-21-43",
+      "kind": "json",
+      "title": "OBJ-21 깊은 JSON · JSON 트리",
+      "x": 4880,
+      "y": 9700,
+      "width": 540,
+      "height": 400,
+      "z": 43,
+      "color": "#ffffff",
+      "text": "{\n  \"project\": {\n    \"canvas\": {\n      \"revision\": {\n        \"deep\": {\n          \"items\": [\n            {\n              \"id\": 0,\n              \"title\": \"검토 0\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 1,\n              \"title\": \"검토 1\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 2,\n              \"title\": \"검토 2\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 3,\n              \"title\": \"검토 3\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 4,\n              \"title\": \"검토 4\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 5,\n              \"title\": \"검토 5\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 6,\n              \"title\": \"검토 6\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 7,\n              \"title\": \"검토 7\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 8,\n              \"title\": \"검토 8\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 9,\n              \"title\": \"검토 9\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 10,\n              \"title\": \"검토 10\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 11,\n              \"title\": \"검토 11\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 12,\n              \"title\": \"검토 12\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 13,\n              \"title\": \"검토 13\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 14,\n              \"title\": \"검토 14\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 15,\n              \"title\": \"검토 15\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 16,\n              \"title\": \"검토 16\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 17,\n              \"title\": \"검토 17\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 18,\n              \"title\": \"검토 18\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 19,\n              \"title\": \"검토 19\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 20,\n              \"title\": \"검토 20\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 21,\n              \"title\": \"검토 21\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 22,\n              \"title\": \"검토 22\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 23,\n              \"title\": \"검토 23\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 24,\n              \"title\": \"검토 24\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 25,\n              \"title\": \"검토 25\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 26,\n              \"title\": \"검토 26\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 27,\n              \"title\": \"검토 27\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 28,\n              \"title\": \"검토 28\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 29,\n              \"title\": \"검토 29\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 30,\n              \"title\": \"검토 30\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 31,\n              \"title\": \"검토 31\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 32,\n              \"title\": \"검토 32\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 33,\n              \"title\": \"검토 33\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 34,\n              \"title\": \"검토 34\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 35,\n              \"title\": \"검토 35\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 36,\n              \"title\": \"검토 36\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 37,\n              \"title\": \"검토 37\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 38,\n              \"title\": \"검토 38\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            },\n            {\n              \"id\": 39,\n              \"title\": \"검토 39\",\n              \"url\": \"https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n            }\n          ]\n        }\n      }\n    }\n  }\n}",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-21-44",
+      "kind": "json",
+      "title": "OBJ-21 구문 오류 · JSON 트리",
+      "x": 6480,
+      "y": 9700,
+      "width": 540,
+      "height": 400,
+      "z": 44,
+      "color": "#ffffff",
+      "text": "{\"broken\": }",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-22-45",
+      "kind": "jsonschema",
+      "title": "OBJ-22 검증 계약 · JSON Schema",
+      "x": 80,
+      "y": 10900,
+      "width": 540,
+      "height": 400,
+      "z": 45,
+      "color": "#ffffff",
+      "text": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"title\"\n  ],\n  \"properties\": {\n    \"title\": {\n      \"type\": \"string\",\n      \"minLength\": 3\n    }\n  }\n}",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-23-46",
+      "kind": "table",
+      "title": "OBJ-23 50행·12열 · 표·CSV",
+      "x": 1680,
+      "y": 10900,
+      "width": 540,
+      "height": 400,
+      "z": 46,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "table": {
+          "columns": {
+            "c0": {
+              "id": "c0",
+              "label": "열 1",
+              "order": 0
+            },
+            "c1": {
+              "id": "c1",
+              "label": "열 2",
+              "order": 1
+            },
+            "c2": {
+              "id": "c2",
+              "label": "열 3",
+              "order": 2
+            },
+            "c3": {
+              "id": "c3",
+              "label": "열 4",
+              "order": 3
+            },
+            "c4": {
+              "id": "c4",
+              "label": "열 5",
+              "order": 4
+            },
+            "c5": {
+              "id": "c5",
+              "label": "열 6",
+              "order": 5
+            },
+            "c6": {
+              "id": "c6",
+              "label": "열 7",
+              "order": 6
+            },
+            "c7": {
+              "id": "c7",
+              "label": "열 8",
+              "order": 7
+            },
+            "c8": {
+              "id": "c8",
+              "label": "열 9",
+              "order": 8
+            },
+            "c9": {
+              "id": "c9",
+              "label": "열 10",
+              "order": 9
+            },
+            "c10": {
+              "id": "c10",
+              "label": "열 11",
+              "order": 10
+            },
+            "c11": {
+              "id": "c11",
+              "label": "열 12",
+              "order": 11
+            }
+          },
+          "rows": {
+            "r0": {
+              "id": "r0",
+              "order": 0,
+              "cells": {
+                "c0": "행 1 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 1 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 1 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 1 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 1 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 1 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 1 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 1 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 1 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 1 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 1 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 1 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r1": {
+              "id": "r1",
+              "order": 1,
+              "cells": {
+                "c0": "행 2 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 2 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 2 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 2 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 2 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 2 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 2 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 2 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 2 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 2 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 2 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 2 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r2": {
+              "id": "r2",
+              "order": 2,
+              "cells": {
+                "c0": "행 3 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 3 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 3 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 3 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 3 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 3 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 3 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 3 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 3 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 3 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 3 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 3 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r3": {
+              "id": "r3",
+              "order": 3,
+              "cells": {
+                "c0": "행 4 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 4 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 4 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 4 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 4 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 4 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 4 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 4 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 4 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 4 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 4 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 4 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r4": {
+              "id": "r4",
+              "order": 4,
+              "cells": {
+                "c0": "행 5 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 5 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 5 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 5 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 5 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 5 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 5 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 5 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 5 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 5 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 5 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 5 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r5": {
+              "id": "r5",
+              "order": 5,
+              "cells": {
+                "c0": "행 6 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 6 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 6 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 6 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 6 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 6 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 6 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 6 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 6 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 6 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 6 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 6 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r6": {
+              "id": "r6",
+              "order": 6,
+              "cells": {
+                "c0": "행 7 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 7 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 7 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 7 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 7 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 7 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 7 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 7 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 7 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 7 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 7 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 7 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r7": {
+              "id": "r7",
+              "order": 7,
+              "cells": {
+                "c0": "행 8 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 8 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 8 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 8 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 8 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 8 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 8 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 8 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 8 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 8 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 8 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 8 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r8": {
+              "id": "r8",
+              "order": 8,
+              "cells": {
+                "c0": "행 9 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 9 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 9 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 9 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 9 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 9 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 9 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 9 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 9 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 9 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 9 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 9 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r9": {
+              "id": "r9",
+              "order": 9,
+              "cells": {
+                "c0": "행 10 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 10 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 10 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 10 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 10 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 10 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 10 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 10 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 10 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 10 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 10 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 10 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r10": {
+              "id": "r10",
+              "order": 10,
+              "cells": {
+                "c0": "행 11 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 11 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 11 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 11 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 11 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 11 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 11 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 11 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 11 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 11 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 11 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 11 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r11": {
+              "id": "r11",
+              "order": 11,
+              "cells": {
+                "c0": "행 12 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 12 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 12 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 12 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 12 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 12 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 12 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 12 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 12 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 12 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 12 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 12 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r12": {
+              "id": "r12",
+              "order": 12,
+              "cells": {
+                "c0": "행 13 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 13 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 13 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 13 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 13 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 13 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 13 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 13 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 13 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 13 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 13 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 13 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r13": {
+              "id": "r13",
+              "order": 13,
+              "cells": {
+                "c0": "행 14 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 14 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 14 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 14 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 14 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 14 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 14 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 14 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 14 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 14 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 14 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 14 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r14": {
+              "id": "r14",
+              "order": 14,
+              "cells": {
+                "c0": "행 15 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 15 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 15 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 15 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 15 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 15 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 15 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 15 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 15 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 15 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 15 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 15 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r15": {
+              "id": "r15",
+              "order": 15,
+              "cells": {
+                "c0": "행 16 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 16 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 16 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 16 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 16 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 16 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 16 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 16 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 16 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 16 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 16 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 16 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r16": {
+              "id": "r16",
+              "order": 16,
+              "cells": {
+                "c0": "행 17 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 17 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 17 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 17 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 17 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 17 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 17 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 17 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 17 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 17 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 17 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 17 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r17": {
+              "id": "r17",
+              "order": 17,
+              "cells": {
+                "c0": "행 18 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 18 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 18 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 18 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 18 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 18 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 18 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 18 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 18 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 18 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 18 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 18 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r18": {
+              "id": "r18",
+              "order": 18,
+              "cells": {
+                "c0": "행 19 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 19 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 19 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 19 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 19 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 19 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 19 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 19 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 19 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 19 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 19 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 19 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r19": {
+              "id": "r19",
+              "order": 19,
+              "cells": {
+                "c0": "행 20 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 20 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 20 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 20 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 20 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 20 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 20 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 20 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 20 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 20 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 20 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 20 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r20": {
+              "id": "r20",
+              "order": 20,
+              "cells": {
+                "c0": "행 21 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 21 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 21 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 21 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 21 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 21 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 21 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 21 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 21 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 21 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 21 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 21 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r21": {
+              "id": "r21",
+              "order": 21,
+              "cells": {
+                "c0": "행 22 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 22 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 22 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 22 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 22 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 22 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 22 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 22 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 22 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 22 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 22 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 22 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r22": {
+              "id": "r22",
+              "order": 22,
+              "cells": {
+                "c0": "행 23 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 23 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 23 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 23 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 23 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 23 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 23 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 23 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 23 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 23 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 23 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 23 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r23": {
+              "id": "r23",
+              "order": 23,
+              "cells": {
+                "c0": "행 24 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 24 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 24 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 24 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 24 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 24 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 24 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 24 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 24 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 24 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 24 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 24 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r24": {
+              "id": "r24",
+              "order": 24,
+              "cells": {
+                "c0": "행 25 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 25 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 25 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 25 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 25 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 25 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 25 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 25 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 25 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 25 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 25 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 25 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r25": {
+              "id": "r25",
+              "order": 25,
+              "cells": {
+                "c0": "행 26 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 26 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 26 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 26 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 26 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 26 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 26 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 26 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 26 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 26 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 26 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 26 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r26": {
+              "id": "r26",
+              "order": 26,
+              "cells": {
+                "c0": "행 27 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 27 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 27 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 27 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 27 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 27 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 27 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 27 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 27 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 27 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 27 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 27 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r27": {
+              "id": "r27",
+              "order": 27,
+              "cells": {
+                "c0": "행 28 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 28 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 28 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 28 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 28 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 28 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 28 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 28 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 28 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 28 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 28 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 28 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r28": {
+              "id": "r28",
+              "order": 28,
+              "cells": {
+                "c0": "행 29 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 29 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 29 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 29 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 29 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 29 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 29 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 29 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 29 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 29 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 29 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 29 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r29": {
+              "id": "r29",
+              "order": 29,
+              "cells": {
+                "c0": "행 30 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 30 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 30 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 30 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 30 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 30 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 30 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 30 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 30 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 30 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 30 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 30 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r30": {
+              "id": "r30",
+              "order": 30,
+              "cells": {
+                "c0": "행 31 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 31 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 31 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 31 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 31 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 31 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 31 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 31 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 31 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 31 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 31 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 31 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r31": {
+              "id": "r31",
+              "order": 31,
+              "cells": {
+                "c0": "행 32 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 32 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 32 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 32 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 32 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 32 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 32 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 32 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 32 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 32 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 32 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 32 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r32": {
+              "id": "r32",
+              "order": 32,
+              "cells": {
+                "c0": "행 33 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 33 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 33 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 33 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 33 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 33 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 33 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 33 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 33 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 33 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 33 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 33 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r33": {
+              "id": "r33",
+              "order": 33,
+              "cells": {
+                "c0": "행 34 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 34 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 34 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 34 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 34 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 34 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 34 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 34 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 34 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 34 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 34 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 34 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r34": {
+              "id": "r34",
+              "order": 34,
+              "cells": {
+                "c0": "행 35 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 35 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 35 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 35 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 35 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 35 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 35 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 35 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 35 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 35 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 35 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 35 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r35": {
+              "id": "r35",
+              "order": 35,
+              "cells": {
+                "c0": "행 36 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 36 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 36 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 36 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 36 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 36 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 36 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 36 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 36 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 36 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 36 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 36 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r36": {
+              "id": "r36",
+              "order": 36,
+              "cells": {
+                "c0": "행 37 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 37 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 37 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 37 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 37 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 37 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 37 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 37 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 37 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 37 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 37 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 37 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r37": {
+              "id": "r37",
+              "order": 37,
+              "cells": {
+                "c0": "행 38 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 38 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 38 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 38 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 38 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 38 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 38 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 38 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 38 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 38 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 38 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 38 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r38": {
+              "id": "r38",
+              "order": 38,
+              "cells": {
+                "c0": "행 39 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 39 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 39 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 39 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 39 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 39 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 39 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 39 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 39 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 39 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 39 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 39 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r39": {
+              "id": "r39",
+              "order": 39,
+              "cells": {
+                "c0": "행 40 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 40 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 40 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 40 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 40 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 40 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 40 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 40 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 40 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 40 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 40 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 40 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r40": {
+              "id": "r40",
+              "order": 40,
+              "cells": {
+                "c0": "행 41 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 41 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 41 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 41 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 41 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 41 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 41 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 41 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 41 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 41 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 41 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 41 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r41": {
+              "id": "r41",
+              "order": 41,
+              "cells": {
+                "c0": "행 42 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 42 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 42 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 42 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 42 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 42 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 42 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 42 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 42 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 42 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 42 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 42 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r42": {
+              "id": "r42",
+              "order": 42,
+              "cells": {
+                "c0": "행 43 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 43 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 43 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 43 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 43 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 43 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 43 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 43 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 43 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 43 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 43 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 43 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r43": {
+              "id": "r43",
+              "order": 43,
+              "cells": {
+                "c0": "행 44 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 44 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 44 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 44 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 44 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 44 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 44 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 44 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 44 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 44 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 44 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 44 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r44": {
+              "id": "r44",
+              "order": 44,
+              "cells": {
+                "c0": "행 45 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 45 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 45 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 45 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 45 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 45 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 45 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 45 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 45 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 45 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 45 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 45 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r45": {
+              "id": "r45",
+              "order": 45,
+              "cells": {
+                "c0": "행 46 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 46 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 46 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 46 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 46 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 46 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 46 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 46 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 46 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 46 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 46 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 46 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r46": {
+              "id": "r46",
+              "order": 46,
+              "cells": {
+                "c0": "행 47 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 47 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 47 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 47 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 47 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 47 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 47 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 47 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 47 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 47 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 47 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 47 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r47": {
+              "id": "r47",
+              "order": 47,
+              "cells": {
+                "c0": "행 48 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 48 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 48 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 48 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 48 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 48 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 48 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 48 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 48 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 48 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 48 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 48 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r48": {
+              "id": "r48",
+              "order": 48,
+              "cells": {
+                "c0": "행 49 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 49 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 49 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 49 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 49 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 49 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 49 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 49 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 49 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 49 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 49 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 49 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            },
+            "r49": {
+              "id": "r49",
+              "order": 49,
+              "cells": {
+                "c0": "행 50 · c0 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c1": "행 50 · c1 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c2": "행 50 · c2 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c3": "행 50 · c3 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c4": "행 50 · c4 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c5": "행 50 · c5 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c6": "행 50 · c6 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c7": "행 50 · c7 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c8": "행 50 · c8 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c9": "행 50 · c9 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c10": "행 50 · c10 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue",
+                "c11": "행 50 · c11 · 긴 값 valuevaluevaluevaluevaluevaluevaluevalue"
+              }
+            }
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-33-47",
+      "kind": "component",
+      "title": "OBJ-33 대표 · 버튼 원본",
+      "x": 3280,
+      "y": 10900,
+      "width": 360,
+      "height": 200,
+      "z": 47,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "layout": {
+            "direction": "vertical",
+            "padding": 16,
+            "gap": 12
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-component-label",
+      "kind": "text",
+      "title": "버튼 라벨",
+      "x": 3296,
+      "y": 10916,
+      "width": 200,
+      "height": 60,
+      "z": 0,
+      "color": "#ffffff",
+      "text": "함께 검토",
+      "data": {},
+      "contentVersion": 1,
+      "parentId": "ux-obj-33-47"
+    },
+    {
+      "id": "ux-obj-35-48",
+      "kind": "slot",
+      "title": "OBJ-35 대표 · 검토 아이콘 슬롯",
+      "x": 3296,
+      "y": 10990,
+      "width": 140,
+      "height": 100,
+      "z": 48,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "slot": {
+            "name": "icon"
+          }
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-33-47"
+    },
+    {
+      "id": "ux-obj-34-49",
+      "kind": "instance",
+      "title": "OBJ-34 대표 · 버튼 인스턴스",
+      "x": 6480,
+      "y": 10900,
+      "width": 360,
+      "height": 200,
+      "z": 49,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "instance": {
+          "sourceId": "ux-obj-33-47",
+          "overrides": {}
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-32-50",
+      "kind": "connector",
+      "title": "OBJ-32 대표 · 검토에서 결정",
+      "x": 80,
+      "y": 12100,
+      "width": 300,
+      "height": 100,
+      "z": 50,
+      "color": "#606b7b",
+      "text": "검토 → 결정",
+      "data": {
+        "fromId": "ux-connector-source",
+        "toId": "ux-connector-target"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-connector-source",
+      "kind": "shape",
+      "title": "검토",
+      "x": -40,
+      "y": 12060,
+      "width": 220,
+      "height": 140,
+      "z": 50,
+      "color": "#ffffff",
+      "text": "검토",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-connector-target",
+      "kind": "shape",
+      "title": "결정",
+      "x": 430,
+      "y": 12220,
+      "width": 220,
+      "height": 140,
+      "z": 51,
+      "color": "#ffffff",
+      "text": "결정",
+      "data": {},
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v01-51",
+      "kind": "path",
+      "title": "OBJ-V01 자유선 · 직접 그린 획",
+      "x": 1680,
+      "y": 12100,
+      "width": 205,
+      "height": 75,
+      "z": 51,
+      "color": "#2559d6",
+      "text": "",
+      "contentVersion": 1,
+      "data": {
+        "freehand": {
+          "namespace": "workanything.freehand.v1",
+          "sampleCount": 4,
+          "sampleSource": "native-pointer-events"
+        },
+        "design": {
+          "path": {
+            "closed": false,
+            "points": {
+              "p0": {
+                "id": "p0",
+                "order": 0,
+                "x": 2.5,
+                "y": 12.5
+              },
+              "p1": {
+                "id": "p1",
+                "order": 1,
+                "x": 62.5,
+                "y": 32.5
+              },
+              "p2": {
+                "id": "p2",
+                "order": 2,
+                "x": 132.5,
+                "y": 2.5
+              },
+              "p3": {
+                "id": "p3",
+                "order": 3,
+                "x": 202.5,
+                "y": 72.5
+              }
+            }
+          },
+          "stroke": {
+            "color": "#2559d6",
+            "width": 3,
+            "align": "center"
+          }
+        }
+      }
+    },
+    {
+      "id": "ux-obj-v02-52",
+      "kind": "path",
+      "title": "OBJ-V02 다각형 · Bezier 경로",
+      "x": 3280,
+      "y": 12100,
+      "width": 360,
+      "height": 240,
+      "z": 52,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "path": {
+            "closed": true,
+            "points": {
+              "a": {
+                "id": "a",
+                "order": 0,
+                "x": 30,
+                "y": 30
+              },
+              "b": {
+                "id": "b",
+                "order": 1,
+                "x": 210,
+                "y": 35
+              },
+              "c": {
+                "id": "c",
+                "order": 2,
+                "x": 130,
+                "y": 180
+              }
+            }
+          },
+          "stroke": {
+            "color": "#2559d6",
+            "width": 3
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v05-53",
+      "kind": "section",
+      "title": "OBJ-V05 feature · 기능 검토",
+      "x": 4880,
+      "y": 12100,
+      "width": 1280,
+      "height": 920,
+      "z": 53,
+      "color": "#edf2ff",
+      "text": "",
+      "data": {
+        "template": {
+          "id": "feature",
+          "version": 1
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v05-53-child-0",
+      "kind": "board",
+      "title": "구현·검토 작업",
+      "x": 4912,
+      "y": 12148,
+      "width": 640,
+      "height": 400,
+      "z": 54,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "board": {
+          "columns": {
+            "todo": {
+              "id": "todo",
+              "title": "할 일",
+              "order": 0
+            },
+            "doing": {
+              "id": "doing",
+              "title": "진행 중",
+              "order": 1
+            },
+            "done": {
+              "id": "done",
+              "title": "완료",
+              "order": 2
+            }
+          },
+          "cards": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-53"
+    },
+    {
+      "id": "ux-obj-v05-53-child-1",
+      "kind": "jsonschema",
+      "title": "인수 데이터 계약",
+      "x": 5600,
+      "y": 12148,
+      "width": 480,
+      "height": 400,
+      "z": 55,
+      "color": "#ffffff",
+      "text": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\"\n}",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-53"
+    },
+    {
+      "id": "ux-obj-v05-53-child-2",
+      "kind": "decision",
+      "title": "기능 검토 결정",
+      "x": 4912,
+      "y": 12600,
+      "width": 1160,
+      "height": 340,
+      "z": 56,
+      "color": "#ffffff",
+      "text": "검토 이유와 인수 조건을 기록하세요.",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {
+            "ux-obj-v05-53-child-0": true,
+            "ux-obj-v05-53-child-1": true
+          },
+          "options": {
+            "4a1dc1c4-6346-413e-b571-9700aa6e64cd": {
+              "id": "4a1dc1c4-6346-413e-b571-9700aa6e64cd",
+              "title": "채택",
+              "order": 0
+            },
+            "e1e012ab-ef86-438e-be64-f0b620b3825d": {
+              "id": "e1e012ab-ef86-438e-be64-f0b620b3825d",
+              "title": "보완 필요",
+              "order": 1
+            }
+          },
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-53"
+    },
+    {
+      "id": "ux-obj-v05-54",
+      "kind": "section",
+      "title": "OBJ-V05 api · API 설계",
+      "x": 6480,
+      "y": 12100,
+      "width": 1280,
+      "height": 920,
+      "z": 54,
+      "color": "#edf2ff",
+      "text": "",
+      "data": {
+        "template": {
+          "id": "api",
+          "version": 1
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v05-54-child-0",
+      "kind": "openapi",
+      "title": "API 계약",
+      "x": 6512,
+      "y": 12148,
+      "width": 640,
+      "height": 400,
+      "z": 55,
+      "color": "#ffffff",
+      "text": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\n    \"title\": \"API 명세\",\n    \"version\": \"1.0.0\"\n  },\n  \"paths\": {}\n}",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-54"
+    },
+    {
+      "id": "ux-obj-v05-54-child-1",
+      "kind": "request",
+      "title": "명시적 요청 검증",
+      "x": 7200,
+      "y": 12148,
+      "width": 480,
+      "height": 400,
+      "z": 56,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "request": {
+          "method": "GET",
+          "urlTemplate": "",
+          "snapshots": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-54"
+    },
+    {
+      "id": "ux-obj-v05-54-child-2",
+      "kind": "decision",
+      "title": "API 설계 결정",
+      "x": 6512,
+      "y": 12600,
+      "width": 1160,
+      "height": 340,
+      "z": 57,
+      "color": "#ffffff",
+      "text": "요청·응답 계약과 선택 이유를 기록하세요.",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {
+            "ux-obj-v05-54-child-0": true,
+            "ux-obj-v05-54-child-1": true
+          },
+          "options": {
+            "fb0e74b7-de56-40d4-9093-0fe84b4d5e6d": {
+              "id": "fb0e74b7-de56-40d4-9093-0fe84b4d5e6d",
+              "title": "채택",
+              "order": 0
+            },
+            "c64f8e5f-a2ce-4af4-b97d-a7ed4c215b0f": {
+              "id": "c64f8e5f-a2ce-4af4-b97d-a7ed4c215b0f",
+              "title": "보완 필요",
+              "order": 1
+            }
+          },
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-54"
+    },
+    {
+      "id": "ux-obj-v05-55",
+      "kind": "section",
+      "title": "OBJ-V05 bug · 버그 재현",
+      "x": 80,
+      "y": 13300,
+      "width": 1280,
+      "height": 920,
+      "z": 55,
+      "color": "#edf2ff",
+      "text": "",
+      "data": {
+        "template": {
+          "id": "bug",
+          "version": 1
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v05-55-child-0",
+      "kind": "board",
+      "title": "재현·수정 작업",
+      "x": 112,
+      "y": 13348,
+      "width": 640,
+      "height": 400,
+      "z": 56,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "board": {
+          "columns": {
+            "todo": {
+              "id": "todo",
+              "title": "할 일",
+              "order": 0
+            },
+            "doing": {
+              "id": "doing",
+              "title": "진행 중",
+              "order": 1
+            },
+            "done": {
+              "id": "done",
+              "title": "완료",
+              "order": 2
+            }
+          },
+          "cards": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-55"
+    },
+    {
+      "id": "ux-obj-v05-55-child-1",
+      "kind": "table",
+      "title": "기대·실제 결과",
+      "x": 800,
+      "y": 13348,
+      "width": 480,
+      "height": 400,
+      "z": 57,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {},
+          "options": {},
+          "votes": {},
+          "comments": {}
+        },
+        "table": {
+          "columns": {
+            "31b41759-bf02-4491-ae74-87badb8de4a3": {
+              "id": "31b41759-bf02-4491-ae74-87badb8de4a3",
+              "label": "항목",
+              "order": 0
+            },
+            "19de23a7-ab1f-40b7-b9f1-f2fa8534db0a": {
+              "id": "19de23a7-ab1f-40b7-b9f1-f2fa8534db0a",
+              "label": "내용",
+              "order": 1
+            }
+          },
+          "rows": {
+            "ad8f1dae-5080-4699-b45e-0ec5dd1eed03": {
+              "id": "ad8f1dae-5080-4699-b45e-0ec5dd1eed03",
+              "order": 0,
+              "cells": {
+                "31b41759-bf02-4491-ae74-87badb8de4a3": "",
+                "19de23a7-ab1f-40b7-b9f1-f2fa8534db0a": ""
+              }
+            }
+          }
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-55"
+    },
+    {
+      "id": "ux-obj-v05-55-child-2",
+      "kind": "decision",
+      "title": "버그 재현 결정",
+      "x": 112,
+      "y": 13800,
+      "width": 1160,
+      "height": 340,
+      "z": 58,
+      "color": "#ffffff",
+      "text": "재현 단계, 수정 근거와 재검증 결과를 기록하세요.",
+      "data": {
+        "review": {
+          "namespace": "workanything.review.v1",
+          "status": "proposed",
+          "relatedIds": {
+            "ux-obj-v05-55-child-0": true,
+            "ux-obj-v05-55-child-1": true
+          },
+          "options": {
+            "450c262c-3cf1-48bc-8ca1-fd2b9a94603c": {
+              "id": "450c262c-3cf1-48bc-8ca1-fd2b9a94603c",
+              "title": "채택",
+              "order": 0
+            },
+            "077bb1e2-4a0b-45c7-a673-4b15cef7a3a4": {
+              "id": "077bb1e2-4a0b-45c7-a673-4b15cef7a3a4",
+              "title": "보완 필요",
+              "order": 1
+            }
+          },
+          "votes": {},
+          "comments": {}
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v05-55"
+    },
+    {
+      "id": "ux-obj-c01-56",
+      "kind": "html",
+      "title": "OBJ-C01 html · html",
+      "x": 1680,
+      "y": 13300,
+      "width": 360,
+      "height": 240,
+      "z": 56,
+      "color": "#ffffff",
+      "text": "소실하면 안 되는 원문 <tag> 한글 🧪",
+      "data": {
+        "opaque": {
+          "original": true,
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "url": "https://example.test/original"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-c01-57",
+      "kind": "svg",
+      "title": "OBJ-C01 svg · svg",
+      "x": 3280,
+      "y": 13300,
+      "width": 360,
+      "height": 240,
+      "z": 57,
+      "color": "#ffffff",
+      "text": "소실하면 안 되는 원문 <tag> 한글 🧪",
+      "data": {
+        "opaque": {
+          "original": true,
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "url": "https://example.test/original"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-c01-58",
+      "kind": "ink",
+      "title": "OBJ-C01 ink · ink",
+      "x": 4880,
+      "y": 13300,
+      "width": 360,
+      "height": 240,
+      "z": 58,
+      "color": "#ffffff",
+      "text": "소실하면 안 되는 원문 <tag> 한글 🧪",
+      "data": {
+        "opaque": {
+          "original": true,
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "url": "https://example.test/original"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-c01-59",
+      "kind": "group",
+      "title": "OBJ-C01 group · group",
+      "x": 6480,
+      "y": 13300,
+      "width": 360,
+      "height": 240,
+      "z": 59,
+      "color": "#ffffff",
+      "text": "소실하면 안 되는 원문 <tag> 한글 🧪",
+      "data": {
+        "opaque": {
+          "original": true,
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "url": "https://example.test/original"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-c01-60",
+      "kind": "comment",
+      "title": "OBJ-C01 comment · comment",
+      "x": 80,
+      "y": 14500,
+      "width": 360,
+      "height": 240,
+      "z": 60,
+      "color": "#ffffff",
+      "text": "소실하면 안 되는 원문 <tag> 한글 🧪",
+      "data": {
+        "opaque": {
+          "original": true,
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "url": "https://example.test/original"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-c01-61",
+      "kind": "vote",
+      "title": "OBJ-C01 vote · vote",
+      "x": 1680,
+      "y": 14500,
+      "width": 360,
+      "height": 240,
+      "z": 61,
+      "color": "#ffffff",
+      "text": "소실하면 안 되는 원문 <tag> 한글 🧪",
+      "data": {
+        "opaque": {
+          "original": true,
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "url": "https://example.test/original"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-c01-62",
+      "kind": "future-widget",
+      "title": "OBJ-C01 future-widget · future-widget",
+      "x": 3280,
+      "y": 14500,
+      "width": 360,
+      "height": 240,
+      "z": 62,
+      "color": "#ffffff",
+      "text": "소실하면 안 되는 원문 <tag> 한글 🧪",
+      "data": {
+        "opaque": {
+          "original": true,
+          "bytes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "url": "https://example.test/original"
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v04-63",
+      "kind": "section",
+      "title": "OBJ-V04 HTML/CSS · body",
+      "x": 4880,
+      "y": 14500,
+      "width": 1264,
+      "height": 132.734375,
+      "z": 63,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-fixture.html",
+          "tag": "BODY",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "c04156b6-bfc0-406e-9e18-21a80d523251",
+      "kind": "section",
+      "title": "article",
+      "x": 4880,
+      "y": 14500,
+      "width": 400,
+      "height": 132.734375,
+      "z": 1,
+      "color": "rgb(237, 242, 255)",
+      "text": "",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgb(237, 242, 255)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "20px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-fixture.html",
+          "tag": "ARTICLE",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v04-63"
+    },
+    {
+      "id": "e8129c63-cdaa-4654-8aab-6bfa79102de8",
+      "kind": "text",
+      "title": "h1",
+      "x": 4900,
+      "y": 14534.734375,
+      "width": 360,
+      "height": 27,
+      "z": 2,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "검토 문서",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "22px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-fixture.html",
+          "tag": "H1",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "c04156b6-bfc0-406e-9e18-21a80d523251"
+    },
+    {
+      "id": "c864e766-9597-4800-8a92-afe6991d8596",
+      "kind": "text",
+      "title": "p",
+      "x": 4900,
+      "y": 14577.734375,
+      "width": 360,
+      "height": 19,
+      "z": 3,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "HTML/CSS 정적 가져오기",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-fixture.html",
+          "tag": "P",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "c04156b6-bfc0-406e-9e18-21a80d523251"
+    },
+    {
+      "id": "ux-obj-v04-64",
+      "kind": "section",
+      "title": "OBJ-V04 Tailwind · body",
+      "x": 6480,
+      "y": 14500,
+      "width": 1264,
+      "height": 67.90625,
+      "z": 64,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-tailwind.html",
+          "tag": "BODY",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ed753cbc-add4-4d0e-a74a-03f530e402f0",
+      "kind": "section",
+      "title": "div",
+      "x": 6480,
+      "y": 14500,
+      "width": 1264,
+      "height": 67.90625,
+      "z": 1,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-tailwind.html",
+          "tag": "DIV",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v04-64"
+    },
+    {
+      "id": "c6964249-c929-4509-a6e9-961da7cdefbb",
+      "kind": "text",
+      "title": "h2",
+      "x": 6480,
+      "y": 14500,
+      "width": 1264,
+      "height": 30,
+      "z": 2,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "함께 검토",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "24px",
+          "font-weight": "700",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-tailwind.html",
+          "tag": "H2",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ed753cbc-add4-4d0e-a74a-03f530e402f0"
+    },
+    {
+      "id": "1ce3ca45-16f2-40dd-b5b1-29a40e46c621",
+      "kind": "text",
+      "title": "p",
+      "x": 6480,
+      "y": 14549.90625,
+      "width": 1264,
+      "height": 18,
+      "z": 3,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "Tailwind utility",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux-tailwind.html",
+          "tag": "P",
+          "selector": "body"
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ed753cbc-add4-4d0e-a74a-03f530e402f0"
+    },
+    {
+      "id": "ux-obj-v04-65",
+      "kind": "section",
+      "title": "OBJ-V04 SVG · svg",
+      "x": 80,
+      "y": 15700,
+      "width": 240,
+      "height": 180,
+      "z": 65,
+      "color": "rgba(0, 0, 0, 0)",
+      "text": "",
+      "data": {
+        "design": {},
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "hidden",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux.svg",
+          "tag": "svg",
+          "selector": "svg"
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "0d99b444-67e7-442b-b5de-456f9cf28ca7",
+      "kind": "path",
+      "title": "path",
+      "x": 98,
+      "y": 15740.5,
+      "width": 204,
+      "height": 101.5,
+      "z": 1,
+      "color": "none",
+      "text": "",
+      "data": {
+        "design": {
+          "path": {
+            "points": {
+              "ef6838a8-843f-4f87-b6cc-678843eeea05": {
+                "id": "ef6838a8-843f-4f87-b6cc-678843eeea05",
+                "order": 0,
+                "x": 2,
+                "y": 99.5,
+                "outX": 40,
+                "outY": -130
+              },
+              "6e0bde25-490d-43c4-adb8-97e28d067c8e": {
+                "id": "6e0bde25-490d-43c4-adb8-97e28d067c8e",
+                "order": 1,
+                "x": 202,
+                "y": 99.5,
+                "inX": -60,
+                "inY": -130
+              }
+            },
+            "closed": false
+          },
+          "stroke": {
+            "color": "rgb(37, 89, 214)",
+            "width": 4,
+            "align": "center"
+          }
+        },
+        "importStyle": {
+          "background-color": "rgba(0, 0, 0, 0)",
+          "background-image": "none",
+          "background-size": "auto",
+          "background-position": "0% 0%",
+          "background-repeat": "repeat",
+          "color": "rgb(0, 0, 0)",
+          "font-family": "Times",
+          "font-size": "16px",
+          "font-weight": "400",
+          "line-height": "normal",
+          "text-align": "start",
+          "border-radius": "0px",
+          "border-color": "rgb(0, 0, 0)",
+          "border-width": "0px",
+          "border-style": "none",
+          "box-shadow": "none",
+          "opacity": "1",
+          "mix-blend-mode": "normal",
+          "filter": "none",
+          "overflow": "visible",
+          "padding": "0px",
+          "object-fit": "fill",
+          "object-position": "50% 50%"
+        },
+        "importSource": {
+          "format": "html-static",
+          "source": "ux.svg",
+          "tag": "path",
+          "selector": "svg"
+        }
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v04-65"
+    },
+    {
+      "id": "ux-obj-v04-66",
+      "kind": "section",
+      "title": "OBJ-V04 Figma JSON · Figma 평가 frame",
+      "x": 1680,
+      "y": 15700,
+      "width": 360,
+      "height": 200,
+      "z": 66,
+      "color": "transparent",
+      "text": "",
+      "data": {
+        "importSource": {
+          "format": "figma-api-json",
+          "nodeId": "frame1",
+          "type": "FRAME"
+        },
+        "importStyle": {}
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "8f47eb05-ae75-4083-b704-5f8866af0d5a",
+      "kind": "text",
+      "title": "제목",
+      "x": 1700,
+      "y": 15720,
+      "width": 300,
+      "height": 60,
+      "z": 1,
+      "color": "transparent",
+      "text": "Figma JSON 정적 변환",
+      "data": {
+        "importSource": {
+          "format": "figma-api-json",
+          "nodeId": "text1",
+          "type": "TEXT"
+        },
+        "importStyle": {}
+      },
+      "contentVersion": 1,
+      "parentId": "ux-obj-v04-66"
+    },
+    {
+      "id": "ux-obj-v06-67",
+      "kind": "frame",
+      "title": "OBJ-V06 solid · 디자인 프레임",
+      "x": 3280,
+      "y": 15700,
+      "width": 360,
+      "height": 240,
+      "z": 67,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "fills": {
+            "paint": {
+              "id": "paint",
+              "order": 0,
+              "type": "solid",
+              "color": "#2559d6",
+              "angle": 45,
+              "stops": {
+                "a": {
+                  "id": "a",
+                  "order": 0,
+                  "offset": 0,
+                  "color": "#d7e6ff"
+                },
+                "b": {
+                  "id": "b",
+                  "order": 1,
+                  "offset": 1,
+                  "color": "#2559d6"
+                }
+              }
+            }
+          },
+          "shadows": {
+            "soft": {
+              "id": "soft",
+              "order": 0,
+              "x": 0,
+              "y": 5,
+              "blur": 12,
+              "spread": 0,
+              "color": "#20263133"
+            }
+          },
+          "radius": 12
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v06-68",
+      "kind": "frame",
+      "title": "OBJ-V06 linear · 디자인 프레임",
+      "x": 4880,
+      "y": 15700,
+      "width": 360,
+      "height": 240,
+      "z": 68,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "fills": {
+            "paint": {
+              "id": "paint",
+              "order": 0,
+              "type": "linear",
+              "color": "#2559d6",
+              "angle": 45,
+              "stops": {
+                "a": {
+                  "id": "a",
+                  "order": 0,
+                  "offset": 0,
+                  "color": "#d7e6ff"
+                },
+                "b": {
+                  "id": "b",
+                  "order": 1,
+                  "offset": 1,
+                  "color": "#2559d6"
+                }
+              }
+            }
+          },
+          "shadows": {
+            "soft": {
+              "id": "soft",
+              "order": 0,
+              "x": 0,
+              "y": 5,
+              "blur": 12,
+              "spread": 0,
+              "color": "#20263133"
+            }
+          },
+          "radius": 12
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v06-69",
+      "kind": "frame",
+      "title": "OBJ-V06 radial · 디자인 프레임",
+      "x": 6480,
+      "y": 15700,
+      "width": 360,
+      "height": 240,
+      "z": 69,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "fills": {
+            "paint": {
+              "id": "paint",
+              "order": 0,
+              "type": "radial",
+              "color": "#2559d6",
+              "angle": 45,
+              "stops": {
+                "a": {
+                  "id": "a",
+                  "order": 0,
+                  "offset": 0,
+                  "color": "#d7e6ff"
+                },
+                "b": {
+                  "id": "b",
+                  "order": 1,
+                  "offset": 1,
+                  "color": "#2559d6"
+                }
+              }
+            }
+          },
+          "shadows": {
+            "soft": {
+              "id": "soft",
+              "order": 0,
+              "x": 0,
+              "y": 5,
+              "blur": 12,
+              "spread": 0,
+              "color": "#20263133"
+            }
+          },
+          "radius": 12
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v06-70",
+      "kind": "frame",
+      "title": "OBJ-V06 angular · 디자인 프레임",
+      "x": 80,
+      "y": 16900,
+      "width": 360,
+      "height": 240,
+      "z": 70,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "fills": {
+            "paint": {
+              "id": "paint",
+              "order": 0,
+              "type": "angular",
+              "color": "#2559d6",
+              "angle": 45,
+              "stops": {
+                "a": {
+                  "id": "a",
+                  "order": 0,
+                  "offset": 0,
+                  "color": "#d7e6ff"
+                },
+                "b": {
+                  "id": "b",
+                  "order": 1,
+                  "offset": 1,
+                  "color": "#2559d6"
+                }
+              }
+            }
+          },
+          "shadows": {
+            "soft": {
+              "id": "soft",
+              "order": 0,
+              "x": 0,
+              "y": 5,
+              "blur": 12,
+              "spread": 0,
+              "color": "#20263133"
+            }
+          },
+          "radius": 12
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v06-71",
+      "kind": "frame",
+      "title": "OBJ-V06 mesh · 디자인 프레임",
+      "x": 1680,
+      "y": 16900,
+      "width": 360,
+      "height": 240,
+      "z": 71,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "fills": {
+            "paint": {
+              "id": "paint",
+              "order": 0,
+              "type": "mesh",
+              "color": "#2559d6",
+              "angle": 45,
+              "stops": {
+                "a": {
+                  "id": "a",
+                  "order": 0,
+                  "offset": 0,
+                  "color": "#d7e6ff"
+                },
+                "b": {
+                  "id": "b",
+                  "order": 1,
+                  "offset": 1,
+                  "color": "#2559d6"
+                }
+              },
+              "mesh": {
+                "rows": 2,
+                "columns": 2,
+                "points": {
+                  "9dd5f832-310e-4e12-9ee8-320f0210da45": {
+                    "id": "9dd5f832-310e-4e12-9ee8-320f0210da45",
+                    "row": 0,
+                    "column": 0,
+                    "x": 0,
+                    "y": 0,
+                    "color": "#ef6c93",
+                    "opacity": 1
+                  },
+                  "2343e8a4-5a5f-4caf-a96b-ad6c12a83c6b": {
+                    "id": "2343e8a4-5a5f-4caf-a96b-ad6c12a83c6b",
+                    "row": 0,
+                    "column": 1,
+                    "x": 100,
+                    "y": 0,
+                    "color": "#ffc56a",
+                    "opacity": 1
+                  },
+                  "36c9a461-3764-4fdc-8606-3f48f0734e56": {
+                    "id": "36c9a461-3764-4fdc-8606-3f48f0734e56",
+                    "row": 1,
+                    "column": 0,
+                    "x": 0,
+                    "y": 100,
+                    "color": "#68d1c5",
+                    "opacity": 1
+                  },
+                  "ca2c9fe1-e289-40bb-bdd5-ae23222dde78": {
+                    "id": "ca2c9fe1-e289-40bb-bdd5-ae23222dde78",
+                    "row": 1,
+                    "column": 1,
+                    "x": 100,
+                    "y": 100,
+                    "color": "#8295ff",
+                    "opacity": 1
+                  }
+                }
+              }
+            }
+          },
+          "shadows": {
+            "soft": {
+              "id": "soft",
+              "order": 0,
+              "x": 0,
+              "y": 5,
+              "blur": 12,
+              "spread": 0,
+              "color": "#20263133"
+            }
+          },
+          "radius": 12
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-obj-v06-72",
+      "kind": "frame",
+      "title": "OBJ-V06 shader · 디자인 프레임",
+      "x": 3280,
+      "y": 16900,
+      "width": 360,
+      "height": 240,
+      "z": 72,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "design": {
+          "fills": {
+            "paint": {
+              "id": "paint",
+              "order": 0,
+              "type": "shader",
+              "color": "#2559d6",
+              "angle": 45,
+              "stops": {
+                "a": {
+                  "id": "a",
+                  "order": 0,
+                  "offset": 0,
+                  "color": "#d7e6ff"
+                },
+                "b": {
+                  "id": "b",
+                  "order": 1,
+                  "offset": 1,
+                  "color": "#2559d6"
+                }
+              },
+              "shaderId": "ux-obj-31-30"
+            }
+          },
+          "shadows": {
+            "soft": {
+              "id": "soft",
+              "order": 0,
+              "x": 0,
+              "y": 5,
+              "blur": 12,
+              "spread": 0,
+              "color": "#20263133"
+            }
+          },
+          "radius": 12
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-meta-variable",
+      "kind": "variable",
+      "title": "텍스트",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 240,
+      "z": 0,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "variable": {
+          "name": "accent",
+          "type": "color",
+          "value": "#2559d6"
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-meta-theme",
+      "kind": "theme",
+      "title": "텍스트",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 240,
+      "z": 0,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "theme": {
+          "axes": {
+            "mode": [
+              "light",
+              "dark"
+            ]
+          }
+        }
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-meta-canvas-info",
+      "kind": "canvas-info",
+      "title": "텍스트",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 240,
+      "z": 0,
+      "color": "#ffffff",
+      "text": "",
+      "data": {
+        "description": "허구의 자료로 구성한 독립 평가 문서",
+        "presentation": {}
+      },
+      "contentVersion": 1
+    },
+    {
+      "id": "ux-meta-font",
+      "kind": "font",
+      "title": "Fixture Inter",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "z": 0,
+      "color": "#fff",
+      "text": "",
+      "contentVersion": 1,
+      "data": {
+        "font": {
+          "family": "Fixture Inter",
+          "url": "/api/assets/722b642b-4064-4bc0-84c5-d75e8e6460a7",
+          "name": "fixture-inter.ttf"
+        }
+      }
+    },
+    {
+      "id": "ux-plugin-0",
+      "kind": "plugin:org.workanything.ux.c011bf10",
+      "title": "OBJ-X01 협업 카운터",
+      "x": 80,
+      "y": 18100,
+      "width": 360,
+      "height": 240,
+      "z": 90,
+      "color": "#fff",
+      "text": "",
+      "data": {
+        "count": 0,
+        "pluginId": "org.workanything.ux.c011bf10",
+        "pluginVersion": "1.0.0"
+      },
+      "contentVersion": 1
+    }
+  ],
+  "importCases": [
+    {
+      "variant": "HTML/CSS",
+      "warnings": [
+        "정적 HTML 레이어입니다. JavaScript 이벤트·브라우저 로그인·원본 반응형 규칙은 포함하지 않습니다."
+      ]
+    },
+    {
+      "variant": "Tailwind",
+      "warnings": [
+        "정적 HTML 레이어입니다. JavaScript 이벤트·브라우저 로그인·원본 반응형 규칙은 포함하지 않습니다."
+      ]
+    },
+    {
+      "variant": "SVG",
+      "warnings": [
+        "정적 HTML 레이어입니다. JavaScript 이벤트·브라우저 로그인·원본 반응형 규칙은 포함하지 않습니다."
+      ]
+    },
+    {
+      "variant": "Figma JSON",
+      "warnings": [
+        "Figma REST 파일·선택 레이어 JSON의 bounds·계층·텍스트·첫 solid fill·폰트 이름을 정적 레이어로 변환합니다. .fig 바이너리·원본 실행·컴포넌트 연결을 재현하지 않습니다.",
+        "Figma 폰트 파일은 JSON에 포함되지 않습니다. 동일한 폰트를 별도로 첨부하거나 대체 폰트를 확인하세요."
+      ]
+    }
+  ],
+  "extension": {
+    "id": "org.workanything.ux.c011bf10",
+    "version": "1.0.0",
+    "objectTypes": [
+      "plugin:org.workanything.ux.c011bf10"
+    ]
+  },
+  "assets": [
+    {
+      "name": "fixture-landscape.png",
+      "mimeType": "image/png",
+      "bytes": 8422,
+      "sha256": "14edc18656abae388d6b46494bcefdef9a85c6285e48ae35356ce115c9286711",
+      "url": "/api/assets/b1b31108-fe0a-499f-944f-6d48069d6d9e"
+    },
+    {
+      "name": "fixture-two-pages.pdf",
+      "mimeType": "application/pdf",
+      "bytes": 1106,
+      "sha256": "9cbfd9ac0b97f2fb558ec1452681cc95fc31855ea66ce10bd0f949c47fa89992",
+      "url": "/api/assets/b0331814-8f98-4187-aafb-fa81f6e3ecd4"
+    },
+    {
+      "name": "fixture-tone.wav",
+      "mimeType": "audio/wav",
+      "bytes": 16044,
+      "sha256": "a1bc29d27dbdec46d2721656cac1f85fa5d98f91bb83a2be7b4a27ed7c7b73ec",
+      "url": "/api/assets/f48c1315-8aee-480c-8c2b-94911f4ba574"
+    },
+    {
+      "name": "fixture-video.webm",
+      "mimeType": "video/webm",
+      "bytes": 1366,
+      "sha256": "81ffaa1e197d1fa1ca0149ccfa00c99b8c32cfb76a8dbb76349cabdd6f23b158",
+      "url": "/api/assets/a90a5a8f-1912-4abf-86b9-7aba1ebd3a03"
+    },
+    {
+      "name": "fixture-inter.ttf",
+      "mimeType": "font/ttf",
+      "bytes": 876576,
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "url": "/api/assets/722b642b-4064-4bc0-84c5-d75e8e6460a7"
+    }
+  ]
+}

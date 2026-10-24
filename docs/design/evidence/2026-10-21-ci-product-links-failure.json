@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T09:36:45.132Z",
+  "status": "failed",
+  "job": "product",
+  "runner": "act 0.2.89; Linux arm64 Ubuntu 24.04 container on Docker Desktop",
+  "limits": [
+    "Local execution of GitHub Actions workflow, not a hosted GitHub run.",
+    "Remote cache and upload-artifact steps are disabled only under ACT; commands, setup actions and assertions are unchanged.",
+    "Source copy has a synthetic local Git commit; the user checkout is not initialized or published."
+  ],
+  "image": "workanything-ci-verification:0.1.0",
+  "imageId": "sha256:b2ad37c7b4a10e6845f08e19e334d89760e05225e0abf9b0949962b83787f7cd",
+  "sourceSha256": "6a2fcce2a94707883cea2a0951ba073260e6aafb0b7455751c2ff2731e371fa2",
+  "actVersion": "act version 0.2.89",
+  "temporaryFilesystem": "native Linux container /tmp for cross-process lock and SQLite tests",
+  "exitCode": 1,
+  "timedOut": false,
+  "error": "Workflow failed; inspect retained workflow.log\n\n1 !== 0\n",
+  "finishedAt": "2026-10-21T09:47:28.599Z",
+  "sourcePreserved": true
+}

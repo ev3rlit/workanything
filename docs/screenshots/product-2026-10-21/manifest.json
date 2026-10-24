@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "savedDate": "2026-10-21",
+  "source": "WorkAnything Playwright product tests; test fixture accounts and data",
+  "environment": {
+    "host": "macOS arm64",
+    "driver": "Playwright 1.64.1",
+    "browser": "default headless Chromium",
+    "server": "http://127.0.0.1:4782",
+    "desktopViewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "browserEvidence": "../../design/evidence/2026-10-21-browser-3cases.json",
+  "sourceReportSha256": "09c817ed8c3e256a9fe4b07128ad9ee2bfe3f6d2d725c5eb864b0ec8c293ed6e",
+  "preservation": "Original source PNG bytes copied unchanged; original 11 Pen captures separately hash verified",
+  "limitations": [
+    "Browser captures are not native OS desktop-shell verification.",
+    "Mobile viewport is not a physical mobile device.",
+    "Screenshots show states; assertions and pass results are recorded separately.",
+    "Visible names, IDs and Git revisions belong to disposable test fixtures."
+  ],
+  "images": [
+    {
+      "file": "01-desktop-plugin.png",
+      "source": ".analysis/product-tests/editor-desktop.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 91718,
+      "sha256": "effaa70149ac4fb45c7d81d4117965a71ee503fc730f7ada7a5dc6f8c53d61a4",
+      "scope": "협업·확장·권한 E2E"
+    },
+    {
+      "file": "02-mobile-viewport.png",
+      "source": ".analysis/product-tests/editor-mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 22872,
+      "sha256": "65fd02a15460eca1a1a29877899a4c551f58c05835c51734410308a4bc89b3a8",
+      "scope": "협업 E2E의 390x844 viewport"
+    },
+    {
+      "file": "03-offline-reload.png",
+      "source": ".analysis/product-tests/offline-reload.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 84941,
+      "sha256": "1da602f5cda4d524dfbab897e1a9904c1fb66daced3fe441ec6422d4717c0c58",
+      "scope": "production 오프라인 재로딩 E2E"
+    },
+    {
+      "file": "04-media-mermaid-geometry.png",
+      "source": ".analysis/product-tests/media-mermaid-drag.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 81523,
+      "sha256": "6790ad5fca89fff97ce8ab98bc058d26a049eba0b91c79fc357dceeffd0934ad",
+      "scope": "production 미디어·Mermaid·배치 E2E"
+    },
+    {
+      "file": "05-runtime-snapshots.png",
+      "source": ".analysis/product-tests/runtime-ui.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 153495,
+      "sha256": "c224654cf90282a885bdbacb58c1044e9f9e802211698dd7e14edbd0e31a763b",
+      "scope": "실행 호스트 PTY·DB·Git E2E"
+    },
+    {
+      "file": "06-identity-admin.png",
+      "source": ".analysis/product-runs/2026-10-21T01-58-46-392Z-identity-0cdeee01/identity-admin.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 75080,
+      "sha256": "64aa7b533fe15c2ce3a34ea58f860610bcc6154b825249e6dda1a53b31c38dbd",
+      "scope": "선택 OIDC·명시적 계정 연결·실제 사용자 및 공간 관리 E2E",
+      "evidence": "../../design/evidence/2026-10-21-identity.json",
+      "environment": {
+        "host": "macOS arm64",
+        "browser": "headless Chromium",
+        "server": "isolated ephemeral loopback port; frozen binary and web artifacts",
+        "provider": "disposable Keycloak 26.8.1 Docker container"
+      }
+    },
+    {
+      "file": "07-identity-cli-tokens.png",
+      "source": ".analysis/product-runs/2026-10-21T02-29-55-866Z-identity-5f9303aa/identity-admin.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 138909,
+      "sha256": "c512e6126a7bd4ce9ef6210a6f5d7bc353bf2c8d50d05b6c1997a3c830a25830",
+      "scope": "순수 조직 계정의 개인 token·CLI 변경·폐기 뒤 사용자/공간 관리",
+      "evidence": "../../design/evidence/2026-10-21-identity-cli-tokens.json",
+      "environment": {
+        "host": "macOS arm64",
+        "browser": "headless Chromium",
+        "server": "isolated ephemeral loopback port; validated complete frozen web build",
+        "provider": "disposable Keycloak 26.8.1 Docker container"
+      }
+    },
+    {
+      "file": "08-s3-collaboration.png",
+      "source": ".analysis/product-runs/2026-10-21T04-03-39-093Z-storage-3352149e/s3-two-user-canvas.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 87686,
+      "sha256": "42c72c65a1265336da8585f9319c76fab7abc304d32bc9bcbda7c53e49278166",
+      "scope": "실제 자체 S3 첨부 decode·독립 두 production 브라우저와 CLI 원격 적용",
+      "evidence": "../../design/evidence/2026-10-21-s3-peer-applied.json",
+      "evidenceSha256": "99cee358db10a99395a6443c13222647707e5cfe0645b46293e4140c2802585d",
+      "environment": {
+        "host": "macOS arm64",
+        "browser": "two independent headless Chromium contexts; 1440x1000",
+        "server": "frozen native binary and validated complete web build; ephemeral loopback port",
+        "objectStore": "source-built MinIO in isolated Linux arm64 Docker network; loopback Caddy relay"
+      }
+    }
+  ]
+}

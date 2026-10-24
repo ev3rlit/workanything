@@ -1,0 +1,15 @@
+{
+  "arch": "aarch64",
+  "cases": [],
+  "elapsedMs": 84695,
+  "error": "native auth timeout at phase 1",
+  "os": "macos",
+  "schema": 1,
+  "scope": "actual native eframe/Wry + isolated Keycloak authorization-code flow; provider DOM automation is verification-only; no legacy React product UI",
+  "sourceSha256": {
+    "crates/wa-webview/examples/verify_auth.rs": "f691526fc3fd16277d81999054de42595e948de8f5f84dd330a2cb4feb22bd9c",
+    "crates/wa-webview/src/auth.rs": "2909598274eccefa0bed34516ce9c7550398a67d018357271a59e1597ed2c25d"
+  },
+  "success": false,
+  "wryVersion": "0.53.5"
+}

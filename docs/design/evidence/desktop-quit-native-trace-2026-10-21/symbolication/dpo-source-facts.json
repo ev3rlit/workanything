@@ -1,0 +1,883 @@
+{
+  "version": "152.0.7977.167",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/content/browser/declarative_performance_observer/declarative_performance_observer_store.cc",
+      "sha256": "bb381cfaa0d644b01be42f0364b3dd4a5c8c3c9a2042580e45de7745378b13c9",
+      "bytes": 24747,
+      "matchedLines": [
+        {
+          "line": 33,
+          "text": ""
+        },
+        {
+          "line": 34,
+          "text": "constexpr char kHistogramPrefix[] = \"Storage.DeclarativePerformanceObserver.\";"
+        },
+        {
+          "line": 35,
+          "text": ""
+        },
+        {
+          "line": 36,
+          "text": "constexpr base::FilePath::CharType kDatabaseFilename[] ="
+        },
+        {
+          "line": 37,
+          "text": "    FILE_PATH_LITERAL(\"declarative_performance_observer.db\");"
+        },
+        {
+          "line": 38,
+          "text": ""
+        },
+        {
+          "line": 39,
+          "text": "// Time-to-live (TTL) for early failure reports stored in the database."
+        },
+        {
+          "line": 40,
+          "text": "constexpr base::TimeDelta kReportsTimeToLive = base::Days(7);"
+        },
+        {
+          "line": 41,
+          "text": ""
+        },
+        {
+          "line": 42,
+          "text": "// These values are persisted to logs. Entries should not be renumbered and"
+        },
+        {
+          "line": 43,
+          "text": "// numeric values should never be reused."
+        },
+        {
+          "line": 44,
+          "text": "// LINT.IfChange(DeclarativePerformanceObserverStoreReportResult)"
+        },
+        {
+          "line": 92,
+          "text": "      scoped_refptr<base::SequencedTaskRunner> ui_task_runner,"
+        },
+        {
+          "line": 93,
+          "text": "      base::OnceCallback<void(std::vector<url::Origin>)> on_loaded_callback) {"
+        },
+        {
+          "line": 94,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 95,
+          "text": "    if (!InitOnDbSequence()) {"
+        },
+        {
+          "line": 96,
+          "text": "      ui_task_runner->PostTask(FROM_HERE,"
+        },
+        {
+          "line": 97,
+          "text": "                               base::BindOnce(std::move(on_loaded_callback),"
+        },
+        {
+          "line": 98,
+          "text": "                                              std::vector<url::Origin>()));"
+        },
+        {
+          "line": 99,
+          "text": "      return;"
+        },
+        {
+          "line": 100,
+          "text": "    }"
+        },
+        {
+          "line": 101,
+          "text": ""
+        },
+        {
+          "line": 102,
+          "text": "    std::vector<url::Origin> loaded;"
+        },
+        {
+          "line": 103,
+          "text": "    sql::Statement statement("
+        },
+        {
+          "line": 117,
+          "text": ""
+        },
+        {
+          "line": 118,
+          "text": "  void SetEarlyFailurePolicyOnDbSequence(url::Origin origin, bool enabled) {"
+        },
+        {
+          "line": 119,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 120,
+          "text": "    if (!InitOnDbSequence()) {"
+        },
+        {
+          "line": 121,
+          "text": "      return;"
+        },
+        {
+          "line": 122,
+          "text": "    }"
+        },
+        {
+          "line": 123,
+          "text": ""
+        },
+        {
+          "line": 124,
+          "text": "    if (enabled) {"
+        },
+        {
+          "line": 125,
+          "text": "      sql::Statement statement(db_->GetCachedStatement("
+        },
+        {
+          "line": 126,
+          "text": "          SQL_FROM_HERE,"
+        },
+        {
+          "line": 127,
+          "text": "          \"INSERT OR REPLACE INTO declarative_performance_observer_policies \""
+        },
+        {
+          "line": 128,
+          "text": "          \"(origin, capture_early_failures) VALUES (?, 1)\"));"
+        },
+        {
+          "line": 141,
+          "text": "  void StoreEarlyFailureReportOnDbSequence(url::Origin origin,"
+        },
+        {
+          "line": 142,
+          "text": "                                           base::DictValue report) {"
+        },
+        {
+          "line": 143,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 144,
+          "text": "    if (!InitOnDbSequence()) {"
+        },
+        {
+          "line": 145,
+          "text": "      RecordStoreReportResult(StoreReportResult::kFailedDbInit);"
+        },
+        {
+          "line": 146,
+          "text": "      return;"
+        },
+        {
+          "line": 147,
+          "text": "    }"
+        },
+        {
+          "line": 148,
+          "text": ""
+        },
+        {
+          "line": 149,
+          "text": "    std::string payload;"
+        },
+        {
+          "line": 150,
+          "text": "    bool write_success = base::JSONWriter::Write(report, &payload);"
+        },
+        {
+          "line": 151,
+          "text": "    if (!write_success) {"
+        },
+        {
+          "line": 152,
+          "text": "      RecordStoreReportResult(StoreReportResult::kFailedJsonWrite);"
+        },
+        {
+          "line": 182,
+          "text": "      base::OnceCallback<void(base::ListValue)> callback) {"
+        },
+        {
+          "line": 183,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 184,
+          "text": ""
+        },
+        {
+          "line": 185,
+          "text": "    if (!InitOnDbSequence()) {"
+        },
+        {
+          "line": 186,
+          "text": "      RecordReadReportResult(ReadReportResult::kFailedDbInit);"
+        },
+        {
+          "line": 187,
+          "text": "      ui_task_runner->PostTask("
+        },
+        {
+          "line": 188,
+          "text": "          FROM_HERE, base::BindOnce(std::move(callback), base::ListValue()));"
+        },
+        {
+          "line": 189,
+          "text": "      return;"
+        },
+        {
+          "line": 190,
+          "text": "    }"
+        },
+        {
+          "line": 191,
+          "text": ""
+        },
+        {
+          "line": 192,
+          "text": "    sql::Transaction transaction(db_.get());"
+        },
+        {
+          "line": 193,
+          "text": "    if (!transaction.Begin()) {"
+        },
+        {
+          "line": 239,
+          "text": ""
+        },
+        {
+          "line": 240,
+          "text": "  void ClearDataForOriginOnDbSequence(const url::Origin& origin) {"
+        },
+        {
+          "line": 241,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 242,
+          "text": "    if (!InitOnDbSequence()) {"
+        },
+        {
+          "line": 243,
+          "text": "      return;"
+        },
+        {
+          "line": 244,
+          "text": "    }"
+        },
+        {
+          "line": 245,
+          "text": ""
+        },
+        {
+          "line": 246,
+          "text": "    sql::Transaction transaction(db_.get());"
+        },
+        {
+          "line": 247,
+          "text": "    if (!transaction.Begin()) {"
+        },
+        {
+          "line": 248,
+          "text": "      return;"
+        },
+        {
+          "line": 249,
+          "text": "    }"
+        },
+        {
+          "line": 250,
+          "text": ""
+        },
+        {
+          "line": 265,
+          "text": ""
+        },
+        {
+          "line": 266,
+          "text": "  void ClearDataWithFilterOnDbSequence(OriginMatcherFunction filter) {"
+        },
+        {
+          "line": 267,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 268,
+          "text": "    if (!InitOnDbSequence()) {"
+        },
+        {
+          "line": 269,
+          "text": "      return;"
+        },
+        {
+          "line": 270,
+          "text": "    }"
+        },
+        {
+          "line": 271,
+          "text": ""
+        },
+        {
+          "line": 272,
+          "text": "    std::vector<url::Origin> origins;"
+        },
+        {
+          "line": 273,
+          "text": ""
+        },
+        {
+          "line": 274,
+          "text": "    // 1. Query all distinct origins from both tables:"
+        },
+        {
+          "line": 275,
+          "text": "    {"
+        },
+        {
+          "line": 276,
+          "text": "      sql::Statement statement("
+        },
+        {
+          "line": 345,
+          "text": "      scoped_refptr<base::SequencedTaskRunner> ui_task_runner,"
+        },
+        {
+          "line": 346,
+          "text": "      base::OnceCallback<void(bool, bool)> callback) {"
+        },
+        {
+          "line": 347,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 348,
+          "text": "    if (!InitOnDbSequence()) {"
+        },
+        {
+          "line": 349,
+          "text": "      ui_task_runner->PostTask("
+        },
+        {
+          "line": 350,
+          "text": "          FROM_HERE, base::BindOnce(std::move(callback), false, false));"
+        },
+        {
+          "line": 351,
+          "text": "      return;"
+        },
+        {
+          "line": 352,
+          "text": "    }"
+        },
+        {
+          "line": 353,
+          "text": "    bool table_ok = db_->DoesTableExist(kReportsTableName);"
+        },
+        {
+          "line": 354,
+          "text": "    bool index_ok = db_->DoesIndexExist(kReportsIndexName);"
+        },
+        {
+          "line": 355,
+          "text": "    ui_task_runner->PostTask("
+        },
+        {
+          "line": 356,
+          "text": "        FROM_HERE, base::BindOnce(std::move(callback), table_ok, index_ok));"
+        },
+        {
+          "line": 372,
+          "text": "    }"
+        },
+        {
+          "line": 373,
+          "text": "  }"
+        },
+        {
+          "line": 374,
+          "text": ""
+        },
+        {
+          "line": 375,
+          "text": "  bool InitOnDbSequence() {"
+        },
+        {
+          "line": 376,
+          "text": "    DCHECK_CALLED_ON_VALID_SEQUENCE(db_sequence_checker_);"
+        },
+        {
+          "line": 377,
+          "text": "    if (db_ && db_->is_open()) {"
+        },
+        {
+          "line": 378,
+          "text": "      return true;"
+        },
+        {
+          "line": 379,
+          "text": "    }"
+        },
+        {
+          "line": 380,
+          "text": ""
+        },
+        {
+          "line": 381,
+          "text": "    db_ = std::make_unique<sql::Database>("
+        },
+        {
+          "line": 382,
+          "text": "        sql::DatabaseOptions().set_page_size(4096).set_cache_size(128),"
+        },
+        {
+          "line": 383,
+          "text": "        sql::Database::Tag(\"DeclarativePerformanceObserver\"));"
+        },
+        {
+          "line": 385,
+          "text": "                                                base::Unretained(this)));"
+        },
+        {
+          "line": 386,
+          "text": ""
+        },
+        {
+          "line": 387,
+          "text": "    if (db_path_.empty()) {"
+        },
+        {
+          "line": 388,
+          "text": "      if (!db_->OpenInMemory()) {"
+        },
+        {
+          "line": 389,
+          "text": "        return false;"
+        },
+        {
+          "line": 390,
+          "text": "      }"
+        },
+        {
+          "line": 391,
+          "text": "    } else {"
+        },
+        {
+          "line": 392,
+          "text": "      if (!base::CreateDirectory(db_path_.DirName())) {"
+        },
+        {
+          "line": 393,
+          "text": "        return false;"
+        },
+        {
+          "line": 394,
+          "text": "      }"
+        },
+        {
+          "line": 395,
+          "text": "      if (!db_->Open(db_path_)) {"
+        },
+        {
+          "line": 396,
+          "text": "        return false;"
+        },
+        {
+          "line": 397,
+          "text": "      }"
+        },
+        {
+          "line": 398,
+          "text": "    }"
+        },
+        {
+          "line": 399,
+          "text": ""
+        },
+        {
+          "line": 400,
+          "text": "    sql::MetaTable meta_table;"
+        },
+        {
+          "line": 401,
+          "text": "    static constexpr int kVersionNumber = 1;"
+        },
+        {
+          "line": 402,
+          "text": "    static constexpr int kCompatibleVersionNumber = 1;"
+        },
+        {
+          "line": 403,
+          "text": "    if (!meta_table.Init(db_.get(), kVersionNumber, kCompatibleVersionNumber)) {"
+        },
+        {
+          "line": 551,
+          "text": "              ? db_task_runner"
+        },
+        {
+          "line": 552,
+          "text": "              : base::ThreadPool::CreateSequencedTaskRunner("
+        },
+        {
+          "line": 553,
+          "text": "                    {base::MayBlock(), base::TaskPriority::BEST_EFFORT,"
+        },
+        {
+          "line": 554,
+          "text": "                     base::TaskShutdownBehavior::BLOCK_SHUTDOWN})),"
+        },
+        {
+          "line": 555,
+          "text": "      backend_(base::MakeRefCounted<Backend>("
+        },
+        {
+          "line": 556,
+          "text": "          db_task_runner_,"
+        },
+        {
+          "line": 557,
+          "text": "          is_in_memory ? base::FilePath()"
+        },
+        {
+          "line": 558,
+          "text": "                       : profile_path.Append(kDatabaseFilename))) {"
+        },
+        {
+          "line": 559,
+          "text": "  db_task_runner_->PostTask("
+        },
+        {
+          "line": 560,
+          "text": "      FROM_HERE,"
+        },
+        {
+          "line": 561,
+          "text": "      base::BindOnce(&Backend::LoadPoliciesOnDbSequence, backend_,"
+        },
+        {
+          "line": 562,
+          "text": "                     base::SequencedTaskRunner::GetCurrentDefault(),"
+        },
+        {
+          "line": 563,
+          "text": "                     base::BindOnce(&DeclarativePerformanceObserverStore::"
+        },
+        {
+          "line": 564,
+          "text": "                                        OnPoliciesLoadedOnUISequence,"
+        },
+        {
+          "line": 565,
+          "text": "                                    weak_factory_.GetWeakPtr(),"
+        },
+        {
+          "line": 566,
+          "text": "                                    std::move(on_loaded_callback))));"
+        },
+        {
+          "line": 567,
+          "text": "}"
+        },
+        {
+          "line": 568,
+          "text": ""
+        },
+        {
+          "line": 569,
+          "text": "DeclarativePerformanceObserverStore::~DeclarativePerformanceObserverStore() ="
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/content/browser/storage_partition_impl.cc",
+      "sha256": "4b6338ca50957ea1ff759ace79aa048178d8161b049a7b65c6bc6015eb39626e",
+      "bytes": 160755,
+      "matchedLines": [
+        {
+          "line": 1027,
+          "text": "    kInterestGroups = 13,      // Deprecated"
+        },
+        {
+          "line": 1028,
+          "text": "    kCdmStorage = 14,"
+        },
+        {
+          "line": 1029,
+          "text": "    kDeviceBoundSessions = 15,"
+        },
+        {
+          "line": 1030,
+          "text": "    kDeclarativePerformanceObserver = 16,"
+        },
+        {
+          "line": 1031,
+          "text": "    kMaxValue = kDeclarativePerformanceObserver,"
+        },
+        {
+          "line": 1032,
+          "text": "  };"
+        },
+        {
+          "line": 1033,
+          "text": "  // LINT.ThenChange(//tools/metrics/histograms/metadata/history/enums.xml:StoragePartitionRemoverTasks)"
+        },
+        {
+          "line": 1034,
+          "text": ""
+        },
+        {
+          "line": 1035,
+          "text": "  base::OnceClosure CreateTaskCompletionClosure(TracingDataType data_type);"
+        },
+        {
+          "line": 1036,
+          "text": ""
+        },
+        {
+          "line": 1037,
+          "text": "  void OnTaskComplete(TracingDataType data_type,"
+        },
+        {
+          "line": 1038,
+          "text": "                      int tracing_id);  // Callable on any thread."
+        },
+        {
+          "line": 1039,
+          "text": "  void RecordUnfinishedSubTasks();"
+        },
+        {
+          "line": 1611,
+          "text": ""
+        },
+        {
+          "line": 1612,
+          "text": ""
+        },
+        {
+          "line": 1613,
+          "text": "  if (base::FeatureList::IsEnabled("
+        },
+        {
+          "line": 1614,
+          "text": "          blink::features::kDeclarativePerformanceObserver)) {"
+        },
+        {
+          "line": 1615,
+          "text": "    declarative_performance_observer_store_ ="
+        },
+        {
+          "line": 1616,
+          "text": "        std::make_unique<DeclarativePerformanceObserverStore>(is_in_memory(),"
+        },
+        {
+          "line": 1617,
+          "text": "                                                              path);"
+        },
+        {
+          "line": 1618,
+          "text": "  }"
+        },
+        {
+          "line": 1619,
+          "text": "  base::UmaHistogramTimes("
+        },
+        {
+          "line": 1620,
+          "text": "      \"Storage.StoragePartition.InitializeDuration.CodeCacheAndInterestGroup\","
+        },
+        {
+          "line": 1621,
+          "text": "      step_timer.Elapsed());"
+        },
+        {
+          "line": 1622,
+          "text": "}"
+        },
+        {
+          "line": 1623,
+          "text": ""
+        },
+        {
+          "line": 1624,
+          "text": "void StoragePartitionImpl::ResetSessionStorageConnections() {"
+        },
+        {
+          "line": 3026,
+          "text": "  if (remove_mask_ & REMOVE_DATA_MASK_DECLARATIVE_PERFORMANCE_OBSERVER) {"
+        },
+        {
+          "line": 3027,
+          "text": "    if (declarative_performance_observer_store) {"
+        },
+        {
+          "line": 3028,
+          "text": "      auto completion_callback = CreateTaskCompletionClosure("
+        },
+        {
+          "line": 3029,
+          "text": "          TracingDataType::kDeclarativePerformanceObserver);"
+        },
+        {
+          "line": 3030,
+          "text": "      if (!storage_key_origin_empty) {"
+        },
+        {
+          "line": 3031,
+          "text": "        declarative_performance_observer_store->ClearDataForOrigin("
+        },
+        {
+          "line": 3032,
+          "text": "            storage_key.origin(), std::move(completion_callback));"
+        },
+        {
+          "line": 3033,
+          "text": "      } else if (generic_filter.is_null()) {"
+        },
+        {
+          "line": 3034,
+          "text": "        declarative_performance_observer_store->ClearAllData("
+        },
+        {
+          "line": 3035,
+          "text": "            std::move(completion_callback));"
+        },
+        {
+          "line": 3036,
+          "text": "      } else {"
+        },
+        {
+          "line": 3037,
+          "text": "        auto origin_matcher = base::BindRepeating("
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/third_party/blink/common/features.cc",
+      "sha256": "e5f1ea8954b4766e4486ba19e7bdab13645997e48926e83e95be6be30af79c55",
+      "bytes": 109784,
+      "matchedLines": [
+        {
+          "line": 491,
+          "text": "             base::FEATURE_DISABLED_BY_DEFAULT);"
+        },
+        {
+          "line": 492,
+          "text": ""
+        },
+        {
+          "line": 493,
+          "text": "BASE_FEATURE_PARAM(bool,"
+        },
+        {
+          "line": 494,
+          "text": "                   kDeclarativePerformanceObserverSupportCaptureEarlyFailures,"
+        },
+        {
+          "line": 495,
+          "text": "                   &kDeclarativePerformanceObserver,"
+        },
+        {
+          "line": 496,
+          "text": "                   true);"
+        },
+        {
+          "line": 497,
+          "text": ""
+        },
+        {
+          "line": 498,
+          "text": "BASE_FEATURE(kDataUrlWorkerOpaqueOrigin, base::FEATURE_ENABLED_BY_DEFAULT);"
+        },
+        {
+          "line": 499,
+          "text": ""
+        },
+        {
+          "line": 500,
+          "text": "BASE_FEATURE(kDecodeScriptsInBlink, base::FEATURE_DISABLED_BY_DEFAULT);"
+        },
+        {
+          "line": 501,
+          "text": ""
+        },
+        {
+          "line": 502,
+          "text": "// When enabled, HTMLTreeBuilder::Flush() will be throttled in kTextMode"
+        },
+        {
+          "line": 503,
+          "text": "// to reduce O(n^2) string copies."
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/services/network/public/cpp/features.cc",
+      "sha256": "3b78054b741e6e44b5f729475376d1a1b0ffa3e5b46d541fb810f92a138c3ebe",
+      "bytes": 28221,
+      "matchedLines": []
+    },
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/152.0.7977.167/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "sha256": "5392a91cb03f5d0a427d5e0a0a06c9c1ef4f00cc8499dbce28fd7eec3a5a6e02",
+      "bytes": 238195,
+      "matchedLines": [
+        {
+          "line": 2226,
+          "text": "      depends_on: [\"DocumentPatching\"],"
+        },
+        {
+          "line": 2227,
+          "text": "    },"
+        },
+        {
+          "line": 2228,
+          "text": "    {"
+        },
+        {
+          "line": 2229,
+          "text": "      name: \"DeclarativePerformanceObserver\","
+        },
+        {
+          "line": 2230,
+          "text": "      origin_trial_feature_name: \"DeclarativePerformanceObserver\","
+        },
+        {
+          "line": 2231,
+          "text": "      status: \"experimental\","
+        },
+        {
+          "line": 2232,
+          "text": "      // base_feature is meant as kill-switch. This runtime-enabled feature"
+        },
+        {
+          "line": 2233,
+          "text": "      // should follow the Origin Trial unless explicitly overriden by Finch or"
+        },
+        {
+          "line": 2234,
+          "text": "      // commandline flags."
+        },
+        {
+          "line": 2235,
+          "text": "      base_feature_status: \"enabled\","
+        },
+        {
+          "line": 2236,
+          "text": "      // Enables the Blink feature only when the base::Feature is overridden by"
+        },
+        {
+          "line": 2237,
+          "text": "      // field trial or command line."
+        },
+        {
+          "line": 2238,
+          "text": "      copied_from_base_feature_if: \"overridden\","
+        }
+      ]
+    }
+  ]
+}

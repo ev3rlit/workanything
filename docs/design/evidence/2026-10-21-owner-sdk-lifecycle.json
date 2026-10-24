@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-21T13:38:46.107304+00:00",
+  "status": "mixed-historical-failure-and-four-diagnostic-passes",
+  "package": {
+    "manifest": "apps/desktop/dist/2026-10-21T13-21-01-414Z-2744201a/desktop-build.json",
+    "manifestSha256": "906315cc0cd91eb08826d7e17e3a1ad574fa4b4d14f1bf0d5ade3a08f5816140",
+    "publicManifest": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/package/desktop-build.json",
+    "builtAt": "2026-10-21T13:21:13.879Z",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "localSignature": "adhoc",
+    "sources": {
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/main.cjs": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "target/release/wa-server": "5a0ec1f40c46683cdf1ceefb34ca613faebee00676160d67cb5085cf1c8ca8a8",
+      "target/release/wa": "f97c4ac7c3c8342799e129872ca314ab1555124551f3d0599f1fe8efa901966e"
+    },
+    "changedSourceEntriesFrom4a6d51f1": [
+      "target/release/wa"
+    ],
+    "changedWebEntriesFrom4a6d51f1": [
+      ".workanything-build.json"
+    ],
+    "onlyWebMetadataBuiltAtChanged": true,
+    "standaloneLinuxNativeHostBundled": false
+  },
+  "manifest": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/manifest.json",
+  "harness": {
+    "source": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/harness-source.mjs",
+    "sha256": "5c05d31b7f05b8f95af9304c216f1fbdff8b6fea54d673a8d92964e7aa93c2bf",
+    "installedPlaywrightVersion": "1.64.1",
+    "installedSdkCoreBundleSha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "changes": "Public observational app/window/webContents listeners, own child stdout/stderr/exit/stdio and SDK local state journals; failure snapshot saved before cleanup. Pre-existing SDK guard wrappers are retained. No additional product/SDK API replacement, app.exit, longer normal deadline or forced-success path.",
+    "normalDeadlineMs": 12000,
+    "existingCloseGuardMs": 12000,
+    "failureDiagnosticBudgetMs": 2500,
+    "failureBudgetMeaning": "After the original failure is recorded, diagnostics collect state only. A late close is never promoted to passing normalClose.",
+    "failedSnapshotBranchObserved": false
+  },
+  "originalUninstrumentedFailure": {
+    "id": "e96d3505",
+    "status": "failed",
+    "passedCases": 9,
+    "error": "Bounded timeout: close",
+    "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/e96d3505/owner.json",
+    "log": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/e96d3505/owner.log",
+    "harnessSha256": "3c49cfd5d04f7dc6bb4e149f25e8594d655fec9e74f0695ea315de6dc06359f6",
+    "pidAtDeadline": "not recorded by that earlier harness; timeout alone does not establish whether it was main PID, stdio or SDK completion that remained pending"
+  },
+  "diagnosticRuns": [
+    {
+      "id": "2bb82cdb",
+      "status": "passed",
+      "cases": 11,
+      "sourceRun": ".analysis/product-runs/2026-10-21T13-31-18-581Z-owner-2bb82cdb",
+      "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/2bb82cdb/owner.json",
+      "log": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/2bb82cdb/owner.log",
+      "harnessSha256": "5c05d31b7f05b8f95af9304c216f1fbdff8b6fea54d673a8d92964e7aa93c2bf",
+      "normalCloses": [
+        {
+          "publicSdkClose": true,
+          "milliseconds": 952.6087499999994,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        },
+        {
+          "publicSdkClose": true,
+          "milliseconds": 173.42079199999898,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        }
+      ],
+      "timings": [
+        {
+          "lifecycleId": 2,
+          "willQuitMs": 129,
+          "nodeExitMs": 130,
+          "quitEventMs": 130,
+          "actualChildExitMs": 916,
+          "stdioCloseMs": 916,
+          "nodeExitToActualPidExitMs": 786,
+          "stdioCloseAfterExitMs": 0,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        },
+        {
+          "lifecycleId": 3,
+          "willQuitMs": 111,
+          "nodeExitMs": 111,
+          "quitEventMs": 111,
+          "actualChildExitMs": 172,
+          "stdioCloseMs": 173,
+          "nodeExitToActualPidExitMs": 61,
+          "stdioCloseAfterExitMs": 1,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        }
+      ],
+      "cleanup": {
+        "bounded": true,
+        "trackedChildren": 36,
+        "remaining": [],
+        "profileProcessesTerminated": 0,
+        "privateFixtureRemoved": true
+      }
+    },
+    {
+      "id": "d32513ec",
+      "status": "passed",
+      "cases": 11,
+      "sourceRun": ".analysis/product-runs/2026-10-21T13-33-21-765Z-owner-d32513ec",
+      "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/d32513ec/owner.json",
+      "log": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/d32513ec/owner.log",
+      "harnessSha256": "5c05d31b7f05b8f95af9304c216f1fbdff8b6fea54d673a8d92964e7aa93c2bf",
+      "normalCloses": [
+        {
+          "publicSdkClose": true,
+          "milliseconds": 245.0600000000004,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        },
+        {
+          "publicSdkClose": true,
+          "milliseconds": 183.13004200000069,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        }
+      ],
+      "timings": [
+        {
+          "lifecycleId": 2,
+          "willQuitMs": 129,
+          "nodeExitMs": 129,
+          "quitEventMs": 129,
+          "actualChildExitMs": 243,
+          "stdioCloseMs": 244,
+          "nodeExitToActualPidExitMs": 114,
+          "stdioCloseAfterExitMs": 1,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        },
+        {
+          "lifecycleId": 3,
+          "willQuitMs": 114,
+          "nodeExitMs": 114,
+          "quitEventMs": 114,
+          "actualChildExitMs": 177,
+          "stdioCloseMs": 177,
+          "nodeExitToActualPidExitMs": 63,
+          "stdioCloseAfterExitMs": 0,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        }
+      ],
+      "cleanup": {
+        "bounded": true,
+        "trackedChildren": 36,
+        "remaining": [],
+        "profileProcessesTerminated": 0,
+        "privateFixtureRemoved": true
+      }
+    },
+    {
+      "id": "e8c3f452",
+      "status": "passed",
+      "cases": 11,
+      "sourceRun": ".analysis/product-runs/2026-10-21T13-33-55-089Z-owner-e8c3f452",
+      "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/e8c3f452/owner.json",
+      "log": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/e8c3f452/owner.log",
+      "harnessSha256": "5c05d31b7f05b8f95af9304c216f1fbdff8b6fea54d673a8d92964e7aa93c2bf",
+      "normalCloses": [
+        {
+          "publicSdkClose": true,
+          "milliseconds": 350.29491700000017,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        },
+        {
+          "publicSdkClose": true,
+          "milliseconds": 183.2611250000009,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        }
+      ],
+      "timings": [
+        {
+          "lifecycleId": 2,
+          "willQuitMs": 118,
+          "nodeExitMs": 118,
+          "quitEventMs": 118,
+          "actualChildExitMs": 349,
+          "stdioCloseMs": 349,
+          "nodeExitToActualPidExitMs": 231,
+          "stdioCloseAfterExitMs": 0,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        },
+        {
+          "lifecycleId": 3,
+          "willQuitMs": 111,
+          "nodeExitMs": 111,
+          "quitEventMs": 111,
+          "actualChildExitMs": 181,
+          "stdioCloseMs": 182,
+          "nodeExitToActualPidExitMs": 70,
+          "stdioCloseAfterExitMs": 1,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        }
+      ],
+      "cleanup": {
+        "bounded": true,
+        "trackedChildren": 36,
+        "remaining": [],
+        "profileProcessesTerminated": 0,
+        "privateFixtureRemoved": true
+      }
+    },
+    {
+      "id": "6b4a9b94",
+      "status": "passed",
+      "cases": 11,
+      "sourceRun": ".analysis/product-runs/2026-10-21T13-34-29-955Z-owner-6b4a9b94",
+      "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/6b4a9b94/owner.json",
+      "log": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/6b4a9b94/owner.log",
+      "harnessSha256": "5c05d31b7f05b8f95af9304c216f1fbdff8b6fea54d673a8d92964e7aa93c2bf",
+      "normalCloses": [
+        {
+          "publicSdkClose": true,
+          "milliseconds": 619.9536250000001,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        },
+        {
+          "publicSdkClose": true,
+          "milliseconds": 908.3715410000004,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        }
+      ],
+      "timings": [
+        {
+          "lifecycleId": 2,
+          "willQuitMs": 113,
+          "nodeExitMs": 113,
+          "quitEventMs": 113,
+          "actualChildExitMs": 619,
+          "stdioCloseMs": 619,
+          "nodeExitToActualPidExitMs": 506,
+          "stdioCloseAfterExitMs": 0,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        },
+        {
+          "lifecycleId": 3,
+          "willQuitMs": 111,
+          "nodeExitMs": 111,
+          "quitEventMs": 112,
+          "actualChildExitMs": 908,
+          "stdioCloseMs": 908,
+          "nodeExitToActualPidExitMs": 797,
+          "stdioCloseAfterExitMs": 0,
+          "renderProcessGoneEvents": 0,
+          "rendererConnectivity": "unknown: Electron context.browser() is null; contextClosed and window count are local observations"
+        }
+      ],
+      "cleanup": {
+        "bounded": true,
+        "trackedChildren": 36,
+        "remaining": [],
+        "profileProcessesTerminated": 0,
+        "privateFixtureRemoved": true
+      }
+    }
+  ],
+  "diagnosticAttemptCount": 4,
+  "normalCloseObservationCount": 8,
+  "normalTraceSummary": {
+    "nodeExitToActualPidExitMsRange": [
+      61,
+      797
+    ],
+    "stdioCloseAfterExitMsRange": [
+      0,
+      1
+    ],
+    "renderProcessGoneEvents": 0,
+    "interpretation": "These are successful-path teardown timings. They do not explain the earlier12s timeout; no failure trace reproduced it."
+  },
+  "causalConclusion": "Not reproduced or established. Public SDK close did not eliminate the observed intermittent timeout. Four instrumented full owner runs on the same bundle each passed11 cases without product changes; authorized repeats then stopped.",
+  "packageBuildLog": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/package/package.log",
+  "releaseBuildLog": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/package/release.log",
+  "limits": [
+    "The four passes are four repetitions of the same11 owner cases, not44 distinct product scenarios. The earlier failed run remains failed.",
+    "Main will-quit/Node exit/quit events are not identical to actual child PID exit or stdio close; all are recorded separately. inspectorActive indicates the inspector server URL, not an active SDK WebSocket.",
+    "Electron context.browser() is null, so no renderer transport connectivity claim is made from that field. No render-process-gone was observed in the eight normal quits.",
+    "The first app SIGKILL is the original parent-death recovery case; the final app SIGKILL is the original fixture teardown. The historical event name failure-cleanup-signal-request also labels that final teardown in passing runs. Neither is one of the two asserted normal close successes per run.",
+    "The failure-snapshot collector branch was not exercised by these four passes; its readiness is source-verified, not a runtime failure-capture pass.",
+    "The frozen macOS bundle does not contain the standalone Linux native-window host and does not validate Windows/native/long soak. Later native UI image-resource work is not included in this package.",
+    "No product shutdown code or other app/user profile/permissions were changed. No claim of notarization or publication."
+  ]
+}

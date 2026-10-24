@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "stage": "raster fill capture",
+  "results": [
+    {
+      "todo": "OBJ-30",
+      "checks": [
+        "입력 개수3→5 재생성",
+        "파생 결과가 정규 object 수 증가 안함",
+        "throw 위치 오류·원문 보존",
+        "무한루프 제한→빠른 원문 변경 취소/복구",
+        "다시 계산",
+        "일반 frame+5child 고정·원문archive·한번undo"
+      ],
+      "screenshots": [
+        "design-script-error.png",
+        "design-script-frozen.png"
+      ]
+    },
+    {
+      "todo": "OBJ-31",
+      "checks": [
+        "production Worker 실제 GPU frame",
+        "u_time animated frame 변경",
+        "금지 loop 오류·원문보존",
+        "소스 수정+GPU 다시 시작 복구",
+        "uniform 이름/값 편집·원문참조"
+      ],
+      "screenshots": [
+        "design-shader-policy-error.png",
+        "design-shader-uniform-recovered.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V06",
+      "checks": [
+        "Shader fill 실제 readiness 확인",
+        "현재 프레임 첨부 저장",
+        "원본과 일치 상태"
+      ],
+      "screenshots": [
+        "design-shader-static-capture.png"
+      ]
+    }
+  ],
+  "metrics": {
+    "renders": 10,
+    "errors": 0,
+    "workerRestarts": 1,
+    "workerStarts": 2,
+    "lastStartupMs": 3.5,
+    "maxStartupMs": 6.200000002980232,
+    "totalStartupMs": 9.700000002980232,
+    "lastRenderMs": 0.8999999985098839,
+    "maxRenderMs": 45.899999998509884,
+    "totalRenderMs": 165.60000000149012,
+    "bootstrapTimeouts": 0,
+    "renderTimeouts": 0,
+    "totalMs": 175.10000000149012,
+    "maxMs": 52,
+    "queuePeak": 3,
+    "embeddedFontBytes": 0,
+    "captures": 0,
+    "captureTotalMs": 0,
+    "captureMaxMs": 0,
+    "encodeTotalMs": 4.700000002980232,
+    "encodeMaxMs": 1.1000000014901161,
+    "encodedBytes": 135094
+  },
+  "limits": [
+    "동적 GPU preview 성공과 원본입력 보존; Worker 기동/계산시간별 지표는 현재실행 한정",
+    "정적 캡처는 shader fill 대상; shader source 자체 정적capture UI 별도없음"
+  ]
+}

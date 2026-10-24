@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "One diagnostic600second comparison with GUI fetch clone/arrayBuffer/SHA disabled. Product5bd unchanged. Not a product memory/traffic improvement claim or another one-hour pass.",
+  "actualSeconds": 600.200424107,
+  "oneHourVerified": false,
+  "sourceImage": "sha256:5bd8af69a7e861af7c3e3e01011fec74a032bc0fd0b9313ba2de9afd81a31dab",
+  "sourceProof": {
+    "path": "docs/design/evidence/2026-10-21-linux-native-product-canonical.json",
+    "sha256": "bac4e96b8f8b0ad9b2e6d722bb70f93e6b50c33405b40258d658d76aa3e5cf22"
+  },
+  "harnessHashes": {
+    "scripts/native-window/soak.mjs": "c81d8083134fb6e330313c3f7c28afbaac20aaad9385ebdfd693832f6c94d080",
+    "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+    "scripts/native-window/soak-run.mjs": "44bc0614b5017800238b638d6334ad6d0edd1a0977d13a802ee7a68801042422",
+    "scripts/native-window/memory-diagnostic.mjs": "f2fe089db09e6738092d52eb9c92448fab5c92b5fb64584bc74cc7e1e00fe625",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "disabledObserver": "GUI fetch response clone/arrayBuffer/crypto SHA only",
+  "guiBodyBytesAndHashesCollected": false,
+  "guiBodyMetrics": null,
+  "cliFrameFileHashesStillCollected": true,
+  "inapplicableAssertions": [
+    {
+      "scope": "memory-diagnostic600s only",
+      "names": [
+        "many GUI JPEG bodies",
+        "changing GUI JPEG bytes/hash"
+      ],
+      "reason": "GUI response bodies are deliberately not read; bytes/hash/frame-body counts are null. Livecanvas decoded-frame/clock/freshness checks remain required."
+    }
+  ],
+  "retainedChecks": [
+    "same livecanvas decode count, clock/command pixels, freshness",
+    "one actual CLI/XTest input per60s with original15s actual-value limit",
+    "unchanged event schedule (zero events fall inside either600second trial)",
+    "CLI frame private-file checks",
+    "PNG publication and host restart/fallback/old404"
+  ],
+  "bodyOnF171": {
+    "snapshotSeconds": [
+      182.030800915,
+      600.229473731
+    ],
+    "cgroupCurrent": [
+      1382207488,
+      1498402816
+    ],
+    "cgroupStatDeltaBytes": {
+      "anon": 116817920,
+      "file": -3153920,
+      "shmem": -3153920,
+      "kernel": 1859584
+    },
+    "roleDeltaBytes": {
+      "unknown": {
+        "RssBytes": 188416,
+        "Pss_AnonBytes": 188416,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -2048
+      },
+      "source-fixture:main": {
+        "RssBytes": 57344,
+        "Pss_AnonBytes": 57344,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -28672
+      },
+      "source-fixture:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      },
+      "source-fixture:gpu-process": {
+        "RssBytes": -1249280,
+        "Pss_AnonBytes": -86016,
+        "Pss_ShmemBytes": -581632,
+        "Pss_FileBytes": -4096
+      },
+      "source-fixture:utility": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "source-fixture:renderer": {
+        "RssBytes": 3170304,
+        "Pss_AnonBytes": 4354048,
+        "Pss_ShmemBytes": -729088,
+        "Pss_FileBytes": -370688
+      },
+      "native-host:main": {
+        "RssBytes": 1654784,
+        "Pss_AnonBytes": 1306624,
+        "Pss_ShmemBytes": 2048,
+        "Pss_FileBytes": 161792
+      },
+      "native-host:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 1024
+      },
+      "native-host:gpu-process": {
+        "RssBytes": 4096,
+        "Pss_AnonBytes": 4096,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -2048
+      },
+      "native-host:utility": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "rust-server:main": {
+        "RssBytes": 106496,
+        "Pss_AnonBytes": 106496,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      },
+      "product-electron:main": {
+        "RssBytes": -77824,
+        "Pss_AnonBytes": 1171456,
+        "Pss_ShmemBytes": -1374208,
+        "Pss_FileBytes": 145408
+      },
+      "product-electron:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      },
+      "product-electron:gpu-process": {
+        "RssBytes": -3350528,
+        "Pss_AnonBytes": 24576,
+        "Pss_ShmemBytes": -1687552,
+        "Pss_FileBytes": -4096
+      },
+      "product-electron:utility": {
+        "RssBytes": 368640,
+        "Pss_AnonBytes": 249856,
+        "Pss_ShmemBytes": 26624,
+        "Pss_FileBytes": 15360
+      },
+      "product-electron:renderer": {
+        "RssBytes": 26624000,
+        "Pss_AnonBytes": 29130752,
+        "Pss_ShmemBytes": -1105920,
+        "Pss_FileBytes": -543744
+      },
+      "native-host:renderer": {
+        "RssBytes": 4325376,
+        "Pss_AnonBytes": -1912832,
+        "Pss_ShmemBytes": 2775040,
+        "Pss_FileBytes": 971776
+      },
+      "peer-browser:main": {
+        "RssBytes": 409600,
+        "Pss_AnonBytes": 278528,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 32768
+      },
+      "peer-browser:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      },
+      "peer-browser:gpu-process": {
+        "RssBytes": 32768,
+        "Pss_AnonBytes": -16384,
+        "Pss_ShmemBytes": 24576,
+        "Pss_FileBytes": -32768
+      },
+      "peer-browser:utility": {
+        "RssBytes": 520192,
+        "Pss_AnonBytes": 335872,
+        "Pss_ShmemBytes": 26624,
+        "Pss_FileBytes": 31744
+      },
+      "peer-browser:renderer": {
+        "RssBytes": 30322688,
+        "Pss_AnonBytes": 30167040,
+        "Pss_ShmemBytes": -14336,
+        "Pss_FileBytes": 24576
+      },
+      "harness:main": {
+        "RssBytes": 49135616,
+        "Pss_AnonBytes": 49135616,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      }
+    },
+    "unknownPids": [
+      [
+        1,
+        7,
+        10,
+        11,
+        14,
+        24,
+        32,
+        40,
+        49,
+        50,
+        53,
+        58,
+        65
+      ],
+      [
+        1,
+        7,
+        10,
+        11,
+        14,
+        24,
+        32,
+        40,
+        49,
+        50,
+        53,
+        58,
+        65
+      ]
+    ],
+    "samePidSet": true,
+    "decodedTotals": {
+      "owner": 1156,
+      "peer": 1120
+    },
+    "trafficDuring": {
+      "owner": {
+        "frames": 1119,
+        "bytes": 16924319,
+        "jpegChanges": 607
+      },
+      "peer": {
+        "frames": 1119,
+        "bytes": 16922791,
+        "jpegChanges": 606
+      }
+    }
+  },
+  "bodyOffD9": {
+    "snapshotSeconds": [
+      182.249687207,
+      600.268682315
+    ],
+    "cgroupCurrent": [
+      1313189888,
+      1453961216
+    ],
+    "cgroupStatDeltaBytes": {
+      "anon": 77570048,
+      "file": 58261504,
+      "shmem": 58253312,
+      "kernel": 2064384
+    },
+    "roleDeltaBytes": {
+      "unknown": {
+        "RssBytes": 315392,
+        "Pss_AnonBytes": 315392,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "source-fixture:main": {
+        "RssBytes": -1794048,
+        "Pss_AnonBytes": -2244608,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 24576
+      },
+      "source-fixture:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      },
+      "source-fixture:gpu-process": {
+        "RssBytes": -1097728,
+        "Pss_AnonBytes": -28672,
+        "Pss_ShmemBytes": -534528,
+        "Pss_FileBytes": -2048
+      },
+      "source-fixture:utility": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "source-fixture:renderer": {
+        "RssBytes": 3862528,
+        "Pss_AnonBytes": 4849664,
+        "Pss_ShmemBytes": -514048,
+        "Pss_FileBytes": -423936
+      },
+      "native-host:main": {
+        "RssBytes": 4530176,
+        "Pss_AnonBytes": 4149248,
+        "Pss_ShmemBytes": 30720,
+        "Pss_FileBytes": 113664
+      },
+      "native-host:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 1024
+      },
+      "native-host:gpu-process": {
+        "RssBytes": 4096,
+        "Pss_AnonBytes": 4096,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 7168
+      },
+      "native-host:utility": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "rust-server:main": {
+        "RssBytes": 208896,
+        "Pss_AnonBytes": 208896,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "product-electron:main": {
+        "RssBytes": 2535424,
+        "Pss_AnonBytes": 3784704,
+        "Pss_ShmemBytes": -1376256,
+        "Pss_FileBytes": 185344
+      },
+      "product-electron:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "product-electron:gpu-process": {
+        "RssBytes": -1294336,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": -647168,
+        "Pss_FileBytes": -1024
+      },
+      "product-electron:utility": {
+        "RssBytes": 339968,
+        "Pss_AnonBytes": 225280,
+        "Pss_ShmemBytes": 24576,
+        "Pss_FileBytes": 15360
+      },
+      "product-electron:renderer": {
+        "RssBytes": 10985472,
+        "Pss_AnonBytes": 11866112,
+        "Pss_ShmemBytes": -716800,
+        "Pss_FileBytes": -333824
+      },
+      "native-host:renderer": {
+        "RssBytes": 61046784,
+        "Pss_AnonBytes": -2187264,
+        "Pss_ShmemBytes": 59564032,
+        "Pss_FileBytes": 1014784
+      },
+      "peer-browser:main": {
+        "RssBytes": -1970176,
+        "Pss_AnonBytes": -2101248,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 19456
+      },
+      "peer-browser:zygote": {
+        "RssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      },
+      "peer-browser:gpu-process": {
+        "RssBytes": -1138688,
+        "Pss_AnonBytes": 24576,
+        "Pss_ShmemBytes": -614400,
+        "Pss_FileBytes": -12288
+      },
+      "peer-browser:utility": {
+        "RssBytes": 335872,
+        "Pss_AnonBytes": 151552,
+        "Pss_ShmemBytes": 26624,
+        "Pss_FileBytes": 32768
+      },
+      "peer-browser:renderer": {
+        "RssBytes": 12087296,
+        "Pss_AnonBytes": 11964416,
+        "Pss_ShmemBytes": 591872,
+        "Pss_FileBytes": 12288
+      },
+      "harness:main": {
+        "RssBytes": 46313472,
+        "Pss_AnonBytes": 46252032,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 60416
+      }
+    },
+    "unknownPids": [
+      [
+        1,
+        7,
+        10,
+        11,
+        14,
+        24,
+        32,
+        41,
+        49,
+        50,
+        54,
+        57,
+        62
+      ],
+      [
+        1,
+        7,
+        10,
+        11,
+        14,
+        24,
+        32,
+        41,
+        49,
+        50,
+        54,
+        57,
+        62
+      ]
+    ],
+    "samePidSet": true,
+    "decodedTotals": {
+      "owner": 1035,
+      "peer": 1004
+    },
+    "trafficDuring": {
+      "owner": {
+        "frames": null,
+        "bytes": null,
+        "jpegChanges": null,
+        "successfulHttpResponses": 1001
+      },
+      "peer": {
+        "frames": null,
+        "bytes": null,
+        "jpegChanges": null,
+        "successfulHttpResponses": 1002
+      }
+    }
+  },
+  "heapNumericObservation": {
+    "snapshots": [
+      {
+        "at": "2026-10-21T16:58:44.053Z",
+        "sequence": "smaps first, then harness memoryUsage and owner/peer isolate getHeapUsage; no GC",
+        "node": {
+          "heapUsed": 67907096,
+          "heapTotal": 71856128,
+          "external": 5150084,
+          "arrayBuffers": 1468412
+        },
+        "ui": {
+          "owner": {
+            "at": "2026-10-21T16:58:44.071Z",
+            "value": {
+              "usedSize": 9464828,
+              "totalSize": 11255808,
+              "embedderHeapUsedSize": 3603576,
+              "backingStorageSize": 1756467
+            },
+            "unsupportedFields": [],
+            "scope": "target isolate totals; not a component or observer heap"
+          },
+          "peer": {
+            "at": "2026-10-21T16:58:44.092Z",
+            "value": {
+              "usedSize": 8416220,
+              "totalSize": 10469376,
+              "embedderHeapUsedSize": 8749080,
+              "backingStorageSize": 1637011
+            },
+            "unsupportedFields": [],
+            "scope": "target isolate totals; not a component or observer heap"
+          }
+        }
+      },
+      {
+        "at": "2026-10-21T17:05:41.847Z",
+        "sequence": "smaps first, then harness memoryUsage and owner/peer isolate getHeapUsage; no GC",
+        "node": {
+          "heapUsed": 112088624,
+          "heapTotal": 116609024,
+          "external": 5499511,
+          "arrayBuffers": 1819175
+        },
+        "ui": {
+          "owner": {
+            "at": "2026-10-21T17:05:41.856Z",
+            "value": {
+              "usedSize": 9088064,
+              "totalSize": 10993664,
+              "embedderHeapUsedSize": 8115480,
+              "backingStorageSize": 1766253
+            },
+            "unsupportedFields": [],
+            "scope": "target isolate totals; not a component or observer heap"
+          },
+          "peer": {
+            "at": "2026-10-21T17:05:41.865Z",
+            "value": {
+              "usedSize": 8296468,
+              "totalSize": 10207232,
+              "embedderHeapUsedSize": 5994888,
+              "backingStorageSize": 1625382
+            },
+            "unsupportedFields": [],
+            "scope": "target isolate totals; not a component or observer heap"
+          }
+        }
+      }
+    ],
+    "nodeDeltaBytes": {
+      "heapUsed": 44181528,
+      "heapTotal": 44752896,
+      "external": 349427,
+      "arrayBuffers": 350763
+    },
+    "uiDeltaBytes": {
+      "owner": {
+        "usedSize": -376764,
+        "totalSize": -262144,
+        "embedderHeapUsedSize": 4511904,
+        "backingStorageSize": 9786
+      },
+      "peer": {
+        "usedSize": -119752,
+        "totalSize": -262144,
+        "embedderHeapUsedSize": -2754192,
+        "backingStorageSize": -11629
+      }
+    },
+    "baselineHeapCollected": false,
+    "forcedGcRequested": false
+  },
+  "officialLocalSchemaChecks": {
+    "node_modules/playwright-core/types/protocol.d.ts": {
+      "sha256": "ccd722dea5eca655cf111348ec27a38a376d467407c4cc763d31514550d04d5d",
+      "line": 22665,
+      "fields": [
+        "usedSize",
+        "totalSize",
+        "embedderHeapUsedSize",
+        "backingStorageSize"
+      ]
+    },
+    "node_modules/@types/node/process.d.ts": {
+      "sha256": "361939136b496a38b3e6b7be750bbb6998ef289bb8dd304c673138542ca16137",
+      "line": 162,
+      "fields": [
+        "heapUsed",
+        "heapTotal",
+        "external",
+        "arrayBuffers"
+      ]
+    }
+  },
+  "readErrors": [
+    {
+      "missingRoles": [],
+      "metadataReadErrors": [],
+      "processReadErrors": []
+    },
+    {
+      "missingRoles": [],
+      "metadataReadErrors": [],
+      "processReadErrors": []
+    }
+  ],
+  "finalSnapshot": {
+    "snapshotBytes": 23489,
+    "sha256": "4ff2dd14a79bac5acbe6fe37edfe5a6119b66f22d6357d53c46ca420cadd53d1",
+    "width": 720,
+    "height": 480,
+    "bothGuiFallbackDecoded": true,
+    "restartRegistrations": 0,
+    "restartSessions": 0,
+    "oldSession404": true
+  },
+  "sourceFacts": "2026-10-21-native-observer-source.json",
+  "baselineSummary": "2026-10-21-native-memory.json",
+  "raw": "native-memory-without-body-2026-10-21/native-soak.json",
+  "manifest": "native-memory-without-body-2026-10-21/manifest.json",
+  "limits": [
+    "Single trial each, different receive/decode counts, non-atomic proc/cgroup/heap snapshots. The body-off trial also adds two numeric heap observations absent in f171.",
+    "The body-off3minute capture SHM was not yet at its later pool level; do not compare total cgroup growth as an observer effect.",
+    "Node heapUsed grows without GUI body clone observation, but reachability/retainer attribution and product leak are not established.",
+    "UI isolate heap numbers are not process PSS or component ownership. Node arrayBuffers is included in external; do not add them.",
+    "No forced GC, product edit, resource-limit change or further experiment. Uncollected GUI JPEG bytes/hash are null, not zero."
+  ]
+}

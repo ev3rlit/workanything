@@ -1,0 +1,153 @@
+{
+  "config": {
+    "argv": [
+      "/Users/danghamo/.nvm/versions/node/v22.16.0/bin/node",
+      "/Users/danghamo/Documents/gituhb/workanything/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "apps/web/playwright.config.ts",
+      "restore-summary.e2e.ts"
+    ],
+    "configFile": "/Users/danghamo/Documents/gituhb/workanything/apps/web/playwright.config.ts",
+    "rootDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-10-21T02-33-07-923Z-80683-1ea89667/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.e2e.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-10-21T02-33-07-923Z-80683-1ea89667/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "snapshotDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.e2e.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4991",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-10-21T02-33-07-923Z-80683-1ea89667/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "restore-summary.e2e.ts",
+      "file": "restore-summary.e2e.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "복원 요약은 제목과 타인 의견의 현재값·복원값을 보여주고 명시적 확인 후 적용한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1942,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-21T02:33:08.488Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3ec43d8063018981d577-aa452d6d6ccd97fadaed",
+          "file": "restore-summary.e2e.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-21T02:33:07.928Z",
+    "duration": 2858.9750000000004,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "error": {
+    "code": "artifact_integrity_mismatch",
+    "category": "integrity_mismatch",
+    "message": "Declared ASAR integrity for unpacked entry node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude contradicts its companion file; packaging tools commonly sign or strip unpacked native binaries after writing the archive. If expected, rerun analyze_javascript_application with integrity_policy=record-and-continue (CLI: --integrity-policy record-and-continue) to retain observed bytes as untrusted; otherwise get a fresh copy.",
+    "retryable": false,
+    "remediation": {
+      "action": "Declared ASAR integrity for unpacked entry node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude contradicts its companion file; packaging tools commonly sign or strip unpacked native binaries after writing the archive. If expected, rerun analyze_javascript_application with integrity_policy=record-and-continue (CLI: --integrity-policy record-and-continue) to retain observed bytes as untrusted; otherwise get a fresh copy."
+    },
+    "details": {
+      "logical_path": "node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude",
+      "declared_sha256": "4e21122a227857da1178aca3299700c1fd7f2b77c93f12e73c2c76db796a105e",
+      "calculated_sha256": "e135534fd65d10b80b42b0edea599d929306fddef4c0c28fba53d40ed26da30d",
+      "unpacked": true
+    }
+  }
+}

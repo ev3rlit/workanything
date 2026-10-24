@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "diagnosticOnly": false,
+  "source": ".analysis/product-runs/2026-10-21T14-47-01-278Z-desktop-gpu-quit-4f0f4af4/desktop-gpu-quit.json",
+  "rawManifest": "docs/design/evidence/desktop-quit-policy-2026-10-21/manifest.json",
+  "package": {
+    "builtAt": "2026-10-21T14:44:02.055Z",
+    "manifest": "apps/desktop/dist/2026-10-21T14-43-55-324Z-9fa40686/desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "32ef027e6156308e424cf7544c55379d01c59331aa7bbca81592ec98bcb3cfe1",
+    "manifestSha256": "3fbffcbcf9b4080d5ffbaf175f697717b4444556bccb2d3760d074d4318acd2c"
+  },
+  "runtimePolicy": {
+    "declarativePerformanceObserver": "disabled-on-macos"
+  },
+  "actualPackagedMainSha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+  "packagedMainMatchesManifest": true,
+  "insertedMainTracePresent": false,
+  "diagnosticCliComparisonPresent": false,
+  "profilePolicyObservation": {
+    "database": "declarative_performance_observer.db",
+    "expectAbsent": true,
+    "expectationSource": "Explicit package runtimePolicy.declarativePerformanceObserver=disabled-on-macos",
+    "scope": "Own disposable profile names/stat only, no DB open. Normal OS ps argv cannot verify Electron app.commandLine.appendSwitch; only the explicit diagnostic CLI comparison checks its supplied argv."
+  },
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "344e713a14af6e351cdad6c53f05566e61f95b4e0cfc8d24118bd558974ba6e1",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "changedSources": [],
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "appPid": 62429,
+      "serverPid": 62463,
+      "exitMs": 587.4472080000014,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:47:17.469Z",
+        "files": [],
+        "durationMs": 7.975458000000799,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:47:18.063Z",
+        "files": [],
+        "durationMs": 6.497583000000304,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "documentSurvivedDetach": {
+        "nativeClientId": "5dc72fc5-57a6-4a6e-a8f0-2aede1a0e985",
+        "appliedRevision": "2a4b6623-6019-4358-b6cd-8fd3f6669f37",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "gpuErrors": 0,
+      "gpuTimeAdvanced": true,
+      "angularKinds": [
+        "gpu-angular",
+        "gpu-angular-zero",
+        "gpu-angular-turn",
+        "gpu-angular-negative"
+      ],
+      "mainTraceEvents": 0,
+      "diagnosticArgvCheckPresent": false
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "appPid": 62526,
+      "serverPid": 62530,
+      "exitMs": 207.46220800000083,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:47:22.781Z",
+        "files": [],
+        "durationMs": 8.328041999997367,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:47:22.995Z",
+        "files": [],
+        "durationMs": 6.196583000000828,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "documentSurvivedDetach": {
+        "nativeClientId": "fc12e978-4241-4371-a84b-9c79fb3b4b29",
+        "appliedRevision": "93becbf4-65cc-4d15-828e-37f3db1d6375",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "gpuErrors": 0,
+      "gpuTimeAdvanced": true,
+      "angularKinds": [
+        "gpu-angular",
+        "gpu-angular-zero",
+        "gpu-angular-turn",
+        "gpu-angular-negative"
+      ],
+      "mainTraceEvents": 0,
+      "diagnosticArgvCheckPresent": false
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "appPid": 62589,
+      "serverPid": 62594,
+      "exitMs": 222.11445799999638,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true,
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:47:27.326Z",
+        "files": [],
+        "durationMs": 6.888792000001558,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:47:27.562Z",
+        "files": [],
+        "durationMs": 13.828457999999955,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "documentSurvivedDetach": {
+        "nativeClientId": "fa0d7386-373b-486b-96a3-1bb978e00820",
+        "appliedRevision": "2be07701-fe30-4371-bc7e-7bfdfb6efad4",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "gpuErrors": 0,
+      "gpuTimeAdvanced": true,
+      "angularKinds": [
+        "gpu-angular",
+        "gpu-angular-zero",
+        "gpu-angular-turn",
+        "gpu-angular-negative"
+      ],
+      "mainTraceEvents": 0,
+      "diagnosticArgvCheckPresent": false
+    }
+  ],
+  "scope": [
+    "The actual fresh normal macOS package includes the separately implemented quit reentry coalescing and the macOS-only DPO reporting-backend opt-out. This is not the earlier original-phase diagnostic package.",
+    "Three real GPU fill/effect/time/mesh/default0/±360 Angular raster and shared-document peer-apply checks, renderer CDP disconnect, exact-PID AppKit termination with original12s bound.",
+    "All six own-profile read-only inspections observed no DPO DB/journal/wal/shm files under the explicit package policy. No DB was opened by the observer.",
+    "General JavaScript PerformanceObserver was not directly invoked in this GPU fixture; a separate first-window owner11 regression is pending.",
+    "This short GPU-native quit probe does not validate arbitrary OS windows or the separate one-hour native-window input/stream path. The separate one-hour attempt had an input failure and is not a pass.",
+    "No proof of all future intermittent shutdowns or the underlying OS __open stall reason. Previous failures remain preserved."
+  ],
+  "ownerFollowup": {
+    "evidence": "2026-10-21-owner-quit-policy.json",
+    "status": "passed",
+    "cases": 11,
+    "publicPerformanceObserverMarkDelivered": true,
+    "disconnectAndOwnMarkClear": true,
+    "normalCloseChecksMs": [
+      2436.9648339999994,
+      2043.1641249999993
+    ],
+    "source": ".analysis/product-runs/2026-10-21T14-50-43-275Z-owner-c36dd8d6/owner.json"
+  }
+}

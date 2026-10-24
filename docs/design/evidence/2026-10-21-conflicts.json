@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T05:03:52.024Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "b4a9c7fdf6975f361584ad1534550188199f12783c506044bec0a28818e4a7fa",
+    "apps/web/src/content.tsx": "21c31d9aa6df043aff434466fbd8311ed84aead92e1a9398ad996dc232129382",
+    "crates/wa-core/src/lib.rs": "fd74327dcfee1c3ceb9d22d7fe36201339605acac5b72981d5cc02f0b47b3a3e",
+    "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+    "apps/web/tests/collaboration-conflicts.e2e.ts": "507b4f14c3217f601956ffb0ad11738801a7c505a187c005854b4cc7846cdb08"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "63d1000731d634880d99b5c3abbb44c56c0e9b08a7cd25c9eeece81cb92e1152",
+    "webBuildSha256": "9e5c706273a28ddee32deaae78c5f0e7948ad2ff782745382d4a27a6294796e7",
+    "webBuiltAt": "2026-10-21T05:03:14.209Z"
+  },
+  "filter": null,
+  "cases": {
+    "startTime": "2026-10-21T05:03:54.292Z",
+    "duration": 56644.184,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T05:04:50.972Z",
+  "changedSources": [],
+  "command": "task verify:conflicts",
+  "original": ".analysis/product-runs/2026-10-21T05-03-52-023Z-conflicts-c7de5f07",
+  "verified": [
+    "Actual Rust server and frozen production web; independent authenticated browser stores",
+    "Same-field deterministic merge, unrelated width/height edits, competing parent moves and layer reorder",
+    "Subtree deletion wins; deleted local offline text is retained in private IndexedDB, survives reload, exports and imports as a new object",
+    "Parent-only common command detaches children visually without resurrecting the parent",
+    "Concurrent cycle rejected; UI stays usable, local JSON preserved, correction and forced reauthentication/state-vector resync succeed",
+    "Markdown/code/Mermaid same-position and separate-position offline input with Korean and surrogate pairs; personal undo preserves peer input",
+    "Real Chromium CDP composition with remote text preserves final text and caret; object selection, editing badge, text range selection and cursor are visible",
+    "Stale presence expires after suppressed client presence messages; reconnect removes stale peer sessions"
+  ],
+  "limits": [
+    "CDP composition is not a physical OS Korean IME candidate-window test; that TODO remains open",
+    "Conflicting writes to one property use Yjs conflict order, not wall-clock last-writer or automatic semantic merge",
+    "Deletion wins over concurrent subtree edits; own undo restores deletion-time content, while the edited peer uses its explicit recovery copy",
+    "Recovery is device-local, bounded to recent 20 batches and approximately 32MiB; storage failure requires exporting before leaving",
+    "Browser and binary hashes identify this exact run, not later unrelated source changes; physical WAN and all OS are not covered"
+  ]
+}

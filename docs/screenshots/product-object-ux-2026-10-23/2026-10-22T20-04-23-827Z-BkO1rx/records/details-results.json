@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "stage": "canvas-info description collaboration",
+  "results": [
+    {
+      "todo": "OBJ-19",
+      "checks": [
+        "실제 anchor 드래그",
+        "in/out 제어점 드래그",
+        "제어점 화살표 1px·Shift 10px",
+        "드래그 Esc 취소",
+        "Bezier outX 입력",
+        "닫힘 전환",
+        "점 추가"
+      ],
+      "screenshots": [
+        "details-bezier-edited.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V02",
+      "checks": [
+        "다각형 점 추가·삭제",
+        "열린 경로 전환"
+      ],
+      "screenshots": [
+        "details-polygon.png"
+      ]
+    },
+    {
+      "todo": "OBJ-34",
+      "checks": [
+        "하위 라벨 override",
+        "원본 불변",
+        "override 해제"
+      ],
+      "screenshots": [
+        "details-instance-override.png"
+      ]
+    },
+    {
+      "todo": "OBJ-35",
+      "checks": [
+        "인스턴스 슬롯 삽입",
+        "슬롯 콘텐츠 표시"
+      ],
+      "screenshots": [
+        "details-slot-content.png"
+      ]
+    },
+    {
+      "todo": "OBJ-34",
+      "checks": [
+        "실제 detach→독립 frame",
+        "문구·슬롯 내용 보존"
+      ],
+      "screenshots": [
+        "details-instance-detach.png"
+      ]
+    },
+    {
+      "todo": "OBJ-32",
+      "checks": [
+        "대상 실제 위치 이동→기하 갱신",
+        "시작/끝 대상 선택·자유끝점 전환",
+        "시작/끝/양쪽/없음 화살표 실제 SVG·undo",
+        "390px 끝점 제어 영역 접근",
+        "교차곡선 2개 실제포인터 개별선택·강조·레이블 식별",
+        "실제 HTML 내보내기의 SVG path·양방향 marker 비교",
+        "레이블 실제 입력",
+        "대상 삭제 후 연결선 원문 보존"
+      ],
+      "screenshots": [
+        "details-connector-export-both.png",
+        "details-connector-narrow-controls.png",
+        "details-connector-crossing-selection.png",
+        "details-connector-missing-target.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V01",
+      "checks": [
+        "실제 pointer 13점 pen 획",
+        "획 한 번 undo"
+      ],
+      "screenshots": [
+        "details-freehand-undo.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M01",
+      "checks": [
+        "실제 두 변수 별칭 순환·오류",
+        "순환 해제",
+        "참조 변수 삭제→누락 오류",
+        "직접 값으로 복구"
+      ],
+      "screenshots": [
+        "details-variable-cycle.png",
+        "details-variable-missing.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M02",
+      "checks": [
+        "빈 축 입력에서 추가 비활성",
+        "새 축·값 추가",
+        "문서 테마 값 선택"
+      ],
+      "screenshots": [
+        "details-theme-axis.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M03",
+      "checks": [
+        "실제 잘못된 TTF 업로드→FontFace 오류",
+        "유효 TTF 첨부→복구",
+        "실제 첨부404→이름 있는 오류",
+        "누락 font 참조 제거→오류 해제"
+      ],
+      "screenshots": [
+        "details-font-invalid.png",
+        "details-font-missing.png"
+      ]
+    },
+    {
+      "todo": "OBJ-M05",
+      "checks": [
+        "정상 canonical canvas-info Y.Text 실제 편집",
+        "두 참여자 설명 반영",
+        "개인 undo가 peer 설명 보존",
+        "상태/분류 공동 반영",
+        "viewer 설명 읽기전용",
+        "canvas/layer metadata 카드 미노출",
+        "문서함 설명 preview"
+      ],
+      "screenshots": [
+        "details-canvas-info-collaborative.png",
+        "details-canvas-info-dashboard.png"
+      ]
+    }
+  ],
+  "limits": [
+    "Bezier 제어점 canvas 드래그·키보드는 현재 새 소스로 검증; 스크린리더는 별도 검증",
+    "컴포넌트 원본 누락·중첩·슬롯 교체와 개인 undo 다인 동시성은 별도 검증",
+    "import 결과 편집·media 오류 상태는 별도 검증"
+  ]
+}

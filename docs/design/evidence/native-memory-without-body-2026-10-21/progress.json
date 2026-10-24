@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "mode": "memory-diagnostic",
+  "status": "passed",
+  "phase": "complete",
+  "at": "2026-10-21T17:05:45.990Z",
+  "targetSeconds": 600,
+  "elapsedSeconds": 604.780864442,
+  "traffic": {
+    "owner": {
+      "responses": null,
+      "bytes": null,
+      "jpegChanges": null,
+      "lastSha": null,
+      "errors": null,
+      "statuses": {
+        "200": 1038,
+        "400": 1
+      },
+      "successfulHttpResponses": 1038,
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T17:05:45.987Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": null,
+      "bytes": null,
+      "jpegChanges": null,
+      "lastSha": null,
+      "errors": null,
+      "statuses": {
+        "200": 1007,
+        "400": 1
+      },
+      "successfulHttpResponses": 1007,
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T17:05:45.990Z",
+      "fetchErrors": 0
+    }
+  },
+  "rounds": 10,
+  "events": 0,
+  "actualContinuousSeconds": 600.200424107,
+  "oneHourVerified": false
+}

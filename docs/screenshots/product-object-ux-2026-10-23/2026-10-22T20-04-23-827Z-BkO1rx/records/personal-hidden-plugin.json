@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "stage": "resume",
+  "checks": [
+    "명시설치·SDK입력",
+    "숨긴iframe보존·로컬입력문맥유지",
+    "hidden SDK readOnly·patch NOT_AUTHORIZED",
+    "복귀재활성·쓰기·reload저장"
+  ],
+  "blocked": {
+    "readOnly": true,
+    "code": "NOT_AUTHORIZED"
+  },
+  "screenshots": [
+    "design-personal-plugin-active.png",
+    "design-personal-plugin-hidden-team.png",
+    "design-personal-plugin-resumed.png"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fresh normal macOS9fa40686 package, no inserted main trace or diagnostic CLI feature flag. Three GPU-active normal-quit rounds only.",
+  "files": [
+    {
+      "source": "apps/desktop/dist/2026-10-21T14-43-55-324Z-9fa40686/desktop-build.json",
+      "file": "package-manifest.json",
+      "bytes": 67042,
+      "sha256": "3fbffcbcf9b4080d5ffbaf175f697717b4444556bccb2d3760d074d4318acd2c"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-47-01-278Z-desktop-gpu-quit-4f0f4af4/desktop-gpu-quit.json",
+      "file": "gpu-raw-report.json",
+      "bytes": 27164,
+      "sha256": "0c4baef0f3db2f5cdad2f06c523d02b5e4cd950ee8661f8009d208d3bb626b34"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-47-01-278Z-desktop-gpu-quit-4f0f4af4/harness-source.mjs",
+      "file": "gpu-harness-source.mjs",
+      "bytes": 39611,
+      "sha256": "344e713a14af6e351cdad6c53f05566e61f95b4e0cfc8d24118bd558974ba6e1"
+    },
+    {
+      "source": ".analysis/desktop-gpu-quit-20261021-policy-normal.log",
+      "file": "gpu-run.log",
+      "bytes": 178,
+      "sha256": "877b4601b1696f6f6984941ac78c5942f29622ba7a302756d83b405a0af48efd"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-47-01-278Z-desktop-gpu-quit-4f0f4af4/gpu-canvas-1.png",
+      "file": "gpu-canvas-1.png",
+      "bytes": 155745,
+      "sha256": "554c6045789cd4c5427c8ba74992b5b10168ae7b630ea16e265fb4722ca1a05e"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-47-01-278Z-desktop-gpu-quit-4f0f4af4/gpu-canvas-2.png",
+      "file": "gpu-canvas-2.png",
+      "bytes": 156053,
+      "sha256": "8b1bd53027f063454b6d10e4d770309338c27c3d41cf3fde735bd66e4d21db8c"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-47-01-278Z-desktop-gpu-quit-4f0f4af4/gpu-canvas-3.png",
+      "file": "gpu-canvas-3.png",
+      "bytes": 156363,
+      "sha256": "86ddd5890036966c48aa9ae3d4a8a02918c1a7fad6b15e3f63e49801869fa383"
+    }
+  ]
+}

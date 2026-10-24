@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "diagnosticOnly": true,
+  "recordedAt": "2026-10-21T14:26:10.318042+00:00",
+  "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/desktop-gpu-quit.json",
+  "rawManifest": "docs/design/evidence/desktop-quit-native-trace-2026-10-21/manifest.json",
+  "package": {
+    "builtAt": "2026-10-21T14:18:18.670Z",
+    "manifest": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/diagnostic-desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "86028a6dbb0a8b246ea7914951d38b211c096f8b3c0c62011cb68f9b85f5c31d",
+    "manifestSha256": "9de7295affde7a27a182e3ab81bade859e47fea2d4ba94f94c7c60e913949344",
+    "diagnosticOnly": true,
+    "originalManifestSha256": "62ea47e96185f187aa55792b28c3c4ffb5207b476aed11731b666dc7ba20d3dc",
+    "originalMainSha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+    "diagnosticMainSha256": "b8b42abfe0fe071dfe02137d2e983c63407b02fcf011c982da5ad657dec41a69"
+  },
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "97c062dade9818252be0fbb64673cdd749a590ea0f7f3323bc9f306aff292daf",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "changedSources": [],
+  "execution": {
+    "plannedRounds": 3,
+    "attemptedRounds": 1,
+    "passedRounds": 0,
+    "unattemptedRounds": 2,
+    "reason": "Stop on first original12s failure; no restart or forced-success."
+  },
+  "actors": {
+    "exactOwnAppPid": 44968,
+    "exactOwnServerPid": 45027,
+    "sampleSamePid": true
+  },
+  "trace": {
+    "enabled": true,
+    "events": 26,
+    "uniqueRequestCount": 1,
+    "uniqueStopCount": 1,
+    "internalBeforeQuitCount": 3,
+    "dialogOpenCount": 0,
+    "nodeBeforeExitCount": 0,
+    "limit512Reached": false,
+    "saveQueryResult": {
+      "event": "save-query-result",
+      "sequence": 8,
+      "at": 1792592439976,
+      "pid": 44968,
+      "requestSequence": 1,
+      "stopSequence": 0,
+      "beforeQuitSequence": 1,
+      "quitting": false,
+      "quitReady": false,
+      "stopping": false,
+      "serverPid": 45027,
+      "serverExitCode": null,
+      "mainPresent": true,
+      "mainDestroyed": false,
+      "settingsPresent": true,
+      "windowCount": 2,
+      "resourceTypes": [
+        "PipeWrap",
+        "PipeWrap",
+        "PipeWrap",
+        "ProcessWrap",
+        "PipeWrap"
+      ],
+      "requestId": 1,
+      "queryCompleted": true,
+      "statusPresent": true,
+      "guardWouldWarn": false,
+      "offline": false,
+      "saving": false,
+      "serverSaved": true,
+      "deviceStored": true,
+      "deviceBusy": false
+    },
+    "timeline": [
+      {
+        "event": "before-quit",
+        "at": "2026-10-21T14:20:39.975000+00:00",
+        "sinceFirstBeforeQuitMs": 0
+      },
+      {
+        "event": "request-quit-start",
+        "at": "2026-10-21T14:20:39.975000+00:00",
+        "sinceFirstBeforeQuitMs": 0
+      },
+      {
+        "event": "save-query-start",
+        "at": "2026-10-21T14:20:39.975000+00:00",
+        "sinceFirstBeforeQuitMs": 0
+      },
+      {
+        "event": "save-query-result",
+        "at": "2026-10-21T14:20:39.976000+00:00",
+        "sinceFirstBeforeQuitMs": 1
+      },
+      {
+        "event": "request-quit-accepted",
+        "at": "2026-10-21T14:20:39.976000+00:00",
+        "sinceFirstBeforeQuitMs": 1
+      },
+      {
+        "event": "stop-server-start",
+        "at": "2026-10-21T14:20:39.986000+00:00",
+        "sinceFirstBeforeQuitMs": 11
+      },
+      {
+        "event": "server-child-stdin-ended",
+        "at": "2026-10-21T14:20:39.986000+00:00",
+        "sinceFirstBeforeQuitMs": 11
+      },
+      {
+        "event": "server-child-exit",
+        "at": "2026-10-21T14:20:39.998000+00:00",
+        "sinceFirstBeforeQuitMs": 23
+      },
+      {
+        "event": "stop-server-done",
+        "at": "2026-10-21T14:20:40.087000+00:00",
+        "sinceFirstBeforeQuitMs": 112
+      },
+      {
+        "event": "before-quit-stop-finally",
+        "at": "2026-10-21T14:20:40.087000+00:00",
+        "sinceFirstBeforeQuitMs": 112
+      },
+      {
+        "event": "quit-ready",
+        "at": "2026-10-21T14:20:40.087000+00:00",
+        "sinceFirstBeforeQuitMs": 112
+      },
+      {
+        "event": "will-quit",
+        "at": "2026-10-21T14:20:40.087000+00:00",
+        "sinceFirstBeforeQuitMs": 112
+      },
+      {
+        "event": "node-exit",
+        "at": "2026-10-21T14:20:40.087000+00:00",
+        "sinceFirstBeforeQuitMs": 112
+      },
+      {
+        "event": "quit",
+        "at": "2026-10-21T14:20:40.087000+00:00",
+        "sinceFirstBeforeQuitMs": 112
+      }
+    ],
+    "lastState": {
+      "event": "quit",
+      "sequence": 26,
+      "at": 1792592440087,
+      "pid": 44968,
+      "requestSequence": 1,
+      "stopSequence": 1,
+      "beforeQuitSequence": 3,
+      "quitting": true,
+      "quitReady": true,
+      "stopping": false,
+      "serverPid": null,
+      "serverExitCode": null,
+      "mainPresent": false,
+      "mainDestroyed": true,
+      "settingsPresent": false,
+      "windowCount": 0,
+      "resourceTypes": [
+        "PipeWrap"
+      ],
+      "defaultPreventedAtObserver": false,
+      "code": 0
+    }
+  },
+  "nativeDeadline": {
+    "appPid": 44968,
+    "appAlive": true,
+    "exitCode": null,
+    "signal": null,
+    "serverPid": 45027,
+    "serverAlive": false
+  },
+  "sample": {
+    "status": "collected",
+    "appPid": 44968,
+    "round": 1,
+    "quitElapsedMs": 2400.8613330000007,
+    "reason": "Exact owned app still alive at least2s after normal quit request, own server already gone.",
+    "observationOverhead": "One1-second macOS sample with2.5s tool deadline runs concurrently; it may perturb the sampled process. Original12s normal-exit assertion is neither paused nor extended.",
+    "startedAt": "2026-10-21T14:20:41.983Z",
+    "appAliveAtStart": true,
+    "deadlineMs": 2500,
+    "file": "own-app-slow-tail-sample.txt",
+    "bytes": 283433,
+    "sha256": "6ca19cdeb9618e2678b032189b14e3382a5dcd3e6d63c8cf555defc4122e584f",
+    "appAliveAtEnd": true,
+    "durationMs": 2307.7908750000024,
+    "finishedAt": "2026-10-21T14:20:44.291Z"
+  },
+  "failureCleanup": {
+    "appPid": 44968,
+    "requestedAt": "2026-10-21T14:20:54.528Z",
+    "doesNotCountAsNormalQuit": true
+  },
+  "observed": [
+    "One request and one server stop were observed; three before-quit events are the original multi-phase shutdown, not evidence of duplicate external requests.",
+    "The main save query completed and reported serverSaved=true/deviceStored=true/guardWouldWarn=false. The warning dialog branch was not entered in this diagnostic run.",
+    "Windows reached0, child stdin closed, own Rust child exited0, and stopServer/finally/quitReady/will-quit/Node exit0/app quit0 completed within112ms of first before-quit.",
+    "The actual app PID remained alive at the unchanged12s deadline. Later SIGKILL was failure cleanup and did not count as normal termination.",
+    "Exact-own-PID sample collected at quit+2.4s; this time the native-tail stack is available. No original app/source or unrelated process was modified."
+  ],
+  "sampleInterpretation": {
+    "status": "symbolication-pending",
+    "frameworkVersion": "44.9.2",
+    "frameworkUuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+    "frameworkLoadAddress": "0x1109d8000",
+    "mainThreadSamples": 778,
+    "mainThreadObservedPaths": [
+      {
+        "samples": 584,
+        "leaf": "mach_msg/mach_msg2_trap"
+      },
+      {
+        "samples": 185,
+        "leaf": "usleep/nanosleep/__semwait_signal"
+      },
+      {
+        "samples": 9,
+        "leaf": "other Electron native frames"
+      }
+    ],
+    "warning": "Stripped nearest-export symbol names with very large offsets do not identify the true Chromium function. Do not infer Node inspector, DNS or a specific wait target from these names. Exact UUID-matched dSYM analysis is a separate ongoing task."
+  },
+  "limits": [
+    "Separate insertion-only diagnostic repack, not an unchanged normal-release binary. Original70d bundle and all original payload files were verified unchanged; ASAR metadata/framework integrity/signatures regenerated by official packager.",
+    "Main tracing and OS sampling add observer overhead and may perturb timing. This sample cannot prove the uninstrumented d645 failure had the same internal cause.",
+    "JS quit/Node exit events do not establish actual native process exit. This run narrows the observed delay to after those events but does not yet identify the underlying native wait target.",
+    "No reentry was observed here. Separately reproduced request/stop reentry policy defects must not be claimed as this run cause.",
+    "Raw quitDiagnostics.limit retained a stale generic text saying main events were unobserved; actual structured main trace is authoritative. Raw bytes are preserved. Only the source diagnosticOnly explanation was subsequently corrected.",
+    "All19 insertion blocks exist in source; not every branch must emit an event. No warning-dialog/user-window-close/Node-beforeExit branch ran here."
+  ],
+  "metadataCorrection": {
+    "field": "quitDiagnostics.limit",
+    "rawUnchanged": true,
+    "newHarnessSha256": "72a99e113995c775daa72f72851e5e912b84c8f9a013a9d953998b9e3e69557a",
+    "validation": "node --check only; no new runtime execution after explanation-only correction."
+  },
+  "followup": "Exact dSYM UUID matching/symbolication and independent reentry investigation are ongoing under separate owners; no product fix or final inability conclusion.",
+  "dpoComparisonFollowup": {
+    "status": "passed",
+    "rounds": 3,
+    "evidence": "2026-10-21-desktop-quit-dpo-comparison.json",
+    "source": ".analysis/product-runs/2026-10-21T14-39-28-227Z-desktop-gpu-quit-c068f4db/desktop-gpu-quit.json",
+    "originalBaselineStillFailed": true,
+    "underlyingOsOpenCauseConfirmed": false
+  },
+  "symbolicationFollowup": {
+    "status": "exact-uuid-symbolicated",
+    "source": ".analysis/product-runs/2026-10-21T14-31-01-616Z-electron-symbolication-011bb422",
+    "manifest": "docs/design/evidence/desktop-quit-native-trace-2026-10-21/symbolication/manifest.json",
+    "manifestSha256": "0058b00ced5cd8270a6242c8384ea1df91b7fcfb8a3ca44fa3542718f5750b00",
+    "interpretation": "docs/design/evidence/desktop-quit-native-trace-2026-10-21/symbolication/interpretation.json",
+    "frameworkUuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+    "uniqueAddresses": 126,
+    "unresolvedAddresses": 0,
+    "officialArchiveSha256": "07401751779bc4a0d720856dfaca929998e1e220fd89fa4e4a2695d8ba6b2610",
+    "observedMainBranches": [
+      {
+        "samples": 584,
+        "path": "BrowserMainLoop shutdown→TaskTracker CompleteShutdown→WaitableEvent"
+      },
+      {
+        "samples": 185,
+        "path": "BrowserProcessIOThread cleanup→WaitForExitWithTimeout"
+      },
+      {
+        "samples": 9,
+        "path": "BrowserChildProcessHost termination and GPU/disk-cache destruction"
+      }
+    ],
+    "observedWorker": {
+      "samples": 778,
+      "path": "DeclarativePerformanceObserverStore Backend LoadPoliciesOnDbSequence→InitOnDbSequence→sql::Database Open→SQLite robust_open→__open"
+    },
+    "limits": [
+      "Exact UUID symbolication identifies observed stacks, not the argument filename or the reason the OS __open syscall stalled.",
+      "The1-second sample is not a trace of the complete12-second deadline.",
+      "Nearest exported Node-inspector/ares/v8 symbol names in the original stripped sample were not the true functions.",
+      "Official dSYM/archive binaries remain in local cache only; the copied11small evidence files plus original manifest include separate upstream notices and version/UUID/SHA provenance."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "9343110b",
+  "name": "wa-native-soak-9343110b",
+  "run": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T13-20-52-198Z-native-window-soak-9343110b",
+  "createdAt": "2026-10-21T13:20:52.201Z",
+  "mode": "diagnostic",
+  "targetSeconds": 300,
+  "imageId": "sha256:8e5214021d995a6e70d839e7b88c4c2c539e56717c4b30a3edabb8a6f1de8dc6",
+  "currentNativeHostOverlay": true,
+  "sourceProof": {
+    "path": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window.json",
+    "sha256": "f3165e5cc55271386f3b1888d9cf3878fa54617dab8ae2126c2775599bb173fa"
+  },
+  "sourceHashes": {
+    "scripts/native-window/soak.mjs": "2be7a0d507d00cef8dc292c4f00a2c13f9da60cbec512e60ec1e3ca320a70d31",
+    "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+    "scripts/native-window/soak-run.mjs": "0cc7d6deb6c9f6fbeacccd0d6ad70a7be35598e197232eb4a2a2f85789c25b29",
+    "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+    "apps/native-host/capture.js": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+    "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+    "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+    "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+    "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+    "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+    "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "isolation": {
+    "nonRoot": true,
+    "readOnlyRoot": true,
+    "network": "none",
+    "capDropAll": true,
+    "noNewPrivileges": true,
+    "seccomp": true,
+    "memoryBytes": 3221225472,
+    "sharedMemoryBytes": 1073741824,
+    "pidsLimit": 384,
+    "inheritedHealthcheckDisabled": true,
+    "inheritedHealthcheckReason": "Unused BrowserHost4788 probe; actual native/API/state/decoded-frame checks remain active"
+  }
+}

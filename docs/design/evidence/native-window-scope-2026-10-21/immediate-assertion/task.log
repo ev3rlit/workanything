@@ -1,0 +1,16 @@
+task: [verify:native-window:scope] node scripts/native-window/run.mjs
+Build frozen current Linux server/CLI
+sha256:cb5565a61ef3a78a59c204b6fab485eb1c8da83d798eab78f6536899ed38430f
+sha256:11321252ea1aa37a5b7065e825b9ff8699b0c1cdffc4b1932831e91967513781
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at file:///app/scripts/native-window/scope-lifecycle.mjs:72:503
+    at async step (file:///app/scripts/native-window/scope-lifecycle.mjs:23:120)
+    at async file:///app/scripts/native-window/scope-lifecycle.mjs:71:2
+
+'failed' !== 'passed'
+
+Evidence: .analysis/product-runs/2026-10-21T16-06-14-150Z-native-window-f4f444d5/native-window.json
+task: Failed to run task "verify:native-window:scope": exit status 1

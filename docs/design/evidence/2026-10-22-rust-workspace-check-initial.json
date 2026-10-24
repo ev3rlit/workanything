@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "command": [
+    "task",
+    "check"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-10-21T23:51:42.107260+00:00",
+  "finishedAt": "2026-10-21T23:58:54.792501+00:00",
+  "sameInputsForWholeRun": false,
+  "changedDuringRun": [
+    "apps/rust-desktop/src/media_review.rs",
+    "crates/wa-material/src/tests.rs",
+    "crates/wa-server/src/plugins.rs",
+    "crates/wa-server/src/plugins_tests.rs",
+    "scripts/verification-rust-desktop/assets.py",
+    "scripts/verification-rust-desktop/auto.py",
+    "scripts/verify/rust_desktop_linux.py",
+    "scripts/verify/rust_native_soak_fixture.cjs",
+    "scripts/verify/rust_native_soak_runner.cjs"
+  ],
+  "scope": "Only checks actually run by Taskfile: format, lint, tests, build, libraries, documentation and reference locks. Actual GUI, multi-user, engines and self-hosting have separate evidence.",
+  "rawResult": ".analysis/task-runs/workspace-check-20261021T235142Z-74432156/result.json",
+  "rawResultSha256": "8711af4b3591dd68216f3b456936a857ecf302b54151907d1d03ff9deca4ce32",
+  "rawLog": ".analysis/task-runs/workspace-check-20261021T235142Z-74432156/check.log",
+  "limitation": "All invoked checks passed, but product fixes/tests/verification scripts changed during this run. This is not an immutable final-checkout verification."
+}

@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "non-admin editor own HTTP without workspace",
+    "template method and public URL load",
+    "private header/query/response absent before and after explicit redacted snapshot",
+    "existing request snapshot format read by peer",
+    "personal undo preserves peer movement; redo",
+    "viewer cannot publish"
+  ],
+  "elapsedSeconds": 4.692965083,
+  "scope": "real HTTP on own Rust device; shared template/snapshot operations through two Rust/Yrs participants; no native GUI claim",
+  "serverSha256": "1f3c832650c1971d28ac41d917cf3f4cbabcd07ec489e05b9c07fde6930cd367",
+  "sourceSha256": "5f16bcb539a3a9f299be17a51cfd61b8119dc84280000bee564e08165f7fd5ea",
+  "status": "passed",
+  "testBinarySha256": "220940219eca50152fb3fea5ba72b2f8c4d9fbcb141e55db0e77a79d0157e9ed",
+  "testSourceSha256": "f53345c68f1b832563f793be35c8ac4d184474a588aa96d51fbd60e7c09c0611"
+}

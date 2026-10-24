@@ -1,0 +1,127 @@
+{
+  "browser": {
+    "at": "2026-10-21T22:48:40.273Z",
+    "binarySha256": "bedc382f675e75c0fd042b3b632faa135d0fdf55ba76a1595d76481fec59671e",
+    "result": {
+      "glyph": {
+        "lines": [
+          "ABCD",
+          "EFGHI",
+          "JKLMN",
+          "OPQR",
+          "STUV",
+          "WXYZ"
+        ],
+        "overflow": "hidden",
+        "whiteSpace": "pre-wrap",
+        "wrap": "anywhere"
+      },
+      "space": {
+        "lines": [
+          "  A  B",
+          "  C D"
+        ],
+        "overflow": "hidden",
+        "whiteSpace": "pre-wrap",
+        "wrap": "anywhere"
+      },
+      "word": {
+        "lines": [
+          "office",
+          "alphabet",
+          "something"
+        ],
+        "overflow": "hidden",
+        "whiteSpace": "pre-wrap",
+        "wrap": "anywhere"
+      }
+    },
+    "sourceSha256": {
+      "Cargo.lock": "50321478f20eda4b7befe779ce467b95e0f45233bcf1e0ee2d5a95ef4d500487",
+      "apps/web/src/style.css": "305f7b1ca0bc622a7a3b3803b92cc58ee6e1f2eae5e3cf70c6b86a1bf01f1c7b",
+      "crates/wa-canvas/src/export.rs": "0c9402e6f4e26139abc6aca8ddcc5d46b5bc9ff85d42481aa7cf078ba9cae775",
+      "crates/wa-canvas/src/layers.rs": "27ec6747ab130790931c0fd6cb30a0a96c6bec046ab941e478296f3443cfeb75",
+      "crates/wa-canvas/src/text.rs": "d9fbf6d908c00d35a1e8951952304db92f14ef920804f646f49719c831a19dce",
+      "crates/wa-render/Cargo.toml": "e3004d190c7d6ebe5e13ca43783cd568ae7f9fe3d611cb32e8c84f73acde7755",
+      "crates/wa-render/src/lib.rs": "016eb5f31b5e387e7418b7a61335f8593e3b6fe78a6f20a1ac8a878521934ff7",
+      "crates/wa-render/src/text_layout.rs": "3a50e4f24282aa012b613a2761b3a071c73a1cadd957e8868a7fd1e3de34b418",
+      "crates/wa-webview/third_party/pdfjs/standard_fonts/LiberationSans-Regular.ttf": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+    },
+    "version": "156.0.8078.4"
+  },
+  "cases": 3,
+  "native": {
+    "glyph": {
+      "lines": [
+        {
+          "text": "ABCD",
+          "x": 14.0,
+          "y": 33.146873474121094
+        },
+        {
+          "text": "EFGHI",
+          "x": 14.0,
+          "y": 60.34687805175781
+        },
+        {
+          "text": "JKLMN",
+          "x": 14.0,
+          "y": 87.546875
+        },
+        {
+          "text": "OPQR",
+          "x": 14.0,
+          "y": 114.74687957763672
+        },
+        {
+          "text": "STUV",
+          "x": 14.0,
+          "y": 141.94686889648438
+        },
+        {
+          "text": "WXYZ",
+          "x": 14.0,
+          "y": 169.14688110351562
+        }
+      ],
+      "truncated": false
+    },
+    "space": {
+      "lines": [
+        {
+          "text": "  A  B",
+          "x": 14.0,
+          "y": 33.146873474121094
+        },
+        {
+          "text": "  C D",
+          "x": 14.0,
+          "y": 60.34687805175781
+        }
+      ],
+      "truncated": false
+    },
+    "word": {
+      "lines": [
+        {
+          "text": "office",
+          "x": 14.0,
+          "y": 33.146873474121094
+        },
+        {
+          "text": "alphabet",
+          "x": 14.0,
+          "y": 60.34687805175781
+        },
+        {
+          "text": "something",
+          "x": 14.0,
+          "y": 87.546875
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "scope": "same pinned LiberationSans TTF, actual current web CSS; word/glyph wrapping, preserved indentation/newline, own overflow CSS; no OS egui input or complete glyph pixel parity",
+  "status": "passed"
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-21",
+  "result": "passed",
+  "scope": "Actual packaged macOS desktop single storage owner, two authenticated CLI processes, closed-canvas contention, restart and conditional output files",
+  "actualRun": ".analysis/product-runs/2026-10-21T06-58-48-462Z-owner-d68e1387/owner.json",
+  "tests": 11,
+  "durationSeconds": 9.8,
+  "command": "WA_OWNER_PACKAGE_MANIFEST=<pinned desktop-build.json> task verify:owner",
+  "packageManifest": "apps/desktop/dist/2026-10-21T06-54-25-775Z-ad351fca/desktop-build.json",
+  "serverSha256": "95b301f580df3af591612384dd0c18f944785cfef3fbe7167ddb728e45c2878b",
+  "cliSha256": "d93cc46b9498eb3f31ce4d5682d4ffcdc6871bf0af6e90543cd181a49bedacd4",
+  "webBuildSha256": "eeb202c8d765d30e2b9e07b91c900d9003b682b61effa83f5a4d048a4e4d20c2",
+  "runnerSha256": "902ddab793570af80a0cfe97c57098ee0a134e8d5df82527594e1d4a6345cf49",
+  "verified": [
+    "Native desktop publishes private0600 owner record; anonymous HTTP instance handshake precedes credential transmission; ordinary Bearer and project ACL remain mandatory",
+    "Two actual GUI users see authenticated CLI changes through desktop-managed loopback endpoint",
+    "Zero active WebSockets: two independent CLI actors concurrently patch distinct fields and create objects; same storage owner, both actors in history, stale CAS rejected",
+    "Another actual server using same data directory receives DOCUMENT_BUSY and cannot replace owner record",
+    "Headless/server/gui-target each write real0600 document JSON and capability reports; common Object schema, decoded Yjs state, objects equality, bytes and SHA256 verified",
+    "Viewer write rejected through both local-owner discovery and explicitly configured server endpoint",
+    "Killed owner: stale descriptor rejected; actual offline CLI mutation fails without DB fallback or later replay; desktop supervisor restarts same origin with new instance and recovered document",
+    "Actual native GUI exports real document HTML and valid PNG with inspected dimensions; CLI renderer remains unsupported",
+    "Native parent death ends child through stdin EOF; storage lock reacquired; existing server session and document recovered",
+    "Normal native quit/restart restores last canvas; explicit dashboard quit/restart restores dashboard separately; device preference is server-origin/user scoped"
+  ],
+  "architecture": "The always-running server owns SQLite and fs2 data-directory lock for both open and closed documents; no separate document-file writer or unauthenticated local IPC was introduced",
+  "cleanup": {"bounded": true, "trackedChildren": 36, "remaining": [], "privateFixtureRemoved": true},
+  "screenshots": "docs/screenshots/product-owner-2026-10-21/manifest.json",
+  "files": ["gui-owner-export.html", "gui-owner-export.png", "capabilities-headless.json", "capabilities-server.json", "capabilities-gui.json"],
+  "notClaimed": [
+    "macOS arm64 debug package only; Windows native owner/ACL and Linux native GUI not certified by this run",
+    "CLI gui environment flag does not prove a GUI is attached; CLI/server DOM rendering and full-document SVG export remain unsupported",
+    "Runtime or extension capability configuration is not proof of an arbitrary provider/package execution",
+    "Abrupt native death does not promise synchronous UI credential cache persistence; durable server session/document and normal-close UI restoration are tested separately",
+    "Project deletion and complete GUI project/canvas CRUD require separate regression evidence"
+  ],
+  "retainedFailures": [
+    ".analysis/product-runs/2026-10-21T05-38-41-363Z-owner-5df3f200/interrupted.json",
+    ".analysis/product-runs/2026-10-21T06-56-09-318Z-owner-c7757b80"
+  ],
+  "boundedRegression": "Following interrupted native close, all evaluate/launch/quit/cleanup calls and the whole runner are bounded. Normal close invokes actual app.quit rather than an unbounded SDK BrowserContext.close; cleanup targets only tracked fixture processes."
+}

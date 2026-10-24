@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T14:00:53.268Z",
+  "package": {
+    "builtAt": "2026-10-21T13:49:45.931Z",
+    "manifest": "apps/desktop/dist/2026-10-21T13-49-38-428Z-70d39b4a/desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "8730241035018524b2d0fb2159763acd4f7d12f6a278b43bf2eee92a66789b4b",
+    "manifestSha256": "62ea47e96185f187aa55792b28c3c4ffb5207b476aed11731b666dc7ba20d3dc"
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T14:01:00.854Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T14:01:02.828Z",
+          "rendererAt": 1792591262825,
+          "connection": "unknown",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "pagehide",
+          "receivedAt": "2026-10-21T14:01:02.832Z",
+          "rendererAt": 1792591262831,
+          "connection": "unknown",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:02.897Z",
+          "rendererAt": 1792591262896,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:02.956Z",
+          "rendererAt": 1792591262955,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:03.037Z",
+          "rendererAt": 1792591263036,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:04.622Z",
+          "rendererAt": 1792591264621,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:04.705Z",
+          "rendererAt": 1792591264703,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:01:01.340Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T14:01:06.217Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "quit-wait-state",
+          "at": "2026-10-21T14:01:07.080Z",
+          "stage": "normal-appkit-termination",
+          "appAlive": true,
+          "serverAlive": false,
+          "exitCode": null,
+          "signal": null
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T14:01:07.495Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T14:01:07.495Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 32095,
+      "serverPid": 32102,
+      "ready": true,
+      "instanceId": "05ceb7ee-be93-4a9e-b157-c5e191229974",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.5230999999046325,
+      "gpu": {
+        "effectTimeBefore": 0.5230999999046325,
+        "effectTimeAfter": 1.632,
+        "metrics": {
+          "renders": 10,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 98.49999952316284,
+          "maxMs": 70.09999990463257,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 28.300000190734863,
+          "captureMaxMs": 28.300000190734863,
+          "encodeTotalMs": 13.5,
+          "encodeMaxMs": 4.300000190734863,
+          "encodedBytes": 121662
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-1.png",
+        "screenshotSha256": "68b20bca2e3adaaa1571c1d0c312757ca50f67e66ce7ffc5667948c313407089"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "22c20e45-2859-41c1-8192-018c660a7516",
+        "appliedRevision": "5fccf3d6-81d7-4a6d-b32a-3b243c16fcd9",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T14:01:04.705Z",
+        "rendererAt": 1792591264703,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 1278.2107080000005,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T14:01:07.496Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.554Z",
+          "rendererAt": 1792591268528,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.625Z",
+          "rendererAt": 1792591268579,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.629Z",
+          "rendererAt": 1792591268588,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.630Z",
+          "rendererAt": 1792591268621,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T14:01:08.831Z",
+          "rendererAt": 1792591268829,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.879Z",
+          "rendererAt": 1792591268873,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.894Z",
+          "rendererAt": 1792591268893,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.899Z",
+          "rendererAt": 1792591268898,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:08.969Z",
+          "rendererAt": 1792591268968,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:10.484Z",
+          "rendererAt": 1792591270482,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:10.564Z",
+          "rendererAt": 1792591270563,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:01:07.742Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T14:01:12.067Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T14:01:12.345Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T14:01:12.345Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 32171,
+      "serverPid": 32174,
+      "ready": true,
+      "instanceId": "bea239b9-425f-41d5-bea9-8ac66b5825fd",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.45030000019073485,
+      "gpu": {
+        "effectTimeBefore": 0.45030000019073485,
+        "effectTimeAfter": 1.318,
+        "metrics": {
+          "renders": 9,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 64.89999961853027,
+          "maxMs": 42.69999980926514,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 22.90000009536743,
+          "captureMaxMs": 22.90000009536743,
+          "encodeTotalMs": 12.699999809265137,
+          "encodeMaxMs": 3.3000001907348633,
+          "encodedBytes": 121722
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-2.png",
+        "screenshotSha256": "1ff3b8a873fe1a15296fe9b2ef6426d7ffa7703df64cbdd51fe1bc0f506a0b15"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "b60fbc49-141a-4e41-aef0-6248e07cc493",
+        "appliedRevision": "f66bda84-a6bd-4d4b-9969-d6b149ce4234",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T14:01:10.564Z",
+        "rendererAt": 1792591270563,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 278.9367499999971,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T14:01:12.346Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:13.445Z",
+          "rendererAt": 1792591273427,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:13.465Z",
+          "rendererAt": 1792591273458,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:13.466Z",
+          "rendererAt": 1792591273461,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T14:01:13.482Z",
+          "rendererAt": 1792591273480,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:13.525Z",
+          "rendererAt": 1792591273523,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:13.548Z",
+          "rendererAt": 1792591273544,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:13.549Z",
+          "rendererAt": 1792591273548,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:13.618Z",
+          "rendererAt": 1792591273617,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:15.126Z",
+          "rendererAt": 1792591275125,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:01:15.211Z",
+          "rendererAt": 1792591275209,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:01:12.582Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T14:01:16.711Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T14:01:16.941Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T14:01:16.941Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 32221,
+      "serverPid": 32225,
+      "ready": true,
+      "instanceId": "ded9df85-0bde-42f9-bdf2-e02b58d5dd6e",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.4496999998092651,
+      "gpu": {
+        "effectTimeBefore": 0.4496999998092651,
+        "effectTimeAfter": 1.304199999809265,
+        "metrics": {
+          "renders": 9,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 62.499999046325684,
+          "maxMs": 39.09999990463257,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 29.5,
+          "captureMaxMs": 29.5,
+          "encodeTotalMs": 13.5,
+          "encodeMaxMs": 3.4000000953674316,
+          "encodedBytes": 121698
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-3.png",
+        "screenshotSha256": "d86a875d61e629923b5e2f60ab6d3ad99674a31798df416162294f7638465c46"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "0ed8e052-bb74-40e6-912d-893b9a33c5de",
+        "appliedRevision": "b9ee3be4-e29e-4a13-a6d4-ede54ff85bbf",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T14:01:15.211Z",
+        "rendererAt": 1792591275209,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 229.45758299999943,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    }
+  ],
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "2d752eb53a9b7f545193d5789a69c298d7a639b7c052a2939532a6831d285042",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "sdk": {
+    "version": "1.64.1",
+    "coreBundleSha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "contract": "Installed connectOverCDPImpl supplies browserProcess.close=doClose; doClose awaits transport closeAndWait and artifact cleanup. Public Browser.close disconnects this connection, rather than issuing Electron app.quit."
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T14:01:16.970Z",
+  "changedSources": [],
+  "scope": "3/3 normal quit rounds passed. The planned probe reuses one private local-server profile and GPU-active shared canvas. No Node inspector. Renderer CDP observes time shader/effect progress, then public Browser.close disconnects. Independent authenticated peer observes the same native client applying a new revision after detach. Only normal exact-PID AppKit quit with exit0/server-owner cleanup counts as pass; no product hook/GPU or sandbox disabling/physical input claim.",
+  "diagnosticLimits": [
+    "Save-state and renderer unload observers send only status codes/booleans to this fixture-owned loopback receiver after CDP detach. They do not prevent unload, autoaccept dialogs, replace product methods or wait for device durability before the original quit request.",
+    "An after-deadline own-PID sample and renderer-CDP reattachment never turn the original 12s failure into a pass. Native modal/quit events remain unobserved without a main-process diagnostic hook.",
+    "At most one slow-tail sample is triggered when the exact owned app remains alive beyond2s while its server is already gone. Sampling has observer overhead and can perturb timing; it is not a product shutdown change or a relaxed12s criterion."
+  ]
+}

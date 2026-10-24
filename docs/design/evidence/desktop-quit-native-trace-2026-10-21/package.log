@@ -1,0 +1,5 @@
+task: [verify:desktop-quit:trace-package] node scripts/tests/desktop-quit-trace-package.mjs
+Packaging app for platform darwin arm64 using electron v44.9.2
+WARNING: prebuiltAsar has been specified, all asar options will be ignored
+WARNING: Could not find icon "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/baseline/WorkAnything.app/Contents/Resources/electron.icns" with extension ".icon", skipping this app icon format
+Diagnostic manifest: /Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/diagnostic-desktop-build.json

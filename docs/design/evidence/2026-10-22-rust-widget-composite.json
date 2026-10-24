@@ -1,0 +1,21 @@
+{
+  "binarySha256": "7e98ee39e00c0032a595e78d95352d2c2def9c96ffd47fd7fc7277cd60c99247",
+  "canvasExportSourceSha256": "ff01863b3f798665ccc1bbd75f3b2e12b48a3f01cae27ba331607d390a663bef",
+  "canvasLayersSourceSha256": "27ec6747ab130790931c0fd6cb30a0a96c6bec046ab941e478296f3443cfeb75",
+  "command": "task rust:test -- real_native_widget -- --ignored --nocapture",
+  "contentSourceSha256": "b1ee6044961e824505a0e37bfb114e58e1e502c16993749536041ed6712c1ae6",
+  "gpuSourceSha256": "6bfce2ac17606dca6dc2c2728a2ec31799cde705f0b26364934962bee83ff68f",
+  "kind": "real-native-widget-group-composite",
+  "limitations": [
+    "headless actual GPU; no macOS input event or presented frame verification"
+  ],
+  "lockSha256": "50321478f20eda4b7befe779ce467b95e0f45233bcf1e0ee2d5a95ef4d500487",
+  "passed": [
+    "actual native Markdown widget mesh/fontatlas offscreen GPU readback",
+    "PNG reused inside one native SVG group",
+    "legacy parent rotation90 and opacity0.5 applied once",
+    "nested green design child retained below widget body PNG",
+    "raw document/export source unchanged"
+  ],
+  "pngSha256": "5564a3faf91fe6c84e7bf02ac7af88aad49e5926163eab7998e8954f7bc5ae5d"
+}

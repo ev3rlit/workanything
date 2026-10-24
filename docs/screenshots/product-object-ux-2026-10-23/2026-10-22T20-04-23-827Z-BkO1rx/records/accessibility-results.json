@@ -1,0 +1,388 @@
+{
+  "status": "passed",
+  "stage": "viewport zoom",
+  "samples": [
+    {
+      "kind": "keyboard",
+      "sequence": [
+        {
+          "index": 1,
+          "snapshot": "- button \"발표·검토 순서\": 발표·검토",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 250,
+          "y": 75.5,
+          "width": 94.765625,
+          "height": 33
+        },
+        {
+          "index": 2,
+          "snapshot": "- combobox \"참여자 따라가기\":\n  - option \"내 화면\" [selected]",
+          "tag": "SELECT",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 352.765625,
+          "y": 74,
+          "width": 80,
+          "height": 36
+        },
+        {
+          "index": 3,
+          "snapshot": "- button \"선택\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 451,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 4,
+          "snapshot": "- button \"캔버스 이동\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 488,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 5,
+          "snapshot": "- button \"펜 자유그리기\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 535,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 6,
+          "snapshot": "- button \"포스트잇 추가\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 572,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 7,
+          "snapshot": "- button \"텍스트 추가\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 609,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 8,
+          "snapshot": "- button \"사각형 추가\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 646,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 9,
+          "snapshot": "- button \"문서 추가\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 683,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 10,
+          "snapshot": "- button \"코드 추가\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 720,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 11,
+          "snapshot": "- button \"Mermaid 추가\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 757,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 12,
+          "snapshot": "- button \"오브젝트 더 보기\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 794,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 13,
+          "snapshot": "- button \"변수와 테마 관리\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 915,
+          "y": 126,
+          "width": 34,
+          "height": 34
+        },
+        {
+          "index": 14,
+          "snapshot": "- button \"OBJ-01 두 참여자 검토 결과 크기 변경\"",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "outline": "solid",
+          "outlineWidth": "2px",
+          "x": 805,
+          "y": 623,
+          "width": 9,
+          "height": 9
+        }
+      ],
+      "checks": [
+        "Tab14개 실제순서·접근가능이름",
+        "보이는 버튼초점2px",
+        "레이어Home/End/Space 선택"
+      ],
+      "screenshot": "design-a11y-keyboard.png"
+    },
+    {
+      "kind": "media",
+      "mode": "normal",
+      "focus": {
+        "outline": "solid",
+        "width": "2px",
+        "color": "rgb(37, 89, 214)",
+        "forced": false,
+        "contrast": false
+      },
+      "names": [
+        "- button \"그리드 표시\" [pressed]",
+        "- button \"스냅\"",
+        "- button \"편집 설정과 단축키\"",
+        "- button \"축소\"",
+        "- button \"100%\"",
+        "- button \"확대\"",
+        "- button \"모두 보기\"",
+        "- button \"내보내기\""
+      ],
+      "screenshot": "design-a11y-normal.png"
+    },
+    {
+      "kind": "media",
+      "mode": "contrast-more",
+      "focus": {
+        "outline": "solid",
+        "width": "2px",
+        "color": "rgb(37, 89, 214)",
+        "forced": false,
+        "contrast": true
+      },
+      "names": [
+        "- button \"그리드 표시\" [pressed]",
+        "- button \"스냅\"",
+        "- button \"편집 설정과 단축키\"",
+        "- button \"축소\"",
+        "- button \"100%\"",
+        "- button \"확대\"",
+        "- button \"모두 보기\"",
+        "- button \"내보내기\""
+      ],
+      "screenshot": "design-a11y-contrast-more.png"
+    },
+    {
+      "kind": "media",
+      "mode": "forced-colors",
+      "focus": {
+        "outline": "solid",
+        "width": "2px",
+        "color": "rgba(5, 0, 73, 0.8)",
+        "forced": true,
+        "contrast": true
+      },
+      "names": [
+        "- button \"그리드 표시\" [pressed]",
+        "- button \"스냅\"",
+        "- button \"편집 설정과 단축키\"",
+        "- button \"축소\"",
+        "- button \"100%\"",
+        "- button \"확대\"",
+        "- button \"모두 보기\"",
+        "- button \"내보내기\""
+      ],
+      "screenshot": "design-a11y-forced-colors.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 1440,
+      "zoom": 50,
+      "controls": {
+        "x": 882.6875,
+        "right": 1152,
+        "y": 848,
+        "bottom": 886,
+        "scroll": 1440,
+        "viewport": 1440,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-1440-50.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 1440,
+      "zoom": 100,
+      "controls": {
+        "x": 882.6875,
+        "right": 1152,
+        "y": 848,
+        "bottom": 886,
+        "scroll": 1440,
+        "viewport": 1440,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-1440-100.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 1440,
+      "zoom": 200,
+      "controls": {
+        "x": 882.6875,
+        "right": 1152,
+        "y": 848,
+        "bottom": 886,
+        "scroll": 1440,
+        "viewport": 1440,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-1440-200.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 1024,
+      "zoom": 50,
+      "controls": {
+        "x": 490.6875,
+        "right": 760,
+        "y": 716,
+        "bottom": 754,
+        "scroll": 1024,
+        "viewport": 1024,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-1024-50.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 1024,
+      "zoom": 100,
+      "controls": {
+        "x": 490.6875,
+        "right": 760,
+        "y": 716,
+        "bottom": 754,
+        "scroll": 1024,
+        "viewport": 1024,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-1024-100.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 1024,
+      "zoom": 200,
+      "controls": {
+        "x": 490.6875,
+        "right": 760,
+        "y": 716,
+        "bottom": 754,
+        "scroll": 1024,
+        "viewport": 1024,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-1024-200.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 390,
+      "zoom": 50,
+      "controls": {
+        "x": 177,
+        "right": 380,
+        "y": 796,
+        "bottom": 834,
+        "scroll": 390,
+        "viewport": 390,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-390-50.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 390,
+      "zoom": 100,
+      "controls": {
+        "x": 177,
+        "right": 380,
+        "y": 796,
+        "bottom": 834,
+        "scroll": 390,
+        "viewport": 390,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-390-100.png"
+    },
+    {
+      "kind": "viewport",
+      "width": 390,
+      "zoom": 200,
+      "controls": {
+        "x": 177,
+        "right": 380,
+        "y": 796,
+        "bottom": 834,
+        "scroll": 390,
+        "viewport": 390,
+        "dpr": 1
+      },
+      "screenshot": "design-a11y-390-200.png"
+    }
+  ],
+  "screenReader": "not-executed",
+  "checksScope": "현재 Chromium 실제 키보드·CSS 미디어·캔버스배율 표본; OS 고대비 설정·스크린리더 청취는 별도"
+}

@@ -1,0 +1,35 @@
+{
+  "adapter": "llvmpipe (LLVM 15.0.6, 128 bits) · Vulkan",
+  "cases": [
+    "real-native-gpu-glsl-naga-solid-color-uniform-png-readback",
+    "standalone-shader-canvas-object-produces-native-frame-with-original-source-preserved",
+    "native-top-left-coordinates-time-and-pointer-inputs",
+    "content-texture-four-stage-ordered-effect-chain",
+    "finite-policy-and-actual-glsl-errors-rejected-worker-recovery",
+    "explicit-shutdown-revokes-native-worker",
+    "native-shader-paint-clipped-ellipse-and-four-effects-compose-through-cpu-content",
+    "fresh-export-materialization-preserves-original-source-separate-from-private-frames",
+    "existing-typed-variable-color-and-boolean-uniforms-render-real-gpu-pixels",
+    "offset-subtree-fixed-crop-does-not-stretch-overflowing-child-content",
+    "local-content-identity-applies-own-rotation-and-opacity-once-with-world-bounds",
+    "ancestor-rotation-and-clip-preserved-after-local-gpu-content",
+    "own-outer-shadow-extents-and-pixels-survive-gpu-content-effect",
+    "object-local-shared-snapshot-recomposes-identical-world-pixels-without-gpu",
+    "private-live-widget-pixels-enter-preview-only-and-stale-source-is-rejected",
+    "long-instance-virtual-child-effect-overrides-remain-separate-from-original-document",
+    "full-5000-object-document-plus-approved-script-preview-has-independent-gpu-export-budget",
+    "explicit-shared-png-fallback-works-after-worker-shutdown-with-source-and-widget-children-preserved",
+    "owned-stalled-worker-hard-deadline-process-group-cleanup"
+  ],
+  "hostSourceSha256": "d056dff835716adb9262099479ff78a0b7f655f0cf9c83d66a80d34879d58578",
+  "limits": [
+    "Actual native GPU pixels and isolated worker; egui GUI and exported document snapshots are separate",
+    "No historical WebGL proof reused"
+  ],
+  "platform": "linux",
+  "schemaVersion": 1,
+  "status": "passed",
+  "verifierSha256": "add0aebc4ba8106d586300522c762da2dad3b7e013de6e6341027adae754bfec",
+  "verifierSourceSha256": "4f12ffc70f6a19d8e9260001228597701c6218e68d26c10c94ba8c2a8757be58",
+  "workerSha256": "f596a71df2f9f66d74e66d8859a286959adff9df46d92666ae0e2d746fd8c79d"
+}

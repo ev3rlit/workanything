@@ -1,0 +1,4 @@
+task: [verify:desktop-quit:control] node scripts/tests/desktop-quit-control.mjs
+Packaging app for platform darwin arm64 using electron v44.9.2
+Evidence: .analysis/product-runs/2026-10-21T16-28-15-932Z-desktop-quit-control-2ad7b529/desktop-quit-control.json
+task: Failed to run task "verify:desktop-quit:control": exit status 1

@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-24",
+  "status": "passed",
+  "scope": "React Markdown WYSIWYG 후속 구현의 새 웹/패키지 검증",
+  "webBuildSha256": "307846e6dbf24721612480647a83e2618edb62e858a9994b46bb66a2c54e1f9a",
+  "nativeBuild": {
+    "manifestPath": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-inline/desktop-build-final.json",
+    "manifestSha256": "965eadf4153dd4082d0e64d2cf9973aa11f7733d5cde1fc863b9626d75e54cd4",
+    "executable": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-24T04-22-19-747Z-9b83f8fc/WorkAnything-darwin-arm64/WorkAnything.app/Contents/MacOS/WorkAnything",
+    "executableSha256": "422a7cd7ee797138e98ec86ab2e1c9e688c80ce6e16d4f0a8f7784e311640ed3",
+    "archiveSha256": "7a4f1c968b4e20a669f7fbaac6b2a3ae3dbc0392e5ed6540a0de181ea0429ad9",
+    "webSha256": "307846e6dbf24721612480647a83e2618edb62e858a9994b46bb66a2c54e1f9a",
+    "webBuiltAt": "2026-10-24T04:22:01.490Z",
+    "binaries": {
+      "wa-server": "ce753d126e1e45b60d6618df340d59cb23896636ea8f6365c2b1e8c2f45fbaaa",
+      "wa": "40a891c2017a11cd7e85adcb2bf8eaa9a08429fec6baa29d11c95541bd9702d6"
+    },
+    "sources": {
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/main.cjs": "65b66fa629fae00e9600bc20a700c88ec5bc30e6ec55695312becb8de505d30f",
+      "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+      "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+      "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+      "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.html": "4e03a1eeea7873da2e45df03b7a275de703d38e3e925602863f41bab51fbf645",
+      "apps/desktop/settings.js": "8204c142e5181784ab128fc9d16ec8504656fc3ce46e7098d3f475a2592b74cc",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "target/release/wa-server": "ce753d126e1e45b60d6618df340d59cb23896636ea8f6365c2b1e8c2f45fbaaa",
+      "target/release/wa": "40a891c2017a11cd7e85adcb2bf8eaa9a08429fec6baa29d11c95541bd9702d6"
+    }
+  },
+  "checks": {
+    "webUnit": {
+      "files": 26,
+      "tests": 190,
+      "status": "passed"
+    },
+    "webProductionBuild": "passed",
+    "webPersonalScenarios": 11,
+    "webCollaborationScenarios": 5,
+    "nativePersonalScenarios": 11,
+    "nativeCollaboration": "not-executed; web two-user run is separate",
+    "impeccableTargetedDetector": []
+  },
+  "limits": [
+    "Windows 실기 미실행",
+    "실제 OS 한글 IME 미실행; keyboard.insertText와 실제 키/포인터 사용",
+    "Electron OS 외부 브라우저 확인창 미실행",
+    "표/이미지/링크의 해당 원문을 편집하는 live Markdown 방식",
+    "개인 ID로 강제 보기 링크를 연 fixture에는 기존 팀 로그인 안내가 함께 보임; 실제 팀 viewer 검사는 별도 통과"
+  ],
+  "files": [
+    {
+      "file": "web-report.json",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-19-765Z-web-11648156/report.json",
+      "bytes": 2555,
+      "sha256": "0310c70eabd55f8305c06ae2da0eaeb2a0cf41b5749124c40c083d8bc3ad4b1e"
+    },
+    {
+      "file": "web-personal.json",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-19-765Z-web-11648156/personal-results.json",
+      "bytes": 4965,
+      "sha256": "d25ac2e69a590448342a43607c4593d3238215208c246e946109f0596512556b"
+    },
+    {
+      "file": "web-collaboration.json",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-19-765Z-web-11648156/collaboration-results.json",
+      "bytes": 910,
+      "sha256": "a103b86a8f076fc5d08bb6dcc733432ccc7747dea7438bb9f95921a711902447"
+    },
+    {
+      "file": "native-report.json",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-46-642Z-native-742304e7/report.json",
+      "bytes": 4534,
+      "sha256": "613611923a9746f1fca2dd9263b4735eaa02daebe054e1fd7c49eec8ced7fa4c"
+    },
+    {
+      "file": "native-personal.json",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-46-642Z-native-742304e7/personal-results.json",
+      "bytes": 5006,
+      "sha256": "daad1889c3f54acb3ee4d8a848a9e5bdf8800d0ce51dba8c8c33a06f22afe6be"
+    },
+    {
+      "file": "crlf-table-red.json",
+      "source": ".analysis/markdown-inline/runs/2026-10-23T16-50-19-790Z-web-e5fa1791/personal-results.json",
+      "bytes": 4090,
+      "sha256": "f05fd33f1a0cd5829ecd0c3820f86c9e67b882d835f10a4f3fdc5eccf6d269d6"
+    },
+    {
+      "file": "native-live-editing.png",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-46-642Z-native-742304e7/screenshots/native-live-css-and-widgets.png",
+      "bytes": 232479,
+      "sha256": "471f247a660bca0aef3cf60a10c39f29409ec13371fa28af0c6136dfc1313584",
+      "size": [
+        2880,
+        1936
+      ]
+    },
+    {
+      "file": "native-crlf-table.png",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-46-642Z-native-742304e7/screenshots/native-readonly.png",
+      "bytes": 264966,
+      "sha256": "0f5fdfb0a233ac10c3793095cf78839ceb9a5ab6c4ba7ebc2330c8b832e5ffea",
+      "size": [
+        2880,
+        1936
+      ]
+    },
+    {
+      "file": "web-narrow.png",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-19-765Z-web-11648156/screenshots/web-narrow-390.png",
+      "bytes": 38137,
+      "sha256": "70577540cfc773115cdf22e0acb73b5c5fc8e7ffd3fa39ad03caec49d279646e",
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "web-collaboration.png",
+      "source": ".analysis/markdown-inline/runs/2026-10-24T04-22-19-765Z-web-11648156/screenshots/collaboration-0.png",
+      "bytes": 112978,
+      "sha256": "d6b5c99ea38e77081e8b40dfd57f38bd872f37556f5d6fadbf60b23dba5e540d",
+      "size": [
+        1440,
+        1000
+      ]
+    }
+  ]
+}

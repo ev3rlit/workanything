@@ -1,0 +1,34 @@
+{
+  "manifest": "/Users/danghamo/Documents/gituhb/workanything/.analysis/panel-resize/fixed-desktop-build.json",
+  "status": "passed",
+  "cases": [
+    "native narrow → wide restores both panels",
+    "display 0 both panels visible",
+    "display 1 both panels visible",
+    "display 2 both panels visible",
+    "native zoom 150% → 100% restores panels",
+    "manual desktop collapse and compact resize/Escape remain independent"
+  ],
+  "displays": [
+    {
+      "id": 1,
+      "scaleFactor": 2,
+      "workArea": {
+        "x": 0,
+        "y": 33,
+        "width": 1728,
+        "height": 1026
+      }
+    },
+    {
+      "id": 5,
+      "scaleFactor": 1,
+      "workArea": {
+        "x": -1014,
+        "y": -1410,
+        "width": 3440,
+        "height": 1410
+      }
+    }
+  ]
+}

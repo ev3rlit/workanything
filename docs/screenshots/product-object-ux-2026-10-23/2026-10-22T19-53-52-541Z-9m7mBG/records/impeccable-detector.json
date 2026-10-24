@@ -1,0 +1,38 @@
+[
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/danghamo/Documents/gituhb/workanything/apps/web/src/CanvasView.tsx",
+    "line": 1618,
+    "snippet": "Undocumented color #a13bc3 is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "#a13bc3"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/danghamo/Documents/gituhb/workanything/apps/web/src/DesignPanel.tsx",
+    "line": 1460,
+    "snippet": "Undocumented color #20304a33 is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "#20304a33"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/danghamo/Documents/gituhb/workanything/apps/web/src/DesignPanel.tsx",
+    "line": 1617,
+    "snippet": "Undocumented color #d5e3ff is outside DESIGN.md colors",
+    "advisory": true,
+    "ignoreValue": "#d5e3ff"
+  }
+]

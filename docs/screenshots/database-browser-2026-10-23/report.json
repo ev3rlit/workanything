@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "manifest": "/Users/danghamo/Documents/gituhb/workanything/.analysis/database-browser/verified-desktop-build.json",
+  "cases": [
+    "schema/table search and table click load data; 100/5 row pagination",
+    "column sort and value filter",
+    "column types/nullability and table switching reset the previous filter",
+    "rapid switching keeps the latest table; views are browsable",
+    "catalog refresh discovers a new table; empty table/search are distinguished",
+    "500px object stacks the table list and detail; table navigation remains operable",
+    "SQL and browser objects coexist independently; explicit snapshot has no credentials",
+    "browser variant and pinned rows restore without automatic reconnection"
+  ],
+  "fixtureSchema": "wa_browser_67f7a8c75493",
+  "fixtureRemoved": true
+}

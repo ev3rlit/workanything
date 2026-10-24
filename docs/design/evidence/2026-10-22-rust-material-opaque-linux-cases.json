@@ -1,0 +1,37 @@
+{
+  "adapter": "llvmpipe (LLVM 15.0.6, 128 bits) · Vulkan",
+  "cases": [
+    "real-native-gpu-glsl-naga-solid-color-uniform-png-readback",
+    "standalone-shader-canvas-object-produces-native-frame-with-original-source-preserved",
+    "native-top-left-coordinates-time-and-pointer-inputs",
+    "content-texture-four-stage-ordered-effect-chain",
+    "finite-policy-and-actual-glsl-errors-rejected-worker-recovery",
+    "explicit-shutdown-revokes-native-worker",
+    "native-shader-paint-clipped-ellipse-and-four-effects-compose-through-cpu-content",
+    "fresh-export-materialization-preserves-original-source-separate-from-private-frames",
+    "existing-typed-variable-color-and-boolean-uniforms-render-real-gpu-pixels",
+    "offset-subtree-fixed-crop-does-not-stretch-overflowing-child-content",
+    "local-content-identity-applies-own-rotation-and-opacity-once-with-world-bounds",
+    "ancestor-rotation-and-clip-preserved-after-local-gpu-content",
+    "own-outer-shadow-extents-and-pixels-survive-gpu-content-effect",
+    "object-local-shared-snapshot-recomposes-identical-world-pixels-without-gpu",
+    "private-live-widget-pixels-enter-preview-only-and-stale-source-is-rejected",
+    "long-instance-virtual-child-effect-overrides-remain-separate-from-original-document",
+    "full-5000-object-document-plus-approved-script-preview-has-independent-gpu-export-budget",
+    "authenticated-image-above-shared-data-limit-binds-only-after-raw-validation-with-identical-gpu-pixels",
+    "font-backed-wrapped-text-local-baselines-and-inherited-typography-match-cpu-after-gpu-content",
+    "explicit-shared-png-fallback-works-after-worker-shutdown-with-source-and-widget-children-preserved",
+    "owned-stalled-worker-hard-deadline-process-group-cleanup"
+  ],
+  "hostSourceSha256": "30bdb9c54a387fd17164b92b548f2ee0a7c80199741b0c139dd18ec1f4e2030b",
+  "limits": [
+    "Actual native GPU pixels and isolated worker; egui GUI and exported document snapshots are separate",
+    "No historical WebGL proof reused"
+  ],
+  "platform": "linux",
+  "schemaVersion": 1,
+  "status": "passed",
+  "verifierSha256": "9bb0efc25f51aab852a73310ba630bbfcc377be32a8ebeb6694e1f68980d48d6",
+  "verifierSourceSha256": "35082a4785b366c3d1fd1a1e0460a7bcba132309efe8258c9d5fcb0c28b4c54d",
+  "workerSha256": "f46f2546df1c481cf4e59732d8cb85cc188f64e7ee5c81712490ec569c7e71bf"
+}

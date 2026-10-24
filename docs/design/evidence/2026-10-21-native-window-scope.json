@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "verifiedAt": "2026-10-21T16:08:23.756Z",
+  "scope": "실제 전용 Linux X11의 자기 OS 창 네 개를 승인 등록하고 현재 Rust 서버·CLI·NativeHost로 문서 삭제 뒤 캡처 receiver와 4개 세션 슬롯을 회수하는 수명·복구 검증.",
+  "problem": "캔버스·프로젝트를 삭제하면 공통 권한 조회는404가 되지만 기존 NativeHost 캡처 세션이 남아 공개 close로 접근할 수 없고 전역4개 슬롯을 계속 점유할 수 있던 코드 경로를 수리했다. 수정 전 실제 실패 실행을 했다고 주장하지 않는다.",
+  "invariant": "확실히 삭제된 해당 설치의 캔버스/프로젝트 캡처만 닫고 원래 OS 창·프로세스와 다른 설치·개인 세션은 보존한다. 호스트 장애는 이미 성공한 DB 삭제를 실패로 바꾸지 않는다.",
+  "implementation": {
+    "maintenance": "서버 private host token의 scope-inventory/projectId+canvasId opaque계약과 scope-close. 서버 시작 및15초 Skip주기의 singleflight, 유지보수 RPC각2초. DB 조회·namespace 오류는 삭제로 간주하지 않는다.",
+    "pendingOpen": "진행 중 open은 scope 취소를 검사해 늦은 캡처를 폐기한다. host 도착 이전에 지연된 create는 응답 전 공통 권한을 다시 검사하고 미확정 세션만 private delete로 정리한다.",
+    "compatibility": "오브젝트만 삭제한 경우 기존 owner CLI list/close를 보존한다. 캡처 receiver/스트림만 닫으며 원래 OS 창이나 프로세스를 종료하지 않는다.",
+    "namespace": "기존 server_private_config의 설치UUID. 같은 DB의 재시작/백업복원은 유지, 새 DB는 다른UUID. 같은 private host token과 복제UUID를 공유한 동시 백업복제본은 같은 논리설치이며 다중 tenant 격리가 아니다.",
+    "rollout": "Rust 서버와 NativeHost를 함께 업데이트하고 Host를 재시작한다. legacy namespace 없는 runtime세션을 새 설치에 추측 연결하지 않으며 문서 데이터 migration은 아니다.",
+    "libraries": "기존 rusqlite, uuid, tokio, reqwest 및 Electron 공개API/기존 policy를 재사용했다. 새 DB schema/job store/의존성을 추가하지 않았다."
+  },
+  "command": "task verify:native-window:scope",
+  "platform": {
+    "os": "Linux",
+    "display": "dedicated Xvfb/Openbox X11",
+    "electron": "44.9.2",
+    "externalNetwork": false,
+    "ownWindows": 4
+  },
+  "final": {
+    "run": {
+      "label": "passed",
+      "original": ".analysis/product-runs/2026-10-21T16-07-36-453Z-native-window-d3b29a69",
+      "status": "passed",
+      "exitCode": 0,
+      "passedCases": 9,
+      "casesReached": 9,
+      "image": "sha256:7e97bc193a44620aded5a4990764b208f2904931bacc7bc8b758100a22b8b10e",
+      "rustSourceSha256": "136977b4e8497ac006f830789435e110ecab38d43bb80c0e3b86f67111b96637",
+      "unchangedFrozenSources": true,
+      "privateFixtureRemoved": true,
+      "raw": {
+        "path": "passed/native-window.json",
+        "bytes": 16660,
+        "sha256": "91a6b81362cbf3b502412605fe22a859b5b8aba7a1a347e1771fa7080aefdf2a",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-07-36-453Z-native-window-d3b29a69/native-window.json"
+      },
+      "harness": {
+        "path": "passed/harness-source.mjs",
+        "bytes": 19730,
+        "sha256": "d57144737d8cff8b20cb9a410418b956a821230ed028c16da80a004a2fe46d4a",
+        "exactCopyOf": "scripts/native-window/scope-lifecycle.mjs"
+      }
+    },
+    "image": "sha256:7e97bc193a44620aded5a4990764b208f2904931bacc7bc8b758100a22b8b10e",
+    "rustSourceSha256": "136977b4e8497ac006f830789435e110ecab38d43bb80c0e3b86f67111b96637",
+    "cases": [
+      {
+        "name": "start exact own four windows native host and namespace-aware Rust",
+        "status": "passed",
+        "details": {
+          "ownWindows": 4,
+          "namespaceOpaque": true,
+          "receivers": 0
+        },
+        "milliseconds": 2225
+      },
+      {
+        "name": "four real captures deleted with their canvases free all slots and preserve original OS windows",
+        "status": "passed",
+        "details": {
+          "captures": 4,
+          "actualCliJpegBytes": 3992,
+          "slotsReusedForFifth": true,
+          "receivers": 0,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 15261
+      },
+      {
+        "name": "object deletion preserves owner CLI list and close while project deletion cleans captures",
+        "status": "passed",
+        "details": {
+          "objectOwnerClosePreserved": true,
+          "projectCapturesClosed": 2,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 1360
+      },
+      {
+        "name": "host transport outage does not fail document deletion and reconnect reconciles the orphan",
+        "status": "passed",
+        "details": {
+          "deleteMs": 3,
+          "statusReturned200": true,
+          "reconciledAfterReconnect": true,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 13218
+      },
+      {
+        "name": "server restart reuses namespace and reclaims a deletion made while the host was unreachable",
+        "status": "passed",
+        "details": {
+          "namespacePreserved": true,
+          "orphanReclaimed": true,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 464
+      },
+      {
+        "name": "fresh database scope cleanup cannot enumerate or close another installation private capture",
+        "status": "passed",
+        "details": {
+          "freshNamespacesDiffer": true,
+          "otherCaptureSurvived": true,
+          "inventoryHasOnlyOpaqueScopeCounts": true,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 775
+      },
+      {
+        "name": "scope deletion cancels an actual capture whose own receiver navigation is pending",
+        "status": "passed",
+        "details": {
+          "lateSessionPublished": false,
+          "actualPendingReceiverClosed": true,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 986
+      },
+      {
+        "name": "request delayed before host arrival is cleaned after deleted-canvas revalidation",
+        "status": "passed",
+        "details": {
+          "deletedCanvasResponse404": true,
+          "maintenanceDeferredForAclCleanupBranch": true,
+          "uncommittedAllocationReclaimed": true,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 245
+      },
+      {
+        "name": "stopped backup and restore retain this logical installation namespace",
+        "status": "passed",
+        "details": {
+          "namespacePreserved": true,
+          "restoredDocumentAccessible": true,
+          "originals": {
+            "windows": 4,
+            "pidUnchanged": true
+          }
+        },
+        "milliseconds": 104
+      }
+    ],
+    "isolation": {
+      "nonRoot": true,
+      "network": "none",
+      "readOnlyRoot": true,
+      "capDropAll": true,
+      "noNewPrivileges": true,
+      "selectedOwnFixtureOnly": true,
+      "memoryBytes": 3221225472,
+      "sharedMemoryBytes": 1073741824,
+      "pidsLimit": 384
+    },
+    "cleanup": {
+      "ownedTestProcessesStopped": true,
+      "explicitTestExit": true,
+      "productNormalQuitNotClaimed": true
+    }
+  },
+  "earlierHarnessRuns": [
+    {
+      "label": "expectation-race",
+      "original": ".analysis/product-runs/2026-10-21T15-56-27-317Z-native-window-77f52e8c",
+      "status": "failed",
+      "exitCode": 1,
+      "passedCases": 7,
+      "casesReached": 8,
+      "image": "sha256:3c580aff0235a2a611c70b115094ae04e501d4e4ef0702006e0779671d85b823",
+      "rustSourceSha256": "136977b4e8497ac006f830789435e110ecab38d43bb80c0e3b86f67111b96637",
+      "unchangedFrozenSources": true,
+      "privateFixtureRemoved": true,
+      "raw": {
+        "path": "expectation-race/native-window.json",
+        "bytes": 17001,
+        "sha256": "8a6b14367ba769bdeb06e1b6538dbdedc8e3b805bc6dd02eec0e20c5511d1ae4",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T15-56-27-317Z-native-window-77f52e8c/native-window.json"
+      },
+      "harness": {
+        "path": "expectation-race/harness-source.mjs",
+        "bytes": 19507,
+        "sha256": "25e025bf68e3090d4e350910289781a4b7e888378e62f473635c5dd292499331",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T15-56-27-317Z-native-window-77f52e8c/harness-source.mjs"
+      }
+    },
+    {
+      "label": "immediate-assertion",
+      "original": ".analysis/product-runs/2026-10-21T16-06-14-150Z-native-window-f4f444d5",
+      "status": "failed",
+      "exitCode": 1,
+      "passedCases": 7,
+      "casesReached": 8,
+      "image": "sha256:11321252ea1aa37a5b7065e825b9ff8699b0c1cdffc4b1932831e91967513781",
+      "rustSourceSha256": "136977b4e8497ac006f830789435e110ecab38d43bb80c0e3b86f67111b96637",
+      "unchangedFrozenSources": true,
+      "privateFixtureRemoved": true,
+      "raw": {
+        "path": "immediate-assertion/native-window.json",
+        "bytes": 16719,
+        "sha256": "89d2f7ca8e1b8644ecfb4bb2d72cfb29784db387fb2bdc3e3aec1b20ce61273e",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-06-14-150Z-native-window-f4f444d5/native-window.json"
+      },
+      "harness": {
+        "path": "immediate-assertion/harness-source.mjs",
+        "bytes": 19674,
+        "sha256": "6a8016ca03f135f8bab31b589921a5c1959df394b1ab7e29f40edf765186d8b7",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-06-14-150Z-native-window-f4f444d5/harness-source.mjs"
+      }
+    }
+  ],
+  "earlierFailureInterpretation": [
+    {
+      "label": "expectation-race",
+      "line": "request helper24:362 / delayed-host branch72",
+      "assertion": "400 !== 404; body.code=NATIVE_SCOPE_GONE",
+      "observation": "삭제 뒤 비동기 inventory가 지연create 해제와 경쟁해 host가 진행중 open을 취소했다. 원본상 성공 응답/늦은 세션 publish는 관찰되지 않았다.",
+      "change": "8번만 유지보수RPC를 proxy503으로 분리해 post-ACL 경로를 독립 검증했다."
+    },
+    {
+      "label": "immediate-assertion",
+      "line": "harness-source.mjs72:503",
+      "assertion": "1 !== 0",
+      "exactSequence": "await opening;assert.equal(await receivers(),0);deferMaintenance=false;await empty(ns);",
+      "observation": "404 응답 직후 비동기 receiver정리보다 즉시 단정이 먼저 실행됐다. 이 실패만으로 이후 정리 여부를 추정하지 않는다.",
+      "finalSequence": "await opening;await empty(ns);await eventually(post-ACL asynchronous receiver cleanup, receivers===0);deferMaintenance=false;",
+      "finalObservation": "최종실행은 유지보수503 상태에서 host inventory empty와receiver0을 실제 확인했고8번245ms통과했다."
+    }
+  ],
+  "cancelledBuild": {
+    "original": ".analysis/product-runs/2026-10-21T15-51-00-813Z-native-window-cef6d9b5",
+    "status": "cancelled-before-runtime",
+    "reason": "최초 삭제 hook 위치와 harness 교정 중 자신이 시작한 build만 명시 SIGINT. Docker context-cancelled130. 실행시간 초과나 제품 실행 실패가 아니다."
+  },
+  "validation": {
+    "parentTaskCheck": {
+      "status": "passed",
+      "rust": 97,
+      "web": 107,
+      "desktop": 8,
+      "nativeHost": 34,
+      "refsPresent": 3,
+      "refsSkipped": 0,
+      "source": "validation/task-check.log"
+    },
+    "note": "부모의 전체 task check와 이 공개 근거 작성 후 실행한 task docs:check 원본을 각각 보존한다. check는 실제 Linux 수명 fixture나 별도 macOS 종료 검증을 대신하지 않는다.",
+    "docsCheck": {
+      "status": "passed",
+      "markdown": 119,
+      "json": 304,
+      "jsonExamples": 5,
+      "source": "validation/docs-check.log"
+    }
+  },
+  "limits": [
+    "전용 자기4창의 API/CLI/capture 수명검증이다. 두 제품GUI·물리키보드·이미지정확도 전체·장시간stream을 새로 검증했다고 주장하지 않는다.",
+    "Linux X11 한정. macOS·Windows·Wayland/PipeWire와 일반 사용자 데스크톱 지원으로 확대하지 않는다.",
+    "별도26956073 한시간 immutable image시험 및 macOS SDK종료tail 진단은 이 실행과 독립이다. 그 상태나 원인을 이 근거로 판정하지 않는다.",
+    "fixture 마지막 app.exit(0)은 자기 테스트 프로세스 청소이며 제품 정상 quit 성공 검증이 아니다.",
+    "호스트 토큰을 공유하는 운영자는 같은 신뢰 경계다. 새DB UUID분리 검증을 모든 임의DB/tenant 보안격리로 일반화하지 않는다."
+  ],
+  "artifacts": {
+    "directory": "docs/design/evidence/native-window-scope-2026-10-21",
+    "readme": "docs/design/evidence/native-window-scope-2026-10-21/README.md",
+    "manifest": "docs/design/evidence/native-window-scope-2026-10-21/manifest.json"
+  }
+}

@@ -1,0 +1,181 @@
+--- original/main.cjs
++++ diagnostic/main.cjs
+@@ -64,6 +64,46 @@
+   restarts = 0,
+   opening;
+ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
++// WA_QUIT_TRACE_BEGIN:helper
++
++const quitTraceEnabled = testMode && process.env.WA_DESKTOP_QUIT_TRACE === "1" &&
++  !!process.env.WA_DESKTOP_TEST_PROFILE && path.resolve(process.env.WA_DESKTOP_TEST_PROFILE) === userData &&
++  path.basename(userData) === "profile" && path.basename(path.dirname(userData)).startsWith("wa-gpu-quit-");
++let quitTraceSequence = 0, quitTraceRequests = 0, quitTraceStops = 0, quitTraceBeforeQuits = 0;
++function quitTrace(event, details = {}) {
++  if (!quitTraceEnabled || quitTraceSequence >= 512) return;
++  try {
++    const read = callback => { try { return callback(); } catch { return null; } };
++    require("node:fs").writeSync(2, "[WA_QUIT_TRACE]" + JSON.stringify({ event, sequence: ++quitTraceSequence, at: Date.now(), pid: process.pid,
++      requestSequence: quitTraceRequests, stopSequence: quitTraceStops, beforeQuitSequence: quitTraceBeforeQuits,
++      quitting, quitReady, stopping, serverPid: server?.pid ?? null,
++      serverExitCode: server?.exitCode ?? null, mainPresent: !!mainWindow,
++      mainDestroyed: read(() => mainWindow?.isDestroyed() ?? true), settingsPresent: !!settingsWindow,
++      windowCount: read(() => BrowserWindow.getAllWindows().length), resourceTypes: process.getActiveResourcesInfo().slice(0,64), ...details }) + "\n");
++  } catch {}
++}
++function quitTraceStatus(status, queryCompleted) {
++  return { queryCompleted, statusPresent: !!status, guardWouldWarn: /저장 중|오프라인|로컬에/.test(status),
++    offline: /오프라인/.test(status), saving: /저장 중/.test(status), serverSaved: /서버에 저장됨/.test(status),
++    deviceStored: /기기에 저장됨/.test(status), deviceBusy: /기기 저장 중/.test(status) };
++}
++if (quitTraceEnabled) {
++  quitTrace("trace-enabled");
++  for (const event of ["will-quit", "quit"]) app.on(event, (value, code) => quitTrace(event, { defaultPreventedAtObserver: !!value.defaultPrevented, code }));
++  process.once("beforeExit", code => quitTrace("node-before-exit", { code }));
++  process.once("exit", code => quitTrace("node-exit", { code }));
++  app.on("render-process-gone", (_event, contents, value) => quitTrace("render-process-gone", { webContentsId: contents.id, reason: value.reason, exitCode: value.exitCode }));
++  app.on("child-process-gone", (_event, value) => quitTrace("child-process-gone", { type: value.type, reason: value.reason, exitCode: value.exitCode }));
++  app.on("browser-window-created", (_event, window) => {
++    const windowId=window.id;
++    quitTrace("window-created", { windowId });
++    window.on("close", event => quitTrace("window-close-observer", { windowId, defaultPreventedAtObserver: event.defaultPrevented }));
++    window.on("closed", () => quitTrace("window-closed-observer", { windowId }));
++    window.webContents.on("destroyed", () => quitTrace("webcontents-destroyed", { windowId }));
++    window.webContents.on("will-prevent-unload", () => quitTrace("will-prevent-unload", { windowId }));
++  });
++}
++// WA_QUIT_TRACE_END:helper
+ const webPreferences = {
+   nodeIntegration: false,
+   contextIsolation: true,
+@@ -164,12 +204,22 @@
+   return { ...env, RUST_LOG: "error", WA_PUBLIC_SIGNUP: "true" };
+ }
+ async function stopServer() {
++// WA_QUIT_TRACE_BEGIN:stop-start
++  const quitTraceStopId = quitTraceEnabled ? ++quitTraceStops : null;
++  quitTrace("stop-server-start", { stopId: quitTraceStopId });
++// WA_QUIT_TRACE_END:stop-start
+   clearTimeout(restartTimer);
+   if (!server) return;
+   stopping = true;
+   const child = server;
++// WA_QUIT_TRACE_BEGIN:child-exit-observer
++  if (quitTraceEnabled) child.once("exit", (code, signal) => quitTrace("server-child-exit", { stopId: quitTraceStopId, childPid: child.pid, code, signal }));
++// WA_QUIT_TRACE_END:child-exit-observer
+   server = undefined;
+   child.stdin.end();
++// WA_QUIT_TRACE_BEGIN:child-eof
++  quitTrace("server-child-stdin-ended", { stopId: quitTraceStopId, childPid: child.pid });
++// WA_QUIT_TRACE_END:child-eof
+   for (
+     let n = 0;
+     n < 40 && child.exitCode === null && child.signalCode === null;
+@@ -188,6 +238,9 @@
+   if (child.exitCode === null && child.signalCode === null)
+     child.kill("SIGKILL");
+   stopping = false;
++// WA_QUIT_TRACE_BEGIN:stop-done
++  quitTrace("stop-server-done", { stopId: quitTraceStopId, childPid: child.pid, code: child.exitCode, signal: child.signalCode });
++// WA_QUIT_TRACE_END:stop-done
+ }
+ async function startLocal() {
+   await mkdir(dataDir, { recursive: true, mode: 0o700 });
+@@ -314,11 +367,20 @@
+   safeSession(mainWindow.webContents.session);
+   protect(mainWindow);
+   mainWindow.on("closed", () => {
++// WA_QUIT_TRACE_BEGIN:main-closed
++    quitTrace("main-window-closed");
++// WA_QUIT_TRACE_END:main-closed
+     mainWindow = undefined;
+   });
+   mainWindow.on("close", (event) => {
++// WA_QUIT_TRACE_BEGIN:main-close
++    quitTrace("main-window-close", { defaultPreventedAtHandler: event.defaultPrevented });
++// WA_QUIT_TRACE_END:main-close
+     if (quitting) return;
+     event.preventDefault();
++// WA_QUIT_TRACE_BEGIN:main-close-prevented
++    quitTrace("main-window-close-prevented");
++// WA_QUIT_TRACE_END:main-close-prevented
+     void requestQuit();
+   });
+   mainWindow.webContents.on(
+@@ -373,14 +435,31 @@
+   });
+ }
+ async function requestQuit() {
++// WA_QUIT_TRACE_BEGIN:request-start
++  const quitTraceRequestId = quitTraceEnabled ? ++quitTraceRequests : null;
++  quitTrace("request-quit-start", { requestId: quitTraceRequestId });
++// WA_QUIT_TRACE_END:request-start
+   if (quitting) return;
+   let status = "";
++// WA_QUIT_TRACE_BEGIN:query-start
++  let quitTraceQueryCompleted = false;
++  quitTrace("save-query-start", { requestId: quitTraceRequestId });
++// WA_QUIT_TRACE_END:query-start
+   try {
+     status = await mainWindow?.webContents.executeJavaScript(
+       "document.querySelector('.save-status')?.textContent || ''",
+     );
++// WA_QUIT_TRACE_BEGIN:query-completed
++    quitTraceQueryCompleted = true;
++// WA_QUIT_TRACE_END:query-completed
+   } catch {}
++// WA_QUIT_TRACE_BEGIN:query-result
++  quitTrace("save-query-result", { requestId: quitTraceRequestId, ...quitTraceStatus(status, quitTraceQueryCompleted) });
++// WA_QUIT_TRACE_END:query-result
+   if (/저장 중|오프라인|로컬에/.test(status)) {
++// WA_QUIT_TRACE_BEGIN:dialog-open
++    quitTrace("save-guard-dialog-open", { requestId: quitTraceRequestId });
++// WA_QUIT_TRACE_END:dialog-open
+     const answer = await dialog.showMessageBox(mainWindow, {
+       type: "warning",
+       message: "아직 서버에 반영되지 않은 변경이 있습니다.",
+@@ -390,9 +469,15 @@
+       defaultId: 0,
+       cancelId: 0,
+     });
++// WA_QUIT_TRACE_BEGIN:dialog-response
++    quitTrace("save-guard-dialog-result", { requestId: quitTraceRequestId, response: answer.response });
++// WA_QUIT_TRACE_END:dialog-response
+     if (answer.response === 0) return;
+   }
+   quitting = true;
++// WA_QUIT_TRACE_BEGIN:request-accepted
++  quitTrace("request-quit-accepted", { requestId: quitTraceRequestId });
++// WA_QUIT_TRACE_END:request-accepted
+   app.quit();
+ }
+ async function unloadMain() {
+@@ -523,8 +608,15 @@
+   else void connect().catch(showFailure);
+ });
+ app.on("before-quit", (event) => {
++// WA_QUIT_TRACE_BEGIN:before-quit
++  const quitTraceBeforeId = quitTraceEnabled ? ++quitTraceBeforeQuits : null;
++  quitTrace("before-quit", { beforeQuitId: quitTraceBeforeId, defaultPreventedAtHandler: event.defaultPrevented });
++// WA_QUIT_TRACE_END:before-quit
+   if (quitReady) return;
+   event.preventDefault();
++// WA_QUIT_TRACE_BEGIN:before-quit-prevented
++  quitTrace("before-quit-prevented", { beforeQuitId: quitTraceBeforeId });
++// WA_QUIT_TRACE_END:before-quit-prevented
+   if (!quitting) {
+     void requestQuit();
+     return;
+@@ -533,7 +625,13 @@
+   mainWindow?.destroy();
+   settingsWindow?.destroy();
+   void stopServer().finally(() => {
++// WA_QUIT_TRACE_BEGIN:stop-finally
++    quitTrace("before-quit-stop-finally", { beforeQuitId: quitTraceBeforeId });
++// WA_QUIT_TRACE_END:stop-finally
+     quitReady = true;
++// WA_QUIT_TRACE_BEGIN:ready
++    quitTrace("quit-ready", { beforeQuitId: quitTraceBeforeId });
++// WA_QUIT_TRACE_END:ready
+     mainWindow?.destroy();
+     settingsWindow?.destroy();
+     app.quit();

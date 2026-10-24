@@ -1,0 +1,33 @@
+{
+  "arch": "aarch64",
+  "compiler": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "elapsedMs": 3355,
+  "error": null,
+  "executableObservedSha256": "c866d264aa899aa11da2959385bc9dee690ce9f10dccd3421593f5780c301c04",
+  "os": "macos",
+  "pluginProbe": {
+    "asset": "data:text/plain;base64,ZGV2aWNlLXByaXZhdGUtYXNzZXQ=",
+    "networkBlocked": true,
+    "parentBlocked": true,
+    "storageBlocked": true
+  },
+  "schema": 1,
+  "scope": "actual native test harness; product multi-user UI and pixel/IME/Wayland verification remain separate",
+  "sourceSha256": {
+    "crates/wa-webview/Cargo.toml": "6449af4c85934a8c245b030a6fec06c8c83ab2d52b99b2575b538fc1712cdadb",
+    "crates/wa-webview/examples/verify.rs": "e271d5fc19631345747154ff2eebe87f578361a91ec1f84acdb31baeafd30a47",
+    "crates/wa-webview/src/bridge.rs": "2b102bd0a5546663d4d5ef87724e21d0a90c022a25ed469103abebd6ebcb3af2",
+    "crates/wa-webview/src/document.rs": "4910c3161d5c0b9cd7d96c773d260b96ec70cc366f9a1aba1be29e039e24de2b",
+    "crates/wa-webview/src/lib.rs": "adadccec03cf6880c0eaf05ad8b8e96276101d4e7eefd74d2c72360ec75bab92"
+  },
+  "success": true,
+  "tests": [
+    "native eframe parent and wry child creation",
+    "two independent incognito cookie stores",
+    "opaque sandbox plugin SDK ready/read/asset/proposal",
+    "plugin DOM/storage/network boundary",
+    "native zoom/clip/occlusion/focus cleanup",
+    "new incognito session after child destruction"
+  ],
+  "wryVersion": "0.53.5"
+}

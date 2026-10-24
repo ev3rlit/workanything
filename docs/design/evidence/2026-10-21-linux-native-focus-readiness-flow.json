@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "diagnosticOnly": true,
+  "scope": "Own Linux X11 exact fixture and current production native host only; no server/GUI claim. Production readiness helper reads real X11 properties, checks actual host session/control/stream and sends the allowed text through the real host RPC only after readiness. Fault path is a module-level OS integration test, not a full two-GUI/Rust run.",
+  "frame": {
+    "width": 720,
+    "height": 480,
+    "bytes": 8831
+  },
+  "cases": [
+    {
+      "name": "real missing EWMH property restored",
+      "status": "passed",
+      "durationMs": 337.5899580000005,
+      "dispatches": 1,
+      "propertyReads": 4,
+      "inputValue": "R"
+    },
+    {
+      "name": "persistent missing property bounded rejection",
+      "status": "passed",
+      "durationMs": 431.3241250000001,
+      "dispatches": 0
+    },
+    {
+      "name": "actual different active XID rejected",
+      "status": "passed",
+      "durationMs": 25.497083000000202,
+      "dispatches": 0
+    },
+    {
+      "name": "actual host control revoked while waiting",
+      "status": "passed",
+      "durationMs": 103.1860000000006,
+      "dispatches": 0
+    },
+    {
+      "name": "actual selected source dies while waiting",
+      "status": "passed",
+      "durationMs": 99.64641699999993,
+      "dispatches": 0
+    }
+  ],
+  "dispatches": 1,
+  "hostLog": "[187:1021/122719.859164:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[187:1021/122720.013708:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[187:1021/122720.013732:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n{\"ready\":true,\"nativeWindowHost\":true,\"platform\":\"linux-x11\",\"port\":37045,\"sandbox\":true,\"registrations\":0}\n"
+}

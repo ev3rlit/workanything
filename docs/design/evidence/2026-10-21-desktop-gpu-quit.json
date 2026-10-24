@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "sourceRun": ".analysis/product-runs/2026-10-21T11-07-19-534Z-desktop-gpu-quit-fa9d986f",
+  "sourceReportSha256": "759f1f6f45d60b65cbf8b162165807487cf02fef257775676668093747a41e3d",
+  "report": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "startedAt": "2026-10-21T11:07:19.536Z",
+    "package": {
+      "builtAt": "2026-10-21T11:05:25.770Z",
+      "manifest": "apps/desktop/dist/2026-10-21T11-05-14-804Z-9d316b88/desktop-build.json",
+      "electron": "44.9.2",
+      "rustProfile": "release",
+      "executableSha256": "7d29cc0d24f9a3f240ad86dd19c17a2355a0bd69b3e9a448e15207b99984e865",
+      "manifestSha256": "b6e80e924479cf958c2814912f01cdbd8aa24d9dfae58ce678643f2a0d85992d"
+    },
+    "rounds": [
+      {
+        "index": 1,
+        "status": "passed",
+        "stage": "complete",
+        "startedAt": "2026-10-21T11:07:25.804Z",
+        "noNodeInspector": true,
+        "rendererCdpOnly": true,
+        "appPid": 71946,
+        "serverPid": 71952,
+        "ready": true,
+        "instanceId": "49e15bb1-f258-4b49-8a5a-aaccaebf09d9",
+        "visibilityBefore": {
+          "state": "visible",
+          "focus": true
+        },
+        "visibilityAfter": {
+          "state": "visible",
+          "focus": true
+        },
+        "effectTimeBefore": 0.5494000000953674,
+        "gpu": {
+          "effectTimeBefore": 0.5494000000953674,
+          "effectTimeAfter": 1.7790999999046326,
+          "metrics": {
+            "renders": 10,
+            "errors": 0,
+            "workerRestarts": 0,
+            "totalMs": 339.19999980926514,
+            "maxMs": 255.80000019073486,
+            "queuePeak": 6,
+            "embeddedFontBytes": 0,
+            "captures": 1,
+            "captureTotalMs": 33.69999980926514,
+            "captureMaxMs": 33.69999980926514,
+            "encodeTotalMs": 21.500000953674316,
+            "encodeMaxMs": 8.099999904632568,
+            "encodedBytes": 121658
+          },
+          "angularSamples": {
+            "gpu-angular": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ],
+            "gpu-angular-zero": [
+              [
+                211,
+                89,
+                153,
+                255
+              ],
+              [
+                190,
+                91,
+                162,
+                255
+              ]
+            ],
+            "gpu-angular-turn": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ],
+            "gpu-angular-negative": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ]
+          },
+          "screenshot": "gpu-canvas-1.png",
+          "screenshotSha256": "6fc5b147187c6d5fc6f89f4230fee669c1b935e3450041af037f5b01a5959a1b"
+        },
+        "rendererDebuggerDisconnected": true,
+        "documentSurvivedDetach": {
+          "nativeClientId": "18e15d99-e015-4668-a32b-706cdf4a348e",
+          "appliedRevision": "f0f4ecd3-d1fe-431f-b14a-9751ab6263ee",
+          "sameSocketAfterNewPeerChange": true
+        },
+        "normalTerminationRequested": true,
+        "exitMs": 861.4125829999994,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true
+      },
+      {
+        "index": 2,
+        "status": "passed",
+        "stage": "complete",
+        "startedAt": "2026-10-21T11:07:31.557Z",
+        "noNodeInspector": true,
+        "rendererCdpOnly": true,
+        "appPid": 72033,
+        "serverPid": 72036,
+        "ready": true,
+        "instanceId": "14cb1f8d-b27d-434e-8a50-41c6c0e5503a",
+        "visibilityBefore": {
+          "state": "visible",
+          "focus": true
+        },
+        "visibilityAfter": {
+          "state": "visible",
+          "focus": true
+        },
+        "effectTimeBefore": 0.4456999998092651,
+        "gpu": {
+          "effectTimeBefore": 0.4456999998092651,
+          "effectTimeAfter": 1.5620999999046326,
+          "metrics": {
+            "renders": 10,
+            "errors": 0,
+            "workerRestarts": 0,
+            "totalMs": 59.79999923706055,
+            "maxMs": 37.69999980926514,
+            "queuePeak": 6,
+            "embeddedFontBytes": 0,
+            "captures": 1,
+            "captureTotalMs": 21.40000009536743,
+            "captureMaxMs": 21.40000009536743,
+            "encodeTotalMs": 15.400000095367432,
+            "encodeMaxMs": 2.799999713897705,
+            "encodedBytes": 121706
+          },
+          "angularSamples": {
+            "gpu-angular": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ],
+            "gpu-angular-zero": [
+              [
+                211,
+                89,
+                153,
+                255
+              ],
+              [
+                190,
+                91,
+                162,
+                255
+              ]
+            ],
+            "gpu-angular-turn": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ],
+            "gpu-angular-negative": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ]
+          },
+          "screenshot": "gpu-canvas-2.png",
+          "screenshotSha256": "68273c1bb78800eedbd95eb2acb94d7903f13dab4600c5da3046504c3fb7ee0c"
+        },
+        "rendererDebuggerDisconnected": true,
+        "documentSurvivedDetach": {
+          "nativeClientId": "a17ce2cf-0df7-40c6-86a7-2fafa4f8fb78",
+          "appliedRevision": "4ec88a46-30a5-4a27-b0d1-cea4aca51487",
+          "sameSocketAfterNewPeerChange": true
+        },
+        "normalTerminationRequested": true,
+        "exitMs": 269.9057079999984,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true
+      },
+      {
+        "index": 3,
+        "status": "passed",
+        "stage": "complete",
+        "startedAt": "2026-10-21T11:07:36.033Z",
+        "noNodeInspector": true,
+        "rendererCdpOnly": true,
+        "appPid": 72080,
+        "serverPid": 72084,
+        "ready": true,
+        "instanceId": "1494730b-42c3-449d-a377-4106a2158bf3",
+        "visibilityBefore": {
+          "state": "visible",
+          "focus": true
+        },
+        "visibilityAfter": {
+          "state": "visible",
+          "focus": true
+        },
+        "effectTimeBefore": 0.43860000038146973,
+        "gpu": {
+          "effectTimeBefore": 0.43860000038146973,
+          "effectTimeAfter": 1.5564000000953675,
+          "metrics": {
+            "renders": 9,
+            "errors": 0,
+            "workerRestarts": 0,
+            "totalMs": 60.59999895095825,
+            "maxMs": 35.09999990463257,
+            "queuePeak": 6,
+            "embeddedFontBytes": 0,
+            "captures": 1,
+            "captureTotalMs": 20.40000009536743,
+            "captureMaxMs": 20.40000009536743,
+            "encodeTotalMs": 15.200000762939453,
+            "encodeMaxMs": 2.799999713897705,
+            "encodedBytes": 121714
+          },
+          "angularSamples": {
+            "gpu-angular": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ],
+            "gpu-angular-zero": [
+              [
+                211,
+                89,
+                153,
+                255
+              ],
+              [
+                190,
+                91,
+                162,
+                255
+              ]
+            ],
+            "gpu-angular-turn": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ],
+            "gpu-angular-negative": [
+              [
+                83,
+                101,
+                206,
+                255
+              ],
+              [
+                165,
+                94,
+                172,
+                255
+              ]
+            ]
+          },
+          "screenshot": "gpu-canvas-3.png",
+          "screenshotSha256": "f3010f825c07d05c6721e19aa5e3067f6b1719c63192b687d2af9a3820295819"
+        },
+        "rendererDebuggerDisconnected": true,
+        "documentSurvivedDetach": {
+          "nativeClientId": "88ac3f67-17f5-47e0-bbf2-68818a8bae98",
+          "appliedRevision": "97bec57d-d8e3-4c73-bc45-fe2a3ef80e44",
+          "sameSocketAfterNewPeerChange": true
+        },
+        "normalTerminationRequested": true,
+        "exitMs": 371.36675000000105,
+        "exitCode": 0,
+        "signal": null,
+        "appGone": true,
+        "serverGone": true,
+        "ownerRecordRemoved": true
+      }
+    ],
+    "sourceHashes": {
+      "scripts/tests/desktop-gpu-quit.mjs": "18f18836ff197fad0131be8bed506c79326c0e011bfdfd48fcbe45ebb3a90ace",
+      "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+      "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+    },
+    "sdk": {
+      "version": "1.64.1",
+      "coreBundleSha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+      "contract": "Installed connectOverCDPImpl supplies browserProcess.close=doClose; doClose awaits transport closeAndWait and artifact cleanup. Public Browser.close disconnects this connection, rather than issuing Electron app.quit."
+    },
+    "privateFixtureRemoved": true,
+    "finishedAt": "2026-10-21T11:07:40.572Z",
+    "changedSources": [],
+    "scope": "3/3 normal quit rounds passed. The planned probe reuses one private local-server profile and GPU-active shared canvas. No Node inspector. Renderer CDP observes time shader/effect progress, then public Browser.close disconnects. Independent authenticated peer observes the same native client applying a new revision after detach. Only normal exact-PID AppKit quit with exit0/server-owner cleanup counts as pass; no product hook/GPU or sandbox disabling/physical input claim."
+  },
+  "angularRegression": {
+    "cause": "Generated default/whole-turn Angular GLSL interpolated integer operands into float subtraction; negative whole turns could also join into a decrement token. Authored document values were unchanged.",
+    "productFiles": {
+      "apps/web/src/material.worker.ts": "899bae66a961d793e7d8fcbbe0545df17c98ab6f274a9b7ebe3ce610ce2ef912",
+      "apps/web/src/angularShader.ts": "deb0f2e23df1a1ada8b3178dcc11450ec5bdab8adfb9a28b727e6b72049371a1",
+      "apps/web/tests/angularShader.test.ts": "6a7a8d23a317b342259ac0a347117223205b33edd1cb2365fdb3b079b4f48b4d"
+    },
+    "packagedSourceMap": "apps/desktop/dist/2026-10-21T11-05-14-804Z-9d316b88/WorkAnything-darwin-arm64/WorkAnything.app/Contents/Resources/web/assets/material.worker-Dro0_JKu.js.map",
+    "packagedSourceMapSha256": "45778310c7ddd77b379d5a8b7a2898cb4565c2a3b579f8fc2cd6ac89f362993b",
+    "twoProductSourcesMatchPackagedSourceMap": true,
+    "unitVerification": {
+      "task": "task test:web",
+      "beforeFix": {
+        "failed": 6,
+        "passed": 96,
+        "files": 15
+      },
+      "afterFix": {
+        "passed": 104,
+        "files": 15,
+        "newTests": 9
+      },
+      "otherChecks": [
+        "task lint:web PASS",
+        "task fmt:web:files for these three files PASS",
+        "node --check scripts/tests/desktop-gpu-quit.mjs PASS"
+      ]
+    },
+    "actualGpuModels": [
+      "default angle omitted",
+      "explicit angle0 with cx0/cy100/rx100/ry200",
+      "angle360",
+      "angle-360"
+    ],
+    "actualGpuEvidence": "Each of three rounds decoded the common SVG-wrapped GPU PNG, sampled two opaque distinct RGBA values for each Angular model and recorded zero material errors. Time fill/effect and actual Mesh remained active in the same seven-material scene.",
+    "originalFailure": {
+      "evidence": "docs/design/evidence/2026-10-21-angular-glsl-red.json",
+      "sourceRun": ".analysis/product-runs/2026-10-21T10-55-58-562Z-desktop-gpu-quit-324c71c8",
+      "sha256": "6a6f3000c8ed67c3bad1a2f3c3e1de2940f9e880a070b1efbf3fd06f46d211d1"
+    },
+    "startupOnlyAttempt": {
+      "sourceRun": ".analysis/product-runs/2026-10-21T11-05-59-236Z-desktop-gpu-quit-0e58369b",
+      "stage": "app/server readiness exceeded25s before any GPU or CDP observation",
+      "classification": "startup boundary in child execution; cause not isolated, not a recurrence of the Angular GPU error"
+    },
+    "earlierAttemptsPreserved": [
+      ".analysis/product-runs/2026-10-21T10-48-25-441Z-desktop-gpu-quit-343b1cd8",
+      ".analysis/product-runs/2026-10-21T10-50-34-202Z-desktop-gpu-quit-6b5ca0db"
+    ]
+  },
+  "snapshotBoundary": "Only the fixed macOS arm64 Electron44.9.2 release bundle built11:05:25.770Z, manifest9d316b88. Later native-host integration or later current source is not covered.",
+  "limits": [
+    "The installed Playwright1.64.1 connectOverCDP transport close path was read and exercised. This is not an explanation or fix for earlier intermittent ElectronApplication/main Node-inspector shutdown delays.",
+    "The same real native client applied a new peer revision after renderer debugger detach. No debugger command was sent after detach.",
+    "Only exact-PID AppKit normal terminate with exit0 and app/server/owner cleanup counts as pass; no app.exit, force termination, sandbox/GPU disabling, user profiles, other apps or permission changes.",
+    "Three bounded rounds are not a soak test or a claim for every OS/GPU. Screenshot is captured before each current-round detach; the later peer ACK is recorded separately."
+  ]
+}

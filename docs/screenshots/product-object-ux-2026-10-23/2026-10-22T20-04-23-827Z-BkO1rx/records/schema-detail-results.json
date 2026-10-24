@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": [
+    "Schema 오브젝트 선택으로 예제 JSON 연결",
+    "중첩local $ref 검증·/profile/count 오류위치",
+    "공동원문 탭 실제수정·stale→재검증",
+    "누락ref 안내·원문수정·복구"
+  ],
+  "screenshots": [
+    "design-schema-reference-error.png",
+    "design-schema-reference-fixed.png",
+    "design-schema-reference-missing.png",
+    "design-schema-reference-recovered.png"
+  ]
+}

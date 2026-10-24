@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "stage": "retry",
+  "results": [
+    {
+      "todo": "OBJ-X01",
+      "pluginId": "org.workanything.ux-error-47c82874",
+      "objectType": "plugin:org.workanything.ux-error-47c82874",
+      "checks": [
+        "새설치 manifest 개별 실제iframe",
+        "runtime throw→host 안내·원문/opaque 보존",
+        "명시 다시확인→renderer 재기동",
+        "복구후 실제SDK쓰기·정규저장"
+      ],
+      "screenshots": [
+        "design-extension-renderer-before.png",
+        "design-extension-renderer-failed-preserved.png",
+        "design-extension-renderer-recovered.png"
+      ]
+    }
+  ],
+  "expectedFaults": []
+}

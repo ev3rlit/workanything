@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "verifiedAt": "2026-10-21T16:30:13.481Z",
+  "scope": "화면 문구 정규식의 독립 저장 확인 공백을 구조화된 현재 문서 상태 계약으로 수리. native C++ 종료 tail 또는 실제 OS modal 조작 검증은 아니다.",
+  "baseline": {
+    "mainSha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+    "desktopTestPass": 8,
+    "desktopTestFailures": 3,
+    "failures": [
+      "connecting+pending1에서dialog0!=1",
+      "denied+pending1에서dialog0!=1",
+      "저장상태조회reject에서dialog0!=1"
+    ],
+    "source": "before/baseline-tests.log"
+  },
+  "contract": {
+    "attribute": "data-wa-save-state",
+    "version": 1,
+    "documentFields": [
+      "connection",
+      "pending",
+      "localReady",
+      "localStored",
+      "localError:boolean"
+    ],
+    "none": "명시적인 로그인/문서함/읽기 전용snapshot 또는 mainWindow없음",
+    "unknown": "marker없음·복수·잘못된형식·조회실패",
+    "confirmation": "online/pending0/localReady/localStored/localError=false인문서와kind:none만무확인. 나머지현재문서·unknown은사용자확인. 취소는편집유지.",
+    "notAdded": [
+      "flush",
+      "새자동쓰기",
+      "전체문서스캔",
+      "강제종료",
+      "native종료deadline변경"
+    ]
+  },
+  "implementation": {
+    "main": "apps/desktop/main.cjs:402",
+    "web": "apps/web/src/App.tsx:805",
+    "helper": "apps/web/src/saveState.ts",
+    "sameContractForConnectionChange": true,
+    "protectedBlocks": [
+      {
+        "name": "DPO policy",
+        "bytes": 586,
+        "sha256": "4f91872ab22e1c583bc4d2dc67f28e0ae5bad61bea061f7040c38ebc18e72dba",
+        "byteIdentical": true
+      },
+      {
+        "name": "owned server stop",
+        "bytes": 831,
+        "sha256": "3091cf64a9de12ea4c55816cda5d5cf92f2401f6613ba7005653e73ee88eeb90",
+        "byteIdentical": true
+      },
+      {
+        "name": "final quitShutdown gate",
+        "bytes": 552,
+        "sha256": "254cae19bab21009c51985a925360ac596b486b63ab28c5cfca8dfb2e3e2a056",
+        "byteIdentical": true
+      }
+    ],
+    "policyByteIdentical": true,
+    "actualAsarMainSha256": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+    "sourceMaps": [
+      {
+        "source": "apps/web/src/App.tsx",
+        "bundleMap": "assets/index-B7rhUt5Z.js.map",
+        "index": 379,
+        "sha256": "26da424b10c87005caca1045914235829d206d57efbd2e63c755791b282a7eeb",
+        "matchesFrozenSource": true
+      },
+      {
+        "source": "apps/web/src/saveState.ts",
+        "bundleMap": "assets/index-B7rhUt5Z.js.map",
+        "index": 137,
+        "sha256": "49d70c31d9a865ef5882df1f112b99b55142a645c6acb3bb7eebb143fa681955",
+        "matchesFrozenSource": true
+      }
+    ]
+  },
+  "production": {
+    "manifest": "apps/desktop/dist/2026-10-21T16-28-00-507Z-370475fd/desktop-build.json",
+    "manifestSha256": "582bb37b892315730ac6c075446190ca9d2aca628155f51ce5557b17cf9bdf7b",
+    "mainSha256": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "raw": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/desktop-save-guard.json",
+    "cases": [
+      {
+        "name": "freeze current production package and open own app",
+        "status": "passed",
+        "details": {
+          "mainMatchesBuild": true,
+          "productionWeb": true,
+          "ownProfile": true,
+          "ownServer": true,
+          "dialogResponse": "mocked cancel"
+        },
+        "milliseconds": 1581
+      },
+      {
+        "name": "real editor change remains pending after real permission revocation",
+        "status": "passed",
+        "details": {
+          "state": {
+            "version": 1,
+            "kind": "document",
+            "connection": "denied",
+            "pending": 1,
+            "localReady": true,
+            "localStored": true,
+            "localError": false
+          },
+          "guardRequiresConfirmation": true,
+          "realAclChange": true,
+          "clientUpdatesWithheld": 1,
+          "mockDialogCalls": 1,
+          "actualMainQuitRequest": true,
+          "appAliveAfterCancel": true,
+          "nativeModalTest": false
+        },
+        "milliseconds": 1661
+      },
+      {
+        "name": "reconnect while pending still requires confirmation and cancellation preserves edit",
+        "status": "passed",
+        "details": {
+          "state": {
+            "version": 1,
+            "kind": "document",
+            "connection": "connecting",
+            "pending": 1,
+            "localReady": true,
+            "localStored": true,
+            "localError": false
+          },
+          "guardRequiresConfirmation": true,
+          "authWithheld": true,
+          "mockDialogCalls": 1,
+          "actualMainQuitRequest": true,
+          "appAliveAfterCancel": true,
+          "nativeModalTest": false
+        },
+        "milliseconds": 207
+      },
+      {
+        "name": "real server ACK and IndexedDB completion remove confirmation requirement",
+        "status": "passed",
+        "details": {
+          "state": {
+            "version": 1,
+            "kind": "document",
+            "connection": "online",
+            "pending": 0,
+            "localReady": true,
+            "localStored": true,
+            "localError": false
+          },
+          "guardRequiresConfirmation": false,
+          "predicate": "exact packaged main pure functions in separate VM",
+          "actualServerContainsLocalEdit": true
+        },
+        "milliseconds": 106
+      },
+      {
+        "name": "dashboard explicitly reports no current document",
+        "status": "passed",
+        "details": {
+          "state": {
+            "version": 1,
+            "kind": "none"
+          },
+          "guardRequiresConfirmation": false,
+          "predicate": "exact packaged main pure functions in separate VM"
+        },
+        "milliseconds": 137
+      },
+      {
+        "name": "one final dashboard SDK close follows existing normal exit boundary",
+        "status": "passed",
+        "details": {
+          "normalExitMs": 3158,
+          "appGone": true,
+          "serverGone": true,
+          "unexpectedDialogCalls": 0,
+          "nativeModalTest": false
+        },
+        "milliseconds": 3158
+      }
+    ],
+    "privateFixtureRemoved": true
+  },
+  "verification": {
+    "taskCheck": {
+      "status": "passed",
+      "rust": 97,
+      "web": 109,
+      "desktop": 13,
+      "nativeHost": 34,
+      "refs": 3,
+      "refsSkipped": 0,
+      "source": "validation/task-check.log"
+    },
+    "actualTask": "task verify:desktop-save-guard",
+    "actualCasesPassed": 6,
+    "nativeModalTest": false,
+    "queryErrorAndMalformedStates": "실제main모듈의VM회귀로검증.실제OSrenderer crash/modal장면으로확대하지않는다.",
+    "docsCheck": {
+      "status": "passed",
+      "markdown": 120,
+      "json": 327,
+      "jsonExamples": 5,
+      "source": "validation/docs-check.log"
+    }
+  },
+  "earlierHarnessFailures": [
+    {
+      "source": ".analysis/product-runs/2026-10-21T16-28-45-855Z-desktop-save-guard-b4a4d509/desktop-save-guard.json",
+      "status": "failed-before-document-guard",
+      "observation": "초기문서기다림실패·추가화면관측없음",
+      "reason": "hash만goto하여이미열린Reactauthstate를갱신하지않음.두번째관측후page.reload로fixture수리.",
+      "cleanup": "자기실패fixture만강제정리,정상종료로계산하지않음"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T16-29-37-467Z-desktop-save-guard-a356db9d/desktop-save-guard.json",
+      "status": "failed-before-document-guard",
+      "observation": "실제로그인화면/marker kind:none 관측",
+      "reason": "hash만goto하여이미열린Reactauthstate를갱신하지않음.두번째관측후page.reload로fixture수리.",
+      "cleanup": "자기실패fixture만강제정리,정상종료로계산하지않음"
+    }
+  ],
+  "limits": [
+    "Own disposable profile and local server only; no user data or OS permissions changed.",
+    "WebSocket fault gate withholds client update/auth messages; no document state, ACK, storage completion or permission response is fabricated.",
+    "Saved/dashboard predicate checks execute the exact packaged main pure functions in a separate VM against actual renderer marker data. Pending-state cancel checks execute the actual app.quit handler.",
+    "Native dialog is replaced with a recorded cancel response. This is not an OS modal UI test.",
+    "Final dashboard SDK close keeps the existing12s normal-exit boundary. A native quit tail failure is recorded independently and never converted into successful cleanup."
+  ],
+  "related": {
+    "saveContract": "docs/design/architecture.md:38",
+    "reentry": "docs/design/evidence/2026-10-21-desktop-quit-reentry.json",
+    "nativeTail": "docs/design/evidence/2026-10-21-desktop-scope-followup.json"
+  },
+  "artifacts": {
+    "directory": "docs/design/evidence/desktop-save-guard-2026-10-21",
+    "manifest": "docs/design/evidence/desktop-save-guard-2026-10-21/manifest.json"
+  }
+}

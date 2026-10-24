@@ -1,0 +1,146 @@
+{
+  "date": "2026-10-21",
+  "scope": "Existing external agent + own model, optional device worker, explicit reviewed canvas mutations; MCP excluded",
+  "result": "passed",
+  "actualRun": ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39",
+  "actualTests": {
+    "count": 5,
+    "durationSeconds": 23.2,
+    "files": [
+      "apps/web/tests/agents.e2e.ts",
+      "apps/web/tests/agent-extensions.e2e.ts",
+      "apps/web/tests/external-agent.e2e.ts",
+      "apps/web/tests/agent-alternatives.e2e.ts",
+      "apps/web/tests/agent-context.e2e.ts"
+    ]
+  },
+  "summaries": [
+    ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/agents-local-summary.json",
+    ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/agent-extension-summary.json",
+    ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/external-agent-summary.json",
+    ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/agent-alternatives-summary.json",
+    ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/agent-context-summary.json"
+  ],
+  "implemented": [
+    "User-owned external CLI/Skills path with optional external proposal submission; no model brokerage or automatic paid fallback",
+    "Device-local 0600 profiles; endpoint/key environment/absolute paths excluded from server advertisement and document",
+    "Self-hosted private durable jobs with actor/canvas ACL, lease, cancellation, restart interrupted status",
+    "Object-group preview hash, CAS, explicit confirmation, atomic document/history/idempotency/job receipt and broadcast/own undo",
+    "Shared core dependency closure for selected subtree, instance sources, verified namespace library metadata, variable binding/alias, scoped fonts, themes, asset refs and missing refs",
+    "Immutable plugin adapter/skill templates, explicit local process permission, asset hash recheck, disabled/uninstalled source blocks new execution",
+    "Logical sessions, per-run role/reasoning/model, explicit file/image scopes, usage/cost boundaries, actual stage history and side-by-side alternatives",
+    "Design-to-code JS syntax validation reuses core UTF-16 mutations and Node --check; no automatic execution or checkout writes"
+  ],
+  "verification": {
+    "modelsLock": "scripts/agents/local-models.lock.json",
+    "actualModelNames": [
+      "Qwen2.5-Coder-0.5B-Instruct-Q4_K_M",
+      "Qwen2.5-0.5B-Instruct-Q4_K_M"
+    ],
+    "inference": "llama.cpp 0.7.0-dev build11669 macOS arm64, loopback only",
+    "externalExamplePython": "3.13.7",
+    "node": "22.16.0",
+    "actualFlow": [
+      "two concurrent model users",
+      "GUI partial apply + peer convergence + own undo",
+      "external tool reads skill and wa context, calls own endpoint once, wa agent propose, app approval",
+      "installed stdio package calls actual model",
+      "failed provider preserves manual collaboration, HTTP cancellation closes connection, Unix parent and child process groups terminate",
+      "role-specific two-model alternatives grouped by session, one adopted, stale candidate preserved",
+      "source dependencies previewed before queue; readonly dependency mutation rejected"
+    ],
+    "taskTest": {
+      "cliUnit": 4,
+      "cliContract": 10,
+      "core": 5,
+      "server": 51,
+      "webUnit": 20,
+      "log": ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/task-test.log"
+    },
+    "lint": ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/task-lint.log",
+    "build": ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/task-build.log",
+    "skillValidator": "official quick_validate.py via project-local uv PyYAML cache PASS",
+    "sourceAndArtifactManifest": ".analysis/product-tests/runs/2026-10-21T03-59-57-229Z-47139-ae2b9e39/frozen-build-manifest.json"
+  },
+  "failureAttemptsPreserved": [
+    {
+      "run": ".analysis/product-tests/runs/2026-10-21T03-19-20-607Z-13154-73e864ff",
+      "cause": "Small model proposed an unselected ID; no document change; constrained allowed IDs in schema."
+    },
+    {
+      "run": ".analysis/product-tests/runs/2026-10-21T03-22-40-080Z-15654-f935a953",
+      "cause": "Fixture reused an immutable package ID/version after edited example source; fixed fixture isolation with unique IDs."
+    },
+    {
+      "run": ".analysis/product-tests/runs/2026-10-21T03-23-48-214Z-16803-74026c91",
+      "cause": "Boundary flow passed but UI used older frozen CSS; updated frozen build after visual overflow fix."
+    },
+    {
+      "run": ".analysis/product-tests/runs/2026-10-21T03-47-30-503Z-35360-217a7ea1",
+      "cause": "Three tests passed; exact getByLabel fixture locator stalled, and external small model copied current title. Used accessible combobox locator; separated data/reference and explicit task; no-op normalization/preview rejected."
+    },
+    {
+      "run": ".analysis/product-tests/runs/2026-10-21T03-50-49-004Z-39106-d574fbeb",
+      "cause": "External flow passed; one small model returned invalid JSON in role comparison. Added explicit task framing, greedy generation, bounded summary and output-limit state. No automatic retry/fallback."
+    }
+  ],
+  "limits": [
+    "Specific paid Codex/Claude account inference was not invoked; installed versions/help only were inspected. Generic external CLI/stdio contract and the Python external tool were actually tested.",
+    "Vision was additionally tested with the explicit SmolVLM caption adapter on one real synthetic PNG; broader image understanding/OCR/design quality is not claimed.",
+    "Unix cancellation was actually verified on macOS; Windows child process tree cancellation is not claimed.",
+    "JavaScript syntax checks do not prove runtime semantics or complete generated application behavior.",
+    "Logical sessions do not automatically resume a provider conversation or replay interrupted paid requests.",
+    "Provider usage is reported by selected endpoint/tool and rates are user-entered; unknown cost remains unknown; hardware/hosting/provider fees are separate.",
+    "Final task fmt still reported parent-owned in-progress library/design files; owned agent/CLI sources were formatted, unrelated edits preserved."
+  ],
+  "screenshots": "docs/screenshots/product-agents-2026-10-21/README.md",
+  "privacy": "Artifact roots are 0700, no credential arguments in test commands, tokens never copied into public evidence/screenshots; private API traces remain in .analysis.",
+  "references": {
+    "openpencilCommit": "d155cd08c09cdb79f4c0a2c733dc5f9376765abd",
+    "files": [
+      "crates/op-editor-host-core/src/chat.rs",
+      "crates/op-editor-host-core/src/codegen_session.rs",
+      "crates/op-engine-ffi/src/editor_builtin_provider.rs",
+      "packages/op-vscode/src/vscode/skill-command.ts"
+    ],
+    "reuse": "Observed host/model/cancellation/skill boundaries; no source copied; WorkAnything uses own server ACL/CRDT and explicit device worker/proposal receipt."
+  },
+  "visionFollowUp": {
+    "result": "passed",
+    "run": ".analysis/product-tests/runs/2026-10-21T04-09-12-301Z-54867-2241077f",
+    "test": "apps/web/tests/agent-vision.e2e.ts",
+    "seconds": 4.7,
+    "summary": ".analysis/product-tests/runs/2026-10-21T04-09-12-301Z-54867-2241077f/agent-vision-summary.json",
+    "actualModel": "ggml-org/SmolVLM-256M-Instruct-GGUF at b9e4379657e1450d04d02eec8e345667265b0a00",
+    "actualCaption": " Red.",
+    "originalBytesDelivered": true,
+    "adapter": "Installed vision-caption stdio package; original model text packaged verbatim, explicit process opt-in; only selected prompt/images forwarded to VLM",
+    "limits": "Single synthetic dominant-color case; not arbitrary vision/OCR/design reconstruction accuracy",
+    "firstAttempt": {
+      "run": ".analysis/product-tests/runs/2026-10-21T04-07-26-989Z-53689-a11b9b85",
+      "result": "The small VLM copied a document JSON instruction; no diff approval or document mutation occurred. A separate explicitly installed caption adapter fits its actual output contract."
+    }
+  },
+  "currentNativeFollowUp": {
+    "result": "passed",
+    "durationSeconds": 2.3,
+    "actualRun": ".analysis/product-tests/runs/2026-10-21T04-38-20-335Z-76333-e5dd5271",
+    "source": ".analysis/product-runs/2026-10-21T04-34-43-913Z-current-agent-134a531a",
+    "test": "apps/web/tests/current-agent.e2e.ts",
+    "steps": [
+      "actual CLI skill register and skill show read by current conversation",
+      "actual CLI context with source nonce 134a531a",
+      "proposal directly authored by this already-running Codex conversation",
+      "actual wa agent propose and first-group preview",
+      "automated authorized browser explicitly approves first group; two apps converge",
+      "unselected second group original preserved; job partial",
+      "actual CLI context re-query confirms results"
+    ],
+    "modelApiInvokedByHelper": false,
+    "newAgentInvoked": false,
+    "modelIdentityVerifiedByServer": false,
+    "approval": "Explicit approval button in automated test browser; not claimed human manual approval",
+    "secrets": "Private fixture 0700 and credentials/proposal 0600; no token in public artifacts",
+    "boundary": "This demonstrates existing conversational agent reuse through actual wa CLI. Dedicated Codex CLI/Claude vendor invocation and arbitrary account/subscription combinations remain unverified."
+  }
+}

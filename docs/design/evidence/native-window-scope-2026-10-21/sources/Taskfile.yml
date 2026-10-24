@@ -1,0 +1,755 @@
+version: '3'
+
+# Task always runs commands at the repository root, including from docs/.
+dir: '{{.ROOT_DIR}}'
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CARGO_HOME: '{{.ROOT_DIR}}/.cache/cargo'
+  npm_config_cache: '{{.ROOT_DIR}}/.cache/npm'
+  WA_TASK_ARGS: '{{.CLI_ARGS}}'
+
+tasks:
+  default:
+    desc: 사용 가능한 명령 목록
+    cmds:
+      - task --list
+
+  doctor:
+    desc: 문서·Rust·Node 제품 빌드 도구 확인
+    cmds:
+      - python3 scripts/dev/manage.py doctor
+      - python3 scripts/dev/product.py doctor
+
+  deps:rust:
+    desc: 고정 Rust 의존성 다운로드 (네트워크)
+    cmds:
+      - python3 scripts/dev/product.py deps:rust
+
+  deps:web:
+    desc: lock 기반 웹 의존성 설치 (lock이 없으면 최초 npm install)
+    cmds:
+      - python3 scripts/dev/product.py deps:web
+
+  deps:web:add:
+    desc: 검토한 정확한 package 버전을 웹 workspace에 추가하고 lock 갱신
+    cmds:
+      - python3 scripts/dev/product.py deps:web:add
+
+  deps:
+    desc: Rust·웹 의존성 설치 (네트워크)
+    cmds:
+      - python3 scripts/dev/product.py deps
+
+  docs:check:
+    desc: 자체 문서의 UTF-8·로컬 링크·코드 펜스·JSON 검사 (네트워크 없음)
+    cmds:
+      - python3 scripts/dev/manage.py docs-check
+
+  docs:pen:fetch:
+    desc: Pen 공식 공개 문서 수집·메타데이터 기록 (네트워크, 원문은 로컬 분석 캐시)
+    cmds:
+      - python3 scripts/docs/pen_docs.py fetch
+
+  docs:pen:verify:
+    desc: Pen 문서 수집 manifest와 존재하는 로컬 캐시 해시 검증 (네트워크 없음)
+    cmds:
+      - python3 scripts/docs/pen_docs.py verify
+
+  refs:status:
+    desc: 레퍼런스 checkout의 현재 상태와 고정 commit 비교
+    cmds:
+      - python3 scripts/dev/manage.py refs-status
+
+  refs:verify:
+    desc: 존재하는 레퍼런스의 commit·origin·clean·서브모듈 검사 (미클론 SKIP)
+    cmds:
+      - python3 scripts/dev/manage.py refs-verify
+
+  refs:clone:
+    desc: lock commit으로 누락된 레퍼런스 복원 (네트워크 사용, 기존 checkout 변경 금지)
+    cmds:
+      - python3 scripts/dev/manage.py refs-clone
+
+  analysis:extract:
+    desc: Pen.app 텍스트를 새 .analysis/task-runs 경로로 추출 (앱 실행 없음)
+    cmds:
+      - python3 scripts/dev/manage.py analysis-extract
+
+  analysis:scope:
+    desc: rea-scope.json 해시를 검증하고 새 REA 입력 디렉터리 준비
+    cmds:
+      - python3 scripts/dev/manage.py analysis-scope
+
+  analysis:rea:
+    desc: 준비된 선별 모듈을 REA CLI로 정적 분석 (명시적 실행 전용)
+    cmds:
+      - python3 scripts/dev/manage.py analysis-rea
+
+  analysis:summary:
+    desc: 기존 REA Evidence에서 새 요약 생성 (원본 증거 보존)
+    cmds:
+      - python3 scripts/dev/manage.py analysis-summary
+
+  analysis:feature-source:
+    desc: Pen 추출본의 literal·UTF-8 byte 위치와 제한된 문맥 읽기 (대상 실행 없음)
+    cmds:
+      - python3 scripts/analysis/feature-source.py {{.CLI_ARGS}}
+
+  analysis:features:verify:
+    desc: 기능 조사 입력의 기존 해시·크기 대조, 새 검증 기록 생성 (앱 실행 없음)
+    cmds:
+      - python3 scripts/analysis/verify-feature-sources.py {{.CLI_ARGS}}
+
+  fmt:
+    desc: Rust·제공된 웹 포맷 검사
+    cmds:
+      - python3 scripts/dev/product.py fmt
+
+  fmt:fix:
+    desc: Rust·제공된 웹 formatter로 파일 포맷 적용
+    cmds:
+      - python3 scripts/dev/product.py format
+
+  fmt:web:files:
+    desc: 지정한 웹 소스만 포맷 (병행 작업자의 다른 파일 보존)
+    cmds:
+      - python3 scripts/dev/product.py web-format-files
+
+  lint:
+    desc: Rust clippy·웹 TypeScript 검사
+    cmds:
+      - python3 scripts/dev/product.py lint
+
+  test:
+    desc: Rust workspace·웹 테스트 (협업 E2E 별도)
+    cmds:
+      - python3 scripts/dev/product.py test
+
+  test:rust:
+    desc: Rust 테스트만 실행 (추가 cargo test 인자 허용)
+    cmds:
+      - python3 scripts/dev/product.py rust-test
+
+  build:
+    desc: Rust workspace·웹 production 빌드
+    cmds:
+      - python3 scripts/dev/product.py build
+
+  build:release:
+    desc: Rust release·웹 production 빌드
+    cmds:
+      - python3 scripts/dev/product.py release
+
+  dev:
+    desc: Rust API와 Vite 개발 앱 동시 실행
+    cmds:
+      - python3 scripts/dev/product.py dev
+
+  verify:dev:
+    desc: 임시 포트의 실제 task dev·GUI/CLI/WS 동일 문서·SIGINT 자식 종료 검증
+    cmds:
+      - node scripts/tests/dev-smoke.mjs
+
+  server:
+    desc: 협업 API 실행 (기본 127.0.0.1:4780)
+    cmds:
+      - python3 scripts/dev/product.py server
+
+  web:
+    desc: Vite 개발 앱 실행 (별도 API 서버 필요)
+    cmds:
+      - python3 scripts/dev/product.py web
+
+  run:
+    desc: 빌드된 웹 앱과 협업 API 제공
+    cmds:
+      - python3 scripts/dev/product.py run
+
+  cli:
+    desc: 공통 문서 CLI 실행 (task cli -- --help)
+    cmds:
+      - python3 scripts/dev/product.py cli
+
+  backup:
+    desc: 정지된 서버의 문서·계정·권한·자산 백업
+    cmds:
+      - python3 scripts/dev/product.py backup
+
+  restore:
+    desc: 정지된 서버의 백업 복원
+    cmds:
+      - python3 scripts/dev/product.py restore
+
+  diagnose:
+    desc: 정지된 저장 owner의 DB/WAL·CRDT 손상 읽기 전용 진단 (원본 수정·자동복구 없음)
+    cmds:
+      - python3 scripts/dev/product.py diagnose
+
+  verify:integrity:
+    desc: 실제 CLI·두앱 저장경계/receipt재생·손상SQLite/CRDT API와원본보존·백업복원거부 검증
+    cmds:
+      - node scripts/tests/storage-integrity.mjs
+
+  e2e:
+    desc: 자체 서버와 실제 협업 클라이언트 실행 검증
+    cmds:
+      - python3 scripts/dev/product.py e2e
+
+  test:web:e2e:
+    desc: Playwright의 실제 브라우저 UI 검증
+    cmds:
+      - python3 scripts/dev/product.py browser-test
+
+  build:web:
+    desc: 웹 앱만 타입 검사·production 빌드
+    cmds:
+      - python3 scripts/dev/product.py web-build
+
+  build:rust:
+    desc: 웹 dist를 변경하지 않는 Rust workspace 빌드
+    cmds:
+      - python3 scripts/dev/product.py rust-build
+
+  lint:web:
+    desc: 웹 앱만 TypeScript 검사
+    cmds:
+      - python3 scripts/dev/product.py web-lint
+
+  test:web:
+    desc: 웹 문서·입출력·디자인 단위 회귀 (실제 브라우저 별도)
+    cmds:
+      - python3 scripts/dev/product.py web-test
+
+  test:identity:
+    desc: 서버 계정·관리자·OIDC 경계의 네트워크 없는 회귀 테스트
+    cmds:
+      - cargo test -p wa-server identity::tests
+
+  test:server:
+    desc: 서버 회귀 테스트 (선택한 테스트 이름 전달 가능)
+    cmds:
+      - python3 scripts/dev/product.py server-test
+
+  verify:identity:
+    desc: 로컬 Keycloak·실제 브라우저 OIDC·계정관리·초대 검증 (Docker 필요)
+    cmds:
+      - python3 scripts/dev/product.py identity
+
+  verify:operations:
+    desc: 임시 자체 서버의 보존 정책·설정 백업/복원·업그레이드 실패 복구 실행
+    cmds:
+      - python3 scripts/dev/product.py operations
+
+  verify:storage:
+    desc: 자체 S3·두 실제 브라우저 적용 지표·snapshot/portable/설정 백업 복원 검증
+    cmds:
+      - python3 scripts/dev/product.py storage
+
+  storage:network:probe:
+    desc: 동일 S3 fixture의 Docker 내부 인증과 internal/bridge 호스트 포트 진단
+    cmds:
+      - python3 scripts/dev/product.py storage-network-probe
+
+  verify:upgrade:
+    desc: 보존된 실제 v1 서버·CLI와 새 서버의 업그레이드·원본 archive rollback 검증
+    cmds:
+      - python3 scripts/dev/product.py upgrade
+
+  verify:runtime-ui:
+    desc: 격리 실행 host의 실제 PTY·DB·Git·HTTP UI 검증
+    cmds:
+      - python3 scripts/dev/product.py runtime-ui
+
+  verify:browser-ui:
+    desc: 격리 BrowserHost의 실제 두 사용자·CLI·공유·제어·snapshot·회수 검증
+    cmds:
+      - node scripts/tests/browser-ui.mjs
+
+  verify:native-capture:
+    desc: OS 화면 권한을 확인하고 허용된 경우에만 자체 테스트 창을 제한 시간 내 캡처
+    cmds:
+      - node scripts/tests/native-capture.mjs
+
+  verify:native-macos-own:
+    desc: 공개 AppKit·ScreenCaptureKit의 자기 PID·단일 창만 PNG와 실제 픽셀 frame으로 검증 (권한 변경 없음)
+    cmds:
+      - node scripts/tests/native-macos-own.mjs
+
+  verify:native-macos-stream:
+    desc: 자체 AppKit 한 창의 독립 ScreenCaptureKit 스트림만 첫 실제 frame까지 bounded 검증 (still 재시도 없음)
+    cmds:
+      - node scripts/tests/native-macos-own.mjs --stream-only
+
+  verify:native-macos-dynamic:
+    desc: 같은 자체 AppKit 창을 stream 시작 뒤 실제4회 다시 그려 idle과 픽셀 공급 경계를 비교 (still 재시도 없음)
+    cmds:
+      - node scripts/tests/native-macos-own.mjs --dynamic-stream
+
+  desktop:package:
+    desc: 준비된 Rust release·웹 빌드를 현재 OS의 데스크톱 앱으로 패키징
+    cmds:
+      - node scripts/dev/desktop.mjs package
+
+  browser:host:
+    desc: 별도 opt-in sandbox Chromium 실행 host (private 환경 token 필요)
+    cmds:
+      - node apps/browser-host/main.mjs
+
+  test:browser-host:
+    desc: 브라우저 host 정책·실제 격리 세션·입력 공유 검증
+    cmds:
+      - node --test apps/browser-host/tests/*.test.mjs
+
+  native:host:
+    desc: 운영자가 선택한 Linux X11 창만 공유하는 별도 opt-in 실행 호스트
+    cmds:
+      - npm run start --workspace @workanything/native-host
+
+  native:register:
+    desc: 로컬 운영자가 exact X11 창을 명시 등록 (host 재시작 뒤 재등록 필요)
+    env:
+      WA_TASK_ARGS: '{{.CLI_ARGS}}'
+    cmds:
+      - python3 scripts/dev/product.py native-register
+
+  test:native-host:
+    desc: 외부 창 host의 등록·공유·입력 담당자 정책 검사
+    cmds:
+      - node --test apps/native-host/tests/*.test.cjs
+
+  verify:native-window:
+    desc: 격리 Linux X11 자체 창·두 GUI·CLI의 등록/공유/입력/회수/종료/스냅샷 실제 검증
+    cmds:
+      - node scripts/native-window/run.mjs
+
+  verify:native-window:scope:
+    desc: 실제 자체 X11 4창·문서 삭제·슬롯 회수·단절/재시작·설치 namespace·준비 중 취소 검증
+    env:
+      WA_NATIVE_WINDOW_PRODUCT_SCRIPT: scope-lifecycle.mjs
+    cmds:
+      - node scripts/native-window/run.mjs
+
+  verify:native-window:registration:
+    desc: 1시간 검증 종료 뒤 별도 Linux 자체 창으로 32회 등록·캡처·닫기·재등록 실제 검증
+    cmds:
+      - node scripts/native-window/registration-cycle.mjs
+
+  verify:native-window:focus:
+    desc: Linux native 검증 이미지에서 실제 X11 활성 창 속성 장애·복원과 입력 0/1회 검증
+    env:
+      WA_NATIVE_WINDOW_HOST_ONLY: '1'
+      WA_NATIVE_WINDOW_DIAGNOSTIC_IMAGE: 'workanything-linux-native-verification:0.1.0'
+      WA_NATIVE_WINDOW_DIAGNOSTIC_SCRIPT: 'focus-fault.mjs'
+    cmds:
+      - node scripts/native-window/run.mjs
+
+  verify:native-window:buffer:
+    desc: 자체 Linux 캡처의 영상 수신·IPC·캔버스·JPEG 반환 단계별 메모리와 실제 픽셀 진단
+    env:
+      WA_NATIVE_WINDOW_HOST_ONLY: '1'
+      WA_NATIVE_WINDOW_DIAGNOSTIC_IMAGE: 'workanything-linux-native-verification:0.1.0'
+      WA_NATIVE_WINDOW_DIAGNOSTIC_SCRIPT: 'buffer-isolation.mjs'
+    cmds:
+      - node scripts/native-window/run.mjs
+
+  verify:native-window:input-order:
+    desc: 자체 X11 창에서 입력 전달과 초점 복원 순서의 실제 키·선택·완료 경계 비교
+    env:
+      WA_NATIVE_WINDOW_HOST_ONLY: '1'
+      WA_NATIVE_WINDOW_DIAGNOSTIC_IMAGE: 'workanything-linux-native-verification:0.1.0'
+      WA_NATIVE_WINDOW_DIAGNOSTIC_SCRIPT: 'input-order.mjs'
+    cmds:
+      - node scripts/native-window/run.mjs
+
+  verify:native-window:soak:start:
+    desc: 같은 격리 OS 창의 실제1시간 스트리밍 검증 시작 (--smoke 60초·--diagnostic 300초는 별도 시험)
+    cmds:
+      - python3 scripts/dev/product.py native-window-soak start
+
+  verify:native-window:soak:status:
+    desc: 확인된 Docker 프로세스와 실제 프레임 검증 진행 상태 조회 (--run PATH)
+    cmds:
+      - python3 scripts/dev/product.py native-window-soak status
+
+  verify:native-window:soak:stop:
+    desc: 지정한 자체 스트리밍 검증 컨테이너만 중지 (--run PATH)
+    cmds:
+      - python3 scripts/dev/product.py native-window-soak stop
+
+  verify:native-window:soak:collect:
+    desc: 종료한 스트리밍 검증 결과·원본 로그 수집과 자체 자원 정리 (--run PATH)
+    cmds:
+      - python3 scripts/dev/product.py native-window-soak collect
+
+  verify:native-window:soak:memory:
+    desc: 지정한 자체 검증 컨테이너의 프로세스 RSS·스레드·cgroup 메모리/PID 제한을 읽고 원본 보관
+    cmds:
+      - python3 scripts/dev/product.py native-window-memory
+
+  deps:workspace-lock:
+    desc: npm workspace 목록의 lock만 동기화 (설치 스크립트 실행 없음)
+    cmds:
+      - npm install --package-lock-only --ignore-scripts --cache .cache/npm
+
+  desktop:run:
+    desc: 가장 최근에 패키징한 WorkAnything 앱 실행
+    cmds:
+      - node scripts/dev/desktop.mjs run
+
+  desktop:test:
+    desc: 데스크톱 endpoint·권한·프로세스 정책 검사
+    cmds:
+      - node scripts/dev/desktop.mjs test
+
+  verify:desktop-quit:
+    desc: Node debugger 없이 자체 desktop PID의 정상 AppKit 종료·자식 정리를 3회 검증
+    cmds:
+      - node scripts/tests/desktop-quit.mjs
+
+  verify:desktop-quit:trace-package:
+    desc: 원본 앱을 보존하고 별도 private 복사본에 종료 단계 관측만 추가한 진단 패키지 생성
+    cmds:
+      - node scripts/tests/desktop-quit-trace-package.mjs
+
+  verify:desktop-quit:reentry:
+    desc: 지정한 진단 앱과 정지한 자체 서버에서 실제 동시 종료 요청의 부모·저장 owner 수명 검증
+    cmds:
+      - node scripts/tests/desktop-quit-reentry.mjs
+
+  verify:desktop-gpu-quit:
+    desc: 실제 GPU 캔버스에서 renderer debugger 연결 해제 후 정상 AppKit 종료·저장 owner 정리 검증
+    cmds:
+      - node scripts/tests/desktop-gpu-quit.mjs
+
+  verify:desktop-sdk-quit:
+    desc: 같은 macOS 패키지에서 직접 quit 요청과 SDK 공개 종료의 debugger/프로세스 경계 비교
+    cmds:
+      - node scripts/tests/desktop-sdk-quit-probe.mjs
+
+  verify:desktop:
+    desc: 실제 패키지 GUI·CLI·IME·프로세스 복구 검증
+    cmds:
+      - node scripts/tests/desktop.mjs
+
+  verify:collaboration:
+    desc: 실시간 협업·복구 E2E 검증
+    cmds:
+      - task: e2e
+
+  verify:performance:
+    desc: 100·1000개 문서와 지연 조건별 실제 두 브라우저 입력→표시·재접속·트래픽 측정
+    env:
+      WA_PERFORMANCE_TEST: '1'
+    cmds:
+      - python3 scripts/dev/product.py browser-performance
+
+  libraries:fetch:
+    desc: 검토한 shadcn 고정 commit 소스·MIT 고지 수집 (네트워크, 실행 없음)
+    cmds:
+      - python3 scripts/libraries/shadcn.py fetch
+
+  libraries:build:
+    desc: 고정 소스에서 편집 가능한 shadcn 디자인 정의 생성
+    cmds:
+      - python3 scripts/libraries/shadcn.py build
+
+  libraries:verify:
+    desc: 고정 라이브러리 소스·고지·재현 가능한 package 검사
+    cmds:
+      - python3 scripts/libraries/shadcn.py verify
+
+  storage:fixture:build:
+    desc: 선택 S3 호환성 검증용 고정 MinIO/mc 이미지 빌드 (Docker·네트워크)
+    cmds:
+      - python3 scripts/dev/product.py storage-fixture-build
+
+  verify:engines:
+    desc: Yjs·Loro·Automerge·서버 순서 속성 LWW를 같은 입력으로 실행 비교
+    cmds:
+      - python3 scripts/dev/product.py engines
+
+  verify:selfhost:
+    desc: 격리 Linux Compose·폐쇄망·실제 TLS·백업/새 volume 복원 검증
+    cmds:
+      - python3 scripts/dev/product.py selfhost
+
+  verify:installation-ingress:
+    desc: 일반 bridge Linux 제품의 실제 호스트 브라우저·CLI·첨부 접근 검증
+    cmds:
+      - python3 scripts/dev/product.py installation-ingress
+
+  media:setup:
+    desc: 선택 CPU 배경제거·벡터화 엔진과 고정 경량 모델 설치 (네트워크·기기 전용)
+    cmds:
+      - python3 scripts/dev/product.py media-setup
+
+  media:lock:
+    desc: 선택 CPU 미디어 엔진의 실제 버전·배포 해시 lock 생성
+    cmds:
+      - python3 scripts/dev/product.py media-lock
+
+  verify:media:
+    desc: 실제 CPU 배경제거·벡터화·외부 생성파일·두 사용자 적용 검증
+    cmds:
+      - node scripts/tests/media.mjs
+
+  media:diagnose:
+    desc: 실제 CPU 배경 제거 결과와 알파 분포를 보존해 검사
+    cmds:
+      - python3 scripts/media/diagnose.py
+
+  deploy:check:
+    desc: Compose·TLS 예제의 설정 검사 (이미지·daemon·네트워크 실행 별도)
+    cmds:
+      - python3 scripts/dev/product.py deploy:check
+
+  deploy:build:
+    desc: Compose 제품 이미지 소스 빌드
+    cmds:
+      - python3 scripts/dev/product.py deploy:build
+
+  deploy:up:
+    desc: 자체 서버 Compose 실행
+    cmds:
+      - python3 scripts/dev/product.py deploy:up
+
+  deploy:tls:
+    desc: 운영자 도메인·ACME 설정으로 TLS reverse proxy와 실행
+    cmds:
+      - python3 scripts/dev/product.py deploy:tls
+
+  deploy:stop:
+    desc: 데이터 volume을 보존하고 자체 서버 정지
+    cmds:
+      - python3 scripts/dev/product.py deploy:stop
+
+  check:
+    desc: 포맷·lint·제품 테스트·빌드·문서·레퍼런스 검사 (협업 E2E 별도)
+    cmds:
+      - task: fmt
+      - task: lint
+      - task: test
+      - task: desktop:test
+      - task: test:native-host
+      - task: build
+      - task: libraries:verify
+      - task: docs:check
+      - task: refs:verify
+
+  agents:models:fetch:
+    desc: 선택적 실제 로컬 모델 검증용 고정 llama.cpp·소형 모델 두 개 받기 (약 1GiB, 네트워크)
+    cmds:
+      - python3 scripts/agents/local_models.py
+
+  agents:models:serve:
+    desc: 명시한 로컬 모델을 loopback에서 실행 (예시 -- coder --port 8089)
+    cmds:
+      - python3 scripts/agents/serve_local.py {{.CLI_ARGS}}
+
+  verify:agents:
+    desc: 두 실제 로컬 모델·CLI worker·앱 diff 부분 적용·협업·중지 검증 (모델 서버 8089/8090 필요)
+    env:
+      WA_AGENT_MODELS: '1'
+    cmds:
+      - python3 scripts/dev/product.py browser-test agents.e2e.ts agent-extensions.e2e.ts external-agent.e2e.ts agent-alternatives.e2e.ts agent-context.e2e.ts
+
+  agents:package:build:
+    desc: 실행 자산·skill 원문에서 어댑터 예제 패키지 재생성
+    cmds:
+      - python3 scripts/agents/package_example.py
+
+  test:agents:
+    desc: 공통 문맥·개인 agent 계약의 네트워크 없는 단위 회귀
+    cmds:
+      - cargo test -p wa-core context::tests
+      - cargo test -p wa-cli --bin wa agent
+      - cargo test -p wa-server agents::tests
+
+  test:cli:
+    desc: 실제 CLI parser·HTTP·0600 저장·출력 계약 회귀
+    cmds:
+      - cargo test -p wa-cli
+
+  agents:vision:fetch:
+    desc: 선택적 실제 이미지 문맥 검증용 256M 모델·projector 받기 (약 279MB)
+    cmds:
+      - python3 scripts/agents/local_models.py --vision
+
+  browser:image:build:
+    desc: 격리 Chromium BrowserHost Linux 이미지 소스 빌드
+    cmds:
+      - node scripts/dev/browser-host.mjs build
+
+  browser:config:
+    desc: 선택 BrowserHost 배포 구성·고지 검사
+    cmds:
+      - node scripts/dev/browser-host.mjs check
+
+  browser:install:
+    desc: 고정 Playwright SDK의 로컬 Chromium 설치 (최초 네트워크)
+    cmds:
+      - node node_modules/playwright/cli.js install chromium
+
+  verify:browser-remote:
+    desc: 별도 Linux 네트워크의 BrowserHost·원격 프리뷰·CLI 입력 검증
+    cmds:
+      - node scripts/tests/browser-remote.mjs
+
+  verify:browser-sandbox:
+    desc: 실제 Linux Chromium 샌드박스 실패 경계 진단 (격리 해제 없음)
+    cmds:
+      - node scripts/tests/browser-sandbox.mjs
+
+  verify:conflicts:
+    desc: 고정 생산 웹·실제 서버·두 브라우저의 구조 충돌·본문 병합·presence 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs conflicts
+
+  verify:scripts:
+    desc: 실제 WASM 생성기·두 사용자·오프라인·export·일반 레이어 전환 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs scripts
+
+  verify:effects:
+    desc: 실제 GPU 채우기·Shader·두 사용자·네이티브 픽셀 비교 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs effects
+
+  verify:design:
+    desc: 실제 두 사용자 컴포넌트·동시 슬롯·타입 변수 복제·CSS 코드 연결 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs design
+
+  verify:layout:
+    desc: 실제 레이아웃·Hug/Fill·clip·선택 배율·개별 raster/PDF 출력 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs layout
+
+  verify:recovery:
+    desc: CLI로 들어온 손상된 디자인의 안전 표시·원문 복구·동시 편집·개인 undo 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs recovery
+
+  verify:render:
+    desc: 5000개 캔버스 비활성 본문 중단·두 사용자 복원·native/web 표현·CPU/heap/프레임 측정
+    cmds:
+      - node scripts/tests/web-isolated.mjs render
+
+  verify:ime:image:
+    desc: 선택 Linux 실제 IBus 입력 검증 image 빌드
+    cmds:
+      - docker build -t workanything-ime-verification:0.1.0 -f deploy/verification-ime/Dockerfile .
+
+  verify:ime:
+    desc: 실제 Linux IBus 한글 조합·원격 입력·커서·권한 회수 검증
+    cmds:
+      - node scripts/verification-ime/run.mjs
+
+  verify:linux-native:image:
+    desc: 선택 Linux native 창 합성 검증 image 빌드
+    cmds:
+      - docker build -t workanything-linux-native-verification:0.1.0 -f deploy/verification-ime/native.Dockerfile .
+
+  verify:linux-native:
+    desc: 격리 Linux native 창 캡처·스트림·OS 입력·줌·가림 capability 검증
+    cmds:
+      - node scripts/verification-ime/run-native.mjs
+
+  verify:linux-desktop:
+    desc: 외부 네트워크 없는 실제 Linux 앱·Rust·BrowserHost·두 사용자·OS 입력·snapshot 검증
+    cmds:
+      - node scripts/verification-ime/run-product.mjs
+
+  verify:vectors:
+    desc: 실제 두 사용자의 다각형·베지어 점·세그먼트·제어점 편집 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs vectors
+
+  verify:editing:
+    desc: 두 사용자 키보드 편집·장치별 설정·접근성 트리·고대비 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs editing
+
+  verify:review:
+    desc: 두 사용자 JSON 변경별 의견·작성 당시 소스·권한·개인 undo 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs review
+
+  verify:decisions:
+    desc: 결정의 담당자·관련 프레임·검토 버전·보드·3종 템플릿 실제 협업 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs decisions
+
+  verify:agents:vision:
+    desc: 실제 로컬 소형 VLM의 선택 이미지 전달·앱 diff·두 사용자 반영 검증 (8091 모델 필요)
+    env:
+      WA_AGENT_VISION: '1'
+    cmds:
+      - python3 scripts/dev/product.py browser-test agent-vision.e2e.ts
+
+  verify:agents:current:
+    desc: 현재 사용 중인 외부 agent의 실제 skill·CLI 절차 준비/실행/승인 (모델 호출 없음)
+    cmds:
+      - python3 scripts/dev/product.py agent-current
+
+  ci:record:
+    desc: 명시한 실제 테스트 명령의 종료 코드·소스·로그를 0600 파일로 기록 (자동 게시 없음)
+    cmds:
+      - python3 scripts/dev/product.py ci-record
+
+  ci:local:setup:
+    desc: 선택 로컬 GitHub Actions 재현용 고정 act 도구 설치 (macOS arm64)
+    cmds:
+      - python3 scripts/ci/setup-act.py
+
+  ci:local:image:
+    desc: 선택 act 실행용 Ubuntu24/Rust1.88 도구 image 빌드 (제품 runtime과 별도)
+    cmds:
+      - docker build -t workanything-ci-verification:0.1.0 -f deploy/testing/ci-runner.Dockerfile .
+
+  verify:ci:
+    desc: 소스 사본에서 실제 GitHub workflow를 act/Linux로 실행 (--job product 또는 selfhost)
+    cmds:
+      - node scripts/ci/local.mjs {{.CLI_ARGS}}
+
+  verify:team:
+    desc: 고정 생산 웹·서버·두 사용자의 문서함·발표·PDF·실제 실행 근거 연결 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs team
+
+  verify:owner:
+    desc: 실제 패키지 데스크톱 owner·두 CLI·닫힌 문서 잠금·재시작·조건별 결과 파일 검증
+    cmds:
+      - node scripts/tests/owner.mjs
+
+  verify:navigation:
+    desc: 실제 offline cache·online 오류정리·쓰기실패/401 보존·레이어 키보드·지연된 옛 socket close 회귀
+    cmds:
+      - node scripts/tests/web-isolated.mjs navigation
+
+  verify:offline:start:
+    desc: 실제 두 브라우저 중 하나의 연속1시간 오프라인·중간 reload·이력정리·재접속 검증 비차단 시작
+    cmds:
+      - node scripts/tests/offline-soak.mjs start {{.CLI_ARGS}}
+
+  verify:crud:
+    desc: 실제 앱·두 계정·CLI의 프로젝트/다중캔버스 전체CRUD·권한회수·문서격리 검증
+    cmds:
+      - node scripts/tests/web-isolated.mjs crud
+
+  verify:code:
+    desc: 실제 Node/Python/Bash·취소/시간/출력제한·권한회수·서버SIGKILL·두GUI개인결과/명시공유 검증
+    cmds:
+      - node scripts/tests/code-execution.mjs
+
+  verify:offline:status:
+    desc: 비차단 오프라인 실행 상태 확인 (--run <결과 폴더>)
+    cmds:
+      - node scripts/tests/offline-soak.mjs status {{.CLI_ARGS}}
+
+  verify:offline:stop:
+    desc: 해당 개인 검증만 명시적 중지·bounded 자원 정리 (--run <결과 폴더>)
+    cmds:
+      - node scripts/tests/offline-soak.mjs stop {{.CLI_ARGS}}

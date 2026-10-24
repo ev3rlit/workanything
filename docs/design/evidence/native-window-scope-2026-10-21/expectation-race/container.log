@@ -1,0 +1,18 @@
+hangul
+PASS scope start exact own four windows native host and namespace-aware Rust
+PASS scope four real captures deleted with their canvases free all slots and preserve original OS windows
+PASS scope object deletion preserves owner CLI list and close while project deletion cleans captures
+PASS scope host transport outage does not fail document deletion and reconnect reconciles the orphan
+PASS scope server restart reuses namespace and reclaims a deletion made while the host was unreachable
+PASS scope fresh database scope cleanup cannot enumerate or close another installation private capture
+PASS scope scope deletion cancels an actual capture whose own receiver navigation is pending
+dbus-daemon[10]: [session uid=1000 pid=10] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1000 pid=25 comm="gsettings set org.freedesktop.ibus.general preload")
+dbus-daemon[10]: [session uid=1000 pid=10] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[10]: [session uid=1000 pid=10] Activating service name='org.freedesktop.portal.IBus' requested by ':1.3' (uid=1000 pid=40 comm="ibus-daemon --daemonize --replace --xim --panel di")
+dbus-daemon[10]: [session uid=1000 pid=10] Successfully activated service 'org.freedesktop.portal.IBus'
+AssertionError [ERR_ASSERTION]: {"code":"NATIVE_SCOPE_GONE","message":"native window host가 작업을 거부했습니다. 운영자 진단을 확인하세요","ok":false,"type":"error"}
+
+400 !== 404
+
+    at request (file:///app/scripts/native-window/scope-lifecycle.mjs:24:362)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)

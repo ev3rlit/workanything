@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T22:36:54.183Z",
+  "sources": {
+    "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+    "apps/desktop/main.cjs": "8925f9a4b474c97ded7f8bb1b72a2771fb1d187167ea43a5e032e67c409b3fef",
+    "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+    "apps/desktop/gateway.cjs": "64aee9dab18f88076c84d2d05b93c6713c1b67eaade2ce4f485334513af953f4",
+    "apps/desktop/device-relay.cjs": "5342e06d866f490bf9650d25f7c72c446dc02f603c7f0945b1b33044148f54dc",
+    "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+    "apps/desktop/settings.html": "844827bc968b11503707aeffb7669b7f89d01dc3124fe9121ade5b5c8576571f",
+    "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+    "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+    "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+    "target/debug/wa-server": "6f555f42f288bfa2a4658b98554997e61183f96844c26f648e140253ef959257",
+    "target/debug/wa": "6ee4c3ffa2cfd045798b0fae70bd73bd652876aa3c3d5701692c3b02f9b4a129"
+  },
+  "cases": [
+    {
+      "name": "fresh-main-source-and-preserved-authority-origin",
+      "status": "passed",
+      "durationMs": 2458,
+      "detail": {
+        "origin": "http://127.0.0.1:65119",
+        "runtimeDefaultOff": true
+      }
+    },
+    {
+      "name": "real-renderer-auth-document-api-and-viewer-membership",
+      "status": "passed",
+      "durationMs": 888
+    },
+    {
+      "name": "runtime-default-off-and-ordinary-browser-never-use-operator-root",
+      "status": "passed",
+      "durationMs": 25
+    },
+    {
+      "name": "native-explicit-session-approval-and-real-rust-device-serve",
+      "status": "passed",
+      "durationMs": 1901,
+      "detail": {
+        "viewerOwnsDevice": true,
+        "authorityOriginRetained": true
+      }
+    },
+    {
+      "name": "raw-cross-origin-and-opaque-frame-cannot-acquire-private-device-authentication",
+      "status": "passed",
+      "durationMs": 142,
+      "detail": {
+        "opaqueFrameDenied": true
+      }
+    },
+    {
+      "name": "viewer-executes-real-private-pty-file-without-document-write",
+      "status": "passed",
+      "durationMs": 123
+    },
+    {
+      "name": "existing-origin-storage-and-offline-database-location-are-unchanged",
+      "status": "passed",
+      "durationMs": 247
+    },
+    {
+      "name": "logout-closes-rust-helper-device-descriptor-and-own-pty",
+      "status": "passed",
+      "durationMs": 1038
+    },
+    {
+      "name": "parent-eof-terminates-personal-execution-without-stopping-user-app",
+      "status": "passed",
+      "durationMs": 2476,
+      "detail": {
+        "ownedParentOnly": true,
+        "helperEof": true,
+        "backgroundClosed": true
+      }
+    }
+  ],
+  "limits": [
+    "Actual disposable Electron renderer + Rust authority/CLI/device processes on this host. No existing app/PID/profile is reused.",
+    "Folder dialog result is mocked in the owned native settings process; no physical pointer or keyboard claim.",
+    "Fresh bundled web and Rust binaries are copied; no historical execution result reused."
+  ],
+  "webManifestSha256": "ef0438a7a40d50d49c0b15a170d9c7e26f7e750fe3f97b4647a6f3049476a7cf",
+  "ownedMainPid": 63238,
+  "backgroundBeforeShutdown": {
+    "state": "S",
+    "parentPid": 63328,
+    "group": 63329
+  },
+  "backgroundAfterShutdown": null
+}

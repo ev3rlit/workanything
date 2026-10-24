@@ -1,0 +1,4990 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T08:45:18.563Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+    "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+    "apps/web/src/imeInbox.ts": "6b3d74617d5ba77e847dcde3971f5ea14c105fc823014baf1723f575505a8776",
+    "apps/web/tests/imeInbox.test.ts": "6a6b01c42a3a35323dfbcd3a5ff2871b77fd23c6262b2a80f0411ff0f5baa8ce",
+    "package-lock.json": "a4a5ae917e3b0f6ba8b789c50c3c53f504b10c8a8ce04f45bba53b108084afbe",
+    "deploy/verification-ime/Dockerfile": "6f2c957229e54087c4acb3b7375f5678906b422fd4116e27e84de51b1a5f3a20",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34",
+    "scripts/verification-ime/run.mjs": "dd4291e1ef8247e3cdfe17ae814c4cd5225b535eb6d20ed2137d13dbee10b937",
+    "scripts/verification-ime/product.mjs": "507d98b642bb50ff6c2cd47bb7040e513476bb8c8f1c9e567f45c9e9f2ea3ba9",
+    "scripts/verification-ime/session.sh": "9f34cce4c8cc5556581cb47d9963afd4c83e74e34bcb04f23e116c70cba86f9c",
+    "scripts/verification-ime/probe.mjs": "c2b89bac38dc6697cb56437c95ec7d7cc112dd6943231b25e054890a91370286"
+  },
+  "cases": [],
+  "limits": [
+    "Linux arm64 Docker VM/container, X11 Xvfb virtual display, real IBus Hangul, XTest generated key events; no physical keyboard/human typing claim.",
+    "Only the disposable display and test accounts are accessed; no host input source, OS permission, or unrelated window is changed.",
+    "Alice is headed and uses OS IME; Bob is an independent headless browser account. This is not two physical computers, macOS/Windows IME, Wayland, or WAN validation."
+  ],
+  "image": {
+    "id": "sha256:5755e7579dd3099c4879c202faa4c820cb561f60c85e4e639e95689d73cab4c1",
+    "os": "linux",
+    "architecture": "arm64",
+    "user": "node"
+  },
+  "artifacts": {
+    "serverSha256": "87d085326fec0ef772fbdac07301d19b1db9c26efd16bb98ea39f81fd6c54e30",
+    "webBuildSha256": "3c88f09ea3b0df2cdbfb9379beef6df6f2607a57e39bc8c75194056b73cfde00",
+    "webBuiltAt": "2026-10-21T08:41:45.237Z"
+  },
+  "isolation": {
+    "nonRoot": true,
+    "readOnlyRoot": true,
+    "noNewPrivileges": true,
+    "capDropAll": true,
+    "chromiumSandboxRequested": true,
+    "dedicatedXDisplay": ":97",
+    "memoryBytes": 2147483648,
+    "pidsLimit": 256,
+    "seccompSha256": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "containerExitCode": 0,
+  "product": {
+    "schemaVersion": 1,
+    "startedAt": "2026-10-21T08:45:25.724Z",
+    "status": "passed",
+    "platform": "linux",
+    "arch": "arm64",
+    "inputPath": "xdotool XTest key events -> isolated X11 display -> IBus Hangul -> Chromium -> CodeMirror -> Y.Text -> Rust/Yrs -> Bob",
+    "compositionInjected": false,
+    "physicalKeyboard": false,
+    "diagnostic": null,
+    "cases": [
+      {
+        "kind": "markdown",
+        "title": "실제 IME 끝 삽입",
+        "seed": "BASE🙂",
+        "status": "passed",
+        "remoteInsertion": "원격-",
+        "snapshots": {
+          "before": {
+            "text": "BASE🙂",
+            "yText": "BASE🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "BASE🙂",
+            "selection": {
+              "anchor": 6,
+              "head": 6,
+              "from": 6,
+              "to": 6,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "preedit": {
+            "text": "BASE🙂ㅎ",
+            "yText": "BASE🙂ㅎ",
+            "composing": true,
+            "hasFocus": true,
+            "compositionRange": {
+              "from": 0,
+              "to": 7
+            },
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "BASE🙂ㅎ",
+            "selection": {
+              "anchor": 7,
+              "head": 7,
+              "from": 7,
+              "to": 7,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bobBeforeRemote": {
+            "text": "BASE🙂ㅎ",
+            "yText": "BASE🙂ㅎ",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "BASE🙂ㅎ",
+            "selection": {
+              "anchor": 0,
+              "head": 0,
+              "from": 0,
+              "to": 0,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bobAfterRemote": {
+            "text": "원격-BASE🙂ㅎ",
+            "yText": "원격-BASE🙂ㅎ",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-BASE🙂ㅎ",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "remoteDuringComposition": {
+            "text": "BASE🙂ㅎ",
+            "yText": "BASE🙂ㅎ",
+            "composing": true,
+            "hasFocus": true,
+            "compositionRange": {
+              "from": 0,
+              "to": 7
+            },
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "BASE🙂ㅎ",
+            "selection": {
+              "anchor": 7,
+              "head": 7,
+              "from": 7,
+              "to": 7,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "selected": {
+            "text": "원격-BASE🙂한글!",
+            "yText": "원격-BASE🙂한글!",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "BASE🙂한글!",
+            "selection": {
+              "anchor": 9,
+              "head": 11,
+              "from": 9,
+              "to": 11,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "selectionAfterRemote": {
+            "text": "추가-원격-BASE🙂한글!",
+            "yText": "추가-원격-BASE🙂한글!",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-BASE🙂한글!",
+            "selection": {
+              "anchor": 12,
+              "head": 14,
+              "from": 12,
+              "to": 14,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          }
+        },
+        "serverAfterRemote": {
+          "text": "원격-BASE🙂ㅎ",
+          "revision": "efba7422-638b-4a29-8f32-772c7d4c357f"
+        },
+        "saveStatusDuringComposition": "1개 변경 저장 중\n기기에 저장됨 · 참여자 반영 대기",
+        "remoteEventBoundary": 7,
+        "afterCommit": {
+          "alice": {
+            "text": "원격-BASE🙂한글",
+            "yText": "원격-BASE🙂한글",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "BASE🙂한글",
+            "selection": {
+              "anchor": 11,
+              "head": 11,
+              "from": 11,
+              "to": 11,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "원격-BASE🙂한글",
+            "yText": "원격-BASE🙂한글",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-BASE🙂한글",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "원격-BASE🙂한글",
+          "serverRevision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0",
+          "serverStateSha256": "a15a135660859704d317984e01bcdd66ab3f519360763bd06b7411e6a48cae7b"
+        },
+        "expectedCaretAfterCommit": 11,
+        "afterCaretTyping": {
+          "alice": {
+            "text": "원격-BASE🙂한글!",
+            "yText": "원격-BASE🙂한글!",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "BASE🙂한글!",
+            "selection": {
+              "anchor": 12,
+              "head": 12,
+              "from": 12,
+              "to": 12,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "원격-BASE🙂한글!",
+            "yText": "원격-BASE🙂한글!",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-BASE🙂한글!",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "원격-BASE🙂한글!",
+          "serverRevision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3",
+          "serverStateSha256": "cd1c7a66614d0f402c9befc8e8f533a3ef7bae9794108aff26bf182a3fb97625"
+        },
+        "final": {
+          "alice": {
+            "text": "추가-원격-BASE🙂한글!",
+            "yText": "추가-원격-BASE🙂한글!",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-BASE🙂한글!",
+            "selection": {
+              "anchor": 12,
+              "head": 14,
+              "from": 12,
+              "to": 14,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "추가-원격-BASE🙂한글!",
+            "yText": "추가-원격-BASE🙂한글!",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "추가-원격-BASE🙂",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "추가-원격-BASE🙂한글!",
+          "serverRevision": "811aaf3f-3f43-4f9d-8884-45476e1346d9",
+          "serverStateSha256": "5c3671476caeec846b91d20044100bea68b3e5934c26864b5677342c1dc7a2f5"
+        },
+        "socketFrames": [
+          {
+            "at": 1792572330561,
+            "direction": "received",
+            "type": "update",
+            "revision": "efba7422-638b-4a29-8f32-772c7d4c357f"
+          },
+          {
+            "at": 1792572330579,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "10f30661-0bca-4ba0-a2fa-952dec9d9f72"
+          },
+          {
+            "at": 1792572330588,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "efba7422-638b-4a29-8f32-772c7d4c357f"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572330892,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330903,
+            "direction": "received",
+            "type": "ack",
+            "revision": "7f1830e8-a119-44b2-870a-d90255bf55e9"
+          },
+          {
+            "at": 1792572330905,
+            "direction": "received",
+            "type": "update",
+            "revision": "7f1830e8-a119-44b2-870a-d90255bf55e9"
+          },
+          {
+            "at": 1792572330906,
+            "direction": "received",
+            "type": "ack",
+            "revision": "78ed68d7-f73b-4321-b8be-e48b59f1dad7"
+          },
+          {
+            "at": 1792572330906,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330906,
+            "direction": "received",
+            "type": "ack",
+            "revision": "456ad1dd-3c10-4519-a8ad-9d2088f77efe"
+          },
+          {
+            "at": 1792572330906,
+            "direction": "received",
+            "type": "update",
+            "revision": "78ed68d7-f73b-4321-b8be-e48b59f1dad7"
+          },
+          {
+            "at": 1792572330906,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330907,
+            "direction": "received",
+            "type": "ack",
+            "revision": "d8fbfadd-6836-4cbb-bc6e-6703cd6e14d4"
+          },
+          {
+            "at": 1792572330909,
+            "direction": "received",
+            "type": "ack",
+            "revision": "be6fa14f-260e-4397-8ca6-3e7d00233fe8"
+          },
+          {
+            "at": 1792572330909,
+            "direction": "received",
+            "type": "update",
+            "revision": "456ad1dd-3c10-4519-a8ad-9d2088f77efe"
+          },
+          {
+            "at": 1792572330909,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330909,
+            "direction": "received",
+            "type": "update",
+            "revision": "d8fbfadd-6836-4cbb-bc6e-6703cd6e14d4"
+          },
+          {
+            "at": 1792572330910,
+            "direction": "received",
+            "type": "ack",
+            "revision": "b5a8780c-aa9e-49b3-98bc-048fcaca5255"
+          },
+          {
+            "at": 1792572330911,
+            "direction": "received",
+            "type": "ack",
+            "revision": "3486f971-c1c9-458e-8cbc-a8f18afc44d3"
+          },
+          {
+            "at": 1792572330911,
+            "direction": "received",
+            "type": "update",
+            "revision": "be6fa14f-260e-4397-8ca6-3e7d00233fe8"
+          },
+          {
+            "at": 1792572330912,
+            "direction": "received",
+            "type": "ack",
+            "revision": "106284cb-a0d8-4f73-b408-2de613bd78b5"
+          },
+          {
+            "at": 1792572330913,
+            "direction": "received",
+            "type": "ack",
+            "revision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572330914,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330914,
+            "direction": "received",
+            "type": "update",
+            "revision": "b5a8780c-aa9e-49b3-98bc-048fcaca5255"
+          },
+          {
+            "at": 1792572330914,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330914,
+            "direction": "received",
+            "type": "update",
+            "revision": "3486f971-c1c9-458e-8cbc-a8f18afc44d3"
+          },
+          {
+            "at": 1792572330915,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330915,
+            "direction": "received",
+            "type": "update",
+            "revision": "106284cb-a0d8-4f73-b408-2de613bd78b5"
+          },
+          {
+            "at": 1792572330915,
+            "direction": "received",
+            "type": "update",
+            "revision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572330924,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "763f9a55-0845-435b-8979-499976afbabb"
+          },
+          {
+            "at": 1792572330924,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572330924,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "efba7422-638b-4a29-8f32-772c7d4c357f"
+          },
+          {
+            "at": 1792572330926,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572330957,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572331051,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572331051,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572331061,
+            "direction": "received",
+            "type": "ack",
+            "revision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331061,
+            "direction": "received",
+            "type": "update",
+            "revision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331061,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572331066,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ff7dfeea-4a21-4c9a-a33e-8849e06cbee0"
+          },
+          {
+            "at": 1792572331085,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331089,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331090,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331439,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331461,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572331467,
+            "direction": "received",
+            "type": "update",
+            "revision": "811aaf3f-3f43-4f9d-8884-45476e1346d9"
+          },
+          {
+            "at": 1792572331468,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331469,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331477,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "1c3b130d-1d52-495e-ba6f-fb17a9c91ea3"
+          },
+          {
+            "at": 1792572331485,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "811aaf3f-3f43-4f9d-8884-45476e1346d9"
+          },
+          {
+            "at": 1792572331490,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "811aaf3f-3f43-4f9d-8884-45476e1346d9"
+          },
+          {
+            "at": 1792572331516,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "811aaf3f-3f43-4f9d-8884-45476e1346d9"
+          }
+        ],
+        "events": [
+          {
+            "type": "keyup",
+            "at": 2550.7999999970198,
+            "data": null,
+            "key": "HangulMode",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2564.7999999970198,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "compositionstart",
+            "at": 2565.39999999851,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2565.60000000149,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2565.89999999851,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2576.89999999851,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 2607.10000000149,
+            "data": null,
+            "key": "g",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2728.2000000029802,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2728.2999999970198,
+            "data": "하",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2728.2999999970198,
+            "data": "하",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2732.7999999970198,
+            "data": "하",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 2742.2999999970198,
+            "data": null,
+            "key": "k",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2769.7000000029802,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2769.89999999851,
+            "data": "한",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2770,
+            "data": "한",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2774.7999999970198,
+            "data": "한",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 2794.89999999851,
+            "data": null,
+            "key": "s",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2820.10000000149,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2820.2999999970198,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2820.2999999970198,
+            "data": "",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2824.39999999851,
+            "data": null,
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionend",
+            "at": 2824.60000000149,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": false
+          },
+          {
+            "type": "beforeinput",
+            "at": 2824.7000000029802,
+            "data": "한",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2830.89999999851,
+            "data": "한",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "compositionstart",
+            "at": 2831.39999999851,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2831.39999999851,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2831.39999999851,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2834,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 2846.39999999851,
+            "data": null,
+            "key": "r",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2873.2999999970198,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2873.39999999851,
+            "data": "그",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2873.39999999851,
+            "data": "그",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2876.7000000029802,
+            "data": "그",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 2899.7999999970198,
+            "data": null,
+            "key": "m",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2925.2000000029802,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2925.5,
+            "data": "글",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2925.5,
+            "data": "글",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2929.2000000029802,
+            "data": "글",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 2951.5,
+            "data": null,
+            "key": "f",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2983.39999999851,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 2983.7000000029802,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 2983.7000000029802,
+            "data": "",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2987.10000000149,
+            "data": null,
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionend",
+            "at": 2987.2000000029802,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": false
+          },
+          {
+            "type": "beforeinput",
+            "at": 2987.2000000029802,
+            "data": "글",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 2989.5,
+            "data": "글",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 2990.2999999970198,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 2992.2000000029802,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3139.2000000029802,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3139.7000000029802,
+            "data": null,
+            "key": "!",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 3139.7999999970198,
+            "data": "!",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 3142.7999999970198,
+            "data": "!",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3148.7999999970198,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3148.89999999851,
+            "data": null,
+            "key": "1",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3282.39999999851,
+            "data": null,
+            "key": "Control",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3290.10000000149,
+            "data": null,
+            "key": "Home",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3295.7000000029802,
+            "data": null,
+            "key": "Control",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3302.60000000149,
+            "data": null,
+            "key": "Home",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3315.39999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3320.60000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3334.60000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3340.7000000029802,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3361,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3367.2000000029802,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3381.39999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3386.2999999970198,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3399.5,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3404.7000000029802,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3417.39999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3424.89999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3436.7000000029802,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3443,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3455,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3461,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3471.2000000029802,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3483.2999999970198,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3500.10000000149,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3505.7000000029802,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3517.60000000149,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 3523.60000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3530.2999999970198,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 3537,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          }
+        ],
+        "durationMs": 2054
+      },
+      {
+        "kind": "code",
+        "title": "실제 IME 같은 위치",
+        "seed": "LEFT|RIGHT",
+        "status": "passed",
+        "remoteInsertion": "원격-",
+        "snapshots": {
+          "before": {
+            "text": "LEFT|RIGHT",
+            "yText": "LEFT|RIGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|",
+            "selection": {
+              "anchor": 5,
+              "head": 5,
+              "from": 5,
+              "to": 5,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "preedit": {
+            "text": "LEFT|ㅎRIGHT",
+            "yText": "LEFT|ㅎRIGHT",
+            "composing": true,
+            "hasFocus": true,
+            "compositionRange": {
+              "from": 0,
+              "to": 6
+            },
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|ㅎ",
+            "selection": {
+              "anchor": 6,
+              "head": 6,
+              "from": 6,
+              "to": 6,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bobBeforeRemote": {
+            "text": "LEFT|ㅎRIGHT",
+            "yText": "LEFT|ㅎRIGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|ㅎ",
+            "selection": {
+              "anchor": 5,
+              "head": 5,
+              "from": 5,
+              "to": 5,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bobAfterRemote": {
+            "text": "LEFT|원격-ㅎRIGHT",
+            "yText": "LEFT|원격-ㅎRIGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|원격-ㅎ",
+            "selection": {
+              "anchor": 8,
+              "head": 8,
+              "from": 8,
+              "to": 8,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "remoteDuringComposition": {
+            "text": "LEFT|ㅎRIGHT",
+            "yText": "LEFT|ㅎRIGHT",
+            "composing": true,
+            "hasFocus": true,
+            "compositionRange": {
+              "from": 0,
+              "to": 6
+            },
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|ㅎ",
+            "selection": {
+              "anchor": 6,
+              "head": 6,
+              "from": 6,
+              "to": 6,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "selected": {
+            "text": "LEFT|원격-한글R!IGHT",
+            "yText": "LEFT|원격-한글R!IGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": null,
+            "selection": {
+              "anchor": 8,
+              "head": 10,
+              "from": 8,
+              "to": 10,
+              "selectedText": "한글",
+              "domText": "⁠⁠⁠한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "selectionAfterRemote": {
+            "text": "추가-LEFT|원격-한글R!IGHT",
+            "yText": "추가-LEFT|원격-한글R!IGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|원격-한글R!IGHT",
+            "selection": {
+              "anchor": 11,
+              "head": 13,
+              "from": 11,
+              "to": 13,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          }
+        },
+        "serverAfterRemote": {
+          "text": "LEFT|원격-ㅎRIGHT",
+          "revision": "cb58befe-581c-45ca-b6fd-baee8346af9d"
+        },
+        "saveStatusDuringComposition": "1개 변경 저장 중\n기기에 저장됨 · 참여자 반영 대기",
+        "remoteEventBoundary": 7,
+        "afterCommit": {
+          "alice": {
+            "text": "LEFT|원격-한글RIGHT",
+            "yText": "LEFT|원격-한글RIGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "한글RIGHT",
+            "selection": {
+              "anchor": 11,
+              "head": 11,
+              "from": 11,
+              "to": 11,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "LEFT|원격-한글RIGHT",
+            "yText": "LEFT|원격-한글RIGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|원격-한글R",
+            "selection": {
+              "anchor": 8,
+              "head": 8,
+              "from": 8,
+              "to": 8,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "LEFT|원격-한글RIGHT",
+          "serverRevision": "2b620c4f-98cd-43d6-9adf-48d18786fb11",
+          "serverStateSha256": "0ed704c7394cf3d67c5310d894a1a102a95ad75038fe243940ee7e604c7048a2"
+        },
+        "expectedCaretAfterCommit": 11,
+        "afterCaretTyping": {
+          "alice": {
+            "text": "LEFT|원격-한글R!IGHT",
+            "yText": "LEFT|원격-한글R!IGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "한글R!IGHT",
+            "selection": {
+              "anchor": 12,
+              "head": 12,
+              "from": 12,
+              "to": 12,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "LEFT|원격-한글R!IGHT",
+            "yText": "LEFT|원격-한글R!IGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|원격-한글R!",
+            "selection": {
+              "anchor": 8,
+              "head": 8,
+              "from": 8,
+              "to": 8,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "LEFT|원격-한글R!IGHT",
+          "serverRevision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5",
+          "serverStateSha256": "bd97bdc133c687277d0a600ef6cb96e59b107b9f241b5210953c712e60bbcea9"
+        },
+        "final": {
+          "alice": {
+            "text": "추가-LEFT|원격-한글R!IGHT",
+            "yText": "추가-LEFT|원격-한글R!IGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "LEFT|원격-한글R!IGHT",
+            "selection": {
+              "anchor": 11,
+              "head": 13,
+              "from": 11,
+              "to": 13,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "추가-LEFT|원격-한글R!IGHT",
+            "yText": "추가-LEFT|원격-한글R!IGHT",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "추가-LEFT|원격-",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "추가-LEFT|원격-한글R!IGHT",
+          "serverRevision": "95fc7f09-f0f8-426c-80b1-775fb9d39767",
+          "serverStateSha256": "75447fe12b86fd1c5da33183d5d623d751a880c3a1b0b92d805bb53117ee4f40"
+        },
+        "socketFrames": [
+          {
+            "at": 1792572332435,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332438,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332440,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332443,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332445,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332447,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332464,
+            "direction": "received",
+            "type": "update",
+            "revision": "cb58befe-581c-45ca-b6fd-baee8346af9d"
+          },
+          {
+            "at": 1792572332464,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "e530c9b7-9bc1-4c37-bad2-83dabca09cac"
+          },
+          {
+            "at": 1792572332490,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "cb58befe-581c-45ca-b6fd-baee8346af9d"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572332874,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332881,
+            "direction": "received",
+            "type": "ack",
+            "revision": "66dcbafe-c57e-4087-be7b-ff5429a32f68"
+          },
+          {
+            "at": 1792572332884,
+            "direction": "received",
+            "type": "ack",
+            "revision": "5c5c440b-1f6b-4e5a-af9a-c99453c53210"
+          },
+          {
+            "at": 1792572332886,
+            "direction": "received",
+            "type": "ack",
+            "revision": "3d558025-dd14-4e29-b849-25bea8486c21"
+          },
+          {
+            "at": 1792572332888,
+            "direction": "received",
+            "type": "ack",
+            "revision": "bdab5a12-3931-48cc-b8a4-d6aeed3a3c6b"
+          },
+          {
+            "at": 1792572332890,
+            "direction": "received",
+            "type": "ack",
+            "revision": "d878a713-b465-4176-ad31-8afcf39644ec"
+          },
+          {
+            "at": 1792572332892,
+            "direction": "received",
+            "type": "ack",
+            "revision": "67be7f0a-f5c4-4f88-9ab4-670a0bfe70cb"
+          },
+          {
+            "at": 1792572332895,
+            "direction": "received",
+            "type": "ack",
+            "revision": "2e039f05-6314-47bc-9e97-905fae454e88"
+          },
+          {
+            "at": 1792572332895,
+            "direction": "received",
+            "type": "update",
+            "revision": "66dcbafe-c57e-4087-be7b-ff5429a32f68"
+          },
+          {
+            "at": 1792572332896,
+            "direction": "received",
+            "type": "ack",
+            "revision": "b527ba5b-118d-4dd2-a21c-982cd4732d5e"
+          },
+          {
+            "at": 1792572332900,
+            "direction": "received",
+            "type": "ack",
+            "revision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572332900,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332902,
+            "direction": "received",
+            "type": "update",
+            "revision": "5c5c440b-1f6b-4e5a-af9a-c99453c53210"
+          },
+          {
+            "at": 1792572332921,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332921,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332923,
+            "direction": "received",
+            "type": "update",
+            "revision": "3d558025-dd14-4e29-b849-25bea8486c21"
+          },
+          {
+            "at": 1792572332923,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332924,
+            "direction": "received",
+            "type": "update",
+            "revision": "bdab5a12-3931-48cc-b8a4-d6aeed3a3c6b"
+          },
+          {
+            "at": 1792572332925,
+            "direction": "received",
+            "type": "update",
+            "revision": "d878a713-b465-4176-ad31-8afcf39644ec"
+          },
+          {
+            "at": 1792572332925,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332929,
+            "direction": "received",
+            "type": "update",
+            "revision": "67be7f0a-f5c4-4f88-9ab4-670a0bfe70cb"
+          },
+          {
+            "at": 1792572332929,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332930,
+            "direction": "received",
+            "type": "update",
+            "revision": "2e039f05-6314-47bc-9e97-905fae454e88"
+          },
+          {
+            "at": 1792572332930,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332936,
+            "direction": "received",
+            "type": "update",
+            "revision": "b527ba5b-118d-4dd2-a21c-982cd4732d5e"
+          },
+          {
+            "at": 1792572332936,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332939,
+            "direction": "received",
+            "type": "update",
+            "revision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572332939,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332939,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332939,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "cb58befe-581c-45ca-b6fd-baee8346af9d"
+          },
+          {
+            "at": 1792572332940,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332940,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332940,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572332940,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "ce53ac9f-3125-4d9b-a901-82d4d6bbdf38"
+          },
+          {
+            "at": 1792572332943,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572332944,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572332956,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572333059,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572333059,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572333073,
+            "direction": "received",
+            "type": "ack",
+            "revision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333073,
+            "direction": "received",
+            "type": "update",
+            "revision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333073,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572333080,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2b620c4f-98cd-43d6-9adf-48d18786fb11"
+          },
+          {
+            "at": 1792572333087,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333108,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333124,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333475,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333478,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333478,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333478,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333478,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333478,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333478,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333478,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333479,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333479,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333479,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333479,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333494,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572333505,
+            "direction": "received",
+            "type": "update",
+            "revision": "95fc7f09-f0f8-426c-80b1-775fb9d39767"
+          },
+          {
+            "at": 1792572333505,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333505,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333514,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "38c53fe0-97ec-4211-97f7-e50c9dbb18b5"
+          },
+          {
+            "at": 1792572333521,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "95fc7f09-f0f8-426c-80b1-775fb9d39767"
+          },
+          {
+            "at": 1792572333524,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "95fc7f09-f0f8-426c-80b1-775fb9d39767"
+          },
+          {
+            "at": 1792572333543,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "95fc7f09-f0f8-426c-80b1-775fb9d39767"
+          }
+        ],
+        "events": [
+          {
+            "type": "keyup",
+            "at": 4432.89999999851,
+            "data": null,
+            "key": "HangulMode",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4443.79999999702,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "compositionstart",
+            "at": 4444.29999999702,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4444.29999999702,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4444.29999999702,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4448.70000000298,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 4477.10000000149,
+            "data": null,
+            "key": "g",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4677.5,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4678.20000000298,
+            "data": "하",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4678.20000000298,
+            "data": "하",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4685,
+            "data": "하",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 4707.39999999851,
+            "data": null,
+            "key": "k",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4735.89999999851,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4736.10000000149,
+            "data": "한",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4736.10000000149,
+            "data": "한",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4740.89999999851,
+            "data": "한",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 4758.60000000149,
+            "data": null,
+            "key": "s",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4785.10000000149,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4785.20000000298,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4785.29999999702,
+            "data": "",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4790,
+            "data": null,
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionend",
+            "at": 4790,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": false
+          },
+          {
+            "type": "beforeinput",
+            "at": 4790.20000000298,
+            "data": "한",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4795.70000000298,
+            "data": "한",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "compositionstart",
+            "at": 4796.29999999702,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4796.29999999702,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4796.29999999702,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4801,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 4829.5,
+            "data": null,
+            "key": "r",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4841.29999999702,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4841.5,
+            "data": "그",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4841.5,
+            "data": "그",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4845.60000000149,
+            "data": "그",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 4864.89999999851,
+            "data": null,
+            "key": "m",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4892.89999999851,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4893.10000000149,
+            "data": "글",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4893.10000000149,
+            "data": "글",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4896.5,
+            "data": "글",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 4934,
+            "data": null,
+            "key": "f",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4966.29999999702,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 4966.60000000149,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 4966.60000000149,
+            "data": "",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4970.60000000149,
+            "data": null,
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionend",
+            "at": 4970.70000000298,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": false
+          },
+          {
+            "type": "beforeinput",
+            "at": 4970.70000000298,
+            "data": "글",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 4973.5,
+            "data": "글",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 4974.5,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 4974.70000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5151.29999999702,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5151.29999999702,
+            "data": null,
+            "key": "!",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 5151.5,
+            "data": "!",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 5156.10000000149,
+            "data": "!",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5158.70000000298,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5158.79999999702,
+            "data": null,
+            "key": "1",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5282.60000000149,
+            "data": null,
+            "key": "Control",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5289.89999999851,
+            "data": null,
+            "key": "Home",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5296.39999999851,
+            "data": null,
+            "key": "Control",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5304.10000000149,
+            "data": null,
+            "key": "Home",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5318.39999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5336.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5349.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5368.70000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5376.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5388.89999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5409.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5412.39999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5425.89999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5431.89999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5444.70000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5452.89999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5464.29999999702,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5497.5,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5502.89999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5504,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5525.70000000298,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5533.70000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5539.10000000149,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5545.89999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5553.29999999702,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 5563.60000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5568.29999999702,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 5575.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          }
+        ],
+        "durationMs": 2031
+      },
+      {
+        "kind": "mermaid",
+        "title": "실제 IME 선택 대체",
+        "seed": "앞-선택영역-뒤🙂",
+        "status": "passed",
+        "remoteInsertion": "원격-",
+        "snapshots": {
+          "before": {
+            "text": "앞-선택영역-뒤🙂",
+            "yText": "앞-선택영역-뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "앞-선택영역-뒤🙂",
+            "selection": {
+              "anchor": 2,
+              "head": 6,
+              "from": 2,
+              "to": 6,
+              "selectedText": "선택영역",
+              "domText": "선택영역",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "preedit": {
+            "text": "앞-ㅎ-뒤🙂",
+            "yText": "앞-ㅎ-뒤🙂",
+            "composing": true,
+            "hasFocus": true,
+            "compositionRange": {
+              "from": 0,
+              "to": 7
+            },
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "앞-ㅎ-뒤🙂",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bobBeforeRemote": {
+            "text": "앞-ㅎ-뒤🙂",
+            "yText": "앞-ㅎ-뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "앞-ㅎ",
+            "selection": {
+              "anchor": 0,
+              "head": 0,
+              "from": 0,
+              "to": 0,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bobAfterRemote": {
+            "text": "원격-앞-ㅎ-뒤🙂",
+            "yText": "원격-앞-ㅎ-뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-앞-ㅎ",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "remoteDuringComposition": {
+            "text": "앞-ㅎ-뒤🙂",
+            "yText": "앞-ㅎ-뒤🙂",
+            "composing": true,
+            "hasFocus": true,
+            "compositionRange": {
+              "from": 0,
+              "to": 7
+            },
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "앞-ㅎ-뒤🙂",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "selected": {
+            "text": "원격-앞-한글-!뒤🙂",
+            "yText": "원격-앞-한글-!뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "앞-한글-!뒤🙂",
+            "selection": {
+              "anchor": 5,
+              "head": 7,
+              "from": 5,
+              "to": 7,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "selectionAfterRemote": {
+            "text": "추가-원격-앞-한글-!뒤🙂",
+            "yText": "추가-원격-앞-한글-!뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-앞-한글-!뒤🙂",
+            "selection": {
+              "anchor": 8,
+              "head": 10,
+              "from": 8,
+              "to": 10,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          }
+        },
+        "serverAfterRemote": {
+          "text": "원격-앞-ㅎ-뒤🙂",
+          "revision": "3c6e37aa-fd51-48bb-ba0f-89239033674e"
+        },
+        "saveStatusDuringComposition": "1개 변경 저장 중\n기기에 저장됨 · 참여자 반영 대기",
+        "remoteEventBoundary": 7,
+        "afterCommit": {
+          "alice": {
+            "text": "원격-앞-한글-뒤🙂",
+            "yText": "원격-앞-한글-뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "앞-한글-뒤🙂",
+            "selection": {
+              "anchor": 8,
+              "head": 8,
+              "from": 8,
+              "to": 8,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "원격-앞-한글-뒤🙂",
+            "yText": "원격-앞-한글-뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-앞-한글-",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "원격-앞-한글-뒤🙂",
+          "serverRevision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7",
+          "serverStateSha256": "157ea98ad9c0ed3fd4b72d0e191629b8e8ecb766960e5732df9d4ac34e5e5f02"
+        },
+        "expectedCaretAfterCommit": 8,
+        "afterCaretTyping": {
+          "alice": {
+            "text": "원격-앞-한글-!뒤🙂",
+            "yText": "원격-앞-한글-!뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "앞-한글-!뒤🙂",
+            "selection": {
+              "anchor": 9,
+              "head": 9,
+              "from": 9,
+              "to": 9,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "원격-앞-한글-!뒤🙂",
+            "yText": "원격-앞-한글-!뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-앞-한글-!",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "원격-앞-한글-!뒤🙂",
+          "serverRevision": "c17bf871-725d-44da-bc32-4885f3cec764",
+          "serverStateSha256": "174dc3cc4d6e9e5ecbb138c0ba0c2c886f1aed3f13fb49ef408b1bc6459e0b75"
+        },
+        "final": {
+          "alice": {
+            "text": "추가-원격-앞-한글-!뒤🙂",
+            "yText": "추가-원격-앞-한글-!뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "원격-앞-한글-!뒤🙂",
+            "selection": {
+              "anchor": 8,
+              "head": 10,
+              "from": 8,
+              "to": 10,
+              "selectedText": "한글",
+              "domText": "한글",
+              "domCollapsed": false
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "bob": {
+            "text": "추가-원격-앞-한글-!뒤🙂",
+            "yText": "추가-원격-앞-한글-!뒤🙂",
+            "composing": false,
+            "hasFocus": true,
+            "compositionRange": null,
+            "remoteCaretWidgets": 1,
+            "domSelectionAnchorText": "추가-원격-앞-",
+            "selection": {
+              "anchor": 3,
+              "head": 3,
+              "from": 3,
+              "to": 3,
+              "selectedText": "",
+              "domText": "",
+              "domCollapsed": true
+            },
+            "domFocus": true,
+            "activeElementIsEditor": true,
+            "secureContext": true,
+            "cryptoRandomUUID": "function"
+          },
+          "serverText": "추가-원격-앞-한글-!뒤🙂",
+          "serverRevision": "bdc5d5ec-f01e-4e02-b382-50e66c4c1dc3",
+          "serverStateSha256": "fe84441b7d69f2e633cb077598fe141c1d1229817e617f43240b3f825d2b9902"
+        },
+        "socketFrames": [
+          {
+            "at": 1792572335049,
+            "direction": "received",
+            "type": "update",
+            "revision": "3c6e37aa-fd51-48bb-ba0f-89239033674e"
+          },
+          {
+            "at": 1792572335049,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "3eb28ae1-4904-45bb-8e98-bbaba2b93de2"
+          },
+          {
+            "at": 1792572335070,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "3c6e37aa-fd51-48bb-ba0f-89239033674e"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335461,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572335466,
+            "direction": "received",
+            "type": "ack",
+            "revision": "b5b142e7-9f59-4e86-a46b-1f371999c20c"
+          },
+          {
+            "at": 1792572335469,
+            "direction": "received",
+            "type": "ack",
+            "revision": "7fb091a5-f24e-4130-b4e9-e4765ac88bb3"
+          },
+          {
+            "at": 1792572335470,
+            "direction": "received",
+            "type": "update",
+            "revision": "b5b142e7-9f59-4e86-a46b-1f371999c20c"
+          },
+          {
+            "at": 1792572335471,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335474,
+            "direction": "received",
+            "type": "ack",
+            "revision": "d9565b0b-f273-4792-a968-a3f171abe0b5"
+          },
+          {
+            "at": 1792572335475,
+            "direction": "received",
+            "type": "update",
+            "revision": "7fb091a5-f24e-4130-b4e9-e4765ac88bb3"
+          },
+          {
+            "at": 1792572335478,
+            "direction": "received",
+            "type": "ack",
+            "revision": "fe888698-77ea-4daf-92fc-108c9d189987"
+          },
+          {
+            "at": 1792572335487,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335491,
+            "direction": "received",
+            "type": "ack",
+            "revision": "22ac8357-dc02-494f-a45b-12232ff49fa4"
+          },
+          {
+            "at": 1792572335492,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335493,
+            "direction": "received",
+            "type": "update",
+            "revision": "d9565b0b-f273-4792-a968-a3f171abe0b5"
+          },
+          {
+            "at": 1792572335494,
+            "direction": "received",
+            "type": "ack",
+            "revision": "4aeeabc7-814b-4322-8a9d-e7ef2e0790ce"
+          },
+          {
+            "at": 1792572335495,
+            "direction": "received",
+            "type": "ack",
+            "revision": "96f077f1-16c3-4b63-b831-7ef8cdef690d"
+          },
+          {
+            "at": 1792572335495,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335496,
+            "direction": "received",
+            "type": "update",
+            "revision": "fe888698-77ea-4daf-92fc-108c9d189987"
+          },
+          {
+            "at": 1792572335499,
+            "direction": "received",
+            "type": "ack",
+            "revision": "a887cd0b-1d06-407c-85a8-23e436e10f7e"
+          },
+          {
+            "at": 1792572335501,
+            "direction": "received",
+            "type": "update",
+            "revision": "22ac8357-dc02-494f-a45b-12232ff49fa4"
+          },
+          {
+            "at": 1792572335504,
+            "direction": "received",
+            "type": "ack",
+            "revision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "update",
+            "revision": "4aeeabc7-814b-4322-8a9d-e7ef2e0790ce"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "update",
+            "revision": "96f077f1-16c3-4b63-b831-7ef8cdef690d"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "update",
+            "revision": "a887cd0b-1d06-407c-85a8-23e436e10f7e"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "update",
+            "revision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572335515,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "8fcfb553-f13c-415c-92c7-eeeeb80920ba"
+          },
+          {
+            "at": 1792572335530,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "3c6e37aa-fd51-48bb-ba0f-89239033674e"
+          },
+          {
+            "at": 1792572335540,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335545,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335602,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "3c6e37aa-fd51-48bb-ba0f-89239033674e"
+          },
+          {
+            "at": 1792572335607,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335762,
+            "direction": "sent",
+            "type": "update"
+          },
+          {
+            "at": 1792572335762,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335769,
+            "direction": "received",
+            "type": "ack",
+            "revision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572335774,
+            "direction": "received",
+            "type": "update",
+            "revision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572335774,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335776,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "2c33b527-b85c-438b-958b-e88fcf4a3dc7"
+          },
+          {
+            "at": 1792572335791,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572335802,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572335803,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336036,
+            "direction": "sent",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336040,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336040,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336040,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336040,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336041,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336041,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336041,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336041,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336102,
+            "direction": "received",
+            "type": "presence"
+          },
+          {
+            "at": 1792572336112,
+            "direction": "received",
+            "type": "update",
+            "revision": "bdc5d5ec-f01e-4e02-b382-50e66c4c1dc3"
+          },
+          {
+            "at": 1792572336115,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572336115,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572336116,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "c17bf871-725d-44da-bc32-4885f3cec764"
+          },
+          {
+            "at": 1792572336135,
+            "direction": "sent",
+            "type": "presence",
+            "appliedRevision": "bdc5d5ec-f01e-4e02-b382-50e66c4c1dc3"
+          },
+          {
+            "at": 1792572336149,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "bdc5d5ec-f01e-4e02-b382-50e66c4c1dc3"
+          },
+          {
+            "at": 1792572336149,
+            "direction": "received",
+            "type": "presence",
+            "appliedRevision": "bdc5d5ec-f01e-4e02-b382-50e66c4c1dc3"
+          }
+        ],
+        "events": [
+          {
+            "type": "keyup",
+            "at": 7003.79999999702,
+            "data": null,
+            "key": "HangulMode",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7015.89999999851,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "compositionstart",
+            "at": 7016.5,
+            "data": "선택영역",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7016.70000000298,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7016.79999999702,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7024.70000000298,
+            "data": "ㅎ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7047,
+            "data": null,
+            "key": "g",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7271.79999999702,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7272.20000000298,
+            "data": "하",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7272.29999999702,
+            "data": "하",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7276,
+            "data": "하",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7297.70000000298,
+            "data": null,
+            "key": "k",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7323.79999999702,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7324.10000000149,
+            "data": "한",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7324.10000000149,
+            "data": "한",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7328.70000000298,
+            "data": "한",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7349.29999999702,
+            "data": null,
+            "key": "s",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7375.89999999851,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7376.20000000298,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7376.20000000298,
+            "data": "",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7380.10000000149,
+            "data": null,
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionend",
+            "at": 7380.29999999702,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": false
+          },
+          {
+            "type": "beforeinput",
+            "at": 7380.29999999702,
+            "data": "한",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7383.89999999851,
+            "data": "한",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "compositionstart",
+            "at": 7384.20000000298,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7384.20000000298,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7384.20000000298,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7386.39999999851,
+            "data": "ㄱ",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7401.29999999702,
+            "data": null,
+            "key": "r",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7430.70000000298,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7431.39999999851,
+            "data": "그",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7431.5,
+            "data": "그",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7435.29999999702,
+            "data": "그",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7484.5,
+            "data": null,
+            "key": "m",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7493,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7493.29999999702,
+            "data": "글",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7493.29999999702,
+            "data": "글",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7499.20000000298,
+            "data": "글",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7517.89999999851,
+            "data": null,
+            "key": "f",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7550.39999999851,
+            "data": null,
+            "key": "Process",
+            "inputType": null,
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionupdate",
+            "at": 7550.60000000149,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7550.60000000149,
+            "data": "",
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7554,
+            "data": null,
+            "key": null,
+            "inputType": "insertCompositionText",
+            "composing": true,
+            "trusted": true
+          },
+          {
+            "type": "compositionend",
+            "at": 7554.10000000149,
+            "data": "",
+            "key": null,
+            "inputType": null,
+            "composing": null,
+            "trusted": false
+          },
+          {
+            "type": "beforeinput",
+            "at": 7554.20000000298,
+            "data": "글",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7556.5,
+            "data": "글",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7557,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7564.5,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7853,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7853.20000000298,
+            "data": null,
+            "key": "!",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "beforeinput",
+            "at": 7853.70000000298,
+            "data": "!",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "input",
+            "at": 7858.20000000298,
+            "data": "!",
+            "key": null,
+            "inputType": "insertText",
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7861.89999999851,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7862.10000000149,
+            "data": null,
+            "key": "1",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7923.20000000298,
+            "data": null,
+            "key": "Control",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7930.20000000298,
+            "data": null,
+            "key": "Home",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7936.5,
+            "data": null,
+            "key": "Control",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7944.70000000298,
+            "data": null,
+            "key": "Home",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 7959.79999999702,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 7968.79999999702,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8010.10000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8010.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8018.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8025.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8043.20000000298,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8052.60000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8065,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8070.60000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8084.60000000149,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8091.5,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8098.70000000298,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8105.39999999851,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8114,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keydown",
+            "at": 8121.10000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8128,
+            "data": null,
+            "key": "Shift",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "at": 8134.60000000149,
+            "data": null,
+            "key": "ArrowRight",
+            "inputType": null,
+            "composing": false,
+            "trusted": true
+          }
+        ],
+        "durationMs": 2651
+      }
+    ],
+    "browserErrors": [],
+    "packages": "fonts-noto-cjk\t1:20220127+repack1-1\tall\nibus\t1.5.27-5\tarm64\nibus-gtk3\t1.5.27-5\tarm64\nibus-hangul\t1.5.4-2\tarm64\nlibglib2.0-bin\t2.74.6-2+deb12u9\tarm64\nlibhangul1\t0.1.0+git20191003-2\tarm64\nopenbox\t3.6.1-10\tarm64\nxdotool\t1:3.20160805.1-5\tarm64\nxvfb\t2:21.1.7-3+deb12u13\tarm64",
+    "ibusVersion": "IBus 1.5.27",
+    "engine": "hangul",
+    "ibusConfig": "org.freedesktop.ibus.engine.hangul auto-reorder true\norg.freedesktop.ibus.engine.hangul disable-latin-mode false\norg.freedesktop.ibus.engine.hangul hangul-keyboard '2'\norg.freedesktop.ibus.engine.hangul hanja-keys 'Hangul_Hanja,F9'\norg.freedesktop.ibus.engine.hangul initial-input-mode 'latin'\norg.freedesktop.ibus.engine.hangul off-keys 'Escape'\norg.freedesktop.ibus.engine.hangul on-keys ''\norg.freedesktop.ibus.engine.hangul preedit-mode 'syllable'\norg.freedesktop.ibus.engine.hangul switch-keys 'Hangul,Shift+space'\norg.freedesktop.ibus.engine.hangul use-event-forwarding true\norg.freedesktop.ibus.engine.hangul word-commit false",
+    "fixtureTransport": {
+      "browserOrigin": "localhost HTTP",
+      "upstream": "own macOS frozen fixture through Docker host bridge",
+      "securityBypass": false
+    },
+    "chromiumVersion": "156.0.8078.4",
+    "chromiumSandbox": true,
+    "reconnectPermission": {
+      "status": "passed",
+      "policy": "A queued editor sync must not undo a newer immediate viewer role",
+      "queuedSyncDuringComposition": {
+        "text": "BASEㅎ",
+        "yText": "BASEㅎ",
+        "composing": true,
+        "hasFocus": true,
+        "compositionRange": {
+          "from": 0,
+          "to": 5
+        },
+        "remoteCaretWidgets": 1,
+        "domSelectionAnchorText": "BASEㅎ",
+        "selection": {
+          "anchor": 5,
+          "head": 5,
+          "from": 5,
+          "to": 5,
+          "selectedText": "",
+          "domText": "",
+          "domCollapsed": true
+        },
+        "domFocus": true,
+        "activeElementIsEditor": true,
+        "secureContext": true,
+        "cryptoRandomUUID": "function"
+      },
+      "cachedRoleAfterDeferredSync": "viewer",
+      "finalAlice": {
+        "text": "원격-BASEㅎ",
+        "yText": "원격-BASEㅎ",
+        "composing": false,
+        "hasFocus": false,
+        "compositionRange": null,
+        "remoteCaretWidgets": 1,
+        "domSelectionAnchorText": null,
+        "selection": {
+          "anchor": 0,
+          "head": 0,
+          "from": 0,
+          "to": 0,
+          "selectedText": "",
+          "domText": "",
+          "domCollapsed": true
+        },
+        "domFocus": true,
+        "activeElementIsEditor": false,
+        "secureContext": true,
+        "cryptoRandomUUID": "function"
+      },
+      "events": [
+        {
+          "type": "keyup",
+          "at": 9399.20000000298,
+          "data": null,
+          "key": "HangulMode",
+          "inputType": null,
+          "composing": false,
+          "trusted": true
+        },
+        {
+          "type": "keydown",
+          "at": 9411.60000000149,
+          "data": null,
+          "key": "Process",
+          "inputType": null,
+          "composing": false,
+          "trusted": true
+        },
+        {
+          "type": "compositionstart",
+          "at": 9411.79999999702,
+          "data": "",
+          "key": null,
+          "inputType": null,
+          "composing": null,
+          "trusted": true
+        },
+        {
+          "type": "compositionupdate",
+          "at": 9411.89999999851,
+          "data": "ㅎ",
+          "key": null,
+          "inputType": null,
+          "composing": null,
+          "trusted": true
+        },
+        {
+          "type": "beforeinput",
+          "at": 9411.89999999851,
+          "data": "ㅎ",
+          "key": null,
+          "inputType": "insertCompositionText",
+          "composing": true,
+          "trusted": true
+        },
+        {
+          "type": "input",
+          "at": 9415.89999999851,
+          "data": "ㅎ",
+          "key": null,
+          "inputType": "insertCompositionText",
+          "composing": true,
+          "trusted": true
+        },
+        {
+          "type": "keyup",
+          "at": 9437.29999999702,
+          "data": null,
+          "key": "g",
+          "inputType": null,
+          "composing": true,
+          "trusted": true
+        },
+        {
+          "type": "compositionend",
+          "at": 9620.39999999851,
+          "data": "ㅎ",
+          "key": null,
+          "inputType": null,
+          "composing": null,
+          "trusted": false
+        }
+      ],
+      "socketFrames": [
+        {
+          "at": 1792572337372,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "2abf7d95-4b37-4c13-9baa-9a85c5d1fe1e"
+        },
+        {
+          "at": 1792572337399,
+          "direction": "received",
+          "type": "sync",
+          "revision": "2abf7d95-4b37-4c13-9baa-9a85c5d1fe1e"
+        },
+        {
+          "at": 1792572337453,
+          "direction": "received",
+          "type": "update",
+          "revision": "7f0a0f48-49e4-480e-8ad7-77bca6b4ff9a"
+        },
+        {
+          "at": 1792572337455,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "2abf7d95-4b37-4c13-9baa-9a85c5d1fe1e"
+        },
+        {
+          "at": 1792572337486,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "7f0a0f48-49e4-480e-8ad7-77bca6b4ff9a"
+        },
+        {
+          "at": 1792572337517,
+          "direction": "received",
+          "type": "role"
+        },
+        {
+          "at": 1792572337517,
+          "direction": "sent",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337517,
+          "direction": "sent",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337523,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337523,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337525,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "7f0a0f48-49e4-480e-8ad7-77bca6b4ff9a"
+        },
+        {
+          "at": 1792572337552,
+          "direction": "sent",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337552,
+          "direction": "sent",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337557,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337557,
+          "direction": "sent",
+          "type": "presence",
+          "appliedRevision": "7f0a0f48-49e4-480e-8ad7-77bca6b4ff9a"
+        },
+        {
+          "at": 1792572337557,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "9832f432-61f2-4609-ae55-cf556f637e63"
+        },
+        {
+          "at": 1792572337559,
+          "direction": "received",
+          "type": "presence",
+          "appliedRevision": "7f0a0f48-49e4-480e-8ad7-77bca6b4ff9a"
+        }
+      ]
+    },
+    "finishedAt": "2026-10-21T08:45:37.954Z"
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T08:45:38.935Z",
+  "sourceChangedDuringRun": [],
+  "rawEvidence": {
+    "path": ".analysis/product-runs/2026-10-21T08-45-18-541Z-linux-ime-f99db3b9/linux-ime.json",
+    "sha256": "c71b3f21a1a61d209448fd507978ed244b60fff6bbebd78eab23a30c6609294d"
+  }
+}

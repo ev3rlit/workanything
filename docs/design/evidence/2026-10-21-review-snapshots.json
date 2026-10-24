@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-21",
+  "scope": "Review authorship, history restore, immutable self-hosted snapshot publication and recovery",
+  "frontendFollowUp": "docs/design/evidence/2026-10-21-sharing-ui.json",
+  "environment": "macOS; native Rust binary; headless Chromium; isolated local servers; no external SaaS",
+  "commands": [
+    {"command": "CARGO_NET_OFFLINE=true task test", "result": "pass", "cliTests": 8, "coreTests": 2, "serverTests": 30, "webTests": 19},
+    {"command": "CARGO_NET_OFFLINE=true task lint", "result": "pass"},
+    {"command": "CARGO_NET_OFFLINE=true task build", "result": "pass", "warnings": ["Existing large Vite chunks and mixed static/dynamic DesignContent import"]},
+    {"command": "CARGO_NET_OFFLINE=true task docs:check", "result": "pass"},
+    {"command": "WA_TEST_URL=http://127.0.0.1:4987 task test:web:e2e -- history-snapshots.e2e.ts", "result": "pass", "tests": 2, "elapsedSeconds": 4.6},
+    {"command": "WA_TEST_URL=http://127.0.0.1:4987 task test:web:e2e -- extensions-lifecycle.e2e.ts extensions-sandbox.e2e.ts history-snapshots.e2e.ts", "result": "pass", "tests": 4, "elapsedSeconds": 8.7}
+  ],
+  "browserRun": ".analysis/product-tests/runs/2026-10-21T01-38-43-666Z-37247-02f42070",
+  "initialHistoryRun": ".analysis/product-tests/runs/2026-10-21T01-31-43-654Z-30034-500efdcf",
+  "retainedStartupFailure": {"run": ".analysis/product-tests/runs/2026-10-21T01-38-20-084Z-36929-a17f2e7e", "reason": "Combined regression started while cargo was still compiling the isolated server. The first registration connection was refused before any document operation. After server readiness the same four tests passed."},
+  "formatCheck": {"rust": "pass", "web": "three unrelated in-progress frontend paths needed Prettier formatting", "paths": ["apps/web/src/importExport.ts", "apps/web/tests/data-objects.e2e.ts", "apps/web/tests/importExport.test.ts"]},
+  "sourceTests": ["crates/wa-server/src/snapshots_tests.rs", "crates/wa-cli/tests/contract.rs", "apps/web/tests/history-snapshots.e2e.ts"],
+  "verified": [
+    "Two Yrs users concurrently vote on their own keys; personal undo preserves the peer vote",
+    "Server rejects foreign vote changes, comment impersonation and foreign comment edits/deletes",
+    "Foreign review object resurrection requires an exact object in retained server history",
+    "Imported authorship stays literal and read-only; unnamespaced legacy review values are preserved",
+    "An archived legacy package with its own review payload can reinstall only its exact exported source; new reserved-field packages are rejected",
+    "History restore requires project admin, explicit confirmation, reason, expectedRevision and idempotency",
+    "Restore makes fresh CRDT mutations; merging a pre-restore full state cannot cancel the restore",
+    "Two open browser accounts converge on actual CLI restore; GUI personal undo preserves a later peer comment",
+    "Immutable snapshot generations include copied local attachments; live edits and attachment changes cannot mutate a published generation",
+    "Member-only snapshot ACL is checked after membership revocation",
+    "Read ticket is header-only and cannot authorize live document access; rotation and revocation invalidate prior access",
+    "Actual isolated server ACK followed by SIGKILL and same-directory restart preserves document and snapshot",
+    "Actual operator backup/restore CLI into a fresh directory preserves accounts, sessions, ACL, review author records, votes, snapshots and attachment bytes; editing resumes"
+  ],
+  "limits": [
+    "Live history retains the latest 100 versions; snapshot generations have separate storage",
+    "Snapshot limits: 100 shares per canvas, 100 generations per share, 100MiB referenced attachments per generation",
+    "Conflicting later edits of the same foreign comment are rejected during restore undo rather than overwritten",
+    "External URL resources are not fetched or frozen automatically",
+    "History/snapshot management UI and anonymous snapshot viewer are separate frontend integration work; these captures verify actual CLI/API and open-app convergence",
+    "This native macOS validation does not by itself revalidate the complete final Linux deployment image"
+  ]
+}

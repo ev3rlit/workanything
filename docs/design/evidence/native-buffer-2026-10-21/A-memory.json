@@ -1,0 +1,566 @@
+{
+  "at": "2026-10-21T13:16:19.674Z",
+  "processes": [
+    {
+      "pid": 393,
+      "parent": 194,
+      "role": "native-host",
+      "type": "renderer",
+      "rssBytes": 968548352,
+      "threads": 11,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=c32ec50e-20a6-408d-994b-d4cb1b09eff7,no_channel --user-data-dir=/tmp/wa-native-soak/host-7c730e56-58d7-4466-8c9d-961a4a4b4706 --enable-sandbox --app-path=/app/native-host --enable-sandbox --ozone-platform=x11 --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=75056625171 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,2772838158503639816,15386029623024514721,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,16546770087131483115,2524832315401993352,4 --trace-process-track-uuid=3190708990060038890"
+      ]
+    },
+    {
+      "pid": 358,
+      "parent": 295,
+      "role": "product-electron",
+      "type": "renderer",
+      "rssBytes": 724295680,
+      "threads": 12,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=a50b9595-1f43-402a-b2ad-03d6f5dbe1d1,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --app-path=/app/product-desktop --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=75054342577 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,14739437454031625344,3434955292390312591,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCre"
+      ]
+    },
+    {
+      "pid": 515,
+      "parent": 461,
+      "role": "peer-browser",
+      "type": "renderer",
+      "rssBytes": 709238784,
+      "threads": 15,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=renderer --headless=old --disable-dev-shm-usage --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --ozone-platform=headless --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=75072669538 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,13723404112626636354,11450818170220442284,262144 --enable-features=CDPScreenshotNewSurface --disab"
+      ]
+    },
+    {
+      "pid": 289,
+      "parent": 82,
+      "role": "product-electron",
+      "type": "main",
+      "rssBytes": 168910848,
+      "threads": 36,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/product-desktop"
+      ]
+    },
+    {
+      "pid": 188,
+      "parent": 82,
+      "role": "native-host",
+      "type": "main",
+      "rssBytes": 166940672,
+      "threads": 34,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron /app/native-host/main.cjs"
+      ]
+    },
+    {
+      "pid": 82,
+      "parent": 10,
+      "role": "harness",
+      "type": "main",
+      "rssBytes": 163102720,
+      "threads": 11,
+      "command": [
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    },
+    {
+      "pid": 105,
+      "parent": 82,
+      "role": "source-fixture",
+      "type": "main",
+      "rssBytes": 155140096,
+      "threads": 32,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/soak/soak-fixture.cjs"
+      ]
+    },
+    {
+      "pid": 323,
+      "parent": 292,
+      "role": "product-electron",
+      "type": "gpu-process",
+      "rssBytes": 145543168,
+      "threads": 21,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=a50b9595-1f43-402a-b2ad-03d6f5dbe1d1,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,14739437454031625344,3434955292390312591,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-"
+      ]
+    },
+    {
+      "pid": 133,
+      "parent": 108,
+      "role": "source-fixture",
+      "type": "gpu-process",
+      "rssBytes": 127750144,
+      "threads": 21,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=f5dd37a0-66f2-4c9e-9e57-0ef99009c399,no_channel --user-data-dir=/tmp/native-window-soak-fixture --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,15744365121522198268,8007662060800112621,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareR"
+      ]
+    },
+    {
+      "pid": 148,
+      "parent": 111,
+      "role": "source-fixture",
+      "type": "renderer",
+      "rssBytes": 126115840,
+      "threads": 11,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=f5dd37a0-66f2-4c9e-9e57-0ef99009c399,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --app-path=/app/soak --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=75052682378 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,15744365121522198268,8007662060800112621,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCRE"
+      ]
+    },
+    {
+      "pid": 219,
+      "parent": 191,
+      "role": "native-host",
+      "type": "gpu-process",
+      "rssBytes": 120418304,
+      "threads": 21,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=c32ec50e-20a6-408d-994b-d4cb1b09eff7,no_channel --user-data-dir=/tmp/wa-native-soak/host-7c730e56-58d7-4466-8c9d-961a4a4b4706 --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,2772838158503639816,15386029623024514721,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,16546770087131483115,2524832315401993352,4 --trace-process-track-uuid=3190708988185955192"
+      ]
+    },
+    {
+      "pid": 455,
+      "parent": 82,
+      "role": "peer-browser",
+      "type": "main",
+      "rssBytes": 114569216,
+      "threads": 25,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --user-data-dir=/tmp/playwright_chromiumdev_profile-1Yw0GE --remote-debugging-pipe --no-startup-window"
+      ]
+    },
+    {
+      "pid": 13,
+      "parent": 10,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 93061120,
+      "threads": 1,
+      "command": [
+        "Xvfb",
+        ":97",
+        "-screen",
+        "0",
+        "1600x1100x24",
+        "-nolisten",
+        "tcp"
+      ]
+    },
+    {
+      "pid": 481,
+      "parent": 458,
+      "role": "peer-browser",
+      "type": "gpu-process",
+      "rssBytes": 87691264,
+      "threads": 17,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless --ozone-platform=headless --use-angle=swiftshader-webgl --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAASAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,13723404112626636354,11450818170220442284,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginH"
+      ]
+    },
+    {
+      "pid": 330,
+      "parent": 289,
+      "role": "product-electron",
+      "type": "utility",
+      "rssBytes": 82788352,
+      "threads": 10,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=a50b9595-1f43-402a-b2ad-03d6f5dbe1d1,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,14739437454031625344,3434955292390312591,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,13272181961083016909,16330851235836589987,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 50,
+      "parent": 39,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 82374656,
+      "threads": 4,
+      "command": [
+        "/usr/libexec/ibus-extension-gtk3"
+      ]
+    },
+    {
+      "pid": 484,
+      "parent": 455,
+      "role": "peer-browser",
+      "type": "utility",
+      "rssBytes": 81809408,
+      "threads": 11,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --disable-dev-shm-usage --use-angle=swiftshader-webgl --use-gl=angle --mute-audio --headless=old --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,13723404112626636354,11450818170220442284,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7,i,10779454440615994223,12933272628971602721,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 222,
+      "parent": 188,
+      "role": "native-host",
+      "type": "utility",
+      "rssBytes": 77197312,
+      "threads": 10,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=c32ec50e-20a6-408d-994b-d4cb1b09eff7,no_channel --user-data-dir=/tmp/wa-native-soak/host-7c730e56-58d7-4466-8c9d-961a4a4b4706 --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,2772838158503639816,15386029623024514721,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,16546770087131483115,2524832315401993352,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 138,
+      "parent": 105,
+      "role": "source-fixture",
+      "type": "utility",
+      "rssBytes": 76763136,
+      "threads": 10,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=f5dd37a0-66f2-4c9e-9e57-0ef99009c399,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,15744365121522198268,8007662060800112621,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11653181230205715630,6824222638855056142,4 --trace-process-track-uuid=3190708989122997041"
+      ]
+    },
+    {
+      "pid": 52,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 72560640,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/ibus-x11",
+        "--kill-daemon"
+      ]
+    },
+    {
+      "pid": 109,
+      "parent": 105,
+      "role": "source-fixture",
+      "type": "zygote",
+      "rssBytes": 55988224,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 293,
+      "parent": 289,
+      "role": "product-electron",
+      "type": "zygote",
+      "rssBytes": 55988224,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 192,
+      "parent": 188,
+      "role": "native-host",
+      "type": "zygote",
+      "rssBytes": 55975936,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 108,
+      "parent": 105,
+      "role": "source-fixture",
+      "type": "zygote",
+      "rssBytes": 55451648,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 191,
+      "parent": 188,
+      "role": "native-host",
+      "type": "zygote",
+      "rssBytes": 55447552,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 292,
+      "parent": 289,
+      "role": "product-electron",
+      "type": "zygote",
+      "rssBytes": 55447552,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 459,
+      "parent": 455,
+      "role": "peer-browser",
+      "type": "zygote",
+      "rssBytes": 42020864,
+      "threads": 1,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ]
+    },
+    {
+      "pid": 458,
+      "parent": 455,
+      "role": "peer-browser",
+      "type": "zygote",
+      "rssBytes": 41762816,
+      "threads": 1,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --no-zygote-sandbox --headless"
+      ]
+    },
+    {
+      "pid": 274,
+      "parent": 82,
+      "role": "rust-server",
+      "type": "main",
+      "rssBytes": 40734720,
+      "threads": 8,
+      "command": [
+        "/app/bin/wa-server",
+        "--bind",
+        "127.0.0.1:40927",
+        "--data-dir",
+        "/tmp/wa-native-soak/data",
+        "--web-dir",
+        "/app/product-desktop/resources/web",
+        "--workspace-root",
+        "/tmp/wa-native-soak/workspace"
+      ]
+    },
+    {
+      "pid": 23,
+      "parent": 10,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 23412736,
+      "threads": 1,
+      "command": [
+        "openbox"
+      ]
+    },
+    {
+      "pid": 111,
+      "parent": 109,
+      "role": "source-fixture",
+      "type": "zygote",
+      "rssBytes": 14692352,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 295,
+      "parent": 293,
+      "role": "product-electron",
+      "type": "zygote",
+      "rssBytes": 14692352,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 194,
+      "parent": 192,
+      "role": "native-host",
+      "type": "zygote",
+      "rssBytes": 14426112,
+      "threads": 1,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "roleAttribution": "ancestor"
+    },
+    {
+      "pid": 461,
+      "parent": 459,
+      "role": "peer-browser",
+      "type": "zygote",
+      "rssBytes": 11526144,
+      "threads": 1,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ]
+    },
+    {
+      "pid": 39,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 10821632,
+      "threads": 3,
+      "command": [
+        "ibus-daemon",
+        "--daemonize",
+        "--replace",
+        "--xim",
+        "--panel",
+        "disable"
+      ]
+    },
+    {
+      "pid": 65,
+      "parent": 39,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 7274496,
+      "threads": 4,
+      "command": [
+        "/usr/libexec/ibus-engine-hangul",
+        "--ibus"
+      ]
+    },
+    {
+      "pid": 55,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 6283264,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/ibus-portal"
+      ]
+    },
+    {
+      "pid": 48,
+      "parent": 39,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 6053888,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/ibus-memconf"
+      ]
+    },
+    {
+      "pid": 31,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 5324800,
+      "threads": 3,
+      "command": [
+        "/usr/libexec/dconf-service"
+      ]
+    },
+    {
+      "pid": 9,
+      "parent": 6,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 3825664,
+      "threads": 1,
+      "command": [
+        "dbus-daemon",
+        "--nofork",
+        "--print-address",
+        "4",
+        "--session"
+      ]
+    },
+    {
+      "pid": 6,
+      "parent": 1,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 2060288,
+      "threads": 1,
+      "command": [
+        "dbus-run-session",
+        "--",
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    },
+    {
+      "pid": 10,
+      "parent": 6,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 1495040,
+      "threads": 1,
+      "command": [
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    },
+    {
+      "pid": 1,
+      "parent": 0,
+      "role": "system",
+      "type": "main",
+      "rssBytes": 479232,
+      "threads": 1,
+      "command": [
+        "/sbin/docker-init",
+        "--",
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ]
+    }
+  ],
+  "cgroup": {
+    "memory.current": "2784800768\n",
+    "memory.peak": "2785062912\n",
+    "memory.max": "3221225472\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "memory.stat": "anon 1149526016\nfile 1576800256\nkernel 55537664\nkernel_stack 6012928\npagetables 30044160\nsec_pagetables 0\npercpu 93632\nsock 0\nvmalloc 65536\nshmem 1560133632\nzswap 0\nzswapped 0\nfile_mapped 1518739456\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 39845888\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 2711449600\ninactive_file 3481600\nactive_file 13185024\nunevictable 0\nslab_reclaimable 7384136\nslab_unreclaimable 11176256\nslab 18560392\nworkingset_refault_anon 0\nworkingset_refault_file 75\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgscan 0\npgsteal 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgfault 2088615\npgmajfault 15\npgrefill 0\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 33\nthp_collapse_alloc 18\nthp_swpout 0\nthp_swpout_fallback 0\n",
+    "pids.current": "368\n",
+    "pids.max": "384\n",
+    "pids.peak": "368\n",
+    "pids.events": "max 0\n"
+  },
+  "schemaVersion": 1,
+  "scope": "Read-only /proc in the isolated owned Docker PID namespace; summed RSS can double-count shared pages.",
+  "imageId": "sha256:8e5214021d995a6e70d839e7b88c4c2c539e56717c4b30a3edabb8a6f1de8dc6",
+  "diagnosticProgramSha256": "65ce7debb93a804a5040073c2c1399525727033a40062936ff7ef3ef12f025e9",
+  "roles": {
+    "native-host:renderer": 968548352,
+    "product-electron:renderer": 724295680,
+    "peer-browser:renderer": 709238784,
+    "product-electron:main": 168910848,
+    "native-host:main": 166940672,
+    "harness:main": 163102720,
+    "source-fixture:main": 155140096,
+    "product-electron:gpu-process": 145543168,
+    "source-fixture:gpu-process": 127750144,
+    "source-fixture:renderer": 126115840,
+    "native-host:gpu-process": 120418304,
+    "peer-browser:main": 114569216,
+    "system:main": 315027456,
+    "peer-browser:gpu-process": 87691264,
+    "product-electron:utility": 82788352,
+    "peer-browser:utility": 81809408,
+    "native-host:utility": 77197312,
+    "source-fixture:utility": 76763136,
+    "source-fixture:zygote": 126132224,
+    "product-electron:zygote": 126128128,
+    "native-host:zygote": 125849600,
+    "peer-browser:zygote": 95309824,
+    "rust-server:main": 40734720
+  }
+}

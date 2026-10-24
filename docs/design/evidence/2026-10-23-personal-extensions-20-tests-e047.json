@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "dateKst": "2026-10-23",
+  "status": "passed",
+  "command": "task verify:personal-extensions",
+  "rawReport": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/report.json",
+  "runtimeMetadata": ".analysis/personal-extensions/runs/2026-10-22T19-33-02-942Z-9e6796c9/runtime-metadata.json",
+  "webBuildSha256": "e0478fcd398ecbff9f1609195c21c9dcc50afe28614da0648f59c650e752cd4a",
+  "webBuiltAt": "2026-10-22T19:25:33.524Z",
+  "runtime": {
+    "chromiumVersion": "156.0.8078.4",
+    "nodeVersion": "v22.16.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "electron": {
+      "electron": "44.9.2",
+      "chromium": "152.0.7977.167",
+      "node": "24.22.0"
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 968,
+      "deviceScaleFactor": 2
+    },
+    "sameArtifact": true
+  },
+  "modes": {
+    "browser": {
+      "status": "passed",
+      "caseCount": 10,
+      "cases": [
+        {
+          "name": "무로그인 빈 registry와 팀 계정 없음",
+          "status": "passed",
+          "detail": {
+            "teamDatabase": {
+              "users": 0,
+              "teamPluginVersions": 0,
+              "teamApiWrites": 0
+            },
+            "registryEmpty": true
+          }
+        },
+        {
+          "name": "명시 package 파일 설치·팔레트 생성·추가 원문 저장",
+          "status": "passed",
+          "detail": {
+            "pluginId": "org.workanything.counter",
+            "packageVersion": "1.0.0",
+            "explicitInstall": true
+          }
+        },
+        {
+          "name": "iframe SDK 변경·개인 undo/redo·재열기·오프라인 저장",
+          "status": "passed",
+          "detail": {
+            "sdk": true,
+            "ownUndoRedo": true,
+            "reload": true,
+            "offlineCount": 2
+          }
+        },
+        {
+          "name": "비활성·활성·제거·정확 package 재설치의 원문 보존",
+          "status": "passed",
+          "detail": {
+            "dataPreserved": true,
+            "commonGeometryEditable": true,
+            "exactReinstall": true
+          }
+        },
+        {
+          "name": "버전 검토·명시 migration·undo/redo와 opaque 원문 보존",
+          "status": "passed",
+          "detail": {
+            "previewNoMutation": true,
+            "explicitMigrate": true,
+            "verifiedUndoRedo": true,
+            "opaquePreserved": true
+          }
+        },
+        {
+          "name": "잘못된 schema 설치 거부와 SDK의 schema 위반 변경 거부",
+          "status": "passed",
+          "detail": {
+            "invalidInstallRejected": true,
+            "presentNullRejected": [
+              "hostApiVersion",
+              "title",
+              "fields",
+              "dataSchema",
+              "permissions"
+            ],
+            "registryAndDocumentUnchanged": true,
+            "sdkError": "PLUGIN_SCHEMA",
+            "storedCount": 0
+          }
+        },
+        {
+          "name": "renderer 오류의 원문 보존·명시 복구·SDK 입력 재개",
+          "status": "passed",
+          "detail": {
+            "containedError": true,
+            "dataPreserved": true,
+            "explicitRetry": true,
+            "sdkRecovered": true
+          }
+        },
+        {
+          "name": "명시 portable package와 Bundle 내보내기",
+          "status": "passed",
+          "detail": {
+            "portableAssets": true,
+            "bundleBytes": 1746,
+            "ownerCliReadback": false
+          }
+        },
+        {
+          "name": "빈 개인 저장소의 Bundle 가져오기는 자동 설치하지 않음",
+          "status": "passed",
+          "detail": {
+            "freshRegistry": true,
+            "noAutomaticInstall": true,
+            "originalDataPreserved": true
+          }
+        },
+        {
+          "name": "명시 portable 재설치 뒤 정상 renderer와 개인 저장 유지",
+          "status": "passed",
+          "detail": {
+            "explicitPortableInstall": true,
+            "rendererAndStorage": true,
+            "teamDatabase": {
+              "users": 0,
+              "teamPluginVersions": 0,
+              "teamApiWrites": 0
+            }
+          }
+        }
+      ],
+      "teamCounts": {
+        "users": 0,
+        "teamPluginVersions": 0,
+        "teamApiWrites": 0
+      },
+      "pageErrors": []
+    },
+    "electron": {
+      "status": "passed",
+      "caseCount": 10,
+      "cases": [
+        {
+          "name": "무로그인 빈 registry와 팀 계정 없음",
+          "status": "passed",
+          "detail": {
+            "teamDatabase": {
+              "users": 0,
+              "teamPluginVersions": 0
+            },
+            "registryEmpty": true
+          }
+        },
+        {
+          "name": "명시 package 파일 설치·팔레트 생성·추가 원문 저장",
+          "status": "passed",
+          "detail": {
+            "pluginId": "org.workanything.counter",
+            "packageVersion": "1.0.0",
+            "explicitInstall": true
+          }
+        },
+        {
+          "name": "iframe SDK 변경·개인 undo/redo·재열기·오프라인 저장",
+          "status": "passed",
+          "detail": {
+            "sdk": true,
+            "ownUndoRedo": true,
+            "reload": true,
+            "offlineCount": 2
+          }
+        },
+        {
+          "name": "비활성·활성·제거·정확 package 재설치의 원문 보존",
+          "status": "passed",
+          "detail": {
+            "dataPreserved": true,
+            "commonGeometryEditable": true,
+            "exactReinstall": true
+          }
+        },
+        {
+          "name": "버전 검토·명시 migration·undo/redo와 opaque 원문 보존",
+          "status": "passed",
+          "detail": {
+            "previewNoMutation": true,
+            "explicitMigrate": true,
+            "verifiedUndoRedo": true,
+            "opaquePreserved": true
+          }
+        },
+        {
+          "name": "잘못된 schema 설치 거부와 SDK의 schema 위반 변경 거부",
+          "status": "passed",
+          "detail": {
+            "invalidInstallRejected": true,
+            "presentNullRejected": [
+              "hostApiVersion",
+              "title",
+              "fields",
+              "dataSchema",
+              "permissions"
+            ],
+            "registryAndDocumentUnchanged": true,
+            "sdkError": "PERSONAL_PLUGIN_FAILED",
+            "storedCount": 0
+          }
+        },
+        {
+          "name": "renderer 오류의 원문 보존·명시 복구·SDK 입력 재개",
+          "status": "passed",
+          "detail": {
+            "containedError": true,
+            "dataPreserved": true,
+            "explicitRetry": true,
+            "sdkRecovered": true
+          }
+        },
+        {
+          "name": "명시 portable package와 Bundle 내보내기",
+          "status": "passed",
+          "detail": {
+            "portableAssets": true,
+            "bundleBytes": 1812,
+            "ownerCliReadback": true
+          }
+        },
+        {
+          "name": "빈 개인 저장소의 Bundle 가져오기는 자동 설치하지 않음",
+          "status": "passed",
+          "detail": {
+            "freshRegistry": true,
+            "noAutomaticInstall": true,
+            "originalDataPreserved": true
+          }
+        },
+        {
+          "name": "명시 portable 재설치 뒤 정상 renderer와 개인 저장 유지",
+          "status": "passed",
+          "detail": {
+            "explicitPortableInstall": true,
+            "rendererAndStorage": true,
+            "teamDatabase": {
+              "users": 0,
+              "teamPluginVersions": 0
+            }
+          }
+        }
+      ],
+      "teamCounts": {
+        "users": 0,
+        "teamPluginVersions": 0
+      },
+      "pageErrors": []
+    }
+  },
+  "sources": {
+    "scripts/verify/personal_extensions.mjs": "98c81a3dfe6dfc657710ed5cac5ed08590425048ae91b7b88e9d50404d2f84d4",
+    "scripts/verify/personal_extensions_flow.mjs": "1a5edddbdfde10ebe25b5a0f341f3a952b803dad060d7e0b6f33a8832b0d7796",
+    "apps/web/src/personalPlugins.ts": "c696825c2738dee3d83ae3da005cff3ce1a5302d2bee69b383664b8e9680c47a",
+    "apps/web/src/App.tsx": "ea4b76b220ec402d56f75320e5e28fc14d273322b676b888dac738919f745053",
+    "apps/web/src/PersonalWorkspace.tsx": "5e54c6d81cd0774d608011d4a5586c6482d4b4721d5e01af97b044a7b13ed74d",
+    "apps/web/src/ExtensionView.tsx": "a81894d8ec10bd16102a775c09e140997522fbb0c863e9694a95bf5d74672477",
+    "apps/web/src/document.ts": "ed659e366e0ec2d808930aa0600422f05655619af2e45b52ccc0fb290be86340",
+    "apps/web/src/api.ts": "48650d2a438aa52b93abc9378a54203ac96827eaa6b5972b3bde28549c2f991d"
+  },
+  "nativeFreeze": {
+    "sources": {
+      "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+      "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "b696b78a4200ddbef16a4e17a1b2007fb934c5c32f01f25b65a6ff3200377bb7",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+      "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "d7be822892e1ae722265f900dc3082dac8af5839c7b0cd3310497b40ee24187c",
+      "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+      "binary:wa": "5e816bb31ad4e53a4d550aed16800b0a3ee68be97ac7ae92ba2d20d54bb45b10",
+      "binary:wa-server": "4facdb7025fb5d0022da45c092b27a03435c8390fa19fb01755d24b893f6efe6"
+    },
+    "webBuild": "e0478fcd398ecbff9f1609195c21c9dcc50afe28614da0648f59c650e752cd4a"
+  },
+  "screenshots": "docs/screenshots/product-object-ux-2026-10-23/personal-extensions/manifest.json",
+  "backupRecovery": ".analysis/personal-desktop/runs/2026-10-22T19-12-35-126Z-a14df4da/result.json",
+  "findings": [
+    {
+      "severity": "P1",
+      "before": ".analysis/personal-extensions/runs/2026-10-22T19-12-12-047Z-bc674aa4/report.json",
+      "problem": "개인 확장 SDK command가 Electron 개인 저장 IPC allowlist에서 거부됨",
+      "fix": "기존 main-frame/origin/capability/owner-ready 검사를 보존하며 command 동작을 허용",
+      "verified": "실제 iframe SDK 입력과 native owner 및 CLI readback 일치"
+    },
+    {
+      "severity": "P1",
+      "before": ".analysis/personal-extensions/runs/2026-10-22T19-20-53-590Z-8e5d1bbf/report.json",
+      "problem": "v2 저장·owner resolve 뒤 iframe에 v1 renderer가 남아 total=2가 화면0으로 표시됨",
+      "fix": "저장 ACK·현재 object revision에 따른 resolve, 정확한 package/schema 쌍 확인과 늦은 응답 폐기",
+      "verified": "명시 migration과 undo/redo 뒤 renderer 및 저장 본문 일치"
+    },
+    {
+      "severity": "P1",
+      "problem": "누락과 present-null을 구분하지 않는 브라우저 manifest 정규화 차이",
+      "fix": "실제로 누락한 값에만 기본값을 적용해 공통 Rust 검증과 일치",
+      "verified": "hostApiVersion/title/fields/dataSchema/permissions null5 패키지 모두 거부·registry와 문서 불변"
+    }
+  ],
+  "harnessCorrections": [
+    "Bundle의 겹친 객체는 실제 레이어 선택·reveal·맨 앞으로 조작 후 입력한다.",
+    "Electron 다운로드는 실제 BrowserWindow의 persist:workanything session에서 관찰하며 defaultSession과 구분한다."
+  ],
+  "limits": [
+    "완료된 production 웹·서버·CLI를 자체 디렉터리에 동결한다.",
+    "브라우저 IDB와 실제 Electron 개인 owner/CLI 결과를 구분하며 기존 사용자 프로필은 사용하지 않는다.",
+    "설치 counter-v1/v2의 MIT fixture와 제어한 오류용 파생 package만 사용한다.",
+    "실제 UI 입력과 저장 readback이며 외부 확장 배포처나 임의 제3자 실행물을 검증한 결과가 아니다.",
+    "브라우저는 실제 IndexedDB와 API 쓰기0, native는 실제 개인 owner/CLI와 읽기 전용 SQLite 조회로 분리했다.",
+    "외부 제공 확장·Windows·코드서명 배포·임의 제3자 패키지의 안전성 검증은 이 결과에 포함하지 않는다.",
+    "백업 복원12단계는 별도 3ccc production 실행이며 여기의 e047 SDK20단계와 실행 범위를 구분한다."
+  ],
+  "secretHandling": "팀 계정·비밀번호·토큰·개인 경로·오류 원문 진단은 이 summary에 포함하지 않았다."
+}

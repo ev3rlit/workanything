@@ -1,0 +1,42 @@
+{
+  "mainBefore": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+  "mainAfter": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+  "actualAsarMain": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+  "protectedBlocks": [
+    {
+      "name": "DPO policy",
+      "bytes": 586,
+      "sha256": "4f91872ab22e1c583bc4d2dc67f28e0ae5bad61bea061f7040c38ebc18e72dba",
+      "byteIdentical": true
+    },
+    {
+      "name": "owned server stop",
+      "bytes": 831,
+      "sha256": "3091cf64a9de12ea4c55816cda5d5cf92f2401f6613ba7005653e73ee88eeb90",
+      "byteIdentical": true
+    },
+    {
+      "name": "final quitShutdown gate",
+      "bytes": 552,
+      "sha256": "254cae19bab21009c51985a925360ac596b486b63ab28c5cfca8dfb2e3e2a056",
+      "byteIdentical": true
+    }
+  ],
+  "policyByteIdentical": true,
+  "sourceMaps": [
+    {
+      "source": "apps/web/src/App.tsx",
+      "bundleMap": "assets/index-B7rhUt5Z.js.map",
+      "index": 379,
+      "sha256": "26da424b10c87005caca1045914235829d206d57efbd2e63c755791b282a7eeb",
+      "matchesFrozenSource": true
+    },
+    {
+      "source": "apps/web/src/saveState.ts",
+      "bundleMap": "assets/index-B7rhUt5Z.js.map",
+      "index": 137,
+      "sha256": "49d70c31d9a865ef5882df1f112b99b55142a645c6acb3bb7eebb143fa681955",
+      "matchesFrozenSource": true
+    }
+  ]
+}

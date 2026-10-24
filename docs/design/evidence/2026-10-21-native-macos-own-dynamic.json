@@ -1,0 +1,117 @@
+{
+  "allWindowEnumerationUsed": false,
+  "api": "AppKit own window -> ScreenCaptureKit current-process-only single-window filter",
+  "configuration": {
+    "audio": false,
+    "childWindows": false,
+    "cursor": false,
+    "height": 432,
+    "maxFramesPerSecond": 5,
+    "queueDepth": 3,
+    "width": 640
+  },
+  "deadlines": {
+    "cleanupMs": 3000,
+    "firstFrameMs": 8000,
+    "operationMs": 18000,
+    "outerProcessMs": 24000
+  },
+  "finishedAt": "2026-10-21T10:31:02.355Z",
+  "fixtureUpdates": [
+    {
+      "afterStartAcceptedMs": 420.6889867782593,
+      "displayIfNeededCalled": true,
+      "drawCount": 2,
+      "elapsedHostTimeSeconds": 4256202.772724667,
+      "generation": 1
+    },
+    {
+      "afterStartAcceptedMs": 840.222954750061,
+      "displayIfNeededCalled": true,
+      "drawCount": 3,
+      "elapsedHostTimeSeconds": 4256203.1922535,
+      "generation": 2
+    },
+    {
+      "afterStartAcceptedMs": 1257.161021232605,
+      "displayIfNeededCalled": true,
+      "drawCount": 4,
+      "elapsedHostTimeSeconds": 4256203.609186709,
+      "generation": 3
+    },
+    {
+      "afterStartAcceptedMs": 1677.8639554977417,
+      "displayIfNeededCalled": true,
+      "drawCount": 5,
+      "elapsedHostTimeSeconds": 4256204.029886084,
+      "generation": 4
+    }
+  ],
+  "limits": [
+    "Own temporary AppKit fixture only; no WorkAnything product integration.",
+    "No TCC/OS setting/input source change, permission prompt API, global display, other app, cursor or audio capture.",
+    "A complete OS CVPixelBuffer and decoded PNG are checked; browser MediaStream/codec decoding is not exercised."
+  ],
+  "osInputAttempted": false,
+  "osVersion": "Version 26.2 (Build 25C56)",
+  "ownWindowClosed": true,
+  "phase": "first-complete-os-frame",
+  "pid": 48140,
+  "probeMode": "dynamic-stream-only",
+  "reason": "No complete own-window pixel frame within 8000ms",
+  "schemaVersion": 1,
+  "screenPermissionRequested": false,
+  "screenPreflightGranted": true,
+  "selectedOwnWindow": {
+    "active": true,
+    "exactTitleMatched": true,
+    "onScreen": true,
+    "pid": 48140,
+    "windowNumber": 126372
+  },
+  "selection": {
+    "currentProcessWindowCount": 1,
+    "exactMatchCount": 1,
+    "keyWindow": false,
+    "minimized": false,
+    "ownWindowNumber": 126372,
+    "titleMatches": true,
+    "visible": true
+  },
+  "startedAt": "2026-10-21T10:30:53Z",
+  "status": "blocked",
+  "stillCapture": {
+    "reason": "Independent SCStream probe; the previous still failure is not retried",
+    "status": "not-attempted"
+  },
+  "stream": {
+    "attempted": true,
+    "completeFrameCount": 0,
+    "firstCompleteFrame": false,
+    "frameStatuses": {
+      "1": 40
+    },
+    "rawPixelBufferCount": 0,
+    "sampleCount": 40,
+    "status": "blocked"
+  },
+  "streamStartAccepted": true,
+  "streamStopped": true,
+  "unrelatedWindowPixelsRequested": false,
+  "swift": "Apple Swift version 6.3.2 (swiftlang-6.3.2.1.108 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "processTimedOut": false,
+  "spawnedPid": 48140,
+  "artifacts": {},
+  "frameworkStderrBytes": 0,
+  "sourceHashes": {
+    "scripts/tests/native-macos-own.mjs": "87355f323948e3c697e30bb66ff7d4729619bb9c50222a7422394d2e46472a0e",
+    "scripts/tests/native-macos-own.swift": "45bc78c98a5fb5f8f42242fa0cf8e5c43a9185c25771d518e42066c8cc2dd935"
+  },
+  "privateFixtureRemoved": true,
+  "sourceRun": ".analysis/product-runs/2026-10-21T10-30-44-155Z-native-macos-own-a6e6c6b4",
+  "changedSources": []
+}

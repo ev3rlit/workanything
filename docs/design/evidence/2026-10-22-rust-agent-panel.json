@@ -1,0 +1,42 @@
+{
+  "agentPanelSourceSha256": "62d1d78b83dd710fac54fd10646ed6929e820ef7e6243993f79e4838fbaa53ca",
+  "cases": [
+    "private non-admin device model profiles",
+    "explicit scoped context review",
+    "two real local models with distinct worker profiles",
+    "proposal remains private before apply",
+    "object-group partial preview and CAS apply",
+    "deferred other-object change preserved",
+    "real device CPU vtracer with pinned worker source",
+    "private SVG byte preview before document publish",
+    "explicit media CAS apply",
+    "owned worker and private profile cleanup"
+  ],
+  "models": [
+    {
+      "bytes": 491400064,
+      "file": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "id": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+      "license": "Apache-2.0",
+      "licenseSha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "licenseUrl": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/ebb2015119c907b064c512bf053e945850b5875f/LICENSE",
+      "revision": "ebb2015119c907b064c512bf053e945850b5875f",
+      "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/ebb2015119c907b064c512bf053e945850b5875f/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf"
+    },
+    {
+      "bytes": 491400032,
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "license": "Apache-2.0",
+      "licenseSha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "licenseUrl": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/LICENSE",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    }
+  ],
+  "schema": 1,
+  "scope": "actual Rust AgentPanel background API plus two real local Qwen models and CPU vtracer; native pointer/IME interaction is separate",
+  "success": true
+}

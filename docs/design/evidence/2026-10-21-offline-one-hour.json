@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T07:16:09.246Z",
+  "requestedSeconds": 3600,
+  "continuousOfflineSeconds": 3600.002,
+  "rounds": 120,
+  "offlineEdits": 601,
+  "onlineEdits": 120,
+  "cases": [
+    {
+      "name": "real shell cache before offline",
+      "status": "passed",
+      "milliseconds": 16
+    },
+    {
+      "name": "history pruned while one real browser remains offline",
+      "status": "passed",
+      "milliseconds": 4
+    },
+    {
+      "name": "reconnect converges all offline and online edits after reload and pruning",
+      "status": "passed",
+      "milliseconds": 341
+    },
+    {
+      "name": "personal undo preserves every remote contribution",
+      "status": "passed",
+      "milliseconds": 206
+    },
+    {
+      "name": "actual server restart and both browsers reconverge with same document",
+      "status": "passed",
+      "milliseconds": 1158
+    }
+  ],
+  "oneHourPassed": true,
+  "limits": [
+    "Actual Chromium on one macOS host over loopback; no WAN/all-browser claim",
+    "Short control run is not the requested one-hour acceptance",
+    "Undo manager restarts on page reload; only post-reload personal undo is asserted"
+  ],
+  "artifacts": {
+    "webBuildSha256": "095f5506d734f0107da6960fb46d411310f277faa9378f7584fdfae38815f527",
+    "webBuiltAt": "2026-10-21T07:13:49.729Z",
+    "serverSha256": "6ffdee12682401b651f0da2fae020bbe71b3f55dcb932b11b910ab18a2afa809",
+    "runnerSha256": "e2e0f405fd04377759382cb2123002b73070ec2ae984642b18b08d0fea58f333",
+    "frozen": true
+  },
+  "offlineStartedAt": "2026-10-21T07:16:13.818Z",
+  "prunedVersions": 12,
+  "midpointOfflineReload": true,
+  "reloadAtOfflineSeconds": 1811.572,
+  "historyCount": 20,
+  "allTextEditsPreserved": true,
+  "undoPreservesPeer": true,
+  "remaining": [],
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T08:16:16.371Z"
+}

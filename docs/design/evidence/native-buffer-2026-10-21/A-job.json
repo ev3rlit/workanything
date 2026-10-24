@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "e078c0f1",
+  "name": "wa-native-soak-e078c0f1",
+  "run": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T13-13-29-261Z-native-window-soak-e078c0f1",
+  "createdAt": "2026-10-21T13:13:29.263Z",
+  "mode": "diagnostic",
+  "targetSeconds": 300,
+  "imageId": "sha256:8e5214021d995a6e70d839e7b88c4c2c539e56717c4b30a3edabb8a6f1de8dc6",
+  "sourceProof": {
+    "path": ".analysis/product-runs/2026-10-21T13-00-37-580Z-native-window-d753130c/native-window.json",
+    "sha256": "f3165e5cc55271386f3b1888d9cf3878fa54617dab8ae2126c2775599bb173fa"
+  },
+  "sourceHashes": {
+    "scripts/native-window/soak.mjs": "b103f5984e7aedb4c18f259e8eae0e448fcb08dd3b31c08b203ec4fea87f2ba6",
+    "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+    "scripts/native-window/soak-run.mjs": "97f31f4b02b1a2663da72954a73a6960f63e6d2aa233946ceab2f7373cc419aa",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "isolation": {
+    "nonRoot": true,
+    "readOnlyRoot": true,
+    "network": "none",
+    "capDropAll": true,
+    "noNewPrivileges": true,
+    "seccomp": true,
+    "memoryBytes": 3221225472,
+    "sharedMemoryBytes": 1073741824,
+    "pidsLimit": 384,
+    "inheritedHealthcheckDisabled": true,
+    "inheritedHealthcheckReason": "Unused BrowserHost4788 probe; actual native/API/state/decoded-frame checks remain active"
+  }
+}

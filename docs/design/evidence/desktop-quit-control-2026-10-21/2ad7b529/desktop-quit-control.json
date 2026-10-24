@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "startedAt": "2026-10-21T16:28:15.937Z",
+  "comparisonManifest": "apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/desktop-build.json",
+  "comparisonManifestSha256": "b08b6ed41045012d28659e3850bcfd91ef4fc20bafd79830b280b37efc5eab85",
+  "sourceHashes": {
+    "scripts/tests/desktop-quit-control.mjs": "86c538edd4fccf79564ddfc7c578a856de93a479d573acfba0fe0936ab453dbf",
+    "scripts/tests/owned-process-state.mjs": "d2a72071b6321e3fd17b750c25c1e4535fe615c91e0b63a0169475ddda229ebb",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55"
+  },
+  "rounds": [],
+  "limits": [
+    "Diagnostic minimal Electron window only, not product validation. No Rust server, document, collaboration or product JS runs.",
+    "Normal exact-PID AppKit termination retains the original12s criterion; after a sealed failure only, one1-second sample may use15s for tool completion.",
+    "Own disposable profile/package only. No Node inspector, renderer CDP, app.exit, GPU or sandbox disabling, system permission changes or unrelated process sampling."
+  ],
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.2\nBuildVersion:\t\t25C56",
+  "frameworkSha256": "b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af",
+  "productFrameworkSha256": "11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25",
+  "error": "Exact native framework must match the selected product\n+ actual - expected\n\n+ 'b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af'\n- '11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25'\n",
+  "stderr": "",
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T16:28:20.554Z",
+  "changedSources": []
+}

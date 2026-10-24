@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-21T09:58:45.780103+00:00",
+  "status": "passed",
+  "command": "task check",
+  "exitCode": 0,
+  "rustTests": 91,
+  "webTests": 95,
+  "desktopPolicyTests": 4,
+  "checks": [
+    "Rust fmt",
+    "Prettier",
+    "clippy all-targets -D warnings",
+    "TypeScript",
+    "Rust/web/desktop policy tests",
+    "production build",
+    "pinned library sources/licenses",
+    "documentation links and JSON",
+    "3 existing reference checkouts: origin/commit/clean/submodules"
+  ],
+  "rawLog": ".analysis/check-20261021-final-complete.log",
+  "rawLogSha256": "4d89678459efb83db4229be5b995c383978703c8fa9b2214850523cb6b542b3a",
+  "sourceHashes": {
+    "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+    "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+    "package.json": "050e7a587c0f70c3b466ca2cbb7c8c8e963ab24efe582584fecee03d127def6b",
+    "package-lock.json": "94d8652ea3abb57ac387390b1218f136e70135e1a8a802bf6f027bdb0d560b5b",
+    "Taskfile.yml": "3bd6a71fd231d8c7967e647ba64b8d33edc80c006ddbfe096e4a9d84e2e8153e",
+    "scripts/dev/product.py": "cd129ef5c93b7a247bd6b33026d20eff5168961340f1c0a417746049f2b26457",
+    "apps/web/vite.config.ts": "50d938a16fdadeacae0543353ce4c3e841ca850f6e1e66a0fc5f62ce82f59c95"
+  },
+  "limits": [
+    "This host check is distinct from live multi-user collaboration, actual deployment, native GUI, OS input and remote hosted CI.",
+    "The root directory has no Git repository; no commit or push is claimed."
+  ],
+  "networkAndPointerFollowup": {
+    "recordedAt": "2026-10-21T10:30:46.545775+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "rustTests": 91,
+    "webTests": 95,
+    "desktopPolicyTests": 4,
+    "rawLog": ".analysis/check-20261021-network-input-final.log",
+    "rawLogSha256": "f349350f6ba303d840e077e4e4990b4894dee5844bfedbed8713a6c4119fb3a9",
+    "sourceHashes": {
+      "apps/web/src/document.ts": "602296a047124ce01ae903f0d44837e3a1bd5c6007c4f6449a7936f2e683eae2",
+      "apps/web/src/BrowserPanel.tsx": "833af63bb882885ead8e4720ad34d9ef8917b1f230b9ae767709645eb2de05fa",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "package-lock.json": "94d8652ea3abb57ac387390b1218f136e70135e1a8a802bf6f027bdb0d560b5b"
+    },
+    "changes": [
+      "OS online hint no longer blocks a reachable local WebSocket",
+      "Real preview pointer press preserves keyboard bridge focus"
+    ],
+    "actualLinuxProductEvidence": "2026-10-21-linux-desktop.json",
+    "actualFollowupRuns": {
+      "conflicts": ".analysis/product-runs/2026-10-21T10-10-23-449Z-conflicts-4b092673/conflicts.json",
+      "navigation": ".analysis/product-runs/2026-10-21T10-10-23-449Z-navigation-06be0c92/navigation.json",
+      "scripts": ".analysis/product-runs/2026-10-21T10-16-44-527Z-scripts-10521846/scripts.json"
+    }
+  },
+  "nativeWindowAndAngularFollowup": {
+    "recordedAt": "2026-10-21T11:32:16.180102+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "rustTests": 93,
+    "webTests": 104,
+    "desktopPolicyTests": 4,
+    "nativeHostPolicyAndArgvTests": 9,
+    "rawLog": ".analysis/check-20261021-native-final.log",
+    "rawLogSha256": "9b962ae391da7830fcbd3b5af26b954e8d039dca69a308b64cfcb93bf81ae5c9",
+    "sourceHashes": {
+      "apps/native-host/main.cjs": "bf894c6b060c87f3bad3823589d417d0fc6ccb67cea7a44bfa1756db08284634",
+      "apps/native-host/policy.cjs": "a2c3ba629bd3ff1166e6b1062c439e4d4e1dbbddbba389e4d32eb6d59211601a",
+      "apps/native-host/capture.js": "f8e5eef5c3ecd1d1ebca8de8cbed22a86c8d9c17d3f237909fea389122be3a48",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/web/src/NativeWindowPanel.tsx": "83200ad873a4735ac2a7910c84f7d87e0b9a56eaf795d034134bbe9b370f22a9",
+      "apps/web/src/native-window.css": "9d2f5ce5de316d025ff69bb39f7161ea2bbc51a0e54d4cdcb25b73d0ed83fd78",
+      "apps/web/src/importExport.ts": "637c8b8f58394568eeb9f6592c55f59bedd8972b5d70b21afca3824b4961b768",
+      "apps/web/src/angularShader.ts": "deb0f2e23df1a1ada8b3178dcc11450ec5bdab8adfb9a28b727e6b72049371a1",
+      "apps/web/src/material.worker.ts": "899bae66a961d793e7d8fcbbe0545df17c98ab6f274a9b7ebe3ce610ce2ef912",
+      "crates/wa-server/src/live_window.rs": "29006c65a8a2be26c0766d53d6fd754c416acf75066c7d7d489cf7857114968d",
+      "crates/wa-server/src/routes.rs": "3e9c627b2af90f4d04216aace9a8661f588c84addf5b576b289f68f9f6bc53de",
+      "crates/wa-cli/src/native_window.rs": "831ec160466f8a4ab17a0d78f2fcffb59f2c504dee4c2432097d4ae3850bccac",
+      "crates/wa-cli/src/capabilities.rs": "f79b0f27cdf36abb9b46c4269f608ad7e2e0cf217a30a543a82deb2e1d286f37",
+      "scripts/dev/product.py": "bd377fc25bd02958f53abcdd2bd864bf5523e938385332d54cefb0e57877f747",
+      "Taskfile.yml": "798dde7f4936ecc1bcda453af56c0e89b54d6957d2f71f96beb65abe260a1f1d",
+      "package.json": "5328579b2d92b4c9047df559281463d3519bf1f11ad9bceebb1aa79862f4bde4",
+      "package-lock.json": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e"
+    },
+    "limits": [
+      "Policy and build checks are separate from actual Linux window capture and desktop packaging.",
+      "The new Task argv test uses a loopback HTTP fixture only to verify exact title transport, not OS capture.",
+      "Previous native integration check failure was the CLI capability fixture missing the newly observed native-host endpoint; its explicit endpoint/auth/disabled-state contract was updated."
+    ]
+  },
+  "windowsConfigFollowup": {
+    "recordedAt": "2026-10-21T11:55:25.258175+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "rustTests": 95,
+    "webTests": 104,
+    "desktopPolicyTests": 4,
+    "nativeHostPolicyAndArgvTests": 9,
+    "rawLog": ".analysis/check-20261021-windows-path-final.log",
+    "rawLogSha256": "7f0c50da023ae898ce25ea418524d24899af42e06fc6b3fd3d8f9d717fed85d9",
+    "sourceHashes": {
+      "crates/wa-cli/src/config.rs": "6ca2d3511b6b1b464b368701655a722d8598804efdb1a6fcc7ce53c0886014c8",
+      "apps/native-host/tests/register-args.test.cjs": "f6548061b436f9e4963a24d3536f9d0d503f57029fe70ead68e58636a986db6b",
+      "scripts/dev/product.py": "1c2e24331cc2c51a6d4074f4d99af8f8224ed7930fdf6dc8856fd81b72704513",
+      "Taskfile.yml": "b9ade8f1c1a178651b11776114fc577f8a2dabdc01483e74b16eee7080862d98"
+    },
+    "targetedCliTests": {
+      "unit": 9,
+      "contract": 13,
+      "log": ".analysis/windows-config-cli-tests.log",
+      "sha256": "11ed476005a0395925792842bb6f1d31600a48481f82e77811b017f143b8092f"
+    },
+    "bareWindowsPathTaskFollowup": {
+      "command": "task test:native-host",
+      "passed": 9,
+      "log": ".analysis/task-windows-bare-path-roundtrip.log",
+      "sha256": "54e74285f73d1d60e7f03c44e4cfc5f6621ba624a05b90982909b2b122dbbe88"
+    },
+    "limits": [
+      "Windows path-selection logic is tested with injected environment values on macOS; no Windows runtime, ConPTY or ACL pass is claimed.",
+      "The actual Task/argv round trip preserves a standalone backslash path on this macOS Task runtime; raw unquoted shlex input alone does not prove Task corrupts Windows paths.",
+      "The native stream soak uses its previously frozen Linux image, not this later CLI path fallback."
+    ]
+  },
+  "nativeLifecycleFollowup": {
+    "recordedAt": "2026-10-21T13:18:08.735497+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "execution": "Parent executed the command; this followup verifies the saved complete log without rerunning check.",
+    "rustTests": 95,
+    "rustTestBreakdown": {
+      "cliUnit": 9,
+      "cliContract": 13,
+      "core": 8,
+      "server": 65,
+      "docTests": 0
+    },
+    "webTests": 104,
+    "webTestFiles": 15,
+    "desktopPolicyTests": 4,
+    "nativeHostPolicyAndArgvTests": 27,
+    "nativeHostIncludes": [
+      "registration/ACL/queue/stream policy",
+      "open-lifetime cancellation/deadline",
+      "X11 focus preparation policy",
+      "actual loopback Task registration argv"
+    ],
+    "rawLog": ".analysis/check-20261021-native-lifecycle-complete.log",
+    "rawLogSha256": "f8d194354ec2daac536a04a725006423e1fdae9e29b0dc6b5962b9e6e55b710e",
+    "rawLogBytes": 50214,
+    "checks": [
+      "Rust fmt and Prettier",
+      "clippy workspace all-targets -D warnings",
+      "TypeScript",
+      "Rust/web/desktop/native-host tests",
+      "Rust debug and production web build",
+      "pinned library source/license verification",
+      "documentation links/JSON",
+      "3 existing reference origin/commit/clean/submodule checks;0SKIP"
+    ],
+    "docsAtCheck": {
+      "markdown": 117,
+      "jsonFiles": 193,
+      "jsonExamples": 5
+    },
+    "currentSourceHashes": {
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "apps/native-host/capture.js": "f8e5eef5c3ecd1d1ebca8de8cbed22a86c8d9c17d3f237909fea389122be3a48",
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/tests/open-lifetime.test.cjs": "6c9077f992bba5459090cb107a90c5cbd34b5175804f1fa412cbb145a46bd48e",
+      "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+      "apps/native-host/tests/register-args.test.cjs": "f6548061b436f9e4963a24d3536f9d0d503f57029fe70ead68e58636a986db6b",
+      "apps/native-host/tests/x11-focus.test.cjs": "582ad95f8ef2df53a060f00adab490ab50b4f6d6481f0986ba874e8395da83f0",
+      "apps/web/src/NativeWindowPanel.tsx": "83200ad873a4735ac2a7910c84f7d87e0b9a56eaf795d034134bbe9b370f22a9",
+      "apps/web/src/native-window.css": "9d2f5ce5de316d025ff69bb39f7161ea2bbc51a0e54d4cdcb25b73d0ed83fd78",
+      "crates/wa-server/src/live_window.rs": "29006c65a8a2be26c0766d53d6fd754c416acf75066c7d7d489cf7857114968d",
+      "crates/wa-cli/src/native_window.rs": "831ec160466f8a4ab17a0d78f2fcffb59f2c504dee4c2432097d4ae3850bccac",
+      "Taskfile.yml": "6a440075528430159ed08815003b7ab8bda333f5ebb14d1658c6a4be5239b6ff",
+      "scripts/dev/product.py": "f5ab32573adee8cf3ae36f731c4bc1fdfbef0a2951ccdc1ac0b53fa645a81f27",
+      "scripts/dev/manage.py": "0bba57eaf9a872a734d854f1a7f4eff53afea1e67009a68f007291e66ddc35f5",
+      "scripts/dev/desktop.mjs": "3d29440c52c033d76efe49553a25d3d9db69bff42bb998aaac4995ba8665eb00",
+      "scripts/libraries/shadcn.py": "b95282767d9105a89c034e0974fca975a6914a7c8afdcc74b1159ce06dd4c736",
+      "apps/web/build-ready.mjs": "d4b0b7b18631e723f81da45979d927a02925cc43026aa4759667bc1953f13ec5",
+      "package.json": "5328579b2d92b4c9047df559281463d3519bf1f11ad9bceebb1aa79862f4bde4",
+      "package-lock.json": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf"
+    },
+    "relatedRuntimeScriptHashesAtRecording": {
+      "scripts/native-window/registration-cycle.mjs": "3b5e99da49c8e0d8e84405012fd2de7a2e2d65f0ae9b2ba28f97126b92a0763c",
+      "scripts/native-window/focus-fault.mjs": "af8ff93e39dea49335e82f39ebb9c3c4c1e8865ed58da05430011b65809c4e18",
+      "scripts/native-window/product.mjs": "352714625d50a0598321323a541bcd43a7e6820a6f3da851442b4d9398f34a43",
+      "scripts/native-window/run.mjs": "4ec65493dcc9058bdf40b0b5f8a5440df8314a2a6d7a9dd45d6634b52aca1b54",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090"
+    },
+    "hashScope": "Selected current files hashed after the completed run, not a sealed whole-workspace check snapshot. Related actual-runtime scripts are recorded for context; task check does not execute them.",
+    "excludedFromCheckSnapshot": [
+      "scripts/native-window/soak.mjs",
+      "scripts/native-window/soak-run.mjs",
+      "scripts/native-window/soak-fixture.cjs",
+      "scripts/native-window/soak-memory.mjs"
+    ],
+    "limits": [
+      "A soak diagnostic script changed during check. Soak scripts are excluded from these source hashes and are not claimed as a verified full-check snapshot.",
+      "No long-running soak, actual OS-window/desktop GUI, live multi-user collaboration, installation/deployment or remote CI is executed by this check. Their original separate evidence is unchanged.",
+      "Windows environment-path unit fixtures may run within Rust tests on this macOS host; this is not Windows runtime/native/ConPTY/ACL validation.",
+      "Current source hashes do not silently update older recorded snapshots or their failures; later changes require their own verification."
+    ]
+  },
+  "captureReadbackFollowup": {
+    "recordedAt": "2026-10-21T13:29:34.813268+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "rustTests": 95,
+    "webTests": 104,
+    "desktopPolicyTests": 4,
+    "nativeHostPolicyAndArgvTests": 31,
+    "rawLog": ".analysis/check-20261021-capture-readback.log",
+    "rawLogSha256": "7138324b2532a890b7942bd7a1272a005d604f721b6bf954ee1b54b569d69ce9",
+    "sourceHashes": {
+      "apps/native-host/capture.js": "a7f84ff9e0da60f410f12ae24f3fce472cb531c742fd71796b0a352d7da41c39",
+      "apps/native-host/tests/capture-buffer.test.cjs": "a38eef7d38387015195d600bfef9249baec97f04e1dd0364020a83105e6046ee",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "Taskfile.yml": "91649a7b37bf4fca5c1cbc72e9ce4bbdb58338a31246426f732551872769218b",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "package-lock.json": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e"
+    },
+    "changes": [
+      "캡처 receiver별 단일 canvas와 context 재사용",
+      "크기 상한 검사 뒤 실제 크기가 바뀔 때만 backing resize",
+      "이미지 readback용 표준 willReadFrequently 옵션"
+    ],
+    "limits": [
+      "일반 검사이며 실제 두 앱 캡처·장시간 스트리밍·macOS 패키지 종료·Windows 실행의 통과를 의미하지 않는다.",
+      "이 기록의 소스 해시는 검사 종료 뒤 확인한 관련 파일이다. 변경 중인 별도 soak·SDK 종료 진단 스크립트를 고정된 전체 snapshot으로 주장하지 않는다."
+    ]
+  },
+  "liveFrameFollowup": {
+    "recordedAt": "2026-10-21T13:54:28.985576+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "rustTests": 95,
+    "webTests": 107,
+    "desktopPolicyTests": 4,
+    "nativeHostPolicyAndArgvTests": 30,
+    "rawLog": ".analysis/check-20261021-live-frame-final.log",
+    "rawLogSha256": "3e587845df89c5a13a611240532e98d36f45dff0fda9d859779582227eb9b9b6",
+    "sourceHashes": {
+      "apps/web/src/liveFrame.ts": "672ef94744ee0b72b71d72b40d9a1f2135152ccf3f54b3e2e181f85dceaed25f",
+      "apps/web/tests/liveFrame.test.ts": "06fbc09b664093ffb79b9204515f1b3615a926ef9e441b1e418d17f2314e5842",
+      "apps/web/src/NativeWindowPanel.tsx": "d3a455f0ee1dd9d7d24cf171a046ad6ab03202b54f8e7890a00d61cad3bb49a6",
+      "apps/web/src/native-window.css": "f0e3c75d413118fc84088ce8e5e64e4c62dddc3e720488cbb665023d1de92ca8",
+      "apps/native-host/capture.js": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+      "apps/native-host/tests/capture-buffer.test.cjs": "a11aae0db70c7da5abec1ddae841cf01146304dae32e96864cd671cc904ab1f5",
+      "Taskfile.yml": "8442813daa3bb5555d91b8d56ba7e463213c5159c7fe8ae5bc3bb5366eb6c9c3"
+    },
+    "changes": [
+      "수신 프레임은 단일 canvas에 그리고 ImageBitmap.close로 해제한다.",
+      "실패·회수·언마운트 시 픽셀을 지우며 늦은 decode는 반영하지 않는다.",
+      "표시할 프레임이 없으면 입력 모드를 끄고 stage 입력을 차단한다.",
+      "호스트는 단일 canvas를 재사용한다. SHM 개선 근거가 없던 willReadFrequently 실험 옵션은 제거했다."
+    ],
+    "limits": [
+      "일반 검사이며 실제 두 사용자 협업·장시간 streaming·OS 입력·macOS 정상 종료·Windows 실행 결과를 대신하지 않는다.",
+      "앞선 captureReadbackFollowup은 당시 실험 옵션을 포함한 검사 기록으로 그대로 보존한다.",
+      "현재 macOS 정상 종료의 간헐 지연을 별도 조사 중이다."
+    ]
+  },
+  "quitPolicyFollowup": {
+    "recordedAt": "2026-10-21T15:03:00.535712+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "rustTests": 95,
+    "webTests": 107,
+    "desktopPolicyTests": 8,
+    "nativeHostPolicyAndArgvTests": 30,
+    "rawLog": ".analysis/check-20261021-quit-policy-final.log",
+    "rawLogSha256": "a064dec9fb14f137bcde42944483a442f7aad68f70471d4d65308dc92352e726",
+    "sourceHashes": {
+      "apps/desktop/main.cjs": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+      "apps/desktop/tests/lifecycle.test.cjs": "a7cade69324ebd1b67ab5f4049a348c78948d462c37022bbbd12a01e49757d89",
+      "scripts/dev/desktop.mjs": "62b1ed59d16a8e0316e0fe98317e974dabfddf11993e56b1018ccd2bd5b43043",
+      "scripts/tests/desktop-quit-reentry.mjs": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+    },
+    "actualRuntimeEvidence": [
+      "2026-10-21-desktop-quit-policy.json",
+      "2026-10-21-owner-quit-policy.json",
+      "2026-10-21-desktop-quit-reentry.json"
+    ],
+    "limits": [
+      "일반 check와 각 실제 패키지 검증은 별도 결과다. 원본 JSON의 해당 package/source hash와 범위를 따른다.",
+      "이전 단일 요청의 C++ 종료 지연과 동시 종료 요청의 서버 orphan은 별개 원인으로 추적한다.",
+      "이후 별도 OS 입력 진단 Task와 soak 도구 변경을 이 check 당시 전체 snapshot으로 주장하지 않는다."
+    ]
+  },
+  "nativeScopeLifecycleFollowup": {
+    "recordedAt": "2026-10-21T15:58:33.062974+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "exitCodeProvenance": "Root directly collected completed task session12132 exit0; this subtask read and verified the saved log without rerunning runtime/build.",
+    "rawLog": ".analysis/check-20261022-native-scope.log",
+    "rawLogSha256": "b7df2305a2ed9031ac481e9955ab885b4175fb401be3ad5d13c191b5ce70eb3c",
+    "rawLogBytes": 53605,
+    "rawLogLines": 792,
+    "rustTests": 97,
+    "rustBreakdown": {
+      "cliUnit": 9,
+      "cliHttpContract": 13,
+      "core": 8,
+      "server": 67,
+      "docTests": 0
+    },
+    "webTests": 107,
+    "webTestFiles": 16,
+    "desktopPolicyTests": 8,
+    "nativeHostTests": 34,
+    "documentation": {
+      "markdownFiles": 118,
+      "jsonFiles": 295,
+      "jsonExamples": 5
+    },
+    "references": {
+      "present": 3,
+      "skipped": 0,
+      "networkUsed": false
+    },
+    "checks": [
+      "Rust fmt and product Prettier",
+      "clippy workspace/all-targets -D warnings and web TypeScript",
+      "Rust97 and web107/16files tests",
+      "desktop8 and native-host34 policy/module tests",
+      "Rust workspace and web production build",
+      "pinned shadcn source/license verification",
+      "documentation UTF-8/local links/JSON",
+      "three existing reference origin/commit/clean/submodule checks"
+    ],
+    "webProductionBuildSeconds": 41.49,
+    "sourceHashes": {
+      "crates/wa-server/src/live_window.rs": "9629933b3a0ea520f8e61e9679861cdf5ba166435b91dd856935211e0d35353e",
+      "crates/wa-server/src/routes.rs": "33ad1eb4996584965b061bf129c694c90c3f5d02490dee113af1aa9021e87e4c",
+      "crates/wa-server/src/main.rs": "3356f45551f2e1229f16d5d37477036d3c80d1de0b4570e7d5fcc141594832ee",
+      "apps/native-host/policy.cjs": "e7f4a89bde7f837f418ca45cbffcf10d516127b123b690a81bafc245f0741e04",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "apps/native-host/tests/scope.test.cjs": "3934e6b24228821a4288e6078a9172f6d7251d71532fad94b8d5fb2b74728fe7",
+      "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+      "apps/native-host/tests/x11-focus.test.cjs": "582ad95f8ef2df53a060f00adab490ab50b4f6d6481f0986ba874e8395da83f0",
+      "apps/desktop/main.cjs": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "package.json": "5328579b2d92b4c9047df559281463d3519bf1f11ad9bceebb1aa79862f4bde4",
+      "package-lock.json": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e",
+      "Taskfile.yml": "c4c958f40d09a22df28503cfa805d71042b4c5d3a6178e0e578d8fde1b817cfb",
+      "scripts/dev/product.py": "f5ab32573adee8cf3ae36f731c4bc1fdfbef0a2951ccdc1ac0b53fa645a81f27"
+    },
+    "sourceHashCaptureStartedAt": "2026-10-21T15:58:33.054862+00:00",
+    "sourceHashCaptureFinishedAt": "2026-10-21T15:58:33.062974+00:00",
+    "sourceHashScope": "Selected source/lock/task files read after the completed check, not an atomic whole-workspace snapshot or proof that every later concurrent edit was part of the check.",
+    "limits": [
+      "The original check fields, prior followups/failures and their source snapshots remain unchanged.",
+      "The separate actual scope lifecycle fixture and native soak269 are still in progress at this record; neither is counted as completed or passed here.",
+      "This check does not by itself verify actual multi-user GUI/native input, one-hour streaming, Windows runtime, deployment/recovery or hosted CI. Separate completed evidence is required.",
+      "Current hashes are selected post-check reads while other workers may edit other files. They are not an immutable full-check snapshot."
+    ]
+  },
+  "structuredSaveGuardFollowup": {
+    "recordedAt": "2026-10-21T16:37:57.673930+00:00",
+    "status": "passed",
+    "command": "task check",
+    "exitCode": 0,
+    "exitCodeProvenance": "저장 가드 담당자가 완료한 task check 통과 근거와 원본 로그를 대조했다. 이 하위작업에서 해당 명령은 재실행하지 않았다.",
+    "rawLog": ".analysis/experiments/desktop-save-guard-20261022/task-check.log",
+    "publicRawLog": "docs/design/evidence/desktop-save-guard-2026-10-21/validation/task-check.log",
+    "rawLogSha256": "ed6ab542d1dd8ebf6f620b12a65d62773a9741a6977fa8e73a7f8ab4cc6d0f3a",
+    "rawLogBytes": 54210,
+    "rawLogLines": 816,
+    "rustTests": 97,
+    "rustBreakdown": {
+      "cliUnit": 9,
+      "cliHttpContract": 13,
+      "core": 8,
+      "server": 67,
+      "docTests": 0
+    },
+    "webTests": 109,
+    "webTestFiles": 17,
+    "desktopPolicyTests": 13,
+    "nativeHostTests": 34,
+    "documentation": {
+      "markdownFiles": 119,
+      "jsonFiles": 320,
+      "jsonExamples": 5
+    },
+    "references": {
+      "present": 3,
+      "skipped": 0,
+      "networkUsed": false
+    },
+    "checks": [
+      "Rust fmt and product Prettier",
+      "clippy workspace/all-targets -D warnings and web TypeScript",
+      "Rust97, web109/17files, desktop13, native-host34 tests",
+      "Rust workspace and web production build",
+      "pinned shadcn source/license verification",
+      "documentation UTF-8/local links/JSON",
+      "three existing reference origin/commit/clean/submodule checks"
+    ],
+    "webProductionBuildSeconds": 58.23,
+    "guardEvidence": {
+      "summary": "docs/design/evidence/2026-10-21-desktop-save-guard.json",
+      "summarySha256": "3a1de0db2a2ab4f0bcb2e584b465bafd26f333c69f49c517dac90f12234b2676",
+      "manifest": "docs/design/evidence/desktop-save-guard-2026-10-21/manifest.json",
+      "manifestSha256": "136d91c54fd1cec82cb634e33b9e6a6ca05e20bc802b2877f6f1f985b3700af0",
+      "verifiedArtifactFiles": 35,
+      "verification": "공개 원본 대응 파일35개의 크기·SHA256을 대조했다. 현재 workspace 전체의 원자적 snapshot이라는 뜻은 아니다."
+    },
+    "baseline": {
+      "status": "failed",
+      "passedTests": 8,
+      "failedTests": 3,
+      "source": "docs/design/evidence/desktop-save-guard-2026-10-21/before/baseline-tests.log",
+      "sha256": "239664337ea2ff4d08dfb7e8376f967296b0250ea5bf64dde6dad46b91cd1891",
+      "scope": "connecting+pending1·denied+pending1·저장 상태 조회reject에서 확인dialog가 누락된 VM 회귀3건. 실제 OS modal3건 실패라는 뜻은 아니다."
+    },
+    "actualGuard": {
+      "command": "task verify:desktop-save-guard",
+      "package": "370475fd",
+      "passedCases": 6,
+      "plannedCases": 6,
+      "normalSdkCloseMs": 3158,
+      "nativeModalTest": false,
+      "nativePostQuitTailResolved": false,
+      "raw": "docs/design/evidence/desktop-save-guard-2026-10-21/passed/desktop-save-guard.json",
+      "rawSha256": "c865e46c21a1e5395e3b08c01e6f297265043fdde17f51ae75875230e19c4e28"
+    },
+    "frozenGuardSourceHashes": {
+      "apps/web/src/App.tsx": "26da424b10c87005caca1045914235829d206d57efbd2e63c755791b282a7eeb",
+      "apps/web/src/saveState.ts": "49d70c31d9a865ef5882df1f112b99b55142a645c6acb3bb7eebb143fa681955",
+      "apps/desktop/main.cjs": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+      "apps/desktop/tests/lifecycle.test.cjs": "554360bf4f4863b131b4ea2edaccae43c328929c7c89b24dae45318aabaa9469",
+      "scripts/tests/desktop-save-guard.mjs": "8b94d250b0d8430bf237ac2a289be27fb70c65d48e8cb3f0971553b9285d2826",
+      "apps/web/tests/saveState.test.ts": "8d5c15de5a71ce8753be5a1955000b9f6d730721568e14a5cab34f4be0791575",
+      "Taskfile.yml": "abf172c262f5f18230f40504726f335b4ceada63236284c298cf48d287484e2d"
+    },
+    "currentSelectedSourceHashes": {
+      "apps/desktop/main.cjs": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/tests/lifecycle.test.cjs": "554360bf4f4863b131b4ea2edaccae43c328929c7c89b24dae45318aabaa9469",
+      "apps/web/src/App.tsx": "26da424b10c87005caca1045914235829d206d57efbd2e63c755791b282a7eeb",
+      "apps/web/src/saveState.ts": "49d70c31d9a865ef5882df1f112b99b55142a645c6acb3bb7eebb143fa681955",
+      "apps/web/tests/saveState.test.ts": "8d5c15de5a71ce8753be5a1955000b9f6d730721568e14a5cab34f4be0791575",
+      "scripts/tests/desktop-save-guard.mjs": "8b94d250b0d8430bf237ac2a289be27fb70c65d48e8cb3f0971553b9285d2826",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "package-lock.json": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e",
+      "Taskfile.yml": "abf172c262f5f18230f40504726f335b4ceada63236284c298cf48d287484e2d"
+    },
+    "sourceHashCaptureStartedAt": "2026-10-21T16:37:57.670634+00:00",
+    "sourceHashCaptureFinishedAt": "2026-10-21T16:37:57.673853+00:00",
+    "limits": [
+      "이 필드는 이전 일반 검사·실패·패키지 근거를 보존한 추가 기록이다. 이 하위작업은 런타임·빌드·제품 테스트를 재실행하지 않고 저장된 원본 로그와 공개 사본을 대조했다.",
+      "완료된 task check와 실제 패키지 저장 가드6경로는 서로 다른 실행이다. check만으로 실제 GUI·협업·OS modal 또는 native 종료 안정성을 검증했다고 주장하지 않는다.",
+      "frozenGuardSourceHashes는 해당 실제 실행에서 보존한 선택 소스/Taskfile 사본이며 workspace 전체의 원자적 snapshot이 아니다. currentSelectedSourceHashes는 이 기록 시점의 별도 선택 파일 읽기이며 이전 check에 모든 후속 편집이 포함됐다는 증거가 아니다.",
+      "실제 pending 취소 경로는 packaged app.quit handler를 실행했지만 native dialog 응답은 기록 가능한 취소 mock이다. 실제 OS modal 조작은 미검증이다.",
+      "저장 완료·문서함의 무확인 판정은 실제 renderer 상태를 입력으로 정확한 packaged main pure function을 별도 VM에서 실행한 검증이다. 조회 오류·잘못된 marker도 VM 회귀이며 실제 renderer crash 장면으로 확대하지 않는다.",
+      "최종 SDK close3158ms 및 자체 앱·서버 정리 성공은 이 한 실행의 범위다. 앞선 bc83 SDK/no-inspector12초 실패와 간헐 native C++ post-quit tail은 미해결이며 이번 저장 가드 수리를 그 원인의 해결로 표현하지 않는다.",
+      "진행 중인 native 메모리·장시간 스트림 진단, Windows 실행·실제 OS modal 및 전체 최신 설치/CI는 이 기록에 포함하지 않는다."
+    ]
+  }
+}

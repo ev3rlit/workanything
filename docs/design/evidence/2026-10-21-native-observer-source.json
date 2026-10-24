@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-21T17:03:00.254831+00:00",
+  "status": "source-reviewed-not-runtime-validated",
+  "scope": "설치 Playwright1.64.1의 observer wrapper 수명과 고정 Chromium152 소스의 inspector content buffer 경계를 읽은 독립 조사. 새 앱·부하·benchmark·테스트 실험을 실행하지 않았다.",
+  "playwright": {
+    "installedVersion": "1.64.1",
+    "declaredLicense": "Apache-2.0",
+    "repository": "git+https://github.com/microsoft/playwright.git",
+    "lockEntry": {
+      "version": "1.64.1",
+      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.64.1.tgz",
+      "integrity": "sha512-BC4s8y6SEVA6Q1rSxZTto8hI1KUI3xXlHGZgvGqP4IqPdI/a6FX9H29IDNz7vKo9l21b6LfYosScPL6M3xxyDQ==",
+      "license": "Apache-2.0",
+      "bin": {
+        "playwright-core": "cli.js"
+      },
+      "engines": {
+        "node": ">=20"
+      }
+    },
+    "packageIntegrityScope": "npm lock에 선언된 tarball integrity를 기록했다. 이 조사에서 tarball을 다시 설치·검증한 것은 아니다.",
+    "installedBundleSha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "facts": [
+      {
+        "id": "client-strong-channel-ownership",
+        "finding": "ChannelOwner는 connection._objects 및 parent._objects의 일반 Map에 자기 wrapper를 넣는다. 명시적 _dispose는 이 항목과 자식 Map을 제거한다. 이 Map 보유는 JavaScript WeakMap이라는 뜻이 아니다.",
+        "sections": [
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 58762,
+            "lineEnd": 58787,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 1184,
+            "sha256": "8803c94eeafcedf863ece31c8e6fd513bccdde5d3eda58593eaf67e6abf0e785"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 58836,
+            "lineEnd": 58845,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 362,
+            "sha256": "39ac33e12f6735e299909ca66f9a518ad3e80d634b471d01b82efd71191dd346"
+          }
+        ]
+      },
+      {
+        "id": "server-strong-dispatcher-ownership",
+        "finding": "DispatcherConnection은 일반 Map으로 guid/object→Dispatcher를 보유하고, gc bucket별 Set에 guid를 추가한다. 부모 Dispatcher도 자식을 Map에 보유한다. _disposeRecursively가 해당 항목을 제거한다.",
+        "sections": [
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 19922,
+            "lineEnd": 19944,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 1036,
+            "sha256": "14fe13b320b6563fac1ef006d09aa187504f063817e6bc13f983530952a3297f"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 19984,
+            "lineEnd": 20000,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 790,
+            "sha256": "60bca826fdcd3cd1ed9572603e42c3b9f8e546983308d6338c16f753c257c350"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 20023,
+            "lineEnd": 20027,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 253,
+            "sha256": "d6a608c80c1beccfbfdec9a5772e5a0c6c4fc80e6df731f24dba4cb26350e660"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 20097,
+            "lineEnd": 20126,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 1356,
+            "sha256": "df1b111619927ff82883f0e4b0592d1aa8154f86848d803b14e28e5051370611"
+          }
+        ]
+      },
+      {
+        "id": "bucket-gc-threshold",
+        "finding": "기본 임계치는 bucket별10,000개이고 JSHandle/ElementHandle bucket은100,000개다. 새 Dispatcher 생성 시 임계치를 초과하면 삽입 순서상 오래된 임계치의10%를 dispose(gc)한다. Request와 Response 등 타입 bucket·자식 수명·명시 dispose가 별도로 존재하므로 Node 프로세스 전체 wrapper가10,000개 이하라는 계약이 아니다.",
+        "defaultPerBucket": 10000,
+        "handleBuckets": {
+          "JSHandle": 100000,
+          "ElementHandle": 100000
+        },
+        "disposeFractionOfThreshold": 0.1,
+        "globalWrapperLimitEstablished": false,
+        "sections": [
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 19900,
+            "lineEnd": 19905,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 152,
+            "sha256": "8e6d5919345951ff74ceab23ff95f09f209242db0f2ea9b8a51141ad552ee8de"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 19936,
+            "lineEnd": 19944,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 379,
+            "sha256": "7e654ba5a593e6b43419acc6b95181783e41126104ddbf0a8218a82a29b6f2df"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 20108,
+            "lineEnd": 20126,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 858,
+            "sha256": "38ff84d4121c33bef272bcd236809624211e8993a498ad4ff5778b905b36805c"
+          }
+        ]
+      },
+      {
+        "id": "response-before-user-url-filter",
+        "finding": "BrowserContextDispatcher의 response 구독은 먼저 ResponseDispatcher.from을 통해 Request/Response wrapper를 만들고 event를 전송한다. client _onResponse는 그 객체를 사용자 callback에 emit한다. 따라서 soak의 page.on(response) callback 안 URL 필터는 이 wrapper 생성을 막는 사전 필터가 아니다.",
+        "sections": [
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 55688,
+            "lineEnd": 55706,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 1184,
+            "sha256": "ba07c6924158f7dd0a1116d88f8d230ec4d1ef146d87583fc93da882fcc50f64"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 56364,
+            "lineEnd": 56425,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 2951,
+            "sha256": "7297753777b661bb269356fe1001f0dc9e5353cc90611718a0fe1a086a85bead"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 63881,
+            "lineEnd": 63885,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 179,
+            "sha256": "3ced52f76552a342dcc483e73090ed0dca373da04439fcfc331a658dd6edace3"
+          },
+          {
+            "source": "currentObserverScript",
+            "lineStart": 89,
+            "lineEnd": 89,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 202,
+            "sha256": "752699c50da344049ce28ee82aa3ff6691a401648fbf5bc9ae8d5eb14b6c3f74"
+          }
+        ]
+      },
+      {
+        "id": "request-finished-not-immediate-dispose",
+        "finding": "확인한 서버 requestFinished handler는 wrapper를 포함한 event를 보내고, client handler는 timing/event/finishedPromise를 처리한다. 이 handler 자체에는 ChannelOwner/Dispatcher 삭제가 없다. 문맥·페이지 종료 또는 bucket GC 등 다른 수명 종료 경로가 없다는 뜻은 아니다.",
+        "sections": [
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 55717,
+            "lineEnd": 55728,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 706,
+            "sha256": "bc2a1cc3b4f76ff0e0d99d0241234f0ecbe913d3ed9a587eefcf72df9c906118"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 63893,
+            "lineEnd": 63905,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 582,
+            "sha256": "5f76ea022ef56b0b57575f41663a6d9a6b3b11412d963ea4b56ff8df05bdd2d1"
+          }
+        ]
+      },
+      {
+        "id": "metadata-not-automatic-body-copy",
+        "finding": "Response initializer는 request·URL·status·headers·timing 등의 metadata를 담는다. body는 별도 body() RPC에서 읽는다. response callback 구독만으로 모든 JPEG payload가 Node에 자동 복사·보유된다고 확정하지 않는다. Request initializer의 postData와 별도로 해석해야 한다.",
+        "sections": [
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 56372,
+            "lineEnd": 56425,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 2568,
+            "sha256": "01212c1890c1d8796a1ddb5fd7267cdbd26a2660ba6b5c6a3807ad8c6d721ce0"
+          }
+        ]
+      },
+      {
+        "id": "chromium-network-enable-options",
+        "finding": "설치 bundle의 CRNetworkManager module은 Network.enable을 options 없이 보낸다. 확인한 module 전체에는 Network.disable 호출 문자열이 없다. 다른 module·별도 CDP session·종료 시 전체 session 폐기까지 없다고 주장하지 않는다.",
+        "networkEnableOptionsProvided": false,
+        "networkEnableCallsInModule": 1,
+        "networkDisableCallsInModule": 0,
+        "sections": [
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 37389,
+            "lineEnd": 37392,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 181,
+            "sha256": "44ebd8a127d9d2103955044d2da2e54166c017365226cbee5f3623affbb9f60d"
+          },
+          {
+            "source": "installedPlaywrightBundle",
+            "lineStart": 37281,
+            "lineEnd": 38004,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 34308,
+            "sha256": "23c7b85955afbbe5075dc0617d0555734bfacf0bb53a51708b92ea119fca336d"
+          }
+        ]
+      }
+    ]
+  },
+  "chromium": {
+    "referenceVersion": "152.0.7977.167",
+    "commit": "dd78960ccd8a03a2fe1f629543d27783885b78e9",
+    "sourceKind": "공식 chromium/chromium의 immutable commit 원문",
+    "currentRunningImageVersionMatchVerified": false,
+    "currentPeerVersionMatchVerified": false,
+    "facts": [
+      {
+        "id": "pinned-default-buffer-limits",
+        "finding": "이 고정 Chromium 소스의 non-Android 기본값은 총200,000,000B·단일 resource20,000,000B다. Android 분기는 별도10,000,000B/5,000,000B다.",
+        "nonAndroid": {
+          "totalBytes": 200000000,
+          "resourceBytes": 20000000
+        },
+        "android": {
+          "totalBytes": 10000000,
+          "resourceBytes": 5000000
+        },
+        "sections": [
+          {
+            "source": "inspector_network_agent.cc",
+            "lineStart": 123,
+            "lineEnd": 130,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 259,
+            "sha256": "2a50fb31312314d91fd91b8520290e73edb4f71ed11d52807630c31d766c3793"
+          }
+        ]
+      },
+      {
+        "id": "enable-default-and-state",
+        "finding": "enable의 optional buffer 인자가 없으면 위 기본값을 선택하며 Enable에서 NetworkResourcesData 한도를 설정한다. 이 소스의 현재 실행 이미지 적용 여부는 별도로 검증하지 않았다.",
+        "sections": [
+          {
+            "source": "inspector_network_agent.cc",
+            "lineStart": 2409,
+            "lineEnd": 2438,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 1246,
+            "sha256": "6b95107ad84339d802c4a597bd97300d87c56635a5b472d2c6b5a9ef762fe833"
+          }
+        ]
+      },
+      {
+        "id": "conditional-resource-buffer-and-decode",
+        "finding": "DidReceiveData는 durable message/content/cached-resource buffering 조건에 따라 MaybeAddResourceData를 호출한다. DidFinishLoading은 MaybeDecodeDataToContent를 호출한다. 모든 응답 본문을 무조건 이 경로로 복제한다는 의미는 아니다. cached Resource에 관한 별도 참조는 주석상 WeakMember이며 자체 resource content 보유와 구분한다.",
+        "sections": [
+          {
+            "source": "inspector_network_agent.cc",
+            "lineStart": 1669,
+            "lineEnd": 1674,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 343,
+            "sha256": "557606b9a92cba19a27b198df89f6d705bccf9fee3eda2ef9fb7dcf62b9b614a"
+          },
+          {
+            "source": "inspector_network_agent.cc",
+            "lineStart": 1740,
+            "lineEnd": 1768,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 1270,
+            "sha256": "3b73e24e6e315d29eaa02d04e803475f6c60bfe1b7650bb751e7cc8bf820e093"
+          },
+          {
+            "source": "inspector_network_agent.cc",
+            "lineStart": 1786,
+            "lineEnd": 1823,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 1494,
+            "sha256": "07a42a1871ddbdac3a1dd3eb263167c6970cfbb6889f1bd4f8d1413aaf0c858d"
+          },
+          {
+            "source": "network_resources_data.cc",
+            "lineStart": 342,
+            "lineEnd": 355,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 649,
+            "sha256": "ed668e7641b8b7a9015a282720668f0f9871bd69f535acccbc0b279245d004c7"
+          }
+        ]
+      },
+      {
+        "id": "buffer-size-is-accounting-not-reservation",
+        "finding": "NetworkResourcesData 생성자는 content_size를0으로 두고 한도를 저장한다. 추가·decode 시 content 크기를 누적하고 한도 초과 시 content를 evict한다. 이는 추적하는 content의 한도 설정이며200MB 선할당이나 renderer 전체 RSS/heap·다른 cache·wrapper 수의 상한이 아니다.",
+        "reservedAllocationClaim": false,
+        "wholeRendererMemoryCapClaim": false,
+        "sections": [
+          {
+            "source": "network_resources_data.cc",
+            "lineStart": 208,
+            "lineEnd": 212,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 292,
+            "sha256": "39c809febd152598087c284d4772d7d1f8d54165ac677ba966a7d57b96048a57"
+          },
+          {
+            "source": "network_resources_data.cc",
+            "lineStart": 301,
+            "lineEnd": 320,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 704,
+            "sha256": "56a4d8b5c26ee3309e4a24f7211845d29a432a60586c818667a48c14f7658dc5"
+          },
+          {
+            "source": "network_resources_data.cc",
+            "lineStart": 342,
+            "lineEnd": 355,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 649,
+            "sha256": "ed668e7641b8b7a9015a282720668f0f9871bd69f535acccbc0b279245d004c7"
+          },
+          {
+            "source": "network_resources_data.cc",
+            "lineStart": 447,
+            "lineEnd": 456,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 476,
+            "sha256": "09033ce5fe2e2c54f53166979fd7169ff0f562fd3c6375467778a99eb25002d8"
+          },
+          {
+            "source": "network_resources_data.cc",
+            "lineStart": 476,
+            "lineEnd": 492,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 645,
+            "sha256": "6ba4f7997afec36036e4608b736c50ab2bb9a010158796dec31f8d4d344557f0"
+          }
+        ]
+      },
+      {
+        "id": "disable-has-broader-state-effects",
+        "finding": "disable은 NetworkResourcesData.Clear뿐 아니라 network-state override·agent state·extra headers·streaming IDs·accepted-encoding override를 정리한다. 단순히 무해한 메모리 해제만 하는 제품 수리로 취급하지 않는다.",
+        "sections": [
+          {
+            "source": "inspector_network_agent.cc",
+            "lineStart": 2441,
+            "lineEnd": 2452,
+            "lineConvention": "UTF-8 raw file, one-based inclusive; not web crawler display lines",
+            "bytes": 424,
+            "sha256": "d438f64906189c29f7f8dbf42cc5b8b4df705c7df9e173c8e3a2607417bb9420"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceFiles": {
+    "installedPlaywrightBundle": {
+      "path": "node_modules/playwright-core/lib/coreBundle.js",
+      "bytes": 3585406,
+      "lines": 78041,
+      "sha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+      "url": "https://github.com/microsoft/playwright/tree/v1.64.1/packages/playwright-core/src"
+    },
+    "installedPlaywrightPackage": {
+      "path": "node_modules/playwright-core/package.json",
+      "bytes": 876,
+      "lines": 34,
+      "sha256": "8aa1c9863fa8dea324e674254158cdc79440f4124ef2d84d38053013541cb7d6"
+    },
+    "currentNpmLock": {
+      "path": "package-lock.json",
+      "bytes": 226885,
+      "lines": 6338,
+      "sha256": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e"
+    },
+    "inspector_network_agent.cc": {
+      "path": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1/inspector_network_agent.cc",
+      "bytes": 119475,
+      "lines": 2969,
+      "sha256": "9026665eb122d3a335ded423519c63c73c8c15c0a0dc6b126d5ee8b25a690d8d",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/core/inspector/inspector_network_agent.cc"
+    },
+    "network_resources_data.cc": {
+      "path": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1/network_resources_data.cc",
+      "bytes": 17975,
+      "lines": 495,
+      "sha256": "b09d532abe76123ebd788d97c0ac1d4cc2e65409b184ef5249198073bbee9bf5",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/core/inspector/network_resources_data.cc"
+    },
+    "network_resources_data.h": {
+      "path": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1/network_resources_data.h",
+      "bytes": 10741,
+      "lines": 265,
+      "sha256": "d21878a24b022e0a1472a1596f1f5a8afc3b5ab6b4b04d48aecd577e87bc593a",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/core/inspector/network_resources_data.h"
+    },
+    "currentObserverScript": {
+      "path": "scripts/native-window/soak.mjs",
+      "bytes": 50396,
+      "lines": 321,
+      "sha256": "c81d8083134fb6e330313c3f7c28afbaac20aaad9385ebdfd693832f6c94d080"
+    }
+  },
+  "licensesAndNotices": [
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/Playwright-LICENSE",
+      "source": "node_modules/playwright-core/LICENSE",
+      "bytes": 11601,
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "scope": "설치 playwright-core1.64.1 package의 Apache2.0 원문"
+    },
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/Playwright-NOTICE",
+      "source": "node_modules/playwright-core/NOTICE",
+      "bytes": 254,
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "scope": "Microsoft copyright와 Puppeteer-derived 고지를 원문 보존"
+    },
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/Chromium-LICENSE",
+      "source": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1/Chromium-LICENSE",
+      "bytes": 1536,
+      "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+      "scope": "고정 Chromium repository root license. 모든 third_party component에 일반화하지 않는다."
+    },
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/InspectorNetworkAgent-source-license.txt",
+      "source": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/core/inspector/inspector_network_agent.cc",
+      "sourceLines": "1-29",
+      "bytes": 1563,
+      "sha256": "cc9e16719866bcea3cc9bfca203ce7db99a50addc862fe2ad0606a66b6bdff7a",
+      "scope": "해당 파일의 Google2011 BSD3 조건·copyright·면책 원문. 코드·자산 전체 라이선스를 일반화하지 않는다."
+    }
+  ],
+  "causalStatus": {
+    "nodeWrapperRetentionMechanismConfirmed": true,
+    "rendererContentBufferMechanismConfirmedForPinnedSource": true,
+    "nodeWrapperAndRendererByteAccountingAreSeparate": true,
+    "currentMemoryContributionEstablished": false,
+    "unboundedMemoryLeakEstablished": false,
+    "currentRunningImageDefaultsConfirmed": false
+  },
+  "limits": [
+    "source 사실과 현재 장시간 실행의 원인 판정을 분리한다. 이 자료만으로 Playwright 관측이 현재 메모리 증가의 원인이거나 제품 renderer 누수라고 결론내리지 않는다.",
+    "Dispatcher bucket 임계치는 객체 개수이고 Blink resource 한도는 추적 content bytes다. Node wrapper 수·Node heap·renderer payload·renderer RSS를 서로 환산하거나 합산하지 않는다.",
+    "고정 Chromium152 소스와 현재 native 실험 이미지 또는 다른 peer가 같은 버전·patch·CDP 옵션을 쓴다고 확인하지 않았다. 다른 버전에200M/20M 기본값을 그대로 적용하지 않는다.",
+    "URL 필터는 사용자 callback 처리량을 줄여도 이미 생성된 wrapper를 즉시 dispose하는 계약이 아니다. 반대로 response 구독만으로 모든 JPEG body가 Node에 유지된다고 주장하지 않는다.",
+    "정확한 source section hash는 raw UTF-8 파일의1-based inclusive 행 기준이다. web crawler가 표시한 행번호와 차이가 있어 enable/disable 등을 실제 파일 행으로 기록했다.",
+    "기존 d9 등 실행·이미지·제품 소스·최상위 문서·원본 근거는 수정하지 않았다. 신규 원문 사본은 이 조사 전용 .analysis/source-reviews 경로에만 보존하고 공개에는 facts·고지·manifest만 둔다."
+  ],
+  "artifacts": {
+    "manifest": "docs/design/evidence/native-observer-source-2026-10-21/manifest.json",
+    "privateSourceDirectory": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1"
+  }
+}

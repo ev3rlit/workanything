@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "A separate600second two-GUI memory diagnostic on the immutable canonical234d/5bd product. Not a new one-hour pass or retroactive process attribution for269.",
+  "actualSeconds": 600.099562481,
+  "oneHourVerified": false,
+  "sourceImage": "sha256:5bd8af69a7e861af7c3e3e01011fec74a032bc0fd0b9313ba2de9afd81a31dab",
+  "sourceProof": {
+    "path": "docs/design/evidence/2026-10-21-linux-native-product-canonical.json",
+    "sha256": "bac4e96b8f8b0ad9b2e6d722bb70f93e6b50c33405b40258d658d76aa3e5cf22"
+  },
+  "harnessHashes": {
+    "scripts/native-window/soak.mjs": "67adaac01b66f329283a5b31f5b71ce58ad174c2c41b424835a0de3c2c3ec304",
+    "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+    "scripts/native-window/soak-run.mjs": "e4fb5c59cfc2031574512781cb165582a828486c56a052cdf899f97ab893aa7a",
+    "scripts/native-window/memory-diagnostic.mjs": "f2fe089db09e6738092d52eb9c92448fab5c92b5fb64584bc74cc7e1e00fe625",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "snapshots": [
+    {
+      "targetSeconds": 180,
+      "elapsedSeconds": 182.030800915,
+      "at": "2026-10-21T16:34:48.327Z",
+      "processes": 43,
+      "unknownPids": [
+        1,
+        7,
+        10,
+        11,
+        14,
+        24,
+        32,
+        40,
+        49,
+        50,
+        53,
+        58,
+        65
+      ],
+      "missingRoles": [],
+      "roleReadErrors": [],
+      "metadataReadErrors": [],
+      "cgroup": {
+        "memory.stat": {
+          "value": {
+            "anon": 702672896,
+            "file": 628862976,
+            "kernel": 45756416,
+            "kernel_stack": 5816320,
+            "pagetables": 23973888,
+            "sec_pagetables": 0,
+            "percpu": 93216,
+            "sock": 4096,
+            "vmalloc": 57344,
+            "shmem": 622481408,
+            "zswap": 0,
+            "zswapped": 0,
+            "file_mapped": 586637312,
+            "file_dirty": 0,
+            "file_writeback": 0,
+            "swapcached": 0,
+            "anon_thp": 35651584,
+            "file_thp": 0,
+            "shmem_thp": 0,
+            "inactive_anon": 0,
+            "active_anon": 1329405952,
+            "inactive_file": 323584,
+            "active_file": 6057984,
+            "unevictable": 0,
+            "slab_reclaimable": 4915432,
+            "slab_unreclaimable": 10271104,
+            "slab": 15186536,
+            "workingset_refault_anon": 0,
+            "workingset_refault_file": 0,
+            "workingset_activate_anon": 0,
+            "workingset_activate_file": 0,
+            "workingset_restore_anon": 0,
+            "workingset_restore_file": 0,
+            "workingset_nodereclaim": 0,
+            "pgdemote_kswapd": 0,
+            "pgdemote_direct": 0,
+            "pgdemote_khugepaged": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "pgscan_kswapd": 0,
+            "pgscan_direct": 0,
+            "pgscan_khugepaged": 0,
+            "pgsteal_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_khugepaged": 0,
+            "pgfault": 2040827,
+            "pgmajfault": 14,
+            "pgrefill": 0,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "swpin_zero": 0,
+            "swpout_zero": 0,
+            "zswpin": 0,
+            "zswpout": 0,
+            "zswpwb": 0,
+            "thp_fault_alloc": 142,
+            "thp_collapse_alloc": 0,
+            "thp_swpout": 0,
+            "thp_swpout_fallback": 0
+          }
+        },
+        "memory.current": {
+          "value": 1382207488
+        },
+        "memory.swap.current": {
+          "value": 0
+        },
+        "memory.swap.peak": {
+          "value": 0
+        },
+        "memory.swap.max": {
+          "value": 3221225472
+        },
+        "memory.swap.events": {
+          "value": {
+            "high": 0,
+            "max": 0,
+            "fail": 0
+          }
+        }
+      },
+      "homeFilesystem": {
+        "value": {
+          "totalBytes": 209715200,
+          "usedBytes": 0,
+          "availableBytes": 209715200
+        }
+      }
+    },
+    {
+      "targetSeconds": 600,
+      "elapsedSeconds": 600.229473731,
+      "at": "2026-10-21T16:41:46.528Z",
+      "processes": 43,
+      "unknownPids": [
+        1,
+        7,
+        10,
+        11,
+        14,
+        24,
+        32,
+        40,
+        49,
+        50,
+        53,
+        58,
+        65
+      ],
+      "missingRoles": [],
+      "roleReadErrors": [],
+      "metadataReadErrors": [],
+      "cgroup": {
+        "memory.stat": {
+          "value": {
+            "anon": 819490816,
+            "file": 625709056,
+            "kernel": 47616000,
+            "kernel_stack": 5832704,
+            "pagetables": 25755648,
+            "sec_pagetables": 0,
+            "percpu": 93216,
+            "sock": 0,
+            "vmalloc": 57344,
+            "shmem": 619327488,
+            "zswap": 0,
+            "zswapped": 0,
+            "file_mapped": 581951488,
+            "file_dirty": 0,
+            "file_writeback": 0,
+            "swapcached": 0,
+            "anon_thp": 33554432,
+            "file_thp": 0,
+            "shmem_thp": 0,
+            "inactive_anon": 0,
+            "active_anon": 1444081664,
+            "inactive_file": 323584,
+            "active_file": 6057984,
+            "unevictable": 0,
+            "slab_reclaimable": 4951264,
+            "slab_unreclaimable": 10305976,
+            "slab": 15257240,
+            "workingset_refault_anon": 0,
+            "workingset_refault_file": 0,
+            "workingset_activate_anon": 0,
+            "workingset_activate_file": 0,
+            "workingset_restore_anon": 0,
+            "workingset_restore_file": 0,
+            "workingset_nodereclaim": 0,
+            "pgdemote_kswapd": 0,
+            "pgdemote_direct": 0,
+            "pgdemote_khugepaged": 0,
+            "pgscan": 0,
+            "pgsteal": 0,
+            "pgscan_kswapd": 0,
+            "pgscan_direct": 0,
+            "pgscan_khugepaged": 0,
+            "pgsteal_kswapd": 0,
+            "pgsteal_direct": 0,
+            "pgsteal_khugepaged": 0,
+            "pgfault": 5348417,
+            "pgmajfault": 14,
+            "pgrefill": 0,
+            "pgactivate": 0,
+            "pgdeactivate": 0,
+            "pglazyfree": 0,
+            "pglazyfreed": 0,
+            "swpin_zero": 0,
+            "swpout_zero": 0,
+            "zswpin": 0,
+            "zswpout": 0,
+            "zswpwb": 0,
+            "thp_fault_alloc": 142,
+            "thp_collapse_alloc": 0,
+            "thp_swpout": 0,
+            "thp_swpout_fallback": 0
+          }
+        },
+        "memory.current": {
+          "value": 1498402816
+        },
+        "memory.swap.current": {
+          "value": 0
+        },
+        "memory.swap.peak": {
+          "value": 0
+        },
+        "memory.swap.max": {
+          "value": 3221225472
+        },
+        "memory.swap.events": {
+          "value": {
+            "high": 0,
+            "max": 0,
+            "fail": 0
+          }
+        }
+      },
+      "homeFilesystem": {
+        "value": {
+          "totalBytes": 209715200,
+          "usedBytes": 0,
+          "availableBytes": 209715200
+        }
+      }
+    }
+  ],
+  "cgroupStatDeltaBytes": {
+    "anon": 116817920,
+    "file": -3153920,
+    "shmem": -3153920,
+    "kernel": 1859584
+  },
+  "cgroupCurrentDeltaBytes": 116195328,
+  "roleTotalsBytes": {
+    "harness:main": {
+      "first": {
+        "RssBytes": 156012544,
+        "PssBytes": 153234432,
+        "Pss_AnonBytes": 107909120,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 45325312
+      },
+      "last": {
+        "RssBytes": 205148160,
+        "PssBytes": 202370048,
+        "Pss_AnonBytes": 157044736,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 45325312
+      },
+      "delta": {
+        "RssBytes": 49135616,
+        "PssBytes": 49135616,
+        "Pss_AnonBytes": 49135616,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      }
+    },
+    "native-host:gpu-process": {
+      "first": {
+        "RssBytes": 120479744,
+        "PssBytes": 34636800,
+        "Pss_AnonBytes": 22071296,
+        "Pss_ShmemBytes": 523264,
+        "Pss_FileBytes": 12042240
+      },
+      "last": {
+        "RssBytes": 120483840,
+        "PssBytes": 34638848,
+        "Pss_AnonBytes": 22075392,
+        "Pss_ShmemBytes": 523264,
+        "Pss_FileBytes": 12040192
+      },
+      "delta": {
+        "RssBytes": 4096,
+        "PssBytes": 2048,
+        "Pss_AnonBytes": 4096,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -2048
+      }
+    },
+    "native-host:main": {
+      "first": {
+        "RssBytes": 170414080,
+        "PssBytes": 64029696,
+        "Pss_AnonBytes": 41107456,
+        "Pss_ShmemBytes": 2394112,
+        "Pss_FileBytes": 20527104
+      },
+      "last": {
+        "RssBytes": 172068864,
+        "PssBytes": 65500160,
+        "Pss_AnonBytes": 42414080,
+        "Pss_ShmemBytes": 2396160,
+        "Pss_FileBytes": 20688896
+      },
+      "delta": {
+        "RssBytes": 1654784,
+        "PssBytes": 1470464,
+        "Pss_AnonBytes": 1306624,
+        "Pss_ShmemBytes": 2048,
+        "Pss_FileBytes": 161792
+      }
+    },
+    "native-host:renderer": {
+      "first": {
+        "RssBytes": 644755456,
+        "PssBytes": 566381568,
+        "Pss_AnonBytes": 26220544,
+        "Pss_ShmemBytes": 524633088,
+        "Pss_FileBytes": 15526912
+      },
+      "last": {
+        "RssBytes": 649080832,
+        "PssBytes": 568215552,
+        "Pss_AnonBytes": 24307712,
+        "Pss_ShmemBytes": 527408128,
+        "Pss_FileBytes": 16498688
+      },
+      "delta": {
+        "RssBytes": 4325376,
+        "PssBytes": 1833984,
+        "Pss_AnonBytes": -1912832,
+        "Pss_ShmemBytes": 2775040,
+        "Pss_FileBytes": 971776
+      }
+    },
+    "native-host:utility": {
+      "first": {
+        "RssBytes": 77287424,
+        "PssBytes": 16918528,
+        "Pss_AnonBytes": 11583488,
+        "Pss_ShmemBytes": 148480,
+        "Pss_FileBytes": 5186560
+      },
+      "last": {
+        "RssBytes": 77287424,
+        "PssBytes": 16917504,
+        "Pss_AnonBytes": 11583488,
+        "Pss_ShmemBytes": 148480,
+        "Pss_FileBytes": 5185536
+      },
+      "delta": {
+        "RssBytes": 0,
+        "PssBytes": -1024,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      }
+    },
+    "native-host:zygote": {
+      "first": {
+        "RssBytes": 125870080,
+        "PssBytes": 19113984,
+        "Pss_AnonBytes": 12994560,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 6117376
+      },
+      "last": {
+        "RssBytes": 125870080,
+        "PssBytes": 19115008,
+        "Pss_AnonBytes": 12994560,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 6118400
+      },
+      "delta": {
+        "RssBytes": 0,
+        "PssBytes": 1024,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 1024
+      }
+    },
+    "peer-browser:gpu-process": {
+      "first": {
+        "RssBytes": 89980928,
+        "PssBytes": 45746176,
+        "Pss_AnonBytes": 14317568,
+        "Pss_ShmemBytes": 8004608,
+        "Pss_FileBytes": 23424000
+      },
+      "last": {
+        "RssBytes": 90013696,
+        "PssBytes": 45721600,
+        "Pss_AnonBytes": 14301184,
+        "Pss_ShmemBytes": 8029184,
+        "Pss_FileBytes": 23391232
+      },
+      "delta": {
+        "RssBytes": 32768,
+        "PssBytes": -24576,
+        "Pss_AnonBytes": -16384,
+        "Pss_ShmemBytes": 24576,
+        "Pss_FileBytes": -32768
+      }
+    },
+    "peer-browser:main": {
+      "first": {
+        "RssBytes": 114405376,
+        "PssBytes": 59295744,
+        "Pss_AnonBytes": 26972160,
+        "Pss_ShmemBytes": 334848,
+        "Pss_FileBytes": 31988736
+      },
+      "last": {
+        "RssBytes": 114814976,
+        "PssBytes": 59607040,
+        "Pss_AnonBytes": 27250688,
+        "Pss_ShmemBytes": 334848,
+        "Pss_FileBytes": 32021504
+      },
+      "delta": {
+        "RssBytes": 409600,
+        "PssBytes": 311296,
+        "Pss_AnonBytes": 278528,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 32768
+      }
+    },
+    "peer-browser:renderer": {
+      "first": {
+        "RssBytes": 188772352,
+        "PssBytes": 132785152,
+        "Pss_AnonBytes": 57003008,
+        "Pss_ShmemBytes": 9151488,
+        "Pss_FileBytes": 66629632
+      },
+      "last": {
+        "RssBytes": 219095040,
+        "PssBytes": 162962432,
+        "Pss_AnonBytes": 87170048,
+        "Pss_ShmemBytes": 9137152,
+        "Pss_FileBytes": 66654208
+      },
+      "delta": {
+        "RssBytes": 30322688,
+        "PssBytes": 30177280,
+        "Pss_AnonBytes": 30167040,
+        "Pss_ShmemBytes": -14336,
+        "Pss_FileBytes": 24576
+      }
+    },
+    "peer-browser:utility": {
+      "first": {
+        "RssBytes": 81756160,
+        "PssBytes": 35680256,
+        "Pss_AnonBytes": 20013056,
+        "Pss_ShmemBytes": 166912,
+        "Pss_FileBytes": 15500288
+      },
+      "last": {
+        "RssBytes": 82276352,
+        "PssBytes": 36074496,
+        "Pss_AnonBytes": 20348928,
+        "Pss_ShmemBytes": 193536,
+        "Pss_FileBytes": 15532032
+      },
+      "delta": {
+        "RssBytes": 520192,
+        "PssBytes": 394240,
+        "Pss_AnonBytes": 335872,
+        "Pss_ShmemBytes": 26624,
+        "Pss_FileBytes": 31744
+      }
+    },
+    "peer-browser:zygote": {
+      "first": {
+        "RssBytes": 95363072,
+        "PssBytes": 22836224,
+        "Pss_AnonBytes": 10240000,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 12594176
+      },
+      "last": {
+        "RssBytes": 95363072,
+        "PssBytes": 22836224,
+        "Pss_AnonBytes": 10240000,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 12594176
+      },
+      "delta": {
+        "RssBytes": 0,
+        "PssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      }
+    },
+    "product-electron:gpu-process": {
+      "first": {
+        "RssBytes": 151887872,
+        "PssBytes": 49276928,
+        "Pss_AnonBytes": 22437888,
+        "Pss_ShmemBytes": 14236672,
+        "Pss_FileBytes": 12602368
+      },
+      "last": {
+        "RssBytes": 148537344,
+        "PssBytes": 47609856,
+        "Pss_AnonBytes": 22462464,
+        "Pss_ShmemBytes": 12549120,
+        "Pss_FileBytes": 12598272
+      },
+      "delta": {
+        "RssBytes": -3350528,
+        "PssBytes": -1667072,
+        "Pss_AnonBytes": 24576,
+        "Pss_ShmemBytes": -1687552,
+        "Pss_FileBytes": -4096
+      }
+    },
+    "product-electron:main": {
+      "first": {
+        "RssBytes": 169906176,
+        "PssBytes": 59835392,
+        "Pss_AnonBytes": 33611776,
+        "Pss_ShmemBytes": 3815424,
+        "Pss_FileBytes": 22407168
+      },
+      "last": {
+        "RssBytes": 169828352,
+        "PssBytes": 59778048,
+        "Pss_AnonBytes": 34783232,
+        "Pss_ShmemBytes": 2441216,
+        "Pss_FileBytes": 22552576
+      },
+      "delta": {
+        "RssBytes": -77824,
+        "PssBytes": -57344,
+        "Pss_AnonBytes": 1171456,
+        "Pss_ShmemBytes": -1374208,
+        "Pss_FileBytes": 145408
+      }
+    },
+    "product-electron:renderer": {
+      "first": {
+        "RssBytes": 204132352,
+        "PssBytes": 104978432,
+        "Pss_AnonBytes": 67085312,
+        "Pss_ShmemBytes": 9630720,
+        "Pss_FileBytes": 28261376
+      },
+      "last": {
+        "RssBytes": 230756352,
+        "PssBytes": 132459520,
+        "Pss_AnonBytes": 96216064,
+        "Pss_ShmemBytes": 8524800,
+        "Pss_FileBytes": 27717632
+      },
+      "delta": {
+        "RssBytes": 26624000,
+        "PssBytes": 27481088,
+        "Pss_AnonBytes": 29130752,
+        "Pss_ShmemBytes": -1105920,
+        "Pss_FileBytes": -543744
+      }
+    },
+    "product-electron:utility": {
+      "first": {
+        "RssBytes": 82833408,
+        "PssBytes": 19398656,
+        "Pss_AnonBytes": 13049856,
+        "Pss_ShmemBytes": 254976,
+        "Pss_FileBytes": 6093824
+      },
+      "last": {
+        "RssBytes": 83202048,
+        "PssBytes": 19690496,
+        "Pss_AnonBytes": 13299712,
+        "Pss_ShmemBytes": 281600,
+        "Pss_FileBytes": 6109184
+      },
+      "delta": {
+        "RssBytes": 368640,
+        "PssBytes": 291840,
+        "Pss_AnonBytes": 249856,
+        "Pss_ShmemBytes": 26624,
+        "Pss_FileBytes": 15360
+      }
+    },
+    "product-electron:zygote": {
+      "first": {
+        "RssBytes": 126107648,
+        "PssBytes": 19173376,
+        "Pss_AnonBytes": 13041664,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 6129664
+      },
+      "last": {
+        "RssBytes": 126107648,
+        "PssBytes": 19173376,
+        "Pss_AnonBytes": 13041664,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 6129664
+      },
+      "delta": {
+        "RssBytes": 0,
+        "PssBytes": 0,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      }
+    },
+    "rust-server:main": {
+      "first": {
+        "RssBytes": 40652800,
+        "PssBytes": 39074816,
+        "Pss_AnonBytes": 27262976,
+        "Pss_ShmemBytes": 32768,
+        "Pss_FileBytes": 11779072
+      },
+      "last": {
+        "RssBytes": 40759296,
+        "PssBytes": 39181312,
+        "Pss_AnonBytes": 27369472,
+        "Pss_ShmemBytes": 32768,
+        "Pss_FileBytes": 11779072
+      },
+      "delta": {
+        "RssBytes": 106496,
+        "PssBytes": 106496,
+        "Pss_AnonBytes": 106496,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      }
+    },
+    "source-fixture:gpu-process": {
+      "first": {
+        "RssBytes": 129130496,
+        "PssBytes": 37944320,
+        "Pss_AnonBytes": 22253568,
+        "Pss_ShmemBytes": 3226624,
+        "Pss_FileBytes": 12464128
+      },
+      "last": {
+        "RssBytes": 127881216,
+        "PssBytes": 37272576,
+        "Pss_AnonBytes": 22167552,
+        "Pss_ShmemBytes": 2644992,
+        "Pss_FileBytes": 12460032
+      },
+      "delta": {
+        "RssBytes": -1249280,
+        "PssBytes": -671744,
+        "Pss_AnonBytes": -86016,
+        "Pss_ShmemBytes": -581632,
+        "Pss_FileBytes": -4096
+      }
+    },
+    "source-fixture:main": {
+      "first": {
+        "RssBytes": 154624000,
+        "PssBytes": 49861632,
+        "Pss_AnonBytes": 30404608,
+        "Pss_ShmemBytes": 917504,
+        "Pss_FileBytes": 18538496
+      },
+      "last": {
+        "RssBytes": 154681344,
+        "PssBytes": 49890304,
+        "Pss_AnonBytes": 30461952,
+        "Pss_ShmemBytes": 917504,
+        "Pss_FileBytes": 18509824
+      },
+      "delta": {
+        "RssBytes": 57344,
+        "PssBytes": 28672,
+        "Pss_AnonBytes": 57344,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -28672
+      }
+    },
+    "source-fixture:renderer": {
+      "first": {
+        "RssBytes": 128593920,
+        "PssBytes": 43198464,
+        "Pss_AnonBytes": 22712320,
+        "Pss_ShmemBytes": 2227200,
+        "Pss_FileBytes": 18257920
+      },
+      "last": {
+        "RssBytes": 131764224,
+        "PssBytes": 46452736,
+        "Pss_AnonBytes": 27066368,
+        "Pss_ShmemBytes": 1498112,
+        "Pss_FileBytes": 17887232
+      },
+      "delta": {
+        "RssBytes": 3170304,
+        "PssBytes": 3254272,
+        "Pss_AnonBytes": 4354048,
+        "Pss_ShmemBytes": -729088,
+        "Pss_FileBytes": -370688
+      }
+    },
+    "source-fixture:utility": {
+      "first": {
+        "RssBytes": 76804096,
+        "PssBytes": 16699392,
+        "Pss_AnonBytes": 11505664,
+        "Pss_ShmemBytes": 148480,
+        "Pss_FileBytes": 5045248
+      },
+      "last": {
+        "RssBytes": 76804096,
+        "PssBytes": 16698368,
+        "Pss_AnonBytes": 11505664,
+        "Pss_ShmemBytes": 148480,
+        "Pss_FileBytes": 5044224
+      },
+      "delta": {
+        "RssBytes": 0,
+        "PssBytes": -1024,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -1024
+      }
+    },
+    "source-fixture:zygote": {
+      "first": {
+        "RssBytes": 126132224,
+        "PssBytes": 19139584,
+        "Pss_AnonBytes": 13006848,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 6130688
+      },
+      "last": {
+        "RssBytes": 126132224,
+        "PssBytes": 19138560,
+        "Pss_AnonBytes": 13006848,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 6130688
+      },
+      "delta": {
+        "RssBytes": 0,
+        "PssBytes": -1024,
+        "Pss_AnonBytes": 0,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": 0
+      }
+    },
+    "unknown": {
+      "first": {
+        "RssBytes": 313282560,
+        "PssBytes": 124139520,
+        "Pss_AnonBytes": 78528512,
+        "Pss_ShmemBytes": 7847936,
+        "Pss_FileBytes": 37763072
+      },
+      "last": {
+        "RssBytes": 313470976,
+        "PssBytes": 124325888,
+        "Pss_AnonBytes": 78716928,
+        "Pss_ShmemBytes": 7847936,
+        "Pss_FileBytes": 37761024
+      },
+      "delta": {
+        "RssBytes": 188416,
+        "PssBytes": 186368,
+        "Pss_AnonBytes": 188416,
+        "Pss_ShmemBytes": 0,
+        "Pss_FileBytes": -2048
+      }
+    }
+  },
+  "samePidSet": true,
+  "majorAnonDeltaBytes": 108433408,
+  "majorAnonFractionOfCgroupAnonDelta": 0.9282258064516129,
+  "samplerOverhead": {
+    "additionalNodeOrDockerExecProcesses": 0,
+    "targetedSnapshots": 2,
+    "serializedSnapshotBytes": [
+      8954,
+      8951
+    ],
+    "cpuOrAllocationControlMeasured": false,
+    "durationMeasured": false,
+    "limit": "The existing Node sampler reads procfs/cgroup/statfs and asks the existing peer CDP session for its PID. Its strings/buffers and retained records allocate memory. Serialized bytes are not a bound on transient allocation; no observer-disabled control or separate CPU/duration measurement was collected."
+  },
+  "finalSnapshot": {
+    "snapshotBytes": 23789,
+    "sha256": "6d9f1dbee70446399d556356ab618adfd071fc99b4037190d9c4e1691ac691d7",
+    "width": 720,
+    "height": 480,
+    "bothGuiFallbackDecoded": true,
+    "restartRegistrations": 0,
+    "restartSessions": 0,
+    "oldSession404": true
+  },
+  "raw": "native-memory-2026-10-21/native-soak.json",
+  "manifest": "native-memory-2026-10-21/manifest.json",
+  "limits": [
+    "The old2691h raw4c and public evidence remain unchanged. The new sampler and600second period cannot reconstruct269per-PID memory.",
+    "UI renderers include product bitmap/draw plus the test fetch.clone/arrayBuffer/cryptoSHA/pixel observers. PID-level growth does not separate these effects.",
+    "Node response events in this harness count status only; this is not a Node response-body collection experiment.",
+    "file includes shmem in memory.stat; do not add both. The cgroup and smaps reads are sequential, not an atomic accounting snapshot.",
+    "No product code, GC, resource limit or second experiment was changed/started. Swap0 and home0 here do not retroactively establish those values for269."
+  ]
+}

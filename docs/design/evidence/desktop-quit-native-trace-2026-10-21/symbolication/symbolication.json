@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "status": "symbolicated",
+  "createdAt": "2026-10-21T14:32:04.924110+00:00",
+  "scope": "Same UUID official Electron 44.9.2 darwin arm64 Framework; existing own-process macOS sample; no new app execution",
+  "sourceSample": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/own-app-slow-tail-sample.txt",
+  "sourceSampleSha256": "6ca19cdeb9618e2678b032189b14e3382a5dcd3e6d63c8cf555defc4122e584f",
+  "frameworkLoadAddress": "0x1109d8000",
+  "frameworkUuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+  "frameworkBinarySha256": "7cc2a1be1b49b9e79af83a81110caa577657e23d1cbb0c25c1d8d5162898f61f",
+  "dsymUuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+  "officialArchiveVerification": {
+    "verifiedAt": "2026-10-21T14:28:23.376064+00:00",
+    "name": "electron-v44.9.2-darwin-arm64-dsym.tar.xz",
+    "bytes": 1472681156,
+    "actualSha256": "07401751779bc4a0d720856dfaca929998e1e220fd89fa4e4a2695d8ba6b2610",
+    "officialApiDigestMatches": true,
+    "officialSHASUMSEntryMatches": true
+  },
+  "dsymExtraction": {
+    "archiveMember": "Electron Framework.dSYM/Contents/Resources/DWARF/Electron Framework",
+    "cachePath": ".cache/electron-symbols/44.9.2-darwin-arm64/Electron Framework.framework.dSYM/Contents/Resources/DWARF/Electron Framework",
+    "bytes": 6030015688,
+    "sha256": "1efd8efa4ae70424e29cc67215d5f93a9685e9249f543404c7a1eb15f5ffa341"
+  },
+  "releaseSource": {
+    "release": "https://api.github.com/repos/electron/electron/releases/tags/v44.9.2",
+    "tag": "v44.9.2",
+    "checksumFileSha256": "55018c8af6b86672a7abb078e130d5b9b296fbd6f34eb45dd0c6dc588b482942",
+    "asset": {
+      "id": 660018972,
+      "name": "electron-v44.9.2-darwin-arm64-dsym.tar.xz",
+      "size": 1472681156,
+      "digest": "sha256:07401751779bc4a0d720856dfaca929998e1e220fd89fa4e4a2695d8ba6b2610",
+      "browser_download_url": "https://github.com/electron/electron/releases/download/v44.9.2/electron-v44.9.2-darwin-arm64-dsym.tar.xz"
+    },
+    "checksumEntry": "07401751779bc4a0d720856dfaca929998e1e220fd89fa4e4a2695d8ba6b2610 *electron-v44.9.2-darwin-arm64-dsym.tar.xz"
+  },
+  "uniqueAddresses": 126,
+  "unresolvedAddresses": [],
+  "mainThread": [
+    {
+      "address": "0x1125ba3d4",
+      "symbol": "ElectronMain (in Electron Framework) (electron_library_main.mm:75)"
+    },
+    {
+      "address": "0x1127a54e4",
+      "symbol": "content::ContentMain(content::ContentMainParams) (in Electron Framework) (content_main.cc:341)"
+    },
+    {
+      "address": "0x1126f6d3c",
+      "symbol": "content::ContentMainRunnerImpl::Run() (in Electron Framework) (content_main_runner_impl.cc:1175)"
+    },
+    {
+      "address": "0x113b13c5c",
+      "symbol": "content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) (in Electron Framework) (content_main_runner_impl.cc:1344)"
+    },
+    {
+      "address": "0x113b1367c",
+      "symbol": "content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) (in Electron Framework) (content_main_runner_impl.cc:710)"
+    },
+    {
+      "address": "0x115356fa0",
+      "symbol": "content::BrowserMain(content::MainFunctionParams) (in Electron Framework) (browser_main.cc:44)"
+    },
+    {
+      "address": "0x11535a9ac",
+      "symbol": "content::BrowserMainRunnerImpl::Shutdown() (in Electron Framework) (browser_main_runner_impl.cc:172)"
+    },
+    {
+      "address": "0x115359634",
+      "symbol": "content::BrowserMainLoop::ShutdownThreadsAndCleanUp() (in Electron Framework) (browser_main_loop.cc:0)"
+    },
+    {
+      "address": "0x1164b654c",
+      "symbol": "base::internal::TaskTracker::CompleteShutdown() (in Electron Framework) (task_tracker.cc:248)"
+    },
+    {
+      "address": "0x11150038c",
+      "symbol": "base::WaitableEvent::Wait(base::Location const&) (in Electron Framework) (waitable_event.cc:50)"
+    },
+    {
+      "address": "0x1115004d4",
+      "symbol": "base::WaitableEvent::TimedWait(base::TimeDelta, base::Location const&) (in Electron Framework) (waitable_event.cc:72)"
+    },
+    {
+      "address": "0x115359514",
+      "symbol": "content::BrowserMainLoop::ShutdownThreadsAndCleanUp() (in Electron Framework) (browser_main_loop.cc:1219)"
+    },
+    {
+      "address": "0x11535b4d4",
+      "symbol": "content::BrowserProcessIOThread::ProcessHostCleanUp() (in Electron Framework) (browser_process_io_thread.cc:136)"
+    },
+    {
+      "address": "0x1164ceaa4",
+      "symbol": "base::Process::WaitForExitWithTimeout(base::TimeDelta, int*) const (in Electron Framework) (process_posix.cc:345)"
+    },
+    {
+      "address": "0x1164cebdc",
+      "symbol": "base::Process::WaitForExitWithTimeoutImpl(int, int*, base::TimeDelta) const (in Electron Framework) (process_posix.cc:383)"
+    },
+    {
+      "address": "0x11535b500",
+      "symbol": "content::BrowserProcessIOThread::ProcessHostCleanUp() (in Electron Framework) (browser_process_io_thread.cc:146)"
+    },
+    {
+      "address": "0x11534b6a4",
+      "symbol": "content::BrowserChildProcessHostImpl::TerminateAll() (in Electron Framework) (browser_child_process_host_impl.cc:220)"
+    },
+    {
+      "address": "0x1154f915c",
+      "symbol": "content::GpuProcessHost::~GpuProcessHost() (in Electron Framework) (gpu_process_host.cc:793)"
+    },
+    {
+      "address": "0x1154f8d4c",
+      "symbol": "content::GpuProcessHost::~GpuProcessHost() (in Electron Framework) (gpu_process_host.cc:943)"
+    },
+    {
+      "address": "0x117a9c43c",
+      "symbol": "viz::GpuHostImpl::~GpuHostImpl() (in Electron Framework) (gpu_host_impl.cc:221)"
+    },
+    {
+      "address": "0x117a9eab4",
+      "symbol": "std::__Cr::__tree<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::__map_value_compare<int, std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::less<int>>, std::__Cr::allocator<std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>>>::__tree_deleter::operator()[abi:sqn230000](std::__Cr::__tree_node<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, void*>*) (in Electron Framework) (__tree:1538)"
+    },
+    {
+      "address": "0x1127631e4",
+      "symbol": "base::RefCounted<gpu::GpuDiskCache, base::DefaultRefCountedTraits<gpu::GpuDiskCache>>::Release() const (in Electron Framework) (ref_counted.h:364)"
+    },
+    {
+      "address": "0x1159f6f40",
+      "symbol": "gpu::GpuDiskCache::~GpuDiskCache() (in Electron Framework) (gpu_disk_cache.cc:673)"
+    },
+    {
+      "address": "0x11679e0b4",
+      "symbol": "disk_cache::BackendImpl::~BackendImpl() (in Electron Framework) (backend_impl.cc:198)"
+    },
+    {
+      "address": "0x11679ddd4",
+      "symbol": "disk_cache::BackendImpl::~BackendImpl() (in Electron Framework) (backend_impl.cc:223)"
+    },
+    {
+      "address": "0x117a9ea9c",
+      "symbol": "std::__Cr::__tree<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::__map_value_compare<int, std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::less<int>>, std::__Cr::allocator<std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>>>::__tree_deleter::operator()[abi:sqn230000](std::__Cr::__tree_node<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, void*>*) (in Electron Framework) (__tree:1537)"
+    }
+  ],
+  "allSymbols": {
+    "0x1125ba3d4": "ElectronMain (in Electron Framework) (electron_library_main.mm:75)",
+    "0x1127a54e4": "content::ContentMain(content::ContentMainParams) (in Electron Framework) (content_main.cc:341)",
+    "0x1126f6d3c": "content::ContentMainRunnerImpl::Run() (in Electron Framework) (content_main_runner_impl.cc:1175)",
+    "0x113b13c5c": "content::ContentMainRunnerImpl::RunBrowser(content::MainFunctionParams, bool) (in Electron Framework) (content_main_runner_impl.cc:1344)",
+    "0x113b1367c": "content::RunBrowserProcessMain(content::MainFunctionParams, content::ContentMainDelegate*) (in Electron Framework) (content_main_runner_impl.cc:710)",
+    "0x115356fa0": "content::BrowserMain(content::MainFunctionParams) (in Electron Framework) (browser_main.cc:44)",
+    "0x11535a9ac": "content::BrowserMainRunnerImpl::Shutdown() (in Electron Framework) (browser_main_runner_impl.cc:172)",
+    "0x115359634": "content::BrowserMainLoop::ShutdownThreadsAndCleanUp() (in Electron Framework) (browser_main_loop.cc:0)",
+    "0x1164b654c": "base::internal::TaskTracker::CompleteShutdown() (in Electron Framework) (task_tracker.cc:248)",
+    "0x11150038c": "base::WaitableEvent::Wait(base::Location const&) (in Electron Framework) (waitable_event.cc:50)",
+    "0x1115004d4": "base::WaitableEvent::TimedWait(base::TimeDelta, base::Location const&) (in Electron Framework) (waitable_event.cc:72)",
+    "0x115359514": "content::BrowserMainLoop::ShutdownThreadsAndCleanUp() (in Electron Framework) (browser_main_loop.cc:1219)",
+    "0x11535b4d4": "content::BrowserProcessIOThread::ProcessHostCleanUp() (in Electron Framework) (browser_process_io_thread.cc:136)",
+    "0x1164ceaa4": "base::Process::WaitForExitWithTimeout(base::TimeDelta, int*) const (in Electron Framework) (process_posix.cc:345)",
+    "0x1164cebdc": "base::Process::WaitForExitWithTimeoutImpl(int, int*, base::TimeDelta) const (in Electron Framework) (process_posix.cc:383)",
+    "0x11535b500": "content::BrowserProcessIOThread::ProcessHostCleanUp() (in Electron Framework) (browser_process_io_thread.cc:146)",
+    "0x11534b6a4": "content::BrowserChildProcessHostImpl::TerminateAll() (in Electron Framework) (browser_child_process_host_impl.cc:220)",
+    "0x1154f915c": "content::GpuProcessHost::~GpuProcessHost() (in Electron Framework) (gpu_process_host.cc:793)",
+    "0x1154f8d4c": "content::GpuProcessHost::~GpuProcessHost() (in Electron Framework) (gpu_process_host.cc:943)",
+    "0x117a9c43c": "viz::GpuHostImpl::~GpuHostImpl() (in Electron Framework) (gpu_host_impl.cc:221)",
+    "0x117a9eab4": "std::__Cr::__tree<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::__map_value_compare<int, std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::less<int>>, std::__Cr::allocator<std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>>>::__tree_deleter::operator()[abi:sqn230000](std::__Cr::__tree_node<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, void*>*) (in Electron Framework) (__tree:1538)",
+    "0x1127631e4": "base::RefCounted<gpu::GpuDiskCache, base::DefaultRefCountedTraits<gpu::GpuDiskCache>>::Release() const (in Electron Framework) (ref_counted.h:364)",
+    "0x1159f6f40": "gpu::GpuDiskCache::~GpuDiskCache() (in Electron Framework) (gpu_disk_cache.cc:673)",
+    "0x11679e0b4": "disk_cache::BackendImpl::~BackendImpl() (in Electron Framework) (backend_impl.cc:198)",
+    "0x11679ddd4": "disk_cache::BackendImpl::~BackendImpl() (in Electron Framework) (backend_impl.cc:223)",
+    "0x117a9ea9c": "std::__Cr::__tree<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::__map_value_compare<int, std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>, std::__Cr::less<int>>, std::__Cr::allocator<std::__Cr::pair<int const, scoped_refptr<gpu::GpuDiskCache>>>>::__tree_deleter::operator()[abi:sqn230000](std::__Cr::__tree_node<std::__Cr::__value_type<int, scoped_refptr<gpu::GpuDiskCache>>, void*>*) (in Electron Framework) (__tree:1537)",
+    "0x112f2d908": "allocator_shim::(anonymous namespace)::MallocZoneCalloc(_malloc_zone_t*, unsigned long, unsigned long) (in Electron Framework) (allocator_shim_override_apple_default_zone.h:155)",
+    "0x112f2d25c": "allocator_shim::(anonymous namespace)::DelegatedAllocZeroInitializedFn(unsigned long, unsigned long, partition_alloc::internal::base::StrongAlias<allocator_shim::AllocTokenTag, unsigned long>, void*) (in Electron Framework) (allocator_shim_default_dispatch_to_partition_alloc.cc:771)",
+    "0x111c119c4": "base::(anonymous namespace)::ThreadFunc(void*) (in Electron Framework) (platform_thread_posix.cc:104)",
+    "0x112a92b88": "base::Thread::ThreadMain() (in Electron Framework) (thread.cc:429)",
+    "0x112803990": "base::Thread::Run(base::RunLoop*) (in Electron Framework) (thread.cc:357)",
+    "0x111e3b6c4": "base::RunLoop::Run(base::Location const&) (in Electron Framework) (run_loop.cc:137)",
+    "0x111e3bd08": "base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run(bool, base::TimeDelta) (in Electron Framework) (thread_controller_with_message_pump_impl.cc:648)",
+    "0x110d78bf4": "base::MessagePumpKqueue::Run(base::MessagePump::Delegate*) (in Electron Framework) (message_pump_kqueue.cc:197)",
+    "0x1117f94b8": "base::internal::WorkerThread::ThreadMain() (in Electron Framework) (worker_thread.cc:354)",
+    "0x1117f9570": "base::internal::WorkerThread::RunPooledWorker() (in Electron Framework) (worker_thread.cc:358)",
+    "0x1117f9dfc": "base::internal::WorkerThread::RunWorker() (in Electron Framework) (worker_thread.cc:450)",
+    "0x1117fb1bc": "base::internal::WorkerThread::Delegate::WaitForWork() (in Electron Framework) (worker_thread.cc:80)",
+    "0x1117f94f0": "base::internal::WorkerThread::ThreadMain() (in Electron Framework) (worker_thread.cc:0)",
+    "0x1117f9618": "base::internal::WorkerThread::RunBackgroundPooledWorker() (in Electron Framework) (worker_thread.cc:363)",
+    "0x1117fa5ec": "base::internal::WorkerThread::RunWorker() (in Electron Framework) (worker_thread.cc:480)",
+    "0x110e30f64": "base::internal::TaskTracker::RunBlockShutdown(base::internal::Task&, base::TaskTraits const&, base::internal::TaskSource*, base::internal::SequenceToken const&) (in Electron Framework) (task_tracker.cc:683)",
+    "0x110e30d9c": "base::TaskAnnotator::RunTaskImpl(base::PendingTask&) (in Electron Framework) (task_annotator.cc:229)",
+    "0x1153bc020": "content::DeclarativePerformanceObserverStore::Backend::LoadPoliciesOnDbSequence(scoped_refptr<base::SequencedTaskRunner>, base::OnceCallback<void (std::__Cr::vector<url::Origin, std::__Cr::allocator<url::Origin>>)>) (in Electron Framework) (declarative_performance_observer_store.cc:95)",
+    "0x1153bdcd8": "content::DeclarativePerformanceObserverStore::Backend::InitOnDbSequence() (in Electron Framework) (declarative_performance_observer_store.cc:395)",
+    "0x1169eca1c": "sql::Database::Open(base::FilePath const&) (in Electron Framework) (database.cc:574)",
+    "0x1169ecd00": "sql::Database::OpenInternal(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&) (in Electron Framework) (database.cc:2185)",
+    "0x1125b044c": "openDatabase (in Electron Framework) (sqlite3.c:190230)",
+    "0x1125b1d38": "sqlite3BtreeOpen (in Electron Framework) (sqlite3.c:75805)",
+    "0x112878810": "sql::(anonymous namespace)::Open(sqlite3_vfs*, char const*, sqlite3_file*, int, int*) (in Electron Framework) (vfs_wrapper.cc:202)",
+    "0x11277e3fc": "unixOpen (in Electron Framework) (sqlite3.c:46858)",
+    "0x11277e90c": "robust_open (in Electron Framework) (sqlite3.c:41013)",
+    "0x112f1fd74": "posixOpen (in Electron Framework) (sqlite3.c:40607)",
+    "0x112a8ca60": "base::MessagePumpDefault::Run(base::MessagePump::Delegate*) (in Electron Framework) (message_pump_default.cc:101)",
+    "0x1139b45f4": "node::inspector::(anonymous namespace)::StartIoThreadMain(void*) (in Electron Framework) (inspector_agent.cc:95)",
+    "0x11283210c": "base::MessagePumpCFRunLoopBase::Run(base::MessagePump::Delegate*) (in Electron Framework) (message_pump_apple.mm:179)",
+    "0x112f2bb20": "base::MessagePumpNSRunLoop::DoRun(base::MessagePump::Delegate*) (in Electron Framework) (message_pump_apple.mm:801)",
+    "0x113708238": "electron::(anonymous namespace)::ShutdownDetector::ThreadMain() (.2ea9a85d909d6087c4560356b028e9d5) (in Electron Framework) (electron_browser_main_parts_posix.cc:145)",
+    "0x1117f952c": "base::internal::WorkerThread::ThreadMain() (in Electron Framework) (worker_thread.cc:0)",
+    "0x1164bc090": "base::internal::WorkerThread::RunDedicatedWorker() (in Electron Framework) (worker_thread.cc:378)",
+    "0x1153a83c8": "base::internal::Invoker<base::internal::FunctorTraits<void (*&&)(content::internal::ChildProcessLauncherHelper::Process), content::internal::ChildProcessLauncherHelper::Process&&>, base::internal::BindState<false, true, false, void (*)(content::internal::ChildProcessLauncherHelper::Process), content::internal::ChildProcessLauncherHelper::Process>, void ()>::RunOnce(base::internal::BindStateBase*) (in Electron Framework) (bind_internal.h:982)",
+    "0x11586bd9c": "content::internal::ChildProcessLauncherHelper::ForceNormalProcessTerminationSync(content::internal::ChildProcessLauncherHelper::Process) (in Electron Framework) (child_process_launcher_helper_mac.cc:237)",
+    "0x1164db7ac": "base::WaitForChildToDie(int, int) (in Electron Framework) (kill_mac.cc:122)",
+    "0x111213298": "electron::NodeBindings::EmbedThreadRunner(void*) (in Electron Framework) (node_bindings.cc:1186)",
+    "0x1127b717c": "worker (in Electron Framework) (threadpool.c:77)",
+    "0x1117f9518": "base::internal::WorkerThread::ThreadMain() (in Electron Framework) (worker_thread.cc:0)",
+    "0x1164bc008": "base::internal::WorkerThread::RunBackgroundSharedWorker() (in Electron Framework) (worker_thread.cc:373)",
+    "0x1117f96a4": "base::internal::WorkerThread::RunWorker() (in Electron Framework) (worker_thread.cc:419)",
+    "0x111cc1da4": "base::PlatformThreadBase::SetName(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&) (in Electron Framework) (platform_thread_apple.mm:80)",
+    "0x111d72160": "base::ThreadIdNameManager::SetName(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&) (in Electron Framework) (thread_id_name_manager.cc:83)",
+    "0x111dedea4": "non-virtual thunk to tracing::TrackNameRecorder::OnThreadNameChanged(char const*) (in Electron Framework) (track_name_recorder.cc:0)",
+    "0x111dee04c": "tracing::(anonymous namespace)::FillThreadTrack(perfetto::ThreadTrack const&, char const*) (in Electron Framework) (track_name_recorder.cc:62)",
+    "0x1116f77a4": "perfetto::protos::gen::TrackDescriptor::SerializeAsString() const (in Electron Framework) (track_descriptor.gen.cc:133)",
+    "0x1116f7854": "protozero::MessageArena::MessageArena() (in Electron Framework) (message_arena.cc:27)",
+    "0x1109ddf68": "<deduplicated_symbol> (in Electron Framework) + 44",
+    "0x112f1cb4c": "base::allocator::dispatcher::internal::DispatcherImpl<base::PoissonAllocationSampler>::AllocFn(unsigned long, partition_alloc::internal::base::StrongAlias<allocator_shim::AllocTokenTag, unsigned long>, void*) (in Electron Framework) (dispatcher_internal.h:132)",
+    "0x1109f917c": "void* partition_alloc::PartitionRoot::Alloc<(partition_alloc::internal::AllocFlags)16>(unsigned long, char const*) (in Electron Framework) (partition_root.cc:2079)",
+    "0x1109f91e8": "void* partition_alloc::PartitionRoot::Alloc<(partition_alloc::internal::AllocFlags)16>(unsigned long, char const*) (in Electron Framework) (partition_root.cc:2079)",
+    "0x110c34c68": "std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>>::__init_copy_ctor_external(char const*, unsigned long) (in Electron Framework) (string:2612)",
+    "0x111c11954": "base::(anonymous namespace)::ThreadFunc(void*) (in Electron Framework) (platform_thread_posix.cc:96)",
+    "0x111c119b4": "base::(anonymous namespace)::ThreadFunc(void*) (in Electron Framework) (platform_thread_posix.cc:102)",
+    "0x111c12280": "base::ThreadIdNameManager::RegisterThread(_opaque_pthread_t*, base::PlatformThreadId) (in Electron Framework) (thread_id_name_manager.cc:50)",
+    "0x1109f8cf8": "void* partition_alloc::PartitionRoot::Alloc<(partition_alloc::internal::AllocFlags)16>(unsigned long, char const*) (in Electron Framework) (partition_root.cc:2079)",
+    "0x1109f8d14": "void* partition_alloc::PartitionRoot::Alloc<(partition_alloc::internal::AllocFlags)16>(unsigned long, char const*) (in Electron Framework) (partition_root.cc:2079)",
+    "0x110d78e40": "base::MessagePumpKqueue::Run(base::MessagePump::Delegate*) (in Electron Framework) (message_pump_kqueue.cc:184)",
+    "0x110c20b24": "non-virtual thunk to base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork() (in Electron Framework) (thread_controller_with_message_pump_impl.cc:0)",
+    "0x11679e094": "(anonymous namespace)::FinalCleanupCallback(disk_cache::BackendImpl*, base::WaitableEvent*) (in Electron Framework) (backend_impl.cc:129)",
+    "0x11679dfdc": "disk_cache::BackendImpl::CleanupCache() (in Electron Framework) (backend_impl.cc:381)",
+    "0x112684234": "std::__Cr::vector<scoped_refptr<disk_cache::MappedFile>, std::__Cr::allocator<scoped_refptr<disk_cache::MappedFile>>>::__base_destruct_at_end[abi:sqn230000](scoped_refptr<disk_cache::MappedFile>*) (in Electron Framework) (vector.h:764)",
+    "0x112aa5800": "disk_cache::MappedFile::~MappedFile() (in Electron Framework) (mapped_file_posix.cc:48)",
+    "0x1110b5d7c": "base::File::~File() (in Electron Framework) (file.cc:68)",
+    "0x1117f9504": "base::internal::WorkerThread::ThreadMain() (in Electron Framework) (worker_thread.cc:0)",
+    "0x1164bc060": "base::internal::WorkerThread::RunSharedWorker() (in Electron Framework) (worker_thread.cc:368)",
+    "0x1117f9aac": "base::internal::WorkerThread::RunWorker() (in Electron Framework) (worker_thread.cc:480)",
+    "0x110e309e8": "base::internal::TaskTracker::RunSkipOnShutdown(base::internal::Task&, base::TaskTraits const&, base::internal::TaskSource*, base::internal::SequenceToken const&) (in Electron Framework) (task_tracker.cc:675)",
+    "0x11537103c": "void base::sequence_bound_internal::Storage<content::BtmStorage, base::sequence_bound_internal::CrossThreadTraits>::InternalConstruct<base::FilePath&>(content::BtmStorage*, __decay(base::FilePath&)&&) (in Electron Framework) (sequence_bound_internal.h:141)",
+    "0x115371b80": "content::BtmStorage::BtmStorage(std::__Cr::optional<base::FilePath> const&) (in Electron Framework) (btm_storage.cc:25)",
+    "0x11536a074": "content::BtmDatabase::BtmDatabase(std::__Cr::optional<base::FilePath> const&) (in Electron Framework) (btm_database.cc:127)",
+    "0x11536a158": "content::BtmDatabase::Init() (in Electron Framework) (btm_database.cc:277)",
+    "0x11536a450": "content::BtmDatabase::InitImpl() (in Electron Framework) (btm_database.cc:231)",
+    "0x11536a388": "content::BtmDatabase::OpenDatabase() (in Electron Framework) (btm_database.cc:174)",
+    "0x1169ece10": "sql::Database::OpenInternal(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&) (in Electron Framework) (database.cc:2272)",
+    "0x1169f93e4": "chrome_sqlite3_table_column_metadata (in Electron Framework) (sqlite3.c:190693)",
+    "0x1125c9e4c": "sqlite3Init (in Electron Framework) (sqlite3.c:148203)",
+    "0x1125ca7a0": "sqlite3InitOne (in Electron Framework) (sqlite3.c:148016)",
+    "0x1126c1e18": "btreeBeginTrans (in Electron Framework) (sqlite3.c:76834)",
+    "0x112f0c4c8": "<deduplicated_symbol> (in Electron Framework) + 0",
+    "0x1169ed1c4": "sql::Database::OpenInternal(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&) (in Electron Framework) (database.cc:2340)",
+    "0x11248c94c": "sql::Database::Execute(base::basic_cstring_view<char>) (in Electron Framework) (database.cc:0)",
+    "0x11248d44c": "sql::Database::ExecuteWithTimeout(base::basic_cstring_view<char>, base::TimeDelta) (in Electron Framework) (database.cc:1671)",
+    "0x1123a39c8": "chrome_sqlite3_step (in Electron Framework) (sqlite3.c:94468)",
+    "0x11288a880": "sqlite3VdbeExec (in Electron Framework) (sqlite3.c:104591)",
+    "0x1169f5740": "sqlite3BtreeSetVersion (in Electron Framework) (sqlite3.c:84641)",
+    "0x1126c214c": "btreeBeginTrans (in Electron Framework) (sqlite3.c:76852)",
+    "0x1126c2630": "newDatabase (in Electron Framework) (sqlite3.c:76645)",
+    "0x112557560": "pager_write (in Electron Framework) (sqlite3.c:65667)",
+    "0x11277e3d0": "unixOpen (in Electron Framework) (sqlite3.c:46849)",
+    "0x1169ecd64": "sql::Database::OpenInternal(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&) (in Electron Framework) (database.cc:0)",
+    "0x11248cdb8": "sql::Database::RecordTimingHistogram(std::__Cr::basic_string_view<char, std::__Cr::char_traits<char>>, base::TimeDelta) const (in Electron Framework) (database.cc:1051)",
+    "0x11132f528": "base::Histogram::FactoryGetInternal(std::__Cr::basic_string_view<char, std::__Cr::char_traits<char>>, int, int, unsigned long, int) (in Electron Framework) (histogram.cc:773)",
+    "0x1110c856c": "base::Histogram::InitializeBucketRanges(int, int, base::BucketRanges*) (in Electron Framework) (histogram.cc:407)",
+    "0x1110c85a0": "base::Histogram::InitializeBucketRanges(int, int, base::BucketRanges*) (in Electron Framework) (histogram.cc:414)",
+    "0x112a911e0": "base::internal::ServiceThread::Run(base::RunLoop*) (in Electron Framework) (service_thread.cc:15)",
+    "0x11535b3cc": "content::BrowserProcessIOThread::IOThreadRun(base::RunLoop*) (in Electron Framework) (browser_process_io_thread.cc:105)",
+    "0x11744e7a8": "cc::SingleThreadTaskGraphRunner::Run() (in Electron Framework) (single_thread_task_graph_runner.cc:147)",
+    "0x111cb234c": "base::ConditionVariable::Wait(base::Location const&) (in Electron Framework) (condition_variable_posix.cc:77)"
+  },
+  "artifacts": {
+    "atos-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "atos-stdout.txt": {
+      "bytes": 15408,
+      "sha256": "6083c6dfe17247ccd2e57a1bf356e8f63cb129eae91f2fe2e4cbb49362958d5a"
+    },
+    "symbolicated-sample.txt": {
+      "bytes": 320090,
+      "sha256": "f3ffda0a21b9c45de0a0c36f8d1722f45e28959fe05843eade1617e54d9d187f"
+    },
+    "atos-input.json": {
+      "bytes": 5124,
+      "sha256": "67ae9d319aa7dbfd83489f2cdc08f381f4e6f20b9dbc61ac286acf1c01642f8e"
+    }
+  },
+  "limits": [
+    "The sample observes one bounded failure interval; this is not proof of an indefinite deadlock.",
+    "Accurate symbol names replace misleading nearest exported symbols; causality still requires matching source and runtime conditions.",
+    "Only existing failed sample addresses were symbolicated. Product code, app/framework binaries and original evidence were not modified."
+  ]
+}

@@ -1,0 +1,805 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-21T11:35:28.893550+00:00",
+  "scope": "Native-window integration and Angular followup build artifacts; validation boundaries remain explicit",
+  "desktop": {
+    "manifest": "apps/desktop/dist/2026-10-21T11-31-44-513Z-4a6d51f1/desktop-build.json",
+    "manifestSha256": "b3f3e6bd9d6014dbb39d38baacad7f413fd5781d655cd7c1c439b96d695a1bf0",
+    "builtAt": "2026-10-21T11:32:01.697Z",
+    "appPath": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T11-31-44-513Z-4a6d51f1/WorkAnything-darwin-arm64/WorkAnything.app",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "localSignature": "adhoc",
+    "buildLog": ".analysis/native-desktop-package-final.log",
+    "buildLogSha256": "a26b6227de843a6d3e2ffafa63b52ff1a1e46ed1cf7efab32760d51758d503b8",
+    "normalGpuQuit": {
+      "status": "passed",
+      "rounds": 3,
+      "evidence": "2026-10-21-desktop-gpu-quit-native-followup.json",
+      "exitMs": [
+        1618.0358749999996,
+        783.2202910000015,
+        708.1792080000014
+      ]
+    },
+    "sdkOwnerFollowup": {
+      "status": "failed",
+      "passedCases": 9,
+      "error": "Bounded timeout: native app process quit",
+      "evidence": "2026-10-21-owner-native-followup.json",
+      "limits": "The prior 11-case owner success remains a separate older-package result. Forced failure cleanup is not normal shutdown success."
+    },
+    "sdkOwnerPublicCloseFollowup": {
+      "status": "passed",
+      "passedCases": 11,
+      "evidence": "2026-10-21-owner-sdk-close.json",
+      "sourceRun": ".analysis/product-runs/2026-10-21T11-47-20-623Z-owner-1e278b7f",
+      "sourceReportSha256": "f7685cc94d805cdc7688d6176a59cfb9d70c261e304f6c391ae098b9b6fe3645",
+      "testSha256": "3c49cfd5d04f7dc6bb4e149f25e8594d655fec9e74f0695ea315de6dc06359f6",
+      "normalCloses": [
+        {
+          "publicSdkClose": true,
+          "milliseconds": 304.0836250000002,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        },
+        {
+          "publicSdkClose": true,
+          "milliseconds": 940.1612920000007,
+          "exitCode": 0,
+          "signal": null,
+          "appGone": true,
+          "serverGone": true,
+          "ownerRecordRemoved": true
+        }
+      ],
+      "probeEvidence": "2026-10-21-desktop-sdk-quit.json",
+      "limits": "Same fixed4a6d51f1 package. Product code unchanged; test harness uses public SDK close. Original9-case+quit-failure report remains above; small probe did not reproduce or establish the intermittent failure cause."
+    }
+  },
+  "linuxProductionImage": {
+    "status": "source-build-passed",
+    "image": "workanything:native-final-20261021",
+    "imageId": "sha256:cc9ab1ba8bd769b088f51a392b3a31d12ccedea0d9f0506c08ca43393e180ef0",
+    "os": "linux",
+    "arch": "arm64",
+    "user": "10001:10001",
+    "command": "WA_IMAGE=workanything:native-final-20261021 task deploy:build",
+    "log": ".analysis/native-production-image-final.log",
+    "logSha256": "a6212035aeab5ab1a7e2fe40c98e7d0632a72c063ef0b21b775bb63d1d450a95",
+    "limits": "This is a real source build, not a new installation/TLS/backup soak. Actual native-window execution uses its separately frozen Linux verification image."
+  },
+  "checks": {
+    "evidence": "2026-10-21-check.json",
+    "followup": "nativeWindowAndAngularFollowup",
+    "rust": 93,
+    "web": 104,
+    "desktopPolicy": 4,
+    "nativeHostPolicyAndArgv": 9
+  },
+  "limits": [
+    "No notarization/publication or Windows/Linux installer is claimed.",
+    "SDK-attached intermittent quit delay remains unexplained; a successful detached shutdown is not a root-cause fix.",
+    "Existing PIDs28188/28189 and original var directory were preserved; original4780 health still returns200."
+  ],
+  "latestLifecyclePackage": {
+    "recordedAt": "2026-10-21T13:38:46.107304+00:00",
+    "status": "built-with-mixed-owner-results",
+    "manifest": "apps/desktop/dist/2026-10-21T13-21-01-414Z-2744201a/desktop-build.json",
+    "manifestSha256": "906315cc0cd91eb08826d7e17e3a1ad574fa4b4d14f1bf0d5ade3a08f5816140",
+    "builtAt": "2026-10-21T13:21:13.879Z",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "localSignature": "adhoc",
+    "packageLog": ".analysis/package-20261021-lifecycle.log",
+    "packageLogSha256": "98e00e74f7fd72ee8013350b56accd47a756b061b2c1bfaaac582afc33425a4a",
+    "releaseLog": ".analysis/release-20261021-lifecycle.log",
+    "releaseLogSha256": "1548be8726853b94cfa8354fbf12a37352e7a2cc94a7f905de6bbb57a299bab5",
+    "publicEvidence": "docs/design/evidence/2026-10-21-owner-sdk-lifecycle.json",
+    "rawManifest": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/manifest.json",
+    "sources": {
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/main.cjs": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "target/release/wa-server": "5a0ec1f40c46683cdf1ceefb34ca613faebee00676160d67cb5085cf1c8ca8a8",
+      "target/release/wa": "f97c4ac7c3c8342799e129872ca314ab1555124551f3d0599f1fe8efa901966e"
+    },
+    "sourceComparisonFrom4a6d51f1": {
+      "changedSourceEntries": [
+        "target/release/wa"
+      ],
+      "webCompiledAssetsUnchanged": true,
+      "onlyWebBuildMetadataTimeChanged": true
+    },
+    "standaloneLinuxNativeHostBundled": false,
+    "originalOwnerRecheck": {
+      "id": "e96d3505",
+      "status": "failed",
+      "passedCases": 9,
+      "error": "Bounded timeout: close",
+      "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/e96d3505/owner.json",
+      "log": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/e96d3505/owner.log",
+      "harnessSha256": "3c49cfd5d04f7dc6bb4e149f25e8594d655fec9e74f0695ea315de6dc06359f6",
+      "pidAtDeadline": "not recorded by that earlier harness; timeout alone does not establish whether it was main PID, stdio or SDK completion that remained pending"
+    },
+    "instrumentedOwnerRuns": [
+      {
+        "id": "2bb82cdb",
+        "status": "passed",
+        "cases": 11,
+        "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/2bb82cdb/owner.json",
+        "normalCloses": [
+          {
+            "publicSdkClose": true,
+            "milliseconds": 952.6087499999994,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          },
+          {
+            "publicSdkClose": true,
+            "milliseconds": 173.42079199999898,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          }
+        ]
+      },
+      {
+        "id": "d32513ec",
+        "status": "passed",
+        "cases": 11,
+        "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/d32513ec/owner.json",
+        "normalCloses": [
+          {
+            "publicSdkClose": true,
+            "milliseconds": 245.0600000000004,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          },
+          {
+            "publicSdkClose": true,
+            "milliseconds": 183.13004200000069,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          }
+        ]
+      },
+      {
+        "id": "e8c3f452",
+        "status": "passed",
+        "cases": 11,
+        "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/e8c3f452/owner.json",
+        "normalCloses": [
+          {
+            "publicSdkClose": true,
+            "milliseconds": 350.29491700000017,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          },
+          {
+            "publicSdkClose": true,
+            "milliseconds": 183.2611250000009,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          }
+        ]
+      },
+      {
+        "id": "6b4a9b94",
+        "status": "passed",
+        "cases": 11,
+        "evidence": "docs/design/evidence/owner-sdk-lifecycle-2026-10-21/6b4a9b94/owner.json",
+        "normalCloses": [
+          {
+            "publicSdkClose": true,
+            "milliseconds": 619.9536250000001,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          },
+          {
+            "publicSdkClose": true,
+            "milliseconds": 908.3715410000004,
+            "exitCode": 0,
+            "signal": null,
+            "appGone": true,
+            "serverGone": true,
+            "ownerRecordRemoved": true
+          }
+        ]
+      }
+    ],
+    "diagnosticCause": "Original intermittent timeout not reproduced or explained in four instrumented full-owner runs. No product shutdown fix.",
+    "harnessSha256": "5c05d31b7f05b8f95af9304c216f1fbdff8b6fea54d673a8d92964e7aa93c2bf",
+    "limits": [
+      "Original desktop/historic checks remain unchanged; successful diagnostic repeats do not rewrite the failed9-case run.",
+      "This macOS package includes later CLI Windows config-path fallback; it does not establish Windows native behavior.",
+      "Separate Linux native-window host and later native UI image-resource changes are not part of this frozen Mac artifact."
+    ]
+  },
+  "liveFramePackage": {
+    "recordedAt": "2026-10-21T13:55:06.782000+00:00",
+    "manifest": "apps/desktop/dist/2026-10-21T13-49-38-428Z-70d39b4a/desktop-build.json",
+    "manifestSha256": "62ea47e96185f187aa55792b28c3c4ffb5207b476aed11731b666dc7ba20d3dc",
+    "appPath": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T13-49-38-428Z-70d39b4a/WorkAnything-darwin-arm64/WorkAnything.app",
+    "builtAt": "2026-10-21T13:49:45.931Z",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "localSignature": "adhoc",
+    "packageBuild": {
+      "status": "passed",
+      "exitCode": 0,
+      "log": ".analysis/package-20261021-live-frame-final.log",
+      "logSha256": "2713e672a36eafe41a733e900a4bf4ebbb7f2013d711223f851a34d869f88d43"
+    },
+    "check": {
+      "evidence": "2026-10-21-check.json",
+      "field": "liveFrameFollowup",
+      "rust": 95,
+      "web": 107,
+      "desktopPolicy": 4,
+      "nativeHost": 30
+    },
+    "currentNormalQuit": {
+      "status": "failed",
+      "passedRounds": 0,
+      "plannedRounds": 3,
+      "evidence": "2026-10-21-desktop-gpu-quit-live-frame-failed.json",
+      "source": ".analysis/product-runs/2026-10-21T13-50-07-444Z-desktop-gpu-quit-d645d612/desktop-gpu-quit.json",
+      "sha256": "7b43c297fcf9af588cec79e6d75557ac3dcbacc4edb598036ac1eb1ab75f503b"
+    },
+    "precedingPackageNormalQuit": {
+      "status": "passed",
+      "rounds": 3,
+      "package": "32bf9281",
+      "evidence": "2026-10-21-desktop-gpu-quit-live-frame-initial.json",
+      "source": ".analysis/product-runs/2026-10-21T13-43-43-964Z-desktop-gpu-quit-66a3f5ab/desktop-gpu-quit.json",
+      "sha256": "5d67c19a6e33291144a8ff4931104d7cb8cdcee840889269e67e62a9e957d3dc"
+    },
+    "limits": [
+      "이 패키지는 새 ImageBitmap 수명 관리와 유효한 프레임이 있을 때만 입력하는 변경을 포함한다.",
+      "직전 패키지의 정상 종료 3회 성공을 최신 패키지의 종료 검증으로 확대하지 않는다.",
+      "최신 패키지는 Node inspector 없이 정상 AppKit 종료를 요청한 뒤 12초에 PID가 남아 실패했다. GPU 표시와 debugger 해제 뒤 peer revision 적용은 통과했다. 원인은 별도 조사 중이다.",
+      "전용 Linux native host는 macOS 앱 번들에 포함하지 않는다. Apple notarization·Windows 설치는 수행하지 않았다."
+    ],
+    "diagnosticFollowup": {
+      "status": "passed",
+      "passedRounds": 3,
+      "plannedRounds": 3,
+      "source": ".analysis/product-runs/2026-10-21T13-57-05-041Z-desktop-gpu-quit-74bbfce9/desktop-gpu-quit.json",
+      "sha256": "42da74e8c5a42b54579ccf4a825f81367075cac652f000a61905ba0593ce9830",
+      "evidence": "2026-10-21-desktop-gpu-quit-live-frame-diagnostic.json",
+      "raw": "2026-10-21-desktop-gpu-quit-live-frame-diagnostic-raw.json",
+      "runnerSha256": "ae2dcb3169a74a39f08051aed064c70c975740d77f6b1e9018efe2c7b3f9990a",
+      "exitMs": [
+        5673.221165999999,
+        2009.6844999999994,
+        523.2829579999998
+      ],
+      "previousFailureStillFailed": true,
+      "causeConfirmed": false,
+      "scope": "Same70d39b4a unchanged package. Renderer-only status observations worked; each quit began deviceStored=true/guardWouldWarn=false. First two had server gone before app PID exit. Main quit events/native modal not directly observed. No failure sample/reattach branch executed. One subsequent slow-tail sampling run is separate evidence."
+    },
+    "slowTailDiagnosticFollowup": {
+      "status": "passed",
+      "rounds": 3,
+      "source": ".analysis/product-runs/2026-10-21T14-00-53-263Z-desktop-gpu-quit-d4373217/desktop-gpu-quit.json",
+      "sha256": "75ed09f6fce3c43d22b436ec414daffbbfff3c2a3056f6c3d30fdd26c79e6a90",
+      "evidence": "2026-10-21-desktop-gpu-quit-live-frame-diagnostic.json",
+      "field": "slowTailFollowup",
+      "raw": "2026-10-21-desktop-gpu-quit-live-frame-slow-tail-raw.json",
+      "runnerSha256": "2d752eb53a9b7f545193d5789a69c298d7a639b7c052a2939532a6831d285042",
+      "exitMs": [
+        1278.2107080000005,
+        278.9367499999971,
+        229.45758299999943
+      ],
+      "sampleInvocations": 0,
+      "nativeStackCollected": false,
+      "causeConfirmed": false,
+      "previousFailureStillFailed": true
+    },
+    "nativeTraceDiagnostic": {
+      "status": "failed",
+      "diagnosticOnly": true,
+      "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/desktop-gpu-quit.json",
+      "evidence": "2026-10-21-desktop-quit-native-trace.json",
+      "rawManifest": "desktop-quit-native-trace-2026-10-21/manifest.json",
+      "packageManifest": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/diagnostic-desktop-build.json",
+      "passedRounds": 0,
+      "attemptedRounds": 1,
+      "plannedRounds": 3,
+      "mainTraceEvents": 26,
+      "mainQuitEventsCompleted": true,
+      "actualNativeExitWithin12s": false,
+      "sampleCollected": true,
+      "causeConfirmed": false,
+      "productSourceChanged": false,
+      "symbolication": "ongoing separate UUID-matched dSYM analysis",
+      "exactSymbolication": {
+        "status": "complete",
+        "evidence": "2026-10-21-desktop-quit-native-trace.json",
+        "field": "symbolicationFollowup",
+        "addresses": 126,
+        "unresolved": 0,
+        "observedShutdownBlockingDpoWorker": true,
+        "underlyingOsOpenCauseConfirmed": false
+      }
+    },
+    "dpoFeatureComparison": {
+      "status": "passed",
+      "diagnosticOnly": true,
+      "evidence": "2026-10-21-desktop-quit-dpo-comparison.json",
+      "source": ".analysis/product-runs/2026-10-21T14-39-28-227Z-desktop-gpu-quit-c068f4db/desktop-gpu-quit.json",
+      "rawManifest": "desktop-quit-native-trace-2026-10-21/performance-comparison/manifest.json",
+      "sameDiagnosticPackage": true,
+      "singleFeature": "DeclarativePerformanceObserver",
+      "rounds": 3,
+      "exitMs": [
+        1541.9045419999984,
+        509.2775839999995,
+        209.3906670000033
+      ],
+      "canonicalNormalProductValidation": "pending separate fresh package",
+      "underlyingOsOpenCauseConfirmed": false
+    }
+  },
+  "macosQuitPolicyPackage": {
+    "package": "9fa40686",
+    "manifest": "apps/desktop/dist/2026-10-21T14-43-55-324Z-9fa40686/desktop-build.json",
+    "manifestSha256": "3fbffcbcf9b4080d5ffbaf175f697717b4444556bccb2d3760d074d4318acd2c",
+    "builtAt": "2026-10-21T14:44:02.055Z",
+    "mainSha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+    "runtimePolicy": {
+      "declarativePerformanceObserver": "disabled-on-macos"
+    },
+    "diagnosticOnly": false,
+    "evidence": "2026-10-21-desktop-quit-policy.json",
+    "gpuNormalQuit": {
+      "status": "passed",
+      "rounds": 3,
+      "exitMs": [
+        587.4472080000014,
+        207.46220800000083,
+        222.11445799999638
+      ],
+      "source": ".analysis/product-runs/2026-10-21T14-47-01-278Z-desktop-gpu-quit-4f0f4af4/desktop-gpu-quit.json",
+      "dpoDbObservations": 6,
+      "dpoDbFiles": 0,
+      "insertedMainTrace": false,
+      "diagnosticCliComparison": false
+    },
+    "ordinaryPerformanceObserver": "pending separate real owner first-window mark regression",
+    "nativeOneHourScope": "not validated by this GPU scene; separate long native-window input attempt is failed, not a pass",
+    "ownerFollowup": {
+      "status": "passed",
+      "cases": 11,
+      "evidence": "2026-10-21-owner-quit-policy.json",
+      "source": ".analysis/product-runs/2026-10-21T14-50-43-275Z-owner-c36dd8d6/owner.json",
+      "publicPerformanceObserver": {
+        "entryType": "mark",
+        "actualDelivered": true,
+        "disconnectCalled": true,
+        "ownMarkCleared": true
+      },
+      "normalCloseChecksMs": [
+        2436.9648339999994,
+        2043.1641249999993
+      ],
+      "remainingFixtureProcesses": [],
+      "historicalPendingFieldNote": "The earlier ordinaryPerformanceObserver pending string describes the GPU-only checkpoint; this new followup supplies the actual API execution proof."
+    },
+    "reentryFollowup": {
+      "status": "passed",
+      "evidence": "2026-10-21-desktop-quit-reentry.json",
+      "latestNormalSourceRun": ".analysis/product-runs/2026-10-21T14-52-39-684Z-desktop-quit-reentry-35d1e118",
+      "limits": "실제 정지한 private Rust 자식과 두 app.quit 요청의 수명 검증이며, Node inspector 없는 단일 요청의 Chromium 종료 지연과 구분한다."
+    },
+    "latestCheck": {
+      "evidence": "2026-10-21-check.json",
+      "field": "quitPolicyFollowup",
+      "rust": 95,
+      "web": 107,
+      "desktop": 8,
+      "nativeHost": 30
+    }
+  },
+  "macosScopeLifecyclePackage": {
+    "status": "mixed",
+    "package": "bc83a35a",
+    "manifest": "apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/desktop-build.json",
+    "manifestSha256": "b08b6ed41045012d28659e3850bcfd91ef4fc20bafd79830b280b37efc5eab85",
+    "builtAt": "2026-10-21T16:01:28.182Z",
+    "runtimePolicy": {
+      "declarativePerformanceObserver": "disabled-on-macos"
+    },
+    "binaryHashes": {
+      "launcher": {
+        "file": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/WorkAnything-darwin-arm64/WorkAnything.app/Contents/MacOS/WorkAnything",
+        "bytes": 51920,
+        "sha256": "cf2befe197df084c58f6fed7525012b66eb7a05057af328c4f07e27f20487ddd"
+      },
+      "server": {
+        "file": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/WorkAnything-darwin-arm64/WorkAnything.app/Contents/Resources/bin/wa-server",
+        "bytes": 24173072,
+        "sha256": "7ba04b83affc752e7bd672129966d4303ea5caf78f1a84b77360ae01e3b600a7"
+      },
+      "cli": {
+        "file": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/WorkAnything-darwin-arm64/WorkAnything.app/Contents/Resources/bin/wa",
+        "bytes": 8833232,
+        "sha256": "f97c4ac7c3c8342799e129872ca314ab1555124551f3d0599f1fe8efa901966e"
+      },
+      "appAsar": {
+        "file": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/WorkAnything-darwin-arm64/WorkAnything.app/Contents/Resources/app.asar",
+        "bytes": 28882,
+        "sha256": "dd784c6f71ba53201137e470c4b9e65b82afcdbd222923f00a62d85960889fa3"
+      },
+      "electronFramework": {
+        "file": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/WorkAnything-darwin-arm64/WorkAnything.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+        "bytes": 201996800,
+        "sha256": "11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25"
+      }
+    },
+    "evidence": "2026-10-21-desktop-scope-followup.json",
+    "rawManifest": "desktop-scope-followup-2026-10-21/manifest.json",
+    "check": {
+      "packageConstruction": "완성된 정상 macOS 패키지 manifest와 실제 파일 hash를 보존했다. 이 하위작업에서 빌드/서명 검사를 재실행하지 않았다.",
+      "checkEvidence": "2026-10-21-check.json",
+      "checkField": "nativeScopeLifecycleFollowup",
+      "checkRawLogSha256": "b7df2305a2ed9031ac481e9955ab885b4175fb401be3ad5d13c191b5ce70eb3c",
+      "checkCounts": {
+        "rust": 97,
+        "web": 107,
+        "webFiles": 16,
+        "desktop": 8,
+        "nativeHost": 34,
+        "markdown": 118,
+        "json": 295,
+        "jsonExamples": 5,
+        "references": 3,
+        "skippedReferences": 0
+      },
+      "scope": "완료된 일반 검사와 개별 실제 앱 실행은 별도다. check 선택 hash는 완료 뒤 읽은 파일이며 원자적 전체 snapshot이 아니다. 후속 진단script의 sampling 옵션 변경을 그 check가 검증했다고 확대하지 않는다."
+    },
+    "actualRuns": [
+      {
+        "id": "fe5a843e",
+        "kind": "owner",
+        "status": "failed",
+        "passedCases": 9,
+        "plannedCases": 11,
+        "source": ".analysis/product-runs/2026-10-21T16-01-34-576Z-owner-fe5a843e/owner.json",
+        "artifact": "owner-fe5a843e/owner.json",
+        "harnessSha256": "3fc1a3e1b371811dff603e993fb9f59a05ca79f1103a020103426b7fee2d07f6"
+      },
+      {
+        "id": "926dffef",
+        "kind": "gpu-no-node-inspector",
+        "status": "failed",
+        "passedRounds": 1,
+        "attemptedRounds": 2,
+        "plannedRounds": 3,
+        "source": ".analysis/product-runs/2026-10-21T16-02-45-694Z-desktop-gpu-quit-926dffef/desktop-gpu-quit.json",
+        "artifact": "gpu-926dffef/desktop-gpu-quit.json",
+        "harnessSha256": "344e713a14af6e351cdad6c53f05566e61f95b4e0cfc8d24118bd558974ba6e1"
+      },
+      {
+        "id": "6305e121",
+        "kind": "gpu-no-node-inspector",
+        "status": "passed",
+        "toolExitCode": 0,
+        "passedRounds": 3,
+        "plannedRounds": 3,
+        "source": ".analysis/product-runs/2026-10-21T16-06-11-987Z-desktop-gpu-quit-6305e121/desktop-gpu-quit.json",
+        "artifact": "gpu-6305e121/desktop-gpu-quit.json",
+        "harnessSha256": "cf9e7987134b9cc44fd749a1622c979524e5c3f2ea372c23fcbd2ee31c31d98c",
+        "exitMs": [
+          960.3162910000028,
+          292.7172499999979,
+          295.9894579999964
+        ]
+      },
+      {
+        "id": "d320aae1",
+        "kind": "owner",
+        "status": "passed",
+        "toolExitCode": 0,
+        "passedCases": 11,
+        "plannedCases": 11,
+        "source": ".analysis/product-runs/2026-10-21T16-09-09-523Z-owner-d320aae1/owner.json",
+        "artifact": "owner-d320aae1/owner.json",
+        "harnessSha256": "dc084d57649e59ff97ae812d1dbcac050dcfa5cd3f4eb950962e33d1276693b9"
+      }
+    ],
+    "currentDiagnosticScripts": {
+      "scripts/tests/owner.mjs": {
+        "sha256": "dc084d57649e59ff97ae812d1dbcac050dcfa5cd3f4eb950962e33d1276693b9",
+        "capturedAt": "2026-10-21T16:14:02.413935+00:00"
+      },
+      "scripts/tests/desktop-gpu-quit.mjs": {
+        "sha256": "cf9e7987134b9cc44fd749a1622c979524e5c3f2ea372c23fcbd2ee31c31d98c",
+        "capturedAt": "2026-10-21T16:14:02.414654+00:00"
+      }
+    },
+    "nativePostQuitTailResolved": false,
+    "failureHistoryPreserved": true,
+    "limits": [
+      "같은 bc83 패키지의 fe5 SDKclose12초 실패와926 Node inspector 없는12초 실패는 그대로 남는다. 후속6305 GPU3회/d320 owner11 성공이 원인 해결을 뜻하지 않는다.",
+      "간헐 native post-quit tail이 잔존한다. 저장·서버 정리·Node exit/quit 이벤트 완료와 실제 PID 종료를 구분하며 실패 cleanup을 정상 종료로 집계하지 않는다.",
+      "926의2.5초 도구 상한에서는 표본 파일을 확보하지 못했다. 6GB dSYM cache가 도구 지연에 영향을 줬는지는 확인하지 않았고, sampler가 없던 fe5 실패도 있어 sampler만의 원인으로 단정하지 않는다.",
+      "후속 sampling은 원래12초 실패를 기록한 뒤에만1초 표본 수집을 허용하며 도구 종료/심볼 처리는15초 별도다. 두 후속 실행은 실패가 없어 sampling분기 자체는 실행되지 않았다.",
+      "일반 JavaScript PerformanceObserver mark 전달·정리는 d320 첫 실제 창에서 통과했다. 모든 성능 API 타입이나 native 대기 원인의 완전 규명을 뜻하지 않는다.",
+      "진행 중인269 one-hour와 다른 장시간 native-window 입력/스트림은 이 성공에 포함하지 않는다. Windows·notarization·모든 OS 지원을 검증한 것도 아니다."
+    ]
+  },
+  "structuredSaveGuardFollowup": {
+    "recordedAt": "2026-10-21T16:37:57.674287+00:00",
+    "status": "passed-with-explicit-limits",
+    "scope": "구조화된 현재 문서 저장 상태·미동기화 취소 보존의 실제 패키지6경로. native C++ 종료 tail 수정 또는 전체 제품 재검증이 아니다.",
+    "package": "370475fd",
+    "manifest": "apps/desktop/dist/2026-10-21T16-28-00-507Z-370475fd/desktop-build.json",
+    "manifestSha256": "582bb37b892315730ac6c075446190ca9d2aca628155f51ce5557b17cf9bdf7b",
+    "builtAt": "2026-10-21T16:28:06.359Z",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "packager": "20.3.0",
+    "localSignature": "adhoc",
+    "runtimePolicy": {
+      "declarativePerformanceObserver": "disabled-on-macos"
+    },
+    "packageSourceHashes": {
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/main.cjs": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "target/release/wa-server": "7ba04b83affc752e7bd672129966d4303ea5caf78f1a84b77360ae01e3b600a7",
+      "target/release/wa": "f97c4ac7c3c8342799e129872ca314ab1555124551f3d0599f1fe8efa901966e"
+    },
+    "evidence": {
+      "summary": "docs/design/evidence/2026-10-21-desktop-save-guard.json",
+      "summarySha256": "3a1de0db2a2ab4f0bcb2e584b465bafd26f333c69f49c517dac90f12234b2676",
+      "manifest": "docs/design/evidence/desktop-save-guard-2026-10-21/manifest.json",
+      "manifestSha256": "136d91c54fd1cec82cb634e33b9e6a6ca05e20bc802b2877f6f1f985b3700af0",
+      "verifiedArtifactFiles": 35,
+      "verification": "공개 원본 대응 파일35개의 크기·SHA256을 대조했다. 현재 workspace 전체의 원자적 snapshot이라는 뜻은 아니다."
+    },
+    "check": {
+      "centralField": "structuredSaveGuardFollowup",
+      "evidence": "2026-10-21-check.json",
+      "rawLogSha256": "ed6ab542d1dd8ebf6f620b12a65d62773a9741a6977fa8e73a7f8ab4cc6d0f3a",
+      "rustTests": 97,
+      "webTests": 109,
+      "webTestFiles": 17,
+      "desktopTests": 13,
+      "nativeHostTests": 34,
+      "documentation": {
+        "markdown": 119,
+        "json": 320,
+        "examples": 5
+      },
+      "references": {
+        "present": 3,
+        "skipped": 0
+      },
+      "scope": "이전 완료된 일반 검사 로그의 수량이다. 실제 패키지6경로 및 현재 선택 파일 hash와 서로 다른 검증 범위다."
+    },
+    "baseline": {
+      "status": "failed",
+      "passedTests": 8,
+      "failedTests": 3,
+      "source": "docs/design/evidence/desktop-save-guard-2026-10-21/before/baseline-tests.log",
+      "sha256": "239664337ea2ff4d08dfb7e8376f967296b0250ea5bf64dde6dad46b91cd1891",
+      "scope": "connecting+pending1·denied+pending1·저장 상태 조회reject에서 확인dialog가 누락된 VM 회귀3건. 실제 OS modal3건 실패라는 뜻은 아니다."
+    },
+    "actualRun": {
+      "id": "0dc32d33",
+      "status": "passed",
+      "command": "task verify:desktop-save-guard",
+      "passedCases": 6,
+      "plannedCases": 6,
+      "normalSdkCloseMs": 3158,
+      "normalExitDeadlineMs": 12000,
+      "appGone": true,
+      "serverGone": true,
+      "privateFixtureRemoved": true,
+      "nativeModalTest": false,
+      "source": ".analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/desktop-save-guard.json",
+      "publicRaw": "desktop-save-guard-2026-10-21/passed/desktop-save-guard.json",
+      "sha256": "c865e46c21a1e5395e3b08c01e6f297265043fdde17f51ae75875230e19c4e28",
+      "cases": [
+        {
+          "name": "freeze current production package and open own app",
+          "status": "passed",
+          "milliseconds": 1581
+        },
+        {
+          "name": "real editor change remains pending after real permission revocation",
+          "status": "passed",
+          "milliseconds": 1661
+        },
+        {
+          "name": "reconnect while pending still requires confirmation and cancellation preserves edit",
+          "status": "passed",
+          "milliseconds": 207
+        },
+        {
+          "name": "real server ACK and IndexedDB completion remove confirmation requirement",
+          "status": "passed",
+          "milliseconds": 106
+        },
+        {
+          "name": "dashboard explicitly reports no current document",
+          "status": "passed",
+          "milliseconds": 137
+        },
+        {
+          "name": "one final dashboard SDK close follows existing normal exit boundary",
+          "status": "passed",
+          "milliseconds": 3158
+        }
+      ]
+    },
+    "preservedSetupFailures": [
+      {
+        "source": ".analysis/product-runs/2026-10-21T16-28-45-855Z-desktop-save-guard-b4a4d509/desktop-save-guard.json",
+        "status": "failed-before-document-guard",
+        "observation": "초기문서기다림실패·추가화면관측없음",
+        "reason": "hash만goto하여이미열린Reactauthstate를갱신하지않음.두번째관측후page.reload로fixture수리.",
+        "cleanup": "자기실패fixture만강제정리,정상종료로계산하지않음"
+      },
+      {
+        "source": ".analysis/product-runs/2026-10-21T16-29-37-467Z-desktop-save-guard-a356db9d/desktop-save-guard.json",
+        "status": "failed-before-document-guard",
+        "observation": "실제로그인화면/marker kind:none 관측",
+        "reason": "hash만goto하여이미열린Reactauthstate를갱신하지않음.두번째관측후page.reload로fixture수리.",
+        "cleanup": "자기실패fixture만강제정리,정상종료로계산하지않음"
+      }
+    ],
+    "contract": {
+      "attribute": "data-wa-save-state",
+      "version": 1,
+      "documentFields": [
+        "connection",
+        "pending",
+        "localReady",
+        "localStored",
+        "localError:boolean"
+      ],
+      "none": "명시적인 로그인/문서함/읽기 전용snapshot 또는 mainWindow없음",
+      "unknown": "marker없음·복수·잘못된형식·조회실패",
+      "confirmation": "online/pending0/localReady/localStored/localError=false인문서와kind:none만무확인. 나머지현재문서·unknown은사용자확인. 취소는편집유지.",
+      "notAdded": [
+        "flush",
+        "새자동쓰기",
+        "전체문서스캔",
+        "강제종료",
+        "native종료deadline변경"
+      ]
+    },
+    "protectedBlocks": [
+      {
+        "name": "DPO policy",
+        "bytes": 586,
+        "sha256": "4f91872ab22e1c583bc4d2dc67f28e0ae5bad61bea061f7040c38ebc18e72dba",
+        "byteIdentical": true
+      },
+      {
+        "name": "owned server stop",
+        "bytes": 831,
+        "sha256": "3091cf64a9de12ea4c55816cda5d5cf92f2401f6613ba7005653e73ee88eeb90",
+        "byteIdentical": true
+      },
+      {
+        "name": "final quitShutdown gate",
+        "bytes": 552,
+        "sha256": "254cae19bab21009c51985a925360ac596b486b63ab28c5cfca8dfb2e3e2a056",
+        "byteIdentical": true
+      }
+    ],
+    "policyByteIdentical": true,
+    "frozenGuardSourceHashes": {
+      "apps/web/src/App.tsx": "26da424b10c87005caca1045914235829d206d57efbd2e63c755791b282a7eeb",
+      "apps/web/src/saveState.ts": "49d70c31d9a865ef5882df1f112b99b55142a645c6acb3bb7eebb143fa681955",
+      "apps/desktop/main.cjs": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+      "apps/desktop/tests/lifecycle.test.cjs": "554360bf4f4863b131b4ea2edaccae43c328929c7c89b24dae45318aabaa9469",
+      "scripts/tests/desktop-save-guard.mjs": "8b94d250b0d8430bf237ac2a289be27fb70c65d48e8cb3f0971553b9285d2826",
+      "apps/web/tests/saveState.test.ts": "8d5c15de5a71ce8753be5a1955000b9f6d730721568e14a5cab34f4be0791575",
+      "Taskfile.yml": "abf172c262f5f18230f40504726f335b4ceada63236284c298cf48d287484e2d"
+    },
+    "currentSelectedSourceHashes": {
+      "apps/desktop/main.cjs": "a870628199576f082c57963eff476e6a34a82ed5d84676c8b4ab43aed5b57412",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/tests/lifecycle.test.cjs": "554360bf4f4863b131b4ea2edaccae43c328929c7c89b24dae45318aabaa9469",
+      "apps/web/src/App.tsx": "26da424b10c87005caca1045914235829d206d57efbd2e63c755791b282a7eeb",
+      "apps/web/src/saveState.ts": "49d70c31d9a865ef5882df1f112b99b55142a645c6acb3bb7eebb143fa681955",
+      "apps/web/tests/saveState.test.ts": "8d5c15de5a71ce8753be5a1955000b9f6d730721568e14a5cab34f4be0791575",
+      "scripts/tests/desktop-save-guard.mjs": "8b94d250b0d8430bf237ac2a289be27fb70c65d48e8cb3f0971553b9285d2826",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "package-lock.json": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e",
+      "Taskfile.yml": "abf172c262f5f18230f40504726f335b4ceada63236284c298cf48d287484e2d"
+    },
+    "sourceHashCaptureStartedAt": "2026-10-21T16:37:57.670634+00:00",
+    "sourceHashCaptureFinishedAt": "2026-10-21T16:37:57.673853+00:00",
+    "nativePostQuitTailResolved": false,
+    "nativeModalTest": false,
+    "failureHistoryPreserved": true,
+    "limits": [
+      "이 필드는 이전 일반 검사·실패·패키지 근거를 보존한 추가 기록이다. 이 하위작업은 런타임·빌드·제품 테스트를 재실행하지 않고 저장된 원본 로그와 공개 사본을 대조했다.",
+      "완료된 task check와 실제 패키지 저장 가드6경로는 서로 다른 실행이다. check만으로 실제 GUI·협업·OS modal 또는 native 종료 안정성을 검증했다고 주장하지 않는다.",
+      "frozenGuardSourceHashes는 해당 실제 실행에서 보존한 선택 소스/Taskfile 사본이며 workspace 전체의 원자적 snapshot이 아니다. currentSelectedSourceHashes는 이 기록 시점의 별도 선택 파일 읽기이며 이전 check에 모든 후속 편집이 포함됐다는 증거가 아니다.",
+      "실제 pending 취소 경로는 packaged app.quit handler를 실행했지만 native dialog 응답은 기록 가능한 취소 mock이다. 실제 OS modal 조작은 미검증이다.",
+      "저장 완료·문서함의 무확인 판정은 실제 renderer 상태를 입력으로 정확한 packaged main pure function을 별도 VM에서 실행한 검증이다. 조회 오류·잘못된 marker도 VM 회귀이며 실제 renderer crash 장면으로 확대하지 않는다.",
+      "최종 SDK close3158ms 및 자체 앱·서버 정리 성공은 이 한 실행의 범위다. 앞선 bc83 SDK/no-inspector12초 실패와 간헐 native C++ post-quit tail은 미해결이며 이번 저장 가드 수리를 그 원인의 해결로 표현하지 않는다.",
+      "진행 중인 native 메모리·장시간 스트림 진단, Windows 실행·실제 OS modal 및 전체 최신 설치/CI는 이 기록에 포함하지 않는다."
+    ],
+    "gpuRegression": {
+      "status": "passed",
+      "run": "27a8e785",
+      "command": "task verify:desktop-gpu-quit",
+      "toolExitCode": 0,
+      "package": "370475fd",
+      "evidence": "2026-10-21-desktop-save-guard-gpu.json",
+      "rawSha256": "c67a696bb085ad0eba363a74e9fad496c63064586cae15a83907ae79c45c1e06",
+      "rawBytes": 32444,
+      "manifest": "desktop-save-guard-gpu-2026-10-21/manifest.json",
+      "manifestSha256": "f01d2c29fe25aae8dd1e5987a18b7dec8444ef01fafe9d63643359801d4d80e1",
+      "passedRounds": 3,
+      "plannedRounds": 3,
+      "exitMs": [
+        838.8647079999992,
+        233.29116599999907,
+        321.2652079999971
+      ],
+      "appServerAndOwnerGone": true,
+      "actualGpuAndSameClientPeerAck": true,
+      "dpoDatabaseAbsent": true,
+      "changedSources": [],
+      "samplePolicy": {
+        "mode": "after-deadline",
+        "collectionSeconds": 1,
+        "toolDeadlineMs": 15000,
+        "normalExitDeadlineMs": 12000
+      },
+      "afterDeadlineSampleExecuted": false,
+      "nativePostQuitTailResolved": false,
+      "scope": "저장 가드6경로와 별도인 동일완성패키지GPU회귀3회. 기존nativeC++간헐지연미해결·원본실패를유지하며실제OSmodal/모든Chromiumhelper소멸/장시간검증으로확대하지않는다."
+    }
+  }
+}

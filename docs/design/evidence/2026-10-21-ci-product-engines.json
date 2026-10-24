@@ -1,0 +1,1339 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T10:07:46.385Z",
+  "status": "completed",
+  "environment": {
+    "node": "v22.23.3",
+    "platform": "linux",
+    "arch": "arm64",
+    "cpu": "unknown"
+  },
+  "methodology": {
+    "seed": {
+      "text": "한글🙂",
+      "properties": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "repetitions": 5,
+    "warmupPerEngine": 1,
+    "indexUnits": "UTF-16 code units; insertion boundaries 0 and 4 preserve the emoji",
+    "measured": "Scenario function elapsed: local mutation + native update encoding + two-sided merge + inline invariants. Excludes pair initialization, final snapshot encoding/roundtrip checks and WASM startup.",
+    "exchange": "Both sides export changes from their common seed; each imports the opposite side. Undo has three exchange rounds. Duplicate reimports the exact same packets.",
+    "sizes": "Actual encoded update byte totals across scenario rounds and final snapshot bytes. Formats/history semantics differ; sizes and tiny timings are observations, not an equivalent-production benchmark.",
+    "orderingBaseline": "Explicit server-ordered field replacement with request-ID deduplication. A requests precede B requests. Text is a whole field, so concurrent text intent can be overwritten. No custom CRDT/OT is implemented.",
+    "undoScope": "Native public selective-undo managers only. An unavailable undo manager is recorded as unsupported; no fake failure or custom inversion algorithm."
+  },
+  "packages": [
+    {
+      "name": "yjs",
+      "version": "13.6.33",
+      "license": "MIT",
+      "licenseSha256": "341baa53605ed85d6f95782322854cca56c655ebc7fd4712649b8e7afc6020ff",
+      "nodeEngines": {
+        "npm": ">=8.0.0",
+        "node": ">=16.0.0"
+      },
+      "rootExportConditions": [
+        "types",
+        "module",
+        "import",
+        "require"
+      ],
+      "browserEntry": null,
+      "directDependencies": {
+        "lib0": "^0.2.99"
+      },
+      "testScope": "Node.js 22.16.0 macOS arm64; installed JS/WASM package, not native Rust build"
+    },
+    {
+      "name": "loro-crdt",
+      "version": "1.16.4",
+      "license": "MIT",
+      "licenseSha256": "a9ec532f4f11817f427e4f3ca0432b176138721e0866f152864b17ebdeac6bbf",
+      "nodeEngines": null,
+      "rootExportConditions": [
+        "types",
+        "browser",
+        "node",
+        "import",
+        "require",
+        "default"
+      ],
+      "browserEntry": "browser/index.js",
+      "directDependencies": {},
+      "testScope": "Node.js 22.16.0 macOS arm64; installed JS/WASM package, not native Rust build"
+    },
+    {
+      "name": "@automerge/automerge",
+      "version": "3.5.0",
+      "license": "MIT",
+      "licenseSha256": "1d5508a457f48bb2aee6eaad4492dd06e8d9dd36284719ecdc5b443408166368",
+      "nodeEngines": null,
+      "rootExportConditions": [
+        "types",
+        "workerd",
+        "node",
+        "webpack",
+        "browser",
+        "import",
+        "require"
+      ],
+      "browserEntry": null,
+      "directDependencies": {},
+      "testScope": "Node.js 22.16.0 macOS arm64; installed JS/WASM package, not native Rust build"
+    }
+  ],
+  "models": [
+    {
+      "name": "Yjs",
+      "encoding": "Yjs v1 binary updates from common seed state vector",
+      "scenarios": [
+        {
+          "name": "same-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "BA한글🙂",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.67674999999997,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.7066249999999741,
+              "updateBytes": 35,
+              "snapshotBytes": 94
+            },
+            {
+              "mutationAndMergeMs": 0.5917499999999905,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.6690419999999904,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.5259590000000003,
+              "updateBytes": 34,
+              "snapshotBytes": 92
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.6690419999999904,
+            "p95Ms": 0.7066249999999741
+          }
+        },
+        {
+          "name": "different-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.9945000000000164,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.3370840000000044,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.1328749999999559,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.39870899999999665,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.17500000000001137,
+              "updateBytes": 36,
+              "snapshotBytes": 95
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.3370840000000044,
+            "p95Ms": 0.9945000000000164
+          }
+        },
+        {
+          "name": "same-property",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 10,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.9348750000000337,
+              "updateBytes": 54,
+              "snapshotBytes": 111
+            },
+            {
+              "mutationAndMergeMs": 0.25979200000000446,
+              "updateBytes": 54,
+              "snapshotBytes": 111
+            },
+            {
+              "mutationAndMergeMs": 0.2515000000000214,
+              "updateBytes": 54,
+              "snapshotBytes": 111
+            },
+            {
+              "mutationAndMergeMs": 0.22641600000002882,
+              "updateBytes": 54,
+              "snapshotBytes": 111
+            },
+            {
+              "mutationAndMergeMs": 0.252791000000002,
+              "updateBytes": 54,
+              "snapshotBytes": 111
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.252791000000002,
+            "p95Ms": 0.9348750000000337
+          }
+        },
+        {
+          "name": "different-properties",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.22841700000003584,
+              "updateBytes": 54,
+              "snapshotBytes": 103
+            },
+            {
+              "mutationAndMergeMs": 0.3186670000000049,
+              "updateBytes": 50,
+              "snapshotBytes": 99
+            },
+            {
+              "mutationAndMergeMs": 0.9780410000000188,
+              "updateBytes": 54,
+              "snapshotBytes": 103
+            },
+            {
+              "mutationAndMergeMs": 0.25241599999998243,
+              "updateBytes": 54,
+              "snapshotBytes": 103
+            },
+            {
+              "mutationAndMergeMs": 0.23883299999999963,
+              "updateBytes": 54,
+              "snapshotBytes": 103
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.25241599999998243,
+            "p95Ms": 0.9780410000000188
+          }
+        },
+        {
+          "name": "offline-two-branches",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 8.328499999999963,
+              "updateBytes": 72,
+              "snapshotBytes": 121
+            },
+            {
+              "mutationAndMergeMs": 0.4832499999999982,
+              "updateBytes": 72,
+              "snapshotBytes": 121
+            },
+            {
+              "mutationAndMergeMs": 0.8968749999999659,
+              "updateBytes": 72,
+              "snapshotBytes": 121
+            },
+            {
+              "mutationAndMergeMs": 0.2180829999999787,
+              "updateBytes": 72,
+              "snapshotBytes": 121
+            },
+            {
+              "mutationAndMergeMs": 0.17608300000000554,
+              "updateBytes": 72,
+              "snapshotBytes": 121
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.4832499999999982,
+            "p95Ms": 8.328499999999963
+          }
+        },
+        {
+          "name": "duplicate-delivery",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.26866699999999355,
+              "updateBytes": 72,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.17199999999996862,
+              "updateBytes": 72,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.13708300000001827,
+              "updateBytes": 72,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.12945799999999963,
+              "updateBytes": 72,
+              "snapshotBytes": 95
+            },
+            {
+              "mutationAndMergeMs": 0.12650000000002137,
+              "updateBytes": 72,
+              "snapshotBytes": 95
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.13708300000001827,
+            "p95Ms": 0.26866699999999355
+          }
+        },
+        {
+          "name": "independent-undo",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 1.511792000000014,
+              "updateBytes": 148,
+              "snapshotBytes": 103
+            },
+            {
+              "mutationAndMergeMs": 0.24416700000000446,
+              "updateBytes": 148,
+              "snapshotBytes": 103
+            },
+            {
+              "mutationAndMergeMs": 0.28612499999997,
+              "updateBytes": 148,
+              "snapshotBytes": 103
+            },
+            {
+              "mutationAndMergeMs": 0.22008299999998826,
+              "updateBytes": 148,
+              "snapshotBytes": 103
+            },
+            {
+              "mutationAndMergeMs": 0.2279999999999518,
+              "updateBytes": 148,
+              "snapshotBytes": 103
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.24416700000000446,
+            "p95Ms": 1.511792000000014
+          }
+        }
+      ]
+    },
+    {
+      "name": "Loro",
+      "encoding": "Loro update binary from common seed version vector",
+      "scenarios": [
+        {
+          "name": "same-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "AB한글🙂",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 1.9724169999999503,
+              "updateBytes": 190,
+              "snapshotBytes": 453
+            },
+            {
+              "mutationAndMergeMs": 0.42737499999998363,
+              "updateBytes": 190,
+              "snapshotBytes": 453
+            },
+            {
+              "mutationAndMergeMs": 0.6536249999999768,
+              "updateBytes": 190,
+              "snapshotBytes": 453
+            },
+            {
+              "mutationAndMergeMs": 0.398791000000017,
+              "updateBytes": 190,
+              "snapshotBytes": 453
+            },
+            {
+              "mutationAndMergeMs": 0.3734999999999786,
+              "updateBytes": 190,
+              "snapshotBytes": 453
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.42737499999998363,
+            "p95Ms": 1.9724169999999503
+          }
+        },
+        {
+          "name": "different-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 1.0026250000000232,
+              "updateBytes": 190,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 0.39400000000000546,
+              "updateBytes": 190,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 0.32141699999999673,
+              "updateBytes": 190,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 0.34141599999998107,
+              "updateBytes": 190,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 1.8398750000000064,
+              "updateBytes": 190,
+              "snapshotBytes": 457
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.39400000000000546,
+            "p95Ms": 1.8398750000000064
+          }
+        },
+        {
+          "name": "same-property",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 20,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 2.09879200000006,
+              "updateBytes": 206,
+              "snapshotBytes": 439
+            },
+            {
+              "mutationAndMergeMs": 0.26237500000002,
+              "updateBytes": 206,
+              "snapshotBytes": 439
+            },
+            {
+              "mutationAndMergeMs": 0.22516700000005585,
+              "updateBytes": 206,
+              "snapshotBytes": 439
+            },
+            {
+              "mutationAndMergeMs": 0.2243749999998954,
+              "updateBytes": 206,
+              "snapshotBytes": 439
+            },
+            {
+              "mutationAndMergeMs": 0.23270899999999983,
+              "updateBytes": 206,
+              "snapshotBytes": 439
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.23270899999999983,
+            "p95Ms": 2.09879200000006
+          }
+        },
+        {
+          "name": "different-properties",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.23099999999999454,
+              "updateBytes": 206,
+              "snapshotBytes": 444
+            },
+            {
+              "mutationAndMergeMs": 0.34674999999992906,
+              "updateBytes": 206,
+              "snapshotBytes": 444
+            },
+            {
+              "mutationAndMergeMs": 0.24670800000001236,
+              "updateBytes": 206,
+              "snapshotBytes": 444
+            },
+            {
+              "mutationAndMergeMs": 0.39179200000000947,
+              "updateBytes": 206,
+              "snapshotBytes": 444
+            },
+            {
+              "mutationAndMergeMs": 0.2686670000000504,
+              "updateBytes": 206,
+              "snapshotBytes": 444
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.2686670000000504,
+            "p95Ms": 0.39179200000000947
+          }
+        },
+        {
+          "name": "offline-two-branches",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.8493750000000091,
+              "updateBytes": 235,
+              "snapshotBytes": 483
+            },
+            {
+              "mutationAndMergeMs": 0.4636249999999791,
+              "updateBytes": 235,
+              "snapshotBytes": 483
+            },
+            {
+              "mutationAndMergeMs": 0.3994999999999891,
+              "updateBytes": 235,
+              "snapshotBytes": 483
+            },
+            {
+              "mutationAndMergeMs": 0.36045799999999417,
+              "updateBytes": 235,
+              "snapshotBytes": 483
+            },
+            {
+              "mutationAndMergeMs": 0.3602499999999509,
+              "updateBytes": 235,
+              "snapshotBytes": 483
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.3994999999999891,
+            "p95Ms": 0.8493750000000091
+          }
+        },
+        {
+          "name": "duplicate-delivery",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.382082999999966,
+              "updateBytes": 380,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 0.40145799999993415,
+              "updateBytes": 380,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 0.37287500000002183,
+              "updateBytes": 380,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 0.4144169999999576,
+              "updateBytes": 380,
+              "snapshotBytes": 457
+            },
+            {
+              "mutationAndMergeMs": 0.4555000000000291,
+              "updateBytes": 380,
+              "snapshotBytes": 457
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.40145799999993415,
+            "p95Ms": 0.4555000000000291
+          }
+        },
+        {
+          "name": "independent-undo",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 9.964042000000063,
+              "updateBytes": 742,
+              "snapshotBytes": 501
+            },
+            {
+              "mutationAndMergeMs": 4.884209000000055,
+              "updateBytes": 742,
+              "snapshotBytes": 501
+            },
+            {
+              "mutationAndMergeMs": 1.0906669999999394,
+              "updateBytes": 742,
+              "snapshotBytes": 501
+            },
+            {
+              "mutationAndMergeMs": 1.019042000000013,
+              "updateBytes": 742,
+              "snapshotBytes": 501
+            },
+            {
+              "mutationAndMergeMs": 0.961084000000028,
+              "updateBytes": 742,
+              "snapshotBytes": 501
+            }
+          ],
+          "timing": {
+            "p50Ms": 1.0906669999999394,
+            "p95Ms": 9.964042000000063
+          }
+        }
+      ]
+    },
+    {
+      "name": "Automerge",
+      "encoding": "Automerge binary changes from common seed document",
+      "scenarios": [
+        {
+          "name": "same-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "BA한글🙂",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 1.8177919999999403,
+              "updateBytes": 168,
+              "snapshotBytes": 265
+            },
+            {
+              "mutationAndMergeMs": 0.7346670000000586,
+              "updateBytes": 168,
+              "snapshotBytes": 265
+            },
+            {
+              "mutationAndMergeMs": 0.6413330000000315,
+              "updateBytes": 168,
+              "snapshotBytes": 265
+            },
+            {
+              "mutationAndMergeMs": 0.7775840000000471,
+              "updateBytes": 168,
+              "snapshotBytes": 265
+            },
+            {
+              "mutationAndMergeMs": 0.9781659999999874,
+              "updateBytes": 168,
+              "snapshotBytes": 265
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.7775840000000471,
+            "p95Ms": 1.8177919999999403
+          }
+        },
+        {
+          "name": "different-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 1.1604999999999563,
+              "updateBytes": 172,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 0.6364579999999478,
+              "updateBytes": 172,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 0.5949999999999136,
+              "updateBytes": 172,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 0.5885409999999638,
+              "updateBytes": 172,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 0.5392500000000382,
+              "updateBytes": 172,
+              "snapshotBytes": 267
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.5949999999999136,
+            "p95Ms": 1.1604999999999563
+          }
+        },
+        {
+          "name": "same-property",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 20,
+              "y": 0
+            }
+          },
+          "visibleConflictValues": [
+            10,
+            20
+          ],
+          "observations": [
+            {
+              "mutationAndMergeMs": 11.043792000000053,
+              "updateBytes": 184,
+              "snapshotBytes": 285
+            },
+            {
+              "mutationAndMergeMs": 0.9899580000000014,
+              "updateBytes": 184,
+              "snapshotBytes": 285
+            },
+            {
+              "mutationAndMergeMs": 4.531541999999945,
+              "updateBytes": 184,
+              "snapshotBytes": 285
+            },
+            {
+              "mutationAndMergeMs": 2.095916999999986,
+              "updateBytes": 184,
+              "snapshotBytes": 285
+            },
+            {
+              "mutationAndMergeMs": 1.8028749999999718,
+              "updateBytes": 184,
+              "snapshotBytes": 285
+            }
+          ],
+          "timing": {
+            "p50Ms": 2.095916999999986,
+            "p95Ms": 11.043792000000053
+          }
+        },
+        {
+          "name": "different-properties",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 1.285541999999964,
+              "updateBytes": 184,
+              "snapshotBytes": 288
+            },
+            {
+              "mutationAndMergeMs": 0.8747079999999414,
+              "updateBytes": 184,
+              "snapshotBytes": 288
+            },
+            {
+              "mutationAndMergeMs": 0.8743339999999762,
+              "updateBytes": 184,
+              "snapshotBytes": 288
+            },
+            {
+              "mutationAndMergeMs": 0.8668339999999262,
+              "updateBytes": 184,
+              "snapshotBytes": 288
+            },
+            {
+              "mutationAndMergeMs": 0.7915839999999434,
+              "updateBytes": 184,
+              "snapshotBytes": 288
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.8743339999999762,
+            "p95Ms": 1.285541999999964
+          }
+        },
+        {
+          "name": "offline-two-branches",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "retainedConcurrentText": true,
+          "observations": [
+            {
+              "mutationAndMergeMs": 1.2456250000000182,
+              "updateBytes": 356,
+              "snapshotBytes": 309
+            },
+            {
+              "mutationAndMergeMs": 1.0515829999999369,
+              "updateBytes": 356,
+              "snapshotBytes": 309
+            },
+            {
+              "mutationAndMergeMs": 1.4704999999999018,
+              "updateBytes": 356,
+              "snapshotBytes": 309
+            },
+            {
+              "mutationAndMergeMs": 1.2714590000000499,
+              "updateBytes": 356,
+              "snapshotBytes": 309
+            },
+            {
+              "mutationAndMergeMs": 1.3757920000000468,
+              "updateBytes": 356,
+              "snapshotBytes": 309
+            }
+          ],
+          "timing": {
+            "p50Ms": 1.2714590000000499,
+            "p95Ms": 1.4704999999999018
+          }
+        },
+        {
+          "name": "duplicate-delivery",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "A한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.6521249999999554,
+              "updateBytes": 344,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 0.8922089999999798,
+              "updateBytes": 344,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 0.8130840000000035,
+              "updateBytes": 344,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 0.881832999999915,
+              "updateBytes": 344,
+              "snapshotBytes": 267
+            },
+            {
+              "mutationAndMergeMs": 1.1077080000000024,
+              "updateBytes": 344,
+              "snapshotBytes": 267
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.881832999999915,
+            "p95Ms": 1.1077080000000024
+          }
+        },
+        {
+          "name": "independent-undo",
+          "status": "unsupported",
+          "publicExports": {
+            "undo": "undefined",
+            "redo": "undefined",
+            "UndoManager": "undefined"
+          },
+          "reason": "Installed 3.5.0 public API has no built-in selective UndoManager/undo/redo export; a separate implementation/library is required."
+        }
+      ]
+    },
+    {
+      "name": "ServerOrderedPropertyLWW",
+      "encoding": "UTF-8 JSON field replacement requests; server applies A then B",
+      "scenarios": [
+        {
+          "name": "same-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "B한글🙂",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": false,
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.021291999999903055,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.015041999999994005,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.010374999999953616,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.13354200000003402,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.02195900000003803,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.021291999999903055,
+            "p95Ms": 0.13354200000003402
+          }
+        },
+        {
+          "name": "different-position-text",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "retainedConcurrentText": false,
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.012707999999975073,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.01308300000005147,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.008666000000062013,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.010499999999979082,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.01295900000002348,
+              "updateBytes": 101,
+              "snapshotBytes": 93
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.012707999999975073,
+            "p95Ms": 0.01308300000005147
+          }
+        },
+        {
+          "name": "same-property",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 20,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.12675000000001546,
+              "updateBytes": 73,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.007457999999928688,
+              "updateBytes": 73,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.006624999999985448,
+              "updateBytes": 73,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.006292000000030384,
+              "updateBytes": 73,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.007582999999954154,
+              "updateBytes": 73,
+              "snapshotBytes": 93
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.007457999999928688,
+            "p95Ms": 0.12675000000001546
+          }
+        },
+        {
+          "name": "different-properties",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.01183400000002166,
+              "updateBytes": 73,
+              "snapshotBytes": 94
+            },
+            {
+              "mutationAndMergeMs": 0.007333000000016909,
+              "updateBytes": 73,
+              "snapshotBytes": 94
+            },
+            {
+              "mutationAndMergeMs": 0.006499999999959982,
+              "updateBytes": 73,
+              "snapshotBytes": 94
+            },
+            {
+              "mutationAndMergeMs": 0.005749999999920874,
+              "updateBytes": 73,
+              "snapshotBytes": 94
+            },
+            {
+              "mutationAndMergeMs": 0.006334000000038031,
+              "updateBytes": 73,
+              "snapshotBytes": 94
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.006499999999959982,
+            "p95Ms": 0.01183400000002166
+          }
+        },
+        {
+          "name": "offline-two-branches",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂B",
+            "properties": {
+              "x": 10,
+              "y": 20
+            }
+          },
+          "retainedConcurrentText": false,
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.015165999999908308,
+              "updateBytes": 173,
+              "snapshotBytes": 107
+            },
+            {
+              "mutationAndMergeMs": 0.008583999999927983,
+              "updateBytes": 173,
+              "snapshotBytes": 107
+            },
+            {
+              "mutationAndMergeMs": 0.007666999999969448,
+              "updateBytes": 173,
+              "snapshotBytes": 107
+            },
+            {
+              "mutationAndMergeMs": 0.008583000000044194,
+              "updateBytes": 173,
+              "snapshotBytes": 107
+            },
+            {
+              "mutationAndMergeMs": 0.008000000000038199,
+              "updateBytes": 173,
+              "snapshotBytes": 107
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.008583000000044194,
+            "p95Ms": 0.015165999999908308
+          }
+        },
+        {
+          "name": "duplicate-delivery",
+          "status": "observed",
+          "converged": true,
+          "snapshotRoundtrip": true,
+          "finalState": {
+            "text": "한글🙂B",
+            "properties": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "observations": [
+            {
+              "mutationAndMergeMs": 0.023125000000050022,
+              "updateBytes": 202,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.01695900000004258,
+              "updateBytes": 202,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.016208000000005995,
+              "updateBytes": 202,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.01587500000005093,
+              "updateBytes": 202,
+              "snapshotBytes": 93
+            },
+            {
+              "mutationAndMergeMs": 0.017167000000085864,
+              "updateBytes": 202,
+              "snapshotBytes": 93
+            }
+          ],
+          "timing": {
+            "p50Ms": 0.01695900000004258,
+            "p95Ms": 0.023125000000050022
+          }
+        },
+        {
+          "name": "independent-undo",
+          "status": "unsupported",
+          "publicExports": null,
+          "reason": "Field replacement/order alone has no user-selective undo; server command/history policy is additional product work."
+        }
+      ]
+    }
+  ],
+  "primarySources": [
+    "https://docs.yjs.dev/api/undo-manager",
+    "https://loro.dev/docs/tutorial/loro_doc",
+    "https://www.loro.dev/docs/advanced/undo",
+    "https://loro.dev/docs/tutorial/text",
+    "https://automerge.org/docs/reference/documents/text/",
+    "https://automerge.org/automerge/api-docs/js/index.html",
+    "https://automerge.org/automerge/api-docs/js/functions/getConflicts.html"
+  ],
+  "upstreamMetadata": {
+    "checkedAt": "2026-10-21",
+    "automerge": {
+      "npm": "3.5.0",
+      "gitHead": "4d2a8f6bfecfb7f1e4fca126e6d2122ac526f903",
+      "nativeCrate": "0.12.0",
+      "nativeRustVersion": "1.90.0",
+      "cargoSource": "https://raw.githubusercontent.com/automerge/automerge/4d2a8f6bfecfb7f1e4fca126e6d2122ac526f903/rust/automerge/Cargo.toml",
+      "npmUnpackedBytes": 47529812,
+      "publishedAt": "2026-09-16T15:07:20.646Z",
+      "registrySource": "https://registry.npmjs.org/@automerge%2Fautomerge"
+    },
+    "loro": {
+      "npm": "1.16.4",
+      "gitHead": "45708d059d8620fb53066c9f86cefa1601e0e1c6",
+      "nativeCrate": "1.16.2",
+      "nativeRustVersion": null,
+      "rustVersionNote": "rust-version is not declared in the checked core and workspace Cargo.toml; native MSRV was not build-tested.",
+      "cargoSource": "https://raw.githubusercontent.com/loro-dev/loro/45708d059d8620fb53066c9f86cefa1601e0e1c6/crates/loro/Cargo.toml",
+      "npmUnpackedBytes": 20760604,
+      "publishedAt": "2026-09-30T10:08:12.794Z",
+      "registrySource": "https://registry.npmjs.org/loro-crdt"
+    },
+    "yrs": {
+      "crate": "0.24.0",
+      "license": "MIT",
+      "rustVersionDeclared": null,
+      "edition": "2018",
+      "note": "Installed Cargo.toml has no explicit rust-version. WorkAnything build/test and linked actual-server E2E executed on Rust 1.88; this is not a published upstream MSRV claim."
+    }
+  },
+  "interoperabilityEvidence": "docs/design/evidence/2026-10-21-e2e.json",
+  "limits": [
+    "JS/WASM same-input comparison only. Rust/Yrs 0.24 interoperability, ACL, durability and CLI are covered separately by the linked actual-server E2E evidence.",
+    "Loro/Automerge Rust build, editor binding, network server, tree move/delete semantics, browser IME and other operating systems are not verified here.",
+    "A package export for Node/browser is a metadata claim; execution here verifies only the recorded Node/OS environment."
+  ],
+  "finishedAt": "2026-10-21T10:07:46.768Z",
+  "sourceSha256": "d3c090cc318db41f67f8f75f7dea42c8b66714706b30f5ad98b78a5a6102fef4",
+  "lockSha256": "94d8652ea3abb57ac387390b1218f136e70135e1a8a802bf6f027bdb0d560b5b"
+}

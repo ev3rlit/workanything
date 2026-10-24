@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "run": ".analysis/product-runs/2026-10-21T09-33-02-576Z-ci-57f517c0",
+  "runner": "act 0.2.89, Linux arm64 Ubuntu 24.04 container on Docker Desktop",
+  "hostedGitHubRun": false,
+  "ciImageId": "sha256:b2ad37c7b4a10e6845f08e19e334d89760e05225e0abf9b0949962b83787f7cd",
+  "workflowSourceSha256": "ab829f8b090c5d8df4475b7047264ed557cc840eb0931a0cd124337777ae6389",
+  "files": [
+    { "public": "2026-10-21-ci-selfhost.json", "original": "ci.json", "sha256": "8710728968316117411d6eebc5707eeb12c40909ee30f00fded3a229ce222e1a" },
+    { "public": "2026-10-21-ci-selfhost-installation.json", "original": "source/.analysis/product-runs/2026-10-21T09-34-17-017Z-selfhost-6675b279/selfhost.json", "sha256": "8940beb5fe1df887b45d98301929f70a6232fe20eb923cba50c2e054272e37a1" }
+  ],
+  "retainedLocalFiles": [
+    { "path": "workflow.log", "sha256": "4d0e0aefe7d2d743f855c69e9622d64d45939d8437e989190b17fcec269bee7e" },
+    { "path": "source-hashes.json", "sha256": "d66258d0e1bac8aec8cf78436c3858e8d5403ace3a619e8ad23b47e08269b4bb" },
+    { "path": "source/.analysis/product-runs/ci-selfhost-complete.json", "sha256": "91c21d4bda4d3a1aa6aa217ce21520e6dce05a28525b0ceead5cc58b3428a32b" }
+  ],
+  "executedSourceFiles": {
+    ".github/workflows/check.yml": "58b68ae97d2b607a80f463fd3b3bb01e3e9885992aaad208f2c352d7941203e1",
+    "scripts/ci/complete.mjs": "2a5d59f2f1d36ed3ed193e5a124664d6e08cc2b049c76038ed35a5956a81d764",
+    "scripts/ci/local.mjs": "b68563ba71605e7f7b95b46e1e4f886853c8022298aeb6c2564b2d2ac1533e36"
+  },
+  "scope": [
+    "Real checked-in selfhost job including setup actions, npm dependency install, task verify:selfhost -- --soak-seconds 90 and positive completion marker.",
+    "Five nested Linux selfhost cases: install, nonroot CLI, restart, verified TLS90s and offline backup restore to fresh Linux volume.",
+    "Production data uses named Linux volumes; nested Compose orchestration files alone use a host-shared temporary path."
+  ],
+  "limits": [
+    "Not a hosted GitHub execution. Remote cache and artifact upload were skipped under ACT; command steps and test assertions were executed.",
+    "This selfhost job does not render browser UI and is not the separate product CI job or the existing one-hour TLS acceptance.",
+    "Private source snapshot has its own synthetic Git commit; the original user directory was not initialized or published."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "cases": [
+    "CLI token mint-list-owner-revoke",
+    "non-admin forbidden administration",
+    "last-admin protection",
+    "disabled user session revocation",
+    "project viewer membership",
+    "closed signup",
+    "email-bound invitation consume/replay/revoke",
+    "snapshot inline asset download",
+    "anonymous Rust preview without account scope",
+    "immutable generation and CAS conflict",
+    "viewer publish denied",
+    "ticket rotation invalidates old link",
+    "snapshot revoke denies public download",
+    "scope close clears private UI"
+  ],
+  "elapsedMs": 4834,
+  "panelSourceSha256": "437390bf1b31777ea8646fb741249577b50f742c90a147d4c5f9f2d77daa11f1",
+  "schema": 1,
+  "scope": "Rust AccountPanel background jobs and native read-only preview model against fresh actual authority; pointer/IME GUI interaction excluded",
+  "secrets": "No credentials or snapshot ticket included",
+  "serverBinarySha256": "9cceed6f5b122f9e4baaaae5f9a8cf1e63aeb4560215ad7a8799dadb73b43781",
+  "success": true
+}

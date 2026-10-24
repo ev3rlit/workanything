@@ -1,0 +1,27 @@
+{
+  "status": "failed",
+  "error": "normal owned app exit exceeded 12000ms",
+  "stage": "normal-appkit-termination",
+  "startedAt": "2026-10-21T14:20:51.982Z",
+  "afterOriginalFailure": true,
+  "atDeadline": {
+    "appPid": 44968,
+    "appAlive": true,
+    "exitCode": null,
+    "signal": null,
+    "serverPid": 45027,
+    "serverAlive": false
+  },
+  "latestRendererObservation": {
+    "event": "status",
+    "receivedAt": "2026-10-21T14:20:38.078Z",
+    "rendererAt": 1792592438076,
+    "connection": "online",
+    "serverSaved": true,
+    "deviceStored": true,
+    "deviceBusy": false,
+    "guardWouldWarn": false,
+    "localError": false,
+    "pending": 0
+  }
+}

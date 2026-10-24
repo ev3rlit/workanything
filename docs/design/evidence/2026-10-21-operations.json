@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T03:11:25.326Z",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.16.0",
+    "transport": "loopback HTTP/WebSocket"
+  },
+  "cases": [
+    {
+      "name": "offline bootstrap and configured server preserve private lifecycle boundaries",
+      "status": "passed",
+      "durationMs": 2198
+    },
+    {
+      "name": "retention pruning keeps durable CRDT current state old receipts and offline branches",
+      "status": "passed",
+      "durationMs": 146,
+      "details": {
+        "historyVersions": 3,
+        "previousIdempotencyReceiptRetained": true,
+        "offlineBranchRetainedForRestore": true
+      }
+    },
+    {
+      "name": "assets plugins metrics and nonsecret storage status use the same account permissions",
+      "status": "passed",
+      "durationMs": 42
+    },
+    {
+      "name": "portable offline archive includes private settings and explicit proxy files without overwriting originals",
+      "status": "passed",
+      "durationMs": 125,
+      "details": {
+        "backupFormatVersion": 2,
+        "configurationFiles": 2,
+        "readOnlyArchiveUnchanged": true,
+        "existingTargetsPreserved": true
+      }
+    },
+    {
+      "name": "fresh restored installation keeps accounts ACL policy plugin assets and two-user offline convergence",
+      "status": "passed",
+      "durationMs": 1505,
+      "details": {
+        "independentAccounts": 2,
+        "documentSchemaVersion": 1,
+        "protocolVersion": 1,
+        "offlineBeforePruningMergedAfterRestore": true,
+        "executionHostNotAutomaticallyActivated": true
+      }
+    },
+    {
+      "name": "v1 compatible layout upgrade creates original archive and keeps protocol one edits",
+      "status": "passed",
+      "durationMs": 628,
+      "details": {
+        "fixture": "saved product DB with legacy layout, not old binary",
+        "from": 1,
+        "to": 2,
+        "preservedOriginalArchiveVersion": 1,
+        "protocolVersion": 1
+      }
+    },
+    {
+      "name": "failed real initializer rolls back schema and recoverable copy upgrades after explicit repair",
+      "status": "passed",
+      "durationMs": 564,
+      "details": {
+        "fault": "invalid legacy plugin row rejected by production initializer",
+        "wholeMigrationRolledBack": true,
+        "documentsPreservedAfterRepair": true
+      }
+    },
+    {
+      "name": "future version is inspected read-only and refused without changing database bytes",
+      "status": "passed",
+      "durationMs": 70,
+      "details": {
+        "detectedVersion": 999,
+        "readOnlyProbe": true,
+        "originalDatabaseUnchanged": true
+      }
+    }
+  ],
+  "limits": [
+    "Native temporary directories are independent installations on one host; Linux image/TLS installation is a separate task.",
+    "Legacy database layout fixtures are derived from saved real product data, not execution of a previous released binary.",
+    "History retention prunes historical snapshots; current full CRDT state, idempotency receipts and live published snapshot generations are retained.",
+    "Additional configuration files are exported privately and activated explicitly by the operator; runtime bindings are not automatically reattached."
+  ],
+  "sources": {
+    "crates/wa-server/src/operations.rs": "345f915f044137b9ebf6fdd940a90b179d398ff0b4c9c866092b7f45299f4aaf",
+    "crates/wa-server/src/operations_tests.rs": "c1bba62a7423b150d5bfa6e6df0e045e634e4ce3f94651f3cb2ee9a9fd27bcec",
+    "crates/wa-server/src/store.rs": "a336811f5e641e7e7fab6de27841b99de9e6d9764ae38fd705ab1e4ce1d94540",
+    "crates/wa-server/src/main.rs": "c02b609866479e13869f3152d7225d7735474108f4bcb9cd484006cfb65fb63f",
+    "crates/wa-server/src/identity.rs": "d466dc76a23f93f26f72552b4c3478df469c0eb39291b89d6fedd5f69174d00a",
+    "scripts/tests/operations-fixture.py": "ec0b59ee33ed0a1b53d691271021f1c21e808814e957a79c8f9862a1a364fea3"
+  },
+  "artifacts": {
+    "frozenBeforeExecution": true,
+    "binaries": {
+      "wa-server": "b8fed1888da3ade8145d0d5620576c0713964d3dd0a77ad1daee29187df04e9b",
+      "wa": "1acbe73fc319c91f423a59fcd819594f59abb0b51622c8b2f00703e185fbab47"
+    },
+    "webManifestSha256": "16b430ef7127b601e4d516564909eef393660b005605b729b87c883afde97606"
+  },
+  "finishedAt": "2026-10-21T03:11:31.093Z",
+  "testSha256": "a7a84dc476410869dd799b08ddfcd8f9fe8bf29abdb5ec79f118ac18f94696b2",
+  "testChangedDuringRun": false,
+  "sourcesChangedDuringRun": []
+}

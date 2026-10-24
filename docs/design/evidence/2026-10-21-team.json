@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-21",
+  "result": "passed-with-explicit-snapshot-boundaries",
+  "scope": "Team document dashboard, shared frame review order, presentation/follow/deep links, actual PDF, explicit runtime capture comparison, actual test/CI log ingestion",
+  "platform": "macOS arm64; Chromium Playwright; actual native Rust server; synthetic isolated users/projects; no external SaaS/model/CI account",
+  "baseline": {
+    "run": ".analysis/product-runs/2026-10-21T04-51-33-898Z-team-95fa4aa1",
+    "tests": 2,
+    "seconds": 22.8,
+    "result": "passed before final QA and trailing-presence regression discovery"
+  },
+  "finalPresentation": {
+    "run": ".analysis/product-runs/2026-10-21T05-03-33-535Z-team-f996bb6a",
+    "filter": "팀 문서함",
+    "tests": 1,
+    "seconds": 5.3,
+    "result": "passed",
+    "sourceAndBuildHashes": ".analysis/product-runs/2026-10-21T05-03-33-535Z-team-f996bb6a/team.json",
+    "summary": ".analysis/product-runs/2026-10-21T05-03-33-535Z-team-f996bb6a/browser/team-summary.json",
+    "files": [
+      ".analysis/product-runs/2026-10-21T05-03-33-535Z-team-f996bb6a/browser/team-selected-slides.pdf",
+      ".analysis/product-runs/2026-10-21T05-03-33-535Z-team-f996bb6a/browser/team-slide-pdfs.zip"
+    ]
+  },
+  "finalCiAndComparison": {
+    "run": ".analysis/product-runs/2026-10-21T04-59-24-768Z-team-11953569",
+    "test": "명시적 실제 실행 캡처 비교·실제 Node 테스트 로그 구간 ingest·소스/버전/댓글·두 사용자 반영",
+    "seconds": 4.5,
+    "result": "passed; the separate presentation test in this run failed and is not relabeled",
+    "summary": ".analysis/product-runs/2026-10-21T04-59-24-768Z-team-11953569/browser/team-evidence-summary.json",
+    "actualReports": [
+      ".analysis/product-runs/2026-10-21T04-59-24-768Z-team-11953569/browser/team-actual-test-report.json",
+      ".analysis/product-runs/2026-10-21T04-59-24-768Z-team-11953569/browser/team-actual-failure-report.json",
+      ".analysis/product-runs/2026-10-21T04-59-24-768Z-team-11953569/browser/team-actual-timeout-report.json"
+    ],
+    "unchangedSourcesVerified": [
+      "scripts/ci/record.mjs",
+      "apps/web/src/TeamPanel.tsx",
+      "apps/web/src/teamEvidence.ts",
+      "apps/web/src/team.css"
+    ]
+  },
+  "implemented": [
+    "ACL-checked derived dashboard index rebuilt from authoritative CRDT, bounded64 per batch; recent500 device IDs filtered/sorted/paged on server",
+    "Actual source geometry preview, grid/list/title sort/search, draft/design-system/archive categories; batch per-document CAS and guarded inverse; last-confirmed device/server recovery record",
+    "Reserved canvas-info namespace collision preserves source; no overwriting unknown plugin payload",
+    "Shared top-level frame order with individual undo; personal subset, fullscreen, keyboard, script-free frozen HTML",
+    "Ephemeral peer camera and presentation; explicit per-connection follow; resize fit; manual manipulation or leave/denied stops follow; no persistent camera mutations",
+    "Token-free frame/view links with actual ACL and local input boundary; underlying server role remains unchanged",
+    "Actual ordered2-page PDF plus slide-specific PDF ZIP; existing raster/PDF libraries reused",
+    "Current design vs explicit stored actual browser screenshot side-by-side/overlay with fixed source/time/provenance; no automatic runtime call or freshness claim",
+    "Explicit no-shell local test command, actual pass/failure/timeout, private0600 report, Git HEAD/dirty fingerprint, UTF8-safe bounded logs/SHA256; no auto publish",
+    "Hash-verified selected log range, scenario/source/canvas revision/selected object IDs, actual common command, two-app reflection and author-checked comment"
+  ],
+  "regression": {
+    "run": ".analysis/product-runs/2026-10-21T04-59-24-768Z-team-11953569",
+    "presentation": "failed; peer camera retained previous frame x=-900 while presenter current x50",
+    "cause": "DocumentSession.presence throttled final camera update without trailing flush",
+    "fix": "Parent added common trailing presence flush with timer cleanup/disposed guard; camera uses common presence, ResizeObserver and identical-camera feedback guard",
+    "assertion": "Same exact rendered camera transform assertion retained and passed in finalPresentation",
+    "failedRunPreserved": true
+  },
+  "verification": {
+    "serverDashboardUnitTests": 2,
+    "webUnitSnapshotTests": 24,
+    "webTsc": "Final task lint passed after owned and parent fixture/presence updates",
+    "rustClippy": "Final task lint passed: workspace all-targets -D warnings plus web tsc-b; exec32774",
+    "build": "Rust workspace + final production web28.78s passed",
+    "docsCheck": "passed",
+    "format": "owned team/agent files passed; global fmt reported other concurrent owner changes and is not claimed full pass"
+  },
+  "sourceReferences": {
+    "figcraft": {
+      "commit": "594dc8c6cf50a03b6d88abce877794f286f759b9",
+      "files": [
+        "crates/collab/src/message.rs",
+        "crates/collab-net/src/driver.rs"
+      ]
+    },
+    "desigma": {
+      "commit": "db4a3cdcac0a2445d2d5ee06c79ef5451c2405ab",
+      "files": [
+        "crates/desigma-app/src/present.rs"
+      ]
+    },
+    "openpencil": {
+      "commit": "d155cd08c09cdb79f4c0a2c733dc5f9376765abd",
+      "files": [
+        "crates/op-host-native/src/widget_host/viewport_fit.rs"
+      ]
+    },
+    "method": "Source comparison only; no source copied and reference apps not executed"
+  },
+  "limits": [
+    "Windows process-tree timeout not runtime verified",
+    "Uploaded/local CI result is client-reported evidence, not server-attested execution or automatic remote CI service integration",
+    "Git fingerprint algorithm is explicitly labeled and distinct from browser-host loaded-page marker verification; unavailable Git remains unknown",
+    "PDF uses existing static raster rendering; dynamic runtime interaction/prototype transitions and physical print fidelity are not claimed",
+    "Recovery dashboard reflects last device confirmation; current document reopening revalidates storage and ACL",
+    "No claim all TODO or all OS/provider combinations are complete"
+  ],
+  "screenshots": "docs/screenshots/product-team-2026-10-21/manifest.json"
+}

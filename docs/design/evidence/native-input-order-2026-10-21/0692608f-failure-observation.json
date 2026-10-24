@@ -1,0 +1,438 @@
+{
+  "at": "2026-10-21T14:41:49.275Z",
+  "memory": {
+    "processRssBytes": 3949121536,
+    "processCount": 43,
+    "threadCount": 359,
+    "cgroup": {
+      "memory.current": "1813630976\n",
+      "memory.peak": "1815322624\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "360\n",
+      "pids.max": "384\n",
+      "pids.peak": "367\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 124011,
+        "bavail": 124011,
+        "files": 2044506,
+        "ffree": 2044260,
+        "totalBytes": 1073741824,
+        "usedBytes": 565792768,
+        "availableBytes": 507949056,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255720,
+        "bavail": 255720,
+        "files": 2044506,
+        "ffree": 2043840,
+        "totalBytes": 1073741824,
+        "usedBytes": 26312704,
+        "availableBytes": 1047429120,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "wmProcesses": [
+    {
+      "pid": 13,
+      "command": [
+        "Xvfb",
+        ":97",
+        "-screen",
+        "0",
+        "1600x1100x24",
+        "-nolisten",
+        "tcp"
+      ],
+      "state": "Name:\tXvfb\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t13\nNgid:\t0\nPid:\t13\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t13\nNSpid:\t13\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  252792 kB\nVmSize:\t  252792 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   91088 kB\nVmRSS:\t   91088 kB\nRssAnon:\t   27108 kB\nRssFile:\t   48668 kB\nRssShmem:\t   15312 kB\nVmData:\t   19688 kB\nVmStk:\t     132 kB\nVmExe:\t    1980 kB\nVmLib:\t  193532 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000000418064ef\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1506383\nnonvoluntary_ctxt_switches:\t97555\n"
+    },
+    {
+      "pid": 23,
+      "command": [
+        "openbox"
+      ],
+      "state": "Name:\topenbox\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t23\nNgid:\t0\nPid:\t23\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t23\nNSpid:\t23\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  285644 kB\nVmSize:\t  252912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23052 kB\nVmRSS:\t   23052 kB\nRssAnon:\t    7304 kB\nRssFile:\t   15740 kB\nRssShmem:\t       8 kB\nVmData:\t   22684 kB\nVmStk:\t     132 kB\nVmExe:\t     372 kB\nVmLib:\t   61032 kB\nVmPTE:\t     172 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000141b15edf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4790\nnonvoluntary_ctxt_switches:\t951\n"
+    }
+  ],
+  "processes": [
+    {
+      "pid": 1,
+      "command": [
+        "/sbin/docker-init",
+        "--",
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ],
+      "state": "Name:\tdocker-init\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1\nNgid:\t0\nPid:\t1\nPPid:\t0\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t1\nNSpid:\t1\nNSpgid:\t1\nNSsid:\t1\nKthread:\t0\nVmPeak:\t     864 kB\nVmSize:\t     864 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t     464 kB\nVmRSS:\t     464 kB\nRssAnon:\t      44 kB\nRssFile:\t     420 kB\nRssShmem:\t       0 kB\nVmData:\t     172 kB\nVmStk:\t     132 kB\nVmExe:\t     528 kB\nVmLib:\t       8 kB\nVmPTE:\t      36 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000300000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2767\nnonvoluntary_ctxt_switches:\t27\n"
+    },
+    {
+      "pid": 10,
+      "command": [
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ],
+      "state": "Name:\tsh\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t10\nNgid:\t0\nPid:\t10\nPPid:\t6\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t10\nNSpid:\t10\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t    2324 kB\nVmSize:\t    2324 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    1452 kB\nVmRSS:\t    1452 kB\nRssAnon:\t     104 kB\nRssFile:\t    1348 kB\nRssShmem:\t       0 kB\nVmData:\t     220 kB\nVmStk:\t     132 kB\nVmExe:\t     120 kB\nVmLib:\t    1728 kB\nVmPTE:\t      40 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000014002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t30\nnonvoluntary_ctxt_switches:\t3\n"
+    },
+    {
+      "pid": 104,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/soak/soak-fixture.cjs"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t104\nNgid:\t0\nPid:\t104\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t104\nNSpid:\t104\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t1532485300 kB\nVmSize:\t1518112184 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  155316 kB\nVmRSS:\t  152124 kB\nRssAnon:\t   30780 kB\nRssFile:\t  119780 kB\nRssShmem:\t    1564 kB\nVmData:\t  557100 kB\nVmStk:\t     136 kB\nVmExe:\t  155920 kB\nVmLib:\t   45972 kB\nVmPTE:\t     916 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t32\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100014203\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5710\nnonvoluntary_ctxt_switches:\t2263\n"
+    },
+    {
+      "pid": 107,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t107\nNgid:\t0\nPid:\t107\nPPid:\t104\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t107\nNSpid:\t107\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t54825912 kB\nVmSize:\t54825912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54152 kB\nVmRSS:\t   54152 kB\nRssAnon:\t   10016 kB\nRssFile:\t   44136 kB\nRssShmem:\t       0 kB\nVmData:\t    6028 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     412 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t7\nnonvoluntary_ctxt_switches:\t21\n"
+    },
+    {
+      "pid": 108,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t108\nNgid:\t0\nPid:\t108\nPPid:\t104\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t108\t1\nNSpid:\t108\t1\nNSpgid:\t104\t0\nNSsid:\t104\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54656 kB\nVmRSS:\t   54656 kB\nRssAnon:\t   10152 kB\nRssFile:\t   44504 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     416 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t55\n"
+    },
+    {
+      "pid": 110,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t110\nNgid:\t0\nPid:\t110\nPPid:\t108\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t110\t3\nNSpid:\t110\t3\nNSpgid:\t104\t0\nNSsid:\t104\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   14336 kB\nVmRSS:\t   14336 kB\nRssAnon:\t   10152 kB\nRssFile:\t    4184 kB\nRssShmem:\t       0 kB\nVmData:\t    6172 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     300 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t2\n"
+    },
+    {
+      "pid": 13,
+      "command": [
+        "Xvfb",
+        ":97",
+        "-screen",
+        "0",
+        "1600x1100x24",
+        "-nolisten",
+        "tcp"
+      ],
+      "state": "Name:\tXvfb\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t13\nNgid:\t0\nPid:\t13\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t13\nNSpid:\t13\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  252792 kB\nVmSize:\t  252792 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   91088 kB\nVmRSS:\t   91088 kB\nRssAnon:\t   27108 kB\nRssFile:\t   48668 kB\nRssShmem:\t   15312 kB\nVmData:\t   19688 kB\nVmStk:\t     132 kB\nVmExe:\t    1980 kB\nVmLib:\t  193532 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000000418064ef\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1506383\nnonvoluntary_ctxt_switches:\t97555\n"
+    },
+    {
+      "pid": 137,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=b140f56d-1eb5-41a8-8262-6ec57661bb3c,no_channel --user-data-dir=/tmp/native-window-soak-fixture --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,15092346094568807283,397657914393511044,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRe"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t137\nNgid:\t0\nPid:\t137\nPPid:\t107\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t137\nNSpid:\t137\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t55200276 kB\nVmSize:\t55198548 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  125788 kB\nVmRSS:\t  124792 kB\nRssAnon:\t   26292 kB\nRssFile:\t   93520 kB\nRssShmem:\t    4980 kB\nVmData:\t  180912 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t  227608 kB\nVmPTE:\t     852 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t21\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1746\nnonvoluntary_ctxt_switches:\t216\n"
+    },
+    {
+      "pid": 138,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=b140f56d-1eb5-41a8-8262-6ec57661bb3c,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,15092346094568807283,397657914393511044,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11786153477084928054,2258980490166260751,4 --trace-process-track-uuid=3190708989122997041"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t138\nNgid:\t0\nPid:\t138\nPPid:\t104\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t138\nNSpid:\t138\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t54900672 kB\nVmSize:\t54900672 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   75096 kB\nVmRSS:\t   75096 kB\nRssAnon:\t   11260 kB\nRssFile:\t   63624 kB\nRssShmem:\t     212 kB\nVmData:\t   81704 kB\nVmStk:\t     132 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     512 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t10\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001002\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t740\nnonvoluntary_ctxt_switches:\t90\n"
+    },
+    {
+      "pid": 148,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=b140f56d-1eb5-41a8-8262-6ec57661bb3c,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --app-path=/app/soak --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77600380985 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,15092346094568807283,397657914393511044,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREn"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t148\nNgid:\t0\nPid:\t148\nPPid:\t110\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t148\t4\t1\nNSpid:\t148\t4\t1\nNSpgid:\t104\t0\t0\nNSsid:\t104\t0\t0\nKthread:\t0\nVmPeak:\t1518679796 kB\nVmSize:\t1517954104 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  133656 kB\nVmRSS:\t  133656 kB\nRssAnon:\t   37424 kB\nRssFile:\t   93276 kB\nRssShmem:\t    2956 kB\nVmData:\t  382364 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   45448 kB\nVmPTE:\t     800 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t11\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014a25\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t56474\nnonvoluntary_ctxt_switches:\t3655\n"
+    },
+    {
+      "pid": 187,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron /app/native-host/main.cjs"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t187\nNgid:\t0\nPid:\t187\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t187\nNSpid:\t187\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t1532485640 kB\nVmSize:\t1518658376 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  171260 kB\nVmRSS:\t  168836 kB\nRssAnon:\t   41424 kB\nRssFile:\t  122708 kB\nRssShmem:\t    4704 kB\nVmData:\t  593752 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   45452 kB\nVmPTE:\t    1484 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t36\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100004203\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t195499\nnonvoluntary_ctxt_switches:\t38748\n"
+    },
+    {
+      "pid": 190,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t190\nNgid:\t0\nPid:\t190\nPPid:\t187\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t190\nNSpid:\t190\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t54825912 kB\nVmSize:\t54825912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54144 kB\nVmRSS:\t   54144 kB\nRssAnon:\t   10020 kB\nRssFile:\t   44124 kB\nRssShmem:\t       0 kB\nVmData:\t    6076 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t9\n"
+    },
+    {
+      "pid": 191,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t191\nNgid:\t0\nPid:\t191\nPPid:\t187\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t191\t1\nNSpid:\t191\t1\nNSpgid:\t187\t0\nNSsid:\t187\t0\nKthread:\t0\nVmPeak:\t54826044 kB\nVmSize:\t54826044 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54676 kB\nVmRSS:\t   54676 kB\nRssAnon:\t   10156 kB\nRssFile:\t   44520 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     272 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     416 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t4\n"
+    },
+    {
+      "pid": 193,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t193\nNgid:\t0\nPid:\t193\nPPid:\t191\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t193\t3\nNSpid:\t193\t3\nNSpgid:\t187\t0\nNSsid:\t187\t0\nKthread:\t0\nVmPeak:\t54826044 kB\nVmSize:\t54826044 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   14088 kB\nVmRSS:\t   14088 kB\nRssAnon:\t   10152 kB\nRssFile:\t    3936 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     272 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     288 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t3\n"
+    },
+    {
+      "pid": 215,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=2b5a6159-b19a-439a-a787-0a27a8629c94,no_channel --user-data-dir=/tmp/wa-native-soak/host-2ecced5a-95c2-4339-826d-f1209d5a6b1b --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,1687780471038350090,13039602884814792215,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6310209072523369816,8865297929597003023,4 --trace-process-track-uuid=3190708988185955192"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t215\nNgid:\t0\nPid:\t215\nPPid:\t190\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t215\nNSpid:\t215\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t55193280 kB\nVmSize:\t55193280 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  117704 kB\nVmRSS:\t  117704 kB\nRssAnon:\t   26192 kB\nRssFile:\t   90836 kB\nRssShmem:\t     676 kB\nVmData:\t  180536 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t  227608 kB\nVmPTE:\t     828 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t21\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1334\nnonvoluntary_ctxt_switches:\t143\n"
+    },
+    {
+      "pid": 219,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=2b5a6159-b19a-439a-a787-0a27a8629c94,no_channel --user-data-dir=/tmp/wa-native-soak/host-2ecced5a-95c2-4339-826d-f1209d5a6b1b --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1687780471038350090,13039602884814792215,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6310209072523369816,8865297929597003023,4 --trace-process-track-uuid=3190708989122997041"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t219\nNgid:\t0\nPid:\t219\nPPid:\t187\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t219\nNSpid:\t219\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t54900672 kB\nVmSize:\t54900672 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   75432 kB\nVmRSS:\t   75432 kB\nRssAnon:\t   11336 kB\nRssFile:\t   63884 kB\nRssShmem:\t     212 kB\nVmData:\t   81736 kB\nVmStk:\t     132 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     520 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t10\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001002\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t733\nnonvoluntary_ctxt_switches:\t47\n"
+    },
+    {
+      "pid": 23,
+      "command": [
+        "openbox"
+      ],
+      "state": "Name:\topenbox\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t23\nNgid:\t0\nPid:\t23\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t23\nNSpid:\t23\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  285644 kB\nVmSize:\t  252912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23052 kB\nVmRSS:\t   23052 kB\nRssAnon:\t    7304 kB\nRssFile:\t   15740 kB\nRssShmem:\t       8 kB\nVmData:\t   22684 kB\nVmStk:\t     132 kB\nVmExe:\t     372 kB\nVmLib:\t   61032 kB\nVmPTE:\t     172 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000141b15edf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4790\nnonvoluntary_ctxt_switches:\t951\n"
+    },
+    {
+      "pid": 272,
+      "command": [
+        "/app/bin/wa-server",
+        "--bind",
+        "127.0.0.1:35127",
+        "--data-dir",
+        "/tmp/wa-native-soak/data",
+        "--web-dir",
+        "/app/product-desktop/resources/web",
+        "--workspace-root",
+        "/tmp/wa-native-soak/workspace"
+      ],
+      "state": "Name:\twa-server\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t272\nNgid:\t0\nPid:\t272\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t272\nNSpid:\t272\nNSpgid:\t272\nNSsid:\t272\nKthread:\t0\nVmPeak:\t  905036 kB\nVmSize:\t  839552 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   39788 kB\nVmRSS:\t   39788 kB\nRssAnon:\t   26696 kB\nRssFile:\t   13060 kB\nRssShmem:\t      32 kB\nVmData:\t   52392 kB\nVmStk:\t     132 kB\nVmExe:\t   18800 kB\nVmLib:\t    2320 kB\nVmPTE:\t     232 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t8\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000442\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t297\nnonvoluntary_ctxt_switches:\t120\n"
+    },
+    {
+      "pid": 287,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/product-desktop"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t287\nNgid:\t0\nPid:\t287\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t287\nNSpid:\t287\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t1532485640 kB\nVmSize:\t1518167832 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  177640 kB\nVmRSS:\t  166920 kB\nRssAnon:\t   34720 kB\nRssFile:\t  128644 kB\nRssShmem:\t    3556 kB\nVmData:\t  601820 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   45972 kB\nVmPTE:\t    1016 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t36\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100014203\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t68264\nnonvoluntary_ctxt_switches:\t12797\n"
+    },
+    {
+      "pid": 290,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t290\nNgid:\t0\nPid:\t290\nPPid:\t287\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t290\nNSpid:\t290\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t54825912 kB\nVmSize:\t54825912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54112 kB\nVmRSS:\t   54112 kB\nRssAnon:\t   10020 kB\nRssFile:\t   44092 kB\nRssShmem:\t       0 kB\nVmData:\t    6076 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t1\n"
+    },
+    {
+      "pid": 291,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t291\nNgid:\t0\nPid:\t291\nPPid:\t287\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t291\t1\nNSpid:\t291\t1\nNSpgid:\t287\t0\nNSsid:\t287\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54652 kB\nVmRSS:\t   54652 kB\nRssAnon:\t   10152 kB\nRssFile:\t   44500 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     424 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t4\n"
+    },
+    {
+      "pid": 293,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t293\nNgid:\t0\nPid:\t293\nPPid:\t291\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t293\t3\nNSpid:\t293\t3\nNSpgid:\t287\t0\nNSsid:\t287\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   14344 kB\nVmRSS:\t   14344 kB\nRssAnon:\t   10152 kB\nRssFile:\t    4192 kB\nRssShmem:\t       0 kB\nVmData:\t    6172 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     296 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t7\n"
+    },
+    {
+      "pid": 30,
+      "command": [
+        "/usr/libexec/dconf-service"
+      ],
+      "state": "Name:\tdconf-service\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t30\nNgid:\t0\nPid:\t30\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t30\nNSpid:\t30\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  222340 kB\nVmSize:\t  156832 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    5192 kB\nVmRSS:\t    5192 kB\nRssAnon:\t     560 kB\nRssFile:\t    4632 kB\nRssShmem:\t       0 kB\nVmData:\t   17088 kB\nVmStk:\t     132 kB\nVmExe:\t      80 kB\nVmLib:\t    7488 kB\nVmPTE:\t      72 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100004003\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t7\nnonvoluntary_ctxt_switches:\t19\n"
+    },
+    {
+      "pid": 316,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=a9d30130-3654-4599-9ae8-df762556cf3d,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,7440520145526990805,16821583336792199248,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t316\nNgid:\t0\nPid:\t316\nPPid:\t290\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t316\nNSpid:\t316\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t55239420 kB\nVmSize:\t55226444 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  157568 kB\nVmRSS:\t  146924 kB\nRssAnon:\t   26568 kB\nRssFile:\t   95500 kB\nRssShmem:\t   24856 kB\nVmData:\t  181248 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t  227608 kB\nVmPTE:\t     936 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t21\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2160\nnonvoluntary_ctxt_switches:\t225\n"
+    },
+    {
+      "pid": 320,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=a9d30130-3654-4599-9ae8-df762556cf3d,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7440520145526990805,16821583336792199248,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,5538864005948384291,11999509607980661948,4 --trace-process-track-uuid=3190708989122997041"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t320\nNgid:\t0\nPid:\t320\nPPid:\t287\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t320\nNSpid:\t320\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t54911320 kB\nVmSize:\t54901080 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   81804 kB\nVmRSS:\t   81612 kB\nRssAnon:\t   13264 kB\nRssFile:\t   67868 kB\nRssShmem:\t     480 kB\nVmData:\t   84888 kB\nVmStk:\t     132 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     536 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t10\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001002\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t748\nnonvoluntary_ctxt_switches:\t51\n"
+    },
+    {
+      "pid": 343,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=a9d30130-3654-4599-9ae8-df762556cf3d,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --app-path=/app/product-desktop --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77601849031 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7440520145526990805,16821583336792199248,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCre"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t343\nNgid:\t0\nPid:\t343\nPPid:\t293\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t343\t4\t1\nNSpid:\t343\t4\t1\nNSpgid:\t287\t0\t0\nNSsid:\t287\t0\t0\nKthread:\t0\nVmPeak:\t1519995976 kB\nVmSize:\t1519982496 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  320144 kB\nVmRSS:\t  256940 kB\nRssAnon:\t  128848 kB\nRssFile:\t  111388 kB\nRssShmem:\t   16704 kB\nVmData:\t  594872 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   45448 kB\nVmPTE:\t    1648 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t12\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014a25\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t76897\nnonvoluntary_ctxt_switches:\t24284\n"
+    },
+    {
+      "pid": 39,
+      "command": [
+        "ibus-daemon",
+        "--daemonize",
+        "--replace",
+        "--xim",
+        "--panel",
+        "disable"
+      ],
+      "state": "Name:\tibus-daemon\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t39\nNgid:\t0\nPid:\t39\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t39\nNSpid:\t39\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  375872 kB\nVmSize:\t  310336 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   10772 kB\nVmRSS:\t   10772 kB\nRssAnon:\t    5880 kB\nRssFile:\t    4892 kB\nRssShmem:\t       0 kB\nVmData:\t   38800 kB\nVmStk:\t     132 kB\nVmExe:\t     184 kB\nVmLib:\t    7976 kB\nVmPTE:\t      96 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4253\nnonvoluntary_ctxt_switches:\t867\n"
+    },
+    {
+      "pid": 396,
+      "command": [
+        "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=2b5a6159-b19a-439a-a787-0a27a8629c94,no_channel --user-data-dir=/tmp/wa-native-soak/host-2ecced5a-95c2-4339-826d-f1209d5a6b1b --enable-sandbox --app-path=/app/native-host --enable-sandbox --ozone-platform=x11 --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77603948846 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1687780471038350090,13039602884814792215,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6310209072523369816,8865297929597003023,4 --trace-process-track-uuid=3190708990060038890"
+      ],
+      "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t396\nNgid:\t0\nPid:\t396\nPPid:\t193\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t396\t4\t1\nNSpid:\t396\t4\t1\nNSpgid:\t187\t0\t0\nNSsid:\t187\t0\t0\nKthread:\t0\nVmPeak:\t1518681976 kB\nVmSize:\t1518478196 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  646744 kB\nVmRSS:\t  640428 kB\nRssAnon:\t   34852 kB\nRssFile:\t   89220 kB\nRssShmem:\t  516356 kB\nVmData:\t  404668 kB\nVmStk:\t     272 kB\nVmExe:\t  155920 kB\nVmLib:\t   45448 kB\nVmPTE:\t    1852 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t13\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014a25\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t32516\nnonvoluntary_ctxt_switches:\t7632\n"
+    },
+    {
+      "pid": 457,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --user-data-dir=/tmp/playwright_chromiumdev_profile-i2PNCF --remote-debugging-pipe --no-startup-window"
+      ],
+      "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t457\nNgid:\t0\nPid:\t457\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t457\nNSpid:\t457\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54961400 kB\nVmSize:\t54953272 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  117080 kB\nVmRSS:\t  114024 kB\nRssAnon:\t   28048 kB\nRssFile:\t   85416 kB\nRssShmem:\t     560 kB\nVmData:\t  229336 kB\nVmStk:\t     140 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     740 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t23\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000001000044eb\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t65537\nnonvoluntary_ctxt_switches:\t12423\n"
+    },
+    {
+      "pid": 46,
+      "command": [
+        "/usr/libexec/ibus-memconf"
+      ],
+      "state": "Name:\tibus-memconf\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t46\nNgid:\t0\nPid:\t46\nPPid:\t39\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t46\nNSpid:\t46\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  223268 kB\nVmSize:\t  157732 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    5908 kB\nVmRSS:\t    5908 kB\nRssAnon:\t     600 kB\nRssFile:\t    5308 kB\nRssShmem:\t       0 kB\nVmData:\t   17088 kB\nVmStk:\t     132 kB\nVmExe:\t      12 kB\nVmLib:\t    7976 kB\nVmPTE:\t      76 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t8\n"
+    },
+    {
+      "pid": 460,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --no-zygote-sandbox --headless"
+      ],
+      "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t460\nNgid:\t0\nPid:\t460\nPPid:\t457\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t460\nNSpid:\t460\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54766648 kB\nVmSize:\t54766648 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   40844 kB\nVmRSS:\t   40844 kB\nRssAnon:\t    7768 kB\nRssFile:\t   33076 kB\nRssShmem:\t       0 kB\nVmData:\t    5192 kB\nVmStk:\t     140 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     344 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000000000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t21\n"
+    },
+    {
+      "pid": 461,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ],
+      "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t461\nNgid:\t0\nPid:\t461\nPPid:\t457\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t461\t1\nNSpid:\t461\t1\nNSpgid:\t457\t0\nNSsid:\t457\t0\nKthread:\t0\nVmPeak:\t54766780 kB\nVmSize:\t54766780 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   41040 kB\nVmRSS:\t   41040 kB\nRssAnon:\t    7900 kB\nRssFile:\t   33140 kB\nRssShmem:\t       0 kB\nVmData:\t    5192 kB\nVmStk:\t     272 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     356 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000000000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t10\n"
+    },
+    {
+      "pid": 463,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ],
+      "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t463\nNgid:\t0\nPid:\t463\nPPid:\t461\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t463\t3\nNSpid:\t463\t3\nNSpgid:\t457\t0\nNSsid:\t457\t0\nKthread:\t0\nVmPeak:\t54766780 kB\nVmSize:\t54766780 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   11260 kB\nVmRSS:\t   11260 kB\nRssAnon:\t    7896 kB\nRssFile:\t    3364 kB\nRssShmem:\t       0 kB\nVmData:\t    5192 kB\nVmStk:\t     272 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     216 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000000000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t2\n"
+    },
+    {
+      "pid": 48,
+      "command": [
+        "/usr/libexec/ibus-extension-gtk3"
+      ],
+      "state": "Name:\tibus-extension-\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t48\nNgid:\t0\nPid:\t48\nPPid:\t39\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t48\nNSpid:\t48\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  468584 kB\nVmSize:\t  468584 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   80532 kB\nVmRSS:\t   80532 kB\nRssAnon:\t   21220 kB\nRssFile:\t   59304 kB\nRssShmem:\t       8 kB\nVmData:\t   37908 kB\nVmStk:\t     132 kB\nVmExe:\t     152 kB\nVmLib:\t  214816 kB\nVmPTE:\t     420 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t4\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1935\nnonvoluntary_ctxt_switches:\t790\n"
+    },
+    {
+      "pid": 484,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless --ozone-platform=headless --use-angle=swiftshader-webgl --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAASAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,2630727090262440591,2137653293000879888,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,Destr"
+      ],
+      "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t484\nNgid:\t0\nPid:\t484\nPPid:\t460\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t484\nNSpid:\t484\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54945800 kB\nVmSize:\t54930528 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   95656 kB\nVmRSS:\t   84560 kB\nRssAnon:\t   17556 kB\nRssFile:\t   54752 kB\nRssShmem:\t   12252 kB\nVmData:\t  154816 kB\nVmStk:\t     144 kB\nVmExe:\t  157504 kB\nVmLib:\t   28260 kB\nVmPTE:\t     544 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t17\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000001000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t966\nnonvoluntary_ctxt_switches:\t90\n"
+    },
+    {
+      "pid": 486,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --disable-dev-shm-usage --use-angle=swiftshader-webgl --use-gl=angle --mute-audio --headless=old --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,2630727090262440591,2137653293000879888,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7,i,10570680436299677115,14128237290603066419,4 --trace-process-track-uuid=3190708989122997041"
+      ],
+      "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t486\nNgid:\t0\nPid:\t486\nPPid:\t457\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t486\nNSpid:\t486\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54870320 kB\nVmSize:\t54858288 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   81884 kB\nVmRSS:\t   80924 kB\nRssAnon:\t   20092 kB\nRssFile:\t   60400 kB\nRssShmem:\t     432 kB\nVmData:\t  110984 kB\nVmStk:\t     132 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     532 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t12\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000001000004e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t722\nnonvoluntary_ctxt_switches:\t56\n"
+    },
+    {
+      "pid": 51,
+      "command": [
+        "/usr/libexec/ibus-x11",
+        "--kill-daemon"
+      ],
+      "state": "Name:\tibus-x11\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t51\nNgid:\t0\nPid:\t51\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t51\nNSpid:\t51\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  452544 kB\nVmSize:\t  387008 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   70864 kB\nVmRSS:\t   70864 kB\nRssAnon:\t   13348 kB\nRssFile:\t   57516 kB\nRssShmem:\t       0 kB\nVmData:\t   21832 kB\nVmStk:\t     132 kB\nVmExe:\t      84 kB\nVmLib:\t  214752 kB\nVmPTE:\t     392 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100004002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t190\nnonvoluntary_ctxt_switches:\t181\n"
+    },
+    {
+      "pid": 515,
+      "command": [
+        "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=renderer --headless=old --disable-dev-shm-usage --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --ozone-platform=headless --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77620190934 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,2630727090262440591,2137653293000879888,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElev"
+      ],
+      "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t515\nNgid:\t0\nPid:\t515\nPPid:\t463\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t515\t4\t1\nNSpid:\t515\t4\t1\nNSpgid:\t457\t0\t0\nNSsid:\t457\t0\t0\nKthread:\t0\nVmPeak:\t1519946120 kB\nVmSize:\t1519928736 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  292808 kB\nVmRSS:\t  291744 kB\nRssAnon:\t  170408 kB\nRssFile:\t  107664 kB\nRssShmem:\t   13672 kB\nVmData:\t  627216 kB\nVmStk:\t     272 kB\nVmExe:\t  157504 kB\nVmLib:\t   18644 kB\nVmPTE:\t    1612 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t14\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014eed\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t61409\nnonvoluntary_ctxt_switches:\t19551\n"
+    },
+    {
+      "pid": 57,
+      "command": [
+        "/usr/libexec/ibus-portal"
+      ],
+      "state": "Name:\tibus-portal\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t57\nNgid:\t0\nPid:\t57\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t57\nNSpid:\t57\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  231592 kB\nVmSize:\t  231592 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    6132 kB\nVmRSS:\t    6132 kB\nRssAnon:\t     656 kB\nRssFile:\t    5476 kB\nRssShmem:\t       0 kB\nVmData:\t   25412 kB\nVmStk:\t     132 kB\nVmExe:\t      76 kB\nVmLib:\t    7976 kB\nVmPTE:\t      76 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t43\nnonvoluntary_ctxt_switches:\t14\n"
+    },
+    {
+      "pid": 6,
+      "command": [
+        "dbus-run-session",
+        "--",
+        "sh",
+        "/app/scripts/verification-ime/session.sh",
+        "node",
+        "/app/soak/soak.mjs"
+      ],
+      "state": "Name:\tdbus-run-sessio\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t6\nNgid:\t0\nPid:\t6\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t6\nNSpid:\t6\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t    6240 kB\nVmSize:\t    6240 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    2008 kB\nVmRSS:\t    2008 kB\nRssAnon:\t     240 kB\nRssFile:\t    1768 kB\nRssShmem:\t       0 kB\nVmData:\t     280 kB\nVmStk:\t     132 kB\nVmExe:\t      12 kB\nVmLib:\t    4880 kB\nVmPTE:\t      48 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5\nnonvoluntary_ctxt_switches:\t5\n"
+    },
+    {
+      "pid": 64,
+      "command": [
+        "/usr/libexec/ibus-engine-hangul",
+        "--ibus"
+      ],
+      "state": "Name:\tibus-engine-han\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t64\nNgid:\t0\nPid:\t64\nPPid:\t39\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t64\nNSpid:\t64\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  232884 kB\nVmSize:\t  232880 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    7208 kB\nVmRSS:\t    7208 kB\nRssAnon:\t    1480 kB\nRssFile:\t    5720 kB\nRssShmem:\t       8 kB\nVmData:\t   26200 kB\nVmStk:\t     132 kB\nVmExe:\t      32 kB\nVmLib:\t    8260 kB\nVmPTE:\t      80 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t4\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1309\nnonvoluntary_ctxt_switches:\t602\n"
+    },
+    {
+      "pid": 81,
+      "command": [
+        "node",
+        "/app/soak/soak.mjs"
+      ],
+      "state": "Name:\tnode\nUmask:\t0022\nState:\tR (running)\nTgid:\t81\nNgid:\t0\nPid:\t81\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t81\nNSpid:\t81\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t11776148 kB\nVmSize:\t11775896 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  336184 kB\nVmRSS:\t  336184 kB\nRssAnon:\t  289276 kB\nRssFile:\t   46908 kB\nRssShmem:\t       0 kB\nVmData:\t  374316 kB\nVmStk:\t     132 kB\nVmExe:\t   98740 kB\nVmLib:\t    4356 kB\nVmPTE:\t    7992 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t11\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100014603\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t252059\nnonvoluntary_ctxt_switches:\t47116\n"
+    },
+    {
+      "pid": 9,
+      "command": [
+        "dbus-daemon",
+        "--nofork",
+        "--print-address",
+        "4",
+        "--session"
+      ],
+      "state": "Name:\tdbus-daemon\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t9\nNgid:\t0\nPid:\t9\nPPid:\t6\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t9\nNSpid:\t9\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t    8384 kB\nVmSize:\t    8352 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    3736 kB\nVmRSS:\t    3736 kB\nRssAnon:\t     524 kB\nRssFile:\t    3212 kB\nRssShmem:\t       0 kB\nVmData:\t     508 kB\nVmStk:\t     132 kB\nVmExe:\t     228 kB\nVmLib:\t    5964 kB\nVmPTE:\t      52 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000004001\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t179\nnonvoluntary_ctxt_switches:\t64\n"
+    }
+  ],
+  "openboxLogSaved": true,
+  "xvfbLogSaved": true,
+  "meminfo": "MemTotal:       16356048 kB\nMemFree:         1008808 kB\nMemAvailable:   10714444 kB\nBuffers:          809052 kB\nCached:          8874108 kB\nSwapCached:         5568 kB\nActive:          3979856 kB\nInactive:        9557176 kB\nActive(anon):    3208392 kB\nInactive(anon):  1808432 kB\nActive(file):     771464 kB\nInactive(file):  7748744 kB\nUnevictable:         216 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         380000 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               368 kB\nWriteback:             0 kB\nAnonPages:       3509492 kB\nMapped:          2532956 kB\nShmem:           1163064 kB\nKReclaimable:    1441312 kB\nSlab:            1627084 kB\nSReclaimable:    1441312 kB\nSUnreclaim:       185772 kB\nKernelStack:       21984 kB\nPageTables:        55952 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8702308 kB\nCommitted_AS:   13842992 kB\nVmallocTotal:   135288315904 kB\nVmallocUsed:        7440 kB\nVmallocChunk:          0 kB\nPercpu:             5640 kB\nAnonHugePages:   1681408 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\n",
+  "rendererEvents": [
+    {
+      "event": "app-observers-installed",
+      "at": "2026-10-21T13:56:01.447Z",
+      "name": "source",
+      "pid": 104
+    },
+    {
+      "event": "app-observers-installed",
+      "at": "2026-10-21T13:56:03.061Z",
+      "name": "owner",
+      "pid": 287
+    }
+  ],
+  "activeWindowRead": {
+    "value": "29360131"
+  }
+}

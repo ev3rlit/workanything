@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "files": [
+    {
+      "path": "remote-linux-preview.png",
+      "source": ".analysis/product-runs/2026-10-21T04-46-42-103Z-browser-remote-9da33352/remote-preview.png",
+      "bytes": 5647,
+      "sha256": "11b719aa1200fb6becc2d69d061d334c9f1208765bd563218e88382124fa2cdf",
+      "width": 1280,
+      "height": 800,
+      "scope": "Actual CLI-controlled Linux browser PNG delivered through Rust; not canvas UI or a physical OS window"
+    },
+    {
+      "path": "shared-browser-member.png",
+      "source": ".analysis/product-runs/2026-10-21T05-10-07-575Z-browser-ui-dfb2d4f0/shared-browser-member.png",
+      "bytes": 160491,
+      "sha256": "12df84dec7cc00da1884460611dcf63b30161924dddc639031664af85dd2198a",
+      "width": 1600,
+      "height": 1100,
+      "scope": "Second actual account controls the same shared page"
+    },
+    {
+      "path": "native-browser-zoom125-clip.png",
+      "source": ".analysis/product-runs/2026-10-21T05-10-07-575Z-browser-ui-dfb2d4f0/native-browser-zoom125-clip.png",
+      "bytes": 268991,
+      "sha256": "e0c5757af45cba25dd384fce08ce6e8f921c7053e12cc50afaec014ed2e7539f",
+      "width": 2304,
+      "height": 1548,
+      "scope": "Actual packaged macOS shell125% with clipping, occlusion and hit test"
+    },
+    {
+      "path": "source-v2-loaded-after-rebuild.png",
+      "source": ".analysis/product-runs/2026-10-21T05-10-07-575Z-browser-ui-dfb2d4f0/source-v2-loaded-after-rebuild.png",
+      "bytes": 191819,
+      "sha256": "ba3daf0e990e754696f87cfb09bdd6ad256111af20cabb2e42bae3cc20adeba1",
+      "width": 1600,
+      "height": 1100,
+      "scope": "Actual updated Git HTML loaded; GUI fresh plus shown frame revision asserted"
+    },
+    {
+      "path": "browser-static-html.png",
+      "source": ".analysis/product-runs/2026-10-21T05-10-07-575Z-browser-ui-dfb2d4f0/browser-static-html.png",
+      "bytes": 38496,
+      "sha256": "8155ee89d242d78b95428e7c6a82dd7af8682999e92ba54420a33def8676548e",
+      "width": 1280,
+      "height": 720,
+      "scope": "Standalone HTML containing exact stored PNG, no external requests"
+    },
+    {
+      "path": "browser-fixed-snapshot.png",
+      "source": ".analysis/product-runs/2026-10-21T05-10-07-575Z-browser-ui-dfb2d4f0/browser-fixed-snapshot.png",
+      "bytes": 155559,
+      "sha256": "f4d0d2235e351f5c2ce113cf8f175dce53eb43159980ba194720a8c1a27c5424",
+      "width": 1600,
+      "height": 1100,
+      "scope": "BrowserHost stopped; stored snapshot shown with current source unknown"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "status": "target-missed",
+  "rawPath": ".analysis/task-runs/rust-native-performance-20261022T002059Z-80314814/performance.json",
+  "rawSha256": "6e30d52c7f78c5ce6d36f71af77fbcc34d62c2d95dc58d99b42351563dddd7f9",
+  "inputProof": {
+    "path": ".analysis/task-runs/rust-desktop-linux-20261021T235841Z-8e003966fb/report.json",
+    "sha256": "24668132cbf6071dceef2efbef8c3f0bcf9d76a4a6d915b72eac3c2e31dbff99",
+    "sourceSnapshotSha256": "baa8b15eee29c1078379b70f2d1c2a06d9cc36276cf1c0d6ce2a716472e9f6ee",
+    "binaries": {
+      "wa-desktop": "1a4d5d14d2d49dff8fa45318dc795dc0458d1feba1c120cba7102b6d69268bf2",
+      "wa-server": "f913962a97724424822cf0d0d4b4e6931e0f745c8f44b2dfafd4737232801006",
+      "wa": "4d21cd609cdf3e602a43e8ef01bb221046ecf89c658419de713b5c4435213f49",
+      "wa-script-worker": "ca5c0f1258088ff92728b6e0a1601ba6a1a9c5c1076da731299bf5ccb8138930",
+      "wa-material-worker": "6544a39f1ea181f39044d17cf4d8cddbb409490b4c93cdac43979f9dc1f705db"
+    },
+    "readOnlyRuntimeHelperSha256": "033f47a009a937588ecc6e6ba0f52fd55226ee44ca4670372a06c704914f08d8",
+    "scope": "Only immutable binary/source inputs reused; this is a new performance execution."
+  },
+  "fullMatrix": true,
+  "cases": [
+    {
+      "name": "objects-100-delay-0",
+      "sampleCount": 24,
+      "pixelTimeouts": 0,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 169.196375,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "traffic": [
+        {
+          "actor": "alice",
+          "toAuthorityBytes": 51488,
+          "toClientBytes": 98961,
+          "connections": 0
+        },
+        {
+          "actor": "bob",
+          "toAuthorityBytes": 9156,
+          "toClientBytes": 88569,
+          "connections": 0
+        }
+      ],
+      "targetPassed": false,
+      "p50PixelMs": 695.546833,
+      "p50PixelLowerBoundMs": null,
+      "p95PixelMs": 1060.879542,
+      "p95PixelLowerBoundMs": null
+    },
+    {
+      "name": "objects-100-delay-50",
+      "sampleCount": 24,
+      "pixelTimeouts": 0,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 502.603334,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "traffic": [
+        {
+          "actor": "alice",
+          "toAuthorityBytes": 51539,
+          "toClientBytes": 99004,
+          "connections": 0
+        },
+        {
+          "actor": "bob",
+          "toAuthorityBytes": 9183,
+          "toClientBytes": 88612,
+          "connections": 0
+        }
+      ],
+      "targetPassed": false,
+      "p50PixelMs": 1074.931043,
+      "p50PixelLowerBoundMs": null,
+      "p95PixelMs": 1603.120792,
+      "p95PixelLowerBoundMs": null
+    },
+    {
+      "name": "objects-1000-delay-0",
+      "sampleCount": 24,
+      "pixelTimeouts": 0,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 909.691334,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "traffic": [
+        {
+          "actor": "alice",
+          "toAuthorityBytes": 47761,
+          "toClientBytes": 94256,
+          "connections": 0
+        },
+        {
+          "actor": "bob",
+          "toAuthorityBytes": 9237,
+          "toClientBytes": 83864,
+          "connections": 0
+        }
+      ],
+      "targetPassed": false,
+      "p50PixelMs": 2135.266501,
+      "p50PixelLowerBoundMs": null,
+      "p95PixelMs": 3885.539668,
+      "p95PixelLowerBoundMs": null
+    },
+    {
+      "name": "objects-1000-delay-50",
+      "sampleCount": 24,
+      "pixelTimeouts": 2,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 1707.083084,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "traffic": [
+        {
+          "actor": "alice",
+          "toAuthorityBytes": 49009,
+          "toClientBytes": 95822,
+          "connections": 0
+        },
+        {
+          "actor": "bob",
+          "toAuthorityBytes": 9237,
+          "toClientBytes": 85430,
+          "connections": 0
+        }
+      ],
+      "targetPassed": false,
+      "p50PixelMs": 2405.940876,
+      "p50PixelLowerBoundMs": null,
+      "p95PixelMs": null,
+      "p95PixelLowerBoundMs": 5000
+    }
+  ],
+  "scope": "Derived metrics only. Raw observations are preserved. A timed-out pixel sample is right-censored, never an exact last-capture latency.",
+  "summarizerSourceSha256": "c9667a18aff5ade09921a8a84ad7bc23c0c1a55b9c882c3215aacc2f3c97b227",
+  "measuredSamples": 96,
+  "pixelTimeouts": 2
+}

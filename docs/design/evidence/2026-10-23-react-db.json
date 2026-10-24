@@ -1,0 +1,122 @@
+{
+  "date": "2026-10-23",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "새 Electron 프로필 무로그인 개인 진입",
+      "status": "passed",
+      "result": {
+        "canvasCount": 1,
+        "stableWorker": "personal-c9e9fe4e-c6de-4d56-abc2-80cac4c68337",
+        "accountCreated": false
+      }
+    },
+    {
+      "name": "실제 UI 한글 본문·첨부 저장과 Rust CLI 조회",
+      "status": "passed",
+      "result": {
+        "objects": 2,
+        "attachmentBytesPersisted": true
+      }
+    },
+    {
+      "name": "CLI 공통 명령이 열린 Electron에 반영·개인 undo 유지",
+      "status": "passed",
+      "result": {
+        "directDatabaseWrite": false,
+        "commonCoreCommand": true,
+        "cliUndoRedo": true
+      }
+    },
+    {
+      "name": "설정 로그인 취소·주소 변경 시 개인 renderer 유지",
+      "status": "passed",
+      "result": {
+        "sameCanvas": true
+      }
+    },
+    {
+      "name": "개인 owner capability와 iframe 권한 분리",
+      "status": "passed",
+      "result": {
+        "anonymousOwnerDenied": true,
+        "iframeBridgeAbsent": true
+      }
+    },
+    {
+      "name": "협업 로그인 없이 명시 승인한 개인 PTY 실행·해제",
+      "status": "passed",
+      "result": {
+        "explicitApproval": true,
+        "realPty": true,
+        "localPathAndSessionNotInDocument": true
+      }
+    },
+    {
+      "name": "정상 종료·같은 프로필 재실행 복원",
+      "status": "passed",
+      "result": {
+        "lastCanvas": true,
+        "body": true,
+        "attachment": true,
+        "worker": true
+      }
+    },
+    {
+      "name": "강제 종료 후 owner 저장·첨부 복원",
+      "status": "passed",
+      "result": {
+        "savedDocument": true,
+        "attachments": true
+      }
+    },
+    {
+      "name": "개인 SQLite·MySQL·PostgreSQL 실제 UI 연결·조회·오류·취소·결과 고정",
+      "status": "passed",
+      "result": {
+        "sqlite": true,
+        "engines": [
+          {
+            "engine": "mysql",
+            "tls": "verifyFull",
+            "rows": true,
+            "pagination": true,
+            "filter": true,
+            "readOnly": true,
+            "cancel": true,
+            "disconnect": true
+          },
+          {
+            "engine": "postgres",
+            "tls": "verifyFull",
+            "rows": true,
+            "pagination": true,
+            "filter": true,
+            "readOnly": true,
+            "cancel": true,
+            "disconnect": true
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Frozen source Electron shell, production web, current debug Rust owner and CLI on this host; not an installer or notarized package test.",
+  "sources": {
+    "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+    "apps/desktop/main.cjs": "968defa87d0472565f99fca2cd4ba7d5b613c28166d3320d6649e4e4e355c883",
+    "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+    "apps/desktop/gateway.cjs": "07edc069daf15bde3c48f3b56afe20b7206bdd6def9dfb9f87fcfbbd447d5edc",
+    "apps/desktop/device-relay.cjs": "4c9b4ad2f034a1de05345dbeeda1390da64baca58a9a00af48c2b5c56d95f7e7",
+    "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+    "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+    "apps/desktop/settings.html": "b03c08b2e5e0f0b09e5e7ff6f81109dee7b5f2030ea4ea8ebc63363783de7f90",
+    "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+    "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+    "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+    "target/debug/wa-server": "98a751cdebb8fe9a595e80f7f20a51c74ec05df31081c7a3823b368dc83956dc",
+    "target/debug/wa": "cc69ae704f4bc84d8b349d38397ad8a53d7da61e49efeaeafd227fb5f222da0c"
+  },
+  "webBuild": "d059ee4fa1b3c66614814ae8991a7e069e81fd24dbadcc727b9777d57f9a89ad",
+  "finishedAt": "2026-10-22T17:18:59.133Z",
+  "normalExit": true
+}

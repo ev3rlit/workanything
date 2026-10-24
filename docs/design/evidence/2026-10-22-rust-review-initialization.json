@@ -1,0 +1,29 @@
+{
+  "binarySha256": "ac535121133403fff8bcec96b0b31253d643443db8b31f24d09a012b517cefd2",
+  "cases": 12,
+  "clientSourceSha256": "32dcbba56cb5ac54569868799d0e01d176a079bbd03adbae923025f1cd9c41d5",
+  "coreSourceSha256": "71d7f807e1f55771637cabaed0b6dc20b392ae781a981ad5cd68b129a177c02c",
+  "elapsedSeconds": 8.842901125000001,
+  "lockSha256": "584eeed5756b15b8617a84dc5866eac39d69d87b5e4e98e36c6be1b780dc1e95",
+  "oldYjsVersion": "13.6.33",
+  "passed": [
+    "legacy GET is read only",
+    "ordinary offline legacy data Patch keeps missing namespace",
+    "offline first comment rejected with private original intent archive",
+    "explicit editor CAS default initialization and actual ACK",
+    "viewer cannot initialize",
+    "original revision/SHA exact bytes and requester audit through authenticated GET",
+    "outside membership cannot list/read audit",
+    "first A/B comments converge and own undo preserves peer",
+    "second undo reverts style; initialization is not owned by requester undo",
+    "old Yjs v1 text update retains common map IDs",
+    "same-JSON review map replacement rejected and null/foreign preserved",
+    "history retention1 and server restart retain immutable original/audit"
+  ],
+  "scope": "real Rust peers and existing Yjs protocol, fresh isolated authority; no OS GUI input claim",
+  "serverSha256": "4053c4351ccb824dd377c8698bb6e8ef0a49956fd37838a3646f93410fcedeba",
+  "sourceSha256": "9b57f36936de6e1bb210946e5c1c2e69c0bb17639b53b1101bce716e337309f7",
+  "status": "passed",
+  "storeSourceSha256": "cc280bf893448afdcc0db6d4a7d2b4a61637ee09f8fc3b3adaa2e4cd1d7d2fcb",
+  "testSourceSha256": "f3f8aa0b85debca52b1a2197744bde3e6e9fa8f09b0c53bd15fb791170db9c8c"
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "startedAt": "2026-10-21T10:55:58.571Z",
+  "package": {
+    "builtAt": "2026-10-21T10:30:53.150Z",
+    "manifest": "apps/desktop/dist/2026-10-21T10-30-45-866Z-4cc7fd25/desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "5f102eca70eefe83e7d811d14ee99f540e334761ed4b8c30834159dff7b092ab",
+    "manifestSha256": "7bdcc31e15d682d7994ba0602d037c3da514631195af2bfab097f047514e3e29"
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "status": "failed",
+      "startedAt": "2026-10-21T10:56:04.655Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "appPid": 63869,
+      "serverPid": 63894,
+      "ready": true,
+      "instanceId": "13169da7-91b7-44fd-8225-73bfce1636b2",
+      "stage": "await-gpu-angular-png",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.49509999990463255,
+      "witnessTail": [
+        {
+          "clientId": "f42b789f-4dfd-4dc0-b92c-b34ae0e942a4",
+          "userId": "7f3cc0c5-fe54-4b4a-8916-f8407587e8c4",
+          "left": false
+        },
+        {
+          "clientId": "f42b789f-4dfd-4dc0-b92c-b34ae0e942a4",
+          "userId": "7f3cc0c5-fe54-4b4a-8916-f8407587e8c4",
+          "appliedRevision": "dcf007fe-d90d-48b8-835a-33cb8d2ea538",
+          "left": false
+        },
+        {
+          "clientId": "60043b96-f177-4fb0-bdca-188bd1508fef",
+          "userId": "cde8ca08-a0be-4486-a4fb-bf4999d4ee3c",
+          "left": false
+        },
+        {
+          "clientId": "f42b789f-4dfd-4dc0-b92c-b34ae0e942a4",
+          "userId": "7f3cc0c5-fe54-4b4a-8916-f8407587e8c4",
+          "appliedRevision": "dcf007fe-d90d-48b8-835a-33cb8d2ea538",
+          "left": false
+        },
+        {
+          "clientId": "60043b96-f177-4fb0-bdca-188bd1508fef",
+          "userId": "cde8ca08-a0be-4486-a4fb-bf4999d4ee3c",
+          "left": false
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "33fce205480b7541674a7da23589b1b4a27252a454b424daf47f52198ed885cd",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "sdk": {
+    "version": "1.64.1",
+    "coreBundleSha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "contract": "Installed connectOverCDPImpl supplies browserProcess.close=doClose; doClose awaits transport closeAndWait and artifact cleanup. Public Browser.close disconnects this connection, rather than issuing Electron app.quit."
+  },
+  "error": "Owned fixture condition exceeded 10000ms",
+  "failureUi": {
+    "visibility": "visible",
+    "focus": true,
+    "metrics": {
+      "renders": 85,
+      "errors": 1,
+      "workerRestarts": 0,
+      "totalMs": 170.70000171661377,
+      "maxMs": 59.39999961853027,
+      "queuePeak": 3,
+      "embeddedFontBytes": 0,
+      "captures": 1,
+      "captureTotalMs": 19.399999618530273,
+      "captureMaxMs": 19.399999618530273,
+      "encodeTotalMs": 97.99999952316284,
+      "encodeMaxMs": 4.099999904632568,
+      "encodedBytes": 189770
+    },
+    "save": "서버에 저장됨기기에 저장됨 · 참여자 반영 0/1",
+    "objects": [
+      {
+        "id": "gpu-angular",
+        "nodes": [
+          {
+            "id": "gpu-angular",
+            "effectReady": null,
+            "effectBusy": null,
+            "pending": "false",
+            "background": "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0))",
+            "text": "GLSL: ERROR: 0:4: '-' : wrong operand types - no operation '-' exists that takes a left-hand operand of type 'highp float' and a right operand of type 'const int' (or there is no acceptable conversion)\n\u0000"
+          }
+        ]
+      },
+      {
+        "id": "gpu-effect",
+        "nodes": [
+          {
+            "id": "gpu-effect",
+            "effectReady": "true",
+            "effectBusy": "false",
+            "pending": "false",
+            "time": "11.1",
+            "background": "none",
+            "text": "시간 효과 · 실제 캔버스"
+          }
+        ]
+      },
+      {
+        "id": "gpu-fill",
+        "nodes": [
+          {
+            "id": "gpu-fill",
+            "effectReady": null,
+            "effectBusy": null,
+            "pending": "false",
+            "background": "url(\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22150%22%20viewBox%3D%220%200%",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "gpu-mesh",
+        "nodes": [
+          {
+            "id": "gpu-mesh",
+            "effectReady": null,
+            "effectBusy": null,
+            "pending": "false",
+            "background": "url(\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22150%22%20viewBox%3D%220%200%",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "gpu-note",
+        "nodes": []
+      }
+    ]
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T10:56:17.461Z",
+  "changedSources": [],
+  "scope": "Three actual owned app processes reuse a private local-server profile and GPU-active shared canvas. No Node inspector. Renderer CDP observes time shader/effect progress, then public Browser.close disconnects. Independent authenticated peer observes the same native client applying a new revision after detach. Only normal exact-PID AppKit quit with exit0/server-owner cleanup counts as pass; no product hook/GPU or sandbox disabling/physical input claim."
+}

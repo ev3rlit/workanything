@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "savedDate": "2026-10-21",
+  "scope": "Native macOS browser and CLI to a separate Linux Docker volume over production bridge ingress",
+  "evidence": "../../design/evidence/2026-10-21-installation-ingress.json",
+  "sourceReportSha256": "d1315f2317891588da88cf47591ca32f6033c2e5bbf5d7286ab3f97d35fd3605",
+  "images": [
+    {
+      "file": "bridge-alice.png",
+      "source": ".analysis/product-runs/2026-10-21T05-19-29-405Z-installation-ingress-dafbc457/alice.png",
+      "sha256": "02a336cb6ac2967fd25e9d9cfc1f0dd959ea37b7339767d69051cc7005a01455",
+      "bytes": 118636,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "bridge-bob.png",
+      "source": ".analysis/product-runs/2026-10-21T05-19-29-405Z-installation-ingress-dafbc457/bob.png",
+      "sha256": "6e19378fc0018df49296b0a13d167602ce7c86aa4ec536a83b163df9a881e5f4",
+      "bytes": 117767,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "linux-tls-installed.png",
+      "source": ".analysis/product-runs/2026-10-21T04-45-06-697Z-installation-soak-be7a5108/browser-installed/alice.png",
+      "sha256": "11af8f6fffd5abdf84283ab407c5212fed2f74741deda465c271ec80ec8471cb",
+      "bytes": 100100,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "linux-tls-restored.png",
+      "source": ".analysis/product-runs/2026-10-21T04-45-06-697Z-installation-soak-be7a5108/browser-restored/alice.png",
+      "sha256": "54a4d004b24427e7dffcb03d7e6fcef1f6db1b75a03f11200440c27bce0cd2ea",
+      "bytes": 101932,
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "oneHourEvidence": "../../design/evidence/2026-10-21-selfhost-one-hour.json",
+  "oneHourSourceReportSha256": "c9b70ed4d7dbac5ba08704d3a6e333ff6d1b9beec29718c8fc3cfee17c6e3c99"
+}

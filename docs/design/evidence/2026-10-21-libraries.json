@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "original": ".analysis/product-tests/runs/2026-10-21T03-45-27-025Z-33869-cf468f8c",
+  "stats": {
+    "startTime": "2026-10-21T03:45:27.028Z",
+    "duration": 10272.224,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "command": "WA_TEST_URL=http://127.0.0.1:5173 task test:web:e2e -- libraries.e2e.ts --trace=off",
+  "runtime": "Vite application; actual Rust/Yrs server; independent authenticated Chromium contexts; no mocked API",
+  "sourcesAtEvidenceCollection": {
+    "apps/web/src/libraries.ts": "69ea761128f8db969800d392dabe963ca7fd5db4a061f9b744af88062ef7c1b6",
+    "apps/web/src/LibraryPanel.tsx": "f8b02290f4e3ee31c34a6904a2701cd887bc6db309b2f01bfc63557355c93858",
+    "apps/web/src/document.ts": "5ff2695ddf16b524e4c8e58ebb241e0317584098a61f5a21db705697eda9d0e9",
+    "apps/web/src/design.ts": "cf596c76a89a1adbadc0166a39f5789cb02f032cb5139df6290d10f84e649073",
+    "apps/web/src/importExport.ts": "6a387026230fc846787274fabad26bd9805aa06fc9516d3f94166f277bee4355",
+    "apps/web/tests/libraries.e2e.ts": "e6b1e70a44013aedc993ab7d965536d8edbdb0177fab3860a038740ee0695086",
+    "scripts/libraries/shadcn.py": "b95282767d9105a89c034e0974fca975a6914a7c8afdcc74b1159ce06dd4c736",
+    "scripts/libraries/shadcn.sources.json": "7b710c3e79e742de3d59aba8f46f482d79053471aebebd18c7694eee82706e92",
+    "apps/web/public/libraries/catalog.json": "9790b9aabbc3b1099507f5b3b3224c538f33dff74c9a79d23dabd64a34b0e6db",
+    "apps/web/public/libraries/shadcn-new-york-v4.json": "4afe96f59581afd044499a92fb0c93c7d1b54345806522dfdd4127dc8074798c"
+  },
+  "font": {
+    "executed": true,
+    "source": "reference/desigma/crates/desigma-fonts/assets/inter/Inter[opsz,wght].ttf",
+    "license": "SIL OFL 1.1",
+    "scope": "Actual bundled font upload/copy, font-name variable resolution and FontFace loaded status; missing checkout is not a font pass."
+  },
+  "verified": [
+    "Cross-project source permission, explicit fixed revision import and live peer rendering",
+    "Linked instance vs independent frame and consumer override preservation across explicit update",
+    "Nested components, typed variables, own-project asset duplication with actual PNG decode",
+    "Source ACL revocation blocks refresh while copied asset and definitions stay readable",
+    "Whole portable ZIP reimport preserves reference mapping, font/asset dependencies and stable update fingerprint",
+    "Source removal preserves marked cached definitions; source relocation reconnects stable IDs",
+    "Local definition modifications require explicit overwrite; duplicate namespace and missing dependency are rejected",
+    "Disconnect retains local component and font scope; opaque plugin/unmarked fields are preserved by separate unit regression",
+    "Pinned shadcn source MIT notice, eight component presets, official website light/dark tokens; installation uses same-host static package and no external request"
+  ],
+  "limits": [
+    "Solaris, Halo UI and Nitro original source/version/redistribution conditions remain unresolved; catalog lists candidates without installation",
+    "Design definitions derived from pinned shadcn classes are not the React interaction runtime; nominal dimensions and no hover/focus/responsive/asChild behavior",
+    "Vite runtime evidence is separate from a freshly packaged desktop or latest Linux deployment",
+    "Source hash capture is evidence collection time; the browser run uses dev-server modules, not an immutable production source build"
+  ]
+}

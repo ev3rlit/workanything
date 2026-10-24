@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T00:27:27.416Z",
+  "status": "failed",
+  "project": "wa-selfhost-5d340aa4",
+  "cases": [
+    {
+      "name": "install",
+      "status": "passed",
+      "durationMs": 2053,
+      "result": {
+        "phase": "install",
+        "platform": "linux",
+        "architecture": "arm64",
+        "tls": false,
+        "startedAt": "2026-10-21T00:28:04.162Z",
+        "productionEntryBytes": 928047,
+        "hasDefaultIpv4Route": false,
+        "egressProbeError": {
+          "name": "TypeError",
+          "code": "EAI_AGAIN"
+        },
+        "externalHttpsBlocked": true,
+        "realtimeConvergence": true,
+        "persistedAfterAck": true,
+        "finishedAt": "2026-10-21T00:28:04.676Z"
+      }
+    },
+    {
+      "name": "nonroot Linux CLI in closed network",
+      "status": "passed"
+    },
+    {
+      "name": "restart",
+      "status": "passed",
+      "durationMs": 1216,
+      "result": {
+        "phase": "restart",
+        "platform": "linux",
+        "architecture": "arm64",
+        "tls": false,
+        "startedAt": "2026-10-21T00:28:21.270Z",
+        "accountsPermissionsDocumentsAssetsPluginsRetained": true,
+        "realtimeConvergence": true,
+        "persistedAfterAck": true,
+        "finishedAt": "2026-10-21T00:28:21.578Z"
+      }
+    },
+    {
+      "name": "tls-soak",
+      "status": "passed",
+      "durationMs": 91134,
+      "result": {
+        "phase": "tls-soak",
+        "platform": "linux",
+        "architecture": "arm64",
+        "tls": true,
+        "startedAt": "2026-10-21T00:28:26.737Z",
+        "accountsPermissionsDocumentsAssetsPluginsRetained": true,
+        "soak": {
+          "requestedMs": 90000,
+          "measuredMs": 90053.19412500001,
+          "rounds": 19,
+          "pollingResolutionMs": 25,
+          "observedRemoteP50Ms": 26.24358300000131,
+          "observedRemoteP95Ms": 51.926000000003114,
+          "unexpectedCloses": 0,
+          "clientErrors": []
+        },
+        "realtimeConvergence": true,
+        "persistedAfterAck": true,
+        "finishedAt": "2026-10-21T00:29:57.137Z"
+      }
+    }
+  ],
+  "limitations": [
+    "Docker Desktop Linux VM on this Mac is not a separate physical server.",
+    "Automated independent Linux clients are not new human operator installation verification.",
+    "Static production bundle is fetched; this test does not render browser UI or exercise native IME.",
+    "TLS soak duration is reported explicitly and is not a multi-hour or production-load result."
+  ],
+  "docker": {
+    "serverVersion": "29.3.1",
+    "osType": "linux",
+    "architecture": "aarch64",
+    "kernelVersion": "6.12.76-linuxkit"
+  },
+  "sourceSnapshot": {
+    "sha256": "ba560ee75b72839d88fa455d4c21adee7249c5e16c45f3863065bf3eb5600700",
+    "files": {
+      ".cargo/config.toml": "448d25149d4f484ddb5066b3aa362734d09826f86a5af51acb096648c6a0e53d",
+      ".dockerignore": "3ae7ed1368a90331a1379cb3075ec1e19a88b5e5a49bf0739b6b50f8ab09a3f7",
+      "Cargo.lock": "62fe67188d298151ef27c0f8b728e877ff268dc638c00c9261c2126124412b03",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "apps/web/index.html": "f0aa2aed3ea6b8ea5552baad99e2d0e6b84ae74033925ee980ef7ef7d3f91a1b",
+      "apps/web/package.json": "bfcff91d57cb0b7ed7edaf73a344f9137160e83f4b5fcc64e1a73c331db8b664",
+      "apps/web/playwright.config.ts": "a64331107cba90279c379f0f94278a4d925e6a20f6448ae61912cd2059d39139",
+      "apps/web/public/sw.js": "8ded19bc5f913dc37f295d2c379ce9cc9b2d2ae9409bc4ae0325c7b253161908",
+      "apps/web/src/App.tsx": "1862abf2e1b77a890e98318b90a7ce6a06aebe1af409f58a34179a8766611526",
+      "apps/web/src/CanvasView.tsx": "511346916d10affe14a2a0657bdb69fe829fcfcdf30831aedda964ab41813a95",
+      "apps/web/src/Inspector.tsx": "298cc6f28f402b8505416b9de767b621a88ce7c146edee46512222232b8be068",
+      "apps/web/src/RuntimePanel.tsx": "a4f6b20a10cc5bcabe8eaab48b1d23e9856b26030a19cee1550bc770803c3fc2",
+      "apps/web/src/api.ts": "20c7af9732c11d647dc894905337023234ffdad43f9237eec111af2a66f99184",
+      "apps/web/src/content.tsx": "4fa9cd2c761df4789700c1e64b5964349ed5fb530f5b704afc0c38d69f254d7c",
+      "apps/web/src/design.ts": "cc6cc9b1fa8cf9f7955a5cce101e3b4ca3cec44eeffc93ed5c867496181c60c5",
+      "apps/web/src/document.ts": "7da3cf6ddfff096f14c6451200d729df5d4e2c6f6022d8971bd63495fa0e09ba",
+      "apps/web/src/importExport.ts": "9af5c4af49d35f001954e6b0b1f10941cb8f2e4474ba8c32772b9aafd3874aad",
+      "apps/web/src/main.tsx": "847300df19cf12d150febff5ccaf62d48f9b51ae31e0072b57a22e3726851857",
+      "apps/web/src/style.css": "4804e2be5105921bca34a3c9cce03b868f71090c158054372cc6cff0bc39af31",
+      "apps/web/tests/collaboration.e2e.ts": "b524cb24f801c1fa86e74882d854dcaed2f9ecad8073d180f0f2d1b3e8d906ac",
+      "apps/web/tests/create-runtime-fixture.py": "498067ce1984e0c79055a7a784db1174557d5f33d594c1238466596c42a2211b",
+      "apps/web/tests/design.test.ts": "5c7796f40db432b3a381361514e5bcf017ccc996f37955c4a95c3fc3f5dc54b0",
+      "apps/web/tests/document.test.ts": "6ede6fe3351fc7ae8a14b785f9e2b1ec3cee45457bb3a4ba6a9f245713071405",
+      "apps/web/tests/runtime.e2e.ts": "9de4bf4b39f5ac3ddda05aeb91427e128d6dcc69e96f8c4bbf6f37bfdccbd7bb",
+      "apps/web/tsconfig.json": "d578c6ab8bb7d42b424acd8add6df17148ae946ebcee1139fc23e566763a80a6",
+      "apps/web/vite.config.ts": "29d1041b018fb0737272e091c5051970f4bf263fa85c5f9ff776f7a1ae57adda",
+      "crates/wa-cli/Cargo.toml": "a943abd262e2b777e85c9f849bb14e3108d1ada0eb1d8a2a9f076310a773239f",
+      "crates/wa-cli/src/api.rs": "84ebb98b1312c80c98766ed0f2f5bf79972ba64a2a2fd1359f76f73d88b25637",
+      "crates/wa-cli/src/config.rs": "8efcf9a1359a7e6cc8d0c11d17d90525227e4ce4835e403e33e229c67aa7a4d7",
+      "crates/wa-cli/src/main.rs": "9caf4c01e851cd4791d80a8d90820171e3d95fe3b55bf27eaab65871f241d0f6",
+      "crates/wa-cli/src/runtime.rs": "3d2c60e722c90254a80be165adc21ca9127d91404eefa4d6557a3191bafc9aa2",
+      "crates/wa-cli/tests/contract.rs": "17cfb2d155de5358350675a0c05398656e409ec7dda22353b9ac3d7faa53ca06",
+      "crates/wa-core/Cargo.toml": "d14427cc08256957ad712dd9bffa6bcaf33245bd7696ee9ca6bbaaf793e2fac2",
+      "crates/wa-core/src/lib.rs": "b6cc57ab527fcedf7840187a11840483a5e41721b848b54969adc3d478e6306e",
+      "crates/wa-server/Cargo.toml": "d8d015b96818f720993911138cd3d3f94e17a057b72cf02a142d01791dd4d4ae",
+      "crates/wa-server/src/main.rs": "74eac7a3d00950c5eba149cf69cd97dbf0c410723f98bee0178349e768a00da0",
+      "crates/wa-server/src/plugins.rs": "adcf50c94d8d9f87cb6088a7dc0a666c2ec07da6716a9720957adaa9e4085ae8",
+      "crates/wa-server/src/routes.rs": "f3611584fe6144153f4cfbe9c527b5d47a0056ed50507e823f06394f2de91c8a",
+      "crates/wa-server/src/runtime.rs": "643cfbcce16314754e80449af16d5b84d06202709524477c165268e4ae51b50a",
+      "crates/wa-server/src/runtime_tests.rs": "e054af787dcdb3433b286655e142c593c88a6e8087f5e8fcadb3bc7d938b1ec8",
+      "crates/wa-server/src/socket.rs": "05aa6005bed3641a3e3f89f6694cb1429b1e9a57b0ada120c3d811aea6a06e12",
+      "crates/wa-server/src/store.rs": "0ae09921ea6df2c76f6dcde0f99fa0411770c62ceb9bdff7b3b0fcb387d9f440",
+      "deploy/Caddyfile": "8350319613cf6988d3abbfaa469f15bf054c124e2879672b5b17fc0d19155d97",
+      "deploy/Caddyfile.internal-test": "cc2513a8f68ff48fa95921713ed87a010fbe2c09e06be39acb5601eefda49432",
+      "deploy/Dockerfile": "c502f6d5e86e348ac51609a5c9b769cb4311332ef58210782714900fbd109038",
+      "deploy/README.md": "0474cdc91feb09b8829a5920248c6f6efecd975d7ef48ed328b51f7080ef9cc1",
+      "deploy/compose.tls.yml": "b9e2d9fc2815fac1baaf64c3252dbce1e741979362e0e14ab645f21a43a023c5",
+      "deploy/compose.yml": "12e861147d0d968f53443daac301f4f96731d96bab180221823144cf30916509",
+      "package-lock.json": "98c5c016e845d1c4ad192372b438ddda8b4e3eebed9884f3ffc8335c96ddc6c8",
+      "package.json": "2535859194369523259a450d8c8cd29e6e006b339d1de582775752ecbd3179d6"
+    },
+    "buildUsedThisExactSnapshot": false
+  },
+  "image": {
+    "reference": "workanything:0.1.0",
+    "id": "sha256:67f269dabe0ce18f45c3f048ff1b153294075cbdbc4ea28e40889266ae1cf00a",
+    "created": "2026-10-21T00:24:19.957125211Z",
+    "os": "linux",
+    "architecture": "arm64",
+    "user": "10001:10001"
+  },
+  "runtime": {
+    "identity": "uid=10001(workanything) gid=10001(workanything) groups=10001(workanything)",
+    "libc": "glibc 2.36",
+    "serverLibraries": "linux-vdso.so.1 (0x0000ffff91c0c000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffff914c0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff91410000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff91260000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffff91bd0000)",
+    "cliLibraries": "linux-vdso.so.1 (0x0000ffffb60c6000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffffb5bd0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffffb5b20000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffb5970000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffffb6080000)"
+  },
+  "network": {
+    "name": "wa-selfhost-5d340aa4-closed",
+    "driver": "bridge",
+    "internal": true
+  },
+  "backup": {
+    "includes": [
+      "documents",
+      "history",
+      "accounts",
+      "permissions",
+      "assets",
+      "plugins",
+      "sessions"
+    ],
+    "hash": "dfbee3f3e1531acd069c29d48d197550d3410306c13d4b5bca283360b566c725"
+  },
+  "error": "docker run 종료 1: Error: SqliteFailure(Error { code: CannotOpen, extended_code: 14 }, Some(\"unable to open database file\"))\n",
+  "finishedAt": "2026-10-21T00:30:02.948Z"
+}

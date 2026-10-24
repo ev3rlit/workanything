@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T04:46:42.105Z",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "verify source-pinned image and private remote preview fixture",
+      "status": "passed",
+      "durationMs": 2387,
+      "details": {
+        "remotePlatform": "linux",
+        "privateDNSOnly": true,
+        "nonRoot": true,
+        "sandboxRequested": true
+      }
+    },
+    {
+      "name": "authenticated Rust proxy reaches a preview inaccessible to its local client",
+      "status": "passed",
+      "durationMs": 1181
+    },
+    {
+      "name": "remote Linux browser actual input JPEG PNG and CLI use the same session",
+      "status": "passed",
+      "durationMs": 1218,
+      "details": {
+        "jpegBytes": 7805,
+        "pngBytes": 5647,
+        "revision": "2"
+      }
+    }
+  ],
+  "limits": [
+    "Distinct Linux VM/container network namespace versus macOS Rust/CLI; not two physical computers or WAN performance.",
+    "Only private fixture URLs are visited. This bridge network is not a closed-network proof.",
+    "No native input/window capture or browser credential transfer is inferred from this test."
+  ],
+  "seccompSha256": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34",
+  "image": {
+    "id": "sha256:e0bdecbd891c664e4e7bd9444ae7ef8e0cafedf611de4e6bdde307699530493c",
+    "sourceSha256": "40dbfc32667d8ee8bfae61c6434dc09b84077226fed8e1312d3132c221f810b3",
+    "os": "linux",
+    "architecture": "arm64"
+  },
+  "wa-serverSha256": "daa79f0572ba4358a8228eb830f6310f78e7113639c67f94ad4d4b3b8a07f3fb",
+  "waSha256": "09b031f21a3b71072ddd55334427174af3c6110b267c068d519eb8d170805dd6",
+  "previewRequests": {
+    "requests": 1,
+    "authorizationSeen": false,
+    "metadataCookieSeen": false
+  },
+  "costs": {
+    "actions": 1,
+    "frameBytes": 7805,
+    "frameMs": 71,
+    "frames": 1,
+    "requests": 6,
+    "startedAt": "2026-10-21T04:46:44.405Z"
+  },
+  "finishedAt": "2026-10-21T04:46:50.087Z",
+  "sourceSha256": "40dbfc32667d8ee8bfae61c6434dc09b84077226fed8e1312d3132c221f810b3",
+  "privateFixtureRemoved": true,
+  "rawEvidence": {
+    "path": ".analysis/product-runs/2026-10-21T04-46-42-103Z-browser-remote-9da33352/browser-remote.json",
+    "sha256": "3d610a3600f591b5e1435abff5de947194786ba00fa13f416370faaf07f1e180"
+  }
+}

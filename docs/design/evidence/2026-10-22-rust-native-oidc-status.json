@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "not-passed",
+  "command": "task verify:rust-oidc",
+  "observations": [
+    {
+      "run": ".analysis/task-runs/native-oidc-20261021T193251Z-bf8d93431db6",
+      "result": "native auth timeout at phase 1",
+      "elapsedMs": 84695
+    },
+    {
+      "surface": "CUA native app inventory",
+      "result": "Mac is locked; automatic unlock could not unlock it; no bypass attempted"
+    },
+    {
+      "run": ".analysis/task-runs/native-oidc-20261021T193734Z-99c8f5921184",
+      "result": "cargo run waited for build locks and reached 180 second timeout before a native result was produced"
+    }
+  ],
+  "nextVerification": "Unlock environment, freeze current sources/binaries, rerun actual native IdP success/error/replay/cancel/revoke paths. Existing React browser evidence does not count.",
+  "sourceSha256AtStatus": {
+    "crates/wa-webview/src/auth.rs": "2909598274eccefa0bed34516ce9c7550398a67d018357271a59e1597ed2c25d",
+    "crates/wa-webview/examples/verify_auth.rs": "1a2fc707941205c029da574009d44a867e38aa43e7d0ca28b0082d9f8b76ccf4",
+    "apps/rust-desktop/src/auth_panel.rs": "62c4fc54c088635b2ab45206ea99cda46cfb275c71e57a465e38e7688a31ec13",
+    "crates/wa-server/src/identity.rs": "7f03415f2e625135c1f904930eab90d8d9a6cf6a4926b0a5e2917dfcf0f44021",
+    "scripts/verify/rust_oidc.py": "322885a92be4ff5ff822a7fd0ea88b8b5087cbde0b745b7c2296a41dd539295d"
+  },
+  "preservation": "Only fixture-owned server, temporary data and unique Keycloak containers were created/removed. Existing services untouched.",
+  "checks": {
+    "serverIdentityRegression": "13 passed, including browser-scoped cancel preserving other flows and existing sessions",
+    "nativeWebviewUnitAndVerificationExamples": "7 passed; two opt-in examples compiled with verification feature; GUI example not executed successfully"
+  }
+}

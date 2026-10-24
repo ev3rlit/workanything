@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T06:37:26.985Z",
+  "cases": [
+    {
+      "name": "frozen binaries and complete web build; optional private tools are explicitly installed",
+      "status": "passed",
+      "durationMs": 7714,
+      "details": {
+        "frozen": true,
+        "photo": {
+          "sha256": "48d3711f1f40fbbd45b2e3720cf1c084b3b873e02bf292da08a312ca67cf2939",
+          "width": 512,
+          "height": 512,
+          "source": "https://scikit-image.org/docs/stable/api/skimage.data#skimage.data.astronaut",
+          "copyright": "NASA photograph, public domain; Eileen Collins"
+        },
+        "model": {
+          "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+          "bytes": 4574861,
+          "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+          "upstreamMd5": "8e83ca70e441ab06c318d82300c84806"
+        }
+      }
+    },
+    {
+      "name": "manual collaboration works before any media provider; local profile paths and credentials never enter shared state",
+      "status": "passed",
+      "durationMs": 609,
+      "details": {
+        "providersInitially": 0,
+        "sharedManualObjectVisible": true,
+        "deviceProfileUnshared": true
+      }
+    },
+    {
+      "name": "actual NASA photo background removal remains private until GUI confirmation; original bytes remain unchanged",
+      "status": "passed",
+      "durationMs": 4859,
+      "details": {
+        "sourceSha256": "48d3711f1f40fbbd45b2e3720cf1c084b3b873e02bf292da08a312ca67cf2939",
+        "outputSha256": "dfcc0bd3c2c4a09cd234d3f4599fa535348f334b36dfccfbf58cba08fc30e9ff",
+        "inspection": {
+          "height": 512,
+          "mime": "image/png",
+          "opaquePixels": 414,
+          "transparentPixels": 108712,
+          "vectorPaths": 0,
+          "width": 512
+        },
+        "foregroundThreshold": 240,
+        "foregroundPixels": 139091,
+        "spatialForegroundAndBackgroundVerified": true,
+        "elapsedMs": 4052,
+        "previewPrivateUntilConfirmed": true,
+        "actualBobDecode": true
+      }
+    },
+    {
+      "name": "personal undo removes only the applied result while preserving another editor change",
+      "status": "passed",
+      "durationMs": 120,
+      "details": {
+        "originalPreserved": true,
+        "otherEditorChangePreserved": true,
+        "ownUndoRedo": true
+      }
+    },
+    {
+      "name": "actual photo vectorization creates real SVG geometry and is decoded by the second browser",
+      "status": "passed",
+      "durationMs": 717,
+      "details": {
+        "inspection": {
+          "height": 256,
+          "mime": "image/svg+xml",
+          "opaquePixels": 0,
+          "transparentPixels": 0,
+          "vectorPaths": 806,
+          "width": 256
+        },
+        "outputSha256": "7fb3a6b3f6f92a46f1949653dba2bf4e0e82da2aeaaf32e8559891b1e2aee530",
+        "elapsedMs": 565,
+        "deliveredMime": "image/svg+xml",
+        "actualSecondBrowserSvgDecode": true
+      }
+    },
+    {
+      "name": "real external tool generated file enters private preview through actual CLI and idempotent apply reaches both clients",
+      "status": "passed",
+      "durationMs": 845,
+      "details": {
+        "sha256": "77da25fb1429cc2e13a067ee6f22e4b3351c228690746eb26756b63fa10dc20e",
+        "inspection": {
+          "height": 1254,
+          "mime": "image/png",
+          "opaquePixels": 1572516,
+          "transparentPixels": 0,
+          "vectorPaths": 0,
+          "width": 1254
+        },
+        "toolUsed": "Codex built-in image_gen",
+        "actualCliSubmit": true,
+        "replayed": true
+      }
+    },
+    {
+      "name": "missing tools and explicit interruption fail privately while manual editing remains available",
+      "status": "passed",
+      "durationMs": 905,
+      "details": {
+        "missingToolFailed": true,
+        "actualProcessStoppedWithinMs": 503,
+        "manualCollaborationSurvives": true
+      }
+    },
+    {
+      "name": "actual HTTP result validation rejects PNG and WebP dimension bombs and oversized decoded allocation",
+      "status": "passed",
+      "durationMs": 1394,
+      "details": {
+        "limits": {
+          "maxBytes": 8388608,
+          "maxDimension": 8192,
+          "maxPixels": 16000000,
+          "maxDecodedAllocationBytes": 134217728
+        },
+        "measurements": [
+          {
+            "file": "dimension.png",
+            "encodedBytes": 111,
+            "rejectedWithinMs": 2
+          },
+          {
+            "file": "dimension.webp",
+            "encodedBytes": 40,
+            "rejectedWithinMs": 2
+          },
+          {
+            "file": "pixels.png",
+            "encodedBytes": 65232,
+            "rejectedWithinMs": 3
+          }
+        ],
+        "sharedRevisionUnchanged": true
+      }
+    },
+    {
+      "name": "provider changes, viewers and revoked members cannot bypass current consent or project permissions",
+      "status": "passed",
+      "durationMs": 914,
+      "details": {
+        "changedQueuedToolRejected": true,
+        "viewerApplyDenied": true,
+        "revokedPrivateResultDenied": true
+      }
+    },
+    {
+      "name": "applied media is included in portable bundle and pinned snapshot while private prompt and tool paths remain excluded",
+      "status": "passed",
+      "durationMs": 1289,
+      "details": {
+        "portableVerifiedAssets": 4,
+        "pinnedResultGenerations": 3,
+        "privatePromptExcluded": true,
+        "privatePathsExcluded": true
+      }
+    },
+    {
+      "name": "server restart and portable SQLite backup restore original, results, private state and both-user editing",
+      "status": "passed",
+      "durationMs": 2742,
+      "details": {
+        "backupSha256": "ba698e50397d3f5e1a0cc158d4160e563abb2997871aee479b858a7a7f5069e6",
+        "originalAndAllResultBytesPreserved": true,
+        "privateJobsPreserved": true,
+        "bothUsersReedit": true
+      }
+    }
+  ],
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.16.0"
+  },
+  "limits": [
+    "CPU background removal and vectorization run on this host in optional private Python processes. This does not verify every GPU, image subject, OS or model.",
+    "Generation uses a new image made by the current external Codex image_gen tool before this runner, then submitted through the actual CLI. The WorkAnything server does not call a generator or charge AI fees.",
+    "Background removal preserves the original attachment and processes the whole original, downscaled to the explicitly selected maximum dimension. Vectorization is a static SVG image; conversion to editable canvas paths is a separate SVG import operation.",
+    "Two independent Chromium account contexts run on one host, not two physical devices. The test uses a disposable server and does not modify var or port4780."
+  ],
+  "sources": {
+    "crates/wa-server/src/media.rs": "c905f8a17821cb68431488ef15fd6e57f48a6b8662612946d5a8445540eaed49",
+    "crates/wa-server/src/store.rs": "b8864370aa234b668d99458ed78db3bcaa6128488a09e2259046d936497860d9",
+    "crates/wa-server/src/routes.rs": "0f23d9f516e929212f75affc3ec50621689571b92031b067c432a44c002e4e5b",
+    "crates/wa-server/src/main.rs": "97e50706dbfc6d0fcbf3443ea578e796196791adbbd022199c9e9bff22d5641c",
+    "crates/wa-cli/src/media.rs": "12848d5a0254fd683838a8cc412c0ee91f2a916e7ea32b1d75dd57a99cb7583b",
+    "apps/web/src/MediaPanel.tsx": "fe263622031c01881665c3b8250f01926220da6e09965a09ed65b77aa08e81fc",
+    "apps/web/src/Inspector.tsx": "46575401bc9abc024da21ad347bfd88ca522fa8fe273f961dcf503d01a86e930",
+    "scripts/media/worker.py": "405a8ddd17c246549ab78e5d36b08054ab990154bce4628642f9bd1f84d8630d",
+    "scripts/media/setup.py": "cf0a07a0e977cb3903a0ca863afd9b9b073d068f33be91ba61892144ea88edb9",
+    "scripts/media/photo.py": "968dffe0735c87cc2859068f79409c9bbb2a0c01188b081397c8d4c05580affe",
+    "scripts/media/inspect_result.py": "b1d1b63b3a89d66e24478a492c34cdc0d2bc365c817e8790e37520e9bbc81aa8",
+    "scripts/media/limits.py": "c9bf80c150b021dd991ab21afdc16ad38bd7b2cb9da05e9cc8f39294f1fc1f29",
+    "scripts/media/requirements.lock": "786647289ab2e047edc9aea83b705178c34a31248e0750a69eea66fec9b89f28",
+    "Cargo.lock": "369875b3767b2d0fc7abd62dabe4e19bdfd633a3754e859d82326594b626a307",
+    "scripts/tests/media.mjs": "5a7ef6a175a65ad350e861aabeb9bdf174d381b148c8403dda8d6ac9f2f33161"
+  },
+  "artifacts": {
+    "serverSha256": "5e102ee60df905b5bbc1c7235d5fbbc34fb902e6364b1ecaad63777946ef8a60",
+    "cliSha256": "8b661c3cac595adeac37c6e894ae6a5fa3103be25157634799aee3575503c6c1",
+    "webManifestSha256": "b2fd16b285e8b6202313805653e1312316ebb25ac4fea01688b9f33be112972f"
+  },
+  "tools": {
+    "packages": [
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.10.19"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.2"
+      },
+      {
+        "name": "flatbuffers",
+        "version": "25.12.19"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "imageio",
+        "version": "2.38.1"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "lazy-loader",
+        "version": "0.6"
+      },
+      {
+        "name": "llvmlite",
+        "version": "0.50.0"
+      },
+      {
+        "name": "networkx",
+        "version": "3.7"
+      },
+      {
+        "name": "numba",
+        "version": "0.68.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4"
+      },
+      {
+        "name": "onnxruntime",
+        "version": "1.31.0"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "name": "pillow",
+        "version": "12.3.0"
+      },
+      {
+        "name": "platformdirs",
+        "version": "4.13.5"
+      },
+      {
+        "name": "pooch",
+        "version": "1.9.0"
+      },
+      {
+        "name": "protobuf",
+        "version": "7.36.2"
+      },
+      {
+        "name": "pymatting",
+        "version": "1.1.16"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "rembg",
+        "version": "2.0.80"
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1"
+      },
+      {
+        "name": "scikit-image",
+        "version": "0.26.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "tifffile",
+        "version": "2026.10.15"
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.1"
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0"
+      },
+      {
+        "name": "vtracer",
+        "version": "0.6.12"
+      }
+    ],
+    "model": {
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+      "bytes": 4574861,
+      "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+      "upstreamMd5": "8e83ca70e441ab06c318d82300c84806"
+    },
+    "requirementsLockSha256": "786647289ab2e047edc9aea83b705178c34a31248e0750a69eea66fec9b89f28",
+    "workerSha256": "405a8ddd17c246549ab78e5d36b08054ab990154bce4628642f9bd1f84d8630d",
+    "automaticModelDownload": false,
+    "requiredForCoreEditing": false
+  },
+  "photo": {
+    "sha256": "48d3711f1f40fbbd45b2e3720cf1c084b3b873e02bf292da08a312ca67cf2939",
+    "width": 512,
+    "height": 512,
+    "source": "https://scikit-image.org/docs/stable/api/skimage.data#skimage.data.astronaut",
+    "copyright": "NASA photograph, public domain; Eileen Collins"
+  },
+  "externalGeneration": {
+    "artifactSha256": "77da25fb1429cc2e13a067ee6f22e4b3351c228690746eb26756b63fa10dc20e",
+    "bytes": 2225013,
+    "tool": "Codex built-in image_gen",
+    "performedBeforeRunner": true,
+    "prompt": "A natural close-up photograph of a small potted succulent on a wooden desk beside a closed blue notebook, warm daylight from a window. Square, realistic, no text/logos/people/watermark/UI."
+  },
+  "backgroundAlpha": {
+    "width": 512,
+    "height": 512,
+    "alphaHistogram": [
+      108712,
+      1364,
+      544,
+      326,
+      225,
+      148,
+      115,
+      103,
+      74,
+      85,
+      60,
+      74,
+      51,
+      60,
+      40,
+      41,
+      54,
+      47,
+      81,
+      56,
+      65,
+      56,
+      54,
+      77,
+      62,
+      78,
+      60,
+      48,
+      66,
+      54,
+      77,
+      65,
+      79,
+      72,
+      85,
+      70,
+      77,
+      75,
+      64,
+      84,
+      62,
+      63,
+      61,
+      69,
+      60,
+      62,
+      51,
+      45,
+      62,
+      53,
+      47,
+      57,
+      43,
+      42,
+      64,
+      28,
+      53,
+      40,
+      49,
+      52,
+      51,
+      46,
+      54,
+      53,
+      51,
+      58,
+      61,
+      54,
+      51,
+      64,
+      62,
+      65,
+      58,
+      67,
+      76,
+      77,
+      63,
+      55,
+      70,
+      66,
+      71,
+      72,
+      66,
+      53,
+      62,
+      59,
+      54,
+      70,
+      63,
+      48,
+      62,
+      62,
+      36,
+      51,
+      43,
+      53,
+      48,
+      44,
+      49,
+      41,
+      48,
+      62,
+      45,
+      35,
+      64,
+      48,
+      48,
+      56,
+      48,
+      47,
+      42,
+      53,
+      71,
+      65,
+      56,
+      74,
+      79,
+      65,
+      53,
+      64,
+      76,
+      57,
+      62,
+      55,
+      58,
+      58,
+      52,
+      66,
+      49,
+      53,
+      56,
+      60,
+      32,
+      40,
+      44,
+      35,
+      38,
+      31,
+      35,
+      26,
+      35,
+      22,
+      38,
+      17,
+      19,
+      24,
+      27,
+      27,
+      29,
+      29,
+      23,
+      33,
+      32,
+      22,
+      26,
+      26,
+      20,
+      22,
+      27,
+      26,
+      18,
+      21,
+      15,
+      27,
+      29,
+      19,
+      29,
+      34,
+      29,
+      30,
+      34,
+      19,
+      24,
+      27,
+      25,
+      23,
+      21,
+      22,
+      26,
+      29,
+      31,
+      28,
+      32,
+      25,
+      42,
+      34,
+      30,
+      34,
+      30,
+      48,
+      49,
+      52,
+      41,
+      36,
+      36,
+      42,
+      32,
+      42,
+      49,
+      41,
+      46,
+      46,
+      51,
+      31,
+      49,
+      45,
+      58,
+      60,
+      63,
+      41,
+      38,
+      51,
+      62,
+      55,
+      65,
+      51,
+      52,
+      64,
+      41,
+      56,
+      52,
+      53,
+      47,
+      45,
+      61,
+      32,
+      60,
+      49,
+      53,
+      52,
+      53,
+      44,
+      60,
+      60,
+      53,
+      72,
+      60,
+      78,
+      87,
+      72,
+      87,
+      74,
+      103,
+      101,
+      143,
+      167,
+      252,
+      346,
+      515,
+      830,
+      1289,
+      1418,
+      2301,
+      5267,
+      125784,
+      414
+    ],
+    "transparentPixels": 108712,
+    "exactOpaquePixels": 414,
+    "foregroundThreshold": 240,
+    "foregroundPixels": 139091,
+    "probes": {
+      "256,100": {
+        "alpha": 254,
+        "rgb": [
+          156,
+          127,
+          109
+        ]
+      },
+      "256,200": {
+        "alpha": 254,
+        "rgb": [
+          0,
+          0,
+          0
+        ]
+      },
+      "200,300": {
+        "alpha": 254,
+        "rgb": [
+          206,
+          94,
+          56
+        ]
+      },
+      "40,40": {
+        "alpha": 0,
+        "rgb": [
+          0,
+          0,
+          0
+        ]
+      },
+      "480,40": {
+        "alpha": 0,
+        "rgb": [
+          0,
+          0,
+          0
+        ]
+      },
+      "480,300": {
+        "alpha": 0,
+        "rgb": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "vector": {
+    "inspection": {
+      "height": 256,
+      "mime": "image/svg+xml",
+      "opaquePixels": 0,
+      "transparentPixels": 0,
+      "vectorPaths": 806,
+      "width": 256
+    },
+    "outputSha256": "7fb3a6b3f6f92a46f1949653dba2bf4e0e82da2aeaaf32e8559891b1e2aee530",
+    "elapsedMs": 565,
+    "deliveredMime": "image/svg+xml"
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T06:37:54.555Z",
+  "sourceChangedDuringExecution": []
+}

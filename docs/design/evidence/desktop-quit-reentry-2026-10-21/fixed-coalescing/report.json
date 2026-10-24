@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T14:33:17.517Z",
+  "requestCount": 2,
+  "packageManifest": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T14-32-07-437Z-dfd273c8/desktop-build.json",
+  "packageManifestSha256": "b239639cf3feda69832c372c140c056fde32d25d1b93eb08dd8fc5f08eceb768",
+  "diagnosticOnly": false,
+  "productMainSha256": "d018efe3f689c54ee26a735155f7cd480138f6cec254aed641b4a6c3e8f9478b",
+  "scope": "Exact private Electron app and its actual owned Rust server. Stop only the verified child, then invoke app.quit in one real main-process callback. No mock server or replaced product method.",
+  "limits": [
+    "Fault injection with Node inspector attached; not the separate no-inspector single-request native shutdown tail.",
+    "Cleanup signals are separate from the observed normal-exit/server-lifetime invariant."
+  ],
+  "events": [
+    {
+      "event": "owned-server-stopped",
+      "at": "2026-10-21T14:33:21.316Z",
+      "state": "T"
+    },
+    {
+      "event": "app-exit",
+      "code": 0,
+      "signal": null,
+      "at": "2026-10-21T14:33:27.682Z"
+    }
+  ],
+  "identity": {
+    "appPid": 53274,
+    "serverPid": 53309,
+    "ownerMode": "parent-managed",
+    "privateProfileVerified": true
+  },
+  "before": {
+    "pid": 53309,
+    "parent": 53274,
+    "state": "S",
+    "command": "[verified exact diagnostic binary and private profile]"
+  },
+  "appExit": {
+    "code": 0,
+    "signal": null,
+    "milliseconds": 6365.989458999999
+  },
+  "serverAtAppExit": null,
+  "parentExitedBeforeServer": false,
+  "trace": [],
+  "exitObservedBeforeCleanup": {
+    "code": 0,
+    "signal": null,
+    "at": "2026-10-21T14:33:27.682Z"
+  },
+  "serverAfterCleanup": null,
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T14:33:27.704Z",
+  "sourceSha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+}

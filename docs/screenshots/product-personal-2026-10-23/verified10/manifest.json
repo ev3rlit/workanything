@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "dateKst": "2026-10-23",
+  "scope": "개인 작업자 partial-init 회귀를 포함한 production Chromium 10 tests",
+  "webBuildSha256": "a30b162ef3c1caa3f84141b22d795123cbac5ca450b8d2c55b4c45cad467d213",
+  "images": [
+    {
+      "file": "personal-browser-reopened.png",
+      "sha256": "d5cb2bd24aff3165206e2d3ef081c126b3c8df07b7841681366140727e8adadf",
+      "bytes": 61752,
+      "caption": "개인 문서·첨부 저장, 오프라인 Bundle 복원과 프로젝트 CRUD 후 문서함",
+      "source": ".analysis/personal-workspace/runs/2026-10-22T17-34-23-299Z-r5gZC3/tests/personal-browser-reopened.png"
+    },
+    {
+      "file": "personal-after-team-logout.png",
+      "sha256": "0c87ee313299eca813944c3c9bd27adae249cfea8b19a74783ae60a6bc4195ca",
+      "bytes": 105535,
+      "caption": "설정 로그인·명시적 팀 사본·권한 검증과 로그아웃 뒤 개인 편집 계속",
+      "source": ".analysis/personal-workspace/runs/2026-10-22T17-34-23-299Z-r5gZC3/tests/personal-after-team-logout.png"
+    },
+    {
+      "file": "personal-storage-recovered.png",
+      "sha256": "3a91916c46f5a9d2c263cff330ba574df43b4bc1279e97d37397844488ce6277",
+      "bytes": 103342,
+      "caption": "저장소 거부 중 메모리 편집을 같은 문서에 복구한 후 새로고침",
+      "source": ".analysis/personal-workspace/runs/2026-10-22T17-34-23-299Z-r5gZC3/tests/personal-storage-recovered.png"
+    },
+    {
+      "file": "personal-mobile-canvas.png",
+      "sha256": "26f6459dd02a2e9bf1cb9bfd818b1748def4ac4a0721e702bf2c69d5455f53ca",
+      "bytes": 31721,
+      "caption": "390×844 개인 캔버스, 가려지지 않는 상단 작업과 기본 편집",
+      "source": ".analysis/personal-workspace/runs/2026-10-22T17-34-23-299Z-r5gZC3/tests/personal-mobile-canvas.png"
+    },
+    {
+      "file": "personal-mobile-inspector.png",
+      "sha256": "34fed3e79c919565d5cda03ab3c23bc6c77a78b39b3f8f5a033aa3d39b05ed67",
+      "bytes": 38615,
+      "caption": "390×844 속성 패널, 한쪽 패널만 열기와 명시적 닫기",
+      "source": ".analysis/personal-workspace/runs/2026-10-22T17-34-23-299Z-r5gZC3/tests/personal-mobile-inspector.png"
+    },
+    {
+      "file": "personal-browser-after-sigkill.png",
+      "sha256": "48af316dbe7e6b639e1fabf06f0c59b15ea6e78e2f84a23d4337221386c89896",
+      "bytes": 107611,
+      "caption": "정상 종료와 실제 소유한 Chromium SIGKILL 후 오프라인 프로필 재실행",
+      "source": ".analysis/personal-workspace/runs/2026-10-22T17-34-23-299Z-r5gZC3/tests/personal-browser-after-sigkill.png"
+    }
+  ]
+}

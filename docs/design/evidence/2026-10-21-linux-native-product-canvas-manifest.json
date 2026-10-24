@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-product-canvas.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-48-04-466Z-native-window-fdd517de/native-window.json",
+      "bytes": 33464,
+      "sha256": "04d5c57c87232119421095fea8d55fd1ffb2347131c8094119846aa013967020"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-product-canvas-flow.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-48-04-466Z-native-window-fdd517de/native-window-product.json",
+      "bytes": 20936,
+      "sha256": "8efaaf7bf2030700ced0a5cd1ead504430a9b68edc1cdde7b7e7392645e545f4"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/canvas-native-window-shared.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-48-04-466Z-native-window-fdd517de/native-window-shared.png",
+      "bytes": 149420,
+      "sha256": "424456b032d41fb14bf20ddd7ae465cce2b44ac7eaf7a3c7759cc42d67632403"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/canvas-native-window-peer.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-48-04-466Z-native-window-fdd517de/native-window-peer.png",
+      "bytes": 149619,
+      "sha256": "738cca449241e3ee01fb76cefa6139ecba5eab32b3170ca205e0d779428769bc"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/canvas-native-window-fixed.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-48-04-466Z-native-window-fdd517de/native-window-fixed.png",
+      "bytes": 17500,
+      "sha256": "e8395574484f79537022aad7e1bea3ca1a97f2697e77b5a1b0c70bdd9c1c1398"
+    },
+    {
+      "path": "docs/screenshots/product-native-window-2026-10-21/canvas-native-window-after-restart.png",
+      "rawSource": ".analysis/product-runs/2026-10-21T13-48-04-466Z-native-window-fdd517de/native-window-after-restart.png",
+      "bytes": 164625,
+      "sha256": "2ea0f4861e4508ee84b17bde62deab671a3f2e1d46510cd9ed04c8fa59163bca"
+    }
+  ],
+  "secretShapeMatches": 0,
+  "scope": "Exact full7 fdd517de current canvas/bitmap lifetime and single capture buffer product verification; no one-hour pass."
+}

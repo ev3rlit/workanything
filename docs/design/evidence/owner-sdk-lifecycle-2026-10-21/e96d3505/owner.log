@@ -1,0 +1,13 @@
+task: [verify:owner] node scripts/tests/owner.mjs
+PASS owner native desktop publishes private live owner; CLI instance handshake never grants account access
+PASS owner project and multiple canvas CRUD use same ACL from CLI and live native/second GUI
+PASS owner closed canvas stays under same directory owner; two real CLI writers converge and stale CAS fails
+PASS owner another server same data directory cannot replace owner or touch closed documents
+PASS owner headless/server/gui-target capabilities verify actual private JSON files; no imaginary CLI renderer
+PASS owner permission revocation applies equally to local discovery and configured server endpoint
+PASS owner killed owner leaves stale descriptor but CLI refuses offline direct writes; native supervisor recovers same document
+PASS owner actual GUI exports HTML and PNG on same owner; CLI reports renderer limitation correctly
+PASS owner native parent death releases storage lock and record; explicit restart preserves server session and canvas
+FAIL owner Bounded timeout: close
+Evidence: .analysis/product-runs/2026-10-21T13-21-24-386Z-owner-e96d3505/owner.json
+task: Failed to run task "verify:owner": exit status 1

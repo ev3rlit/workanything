@@ -1,0 +1,8 @@
+task: [verify:desktop-save-guard] node scripts/tests/desktop-save-guard.mjs
+PASS save guard freeze current production package and open own app
+PASS save guard real editor change remains pending after real permission revocation
+PASS save guard reconnect while pending still requires confirmation and cancellation preserves edit
+PASS save guard real server ACK and IndexedDB completion remove confirmation requirement
+PASS save guard dashboard explicitly reports no current document
+PASS save guard one final dashboard SDK close follows existing normal exit boundary
+Evidence: .analysis/product-runs/2026-10-21T16-30-06-602Z-desktop-save-guard-0dc32d33/desktop-save-guard.json

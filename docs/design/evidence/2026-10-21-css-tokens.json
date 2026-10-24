@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "runtime": "macOS arm64 / Vite application / Chromium / actual Rust server / independent accounts and browser stores",
+  "command": "WA_TEST_URL=http://127.0.0.1:5173 task test:web:e2e -- css-tokens.e2e.ts --trace=off",
+  "original": ".analysis/product-tests/runs/2026-10-21T02-33-35-655Z-81010-862bd601",
+  "stats": {
+    "startTime": "2026-10-21T02:33:35.659Z",
+    "duration": 4497.375,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "sources": {
+    "apps/web/src/cssTokens.ts": "96265abb86a44dec85d3c6536c5c8f9dacb14e7e83cf51b35a2ccdc4d3457a5a",
+    "apps/web/src/TokenPanel.tsx": "54c32f55060628d272d139bd4766be916c43fd5415ca0621512a523f1b6b9b4b",
+    "apps/web/src/DesignPanel.tsx": "5fd401356669043ec3ec894a30a75392396f0a5005fa25b65d45bb3cc140370b",
+    "apps/web/tests/css-tokens.e2e.ts": "26280064c34f36f1d4f45ab842f4f6a181e860816f5bc5629a386c0061fc4b6e"
+  },
+  "verified": [
+    "Native CSS parser without external @import requests",
+    "Color Number String Boolean alias and multiple theme axes",
+    "Dependency required for selected partial apply, unchanged diff, missing variables preserved",
+    "Shared typed variable changes and actual peer frame color",
+    "Real CSS file download and native browser alias/theme rendering",
+    "Concurrent preview conflict rejected, personal undo preserves peer title"
+  ],
+  "limits": [
+    "Explicit CSS import/export, no automatic filesystem or bidirectional watcher",
+    "Supported root/theme selectors only; unsupported selectors and rules reported",
+    "Unit/calc remain String, not pixel conversion; alias fallback expressions not converted into typed aliases",
+    "Source UI verification, packaged desktop build is separate"
+  ]
+}

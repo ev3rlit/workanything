@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T04:45:06.783Z",
+  "status": "passed",
+  "project": "wa-selfhost-29330503",
+  "cases": [
+    {
+      "name": "install",
+      "status": "passed",
+      "durationMs": 1697,
+      "result": {
+        "phase": "install",
+        "platform": "linux",
+        "architecture": "arm64",
+        "node": "v22.14.0",
+        "yjs": "13.6.33",
+        "tls": false,
+        "tlsVerificationEnabled": true,
+        "startedAt": "2026-10-21T04:45:31.204Z",
+        "productionEntryBytes": 1020545,
+        "hasDefaultIpv4Route": false,
+        "egressProbeError": {
+          "name": "TypeError",
+          "code": "EAI_AGAIN"
+        },
+        "externalHttpsBlocked": true,
+        "realtimeConvergence": true,
+        "persistedAfterAck": true,
+        "finishedAt": "2026-10-21T04:45:31.663Z"
+      }
+    },
+    {
+      "name": "nonroot Linux CLI in closed network",
+      "status": "passed"
+    },
+    {
+      "name": "restart",
+      "status": "passed",
+      "durationMs": 4779,
+      "result": {
+        "phase": "restart",
+        "platform": "linux",
+        "architecture": "arm64",
+        "node": "v22.14.0",
+        "yjs": "13.6.33",
+        "tls": false,
+        "tlsVerificationEnabled": true,
+        "startedAt": "2026-10-21T04:45:49.417Z",
+        "accountsPermissionsDocumentsAssetsPluginsRetained": true,
+        "realtimeConvergence": true,
+        "persistedAfterAck": true,
+        "finishedAt": "2026-10-21T04:45:50.159Z"
+      }
+    },
+    {
+      "name": "actual Linux Chromium UI installed",
+      "status": "passed",
+      "result": {
+        "schemaVersion": 1,
+        "phase": "installed",
+        "status": "passed",
+        "startedAt": "2026-10-21T04:45:58.385Z",
+        "platform": "linux",
+        "architecture": "arm64",
+        "independentBrowserContexts": 2,
+        "tlsVerificationEnabled": true,
+        "chromiumSandbox": true,
+        "caTrust": "Fixture root imported into a fresh HOME/.pki/nssdb; no ignoreHTTPSErrors or certificate flags.",
+        "steps": [
+          "UI login Alice over trusted HTTPS",
+          "UI login Bob over trusted HTTPS",
+          "Alice creates and edits a sticky note; Bob edits the same live text; both concurrently insert and converge"
+        ],
+        "chromiumVersion": "156.0.8078.4",
+        "comparison": {
+          "source": "plain canvas document previews",
+          "equal": true,
+          "editorDOMTextsEqual": false,
+          "remoteCaretWidgets": [
+            1,
+            1
+          ],
+          "editorWordJoiners": [
+            3,
+            3
+          ]
+        },
+        "resultTextSha256": "8d30725bbcd6ab95be6fd6524d75736df4b1a8ea7517f2679f0284474c1708f1",
+        "resultTextLength": 31,
+        "finishedAt": "2026-10-21T04:46:04.157Z"
+      }
+    },
+    {
+      "name": "tls-soak",
+      "status": "passed",
+      "durationMs": 3602205,
+      "result": {
+        "phase": "tls-soak",
+        "platform": "linux",
+        "architecture": "arm64",
+        "node": "v22.14.0",
+        "yjs": "13.6.33",
+        "tls": true,
+        "tlsVerificationEnabled": true,
+        "startedAt": "2026-10-21T04:46:05.994Z",
+        "accountsPermissionsDocumentsAssetsPluginsRetained": true,
+        "soak": {
+          "requestedMs": 3600000,
+          "measuredMs": 3600053.141932,
+          "rounds": 713,
+          "pollingResolutionMs": 25,
+          "observedRemoteP50Ms": 26.710250000003725,
+          "observedRemoteP95Ms": 30.957542000338435,
+          "unexpectedCloses": 0,
+          "clientErrors": []
+        },
+        "realtimeConvergence": true,
+        "persistedAfterAck": true,
+        "finishedAt": "2026-10-21T05:46:06.754Z"
+      }
+    },
+    {
+      "name": "restored",
+      "status": "passed",
+      "durationMs": 1063,
+      "result": {
+        "phase": "restored",
+        "platform": "linux",
+        "architecture": "arm64",
+        "node": "v22.14.0",
+        "yjs": "13.6.33",
+        "tls": false,
+        "tlsVerificationEnabled": true,
+        "startedAt": "2026-10-21T05:46:18.764Z",
+        "accountsPermissionsDocumentsAssetsPluginsRetained": true,
+        "realtimeConvergence": true,
+        "persistedAfterAck": true,
+        "finishedAt": "2026-10-21T05:46:19.098Z"
+      }
+    },
+    {
+      "name": "actual Linux Chromium UI restored",
+      "status": "passed",
+      "result": {
+        "schemaVersion": 1,
+        "phase": "restored",
+        "status": "passed",
+        "startedAt": "2026-10-21T05:46:20.756Z",
+        "platform": "linux",
+        "architecture": "arm64",
+        "independentBrowserContexts": 2,
+        "tlsVerificationEnabled": true,
+        "chromiumSandbox": true,
+        "caTrust": "Fixture root imported into a fresh HOME/.pki/nssdb; no ignoreHTTPSErrors or certificate flags.",
+        "steps": [
+          "UI login Alice over trusted HTTPS",
+          "UI login Bob over trusted HTTPS",
+          "Alice creates and edits a sticky note; Bob edits the same live text; both concurrently insert and converge",
+          "Browser-authored object from the original volume survives restore into the new volume"
+        ],
+        "chromiumVersion": "156.0.8078.4",
+        "comparison": {
+          "source": "plain canvas document previews",
+          "equal": true,
+          "editorDOMTextsEqual": false,
+          "remoteCaretWidgets": [
+            1,
+            1
+          ],
+          "editorWordJoiners": [
+            3,
+            3
+          ]
+        },
+        "resultTextSha256": "00be9bb6e5065529d68731eb168318c43325b1e1d423858ea04ab9f70b2c1a19",
+        "resultTextLength": 30,
+        "finishedAt": "2026-10-21T05:46:25.526Z"
+      }
+    }
+  ],
+  "clientExecution": {
+    "processesPerPhase": 1,
+    "independentAuthenticatedYjsDocs": 2,
+    "physicalDevices": 0
+  },
+  "primarySources": [
+    "https://docs.docker.com/reference/compose-file/networks/#internal",
+    "https://caddyserver.com/docs/automatic-https#local-https",
+    "https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#streaming"
+  ],
+  "limitations": [
+    "Docker Desktop Linux VM on this Mac is not a separate physical server.",
+    "Automated independent Linux clients are not new human operator installation verification.",
+    "Headless Chromium UI is exercised inside the Linux VM; native IME and a separate physical device are not exercised.",
+    "TLS soak duration is reported explicitly and is not a production-load result."
+  ],
+  "testScriptSha256": "f1ac337d96657c9971b47b945dbb09ae3eadd4d43de660b4426778152d3fea73",
+  "testLibraries": [
+    {
+      "name": "yjs",
+      "version": "13.6.33",
+      "packageSha256": "98fdd1ee9edadf72f4608f5bfd8aa4a9f23fca05d2c56b11f5d0520cf267f85d"
+    },
+    {
+      "name": "lib0",
+      "version": "0.2.119",
+      "packageSha256": "342e94588b6c52baa00c14b403c9be794cfcad4a9319f6be00a9c86f9829074e"
+    },
+    {
+      "name": "isomorphic.js",
+      "version": "0.2.5",
+      "packageSha256": "3cb960fcbe36e6f5f60402d437272c44de2fdd6334ef239f448c589158d9a698"
+    }
+  ],
+  "browserDriverSha256": "5d2407a12a12cdf7e7166453a026ce57a0550b178a3846f2622fb7582232fc21",
+  "browserSeccompSha256": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34",
+  "browserTestBoundary": "Verification-only Chromium image, NSS CA import and separately frozen seccomp profile; not validation of the optional browser-host service.",
+  "stage": "completed",
+  "docker": {
+    "serverVersion": "29.3.1",
+    "osType": "linux",
+    "architecture": "aarch64",
+    "kernelVersion": "6.12.76-linuxkit"
+  },
+  "sourceSnapshot": {
+    "schemaVersion": 1,
+    "kind": "source snapshot only; not build or runtime validation",
+    "capturedAt": "2026-10-21T04:31:15.428Z",
+    "sha256": "06202ed53633e6d3c5375f0e58f1552b6d3f84b66ea940a1ae5af35ec523b08f",
+    "files": {
+      ".cargo/config.toml": "448d25149d4f484ddb5066b3aa362734d09826f86a5af51acb096648c6a0e53d",
+      ".dockerignore": "ae9812a58157a61847a9cbfcdaab224762f1f6fcc8f349ba8d9135e3e5288fdf",
+      "AGENTS.md": "8ee51e39926854262cbdb049c46c1d479c912be4c4df9e4ebcf2fd647209064f",
+      "Cargo.lock": "083618ec7225b5b51c82131e19eb7b4d5407e2accf4359ba5e77de717641fde8",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "README.md": "25810072723cbdb8e17cfc2d2dc48be0ab667b0a1e0b1ccd96ba26152fae19e2",
+      "TODO.md": "130ba244a870f942a88e25f113aef2629f99479a0e00cff06d3a3bf04ea87149",
+      "Taskfile.yml": "318ed740852233a28267e37c1da0f906afe0ea4dbc301bd38be96bdcd9818ba2",
+      "apps/browser-host/package.json": "db1bf5c0e3fa531ec2118c7879fda688554e8f0239be0017a0dcc862c42fe8da",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/web/.analysis/product-tests/extensions-sandbox-results.json": "52e47242812b8e2f91e238d80fe130c71a7dd1fa76d43d4ff54df332aaba804e",
+      "apps/web/build-ready.mjs": "33b07a84b58e2b632c8b8197f43a09510d7db7c7bb07c5dcbc1dbe3672e45c78",
+      "apps/web/index.html": "f0aa2aed3ea6b8ea5552baad99e2d0e6b84ae74033925ee980ef7ef7d3f91a1b",
+      "apps/web/package.json": "ff54339998b0d0d7b934973711c70539087907850f719c62638b67cef4b821e6",
+      "apps/web/pdfAssets.ts": "7c8a1b16336514b67587aabeeaa56a9e23b8ca544e25e7c1ab6838105ca99a0c",
+      "apps/web/playwright.config.ts": "0a4f280396a033cfa7b39b85fd6a4fa6cb7d21b4b6120e65ae7f3b5500622aaa",
+      "apps/web/public/libraries/catalog.json": "9790b9aabbc3b1099507f5b3b3224c538f33dff74c9a79d23dabd64a34b0e6db",
+      "apps/web/public/libraries/shadcn-new-york-v4.json": "4afe96f59581afd044499a92fb0c93c7d1b54345806522dfdd4127dc8074798c",
+      "apps/web/public/libraries/shadcn-source/ba1503c64472b82256d9de95e2e62c5901a38e8b/LICENSE.md": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "apps/web/public/libraries/shadcn-source/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/app/globals.css": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
+      "apps/web/public/libraries/shadcn-source/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/badge.tsx": "13a9380dfff853ee730c14a52df49f22aecd31f40f2998d7c1e7ec458b6e1650",
+      "apps/web/public/libraries/shadcn-source/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/button.tsx": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "apps/web/public/libraries/shadcn-source/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/card.tsx": "ef8305b12c3112dab42a4708b41b1ebcc042fa5ab4c20f039da8d45b09ed5059",
+      "apps/web/public/libraries/shadcn-source/ba1503c64472b82256d9de95e2e62c5901a38e8b/apps/v4/registry/new-york-v4/ui/input.tsx": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "apps/web/public/sw.js": "8ded19bc5f913dc37f295d2c379ce9cc9b2d2ae9409bc4ae0325c7b253161908",
+      "apps/web/src/AgentPanel.tsx": "7848b668bf6fbe9b452b7620d1f75e7376d35e9259875c81240576a71e451ee0",
+      "apps/web/src/ApiObjects.tsx": "e72deab84236c0ead7290f43d50244f92fdf2fe591256849733eecbfbcaa11ff",
+      "apps/web/src/App.tsx": "c438efe455de37d3948fc78f78ec840d5a56da2acdd90ce84a7c0e8288a1dc9f",
+      "apps/web/src/BrowserPanel.tsx": "76c019747ec6cd9ef5b86c854590e4c199dc36fae8cc1a7d57512cf49df1a460",
+      "apps/web/src/CanvasView.tsx": "aa707bc458aef24a4f54d8acc57f1919cde6b2c4e0a4dd338a0be2b442821858",
+      "apps/web/src/DataObjectBoundary.tsx": "cc5a54419df16a59acb075d6a7444feb8c9c21813e113f0ccce778c1d4e44683",
+      "apps/web/src/DataObjectView.tsx": "57cf464b29a6a6e69cb57e0325b493db165c021246656a454c5fd2bf3021543b",
+      "apps/web/src/DesignContent.tsx": "0215f2db44a47e3f40347d24fe9194fad76438221b4cced9ace13a7e2cbbc4ce",
+      "apps/web/src/DesignPanel.tsx": "c8440aff72e8c9c5a5244b94383110cfa038d78a62bab6ad31874001248df6bf",
+      "apps/web/src/ExtensionView.tsx": "c6f690ef982c4611bfb53704a46aeca70eb4a304948beb9c6e1df565887d0777",
+      "apps/web/src/IdentityPanel.tsx": "baaf009ea291e36839f55a561c9fcebf54f5af579593407f6bb10ba24b491197",
+      "apps/web/src/Inspector.tsx": "606e119da9f143be2b2142854c7777be26e8f69dbf2eac010bca79bb867463ce",
+      "apps/web/src/JsonObject.tsx": "05c8648f33baad789777fa3b809560b3218a89c564e7aedefc66e9e4d10c7212",
+      "apps/web/src/LibraryPanel.tsx": "f8b02290f4e3ee31c34a6904a2701cd887bc6db309b2f01bfc63557355c93858",
+      "apps/web/src/MediaObjects.tsx": "529a1d3d42d15291605609b86831918722afe2cf81d774199e83acd05c3a181c",
+      "apps/web/src/ReviewObjects.tsx": "593d5ec0212f104e6c534143a701cc1c26e95f133bc248586eda85cdb8ab6fa4",
+      "apps/web/src/RuntimePanel.tsx": "3c3a22aab52a3bedc9711e4259dd12379e4be7a9f642871123416594325408c0",
+      "apps/web/src/SnapshotView.tsx": "57586c60a5dc0de35dcd234e77107cfa001abe36ed430ff341d1c10165b4f936",
+      "apps/web/src/TableObject.tsx": "bbec732265f3e3744f76acc0aec2165c9643cc08e5236ebf23bae749ef195f5a",
+      "apps/web/src/TokenPanel.tsx": "f9293295745c6eb4b75d1da1709c99c649bfd6d4517e415a20e5ad75f39acf53",
+      "apps/web/src/TransferPanel.tsx": "9b8d63e80e86a4ecf0efeb81cd7b61d3caca97a6df9f6acffb235a2abc0dcd80",
+      "apps/web/src/agent.css": "f681e6cdb59d649d8203b560ebfa227bbdfebace1c5b937bce33c4c0f78fd441",
+      "apps/web/src/api.ts": "da42fe5fe7e51781e65ec65ca3c7b086e53b1bedbd59960426481e3b8debb857",
+      "apps/web/src/browser.css": "be334ca5fb44a6635690c6f227614f147c8f4936bf62cd7573163fdc963f8d9d",
+      "apps/web/src/content.tsx": "cd6ffb055a05459c49fff1047d702868c1b9bbb4d557d66f633c94e237f5a520",
+      "apps/web/src/cssTokens.ts": "c1204b8b490072ee2bc2e870a393aecda0c5367b1eefea793acc55b7267bc621",
+      "apps/web/src/data-objects.css": "44967092e858f5a2c8b8eccb2279041dd924b772ea76dcfd0149af8d958a32e5",
+      "apps/web/src/dataObjects.ts": "b7f6f817ce12ffdf2b73d6902bbba82a3feb37d097f3af360e570150bf625fa3",
+      "apps/web/src/design.ts": "1959a20fd9090a82c2abe6f3d893f4dddfec9ac69d0a3e3202d93eb06ab268c6",
+      "apps/web/src/document.ts": "1955837d7e579a3f891892183a0020b6771bfcf716148a4b38c6933213b36d30",
+      "apps/web/src/identity.css": "0214b73157efceb6653366459d4981f2bb3005bee0c67539759c424553b4e54d",
+      "apps/web/src/importExport.ts": "80b2729391a35917051d693293cde3b7c2bb015054cb305adeb315aff793f49e",
+      "apps/web/src/libraries.ts": "69ea761128f8db969800d392dabe963ca7fd5db4a061f9b744af88062ef7c1b6",
+      "apps/web/src/main.tsx": "847300df19cf12d150febff5ccaf62d48f9b51ae31e0072b57a22e3726851857",
+      "apps/web/src/presentation.ts": "dfc721922e9ae39992d6cb112320802973ee37669180612ff2b7b5483959407e",
+      "apps/web/src/style.css": "c5433e25126b3c93586773844aeb13692e00de50062db42ca9fc305f392af65a",
+      "apps/web/src/teamModel.ts": "27b7316c9baed1d33203dba40439a49341243a8b464f2e0c50f06e7d3505b464",
+      "apps/web/src/transfer.css": "cc3085db5701df1df4d75a87d9f23afb2882ac06c70a947bc1a297b10e92063e",
+      "apps/web/tests/agent-alternatives.e2e.ts": "f3fa149ce959c439f847d20d0507c0afeff5ebce5125ba343b0f5266c12b8176",
+      "apps/web/tests/agent-context.e2e.ts": "907af1f3406ad5f8d38963c97bc5296ce0265512328b2a6db67edc4ab714206c",
+      "apps/web/tests/agent-extensions.e2e.ts": "bb00aa53a71c9ef2e1da56408a868b18ca2e68f4b603ac62920f936fdcc93c06",
+      "apps/web/tests/agent-vision.e2e.ts": "52092f8169dccf84a397d38af9dde15906186aefaa2c630a345642fc595f9173",
+      "apps/web/tests/agents.e2e.ts": "52c8fc715c8559cfcaa42a9424cf9955d9f0663c8d05b29d1e7bcf5342faf46b",
+      "apps/web/tests/artifacts.ts": "1bb98beda5a1a4d5c66a303bac8d9a40a80b044fd8a464060bb59d2c6501327f",
+      "apps/web/tests/collaboration-conflicts.e2e.ts": "fc05293b71b5548f5e8d6c8ed06bd54f2478f1629eecdb819e35d8872bc59f7c",
+      "apps/web/tests/collaboration.e2e.ts": "a89f2c092be2fad7024714eb3e214bbb5647ddc8721b60f8c3233b9608b95c5b",
+      "apps/web/tests/create-runtime-fixture.py": "7bfe0eb169a305f331121912af848b7c2364a933e9b05ade9040a24b472412c6",
+      "apps/web/tests/css-tokens.e2e.ts": "f34b63a2a17431dbd69d25d0728aa0fab6a3adb9b72f079de7e9f97b95ca4462",
+      "apps/web/tests/data-objects.e2e.ts": "a52443456d8737585778797baf95212ad5a9ed1fdcbda9e39938e5f7dda5f867",
+      "apps/web/tests/dataObjects.test.ts": "64e10f90b6d95a3c63982f403bba5c5163bae8121edecd75032a1c355e622b6b",
+      "apps/web/tests/design-assets.e2e.ts": "44e40f19fd3e504415a13d4eb68190b6e1484aac2ed630ef1961ace7c4f26735",
+      "apps/web/tests/design.e2e.ts": "9a3cb1716e5ff40142ea1fb02089357596e9d76d759e2d151ad2baa669adb513",
+      "apps/web/tests/design.test.ts": "39bdf763378ac1dffa7dfa1546f78ddf3c60c8de336ddd01975a6a1f16974854",
+      "apps/web/tests/document.test.ts": "6ede6fe3351fc7ae8a14b785f9e2b1ec3cee45457bb3a4ba6a9f245713071405",
+      "apps/web/tests/extensions-lifecycle.e2e.ts": "9c71b56158a9719ad554c3097aff751fc4831ba842d9d94d6eecf5f388da08b6",
+      "apps/web/tests/extensions-sandbox.e2e.ts": "fd894d733ac45c1b6b2219eb46038fdf5a8b7eaaa10d7246d27780ec471eb60c",
+      "apps/web/tests/external-agent.e2e.ts": "c2ce1c1157fa9977d3c1ca10aaac2d95a8e38f17bec8a1c420462f36c83e7f17",
+      "apps/web/tests/fixtures/openapi3.json": "7cc9f58ee889a6fafa5ba23266642ce9216877fb1152e4fdac314bfbb661ecea",
+      "apps/web/tests/history-snapshots.e2e.ts": "bcaef9f904bc8433bdaefb7aacc9010ac81f7821a8da8b6588f1daf9754b015d",
+      "apps/web/tests/http-request.e2e.ts": "4b29f25884b312ed8aae9ee2544414676fba239b13024e6e4beaffae577f1465",
+      "apps/web/tests/identity-smoke.e2e.ts": "dc382aa29caadf79a1aea1359cab0c05177f83238ff34ae2fc42a7492fdbfd86",
+      "apps/web/tests/importExport.test.ts": "302ba216e3a5193a84980a0d7922c84de4e32f565f278857d0ded149fc60e3ae",
+      "apps/web/tests/libraries.e2e.ts": "e6b1e70a44013aedc993ab7d965536d8edbdb0177fab3860a038740ee0695086",
+      "apps/web/tests/restore-summary.e2e.ts": "7d675610c1b39868fac7cf830dd9865a185b0e9ab13e1861bd523416cc9ebf08",
+      "apps/web/tests/runtime.e2e.ts": "f036578b04980a5d4ef62e1c2701168fca5eb1214e4aca258fd9416cb00ce66d",
+      "apps/web/tests/snapshot-ui.e2e.ts": "3cfbd0d3b3e09e8870e1fc88a986b10155bca51ab5549213a493651b6d4a6e42",
+      "apps/web/tests/sync-observability.e2e.ts": "6e5a8b6c732ef129da36d253c917031052fe72e58cf97f0a7cc5110dff14d9fa",
+      "apps/web/tests/transfer.e2e.ts": "a2fc428e8330cb2951488bb195f326b86cd26054b80f2db99eb42324c159918a",
+      "apps/web/tsconfig.json": "d578c6ab8bb7d42b424acd8add6df17148ae946ebcee1139fc23e566763a80a6",
+      "apps/web/vite.config.ts": "215bf86d9e6f4f69839020644ad7f8a453e00009cd7fe464d6be0ed35cf5451e",
+      "crates/wa-cli/Cargo.toml": "5d95568585dff6c26315997d528b9a00e6e0d8e9edaf0a8cdfe082be462d448a",
+      "crates/wa-cli/src/agent.rs": "0e8ee966bd3c2234535d899e6e1332d112e7bb0bf36a78ed65b46253762acb2a",
+      "crates/wa-cli/src/agent_worker.rs": "79eafe46d466d0024d5bf487a096924fb9b1d64c9fc2a54656fdd129aa061c64",
+      "crates/wa-cli/src/api.rs": "252b91411e696ebe80278f8cd8c9b214320842fe28410806bfb504b86fb4fec0",
+      "crates/wa-cli/src/browser.rs": "b5ab2e51699bc823bf03846c9f3403790c4263e07401451e80f08eb93317e511",
+      "crates/wa-cli/src/config.rs": "1edeeb19b02b34fbc9118956ba0a2f047196b9d4f0a5efc07355a91be0a38cb4",
+      "crates/wa-cli/src/history.rs": "e73e8f45f9f8aa1c1b56518ceec37cbd53f5a78557661a065badb52f1b026e05",
+      "crates/wa-cli/src/identity.rs": "e92dfa4af3f8af67840750008dc15d5cf662776b1450c1ed87903b23a0fb6853",
+      "crates/wa-cli/src/main.rs": "85a8355c922120cab7e61faeaeab9aa38a9393437fbc641db12e50d14e46d3ca",
+      "crates/wa-cli/src/plugins.rs": "ffe628e3febf5b8d202b572061bcbb94fcc3a55e797177be22574cc8df1dc297",
+      "crates/wa-cli/src/runtime.rs": "a9f366e3d335d1d47c6023e5a6f3012ef4fe3c03eeaf58b0f729df6aeb73d660",
+      "crates/wa-cli/src/snapshots.rs": "b927c0a50a73b28b535c5b7d8ae48d39338543adfec17af0b296c434f1cabe69",
+      "crates/wa-cli/tests/contract.rs": "752a69d2916b06240b8a2db2bf91cf869128102feffd7f26c2569a5ef98243e5",
+      "crates/wa-core/Cargo.toml": "d14427cc08256957ad712dd9bffa6bcaf33245bd7696ee9ca6bbaaf793e2fac2",
+      "crates/wa-core/src/context.rs": "bae8e1873b71ff767fbeba03915a9adc90c5fad6a3570499a0dc01b9ec3cb517",
+      "crates/wa-core/src/lib.rs": "fd74327dcfee1c3ceb9d22d7fe36201339605acac5b72981d5cc02f0b47b3a3e",
+      "crates/wa-server/Cargo.toml": "4bfc20104290498f25f56f643db30cfac357c0bd1a505eba4c56b838e2ae0a47",
+      "crates/wa-server/src/agents.rs": "0043fc89168509ba5b361230d78658b5d72310e6820d32c85958ea8cc5369221",
+      "crates/wa-server/src/agents_tests.rs": "4aa084dde6e0f2f7d29dd7c4abe5e6b1a628cf535a15b1df0d746a8da3391322",
+      "crates/wa-server/src/assets.rs": "31c29958f64f1026179bee6288cee506f44908079377a425d3d3b07373cc1d58",
+      "crates/wa-server/src/assets_tests.rs": "d25cc7c7939306d4925f531eae7fc63dd476c52d6b2c2a66558d69af5acb9fb4",
+      "crates/wa-server/src/backup_tests.rs": "7ef534008c9e63a2484edfd3e62602e223a03e0603ad764e0dc9c9a6929edbcb",
+      "crates/wa-server/src/browser.rs": "bf58a45376afebc98a6e108e619e9527ac611bb2a124160012e8be77404dca02",
+      "crates/wa-server/src/dashboard.rs": "5b212aff982dcc9180249f580f5ac6bff7e9c4876093bd7910eb671df1271bca",
+      "crates/wa-server/src/data_tools.rs": "7e11597f449d1ee8855af35ce00b47b3731df3b2719a4a9acdfcae537ec735cb",
+      "crates/wa-server/src/identity.rs": "d466dc76a23f93f26f72552b4c3478df469c0eb39291b89d6fedd5f69174d00a",
+      "crates/wa-server/src/identity_tests.rs": "40f8040822803de153c3e3c5eb6523751fc573e709fcf2a48d078e3dfdca9660",
+      "crates/wa-server/src/live_browser.rs": "190658eb0eacbcee34a606d12b30fbc23934d705c15f76d1b98310832cc6c328",
+      "crates/wa-server/src/main.rs": "38abd8d305623e6d3613042788661f5278099e6e221151e6830ec6341275efc3",
+      "crates/wa-server/src/metrics.rs": "8a17bdd5e4d21cb82cea0217753bdc3e3655191fc6349700928831e189c0d1b3",
+      "crates/wa-server/src/operations.rs": "48e4b933efc7ff21257ea2f8c6df29589597852086a418f04925bcea9200e32a",
+      "crates/wa-server/src/operations_tests.rs": "ead0060e8f6af55f5353ce5c5131e8e8abc8c1288dfdac4ba7447c3f626880d0",
+      "crates/wa-server/src/plugins.rs": "f5ee27d671bcd5e771a0a73c9415bdd98d702305aade8210fe3d428faafd4d81",
+      "crates/wa-server/src/plugins_tests.rs": "ea721bceb2ddefad952bca58b7724cc5ad3b5bbd7a0157104a89e9f9425c95d6",
+      "crates/wa-server/src/review.rs": "547f521d6d4238ea2b6e9c8b3b3ce5b8c8a9d0da6b012cc993ab41fe1d5d075b",
+      "crates/wa-server/src/routes.rs": "b7595cea7e9f27a4dd6fd6e30efdd40f5c38232dce4525cfa914968a0bbedcf7",
+      "crates/wa-server/src/runtime.rs": "1ef06ebc8ed6ab4a078ad872d37e5b5fd48bba258d41ed3231d5844e47ac2df4",
+      "crates/wa-server/src/runtime_tests.rs": "a6c5ea079f776c458671c2735d6019bdb0101c372cde5c2e7250bc33b0321dcb",
+      "crates/wa-server/src/snapshots.rs": "a7fc49b24527df6c4b1dc15f362772282c242596bba0877ebee863a23d8559bc",
+      "crates/wa-server/src/snapshots_tests.rs": "403c97e6863908ed380e0a913b70cbd3e3d3d64a66f867edf2a89b3d2da1a27d",
+      "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+      "crates/wa-server/src/store.rs": "559f5ceb3684298a190555959e85805e9a2824ff05c48c0ba112bdaa0e2cf38f",
+      "crates/wa-server/tests/fixtures/counter-v1.json": "cfd84e4ee38f20e972f24a543b7f4527ef75692cbf682948dc11f75b7930946c",
+      "crates/wa-server/tests/fixtures/counter-v2.json": "36c94a44ba5e89ab7c55dff1da91a62df8f2f2d2ae73caa49e05aac3801b1b05",
+      "deploy/Caddyfile": "8350319613cf6988d3abbfaa469f15bf054c124e2879672b5b17fc0d19155d97",
+      "deploy/Caddyfile.internal-test": "c9ddec887b936b6001ddd8ff13aebb09488b7121c1916716c2da0b65170d905a",
+      "deploy/Dockerfile": "707deafd27547ad3b5a130bd9e18c15b23e12a0e446ad018c07e3be26f7973d2",
+      "deploy/README.md": "a1b6a5451bd692c5ee3cbaa194a45037c8ecbe8ac6981ca2359144634646c93d",
+      "deploy/browser-host/Dockerfile": "8faf420f68fba115cfa8c54758f488b1391b2d901ce596e196e589b235360651",
+      "deploy/browser-host/README.md": "a0fbc0c50e3edd3046a3a0de968571261977c4c8f82c88006329d6360a36e1e6",
+      "deploy/browser-host/compose.yml": "4e0d95ddc62f2f6a39d417bdd0ab45edc66f8984f7d161d840e8d1b2a486a4ff",
+      "deploy/browser-host/notices/Playwright-LICENSE": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "deploy/browser-host/notices/Playwright-NOTICE": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "deploy/browser-host/notices/Playwright-ThirdPartyNotices.txt": "b17ac0bd6f4b8207e440639cc8e0ba1bf1d9eaf9b12236764ab93b346c7abd8e",
+      "deploy/browser-host/seccomp_profile.json": "cc3e61cabda6bbc1e53e54d27ba4d55a9d3be829b6dd1a596f4a7b31b1cc7849",
+      "deploy/browser-host/upstream-tag.json": "7c76cc173b96191b00db5ca61e18cf73be1baff141fb85f24f504b9511b99b00",
+      "deploy/compose.tls.yml": "b9e2d9fc2815fac1baaf64c3252dbce1e741979362e0e14ab645f21a43a023c5",
+      "deploy/compose.yml": "30f6ed9a42bb0ec1fb455336790906732f5824dd91361b205f45d50df02e72d2",
+      "deploy/notices/README.md": "be8071d239419c7ef1275bb4b8d3de53932641df8730853a2e96cb0e6d35c894",
+      "deploy/notices/object_store-0.14.2/LICENSE.txt": "240b8a39fdfd2bd3b3539c02e34466334884fc84b056b57f06e9da35323ecd97",
+      "deploy/notices/object_store-0.14.2/NOTICE.txt": "db0ba6e84734d37277ceae9dcca1ffbbb2f8e80e9c1db34e3788100792458c63",
+      "deploy/testing/minio.Dockerfile": "f08bec0335a8f41e36331aa5fbd0b3fe0d2a712078ee39453c1121ccd6672d19",
+      "docs/README.md": "0c2cc45d87d444876e9df9b28f12dbb4f0f20a0c9d714ea174653b9c71266924",
+      "package-lock.json": "2ec31abca41ffc9ae7d47d0a80fb7cbb6d3b9131688e942c33deefdce27e3289",
+      "package.json": "005fb5cb7fe17eb8cb6efcf4037dd0f35068d0d70fe4b2c6ab13f31a95eae86f",
+      "scripts/dev/browser-host.mjs": "42390751f9e3cd74e55193c48da44af65910c4ec636bda66c2c2d4660e7c8d65",
+      "scripts/dev/desktop.mjs": "3d29440c52c033d76efe49553a25d3d9db69bff42bb998aaac4995ba8665eb00",
+      "scripts/dev/manage.py": "0bba57eaf9a872a734d854f1a7f4eff53afea1e67009a68f007291e66ddc35f5",
+      "scripts/dev/product.py": "779f6328cb7e277d0053f31226ce0eabecc0c2e7d949ace90dcde8bb3173e657",
+      "skills/README.md": "bf025373282459666d92905b885e59ae64fdb1a5eceb3ca8c51db815ea46ee3a",
+      "skills/link-workspace/SKILL.md": "81088d0bfceb70c5e3ff4299e94d9ceafe486a26d00e49f7edb4d04ec49ee120",
+      "skills/plan-feature/SKILL.md": "89c088e73598c1e67c45454205452260ca2722b44f2e0e8e631cf062582a721c",
+      "skills/propose-changes/SKILL.md": "63940f65990c0a0102bdfa1c070c3b7aca7aeb59b230e1e0bacb8c9882244758",
+      "skills/review-frame/SKILL.md": "9a9a7262bf9f9cda161b44be61f18b33c79ea3b2d47eff8c5a018d5de1a13af4"
+    },
+    "buildUsedThisExactSnapshot": true
+  },
+  "frozenBuild": {
+    "schemaVersion": 1,
+    "kind": "frozen source image build only; installation and collaboration are separate",
+    "status": "passed",
+    "finishedAt": "2026-10-21T04:34:47.897Z",
+    "sourceSha256": "06202ed53633e6d3c5375f0e58f1552b6d3f84b66ea940a1ae5af35ec523b08f",
+    "image": {
+      "reference": "workanything:installation-8d608b4a",
+      "id": "sha256:6006c99d0d4f78e063775f5ec974008fe64c0b40c1c2afc8ca2ef21cf8d467f0",
+      "os": "linux",
+      "architecture": "arm64",
+      "user": "10001:10001"
+    }
+  },
+  "image": {
+    "reference": "workanything:installation-8d608b4a",
+    "id": "sha256:6006c99d0d4f78e063775f5ec974008fe64c0b40c1c2afc8ca2ef21cf8d467f0",
+    "created": "2026-10-21T04:34:41.127410928Z",
+    "os": "linux",
+    "architecture": "arm64",
+    "user": "10001:10001"
+  },
+  "runtime": {
+    "identity": "uid=10001(workanything) gid=10001(workanything) groups=10001(workanything)",
+    "libc": "glibc 2.36",
+    "serverLibraries": "linux-vdso.so.1 (0x0000ffffb646c000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffffb5130000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffffb5080000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffb4ed0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffffb6430000)",
+    "cliLibraries": "linux-vdso.so.1 (0x0000ffffa1e6f000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffffa1710000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffffa1660000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffa14b0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffffa1e20000)"
+  },
+  "auxiliaryImages": [
+    {
+      "reference": "node:22.14.0-bookworm-slim",
+      "id": "sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b",
+      "os": "linux",
+      "architecture": "arm64"
+    },
+    {
+      "reference": "caddy:2.9.1-alpine",
+      "id": "sha256:b4e3952384eb9524a887633ce65c752dd7c71314d2c2acf98cd5c715aaa534f0",
+      "os": "linux",
+      "architecture": "arm64"
+    }
+  ],
+  "network": {
+    "name": "wa-selfhost-29330503-closed",
+    "driver": "bridge",
+    "internal": true
+  },
+  "browserImage": {
+    "reference": "workanything-installation-browser:0.1.0",
+    "id": "sha256:b78fac7c1013ef64f5813e596da5315c33210c66027753ab606c9f27d958f661",
+    "user": "node",
+    "os": "linux",
+    "architecture": "arm64"
+  },
+  "backup": {
+    "includes": [
+      "documents",
+      "history",
+      "accounts",
+      "permissions",
+      "assets",
+      "plugins",
+      "sessions",
+      "identity-settings",
+      "personal-cli-token-metadata",
+      "operator-settings",
+      "private-server-configuration",
+      "snapshot-generations",
+      "snapshot-assets",
+      "review-authors",
+      "restore-receipts"
+    ],
+    "hash": "aa9e67348937aa07c235d039b63fe97f5c765c02002a199fa10334da039ded6a",
+    "sqliteHeaderReadWriteVersions": [
+      1,
+      1
+    ]
+  },
+  "finishedAt": "2026-10-21T05:46:26.810Z"
+}

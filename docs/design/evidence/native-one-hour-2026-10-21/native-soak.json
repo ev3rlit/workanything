@@ -1,0 +1,6815 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T15:13:14.556Z",
+  "status": "passed",
+  "mode": "one-hour",
+  "targetSeconds": 3600,
+  "cases": [
+    {
+      "name": "explicit isolated own X11 registration and production server gate",
+      "status": "passed",
+      "details": {
+        "exactOwnWindowOnly": true,
+        "sourceHandleNotExposed": true,
+        "sandbox": true,
+        "platform": "linux-x11"
+      },
+      "durationMs": 2182
+    },
+    {
+      "name": "actual Electron product private frame and denied observer",
+      "status": "passed",
+      "details": {
+        "ownerDecoded": true,
+        "decodedBluePixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "observerDenied": true,
+        "cliFrameBytes": 13996,
+        "cliFrameSha256": "2af66c4ab2ed63b9fcc22975710cf43cc6ee3633da280a17b3106a553ab8c359",
+        "observedAt": "2026-10-21T15:13:36.213Z",
+        "privateFileMode": "0600",
+        "noDesktopPermissionsExpanded": true
+      },
+      "durationMs": 19458
+    },
+    {
+      "name": "start actual changing stream and two-GUI observation",
+      "status": "passed",
+      "details": {
+        "actualSecondsTarget": 3600,
+        "clockTickIntervalSeconds": 5,
+        "guiSampleIntervalSeconds": 15,
+        "cliInputIntervalSeconds": 60
+      },
+      "durationMs": 1876
+    },
+    {
+      "name": "final explicit PNG and host restart retain document image",
+      "status": "passed",
+      "details": {
+        "snapshotBytes": 24999,
+        "sha256": "0275a5c9fa6b2ebf274188fd3e65a263aa6798c2a0cc7bd19501830220800e7d",
+        "width": 720,
+        "height": 480,
+        "bothGuiFallbackDecoded": true,
+        "restartRegistrations": 0,
+        "restartSessions": 0,
+        "oldSession404": true
+      },
+      "durationMs": 3121
+    }
+  ],
+  "scope": "Actual selected own OS window on isolated Linux X11/Xvfb, opt-in native host, production Rust/CLI, unchanged Electron product main.cjs and second authenticated GUI. Diagnostic300s and smoke60s never prove the full3600s period.",
+  "liveUiObservation": {
+    "mode": "product-live-canvas-v1",
+    "selector": "[data-object-id=\"native-fixture\"] .native-window-stage > canvas",
+    "loads": "Accumulated differences in the product completed decode-and-draw frameSequence, including reset segments after revocation. No img load or copied observation canvas.",
+    "freshness": "Product frameDrawnAt timestamp after actual drawImage.",
+    "pixels": "Direct two 4-byte getImageData reads at clock(100,220) and command(320,220), at 1Hz and during observations/input waits; timer stops on pagehide/unload/reinstrument."
+  },
+  "limits": [
+    "Own test fixture and dedicated X11 display only. XTest is OS-generated input, not physical hardware.",
+    "No Windows/macOS/Wayland/PipeWire or arbitrary external-user window support claim.",
+    "Global X11 input focus can race other local apps; use a dedicated trusted X11 session.",
+    "Earlier A/B/C runs used img-load observation with an extra canvas copy/readback per frame; this D observer also changes that measurement overhead. A memory difference is not attributable to the product UI change alone."
+  ],
+  "freeze": {
+    "web": {
+      "sha256": "104ccb4c0b448496b5a37b66be72bd19d8a6901172af28b690dd01d9ed584c2b",
+      "builtAt": "2026-10-21T14:49:58.364Z"
+    },
+    "sources": {
+      "crates/wa-cli/Cargo.toml": "c232cbda9b42bf3ca9adbbd2a7abc3cdd785782b7964026c8efde13c0274ea25",
+      "crates/wa-cli/src/agent.rs": "0e8ee966bd3c2234535d899e6e1332d112e7bb0bf36a78ed65b46253762acb2a",
+      "crates/wa-cli/src/agent_worker.rs": "79eafe46d466d0024d5bf487a096924fb9b1d64c9fc2a54656fdd129aa061c64",
+      "crates/wa-cli/src/api.rs": "252b91411e696ebe80278f8cd8c9b214320842fe28410806bfb504b86fb4fec0",
+      "crates/wa-cli/src/browser.rs": "3a220432891fe042bbea50b1fbf9602f60258ce8b1398ca301cff0743021632a",
+      "crates/wa-cli/src/capabilities.rs": "f79b0f27cdf36abb9b46c4269f608ad7e2e0cf217a30a543a82deb2e1d286f37",
+      "crates/wa-cli/src/config.rs": "6ca2d3511b6b1b464b368701655a722d8598804efdb1a6fcc7ce53c0886014c8",
+      "crates/wa-cli/src/history.rs": "e73e8f45f9f8aa1c1b56518ceec37cbd53f5a78557661a065badb52f1b026e05",
+      "crates/wa-cli/src/identity.rs": "e92dfa4af3f8af67840750008dc15d5cf662776b1450c1ed87903b23a0fb6853",
+      "crates/wa-cli/src/main.rs": "1c05a3f0c2d59f364a5a559469d3a59aaf9cdd04372401805e3621304c00b910",
+      "crates/wa-cli/src/media.rs": "58c709fac3e089287e828b42813163b6af82c1b9d78b09e0a46606620adb59a0",
+      "crates/wa-cli/src/native_window.rs": "831ec160466f8a4ab17a0d78f2fcffb59f2c504dee4c2432097d4ae3850bccac",
+      "crates/wa-cli/src/owner.rs": "030352ad984a76823bf54f0f531dbbf45fe4ac151e6f9a08aa1d6750184590e6",
+      "crates/wa-cli/src/plugins.rs": "ffe628e3febf5b8d202b572061bcbb94fcc3a55e797177be22574cc8df1dc297",
+      "crates/wa-cli/src/runtime.rs": "1f8bcab8e33d3b39514c8de1047a2d8929ba6955ec652d685f66beba83ee9458",
+      "crates/wa-cli/src/runtime_code.rs": "588f17cfd47994dc97ef8434a00e71a376b4e53c601bcbde5466143941f0e2be",
+      "crates/wa-cli/src/snapshots.rs": "b927c0a50a73b28b535c5b7d8ae48d39338543adfec17af0b296c434f1cabe69",
+      "crates/wa-cli/tests/contract.rs": "9dc5961e18571c53b7793c02a7e70a68549852a07447c574e6aeba9e4cdedd9d",
+      "crates/wa-core/Cargo.toml": "ec63ba5a8b3b5b62dc65582747775aa0134492341cbe3e4e9e76ec2e16aeb97a",
+      "crates/wa-core/src/context.rs": "12b33849fccd9ea77606b8831065b471469d130a3b3c75f93a9601f0385057f1",
+      "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+      "crates/wa-core/src/object_views.rs": "6cbbf422fb2e45dafcaf99ccb00c23f630dccf3629e8bb90b8157c306c821ff2",
+      "crates/wa-server/Cargo.toml": "cf5a8992bdd75e345c617d86f7ad6e01a085b8c41a27b744900bb79aad966064",
+      "crates/wa-server/src/agents.rs": "0043fc89168509ba5b361230d78658b5d72310e6820d32c85958ea8cc5369221",
+      "crates/wa-server/src/agents_tests.rs": "4aa084dde6e0f2f7d29dd7c4abe5e6b1a628cf535a15b1df0d746a8da3391322",
+      "crates/wa-server/src/assets.rs": "31c29958f64f1026179bee6288cee506f44908079377a425d3d3b07373cc1d58",
+      "crates/wa-server/src/assets_tests.rs": "d25cc7c7939306d4925f531eae7fc63dd476c52d6b2c2a66558d69af5acb9fb4",
+      "crates/wa-server/src/backup_tests.rs": "7ef534008c9e63a2484edfd3e62602e223a03e0603ad764e0dc9c9a6929edbcb",
+      "crates/wa-server/src/browser.rs": "bf58a45376afebc98a6e108e619e9527ac611bb2a124160012e8be77404dca02",
+      "crates/wa-server/src/code_runner.rs": "9083f40d5fa8baaf7f9807e306517ce9b4b946a0740dc3a213df3cf3893c7e0f",
+      "crates/wa-server/src/dashboard.rs": "8961af7521df54b0fe09e2a9f1505d0ab78e884f230f9d21512200715be66914",
+      "crates/wa-server/src/data_tools.rs": "7e11597f449d1ee8855af35ce00b47b3731df3b2719a4a9acdfcae537ec735cb",
+      "crates/wa-server/src/identity.rs": "d466dc76a23f93f26f72552b4c3478df469c0eb39291b89d6fedd5f69174d00a",
+      "crates/wa-server/src/identity_tests.rs": "40f8040822803de153c3e3c5eb6523751fc573e709fcf2a48d078e3dfdca9660",
+      "crates/wa-server/src/integrity.rs": "582b55710fa178a554c99c976f0f7cdb3ab13591ef1f0811dc898b9e089ad733",
+      "crates/wa-server/src/live_browser.rs": "1de291af939d6469fd541a622957ad29e03098d871de855f1f7a571db65d2b46",
+      "crates/wa-server/src/live_window.rs": "29006c65a8a2be26c0766d53d6fd754c416acf75066c7d7d489cf7857114968d",
+      "crates/wa-server/src/local_owner.rs": "46820276a4e0c06baa1890bca82a7acf6c455ba002fed8de72cfb2aa7814bb4c",
+      "crates/wa-server/src/main.rs": "8d6e1516e2c92c76f7a082807232287e259cf283128f4688f408df6de78bc115",
+      "crates/wa-server/src/media.rs": "58f104e664f439fe175f7783e702d3cb1cf2e04c8bf8a3725748d7999a3738de",
+      "crates/wa-server/src/metrics.rs": "8a17bdd5e4d21cb82cea0217753bdc3e3655191fc6349700928831e189c0d1b3",
+      "crates/wa-server/src/operations.rs": "ce4884f7030445d1c18d1b889f31d765a6c9d9b0f7b83c359a712ce03a64f38f",
+      "crates/wa-server/src/operations_tests.rs": "ead0060e8f6af55f5353ce5c5131e8e8abc8c1288dfdac4ba7447c3f626880d0",
+      "crates/wa-server/src/plugins.rs": "f5ee27d671bcd5e771a0a73c9415bdd98d702305aade8210fe3d428faafd4d81",
+      "crates/wa-server/src/plugins_tests.rs": "ea721bceb2ddefad952bca58b7724cc5ad3b5bbd7a0157104a89e9f9425c95d6",
+      "crates/wa-server/src/review.rs": "547f521d6d4238ea2b6e9c8b3b3ce5b8c8a9d0da6b012cc993ab41fe1d5d075b",
+      "crates/wa-server/src/routes.rs": "3e9c627b2af90f4d04216aace9a8661f588c84addf5b576b289f68f9f6bc53de",
+      "crates/wa-server/src/runtime.rs": "7bc97142cbbe2244c53e0b7840e659c6f173784711b5d94b232e9b669bbf5e09",
+      "crates/wa-server/src/runtime_tests.rs": "a6c5ea079f776c458671c2735d6019bdb0101c372cde5c2e7250bc33b0321dcb",
+      "crates/wa-server/src/snapshots.rs": "5db20393dfe3d2c389140d88de09561434d1393b0aaf89c26842ec58284f3c8b",
+      "crates/wa-server/src/snapshots_tests.rs": "403c97e6863908ed380e0a913b70cbd3e3d3d64a66f867edf2a89b3d2da1a27d",
+      "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+      "crates/wa-server/src/store.rs": "0a1d807ba89af88c2d5b1d01f7bc5c9c9ba63f5e25b89b2cef5343e8f1a184c1",
+      "crates/wa-server/tests/fixtures/counter-v1.json": "cfd84e4ee38f20e972f24a543b7f4527ef75692cbf682948dc11f75b7930946c",
+      "crates/wa-server/tests/fixtures/counter-v2.json": "36c94a44ba5e89ab7c55dff1da91a62df8f2f2d2ae73caa49e05aac3801b1b05",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "deploy/Dockerfile": "4907d0949a4744ce493d89763b5cba4b415174e724f913ad14647db266088d69",
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/capture.js": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/tests/capture-buffer.test.cjs": "a11aae0db70c7da5abec1ddae841cf01146304dae32e96864cd671cc904ab1f5",
+      "apps/native-host/tests/open-lifetime.test.cjs": "6c9077f992bba5459090cb107a90c5cbd34b5175804f1fa412cbb145a46bd48e",
+      "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+      "apps/native-host/tests/register-args.test.cjs": "f6548061b436f9e4963a24d3536f9d0d503f57029fe70ead68e58636a986db6b",
+      "apps/native-host/tests/x11-focus.test.cjs": "582ad95f8ef2df53a060f00adab490ab50b4f6d6481f0986ba874e8395da83f0",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "scripts/native-window/buffer-isolation.mjs": "dfae1d8847d9921d2ff40ba723c157332b4c66edc895c27170e99411ea51b803",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+      "scripts/native-window/focus-fault.mjs": "af8ff93e39dea49335e82f39ebb9c3c4c1e8865ed58da05430011b65809c4e18",
+      "scripts/native-window/host-smoke.mjs": "4aa15ad403205c2544c2038ca83ca68d7fc84c4689d869fd34196539820eed48",
+      "scripts/native-window/input-order.mjs": "208e716299feda828c6de0ca323275e5bed53e813e3dd53cecab62715d10c4e1",
+      "scripts/native-window/product.mjs": "4ff2c3daf1e8299218d6d27abd7ab54b3e198af2098d224c3fa0cb44b12a825b",
+      "scripts/native-window/registration-cycle.mjs": "3b5e99da49c8e0d8e84405012fd2de7a2e2d65f0ae9b2ba28f97126b92a0763c",
+      "scripts/native-window/run.mjs": "afdf442cdb581229046dcb089fa840a34c38332e21d0cfa9240ab6ba0cb46143",
+      "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+      "scripts/native-window/soak-memory.mjs": "412a32e677a843773e70ee100d87713dfed506c823876195b5e8ef8ff9f8483a",
+      "scripts/native-window/soak-run.mjs": "9f26def20a7d8df584c5ecf5c8bac2ebbf694250a393ad2e1723c49bfde6f1e0",
+      "scripts/native-window/soak.mjs": "25d3747ac376c7bb9f32b792acefbd9f984089809469993f562cd57005644cec",
+      "deploy/native-host/verification.Dockerfile": "802810629d40429d097c3baa5adae9f0b1395fe449e6bd72b3f3d841b947d2c3",
+      "apps/web/src/NativeWindowPanel.tsx": "d3a455f0ee1dd9d7d24cf171a046ad6ab03202b54f8e7890a00d61cad3bb49a6",
+      "apps/web/src/liveFrame.ts": "672ef94744ee0b72b71d72b40d9a1f2135152ccf3f54b3e2e181f85dceaed25f",
+      "apps/web/src/native-window.css": "f0e3c75d413118fc84088ce8e5e64e4c62dddc3e720488cbb665023d1de92ca8",
+      "apps/web/src/content.tsx": "8dfbc798277fcb032189d44ba5b4459bd2932566dcd793f3ea313abdd5f17327",
+      "apps/web/src/Inspector.tsx": "c13a4e22b553156c06913d6c7ceccc8ef9aabfaac1097dc92ade034ef3479227",
+      "apps/web/src/importExport.ts": "637c8b8f58394568eeb9f6592c55f59bedd8972b5d70b21afca3824b4961b768",
+      "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+    }
+  },
+  "currentNativeHostOverlay": false,
+  "captureSourceSha256": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+  "fixtureInputTraceInstalled": true,
+  "focusObservations": [
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:13:23.158Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:13:23.233Z",
+          "sinceStartMs": 75.35870900000009,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.303416000000652
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": false,
+      "pendingInput": null,
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 92.035084000001
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:13:24.855Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:13:24.893Z",
+          "sinceStartMs": 38.17762500000026,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 3.328708999999435
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": false,
+      "pendingInput": null,
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 45.70495899999878
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:13:38.665Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:13:38.746Z",
+          "sinceStartMs": 81.3971249999995,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 11.309709000001021
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 0,
+        "expected": "round-0",
+        "at": "2026-10-21T15:13:38.484Z",
+        "confirmedAt": "2026-10-21T15:13:38.665Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 107.4433339999996
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:14:38.861Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:14:38.935Z",
+          "sinceStartMs": 74.65520799999649,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.557249999998021
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 1,
+        "expected": "round-1",
+        "at": "2026-10-21T15:14:38.589Z",
+        "confirmedAt": "2026-10-21T15:14:38.860Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 87.9890000000014
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:15:38.720Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:15:38.792Z",
+          "sinceStartMs": 72.21725000001607,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.701999999990221
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 2,
+        "expected": "round-2",
+        "at": "2026-10-21T15:15:38.606Z",
+        "confirmedAt": "2026-10-21T15:15:38.720Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 81.60841600000276
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:16:38.780Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:16:38.859Z",
+          "sinceStartMs": 78.91454100000556,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.522417000000132
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 3,
+        "expected": "round-3",
+        "at": "2026-10-21T15:16:38.668Z",
+        "confirmedAt": "2026-10-21T15:16:38.780Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 93.68499999999767
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:17:38.583Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:17:38.653Z",
+          "sinceStartMs": 69.79162499995437,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.0420000000158325
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 4,
+        "expected": "round-4",
+        "at": "2026-10-21T15:17:38.491Z",
+        "confirmedAt": "2026-10-21T15:17:38.583Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 80.54537499998696
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:18:38.785Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:18:38.858Z",
+          "sinceStartMs": 73.05345900001703,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.2320830000098795
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 5,
+        "expected": "round-5",
+        "at": "2026-10-21T15:18:38.682Z",
+        "confirmedAt": "2026-10-21T15:18:38.784Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 85.84341700002551
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:19:38.671Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:19:38.751Z",
+          "sinceStartMs": 79.42008399998304,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 6.108624999993481
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 6,
+        "expected": "round-6",
+        "at": "2026-10-21T15:19:38.471Z",
+        "confirmedAt": "2026-10-21T15:19:38.671Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 92.27674999996088
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:20:38.561Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:20:38.635Z",
+          "sinceStartMs": 73.55416699999478,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.439666000020225
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 7,
+        "expected": "round-7",
+        "at": "2026-10-21T15:20:38.477Z",
+        "confirmedAt": "2026-10-21T15:20:38.561Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 124.86437500000466
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:21:38.646Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:21:38.718Z",
+          "sinceStartMs": 71.56141700001899,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.738749999960419
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 8,
+        "expected": "round-8",
+        "at": "2026-10-21T15:21:38.544Z",
+        "confirmedAt": "2026-10-21T15:21:38.646Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 83.24412500002654
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:22:38.721Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:22:38.793Z",
+          "sinceStartMs": 72.07833300007042,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 3.1364169999724254
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 9,
+        "expected": "round-9",
+        "at": "2026-10-21T15:22:38.618Z",
+        "confirmedAt": "2026-10-21T15:22:38.721Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 80.07820800004993
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:23:39.693Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:23:39.769Z",
+          "sinceStartMs": 76.08391700009815,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 11.245624999981374
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 10,
+        "expected": "round-10",
+        "at": "2026-10-21T15:23:39.595Z",
+        "confirmedAt": "2026-10-21T15:23:39.693Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 99.73916700005066
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:24:38.770Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:24:38.847Z",
+          "sinceStartMs": 76.92487500002608,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.683833999908529
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 11,
+        "expected": "round-11",
+        "at": "2026-10-21T15:24:38.647Z",
+        "confirmedAt": "2026-10-21T15:24:38.770Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 91.62458399997558
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:25:38.773Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:25:38.881Z",
+          "sinceStartMs": 108.5844170000637,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 12.186207999940962
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 12,
+        "expected": "round-12",
+        "at": "2026-10-21T15:25:38.638Z",
+        "confirmedAt": "2026-10-21T15:25:38.773Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 140.19629200000782
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:26:38.819Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:26:38.902Z",
+          "sinceStartMs": 83.33074999996461,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 15.827999999979511
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 13,
+        "expected": "round-13",
+        "at": "2026-10-21T15:26:38.688Z",
+        "confirmedAt": "2026-10-21T15:26:38.819Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 117.56845899997279
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:27:38.834Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:27:38.907Z",
+          "sinceStartMs": 72.39779199997429,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.208083000034094
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 14,
+        "expected": "round-14",
+        "at": "2026-10-21T15:27:38.680Z",
+        "confirmedAt": "2026-10-21T15:27:38.834Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 114.69591700006276
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:28:39.491Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:28:39.564Z",
+          "sinceStartMs": 72.92691699997522,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 9.13770800002385
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 15,
+        "expected": "round-15",
+        "at": "2026-10-21T15:28:39.333Z",
+        "confirmedAt": "2026-10-21T15:28:39.491Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 91.27891699993052
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:29:38.774Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:29:38.850Z",
+          "sinceStartMs": 76.51041600003373,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.6183339999988675
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 16,
+        "expected": "round-16",
+        "at": "2026-10-21T15:29:38.661Z",
+        "confirmedAt": "2026-10-21T15:29:38.774Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 91.52712500002235
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:30:38.705Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:30:38.781Z",
+          "sinceStartMs": 75.34687499993015,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 6.975625000079162
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 17,
+        "expected": "round-17",
+        "at": "2026-10-21T15:30:38.591Z",
+        "confirmedAt": "2026-10-21T15:30:38.705Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 89.3597089999821
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:31:38.875Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:31:38.946Z",
+          "sinceStartMs": 71.2412080001086,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.267249999800697
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 18,
+        "expected": "round-18",
+        "at": "2026-10-21T15:31:38.642Z",
+        "confirmedAt": "2026-10-21T15:31:38.875Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 80.35187499993481
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:32:38.704Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:32:38.779Z",
+          "sinceStartMs": 74.74466699990444,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.798875000094995
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 19,
+        "expected": "round-19",
+        "at": "2026-10-21T15:32:38.606Z",
+        "confirmedAt": "2026-10-21T15:32:38.704Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 87.53891699993983
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:33:39.918Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:33:39.989Z",
+          "sinceStartMs": 70.82191599998623,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 3.8267920000944287
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 20,
+        "expected": "round-20",
+        "at": "2026-10-21T15:33:39.831Z",
+        "confirmedAt": "2026-10-21T15:33:39.918Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 78.8552080001682
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:34:38.732Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:34:38.750Z",
+          "sinceStartMs": 17.607833000132814,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.2611249999608845
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 21,
+        "expected": "round-21",
+        "at": "2026-10-21T15:34:38.593Z",
+        "confirmedAt": "2026-10-21T15:34:38.732Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 43.52437500003725
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:35:38.822Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:35:38.892Z",
+          "sinceStartMs": 70.18112499988638,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.852583999978378
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 22,
+        "expected": "round-22",
+        "at": "2026-10-21T15:35:38.715Z",
+        "confirmedAt": "2026-10-21T15:35:38.822Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 83.07825000002049
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:36:38.623Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:36:38.713Z",
+          "sinceStartMs": 89.42004200001247,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.036833000136539
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 23,
+        "expected": "round-23",
+        "at": "2026-10-21T15:36:38.532Z",
+        "confirmedAt": "2026-10-21T15:36:38.623Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 99.93162499996834
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:37:38.623Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:37:38.697Z",
+          "sinceStartMs": 73.75520900008269,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.731457999907434
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 24,
+        "expected": "round-24",
+        "at": "2026-10-21T15:37:38.525Z",
+        "confirmedAt": "2026-10-21T15:37:38.623Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 90.23079200019129
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:38:38.685Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:38:38.762Z",
+          "sinceStartMs": 77.24037500005215,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 8.191333000082523
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 25,
+        "expected": "round-25",
+        "at": "2026-10-21T15:38:38.540Z",
+        "confirmedAt": "2026-10-21T15:38:38.685Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 110.39975000009872
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:39:38.760Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:39:38.843Z",
+          "sinceStartMs": 82.82887500012293,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 9.85537499981001
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 26,
+        "expected": "round-26",
+        "at": "2026-10-21T15:39:38.633Z",
+        "confirmedAt": "2026-10-21T15:39:38.760Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 108.85287500009872
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:40:38.691Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:40:38.763Z",
+          "sinceStartMs": 71.54145799996331,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.924417000031099
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 27,
+        "expected": "round-27",
+        "at": "2026-10-21T15:40:38.593Z",
+        "confirmedAt": "2026-10-21T15:40:38.691Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 83.7235000000801
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:41:38.687Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:41:38.761Z",
+          "sinceStartMs": 74.09358399990015,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.950958000030369
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 28,
+        "expected": "round-28",
+        "at": "2026-10-21T15:41:38.564Z",
+        "confirmedAt": "2026-10-21T15:41:38.687Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 111.27625099988654
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:42:38.818Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:42:38.896Z",
+          "sinceStartMs": 77.8145830000285,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.477249999996275
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 29,
+        "expected": "round-29",
+        "at": "2026-10-21T15:42:38.683Z",
+        "confirmedAt": "2026-10-21T15:42:38.818Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 97.22254200000316
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:43:40.473Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:43:40.560Z",
+          "sinceStartMs": 87.51466699992307,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.3652080001775175
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 30,
+        "expected": "round-30",
+        "at": "2026-10-21T15:43:40.325Z",
+        "confirmedAt": "2026-10-21T15:43:40.473Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 147.46958400006406
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:44:38.847Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:44:38.927Z",
+          "sinceStartMs": 80.10920899990015,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.32937499997206
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 31,
+        "expected": "round-31",
+        "at": "2026-10-21T15:44:38.710Z",
+        "confirmedAt": "2026-10-21T15:44:38.847Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 91.93987499992363
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:45:38.773Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:45:38.846Z",
+          "sinceStartMs": 73.37979199993424,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.746000000042841
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 32,
+        "expected": "round-32",
+        "at": "2026-10-21T15:45:38.601Z",
+        "confirmedAt": "2026-10-21T15:45:38.772Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 98.77816700004041
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:46:38.984Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:46:39.063Z",
+          "sinceStartMs": 78.54395800014026,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.590624999953434
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 33,
+        "expected": "round-33",
+        "at": "2026-10-21T15:46:38.816Z",
+        "confirmedAt": "2026-10-21T15:46:38.984Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 127.38929100008681
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:47:39.044Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:47:39.124Z",
+          "sinceStartMs": 79.08095799991861,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 11.21433400013484
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 34,
+        "expected": "round-34",
+        "at": "2026-10-21T15:47:38.785Z",
+        "confirmedAt": "2026-10-21T15:47:39.044Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 111.58866699994542
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:48:38.976Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:48:39.060Z",
+          "sinceStartMs": 83.46174999978393,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 6.835291000083089
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 35,
+        "expected": "round-35",
+        "at": "2026-10-21T15:48:38.835Z",
+        "confirmedAt": "2026-10-21T15:48:38.976Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 112.54874999960884
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:49:39.063Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:49:39.142Z",
+          "sinceStartMs": 79.46512499963865,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 9.094500000122935
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 36,
+        "expected": "round-36",
+        "at": "2026-10-21T15:49:38.739Z",
+        "confirmedAt": "2026-10-21T15:49:39.062Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 97.13204200007021
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:50:38.856Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:50:38.978Z",
+          "sinceStartMs": 122.4237079997547,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 16.23654199996963
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 37,
+        "expected": "round-37",
+        "at": "2026-10-21T15:50:38.736Z",
+        "confirmedAt": "2026-10-21T15:50:38.856Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 193.31670799991116
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:51:39.346Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:51:39.412Z",
+          "sinceStartMs": 65.4388330001384,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 38.02383399987593
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 38,
+        "expected": "round-38",
+        "at": "2026-10-21T15:51:39.110Z",
+        "confirmedAt": "2026-10-21T15:51:39.346Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 113.41095799999312
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:52:39.511Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:52:39.621Z",
+          "sinceStartMs": 109.83554199989885,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 21.250250000040978
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 39,
+        "expected": "round-39",
+        "at": "2026-10-21T15:52:39.333Z",
+        "confirmedAt": "2026-10-21T15:52:39.511Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 167.0455419998616
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:53:41.753Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:53:41.848Z",
+          "sinceStartMs": 94.84295900026336,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 37.440833000000566
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 40,
+        "expected": "round-40",
+        "at": "2026-10-21T15:53:41.482Z",
+        "confirmedAt": "2026-10-21T15:53:41.753Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 238.13812600029632
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:54:39.290Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:54:39.377Z",
+          "sinceStartMs": 86.79679200006649,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 12.15929100010544
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 41,
+        "expected": "round-41",
+        "at": "2026-10-21T15:54:38.988Z",
+        "confirmedAt": "2026-10-21T15:54:39.290Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 127.94841700000688
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:55:38.853Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:55:38.929Z",
+          "sinceStartMs": 76.6539590000175,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.136790999677032
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 42,
+        "expected": "round-42",
+        "at": "2026-10-21T15:55:38.760Z",
+        "confirmedAt": "2026-10-21T15:55:38.852Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 90.09866699995473
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:56:39.362Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:56:39.442Z",
+          "sinceStartMs": 80.01045900024474,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.815833000000566
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 43,
+        "expected": "round-43",
+        "at": "2026-10-21T15:56:39.141Z",
+        "confirmedAt": "2026-10-21T15:56:39.362Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 118.61091700010002
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:57:41.045Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:57:41.200Z",
+          "sinceStartMs": 155.25037499982864,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 13.506041000131518
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 44,
+        "expected": "round-44",
+        "at": "2026-10-21T15:57:40.451Z",
+        "confirmedAt": "2026-10-21T15:57:41.045Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 357.9557499997318
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:58:49.709Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:58:49.849Z",
+          "sinceStartMs": 139.98391700023785,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 26.356207999866456
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 45,
+        "expected": "round-45",
+        "at": "2026-10-21T15:58:49.341Z",
+        "confirmedAt": "2026-10-21T15:58:49.708Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 212.44654200039804
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:59:40.666Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:59:41.393Z",
+          "sinceStartMs": 727.4177509997971,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 45.85804200032726
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 46,
+        "expected": "round-46",
+        "at": "2026-10-21T15:59:39.281Z",
+        "confirmedAt": "2026-10-21T15:59:40.666Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 1127.8642090000212
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:00:39.201Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:00:39.279Z",
+          "sinceStartMs": 77.49441700009629,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.025167000014335
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 47,
+        "expected": "round-47",
+        "at": "2026-10-21T16:00:38.988Z",
+        "confirmedAt": "2026-10-21T16:00:39.201Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 169.6028340002522
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:01:42.094Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:01:42.139Z",
+          "sinceStartMs": 45.49920800002292,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 13.682499999646097
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 48,
+        "expected": "round-48",
+        "at": "2026-10-21T16:01:41.651Z",
+        "confirmedAt": "2026-10-21T16:01:42.094Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 73.07749999966472
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:02:39.179Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:02:39.266Z",
+          "sinceStartMs": 87.1415829998441,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 15.424334000330418
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 49,
+        "expected": "round-49",
+        "at": "2026-10-21T16:02:39.008Z",
+        "confirmedAt": "2026-10-21T16:02:39.179Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 115.91066699987277
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:03:41.648Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:03:41.743Z",
+          "sinceStartMs": 95.26300000026822,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 14.08041699975729
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 50,
+        "expected": "round-50",
+        "at": "2026-10-21T16:03:41.400Z",
+        "confirmedAt": "2026-10-21T16:03:41.648Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 125.56700000027195
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:04:38.897Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:04:38.983Z",
+          "sinceStartMs": 85.86750000016764,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 12.085500000044703
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 51,
+        "expected": "round-51",
+        "at": "2026-10-21T16:04:38.726Z",
+        "confirmedAt": "2026-10-21T16:04:38.897Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 152.45729200029746
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:05:39.003Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:05:39.077Z",
+          "sinceStartMs": 73.69195799995214,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.017667000181973
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 52,
+        "expected": "round-52",
+        "at": "2026-10-21T16:05:38.815Z",
+        "confirmedAt": "2026-10-21T16:05:39.002Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 88.2491250000894
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:06:44.259Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:06:44.395Z",
+          "sinceStartMs": 135.5348749998957,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 30.283708000089973
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 53,
+        "expected": "round-53",
+        "at": "2026-10-21T16:06:43.935Z",
+        "confirmedAt": "2026-10-21T16:06:44.259Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 235.1792500000447
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:07:40.095Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:07:40.177Z",
+          "sinceStartMs": 81.72470900043845,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.659332999959588
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 54,
+        "expected": "round-54",
+        "at": "2026-10-21T16:07:39.898Z",
+        "confirmedAt": "2026-10-21T16:07:40.095Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 114.94916700012982
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:08:39.051Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:08:39.124Z",
+          "sinceStartMs": 73.16849999967963,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.991249999962747
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 55,
+        "expected": "round-55",
+        "at": "2026-10-21T16:08:38.909Z",
+        "confirmedAt": "2026-10-21T16:08:39.051Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 85.42941699968651
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:09:39.104Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:09:39.181Z",
+          "sinceStartMs": 77.26612500008196,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.533540999982506
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 56,
+        "expected": "round-56",
+        "at": "2026-10-21T16:09:38.947Z",
+        "confirmedAt": "2026-10-21T16:09:39.104Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 90.67762500001118
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:10:38.923Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:10:38.999Z",
+          "sinceStartMs": 75.81687500001863,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 3.9772080001421273
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 57,
+        "expected": "round-57",
+        "at": "2026-10-21T16:10:38.754Z",
+        "confirmedAt": "2026-10-21T16:10:38.923Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 87.5794580001384
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:11:38.852Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:11:38.927Z",
+          "sinceStartMs": 74.94199999980628,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 24.261041999794543
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 58,
+        "expected": "round-58",
+        "at": "2026-10-21T16:11:38.710Z",
+        "confirmedAt": "2026-10-21T16:11:38.852Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 120.51774999964982
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T16:12:39.016Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T16:12:39.103Z",
+          "sinceStartMs": 86.33695799997076,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 10.037124999798834
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 59,
+        "expected": "round-59",
+        "at": "2026-10-21T16:12:38.835Z",
+        "confirmedAt": "2026-10-21T16:12:39.016Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 109.96529199974611
+    }
+  ],
+  "initialWindowObservation": [
+    {
+      "phase": "initial-product-window-open",
+      "samples": [
+        {
+          "at": 1792595599990,
+          "drawnAt": 1792595599819,
+          "sequence": 1,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595600276,
+          "drawnAt": 1792595599819,
+          "sequence": 1,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595600544,
+          "drawnAt": 1792595600343,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595600804,
+          "drawnAt": 1792595600343,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595601067,
+          "drawnAt": 1792595600868,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595601328,
+          "drawnAt": 1792595600868,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-fixture-focus",
+      "samples": [
+        {
+          "at": 1792595601591,
+          "drawnAt": 1792595601387,
+          "sequence": 4,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595601855,
+          "drawnAt": 1792595601387,
+          "sequence": 4,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595602118,
+          "drawnAt": 1792595601908,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595602378,
+          "drawnAt": 1792595601908,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595602640,
+          "drawnAt": 1792595602427,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595602906,
+          "drawnAt": 1792595602427,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-product-focus-again",
+      "samples": [
+        {
+          "at": 1792595603274,
+          "drawnAt": 1792595602952,
+          "sequence": 7,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595603541,
+          "drawnAt": 1792595603478,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595603805,
+          "drawnAt": 1792595603478,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595604069,
+          "drawnAt": 1792595604003,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595604329,
+          "drawnAt": 1792595604003,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595604589,
+          "drawnAt": 1792595604523,
+          "sequence": 10,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "coveredWindowProbe": {
+    "focused": {
+      "source": false,
+      "product": true
+    },
+    "geometry": {
+      "product": {
+        "x": 80,
+        "y": 77,
+        "width": 1440,
+        "height": 973
+      },
+      "source": {
+        "x": 20,
+        "y": 30,
+        "width": 720,
+        "height": 480
+      },
+      "sampledPoint": {
+        "x": 120,
+        "y": 250
+      },
+      "sampledPointCovered": true,
+      "ownProductActiveVerified": true
+    },
+    "samples": [
+      {
+        "at": 1792595604920,
+        "drawnAt": 1792595604523,
+        "sequence": 10,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595605432,
+        "drawnAt": 1792595605042,
+        "sequence": 11,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595605941,
+        "drawnAt": 1792595605564,
+        "sequence": 12,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595606454,
+        "drawnAt": 1792595606087,
+        "sequence": 13,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595606965,
+        "drawnAt": 1792595606606,
+        "sequence": 14,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595607486,
+        "drawnAt": 1792595607124,
+        "sequence": 15,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595607996,
+        "drawnAt": 1792595607646,
+        "sequence": 16,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595608510,
+        "drawnAt": 1792595608164,
+        "sequence": 17,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595609022,
+        "drawnAt": 1792595608682,
+        "sequence": 18,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595609537,
+        "drawnAt": 1792595609208,
+        "sequence": 19,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595610052,
+        "drawnAt": 1792595609729,
+        "sequence": 20,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595610576,
+        "drawnAt": 1792595610251,
+        "sequence": 21,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595611097,
+        "drawnAt": 1792595610780,
+        "sequence": 22,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595611609,
+        "drawnAt": 1792595611300,
+        "sequence": 23,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595612120,
+        "drawnAt": 1792595611819,
+        "sequence": 24,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595612633,
+        "drawnAt": 1792595612342,
+        "sequence": 25,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595613154,
+        "drawnAt": 1792595612869,
+        "sequence": 26,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595613671,
+        "drawnAt": 1792595613389,
+        "sequence": 27,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595614182,
+        "drawnAt": 1792595613908,
+        "sequence": 28,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595614695,
+        "drawnAt": 1792595614427,
+        "sequence": 29,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "at": "2026-10-21T15:13:38.484Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 0.7480357920000024,
+      "controller": "operator",
+      "inputToBothGuiMs": 304.2354579999992,
+      "fixture": {
+        "round": 0,
+        "tick": 2,
+        "lastInput": {
+          "value": "round-0",
+          "trusted": true,
+          "at": 1792595618618
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792595618651,
+          "loads": 37,
+          "changes": 0
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792595618348,
+          "loads": 2,
+          "changes": 0
+        }
+      ],
+      "cli": {
+        "bytes": 15485,
+        "sha256": "1bb1d69d77c000ac261ea352830927530a7fb0a2d0ae73a526516b5742863401",
+        "privateMode": "0600"
+      },
+      "revision": 5
+    },
+    {
+      "round": 1,
+      "at": "2026-10-21T15:14:38.589Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 61.33508944500001,
+      "controller": "peer",
+      "inputToBothGuiMs": 789.848542000007,
+      "fixture": {
+        "round": 1,
+        "tick": 14,
+        "lastInput": {
+          "value": "round-1",
+          "trusted": true,
+          "at": 1792595678718
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792595679274,
+          "loads": 152,
+          "changes": 13
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792595679263,
+          "loads": 118,
+          "changes": 13
+        }
+      ],
+      "cli": {
+        "bytes": 14779,
+        "sha256": "cc4de509fa88ce23696f90b85102568c8d1211f1cc7557214d86a9d8f9e7cdc7",
+        "privateMode": "0600"
+      },
+      "revision": 9
+    },
+    {
+      "round": 2,
+      "at": "2026-10-21T15:15:38.606Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 121.490973472,
+      "controller": "operator",
+      "inputToBothGuiMs": 935.9007510000083,
+      "fixture": {
+        "round": 2,
+        "tick": 26,
+        "lastInput": {
+          "value": "round-2",
+          "trusted": true,
+          "at": 1792595738711
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792595739485,
+          "loads": 266,
+          "changes": 26
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792595739490,
+          "loads": 232,
+          "changes": 26
+        }
+      ],
+      "cli": {
+        "bytes": 15129,
+        "sha256": "9467bb63c96316d5c4ba6eaa398091f9aa4c6404f2b8c80cddda69e66fe5e7e6",
+        "privateMode": "0600"
+      },
+      "revision": 13
+    },
+    {
+      "round": 3,
+      "at": "2026-10-21T15:16:38.668Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 181.76760137399998,
+      "controller": "peer",
+      "inputToBothGuiMs": 1152.0496670000139,
+      "fixture": {
+        "round": 3,
+        "tick": 38,
+        "lastInput": {
+          "value": "round-3",
+          "trusted": true,
+          "at": 1792595798778
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792595799740,
+          "loads": 380,
+          "changes": 39
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792595799736,
+          "loads": 346,
+          "changes": 39
+        }
+      ],
+      "cli": {
+        "bytes": 15147,
+        "sha256": "f69462974285dc1d488c44e2640e5cccf8752d598c1fd3be818724fd44db8ff5",
+        "privateMode": "0600"
+      },
+      "revision": 17
+    },
+    {
+      "round": 4,
+      "at": "2026-10-21T15:17:38.491Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 241.450696652,
+      "controller": "operator",
+      "inputToBothGuiMs": 1010.8086260000127,
+      "fixture": {
+        "round": 4,
+        "tick": 50,
+        "lastInput": {
+          "value": "round-4",
+          "trusted": true,
+          "at": 1792595858577
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792595859198,
+          "loads": 492,
+          "changes": 52
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792595859420,
+          "loads": 458,
+          "changes": 52
+        }
+      ],
+      "cli": {
+        "bytes": 15093,
+        "sha256": "bd5e60fb2cbd0050832fa4200edfad9ffa7161562956207cb26c879a0e593cfa",
+        "privateMode": "0600"
+      },
+      "revision": 21
+    },
+    {
+      "round": 5,
+      "at": "2026-10-21T15:18:38.682Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 301.721621179,
+      "controller": "peer",
+      "inputToBothGuiMs": 1027.677250000008,
+      "fixture": {
+        "round": 5,
+        "tick": 62,
+        "lastInput": {
+          "value": "round-5",
+          "trusted": true,
+          "at": 1792595918782
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792595919622,
+          "loads": 604,
+          "changes": 65
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792595919627,
+          "loads": 570,
+          "changes": 65
+        }
+      ],
+      "cli": {
+        "bytes": 15140,
+        "sha256": "fd03ed2316902b9f12d5fb5df7bebd304f0e7238fd1bd67609b0e3adba7908f2",
+        "privateMode": "0600"
+      },
+      "revision": 25
+    },
+    {
+      "round": 6,
+      "at": "2026-10-21T15:19:38.471Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 361.318813332,
+      "controller": "operator",
+      "inputToBothGuiMs": 854.2505430000019,
+      "fixture": {
+        "round": 6,
+        "tick": 74,
+        "lastInput": {
+          "value": "round-6",
+          "trusted": true,
+          "at": 1792595978661
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792595979244,
+          "loads": 716,
+          "changes": 78
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792595979240,
+          "loads": 682,
+          "changes": 78
+        }
+      ],
+      "cli": {
+        "bytes": 15125,
+        "sha256": "78ea271dcd2e1b87d903b2bf9bf267a3c69a8409d6e05e019b83e101c290432c",
+        "privateMode": "0600"
+      },
+      "revision": 29
+    },
+    {
+      "round": 7,
+      "at": "2026-10-21T15:20:38.477Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 421.14988677599996,
+      "controller": "peer",
+      "inputToBothGuiMs": 732.9001259999932,
+      "fixture": {
+        "round": 7,
+        "tick": 86,
+        "lastInput": {
+          "value": "round-7",
+          "trusted": true,
+          "at": 1792596038558
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792596039114,
+          "loads": 829,
+          "changes": 91
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792596039104,
+          "loads": 795,
+          "changes": 91
+        }
+      ],
+      "cli": {
+        "bytes": 14909,
+        "sha256": "454f2ec7148a661bb79f86ef4d5a0f118863af3935b175c89ad7b52d37541cb2",
+        "privateMode": "0600"
+      },
+      "revision": 33
+    },
+    {
+      "round": 8,
+      "at": "2026-10-21T15:21:38.544Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 481.53121522000004,
+      "controller": "operator",
+      "inputToBothGuiMs": 1030.7492089999723,
+      "fixture": {
+        "round": 8,
+        "tick": 98,
+        "lastInput": {
+          "value": "round-8",
+          "trusted": true,
+          "at": 1792596098640
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792596099504,
+          "loads": 943,
+          "changes": 104
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792596099487,
+          "loads": 909,
+          "changes": 104
+        }
+      ],
+      "cli": {
+        "bytes": 15255,
+        "sha256": "e759c1b3029332dac389526e5d0f06fb5907ea9d529d5931d0d776683dc1cafe",
+        "privateMode": "0600"
+      },
+      "revision": 37
+    },
+    {
+      "round": 9,
+      "at": "2026-10-21T15:22:38.618Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 541.6603469560001,
+      "controller": "peer",
+      "inputToBothGuiMs": 1082.8906260000076,
+      "fixture": {
+        "round": 9,
+        "tick": 110,
+        "lastInput": {
+          "value": "round-9",
+          "trusted": true,
+          "at": 1792596158719
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792596159587,
+          "loads": 1056,
+          "changes": 117
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792596159572,
+          "loads": 1022,
+          "changes": 117
+        }
+      ],
+      "cli": {
+        "bytes": 15029,
+        "sha256": "eb5859ede9cfdd638bb3c984262ec4783f7df6bdb4b7ee90e4c9f4e47ecfbc14",
+        "privateMode": "0600"
+      },
+      "revision": 41
+    },
+    {
+      "round": 10,
+      "at": "2026-10-21T15:23:39.595Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 601.9541355250001,
+      "controller": "operator",
+      "inputToBothGuiMs": 421.0724169999594,
+      "fixture": {
+        "round": 10,
+        "tick": 123,
+        "lastInput": {
+          "value": "round-10",
+          "trusted": true,
+          "at": 1792596219691
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792596220006,
+          "loads": 1170,
+          "changes": 130
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792596219995,
+          "loads": 1135,
+          "changes": 130
+        }
+      ],
+      "cli": {
+        "bytes": 15299,
+        "sha256": "078410ef18247af879ad8319089d4d7b1fa558f18321c6fecb0eda0363fa5435",
+        "privateMode": "0600"
+      },
+      "revision": 48
+    },
+    {
+      "round": 11,
+      "at": "2026-10-21T15:24:38.647Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 661.7575643450001,
+      "controller": "peer",
+      "inputToBothGuiMs": 1162.3512920000358,
+      "fixture": {
+        "round": 11,
+        "tick": 134,
+        "lastInput": {
+          "value": "round-11",
+          "trusted": true,
+          "at": 1792596278763
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792596279301,
+          "loads": 1282,
+          "changes": 143
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792596279703,
+          "loads": 1248,
+          "changes": 143
+        }
+      ],
+      "cli": {
+        "bytes": 15451,
+        "sha256": "3da07e2562a3b0919f3220c45deaea2df5b8f15a4d699622172a4a704e9dea66",
+        "privateMode": "0600"
+      },
+      "revision": 52
+    },
+    {
+      "round": 12,
+      "at": "2026-10-21T15:25:38.638Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 721.448185789,
+      "controller": "operator",
+      "inputToBothGuiMs": 864.6309999999357,
+      "fixture": {
+        "round": 12,
+        "tick": 146,
+        "lastInput": {
+          "value": "round-12",
+          "trusted": true,
+          "at": 1792596338767
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792596339361,
+          "loads": 1393,
+          "changes": 156
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792596339321,
+          "loads": 1359,
+          "changes": 156
+        }
+      ],
+      "cli": {
+        "bytes": 15438,
+        "sha256": "1b155c292d4a571ca7e7d3235f34e8760096c2047f39a910e79b9ac74ab17b65",
+        "privateMode": "0600"
+      },
+      "revision": 56
+    },
+    {
+      "round": 13,
+      "at": "2026-10-21T15:26:38.688Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 781.209383441,
+      "controller": "peer",
+      "inputToBothGuiMs": 573.4874169999966,
+      "fixture": {
+        "round": 13,
+        "tick": 158,
+        "lastInput": {
+          "value": "round-13",
+          "trusted": true,
+          "at": 1792596398816
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792596399236,
+          "loads": 1506,
+          "changes": 169
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792596399231,
+          "loads": 1472,
+          "changes": 169
+        }
+      ],
+      "cli": {
+        "bytes": 15488,
+        "sha256": "17935304c1dcf1b2b945684788838c55c6531ff8c4ba5d5152f073ce29fb19e6",
+        "privateMode": "0600"
+      },
+      "revision": 60
+    },
+    {
+      "round": 14,
+      "at": "2026-10-21T15:27:38.680Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 841.1114623010001,
+      "controller": "operator",
+      "inputToBothGuiMs": 485.0073750000447,
+      "fixture": {
+        "round": 14,
+        "tick": 170,
+        "lastInput": {
+          "value": "round-14",
+          "trusted": true,
+          "at": 1792596458832
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792596459107,
+          "loads": 1619,
+          "changes": 182
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792596459101,
+          "loads": 1585,
+          "changes": 182
+        }
+      ],
+      "cli": {
+        "bytes": 15438,
+        "sha256": "6ab2b331e132abd23ed376b08192f21e81fa21330894c7e585207dc6447a1964",
+        "privateMode": "0600"
+      },
+      "revision": 64
+    },
+    {
+      "round": 15,
+      "at": "2026-10-21T15:28:39.333Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 902.404583205,
+      "controller": "peer",
+      "inputToBothGuiMs": 1095.887667000061,
+      "fixture": {
+        "round": 15,
+        "tick": 183,
+        "lastInput": {
+          "value": "round-15",
+          "trusted": true,
+          "at": 1792596519484
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792596520407,
+          "loads": 1735,
+          "changes": 195
+        },
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792596520223,
+          "loads": 4,
+          "changes": 1
+        }
+      ],
+      "cli": {
+        "bytes": 15217,
+        "sha256": "110ebbf577e63a64821af8b896f968c4fe09297974188a532d0826e9d92a77bd",
+        "privateMode": "0600"
+      },
+      "revision": 68
+    },
+    {
+      "round": 16,
+      "at": "2026-10-21T15:29:38.661Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 961.6636683560001,
+      "controller": "operator",
+      "inputToBothGuiMs": 1054.3715000000084,
+      "fixture": {
+        "round": 16,
+        "tick": 194,
+        "lastInput": {
+          "value": "round-16",
+          "trusted": true,
+          "at": 1792596578771
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792596579615,
+          "loads": 1847,
+          "changes": 207
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792596579608,
+          "loads": 116,
+          "changes": 13
+        }
+      ],
+      "cli": {
+        "bytes": 15580,
+        "sha256": "900832cbb33b8aadb3f0feb9cf2b38f56db1cbd14960dc9f784a570f7de71945",
+        "privateMode": "0600"
+      },
+      "revision": 72
+    },
+    {
+      "round": 17,
+      "at": "2026-10-21T15:30:38.591Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1021.1510702170001,
+      "controller": "peer",
+      "inputToBothGuiMs": 620.9371249999385,
+      "fixture": {
+        "round": 17,
+        "tick": 206,
+        "lastInput": {
+          "value": "round-17",
+          "trusted": true,
+          "at": 1792596638703
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792596639136,
+          "loads": 1959,
+          "changes": 220
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792596639142,
+          "loads": 228,
+          "changes": 26
+        }
+      ],
+      "cli": {
+        "bytes": 15494,
+        "sha256": "25832a4157e95374235a72fa31415541480b9b6063e8b68fe3e0f7b713a33240",
+        "privateMode": "0600"
+      },
+      "revision": 76
+    },
+    {
+      "round": 18,
+      "at": "2026-10-21T15:31:38.642Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1081.6415231610001,
+      "controller": "operator",
+      "inputToBothGuiMs": 1056.931125999894,
+      "fixture": {
+        "round": 18,
+        "tick": 218,
+        "lastInput": {
+          "value": "round-18",
+          "trusted": true,
+          "at": 1792596698771
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792596699593,
+          "loads": 2073,
+          "changes": 233
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792596699586,
+          "loads": 342,
+          "changes": 39
+        }
+      ],
+      "cli": {
+        "bytes": 15702,
+        "sha256": "f17b86ecb8c258ef86db8636855ef3efbf7ae8e19e36058498fe6a0967bf9551",
+        "privateMode": "0600"
+      },
+      "revision": 80
+    },
+    {
+      "round": 19,
+      "at": "2026-10-21T15:32:38.606Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1141.622800147,
+      "controller": "peer",
+      "inputToBothGuiMs": 1044.3449170000385,
+      "fixture": {
+        "round": 19,
+        "tick": 230,
+        "lastInput": {
+          "value": "round-19",
+          "trusted": true,
+          "at": 1792596758701
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792596759539,
+          "loads": 2186,
+          "changes": 246
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792596759533,
+          "loads": 455,
+          "changes": 52
+        }
+      ],
+      "cli": {
+        "bytes": 15705,
+        "sha256": "10814a1d293651c12af1a3a047d385d0cf82dd3f208fe7b6537f49cd34b39425",
+        "privateMode": "0600"
+      },
+      "revision": 84
+    },
+    {
+      "round": 20,
+      "at": "2026-10-21T15:33:39.831Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1202.795601633,
+      "controller": "operator",
+      "inputToBothGuiMs": 1020.1450419998728,
+      "fixture": {
+        "round": 20,
+        "tick": 243,
+        "lastInput": {
+          "value": "round-20",
+          "trusted": true,
+          "at": 1792596819916
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792596820780,
+          "loads": 2301,
+          "changes": 259
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792596820772,
+          "loads": 569,
+          "changes": 65
+        }
+      ],
+      "cli": {
+        "bytes": 15795,
+        "sha256": "d1af4d400822d908686a51503ddcb0d81d99288b8e2c9b5ab437fc63bf3657e5",
+        "privateMode": "0600"
+      },
+      "revision": 91
+    },
+    {
+      "round": 21,
+      "at": "2026-10-21T15:34:38.593Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1261.245855577,
+      "controller": "peer",
+      "inputToBothGuiMs": 711.9805419999175,
+      "fixture": {
+        "round": 21,
+        "tick": 254,
+        "lastInput": {
+          "value": "round-21",
+          "trusted": true,
+          "at": 1792596878727
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792596879275,
+          "loads": 2409,
+          "changes": 271
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792596879285,
+          "loads": 677,
+          "changes": 77
+        }
+      ],
+      "cli": {
+        "bytes": 15692,
+        "sha256": "bfd30bdddccac07e1a1d0b3c8b72e478432f7e0dfa118755e67993044db3dd67",
+        "privateMode": "0600"
+      },
+      "revision": 95
+    },
+    {
+      "round": 22,
+      "at": "2026-10-21T15:35:38.715Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1321.062023188,
+      "controller": "operator",
+      "inputToBothGuiMs": 409.75916599994525,
+      "fixture": {
+        "round": 22,
+        "tick": 266,
+        "lastInput": {
+          "value": "round-22",
+          "trusted": true,
+          "at": 1792596938821
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792596939116,
+          "loads": 2522,
+          "changes": 284
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792596939111,
+          "loads": 790,
+          "changes": 90
+        }
+      ],
+      "cli": {
+        "bytes": 15763,
+        "sha256": "def19b433f0dba05c146fe103861979d7b0d363a65ff032d18465a229a71e50a",
+        "privateMode": "0600"
+      },
+      "revision": 99
+    },
+    {
+      "round": 23,
+      "at": "2026-10-21T15:36:38.532Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1380.988864465,
+      "controller": "peer",
+      "inputToBothGuiMs": 513.3057500000577,
+      "fixture": {
+        "round": 23,
+        "tick": 278,
+        "lastInput": {
+          "value": "round-23",
+          "trusted": true,
+          "at": 1792596998620
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792596998951,
+          "loads": 2635,
+          "changes": 297
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792596998956,
+          "loads": 903,
+          "changes": 103
+        }
+      ],
+      "cli": {
+        "bytes": 16977,
+        "sha256": "6419887b32f0832b306c39cc3748f63d3321352644d0250741ea02ff4ea0df61",
+        "privateMode": "0600"
+      },
+      "revision": 103
+    },
+    {
+      "round": 24,
+      "at": "2026-10-21T15:37:38.525Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1440.9779389510002,
+      "controller": "operator",
+      "inputToBothGuiMs": 506.0205000001006,
+      "fixture": {
+        "round": 24,
+        "tick": 290,
+        "lastInput": {
+          "value": "round-24",
+          "trusted": true,
+          "at": 1792597058619
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792597058954,
+          "loads": 2748,
+          "changes": 310
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792597058942,
+          "loads": 1016,
+          "changes": 116
+        }
+      ],
+      "cli": {
+        "bytes": 15863,
+        "sha256": "ffc606e24357579105cb114b8dd15de3369d02839daf7617d1f57337fd22455b",
+        "privateMode": "0600"
+      },
+      "revision": 107
+    },
+    {
+      "round": 25,
+      "at": "2026-10-21T15:38:38.540Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1501.2713256880002,
+      "controller": "peer",
+      "inputToBothGuiMs": 786.2744589999784,
+      "fixture": {
+        "round": 25,
+        "tick": 302,
+        "lastInput": {
+          "value": "round-25",
+          "trusted": true,
+          "at": 1792597118677
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792597119237,
+          "loads": 2861,
+          "changes": 323
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792597119240,
+          "loads": 1129,
+          "changes": 129
+        }
+      ],
+      "cli": {
+        "bytes": 15638,
+        "sha256": "d4fde138ea9e5de4dc8ed9f81be55abdd437421724eeb0592b1232389f06ff9e",
+        "privateMode": "0600"
+      },
+      "revision": 111
+    },
+    {
+      "round": 26,
+      "at": "2026-10-21T15:39:38.633Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1561.3330326740002,
+      "controller": "operator",
+      "inputToBothGuiMs": 770.7857510000467,
+      "fixture": {
+        "round": 26,
+        "tick": 314,
+        "lastInput": {
+          "value": "round-26",
+          "trusted": true,
+          "at": 1792597178751
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792597179297,
+          "loads": 2974,
+          "changes": 336
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792597179299,
+          "loads": 1242,
+          "changes": 142
+        }
+      ],
+      "cli": {
+        "bytes": 15770,
+        "sha256": "ab8d0f477d8db82921dfa5602454421b39a27e70bbeb47dd1a3d73e6c02b07a7",
+        "privateMode": "0600"
+      },
+      "revision": 115
+    },
+    {
+      "round": 27,
+      "at": "2026-10-21T15:40:38.593Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1621.5557349090002,
+      "controller": "peer",
+      "inputToBothGuiMs": 1020.0899590000045,
+      "fixture": {
+        "round": 27,
+        "tick": 326,
+        "lastInput": {
+          "value": "round-27",
+          "trusted": true,
+          "at": 1792597238687
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792597239531,
+          "loads": 3087,
+          "changes": 349
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792597239528,
+          "loads": 1355,
+          "changes": 155
+        }
+      ],
+      "cli": {
+        "bytes": 15689,
+        "sha256": "407423128d8a667af7a686a4522dc7f361e5512b32a13cbd6b9adee7c27be748",
+        "privateMode": "0600"
+      },
+      "revision": 119
+    },
+    {
+      "round": 28,
+      "at": "2026-10-21T15:41:38.564Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1680.956177437,
+      "controller": "operator",
+      "inputToBothGuiMs": 461.0570420001168,
+      "fixture": {
+        "round": 28,
+        "tick": 338,
+        "lastInput": {
+          "value": "round-28",
+          "trusted": true,
+          "at": 1792597298684
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792597298981,
+          "loads": 3199,
+          "changes": 362
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792597298974,
+          "loads": 1467,
+          "changes": 168
+        }
+      ],
+      "cli": {
+        "bytes": 15717,
+        "sha256": "a0b17ead3f1cb0f40b428af3c2f919412fd82d90be8ffd9b0ead4e278951346e",
+        "privateMode": "0600"
+      },
+      "revision": 123
+    },
+    {
+      "round": 29,
+      "at": "2026-10-21T15:42:38.683Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1741.605458173,
+      "controller": "peer",
+      "inputToBothGuiMs": 990.3937089999672,
+      "fixture": {
+        "round": 29,
+        "tick": 350,
+        "lastInput": {
+          "value": "round-29",
+          "trusted": true,
+          "at": 1792597358814
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792597359636,
+          "loads": 3310,
+          "changes": 375
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792597359638,
+          "loads": 1578,
+          "changes": 181
+        }
+      ],
+      "cli": {
+        "bytes": 15760,
+        "sha256": "551e7cadc51333d8cb462567e2c2dca8751341b601dc93d7ec689656e7c8f462",
+        "privateMode": "0600"
+      },
+      "revision": 127
+    },
+    {
+      "round": 30,
+      "at": "2026-10-21T15:43:40.325Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1803.430514743,
+      "controller": "operator",
+      "inputToBothGuiMs": 1178.4359170000535,
+      "fixture": {
+        "round": 30,
+        "tick": 363,
+        "lastInput": {
+          "value": "round-30",
+          "trusted": true,
+          "at": 1792597420462
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792597421402,
+          "loads": 4,
+          "changes": 2
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792597421249,
+          "loads": 1693,
+          "changes": 195
+        }
+      ],
+      "cli": {
+        "bytes": 15759,
+        "sha256": "2d16f13aa5687c0be0b9e6c91989922f2764265470bca0b779f5e7d90110e827",
+        "privateMode": "0600"
+      },
+      "revision": 134
+    },
+    {
+      "round": 31,
+      "at": "2026-10-21T15:44:38.710Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1861.115469062,
+      "controller": "peer",
+      "inputToBothGuiMs": 444.1702500001993,
+      "fixture": {
+        "round": 31,
+        "tick": 374,
+        "lastInput": {
+          "value": "round-31",
+          "trusted": true,
+          "at": 1792597478825
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792597479117,
+          "loads": 113,
+          "changes": 14
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792597479113,
+          "loads": 1802,
+          "changes": 207
+        }
+      ],
+      "cli": {
+        "bytes": 15499,
+        "sha256": "c9a50864865af4ca7158f84e91c27b675c1bbb088e765e7ee6f900d4b73f1d56",
+        "privateMode": "0600"
+      },
+      "revision": 138
+    },
+    {
+      "round": 32,
+      "at": "2026-10-21T15:45:38.601Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1921.258580005,
+      "controller": "operator",
+      "inputToBothGuiMs": 725.5092919999734,
+      "fixture": {
+        "round": 32,
+        "tick": 386,
+        "lastInput": {
+          "value": "round-32",
+          "trusted": true,
+          "at": 1792597538766
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792597539321,
+          "loads": 226,
+          "changes": 27
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792597539314,
+          "loads": 1915,
+          "changes": 220
+        }
+      ],
+      "cli": {
+        "bytes": 15858,
+        "sha256": "cf458c17f81486cca764511067c16a35d9f710a11e901790966ff63de23fec67",
+        "privateMode": "0600"
+      },
+      "revision": 142
+    },
+    {
+      "round": 33,
+      "at": "2026-10-21T15:46:38.816Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1981.404780366,
+      "controller": "peer",
+      "inputToBothGuiMs": 644.6532919998281,
+      "fixture": {
+        "round": 33,
+        "tick": 398,
+        "lastInput": {
+          "value": "round-33",
+          "trusted": true,
+          "at": 1792597598981
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792597599381,
+          "loads": 339,
+          "changes": 40
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792597599373,
+          "loads": 2028,
+          "changes": 233
+        }
+      ],
+      "cli": {
+        "bytes": 15635,
+        "sha256": "5c1ed149477c540043302aed6a33e1597f8c89c3fcfb6ad57d755065d6d017fe",
+        "privateMode": "0600"
+      },
+      "revision": 146
+    },
+    {
+      "round": 34,
+      "at": "2026-10-21T15:47:38.785Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2041.420971435,
+      "controller": "operator",
+      "inputToBothGuiMs": 697.2879999999423,
+      "fixture": {
+        "round": 34,
+        "tick": 410,
+        "lastInput": {
+          "value": "round-34",
+          "trusted": true,
+          "at": 1792597659038
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792597659408,
+          "loads": 449,
+          "changes": 53
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792597659355,
+          "loads": 2138,
+          "changes": 246
+        }
+      ],
+      "cli": {
+        "bytes": 15756,
+        "sha256": "57935e2491ee663773508e483162aa0ce27715d4a8f1f34048dd140d697866d8",
+        "privateMode": "0600"
+      },
+      "revision": 150
+    },
+    {
+      "round": 35,
+      "at": "2026-10-21T15:48:38.835Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2101.912661545,
+      "controller": "peer",
+      "inputToBothGuiMs": 1065.6278329999186,
+      "fixture": {
+        "round": 35,
+        "tick": 423,
+        "lastInput": {
+          "value": "round-35",
+          "trusted": true,
+          "at": 1792597718972
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792597719736,
+          "loads": 560,
+          "changes": 66
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792597719738,
+          "loads": 2249,
+          "changes": 259
+        }
+      ],
+      "cli": {
+        "bytes": 15769,
+        "sha256": "b2075a7e9a6f97d23d28c367134d967f8320e228a940a144c012316115a0badc",
+        "privateMode": "0600"
+      },
+      "revision": 154
+    },
+    {
+      "round": 36,
+      "at": "2026-10-21T15:49:38.739Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2161.529370406,
+      "controller": "operator",
+      "inputToBothGuiMs": 859.3183749997988,
+      "fixture": {
+        "round": 36,
+        "tick": 434,
+        "lastInput": {
+          "value": "round-36",
+          "trusted": true,
+          "at": 1792597778931
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792597779587,
+          "loads": 672,
+          "changes": 79
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792597779578,
+          "loads": 2361,
+          "changes": 272
+        }
+      ],
+      "cli": {
+        "bytes": 17157,
+        "sha256": "67495e35f85d163c0a29aae9e76c00c91c568a7f5372e332fdfc4b9b1838a6a3",
+        "privateMode": "0600"
+      },
+      "revision": 158
+    },
+    {
+      "round": 37,
+      "at": "2026-10-21T15:50:38.736Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2221.826634433,
+      "controller": "peer",
+      "inputToBothGuiMs": 1156.1439999998547,
+      "fixture": {
+        "round": 37,
+        "tick": 447,
+        "lastInput": {
+          "value": "round-37",
+          "trusted": true,
+          "at": 1792597838838
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792597839817,
+          "loads": 783,
+          "changes": 92
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792597839811,
+          "loads": 2472,
+          "changes": 285
+        }
+      ],
+      "cli": {
+        "bytes": 15691,
+        "sha256": "31412401b8dbdb59108a35a18ca7f40b79c824917b8a336408499da9e0a7fe55",
+        "privateMode": "0600"
+      },
+      "revision": 162
+    },
+    {
+      "round": 38,
+      "at": "2026-10-21T15:51:39.110Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2282.223188377,
+      "controller": "operator",
+      "inputToBothGuiMs": 1082.1877919998951,
+      "fixture": {
+        "round": 38,
+        "tick": 459,
+        "lastInput": {
+          "value": "round-38",
+          "trusted": true,
+          "at": 1792597899332
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792597900082,
+          "loads": 886,
+          "changes": 105
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792597900101,
+          "loads": 2575,
+          "changes": 298
+        }
+      ],
+      "cli": {
+        "bytes": 15756,
+        "sha256": "64167ada30df96c654b5dd3f8565e731a220d52e9c0b0fa0208088a7472c73b4",
+        "privateMode": "0600"
+      },
+      "revision": 166
+    },
+    {
+      "round": 39,
+      "at": "2026-10-21T15:52:39.333Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2341.997614071,
+      "controller": "peer",
+      "inputToBothGuiMs": 702.5708759999834,
+      "fixture": {
+        "round": 39,
+        "tick": 471,
+        "lastInput": {
+          "value": "round-39",
+          "trusted": true,
+          "at": 1792597959501
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792597959669,
+          "loads": 982,
+          "changes": 118
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792597959964,
+          "loads": 2671,
+          "changes": 311
+        }
+      ],
+      "cli": {
+        "bytes": 16990,
+        "sha256": "659dbe5d29fee8b5cbbaf09a98a71b5031a8f97bf16ec28d1140beeeb4f7aec8",
+        "privateMode": "0600"
+      },
+      "revision": 170
+    },
+    {
+      "round": 40,
+      "at": "2026-10-21T15:53:41.482Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2405.0171230990004,
+      "controller": "operator",
+      "inputToBothGuiMs": 1523.2863339995965,
+      "fixture": {
+        "round": 40,
+        "tick": 483,
+        "lastInput": {
+          "value": "round-40",
+          "trusted": true,
+          "at": 1792598021744
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792598022452,
+          "loads": 1075,
+          "changes": 132
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792598022915,
+          "loads": 2762,
+          "changes": 325
+        }
+      ],
+      "cli": {
+        "bytes": 15836,
+        "sha256": "a8d3c3ef687c5c92b04c77e670d9d95d4ecfb41cc8a7b9230997fbf3ab8b5ed3",
+        "privateMode": "0600"
+      },
+      "revision": 177
+    },
+    {
+      "round": 41,
+      "at": "2026-10-21T15:54:38.988Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2462.238028834,
+      "controller": "peer",
+      "inputToBothGuiMs": 1307.4888760000467,
+      "fixture": {
+        "round": 41,
+        "tick": 495,
+        "lastInput": {
+          "value": "round-41",
+          "trusted": true,
+          "at": 1792598079272
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792598080156,
+          "loads": 1174,
+          "changes": 144
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792598080173,
+          "loads": 2860,
+          "changes": 337
+        }
+      ],
+      "cli": {
+        "bytes": 15521,
+        "sha256": "1df69023c0d7d89965154db4f7b8bb201a55f6376e681ae21f828806ae9380dd",
+        "privateMode": "0600"
+      },
+      "revision": 181
+    },
+    {
+      "round": 42,
+      "at": "2026-10-21T15:55:38.760Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2521.427823818,
+      "controller": "operator",
+      "inputToBothGuiMs": 718.5462499996647,
+      "fixture": {
+        "round": 42,
+        "tick": 506,
+        "lastInput": {
+          "value": "round-42",
+          "trusted": true,
+          "at": 1792598138845
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792598139402,
+          "loads": 1281,
+          "changes": 157
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792598139395,
+          "loads": 2967,
+          "changes": 350
+        }
+      ],
+      "cli": {
+        "bytes": 15728,
+        "sha256": "f1b80f5ac8bf1c0cedbcc00f9a2c045eedf4e075bce203ea15b2ee34c0ebffb7",
+        "privateMode": "0600"
+      },
+      "revision": 185
+    },
+    {
+      "round": 43,
+      "at": "2026-10-21T15:56:39.141Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2582.407177055,
+      "controller": "peer",
+      "inputToBothGuiMs": 1288.6964589999989,
+      "fixture": {
+        "round": 43,
+        "tick": 519,
+        "lastInput": {
+          "value": "round-43",
+          "trusted": true,
+          "at": 1792598199354
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792598200090,
+          "loads": 1393,
+          "changes": 170
+        },
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792598200360,
+          "loads": 3080,
+          "changes": 363
+        }
+      ],
+      "cli": {
+        "bytes": 15672,
+        "sha256": "c6e12e6b7c26bb046f219ba358f2677841cd55d57ef242e0f1f245442c69d185",
+        "privateMode": "0600"
+      },
+      "revision": 189
+    },
+    {
+      "round": 44,
+      "at": "2026-10-21T15:57:40.451Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2645.711745043,
+      "controller": "operator",
+      "inputToBothGuiMs": 1998.1849179998972,
+      "fixture": {
+        "round": 44,
+        "tick": 531,
+        "lastInput": {
+          "value": "round-44",
+          "trusted": true,
+          "at": 1792598260902
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792598261747,
+          "loads": 1471,
+          "changes": 183
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792598261770,
+          "loads": 3158,
+          "changes": 376
+        }
+      ],
+      "cli": {
+        "bytes": 15711,
+        "sha256": "fd929f180e34e78ec494dd92f59ce6db5dacd78bb34dc18e9918888625a77481",
+        "privateMode": "0600"
+      },
+      "revision": 193
+    },
+    {
+      "round": 45,
+      "at": "2026-10-21T15:58:49.341Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2712.907665656,
+      "controller": "peer",
+      "inputToBothGuiMs": 1460.0503340000287,
+      "fixture": {
+        "round": 45,
+        "tick": 545,
+        "lastInput": {
+          "value": "round-45",
+          "trusted": true,
+          "at": 1792598329630
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792598330751,
+          "loads": 1577,
+          "changes": 197
+        },
+        {
+          "clock": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792598330759,
+          "loads": 3250,
+          "changes": 389
+        }
+      ],
+      "cli": {
+        "bytes": 15715,
+        "sha256": "cfb43b16970451629f46357ee5a110a2fd26713a5e68d4a6c954f9e7148f632d",
+        "privateMode": "0600"
+      },
+      "revision": 197
+    },
+    {
+      "round": 46,
+      "at": "2026-10-21T15:59:39.281Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2765.3419345129996,
+      "controller": "operator",
+      "inputToBothGuiMs": 3299.8911260003224,
+      "fixture": {
+        "round": 46,
+        "tick": 555,
+        "lastInput": {
+          "value": "round-46",
+          "trusted": true,
+          "at": 1792598380023
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792598382246,
+          "loads": 1643,
+          "changes": 206
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792598382202,
+          "loads": 3316,
+          "changes": 399
+        }
+      ],
+      "cli": {
+        "bytes": 15680,
+        "sha256": "ca5e8a3d43b27ebef767bab2aaac17aefbb64c93295a3f14892434924aff88fd",
+        "privateMode": "0600"
+      },
+      "revision": 201
+    },
+    {
+      "round": 47,
+      "at": "2026-10-21T16:00:38.988Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2821.980700122,
+      "controller": "peer",
+      "inputToBothGuiMs": 1008.5623749997467,
+      "fixture": {
+        "round": 47,
+        "tick": 567,
+        "lastInput": {
+          "value": "round-47",
+          "trusted": true,
+          "at": 1792598439188
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792598439965,
+          "loads": 1731,
+          "changes": 218
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792598439965,
+          "loads": 3404,
+          "changes": 411
+        }
+      ],
+      "cli": {
+        "bytes": 15441,
+        "sha256": "48a959858969ba7683da666ab1a1cb1f59ad0edee697f8ecadbd8d91c124cdea",
+        "privateMode": "0600"
+      },
+      "revision": 205
+    },
+    {
+      "round": 48,
+      "at": "2026-10-21T16:01:41.651Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2884.959116109,
+      "controller": "operator",
+      "inputToBothGuiMs": 1291.3689589998685,
+      "fixture": {
+        "round": 48,
+        "tick": 579,
+        "lastInput": {
+          "value": "round-48",
+          "trusted": true,
+          "at": 1792598502086
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792598502680,
+          "loads": 1828,
+          "changes": 232
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792598502902,
+          "loads": 3501,
+          "changes": 425
+        }
+      ],
+      "cli": {
+        "bytes": 15887,
+        "sha256": "f4d58afd8c284de26921ba96529f253ea5a8a1a9b1ef563f088b6ac40058dcbe",
+        "privateMode": "0600"
+      },
+      "revision": 209
+    },
+    {
+      "round": 49,
+      "at": "2026-10-21T16:02:39.008Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2941.998989927,
+      "controller": "peer",
+      "inputToBothGuiMs": 1014.871334000025,
+      "fixture": {
+        "round": 49,
+        "tick": 591,
+        "lastInput": {
+          "value": "round-49",
+          "trusted": true,
+          "at": 1792598559169
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792598559989,
+          "loads": 1919,
+          "changes": 244
+        },
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792598559978,
+          "loads": 3592,
+          "changes": 437
+        }
+      ],
+      "cli": {
+        "bytes": 15513,
+        "sha256": "98ef2de1c444154378a3d2366ace75e08d237bf958b835c9b2a8635e6347a20e",
+        "privateMode": "0600"
+      },
+      "revision": 213
+    },
+    {
+      "round": 50,
+      "at": "2026-10-21T16:03:41.400Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3004.660757081,
+      "controller": "operator",
+      "inputToBothGuiMs": 1310.0681670000777,
+      "fixture": {
+        "round": 50,
+        "tick": 603,
+        "lastInput": {
+          "value": "round-50",
+          "trusted": true,
+          "at": 1792598621633
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792598622621,
+          "loads": 2021,
+          "changes": 257
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792598622625,
+          "loads": 3692,
+          "changes": 450
+        }
+      ],
+      "cli": {
+        "bytes": 15797,
+        "sha256": "eb4d360372cf3d988b8e20382f69f15562b7b8ea87f09f04b7f76a01d50ba09e",
+        "privateMode": "0600"
+      },
+      "revision": 220
+    },
+    {
+      "round": 51,
+      "at": "2026-10-21T16:04:38.726Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3061.1537850649997,
+      "controller": "peer",
+      "inputToBothGuiMs": 455.0357090001926,
+      "fixture": {
+        "round": 51,
+        "tick": 614,
+        "lastInput": {
+          "value": "round-51",
+          "trusted": true,
+          "at": 1792598678886
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792598679132,
+          "loads": 2111,
+          "changes": 269
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792598679126,
+          "loads": 3782,
+          "changes": 462
+        }
+      ],
+      "cli": {
+        "bytes": 17146,
+        "sha256": "a6b7c6616d5c3b1950688bc42c88e3277b2fb724230d73d55b3db52cb4223c5d",
+        "privateMode": "0600"
+      },
+      "revision": 224
+    },
+    {
+      "round": 52,
+      "at": "2026-10-21T16:05:38.815Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3121.897083635,
+      "controller": "operator",
+      "inputToBothGuiMs": 1134.7929179999046,
+      "fixture": {
+        "round": 52,
+        "tick": 627,
+        "lastInput": {
+          "value": "round-52",
+          "trusted": true,
+          "at": 1792598738997
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792598739930,
+          "loads": 2220,
+          "changes": 282
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792598739925,
+          "loads": 3891,
+          "changes": 475
+        }
+      ],
+      "cli": {
+        "bytes": 15761,
+        "sha256": "5b0ae2682588e5b3556e35d1bfd090b36290d3551b37f1de6497fac13cae2869",
+        "privateMode": "0600"
+      },
+      "revision": 228
+    },
+    {
+      "round": 53,
+      "at": "2026-10-21T16:06:43.935Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3188.180900831,
+      "controller": "peer",
+      "inputToBothGuiMs": 1694.957959999796,
+      "fixture": {
+        "round": 53,
+        "tick": 640,
+        "lastInput": {
+          "value": "round-53",
+          "trusted": true,
+          "at": 1792598804219
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792598805433,
+          "loads": 2323,
+          "changes": 296
+        },
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792598805322,
+          "loads": 3995,
+          "changes": 489
+        }
+      ],
+      "cli": {
+        "bytes": 15908,
+        "sha256": "08aacbbd5a85d9c5255aa11fe31f103c331dacd5cf6aa9ac98ea5560c52beff3",
+        "privateMode": "0600"
+      },
+      "revision": 232
+    },
+    {
+      "round": 54,
+      "at": "2026-10-21T16:07:39.898Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3242.417475147,
+      "controller": "operator",
+      "inputToBothGuiMs": 544.3392500001937,
+      "fixture": {
+        "round": 54,
+        "tick": 651,
+        "lastInput": {
+          "value": "round-54",
+          "trusted": true,
+          "at": 1792598860062
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792598860355,
+          "loads": 2417,
+          "changes": 308
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792598860342,
+          "loads": 4089,
+          "changes": 501
+        }
+      ],
+      "cli": {
+        "bytes": 17193,
+        "sha256": "222a8e3e40f21400dda01c65df6c091cebc1a66a69f58f2def4093437b32068d",
+        "privateMode": "0600"
+      },
+      "revision": 236
+    },
+    {
+      "round": 55,
+      "at": "2026-10-21T16:08:38.909Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3301.720485299,
+      "controller": "peer",
+      "inputToBothGuiMs": 876.1230839998461,
+      "fixture": {
+        "round": 55,
+        "tick": 662,
+        "lastInput": {
+          "value": "round-55",
+          "trusted": true,
+          "at": 1792598919046
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792598919754,
+          "loads": 2524,
+          "changes": 320
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792598919747,
+          "loads": 4196,
+          "changes": 513
+        }
+      ],
+      "cli": {
+        "bytes": 15541,
+        "sha256": "065805e26aed1e062cbc074a1210a477680b31adc57b93823e37567218509a2b",
+        "privateMode": "0600"
+      },
+      "revision": 240
+    },
+    {
+      "round": 56,
+      "at": "2026-10-21T16:09:38.947Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3361.87983366,
+      "controller": "operator",
+      "inputToBothGuiMs": 1012.4540419997647,
+      "fixture": {
+        "round": 56,
+        "tick": 675,
+        "lastInput": {
+          "value": "round-56",
+          "trusted": true,
+          "at": 1792598979095
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792598979859,
+          "loads": 2630,
+          "changes": 333
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792598979824,
+          "loads": 4302,
+          "changes": 526
+        }
+      ],
+      "cli": {
+        "bytes": 15861,
+        "sha256": "a9d69096c629e9d27008c6c9b225558cb87218ed05665137db3b485f1338af75",
+        "privateMode": "0600"
+      },
+      "revision": 244
+    },
+    {
+      "round": 57,
+      "at": "2026-10-21T16:10:38.754Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3421.1394363540003,
+      "controller": "peer",
+      "inputToBothGuiMs": 469.67962499987334,
+      "fixture": {
+        "round": 57,
+        "tick": 686,
+        "lastInput": {
+          "value": "round-57",
+          "trusted": true,
+          "at": 1792599038917
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792599039117,
+          "loads": 2741,
+          "changes": 346
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792599039126,
+          "loads": 4413,
+          "changes": 539
+        }
+      ],
+      "cli": {
+        "bytes": 15609,
+        "sha256": "cd2a7fb08a10afbded94e500458563e957f99b97830694db29d2f30bf6506974",
+        "privateMode": "0600"
+      },
+      "revision": 248
+    },
+    {
+      "round": 58,
+      "at": "2026-10-21T16:11:38.710Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3481.426292507,
+      "controller": "operator",
+      "inputToBothGuiMs": 710.44912499981,
+      "fixture": {
+        "round": 58,
+        "tick": 698,
+        "lastInput": {
+          "value": "round-58",
+          "trusted": true,
+          "at": 1792599098843
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792599099401,
+          "loads": 2850,
+          "changes": 359
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792599099400,
+          "loads": 4522,
+          "changes": 552
+        }
+      ],
+      "cli": {
+        "bytes": 15791,
+        "sha256": "5ca300e2aeccd8f044a246da618878bf91a1dbf7b2037f35007412ccbbde1c28",
+        "privateMode": "0600"
+      },
+      "revision": 252
+    },
+    {
+      "round": 59,
+      "at": "2026-10-21T16:12:38.835Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 3541.493868243,
+      "controller": "peer",
+      "inputToBothGuiMs": 741.212541999761,
+      "fixture": {
+        "round": 59,
+        "tick": 710,
+        "lastInput": {
+          "value": "round-59",
+          "trusted": true,
+          "at": 1792599159007
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792599159561,
+          "loads": 2962,
+          "changes": 372
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792599159557,
+          "loads": 4634,
+          "changes": 565
+        }
+      ],
+      "cli": {
+        "bytes": 15798,
+        "sha256": "069d51f4bf1747839053aa778d86f62cf6c4314280ac208619f37215af0b3076",
+        "privateMode": "0600"
+      },
+      "revision": 256
+    }
+  ],
+  "events": [
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:23:38.105Z",
+      "elapsedSeconds": 600.0190565660001,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1059.356958999997
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T15:28:38.138Z",
+      "elapsedSeconds": 900.0505385790001,
+      "result": {
+        "client": "peer",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 594.171250000014
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:33:38.182Z",
+      "elapsedSeconds": 1200.09275359,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1207.7672089999542
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:43:38.157Z",
+      "elapsedSeconds": 1800.057667533,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1110.0956669999287
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T15:43:39.269Z",
+      "elapsedSeconds": 1801.169207075,
+      "result": {
+        "client": "owner",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 601.6507090001833
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:53:38.241Z",
+      "elapsedSeconds": 2400.139246638,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 2567.9066679999232
+    },
+    {
+      "type": "peer-network-offline-reconnect",
+      "at": "2026-10-21T15:58:38.167Z",
+      "elapsedSeconds": 2700.0837280250003,
+      "result": {
+        "actualOfflineMs": 9657.35296300007,
+        "hostRestarted": false
+      },
+      "durationMs": 9736.233671000227
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T16:03:38.238Z",
+      "elapsedSeconds": 3000.13282937,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 2522.019667999819
+    }
+  ],
+  "soakStartedAt": "2026-10-21T15:13:38.082Z",
+  "trafficAtStart": {
+    "owner": {
+      "responses": 35,
+      "bytes": 459091,
+      "jpegChanges": 13,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 35
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:13:38.084Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 1,
+      "bytes": 14001,
+      "jpegChanges": 0,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 1
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:13:38.085Z",
+      "fetchErrors": 0
+    }
+  },
+  "streamSessionIdUnchanged": true,
+  "focusMeasurement": "OS active-window verification and geometry; Playwright focus emulation explicitly disabled for both Electron pages",
+  "sampleCount": 240,
+  "lastSample": {
+    "at": "2026-10-21T16:13:38.207Z",
+    "elapsedSeconds": 3600.095080145,
+    "traffic": {
+      "owner": {
+        "responses": 6491,
+        "bytes": 101125637,
+        "jpegChanges": 3615,
+        "lastSha": "ec64f142cd1d2de9749380fc85c22d7d372c81c8c4f0b791c8065b170f10b938",
+        "errors": 0,
+        "statuses": {
+          "200": 6491
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T16:13:38.169Z",
+        "fetchErrors": 0
+      },
+      "peer": {
+        "responses": 6437,
+        "bytes": 100377144,
+        "jpegChanges": 3593,
+        "lastSha": "ec64f142cd1d2de9749380fc85c22d7d372c81c8c4f0b791c8065b170f10b938",
+        "errors": 0,
+        "statuses": {
+          "200": 6437,
+          "403": 4
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T16:13:38.171Z",
+        "fetchErrors": 7
+      }
+    },
+    "decoded": {
+      "owner": {
+        "loads": 3069,
+        "changes": 384,
+        "resets": 0,
+        "last": "[[199,60,83,255],[166,102,28,255]]",
+        "firstAt": 1792597419745,
+        "lastAt": 1792599217855,
+        "currentLive": true,
+        "sequence": 3069,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          199,
+          60,
+          83,
+          255
+        ],
+        "command": [
+          166,
+          102,
+          28,
+          255
+        ],
+        "lastSampledAt": 1792599218173,
+        "lastChangeAt": 1792599215870
+      },
+      "peer": {
+        "loads": 4741,
+        "changes": 577,
+        "resets": 5,
+        "last": "[[199,60,83,255],[166,102,28,255]]",
+        "firstAt": 1792596518598,
+        "lastAt": 1792599217847,
+        "currentLive": true,
+        "sequence": 1054,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          199,
+          60,
+          83,
+          255
+        ],
+        "command": [
+          166,
+          102,
+          28,
+          255
+        ],
+        "lastSampledAt": 1792599218176,
+        "lastChangeAt": 1792599215740
+      }
+    },
+    "memory": {
+      "processRssBytes": 4032958464,
+      "processCount": 43,
+      "threadCount": 362,
+      "cgroup": {
+        "memory.current": "1861726208\n",
+        "memory.peak": "1897242624\n",
+        "memory.max": "3221225472\n",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "pids.current": "362\n",
+        "pids.max": "384\n",
+        "pids.peak": "369\n",
+        "pids.events": "max 0\n"
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "sharedMemory": {
+        "/dev/shm": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 124878,
+          "bavail": 124878,
+          "files": 2044506,
+          "ffree": 2044264,
+          "totalBytes": 1073741824,
+          "usedBytes": 562241536,
+          "availableBytes": 511500288,
+          "visibleDirectoryEntries": 0
+        },
+        "/tmp": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 255624,
+          "bavail": 255624,
+          "files": 2044506,
+          "ffree": 2043825,
+          "totalBytes": 1073741824,
+          "usedBytes": 26705920,
+          "availableBytes": 1047035904,
+          "visibleDirectoryEntries": 11
+        }
+      }
+    }
+  },
+  "memoryFirst": {
+    "processRssBytes": 3106512896,
+    "processCount": 43,
+    "threadCount": 359,
+    "cgroup": {
+      "memory.current": "930836480\n",
+      "memory.peak": "961335296\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "359\n",
+      "pids.max": "384\n",
+      "pids.peak": "369\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 232504,
+        "bavail": 232504,
+        "files": 2044506,
+        "ffree": 2044370,
+        "totalBytes": 1073741824,
+        "usedBytes": 121405440,
+        "availableBytes": 952336384,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255993,
+        "bavail": 255993,
+        "files": 2044506,
+        "ffree": 2043881,
+        "totalBytes": 1073741824,
+        "usedBytes": 25194496,
+        "availableBytes": 1048547328,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryMaxRss": 4061949952,
+  "actualContinuousSeconds": 3600.055657561,
+  "soakCompletedAt": "2026-10-21T16:13:38.167Z",
+  "traffic": {
+    "owner": {
+      "responses": 6491,
+      "bytes": 101125637,
+      "jpegChanges": 3615,
+      "lastSha": "ec64f142cd1d2de9749380fc85c22d7d372c81c8c4f0b791c8065b170f10b938",
+      "errors": 0,
+      "statuses": {
+        "200": 6491
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T16:13:38.216Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 6437,
+      "bytes": 100377144,
+      "jpegChanges": 3593,
+      "lastSha": "ec64f142cd1d2de9749380fc85c22d7d372c81c8c4f0b791c8065b170f10b938",
+      "errors": 0,
+      "statuses": {
+        "200": 6437,
+        "403": 4
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T16:13:38.218Z",
+      "fetchErrors": 7
+    }
+  },
+  "trafficDuring": {
+    "owner": {
+      "frames": 6456,
+      "bytes": 100666546,
+      "jpegChanges": 3602
+    },
+    "peer": {
+      "frames": 6436,
+      "bytes": 100363143,
+      "jpegChanges": 3593
+    }
+  },
+  "decodedSegments": {
+    "owner": [
+      {
+        "loads": 3422,
+        "changes": 387,
+        "resets": 0,
+        "last": "[[199,60,83,255],[20,142,166,255]]",
+        "firstAt": 1792595617598,
+        "lastAt": 1792597418964,
+        "currentLive": true,
+        "sequence": 3422,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          199,
+          60,
+          83,
+          255
+        ],
+        "command": [
+          20,
+          142,
+          166,
+          255
+        ],
+        "lastSampledAt": 1792597419270,
+        "lastChangeAt": 1792597416096
+      },
+      {
+        "loads": 3069,
+        "changes": 384,
+        "resets": 0,
+        "last": "[[199,60,83,255],[166,102,28,255]]",
+        "firstAt": 1792597419745,
+        "lastAt": 1792599217855,
+        "currentLive": true,
+        "sequence": 3069,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          199,
+          60,
+          83,
+          255
+        ],
+        "command": [
+          166,
+          102,
+          28,
+          255
+        ],
+        "lastSampledAt": 1792599218221,
+        "lastChangeAt": 1792599215870
+      }
+    ],
+    "peer": [
+      {
+        "loads": 1696,
+        "changes": 194,
+        "resets": 1,
+        "last": "[[189,71,145,255],[189,71,145,255]]",
+        "firstAt": 1792595617656,
+        "lastAt": 1792596517733,
+        "currentLive": true,
+        "sequence": 564,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "lastSampledAt": 1792596518143,
+        "lastChangeAt": 1792596516087
+      },
+      {
+        "loads": 4741,
+        "changes": 577,
+        "resets": 5,
+        "last": "[[199,60,83,255],[166,102,28,255]]",
+        "firstAt": 1792596518598,
+        "lastAt": 1792599217847,
+        "currentLive": true,
+        "sequence": 1054,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          199,
+          60,
+          83,
+          255
+        ],
+        "command": [
+          166,
+          102,
+          28,
+          255
+        ],
+        "lastSampledAt": 1792599218223,
+        "lastChangeAt": 1792599215740
+      }
+    ]
+  },
+  "decodedTotals": {
+    "owner": 6491,
+    "peer": 6437
+  },
+  "hostRestartedDuringPeriod": false,
+  "sourceWindowClosedDuringPeriod": false,
+  "memoryLast": {
+    "processRssBytes": 4033089536,
+    "processCount": 43,
+    "threadCount": 362,
+    "cgroup": {
+      "memory.current": "1862770688\n",
+      "memory.peak": "1897242624\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "362\n",
+      "pids.max": "384\n",
+      "pids.peak": "369\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 124878,
+        "bavail": 124878,
+        "files": 2044506,
+        "ffree": 2044264,
+        "totalBytes": 1073741824,
+        "usedBytes": 562241536,
+        "availableBytes": 511500288,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255624,
+        "bavail": 255624,
+        "files": 2044506,
+        "ffree": 2043825,
+        "totalBytes": 1073741824,
+        "usedBytes": 26705920,
+        "availableBytes": 1047035904,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryRssGrowthBytes": 926576640,
+  "oneHourVerified": true,
+  "finishedAt": "2026-10-21T16:13:42.419Z"
+}

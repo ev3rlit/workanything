@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-21",
+  "status": "passed",
+  "platform": "linux",
+  "arch": "arm64",
+  "kernel": "6.12.76-linuxkit",
+  "uid": 1000,
+  "original": {
+    "profile": "deploy/browser-host/seccomp_profile.json",
+    "sha256": "cc3e61cabda6bbc1e53e54d27ba4d55a9d3be829b6dd1a596f4a7b31b1cc7849",
+    "conditions": [
+      {
+        "variant": "safe-allowlist",
+        "status": "failed",
+        "failure": "sys_chroot(\"/proc/self/fdinfo/\") == 0; zygote SIGTRAP"
+      },
+      {
+        "variant": "empty-private-home",
+        "status": "failed",
+        "failure": "sys_chroot(\"/proc/self/fdinfo/\") == 0; zygote SIGTRAP"
+      }
+    ],
+    "rawEvidence": {
+      "path": ".analysis/product-runs/2026-10-21T04-32-41-917Z-browser-sandbox-050ad121/browser-sandbox.json",
+      "sha256": "b61c6d12879096993d0a7c52c7b1eb3668c776ff835933207a05dae5f7c05226"
+    }
+  },
+  "adapted": {
+    "profile": "deploy/browser-host/seccomp.workanything.json",
+    "sha256": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34",
+    "onlyAdditionalRule": {
+      "comment": "WorkAnything: Chromium user-namespace sandbox chroots into its own /proc/self/fdinfo. Keep outer cap_drop ALL; kernel capability checks still apply.",
+      "names": [
+        "chroot"
+      ],
+      "action": "SCMP_ACT_ALLOW",
+      "args": [],
+      "includes": {},
+      "excludes": {}
+    },
+    "outerCapabilities": "ALL dropped",
+    "privileged": false,
+    "chromiumSandbox": true,
+    "conditions": [
+      {
+        "variant": "safe-allowlist",
+        "sandbox": true,
+        "title": "own sandbox fixture",
+        "version": "156.0.8078.4",
+        "status": "passed"
+      },
+      {
+        "variant": "empty-private-home",
+        "sandbox": true,
+        "title": "own sandbox fixture",
+        "version": "156.0.8078.4",
+        "status": "passed"
+      }
+    ],
+    "rawEvidence": {
+      "path": ".analysis/product-runs/2026-10-21T04-34-57-461Z-browser-sandbox-8333ab97/browser-sandbox.json",
+      "sha256": "73b665799f6d6632d448d8a21ceb25f2a89f717b2ea6d231e2eccb1ef1175f1c"
+    }
+  },
+  "limits": [
+    "This proves Chromium launch inside this Docker Linux VM with the recorded profile. Actual remote Rust/CLI/UI interaction is tracked separately.",
+    "No no-sandbox, privileged, SYS_ADMIN or unconfined fallback was used."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "name": "logging in preserves the current personal device PID and explicit personal approval",
+      "status": "passed",
+      "detail": {
+        "samePid": true,
+        "personalApproval": true,
+        "teamNeedsApproval": true
+      }
+    },
+    {
+      "name": "team A execution starts only after explicit reapproval and remains bound to A while personal editor is hidden",
+      "status": "passed",
+      "detail": {
+        "stableTeamDevice": true,
+        "hiddenPersonalDoesNotRetake": true
+      }
+    },
+    {
+      "name": "A to B login closes the old team process before a new runtime request and requires explicit team approval",
+      "status": "passed",
+      "detail": {
+        "oldPidExited": true,
+        "noNewRuntimeRequest": true,
+        "teamReapprovalRequired": true
+      }
+    },
+    {
+      "name": "viewer may explicitly run shared source on own approved device while shared result publication stays denied",
+      "status": "passed",
+      "detail": {
+        "viewer": true,
+        "explicitConsent": true,
+        "realLocalProcess": true,
+        "privateStdout": true,
+        "uiPublishDisabled": true,
+        "apiPublish403": true,
+        "documentUnchanged": true
+      }
+    }
+  ],
+  "limits": [
+    "Owned explicit collaboration fixture accounts; no production/user credentials or data.",
+    "Source Electron shell and actual settings/account UI, not a packaged installer."
+  ],
+  "freeze": {
+    "sources": {
+      "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+      "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "7bf1c19e72ba182edad6da40a89f21eb6467c4fd2a9d8824ca9d1f4fe6d67f48",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+      "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "d7be822892e1ae722265f900dc3082dac8af5839c7b0cd3310497b40ee24187c",
+      "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+      "binary:wa": "5e816bb31ad4e53a4d550aed16800b0a3ee68be97ac7ae92ba2d20d54bb45b10",
+      "binary:wa-server": "a38ec47430bf0c85dfe2eed37b52309e1eaee32756aefd85c4f342b7f0be365f"
+    },
+    "webBuild": "b7934a060ffff9456a613a85c4ea4c116f9e631b205fb22035bbe135f8a8e421"
+  }
+}

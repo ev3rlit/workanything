@@ -1,0 +1,188 @@
+{
+  "status": "partial-own-linux-native-release",
+  "raw": ".analysis/task-runs/rust-desktop-linux-20261021T235841Z-8e003966fb",
+  "imageId": "sha256:3e234190ee2bb993808ac50de9c9db8e193a3f48ec98fa05b36fc4822a8aaa2e",
+  "buildProfile": "release",
+  "binaries": {
+    "wa-desktop": "1a4d5d14d2d49dff8fa45318dc795dc0458d1feba1c120cba7102b6d69268bf2",
+    "wa-server": "f913962a97724424822cf0d0d4b4e6931e0f745c8f44b2dfafd4737232801006",
+    "wa": "4d21cd609cdf3e602a43e8ef01bb221046ecf89c658419de713b5c4435213f49",
+    "wa-script-worker": "ca5c0f1258088ff92728b6e0a1601ba6a1a9c5c1076da731299bf5ccb8138930",
+    "wa-material-worker": "6544a39f1ea181f39044d17cf4d8cddbb409490b4c93cdac43979f9dc1f705db"
+  },
+  "frozenReportSha256": "1df41a402c4eb359878b8569d929e8d40988d09b3210204cdd5b2d937c35a66e",
+  "scope": "Actual Rust native file chooser/upload/peer asset, two editor/IME flows, own device start, MySQL TLS/catalog/rows/query/disconnect, PostgreSQL TLS/catalog/rows. Not full V2-05 completion.",
+  "results": {
+    "actual-rfd-attachment.json": {
+      "sha256": "ede45c80cb81df7cb6db363244da53a2a282923c0423c2066c3b47c7b25f27cb",
+      "result": {
+        "status": "passed-own-native-file-attachment",
+        "scope": "Actual Rust file attach button -> own XDG GTK chooser -> XTest location/Return -> authenticated upload/common document -> other-user exact stored-asset download. Native release fixture only.",
+        "chooserBackend": "xdg-desktop-portal-gtk",
+        "sharedKind": "image",
+        "assetMime": "image/png",
+        "assetSha256": "c0b9f8c3a4b83535cf07d24e9e30eb41f91278ad6b32ead361ed4ac84683df58",
+        "exactPeerDownload": true,
+        "uploadedBytesEqualChosenFile": true,
+        "decodedPixelsEqualChosenFile": true,
+        "privatePathAbsentFromDocument": true,
+        "objectId": "b196a788-f5a9-40ef-b6af-28aa207bd4fb"
+      }
+    },
+    "rust-ime-result.json": {
+      "sha256": "3fee8684e3ef1b973edaeb3706f07a5d85c14c03a7606f778b2d8c398fa45ff3",
+      "result": {
+        "status": "passed-own-native-ime-flow",
+        "scope": "Own X11 XTest and IBus Hangul through actual Rust code editor; peer CLI common mutation while composing, then second native editor. Debug frozen preparation binary; no physical keyboard/release latency/Windows/Mac claim.",
+        "scenario": "rust",
+        "observations": [
+          {
+            "stage": "native XTest source edit reached authority",
+            "elapsedMs": 9165
+          },
+          {
+            "stage": "actual Hangul preedit visible and absent from shared document",
+            "elapsedMs": 10046
+          },
+          {
+            "stage": "peer CLI common command committed during native composition",
+            "elapsedMs": 10330
+          },
+          {
+            "stage": "native IME commit and peer prefix converge",
+            "elapsedMs": 11357
+          },
+          {
+            "stage": "both actual native editors and authority contain final exact text",
+            "elapsedMs": 28190
+          }
+        ],
+        "finalTextSha256": "89d7574b0fa32a40218f2a362885886bd2bd6b589be365a212317d7b90296053",
+        "controllerSha256": "a99893e91e874ba01d573172e87c9bceee0ffd3b90e127e92467f002ccf578f5"
+      },
+      "scopeCorrection": "Enclosing immutable five-binary report establishes buildProfile=release; old controller scope string was incorrect. No timing benchmark claim."
+    },
+    "sql-ime-result.json": {
+      "sha256": "945805d6637386e44e7769dbc145f833c2da9e1470214d99f45cba26e22fec7a",
+      "result": {
+        "status": "passed-own-native-ime-flow",
+        "scope": "Own X11 XTest and IBus Hangul through actual Rust code editor; peer CLI common mutation while composing, then second native editor. Immutable frozen product binary; build profile and binary hashes are recorded in the enclosing report. No physical keyboard/latency/Windows/Mac claim.",
+        "scenario": "sql",
+        "observations": [
+          {
+            "stage": "native XTest source edit reached authority",
+            "elapsedMs": 10979
+          },
+          {
+            "stage": "actual Hangul preedit visible and absent from shared document",
+            "elapsedMs": 11402
+          },
+          {
+            "stage": "peer CLI common command committed during native composition",
+            "elapsedMs": 11551
+          },
+          {
+            "stage": "native IME commit and peer prefix converge",
+            "elapsedMs": 13148
+          },
+          {
+            "stage": "both actual native editors and authority contain final exact text",
+            "elapsedMs": 20366
+          }
+        ],
+        "finalTextSha256": "ecec7fca90c69f2389f99ad1b27892689e39e4af5fec7f62da3d1f393ca5aa4e",
+        "controllerSha256": "4c6566a133971cad46ecaa6c25b84dba36345c229150ff654e83a0f9ec133e04"
+      }
+    },
+    "alice-sqlite-connect-device.json": {
+      "sha256": "ff0364d08b5d651c422394a934aee9aa642ba1a4695e9de4c8b90ca7224787bc",
+      "result": {
+        "status": "passed-own-native-resource-stage",
+        "stage": "connect-device",
+        "actor": "alice",
+        "engine": "sqlite",
+        "elapsedMs": 20727,
+        "input": "Measured AT-SPI controls + XTest only; private fixture values not retained in public result"
+      }
+    },
+    "alice-mysql-db-connect.json": {
+      "sha256": "a6e7c679ad85ea360f35b1ce9f46a2ea814952f21184ee9e216f2fa5d8d161b1",
+      "result": {
+        "status": "passed-own-native-resource-stage",
+        "stage": "db-connect",
+        "actor": "alice",
+        "engine": "mysql",
+        "elapsedMs": 68582,
+        "input": "Measured AT-SPI controls + XTest only; private fixture values not retained in public result"
+      }
+    },
+    "alice-mysql-db-rows.json": {
+      "sha256": "e37a5269eb938db398cec581fe8f43fe3ad40ab880c15452a656ceec20d4b584",
+      "result": {
+        "status": "passed-own-native-resource-stage",
+        "stage": "db-rows",
+        "actor": "alice",
+        "engine": "mysql",
+        "elapsedMs": 21214,
+        "input": "Measured AT-SPI controls + XTest only; private fixture values not retained in public result"
+      }
+    },
+    "alice-mysql-db-query.json": {
+      "sha256": "db062f4d80e62649db27b56daa15d17d7c9814f10f02cadaac0322a9bd8d5668",
+      "result": {
+        "status": "passed-own-native-resource-stage",
+        "stage": "db-query",
+        "actor": "alice",
+        "engine": "mysql",
+        "elapsedMs": 25597,
+        "input": "Measured AT-SPI controls + XTest only; private fixture values not retained in public result"
+      }
+    },
+    "alice-mysql-db-disconnect.json": {
+      "sha256": "5a3a1d721203078955850d5a803e272dd0ee64a77dc1430572722aa21815f8f8",
+      "result": {
+        "status": "passed-own-native-resource-stage",
+        "stage": "db-disconnect",
+        "actor": "alice",
+        "engine": "mysql",
+        "elapsedMs": 11004,
+        "input": "Measured AT-SPI controls + XTest only; private fixture values not retained in public result"
+      }
+    },
+    "alice-postgres-db-connect.json": {
+      "sha256": "98a4256df98b374379a9ddee96198c71feaeb4b49a4dc41f453027ef73ffc4ae",
+      "result": {
+        "status": "passed-own-native-resource-stage",
+        "stage": "db-connect",
+        "actor": "alice",
+        "engine": "postgres",
+        "elapsedMs": 74425,
+        "input": "Measured AT-SPI controls + XTest only; private fixture values not retained in public result"
+      }
+    },
+    "alice-postgres-db-rows.json": {
+      "sha256": "87f22369a2792bef882ed2468b19a04a11fd30a5b65831675cc51f86183b1165",
+      "result": {
+        "status": "passed-own-native-resource-stage",
+        "stage": "db-rows",
+        "actor": "alice",
+        "engine": "postgres",
+        "elapsedMs": 19966,
+        "input": "Measured AT-SPI controls + XTest only; private fixture values not retained in public result"
+      }
+    }
+  },
+  "limitations": [
+    "SQL IME first controller passed --text as a separate option-like value and failed; --text=value retry passed. Both attempts preserved.",
+    "Long cancel SQL input timed out and a shorter input lost first W; actual fresh OS clipboard confirmed ITH. Cancellation not passed; cause unresolved.",
+    "Retry focus locator initially selected a covered inspector because horizontal TextEdit bounds crossed the window; controller now intersects measured owned panel/client.",
+    "PostgreSQL native SQL stage exited137 at bounded fixture shutdown; no success claim. SQLite native connection/query/cancel pending.",
+    "Initial screenshots use xdotool geometry with a 20px top crop; later helper uses xwininfo absolute coordinates agreeing with AT-SPI.",
+    "No DPI/Wry occlusion/BrowserHost/extension/media/image full native workflow assertion yet.",
+    "Parent product changed after freeze; sourceChangedAfterFreeze is recorded in raw report. New release build fe34e72311 follows separately."
+  ],
+  "cleanup": {
+    "nativeRuntimeExitCode": 0,
+    "dbFixtureReport": ".analysis/task-runs/wa-native-gui-db-4382cd2c6617/report.json"
+  }
+}

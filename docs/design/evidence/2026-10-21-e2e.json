@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-20T15:48:18.801Z",
+  "status": "passed",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.16.0",
+    "transport": "loopback HTTP/WebSocket"
+  },
+  "cases": [
+    {
+      "name": "자체 계정·프로젝트·다중 캔버스·ACL",
+      "status": "passed",
+      "durationMs": 1434,
+      "details": {
+        "independentAccounts": 3,
+        "retainedCanvases": 2,
+        "authentication": "local Argon2 account"
+      }
+    },
+    {
+      "name": "실제 WebSocket 두 사용자 CRUD·presence·본문 동시 입력",
+      "status": "passed",
+      "durationMs": 99,
+      "details": {
+        "concurrentText": "BA기준🙂",
+        "independentProperties": [
+          "x",
+          "y"
+        ],
+        "presencePersisted": false
+      }
+    },
+    {
+      "name": "오프라인 양쪽 편집·재접속·중복 재전달",
+      "status": "passed",
+      "durationMs": 70,
+      "details": {
+        "offlineEditsRetained": true,
+        "duplicateReplayCreatesNoExtraMutation": true
+      }
+    },
+    {
+      "name": "개인별 undo·redo는 상대 변경 보존",
+      "status": "passed",
+      "durationMs": 88
+    },
+    {
+      "name": "원자적 batch·검증·idempotency·revision 사전 조건",
+      "status": "passed",
+      "durationMs": 13
+    },
+    {
+      "name": "실제 CLI 인증·문맥 조회·변경·JSON export",
+      "status": "passed",
+      "durationMs": 1964,
+      "details": {
+        "actualBinary": "target/debug/wa",
+        "credentialsInOutput": false,
+        "localCredentialFileMode": "0600"
+      }
+    },
+    {
+      "name": "plan-feature·review-frame·link-workspace skill 실제 CLI 절차",
+      "status": "passed",
+      "durationMs": 390,
+      "details": {
+        "registeredSkills": 3,
+        "planCreatedAndReadBack": true,
+        "revisionLinkedReview": true,
+        "actualGitCheckoutBindingLocalOnly": true
+      }
+    },
+    {
+      "name": "자산·커스텀 확장 schema·미설치 payload 보존",
+      "status": "passed",
+      "durationMs": 13
+    },
+    {
+      "name": "활성 연결 viewer 전환·쓰기 거부·권한 회수",
+      "status": "passed",
+      "durationMs": 103
+    },
+    {
+      "name": "저장 성공 ACK 후 프로세스 강제 종료·재시작 복구",
+      "status": "passed",
+      "durationMs": 106,
+      "details": {
+        "acknowledgedChangesAfterSIGKILL": true,
+        "reconnectContinuesEditing": true
+      }
+    },
+    {
+      "name": "정지 SQLite 백업·새 디렉터리 복원·계정·권한·자산·확장·재편집",
+      "status": "passed",
+      "durationMs": 1006,
+      "details": {
+        "backup": "offline SQLite single file including asset BLOBs",
+        "restoredToNewDirectory": true,
+        "originalDataPreserved": true
+      }
+    }
+  ],
+  "limits": [
+    "두 독립 Yjs client와 Rust CLI의 실제 서버 통합 검증이며 두 물리 장치 검증은 아니다.",
+    "브라우저 DOM·IndexedDB·한글 IME·CodeMirror UI 검증은 별도다.",
+    "Linux/Docker 설치·TLS·독립 운영자·장시간 네트워크·모델 제공자 호환성은 이 실행에서 검증하지 않는다."
+  ],
+  "finishedAt": "2026-10-20T15:48:24.114Z",
+  "durationMs": 5313,
+  "passed": 11,
+  "failed": 0,
+  "sources": {
+    "Cargo.lock": "eb10302607347e50aa7c6fc194ddd7820f2909fab78dcca37cd785b1e3db2bdd",
+    "package-lock.json": "67f62524925fc87b7f816ca7d4ded6c1af235d12133abf2feff43bc590cf5a35",
+    "scripts/tests/e2e.mjs": "f8b0979829c3b1f019fbd4ab56f6e667e74dd24273b689c222f874aa880b39cc"
+  },
+  "binaries": {
+    "wa": "b245b527dd71572f5fb898f086f1f73157c6bd9bf3c231225397721ac2618de3",
+    "wa-server": "57c72110cb142b2411ecf81b8d9e380051bea28efe891a207b2b215e77d63bbf"
+  }
+}

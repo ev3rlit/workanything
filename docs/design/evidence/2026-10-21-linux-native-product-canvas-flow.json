@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T13:48:22.339Z",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "explicit isolated own X11 registration and production server gate",
+      "status": "passed",
+      "details": {
+        "exactOwnWindowOnly": true,
+        "sourceHandleNotExposed": true,
+        "sandbox": true,
+        "platform": "linux-x11"
+      },
+      "durationMs": 2737
+    },
+    {
+      "name": "actual Electron product private frame and denied observer",
+      "status": "passed",
+      "details": {
+        "ownerDecoded": true,
+        "decodedBluePixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "observerDenied": true,
+        "cliFrameBytes": 8831,
+        "cliFrameSha256": "59f11098330a28ce2bb56cbdc2493a689411163e9db7fd108ab2b6f1a4025a53",
+        "observedAt": "2026-10-21T13:48:30.535Z",
+        "privateFileMode": "0600",
+        "noDesktopPermissionsExpanded": true
+      },
+      "durationMs": 5445
+    },
+    {
+      "name": "explicit share two decoded GUI frames and controller transfer actual OS input",
+      "status": "passed",
+      "details": {
+        "twoGuiDecoded": true,
+        "decodedPeerBluePixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "inputFrameChange": {
+          "beforeSha256": "59f11098330a28ce2bb56cbdc2493a689411163e9db7fd108ab2b6f1a4025a53",
+          "beforeAt": "2026-10-21T13:48:30.535Z",
+          "afterSha256": "b3127fc8062b2de6c9e17c65fca4874be44492f10d0b8d893b39ddf93d8347ab",
+          "afterAt": "2026-10-21T13:48:34.587Z",
+          "afterBytes": 11781,
+          "twoGuiGreenFrames": [
+            {
+              "pixel": [
+                36,
+                163,
+                118,
+                255
+              ],
+              "observedAt": "2026-10-21T13:48:34.531Z"
+            },
+            {
+              "pixel": [
+                36,
+                163,
+                118,
+                255
+              ],
+              "observedAt": "2026-10-21T13:48:34.545Z"
+            }
+          ]
+        },
+        "singleControllerEnforced": true,
+        "trustedOSInput": true,
+        "nativeInputValue": "owner-peer",
+        "trustedEvents": 10,
+        "trustedWheelEvents": 1,
+        "cliWheelTargetCorrect": true
+      },
+      "durationMs": 4819
+    },
+    {
+      "name": "canvas role revocation rejects OS input and input mode does not revive on regrant",
+      "status": "passed",
+      "details": {
+        "viewerOsInputRejected": true,
+        "inputModeReset": true,
+        "modeNotRevivedAfterRegrant": true,
+        "decodeFailure": {
+          "actualInvalidJpegResponse": true,
+          "clearedLiveCanvas": true,
+          "frameUnavailableDisablesInput": true,
+          "wheelRequests": 0,
+          "sourceWheelEventsAdded": 0,
+          "wheelObservationMs": 849.2149170000012,
+          "modeNotRevivedOnFrameRecovery": true
+        }
+      },
+      "durationMs": 2546
+    },
+    {
+      "name": "delayed PNG upload cannot publish after input control changes",
+      "status": "passed",
+      "details": {
+        "actualUploadDelayed": true,
+        "controlChangedDuringUpload": true,
+        "documentSnapshotAbsent": true
+      },
+      "durationMs": 513
+    },
+    {
+      "name": "permission revocation blocks pending peer access and snapshot uses shared durable asset",
+      "status": "passed",
+      "details": {
+        "peerFrameRevoked": true,
+        "snapshotSha256": "e8395574484f79537022aad7e1bea3ca1a97f2697e77b5a1b0c70bdd9c1c1398",
+        "bytes": 17500,
+        "privateCliPng": true,
+        "noRuntimeHandleInDocument": true
+      },
+      "durationMs": 780
+    },
+    {
+      "name": "own target closes, host restarts empty, saved snapshot survives both GUI and HTML",
+      "status": "passed",
+      "details": {
+        "targetEnded": true,
+        "hostRestartRegistrations": 0,
+        "hostRestartSessions": 0,
+        "oldSessionDenied": true,
+        "twoGuiFixedPngDecoded": true,
+        "htmlInlinePng": true,
+        "htmlSha256": "af5b5e0a524e98e0c828f52a8a4d6e3be87c878ffaef6b1db22522ec736a61bb"
+      },
+      "durationMs": 3320
+    }
+  ],
+  "scope": "Actual selected own OS window on isolated Linux X11/Xvfb, opt-in native host, production Rust/CLI, unchanged Electron product main.cjs and second authenticated GUI.",
+  "limits": [
+    "Own test fixture and dedicated X11 display only. XTest is OS-generated input, not physical hardware.",
+    "No Windows/macOS/Wayland/PipeWire or arbitrary external-user window support claim.",
+    "Global X11 input focus can race other local apps; use a dedicated trusted X11 session."
+  ],
+  "frameObservation": {
+    "live": "Actual product canvas pixels, physical dimensions and post-decode/draw frameSequence/frameDrawnAt; no copied observer canvas.",
+    "fallback": "Separate persisted Media PNG img; live canvas must be hidden,1x1,and have no frame sequence."
+  },
+  "freeze": {
+    "web": {
+      "sha256": "d9965fbc97bcb4b67c1975989caa1297d24093a41fa8f71b294379c73e549ef5",
+      "builtAt": "2026-10-21T13:45:02.360Z"
+    },
+    "sources": {
+      "crates/wa-cli/Cargo.toml": "c232cbda9b42bf3ca9adbbd2a7abc3cdd785782b7964026c8efde13c0274ea25",
+      "crates/wa-cli/src/agent.rs": "0e8ee966bd3c2234535d899e6e1332d112e7bb0bf36a78ed65b46253762acb2a",
+      "crates/wa-cli/src/agent_worker.rs": "79eafe46d466d0024d5bf487a096924fb9b1d64c9fc2a54656fdd129aa061c64",
+      "crates/wa-cli/src/api.rs": "252b91411e696ebe80278f8cd8c9b214320842fe28410806bfb504b86fb4fec0",
+      "crates/wa-cli/src/browser.rs": "3a220432891fe042bbea50b1fbf9602f60258ce8b1398ca301cff0743021632a",
+      "crates/wa-cli/src/capabilities.rs": "f79b0f27cdf36abb9b46c4269f608ad7e2e0cf217a30a543a82deb2e1d286f37",
+      "crates/wa-cli/src/config.rs": "6ca2d3511b6b1b464b368701655a722d8598804efdb1a6fcc7ce53c0886014c8",
+      "crates/wa-cli/src/history.rs": "e73e8f45f9f8aa1c1b56518ceec37cbd53f5a78557661a065badb52f1b026e05",
+      "crates/wa-cli/src/identity.rs": "e92dfa4af3f8af67840750008dc15d5cf662776b1450c1ed87903b23a0fb6853",
+      "crates/wa-cli/src/main.rs": "1c05a3f0c2d59f364a5a559469d3a59aaf9cdd04372401805e3621304c00b910",
+      "crates/wa-cli/src/media.rs": "58c709fac3e089287e828b42813163b6af82c1b9d78b09e0a46606620adb59a0",
+      "crates/wa-cli/src/native_window.rs": "831ec160466f8a4ab17a0d78f2fcffb59f2c504dee4c2432097d4ae3850bccac",
+      "crates/wa-cli/src/owner.rs": "030352ad984a76823bf54f0f531dbbf45fe4ac151e6f9a08aa1d6750184590e6",
+      "crates/wa-cli/src/plugins.rs": "ffe628e3febf5b8d202b572061bcbb94fcc3a55e797177be22574cc8df1dc297",
+      "crates/wa-cli/src/runtime.rs": "1f8bcab8e33d3b39514c8de1047a2d8929ba6955ec652d685f66beba83ee9458",
+      "crates/wa-cli/src/runtime_code.rs": "588f17cfd47994dc97ef8434a00e71a376b4e53c601bcbde5466143941f0e2be",
+      "crates/wa-cli/src/snapshots.rs": "b927c0a50a73b28b535c5b7d8ae48d39338543adfec17af0b296c434f1cabe69",
+      "crates/wa-cli/tests/contract.rs": "9dc5961e18571c53b7793c02a7e70a68549852a07447c574e6aeba9e4cdedd9d",
+      "crates/wa-core/Cargo.toml": "ec63ba5a8b3b5b62dc65582747775aa0134492341cbe3e4e9e76ec2e16aeb97a",
+      "crates/wa-core/src/context.rs": "12b33849fccd9ea77606b8831065b471469d130a3b3c75f93a9601f0385057f1",
+      "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+      "crates/wa-core/src/object_views.rs": "6cbbf422fb2e45dafcaf99ccb00c23f630dccf3629e8bb90b8157c306c821ff2",
+      "crates/wa-server/Cargo.toml": "cf5a8992bdd75e345c617d86f7ad6e01a085b8c41a27b744900bb79aad966064",
+      "crates/wa-server/src/agents.rs": "0043fc89168509ba5b361230d78658b5d72310e6820d32c85958ea8cc5369221",
+      "crates/wa-server/src/agents_tests.rs": "4aa084dde6e0f2f7d29dd7c4abe5e6b1a628cf535a15b1df0d746a8da3391322",
+      "crates/wa-server/src/assets.rs": "31c29958f64f1026179bee6288cee506f44908079377a425d3d3b07373cc1d58",
+      "crates/wa-server/src/assets_tests.rs": "d25cc7c7939306d4925f531eae7fc63dd476c52d6b2c2a66558d69af5acb9fb4",
+      "crates/wa-server/src/backup_tests.rs": "7ef534008c9e63a2484edfd3e62602e223a03e0603ad764e0dc9c9a6929edbcb",
+      "crates/wa-server/src/browser.rs": "bf58a45376afebc98a6e108e619e9527ac611bb2a124160012e8be77404dca02",
+      "crates/wa-server/src/code_runner.rs": "9083f40d5fa8baaf7f9807e306517ce9b4b946a0740dc3a213df3cf3893c7e0f",
+      "crates/wa-server/src/dashboard.rs": "8961af7521df54b0fe09e2a9f1505d0ab78e884f230f9d21512200715be66914",
+      "crates/wa-server/src/data_tools.rs": "7e11597f449d1ee8855af35ce00b47b3731df3b2719a4a9acdfcae537ec735cb",
+      "crates/wa-server/src/identity.rs": "d466dc76a23f93f26f72552b4c3478df469c0eb39291b89d6fedd5f69174d00a",
+      "crates/wa-server/src/identity_tests.rs": "40f8040822803de153c3e3c5eb6523751fc573e709fcf2a48d078e3dfdca9660",
+      "crates/wa-server/src/integrity.rs": "582b55710fa178a554c99c976f0f7cdb3ab13591ef1f0811dc898b9e089ad733",
+      "crates/wa-server/src/live_browser.rs": "1de291af939d6469fd541a622957ad29e03098d871de855f1f7a571db65d2b46",
+      "crates/wa-server/src/live_window.rs": "29006c65a8a2be26c0766d53d6fd754c416acf75066c7d7d489cf7857114968d",
+      "crates/wa-server/src/local_owner.rs": "46820276a4e0c06baa1890bca82a7acf6c455ba002fed8de72cfb2aa7814bb4c",
+      "crates/wa-server/src/main.rs": "8d6e1516e2c92c76f7a082807232287e259cf283128f4688f408df6de78bc115",
+      "crates/wa-server/src/media.rs": "58f104e664f439fe175f7783e702d3cb1cf2e04c8bf8a3725748d7999a3738de",
+      "crates/wa-server/src/metrics.rs": "8a17bdd5e4d21cb82cea0217753bdc3e3655191fc6349700928831e189c0d1b3",
+      "crates/wa-server/src/operations.rs": "ce4884f7030445d1c18d1b889f31d765a6c9d9b0f7b83c359a712ce03a64f38f",
+      "crates/wa-server/src/operations_tests.rs": "ead0060e8f6af55f5353ce5c5131e8e8abc8c1288dfdac4ba7447c3f626880d0",
+      "crates/wa-server/src/plugins.rs": "f5ee27d671bcd5e771a0a73c9415bdd98d702305aade8210fe3d428faafd4d81",
+      "crates/wa-server/src/plugins_tests.rs": "ea721bceb2ddefad952bca58b7724cc5ad3b5bbd7a0157104a89e9f9425c95d6",
+      "crates/wa-server/src/review.rs": "547f521d6d4238ea2b6e9c8b3b3ce5b8c8a9d0da6b012cc993ab41fe1d5d075b",
+      "crates/wa-server/src/routes.rs": "3e9c627b2af90f4d04216aace9a8661f588c84addf5b576b289f68f9f6bc53de",
+      "crates/wa-server/src/runtime.rs": "7bc97142cbbe2244c53e0b7840e659c6f173784711b5d94b232e9b669bbf5e09",
+      "crates/wa-server/src/runtime_tests.rs": "a6c5ea079f776c458671c2735d6019bdb0101c372cde5c2e7250bc33b0321dcb",
+      "crates/wa-server/src/snapshots.rs": "5db20393dfe3d2c389140d88de09561434d1393b0aaf89c26842ec58284f3c8b",
+      "crates/wa-server/src/snapshots_tests.rs": "403c97e6863908ed380e0a913b70cbd3e3d3d64a66f867edf2a89b3d2da1a27d",
+      "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+      "crates/wa-server/src/store.rs": "0a1d807ba89af88c2d5b1d01f7bc5c9c9ba63f5e25b89b2cef5343e8f1a184c1",
+      "crates/wa-server/tests/fixtures/counter-v1.json": "cfd84e4ee38f20e972f24a543b7f4527ef75692cbf682948dc11f75b7930946c",
+      "crates/wa-server/tests/fixtures/counter-v2.json": "36c94a44ba5e89ab7c55dff1da91a62df8f2f2d2ae73caa49e05aac3801b1b05",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "deploy/Dockerfile": "4907d0949a4744ce493d89763b5cba4b415174e724f913ad14647db266088d69",
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/capture.js": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/tests/capture-buffer.test.cjs": "a11aae0db70c7da5abec1ddae841cf01146304dae32e96864cd671cc904ab1f5",
+      "apps/native-host/tests/open-lifetime.test.cjs": "6c9077f992bba5459090cb107a90c5cbd34b5175804f1fa412cbb145a46bd48e",
+      "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+      "apps/native-host/tests/register-args.test.cjs": "f6548061b436f9e4963a24d3536f9d0d503f57029fe70ead68e58636a986db6b",
+      "apps/native-host/tests/x11-focus.test.cjs": "582ad95f8ef2df53a060f00adab490ab50b4f6d6481f0986ba874e8395da83f0",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "scripts/native-window/buffer-isolation.mjs": "dfae1d8847d9921d2ff40ba723c157332b4c66edc895c27170e99411ea51b803",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+      "scripts/native-window/focus-fault.mjs": "af8ff93e39dea49335e82f39ebb9c3c4c1e8865ed58da05430011b65809c4e18",
+      "scripts/native-window/host-smoke.mjs": "4aa15ad403205c2544c2038ca83ca68d7fc84c4689d869fd34196539820eed48",
+      "scripts/native-window/product.mjs": "4ff2c3daf1e8299218d6d27abd7ab54b3e198af2098d224c3fa0cb44b12a825b",
+      "scripts/native-window/registration-cycle.mjs": "3b5e99da49c8e0d8e84405012fd2de7a2e2d65f0ae9b2ba28f97126b92a0763c",
+      "scripts/native-window/run.mjs": "6ad627b4ae8fc480b18fda01b45aa113ab6ed12519851a080df33fb9eb8c3b27",
+      "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+      "scripts/native-window/soak-memory.mjs": "d62c3956b1428a71db74f032e674cf97f4d359f542b08b773e8b0fb8752dab83",
+      "scripts/native-window/soak-run.mjs": "0cc7d6deb6c9f6fbeacccd0d6ad70a7be35598e197232eb4a2a2f85789c25b29",
+      "scripts/native-window/soak.mjs": "5346bbd9426a14015312a6c1a8bbdfb451fecf784e5187910b87a33d59ece5f0",
+      "deploy/native-host/verification.Dockerfile": "802810629d40429d097c3baa5adae9f0b1395fe449e6bd72b3f3d841b947d2c3",
+      "apps/web/src/NativeWindowPanel.tsx": "d3a455f0ee1dd9d7d24cf171a046ad6ab03202b54f8e7890a00d61cad3bb49a6",
+      "apps/web/src/liveFrame.ts": "672ef94744ee0b72b71d72b40d9a1f2135152ccf3f54b3e2e181f85dceaed25f",
+      "apps/web/src/native-window.css": "f0e3c75d413118fc84088ce8e5e64e4c62dddc3e720488cbb665023d1de92ca8",
+      "apps/web/src/content.tsx": "8dfbc798277fcb032189d44ba5b4459bd2932566dcd793f3ea313abdd5f17327",
+      "apps/web/src/Inspector.tsx": "c13a4e22b553156c06913d6c7ceccc8ef9aabfaac1097dc92ade034ef3479227",
+      "apps/web/src/importExport.ts": "637c8b8f58394568eeb9f6592c55f59bedd8972b5d70b21afca3824b4961b768",
+      "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+    }
+  },
+  "pixelReadiness": [
+    {
+      "name": "owner-private-blue",
+      "startedAt": "2026-10-21T13:48:29.210Z",
+      "point": {
+        "x": 100,
+        "y": 220
+      },
+      "expectedRGBA": [
+        37,
+        89,
+        214,
+        255
+      ],
+      "tolerance": 16,
+      "timeoutMs": 10000,
+      "samples": [
+        {
+          "at": "2026-10-21T13:48:29.266Z",
+          "elapsedMs": 55.98499999999876,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 1,
+          "frameDrawnAt": 1792590509027,
+          "frameChanged": true
+        }
+      ],
+      "status": "passed",
+      "readyAfterMs": 55.98499999999876
+    },
+    {
+      "name": "peer-shared-blue",
+      "startedAt": "2026-10-21T13:48:32.019Z",
+      "point": {
+        "x": 100,
+        "y": 220
+      },
+      "expectedRGBA": [
+        37,
+        89,
+        214,
+        255
+      ],
+      "tolerance": 16,
+      "timeoutMs": 10000,
+      "samples": [
+        {
+          "at": "2026-10-21T13:48:32.028Z",
+          "elapsedMs": 8.553415999998833,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 1,
+          "frameDrawnAt": 1792590511961,
+          "frameChanged": true
+        }
+      ],
+      "status": "passed",
+      "readyAfterMs": 8.553415999998833
+    },
+    {
+      "name": "owner-input-green",
+      "startedAt": "2026-10-21T13:48:33.915Z",
+      "point": {
+        "x": 100,
+        "y": 220
+      },
+      "expectedRGBA": [
+        36,
+        163,
+        118,
+        255
+      ],
+      "tolerance": 16,
+      "timeoutMs": 10000,
+      "samples": [
+        {
+          "at": "2026-10-21T13:48:33.938Z",
+          "elapsedMs": 23.197291999998924,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 9,
+          "frameDrawnAt": 1792590513911,
+          "frameChanged": true
+        },
+        {
+          "at": "2026-10-21T13:48:34.053Z",
+          "elapsedMs": 137.47241699999904,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 9,
+          "frameDrawnAt": 1792590513911,
+          "frameChanged": false
+        },
+        {
+          "at": "2026-10-21T13:48:34.186Z",
+          "elapsedMs": 271.03641699999935,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 9,
+          "frameDrawnAt": 1792590513911,
+          "frameChanged": false
+        },
+        {
+          "at": "2026-10-21T13:48:34.302Z",
+          "elapsedMs": 387.00262499999917,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 9,
+          "frameDrawnAt": 1792590513911,
+          "frameChanged": false
+        },
+        {
+          "at": "2026-10-21T13:48:34.415Z",
+          "elapsedMs": 499.95470899999964,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 9,
+          "frameDrawnAt": 1792590513911,
+          "frameChanged": false
+        },
+        {
+          "at": "2026-10-21T13:48:34.531Z",
+          "elapsedMs": 616.0864590000001,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "frameNumber": 2,
+          "frameSequence": 10,
+          "frameDrawnAt": 1792590514446,
+          "frameChanged": true
+        }
+      ],
+      "status": "passed",
+      "readyAfterMs": 616.0864590000001
+    },
+    {
+      "name": "peer-input-green",
+      "startedAt": "2026-10-21T13:48:34.531Z",
+      "point": {
+        "x": 100,
+        "y": 220
+      },
+      "expectedRGBA": [
+        36,
+        163,
+        118,
+        255
+      ],
+      "tolerance": 16,
+      "timeoutMs": 10000,
+      "samples": [
+        {
+          "at": "2026-10-21T13:48:34.545Z",
+          "elapsedMs": 13.484833000000435,
+          "width": 720,
+          "height": 480,
+          "pixel": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "frameNumber": 1,
+          "frameSequence": 5,
+          "frameDrawnAt": 1792590514456,
+          "frameChanged": true
+        }
+      ],
+      "status": "passed",
+      "readyAfterMs": 13.484833000000435
+    }
+  ],
+  "finishedAt": "2026-10-21T13:48:42.607Z"
+}

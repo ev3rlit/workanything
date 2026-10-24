@@ -1,0 +1,67 @@
+task: [test:web] python3 scripts/dev/product.py web-test
++ npm run test
+
+> @workanything/web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/danghamo/Documents/gituhb/workanything/apps/web
+
+ ❯ tests/importExport.test.ts (10 tests | 1 failed) 67ms
+   ❯ 문서 입출력 계약 (10)
+     × 복사할 결정의 현재 연결은 새 ID를 사용하고 과거 의견과 확장 payload는 그대로 보존한다 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/importExport.test.ts > 문서 입출력 계약 > 복사할 결정의 현재 연결은 새 ID를 사용하고 과거 의견과 확장 payload는 그대로 보존한다
+AssertionError: expected { …(5) } to match object { relatedIds: { …(2) }, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -4,17 +4,16 @@
+        "comments": {
+          "c": {
+            "anchor": {
+              "patch": {
+                "after": "target",
+-               "targetId": "target",
++               "targetId": "copy-target",
+              },
+            },
+          },
+        },
+      },
+    ],
+    "relatedIds": {
+-     "copy-target": true,
+      "outside": true,
+    },
+  }
+
+ ❯ tests/importExport.test.ts:156:35
+    154|     const normalized = normalizeImportedReviews([decision, object("tar…
+    155|     const copied = remapObjects(normalized, 0, mapping);
+    156|     expect(copied[0].data.review).toMatchObject({ relatedIds: { "copy-…
+       |                                   ^
+    157|     const plugin = object("plugin", { kind: "plugin:team.example", dat…
+    158|     expect(normalizeImportedReviews([plugin])[0].data).toEqual(plugin.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 88 passed (89)
+   Start at  17:52:09
+   Duration  1.03s (import 46%, transform 33%, tests 17%, worker 4%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/danghamo/Documents/gituhb/workanything/apps/web
+npm error workspace @workanything/web@0.1.0
+npm error location /Users/danghamo/Documents/gituhb/workanything/apps/web
+npm error command failed
+npm error command sh -c vitest run
+ERROR: Command '['npm', 'run', 'test']' returned non-zero exit status 1.
+task: Failed to run task "test:web": exit status 1

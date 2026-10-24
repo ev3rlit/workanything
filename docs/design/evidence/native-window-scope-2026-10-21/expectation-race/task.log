@@ -1,0 +1,15 @@
+task: [verify:native-window:scope] node scripts/native-window/run.mjs
+Build frozen current Linux server/CLI
+sha256:131c7d88da1a78003cc20f110c19089fc89f85950d3b6bc2a6ce07d84d8c9469
+sha256:3c580aff0235a2a611c70b115094ae04e501d4e4ef0702006e0779671d85b823
+AssertionError [ERR_ASSERTION]: {"code":"NATIVE_SCOPE_GONE","message":"native window host가 작업을 거부했습니다. 운영자 진단을 확인하세요","ok":false,"type":"error"}
+
+400 !== 404
+
+    at request (file:///app/scripts/native-window/scope-lifecycle.mjs:24:362)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+'failed' !== 'passed'
+
+Evidence: .analysis/product-runs/2026-10-21T15-56-27-317Z-native-window-77f52e8c/native-window.json
+task: Failed to run task "verify:native-window:scope": exit status 1

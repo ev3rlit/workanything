@@ -1,0 +1,51 @@
+{
+  "templates": [
+    {
+      "id": "feature",
+      "title": "기능 검토",
+      "objectCount": 4,
+      "childKinds": [
+        "board",
+        "decision",
+        "jsonschema"
+      ],
+      "originalReason": "검토 이유와 인수 조건을 기록하세요.",
+      "peerEditedReason": true,
+      "parentSection": true,
+      "relatedOriginalObjectIdsPreserved": true,
+      "reloadedOwner": true
+    },
+    {
+      "id": "api",
+      "title": "API 설계",
+      "objectCount": 4,
+      "childKinds": [
+        "decision",
+        "openapi",
+        "request"
+      ],
+      "originalReason": "요청·응답 계약과 선택 이유를 기록하세요.",
+      "peerEditedReason": true,
+      "parentSection": true,
+      "relatedOriginalObjectIdsPreserved": true,
+      "reloadedOwner": true
+    },
+    {
+      "id": "bug",
+      "title": "버그 재현",
+      "objectCount": 4,
+      "childKinds": [
+        "board",
+        "decision",
+        "table"
+      ],
+      "originalReason": "재현 단계, 수정 근거와 재검증 결과를 기록하세요.",
+      "peerEditedReason": true,
+      "parentSection": true,
+      "relatedOriginalObjectIdsPreserved": true,
+      "reloadedOwner": true
+    }
+  ],
+  "mockedApi": false,
+  "independentAccounts": 2
+}

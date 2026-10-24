@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "run": ".analysis/product-runs/2026-10-21T09-53-28-137Z-ci-ea762ccc",
+  "status": "passed",
+  "hostedGitHubRun": false,
+  "runner": "act0.2.89, Linux arm64 Ubuntu24.04 on Docker Desktop",
+  "imageId": "sha256:b2ad37c7b4a10e6845f08e19e334d89760e05225e0abf9b0949962b83787f7cd",
+  "sourceSha256": "a6e0186b6b82b80fad6e5d53071af6297f5dd844b413ff23701a809528a42ece",
+  "sourceFiles": {
+    ".github/workflows/check.yml": "58b68ae97d2b607a80f463fd3b3bb01e3e9885992aaad208f2c352d7941203e1",
+    "scripts/ci/local.mjs": "65d4a9c42e8f684d3a6725053a91c7bf8a34a19cb642d8905313a94833c5ac6f",
+    "scripts/ci/complete.mjs": "2a5d59f2f1d36ed3ed193e5a124664d6e08cc2b049c76038ed35a5956a81d764",
+    "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+    "apps/web/src/BrowserPanel.tsx": "530cddb4021518bd81704b21ee906e11ee0b42a532f78c9fc5a650c6ae8bcaf7"
+  },
+  "files": [
+    { "public": "2026-10-21-ci-product.json", "original": "ci.json", "sha256": "9c77393a3ddd329effe8ca0bc04beba7634ab9b8581a54042c056baac3223318" },
+    { "public": "2026-10-21-ci-product-e2e.json", "original": "source/.analysis/product-runs/2026-10-21T10-03-02-021Z-e4690ff3/e2e.json", "sha256": "9c2ce7d73acfa01437fb73a974917c97ee089ebbfbfb87cfe0dc75503ee662e7" },
+    { "public": "2026-10-21-ci-product-crud.json", "original": "source/.analysis/product-runs/2026-10-21T10-05-50-877Z-crud-498ce4cc/crud.json", "sha256": "4d01bd1e15f5137abde70cde97849b09bd0296fef9b2938a77396f71b796193d" },
+    { "public": "2026-10-21-ci-product-conflicts.json", "original": "source/.analysis/product-runs/2026-10-21T10-06-08-676Z-conflicts-bc48e107/conflicts.json", "sha256": "4c2a7e0fb4494b6532212b133a12781b72e81cf151c2fdf5cbe0286274cc5ac9" },
+    { "public": "2026-10-21-ci-product-decisions.json", "original": "source/.analysis/product-runs/2026-10-21T10-07-25-702Z-decisions-c56fbe46/decisions.json", "sha256": "f75444018cb90159c3ca320413f4ed84df1d85558786eebcb8921c7a2ce08c45" },
+    { "public": "2026-10-21-ci-product-engines.json", "original": "source/.analysis/product-runs/2026-10-21T10-07-46-386Z-engines-26d91bb4/engines.json", "sha256": "f398d367ee955fb90f4498d50634188d638f10201505d7b8d7399dd2358c21ad" }
+  ],
+  "retainedLocalFiles": [
+    { "path": "workflow.log", "sha256": "331a77a5a598d115de671ac5c7a13e48697b9609e67946d1e4d476208e6964e6" },
+    { "path": "preflight.log", "sha256": "bc5452ddeb52b9691e59b805d019b824d9b53d896b01b0c784e176b7904361cf" },
+    { "path": "source-hashes.json", "sha256": "b27bd5b76c251b10e7d33da83d9f19ac1b8445aafefbdd6843f4c7859e96a283" },
+    { "path": "source/.analysis/product-runs/ci-product-complete.json", "sha256": "edbe45a98f7e44e2cc1efb123b0c5c5c03d00282dc77c3bb30f0c32b453cfe96" }
+  ],
+  "checks": {
+    "rustTests": 91,
+    "webTests": 95,
+    "desktopPolicyTests": 4,
+    "productionBuild": true,
+    "fmtLintDocsLibrariesCompose": true,
+    "headlessIntegrationCases": 11,
+    "realBrowserCrudCases": 1,
+    "realBrowserConflictCases": 4,
+    "realBrowserDecisionTemplateCases": 3,
+    "fourEngineComparisonCompleted": true,
+    "positiveCompletionMarker": true
+  },
+  "precedingFailures": [
+    { "run": ".analysis/product-runs/2026-10-21T09-21-41-831Z-ci-8b8de380", "public": "2026-10-21-ci-product-lock-failure.json", "sha256": "ccf7bdec2585fa30e6306acfc85f704ce63570edacacca407b62f52a5bdbb2db", "reason": "Host-shared filesystem allowed a second exclusive lock; product fixtures moved to native Linux /tmp without changing the assertion." },
+    { "run": ".analysis/product-runs/2026-10-21T09-36-45-119Z-ci-98f4e46d", "public": "2026-10-21-ci-product-links-failure.json", "sha256": "3c76e35006f1f5dcce54e3e1acc76055f475893a3911444e397390b7f7e426b6", "reason": "Source-copy docs check found nine private-artifact links and a source-capture race; real public evidence was preserved, links repaired and fresh-source preflight added." }
+  ],
+  "limits": [
+    "Actual local execution of the GitHub workflow, not a hosted GitHub run. Remote cache and artifact upload alone were skipped under ACT.",
+    "The three external reference checkouts were absent and explicitly SKIP in this source copy. The host task check has separate evidence of all three existing checkout checks.",
+    "Existing dependency/build caches were reused, but all workflow command steps and acceptance assertions reran.",
+    "The later document.ts navigator.onLine guard removal and BrowserPanel pointerdown preventDefault repair are outside this passing source snapshot. Their new dist and Linux OS-input validation have separate follow-up evidence.",
+    "This product job and the separately recorded selfhost job cover CI reproduction; they do not by themselves establish every feature, operating system or full product completion."
+  ]
+}

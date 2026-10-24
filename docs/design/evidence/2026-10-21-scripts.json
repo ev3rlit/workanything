@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T05:43:09.557Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "b4a9c7fdf6975f361584ad1534550188199f12783c506044bec0a28818e4a7fa",
+    "apps/web/src/content.tsx": "3f5df4d12c7dd421bec1c665f2bbac00947629b713be575fcdf37ed9d9a368ad",
+    "crates/wa-core/src/lib.rs": "fd74327dcfee1c3ceb9d22d7fe36201339605acac5b72981d5cc02f0b47b3a3e",
+    "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+    "apps/web/tests/scripts.e2e.ts": "2e770c397467df2b36609c938e1e1d6b591d193ba3cdd33f8255977b92e1ee1c"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "6315356c2d5a814402fe88270d19201cea21b809f4e40015a03612e627b8a51e",
+    "webBuildSha256": "ee61235b0c17b790815c7bedbee9a5814e2f9950c8e8c6cef21f5b2b4c5f9fb5",
+    "webBuiltAt": "2026-10-21T05:39:30.756Z"
+  },
+  "filter": null,
+  "cases": {
+    "startTime": "2026-10-21T05:43:11.535Z",
+    "duration": 8506.404999999999,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T05:43:20.080Z",
+  "changedSources": [],
+  "command": "task verify:scripts",
+  "original": ".analysis/product-runs/2026-10-21T05-43-09-555Z-scripts-8d728cb2",
+  "verified": [
+    "Actual selfhost server and two authenticated browser stores; real QuickJS WASM in dedicated browser workers",
+    "Typed number/string/color defaults plus actual boolean and select input-definition controls and peer updates",
+    "Offline changes to independent input values converge; per-user undo preserves peer input; generated nodes never become shared objects automatically",
+    "Actual infinite loop is interrupted while another object remains collaboratively editable",
+    "Offline reload and recalculation of a previously loaded generator; no external HTTP requests",
+    "Standalone static HTML contains generated text without source execution",
+    "Explicit conversion adds ordinary shared nodes, archives source and input schema, preserves original object identity; undo restores the generator and removes generated nodes"
+  ],
+  "runtime": {
+    "packages": {
+      "quickjs-emscripten-core": "0.32.0",
+      "@jitl/quickjs-wasmfile-release-sync": "0.32.0"
+    },
+    "license": "MIT; combined upstream notices in deploy/notices/quickjs-emscripten",
+    "variant": "one release synchronous WebAssembly build; no asyncify/debug variants in product",
+    "limits": {
+      "sourceBytes": 65536,
+      "inputBytes": 65536,
+      "resultBytes": 524288,
+      "nodes": 250,
+      "heapBytes": 8388608,
+      "stackBytes": 131072,
+      "executionMs": 250,
+      "workerDeadlineMs": 3000,
+      "concurrentWorkers": 4,
+      "queuedWorkers": 128
+    },
+    "libraryMetadata": {
+      "checkedAt": "2026-10-21",
+      "coreUnpackedBytes": 794874,
+      "wasmVariantUnpackedBytes": 649548,
+      "registryModified": "2026-02-16T04:48:40.993Z",
+      "runtimeRequirement": "No upstream npm engines field; actual Node22/Chromium/macOS scope, browser WebAssembly required"
+    }
+  },
+  "unit": {
+    "command": "task test:web",
+    "result": "31 passed including 4 actual QuickJS tests",
+    "checks": [
+      "same input deterministic output",
+      "no document/fetch/process/Date, Math.random denied, Promise output rejected",
+      "actual interrupted infinite loop, memory allocation limit, recursion stack failure, next context recovers",
+      "typed input bounds, runtime object kinds and external CSS rejected, parent-cycle rejection"
+    ]
+  },
+  "limits": [
+    "Computed output supports frame/text/shape/path/sticky/emoji and a documented bounded style subset; no generated runtime/plugin/component/image nodes",
+    "Date/randomness/async work are not exposed; source and explicit input determine successful output",
+    "Only previously loaded offline resources were tested; unused code cannot be fetched while offline",
+    "Explicit JavaScript function source, not TypeScript transpilation or external file watching",
+    "Export materializes at most 8 selected generators as static layers; script source remains in canonical JSON/portable documents",
+    "No physical OS IME or all-browser/all-OS claim"
+  ],
+  "conversionVisibilityFollowup": {
+    "sourceRun": ".analysis/product-runs/2026-10-21T10-16-44-527Z-scripts-10521846",
+    "report": {
+      "schemaVersion": 1,
+      "startedAt": "2026-10-21T10:16:44.532Z",
+      "status": "passed",
+      "sourceHashes": {
+        "apps/web/src/document.ts": "602296a047124ce01ae903f0d44837e3a1bd5c6007c4f6449a7936f2e683eae2",
+        "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+        "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+        "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+        "apps/web/tests/scripts.e2e.ts": "65cd523b88e2c82d0e01785b4dcec8ebd4c3cdef4861117ffd78771e9e07d4a2"
+      },
+      "artifacts": {
+        "profile": "debug",
+        "serverSha256": "c120e24e2a49bbc59fd6375c2e4ca9bbc81ccaf3c64bf23f91d29716496b88d3",
+        "webBuildSha256": "a8805daed06c90f7f5a22c55199a6c1fe65d8cd3516256a71e8858cbc65c1034",
+        "webBuiltAt": "2026-10-21T10:08:38.985Z"
+      },
+      "filter": null,
+      "cases": {
+        "startTime": "2026-10-21T10:16:49.361Z",
+        "duration": 12245.07,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "privateFixtureRemoved": true,
+      "finishedAt": "2026-10-21T10:17:01.731Z",
+      "changedSources": []
+    },
+    "layout": {
+      "children": [
+        {
+          "id": "d18da048-6a74-4b7e-aeed-157378113ec3",
+          "parentId": "generator",
+          "x": 100,
+          "y": 132,
+          "text": "오프라인 생성 1"
+        },
+        {
+          "id": "520dc8dc-b245-48cd-84d3-fcc3803f1cdd",
+          "parentId": "generator",
+          "x": 230,
+          "y": 132,
+          "text": "오프라인 생성 2"
+        },
+        {
+          "id": "af1bd4eb-bef1-4d7f-80e5-465d521a1ddf",
+          "parentId": "generator",
+          "x": 360,
+          "y": 132,
+          "text": "오프라인 생성 3"
+        }
+      ],
+      "beforeConversion": {
+        "x": 402,
+        "y": 288,
+        "width": 116,
+        "height": 76
+      },
+      "afterConversion": {
+        "x": 402,
+        "y": 288,
+        "width": 116,
+        "height": 76
+      }
+    },
+    "priorFailedRun": ".analysis/product-runs/2026-10-21T10-10-23-449Z-scripts-f2b6f03c",
+    "cause": "서버가frame/자식3개를저장한뒤 React lazy DesignContent의Suspense가이전Script DOM을잠시숨긴상태에서즉시boundingBox를읽어null반환. 최초캡처의디자인불러오는중상태와구분.",
+    "assertions": [
+      "서버자식3개의parentId/문구·world100/230/360×132 exact",
+      "양쪽실제앱의새UUID design node가visible인뒤geometry비교",
+      "전환전후bbox402/288/116/76 exact",
+      "기존WASM·오프라인·export·개인undo 경로까지재통과"
+    ],
+    "productChange": false
+  }
+}

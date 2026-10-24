@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T08:52:41.092Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/main.tsx": "d6e5bd4533f1f1e513edabe553a66b87a91f757108dee8e05ab035cd3f0ab51b",
+    "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+    "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+    "apps/web/src/imeInbox.ts": "6b3d74617d5ba77e847dcde3971f5ea14c105fc823014baf1723f575505a8776",
+    "apps/web/tests/imeInbox.test.ts": "6a6b01c42a3a35323dfbcd3a5ff2871b77fd23c6262b2a80f0411ff0f5baa8ce",
+    "package-lock.json": "a4a5ae917e3b0f6ba8b789c50c3c53f504b10c8a8ce04f45bba53b108084afbe",
+    "deploy/verification-ime/Dockerfile": "6f2c957229e54087c4acb3b7375f5678906b422fd4116e27e84de51b1a5f3a20",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34",
+    "scripts/verification-ime/run.mjs": "62d156b021cc0ef88b37d3ebabc74672bc60901582b48666f9dd1142ee2fbe94",
+    "scripts/verification-ime/product.mjs": "ad849887df4db3caa167c30153b7cfc8ad7ef1bc25b9bd205944034d6d1f7f6b",
+    "scripts/verification-ime/session.sh": "9f34cce4c8cc5556581cb47d9963afd4c83e74e34bcb04f23e116c70cba86f9c",
+    "scripts/verification-ime/probe.mjs": "c2b89bac38dc6697cb56437c95ec7d7cc112dd6943231b25e054890a91370286"
+  },
+  "cases": [],
+  "limits": [
+    "Linux arm64 Docker VM/container; a single headless Chromium checks bootstrap at an insecure remote HTTP origin. No OS IME composition is run in this diagnostic.",
+    "Only the disposable display and test accounts are accessed; no host input source, OS permission, or unrelated window is changed.",
+    "No test account login, editor, or document modification is performed by the diagnostic browser."
+  ],
+  "image": {
+    "id": "sha256:5755e7579dd3099c4879c202faa4c820cb561f60c85e4e639e95689d73cab4c1",
+    "os": "linux",
+    "architecture": "arm64",
+    "user": "node"
+  },
+  "artifacts": {
+    "serverSha256": "715ecfc6cc934d1fa196c5cd7c29479d6a4827dfc9a79b6adb8ed7c4de92127e",
+    "webBuildSha256": "19cf3c16d4479827728dc06badfe8d7eec1dc89134016012d526bc1e0347021f",
+    "webBuiltAt": "2026-10-21T08:50:38.228Z"
+  },
+  "isolation": {
+    "nonRoot": true,
+    "readOnlyRoot": true,
+    "noNewPrivileges": true,
+    "capDropAll": true,
+    "chromiumSandboxRequested": true,
+    "dedicatedXDisplay": ":97",
+    "memoryBytes": 2147483648,
+    "pidsLimit": 256,
+    "seccompSha256": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "containerExitCode": 0,
+  "product": {
+    "schemaVersion": 1,
+    "startedAt": "2026-10-21T08:52:45.607Z",
+    "status": "passed",
+    "platform": "linux",
+    "arch": "arm64",
+    "inputPath": "Linux headless Chromium -> own frozen server at insecure remote HTTP -> connection requirement notice; no IME input",
+    "compositionInjected": false,
+    "physicalKeyboard": false,
+    "diagnostic": "insecure-origin",
+    "cases": [],
+    "browserErrors": [],
+    "chromiumVersion": "156.0.8078.4",
+    "chromiumSandbox": true,
+    "insecureOrigin": {
+      "secureContext": false,
+      "randomUUID": "undefined",
+      "message": "보안 연결이 필요합니다\n\n협업 문서를 열려면 운영자가 제공한 HTTPS 주소로 접속해 주세요.\n\n같은 컴퓨터에서 실행 중인 서버는 localhost 또는 127.0.0.1 주소로 열 수 있습니다. 원격 서버의 HTTP 주소에서는 편집과 오프라인 저장을 시작할 수 없습니다.\n\n운영자는 설치 문서의 TLS 설정을 적용한 뒤 새 주소를 공유해 주세요.",
+      "editorCount": 0,
+      "apiRequests": []
+    },
+    "finishedAt": "2026-10-21T08:52:47.526Z"
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T08:52:48.863Z",
+  "sourceChangedDuringRun": [],
+  "rawEvidence": {
+    "path": ".analysis/product-runs/2026-10-21T08-52-41-090Z-linux-ime-fc508a40/linux-ime.json",
+    "sha256": "fab3a42f3bfacfb99ab8d1a92de49c1416f849812c88fb2311fe637e5d38a706"
+  }
+}

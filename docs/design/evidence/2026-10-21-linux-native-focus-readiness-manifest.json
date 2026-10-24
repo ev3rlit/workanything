@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-focus-readiness.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T12-27-12-155Z-native-window-30e4c633/native-window.json",
+      "bytes": 12772,
+      "sha256": "dd99f4de424799685827dec8b735ff9fd55ed0d5f92d9f5fe6b8f4a05e93ed72"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-focus-readiness-flow.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T12-27-12-155Z-native-window-30e4c633/native-window-product.json",
+      "bytes": 1978,
+      "sha256": "72ac873bb0cbfa4e5cd2053cc03bb592c8846297568ba12c8c06ff4f6e80cf5a"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-initial.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T11-57-20-344Z-native-window-soak-5abf0d91/native-soak.json",
+      "bytes": 46934,
+      "sha256": "4281340b86af81ade89cb95e6a4fb744c6122ef97ffb8c272b4d505259b789dc"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-initial-samples.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T11-57-20-344Z-native-window-soak-5abf0d91/samples.ndjson",
+      "bytes": 84094,
+      "sha256": "1a620ba635ca4d2142acfa07234967c6284ee73bc72955b9a0d2f71380a26c56"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-initial-rounds.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T11-57-20-344Z-native-window-soak-5abf0d91/rounds.ndjson",
+      "bytes": 12606,
+      "sha256": "3f6e19d5effdfad4a6ca40b7fc6dbc932e5c6eb4749c88fdc26edb17db3736d8"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-initial-state.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T11-57-20-344Z-native-window-soak-5abf0d91/terminal-state.json",
+      "bytes": 816,
+      "sha256": "7efa77eb7df68c351515bdbce4448d9dbab07a61c96fd6823b04212111a97351"
+    },
+    {
+      "path": "docs/design/evidence/2026-10-21-linux-native-soak-initial-progress.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T11-57-20-344Z-native-window-soak-5abf0d91/progress.json",
+      "bytes": 804,
+      "sha256": "fe40e787974868e26b293fe55a4df2da99c93e265475ec26b4556d2f54b72dcf"
+    }
+  ],
+  "secretShapeMatches": 0,
+  "scope": "Exact copies of the failed19minute run and separate current-host-overlay OS helper diagnostic; no one-hour pass claim."
+}

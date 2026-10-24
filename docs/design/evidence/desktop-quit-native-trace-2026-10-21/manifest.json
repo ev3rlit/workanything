@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact-byte immutable diagnostic packaging and single failed native-tail observation, distinct from original product bundle and prior passing probes.",
+  "files": [
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/desktop-gpu-quit.json",
+      "file": "raw-report.json",
+      "bytes": 46496,
+      "sha256": "3545ef32feec6c93410cbb58a047b5e46c0ea4e27dc93e39e4c1c813c8f74fea"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/quit-deadline.json",
+      "file": "raw-deadline.json",
+      "bytes": 665,
+      "sha256": "440a59dce5b85172d7ed0933f7c1d4bd5268e67fd67c3d746884f260271635ca"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/own-app-slow-tail-sample.txt",
+      "file": "raw-sample.txt",
+      "bytes": 283433,
+      "sha256": "6ca19cdeb9618e2678b032189b14e3382a5dcd3e6d63c8cf555defc4122e584f"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/gpu-canvas-1.png",
+      "file": "raw-gpu.png",
+      "bytes": 155201,
+      "sha256": "18a79259fadcacb8f7187861e28b66bc0775f58ba6749058883f476899c8422d"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-20-17-073Z-desktop-gpu-quit-78499f88/harness-source.mjs",
+      "file": "harness-source.mjs",
+      "bytes": 33567,
+      "sha256": "97c062dade9818252be0fbb64673cdd749a590ea0f7f3323bc9f306aff292daf"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/diagnostic-desktop-build.json",
+      "file": "package-manifest.json",
+      "bytes": 73392,
+      "sha256": "9de7295affde7a27a182e3ab81bade859e47fea2d4ba94f94c7c60e913949344"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/bundle-file-comparison.json",
+      "file": "bundle-comparison.json",
+      "bytes": 342118,
+      "sha256": "ccf121f2c35f5869576b43ef6618fe2b901c77b19dcc2e3be203928253cc7ce7"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/sourcepatch.diff",
+      "file": "sourcepatch.diff",
+      "bytes": 8389,
+      "sha256": "3d54df459959a6fc6a8a23f9c02d810915b9a7d773efd09080eb18e7abc6c8c3"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/main.original.cjs",
+      "file": "main.original.cjs",
+      "bytes": 15981,
+      "sha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/main.diagnostic.cjs",
+      "file": "main.diagnostic.cjs",
+      "bytes": 22006,
+      "sha256": "b8b42abfe0fe071dfe02137d2e983c63407b02fcf011c982da5ad657dec41a69"
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/producer-source.mjs",
+      "file": "producer-source.mjs",
+      "bytes": 20172,
+      "sha256": "5795a62333e01bec32bc4137b7546e3d58b9eec4dbd01d8c40799be5c69b563c"
+    },
+    {
+      "source": ".analysis/desktop-quit-trace-package-20261021.log",
+      "file": "package.log",
+      "bytes": 685,
+      "sha256": "633f93876ec43765eb438659e371dfbbf021fb3fe9568e180ea31f3a3d0b152e"
+    },
+    {
+      "source": ".analysis/desktop-gpu-quit-20261021-traced.log",
+      "file": "run.log",
+      "bytes": 244,
+      "sha256": "4790b2d45c112a3945a893dd2581de9a665870534de4133053d55df1c7361240"
+    }
+  ]
+}

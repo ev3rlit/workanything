@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "startedAt": "2026-10-21T12:35:53.730Z",
+  "imageId": "sha256:ca6e3676865c0b4dc3417a048bcf2aae31dafc364e3f283b67c862e412c36379",
+  "sourceHashes": {
+    "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+    "apps/native-host/capture.js": "f8e5eef5c3ecd1d1ebca8de8cbed22a86c8d9c17d3f237909fea389122be3a48",
+    "apps/native-host/main.cjs": "1bb7a83ce9a888b998fabc058b1d44bbeaf18e9199ce7a2a5119bcd860578818",
+    "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+    "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+    "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+    "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+    "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+    "scripts/native-window/registration-cycle.mjs": "165dfba17559fe99d57c860679d79ae663c88d699526b018d5b715e7daa9ae73",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "scope": "Fresh current-source host overlay; fixed1h container/image are never modified.",
+  "isolation": {
+    "nonRoot": true,
+    "readOnlyRoot": true,
+    "network": "none",
+    "sandboxEnabled": true,
+    "capDropAll": true,
+    "noNewPrivileges": true
+  },
+  "container": {
+    "exitCode": 1,
+    "oomKilled": false
+  },
+  "actual": {
+    "schemaVersion": 1,
+    "status": "failed",
+    "startedAt": "2026-10-21T12:36:04.603Z",
+    "rounds": [],
+    "scope": "Current native-host source overlay on a fixed Linux verification image. Own exact sandboxed X11 fixture, actual capture open/frame/close32times; no two-GUI/Rust integration or new1h-soak claim.",
+    "error": "TimeoutError: The operation was aborted due to timeout\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async send (file:///app/scripts/native-window/registration-cycle.mjs:32:71)",
+    "normalCleanup": [
+      {
+        "normalClose": true,
+        "exitCode": 0,
+        "signal": null,
+        "pidGone": true
+      },
+      {
+        "normalClose": true,
+        "exitCode": 0,
+        "signal": null,
+        "pidGone": true
+      }
+    ],
+    "hostLog": "{\"nativeWindowDiagnostic\":true,\"code\":\"NATIVE_INPUT\",\"name\":\"Error\",\"message\":\"ID 형식 오류\"}\nWaiting for the debugger to disconnect...\nDebugger ending on ws://127.0.0.1:42615/f181fe3c-baf7-4dee-a514-c06106a4b865\nFor help, see: https://nodejs.org/learn/getting-started/debugging\n",
+    "privateFixtureRemoved": true,
+    "finishedAt": "2026-10-21T12:36:25.023Z"
+  },
+  "error": "TimeoutError: The operation was aborted due to timeout\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async send (file:///app/scripts/native-window/registration-cycle.mjs:32:71)\n\n'failed' !== 'passed'\n",
+  "containerRemoved": true,
+  "changedSources": [],
+  "finishedAt": "2026-10-21T12:36:26.299Z"
+}

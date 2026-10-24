@@ -1,0 +1,2100 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "scope": "대규모 canvas와 지원 디자인 대표 native/web 모델의 관측 검증. 여러 고정 실행을 명시적으로 집계하며 모든 case가 한 run에서 통과했다고 주장하지 않는다.",
+  "sourceRun": ".analysis/product-runs/2026-10-21T09-23-18-160Z-render-0462ade8",
+  "primary": {
+    "schemaVersion": 1,
+    "startedAt": "2026-10-21T09:23:18.161Z",
+    "status": "passed",
+    "sourceHashes": {
+      "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+      "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+      "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+      "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+      "apps/web/src/designValidation.ts": "aff121a50dc1d32a99c249f0b18c99a4ea99beb49606d2d0abca4a91f1d502f7",
+      "apps/web/src/design.ts": "f3d7e53de4cdffea8c1248a5c1c5aa86f16aacb4fac89440db90eea11c4794a6",
+      "apps/web/src/DesignContent.tsx": "f2eb1bdda254bf6e77c880bd0ec97e44afc97a84f4a534cfb5d3816edb80e22b",
+      "apps/web/src/DesignPanel.tsx": "2a3b3260e9370b1d9e2c4c772bd5d2d01a35073fbffc42150a249d4371be925c",
+      "apps/web/src/Inspector.tsx": "4e6cf89d5d0b0626b7d3c325d273580f37bedb6da269c419b50e1b3c15454836",
+      "apps/web/src/paint.ts": "fb8232d25f3e6200844a37534c2babe031356316e23ff598b842b256376592b3",
+      "apps/web/src/materials.ts": "9efedffa4f08f95f47172c30a58d5f83c76b18799d8d02aeda561d10e700f354",
+      "apps/web/src/effectSnapshot.ts": "797aababc7e85f7465816d5b64e8977915b6e45834f45d25e6d95a64aefbbb91",
+      "apps/web/src/importExport.ts": "4af7e31b0f7710f849c40efdcdb3b40fd9c7f474e3853305fcbeaaec549fe358",
+      "apps/web/src/figjamDrawing.ts": "3f795affe9684b7b9f9dfdd54ce4d6b4c57e9607b82d0f84cc41a5995ddd5982",
+      "apps/web/src/CanvasView.tsx": "497cf7e60f370b684de97b377f08a7b429f9a307a614261171fd5b7a0b341d78",
+      "apps/web/src/canvasVisibility.ts": "e6339ce5ddd7d4ec7a04e7749a3e7a90ebd4d1b6051d54108dac3c790557e0a1",
+      "apps/web/src/scriptEngine.ts": "1327973f5cb1ff81f91a566d4c489e152ebcfd45f4c8c4718bbfb4790011f73d",
+      "apps/web/src/useMaterials.ts": "fb7560bb460a19c214789578de1cefbe66645162b72c2f2d72ccb2f67568ccbe",
+      "apps/web/tests/nativeQuit.ts": "bff1026f11d3af39d85fcf025f20c42521493da237934331d214dec8e0153172",
+      "apps/web/src/style.css": "305f7b1ca0bc622a7a3b3803b92cc58ee6e1f2eae5e3cf70c6b86a1bf01f1c7b",
+      "apps/web/tests/render-performance.e2e.ts": "8fb54aec5e0ba7690d73012bb51936bcaa51421ea63f7dd2eedf9c3d7dd129fe",
+      "apps/web/tests/design-recovery.e2e.ts": "8e47bc41c6c4c08fe3900bd2d4c52c1fb145d95a16413096ef979d9de7c195b9",
+      "apps/web/src/App.tsx": "e0a0b0a3ad0bcf76fa782b226795c2c3871996728af2e431cd4c6cb9ab1d15cc"
+    },
+    "artifacts": {
+      "profile": "debug",
+      "serverSha256": "c120e24e2a49bbc59fd6375c2e4ca9bbc81ccaf3c64bf23f91d29716496b88d3",
+      "webBuildSha256": "a541fb957cc49db4fb49d97ad9e83e0889ddd263fd179b3b235b61bca430a1ee",
+      "webBuiltAt": "2026-10-21T09:22:01.731Z",
+      "cliSha256": "a6ca7e03973ce2c95d8ab4a7bc48cf6208dce80043f7b601518b485dbe2a82de"
+    },
+    "filter": "5000개|지원 디자인 대표 모델",
+    "cases": {
+      "startTime": "2026-10-21T09:23:23.663Z",
+      "duration": 111012.621,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "privateFixtureRemoved": true,
+    "finishedAt": "2026-10-21T09:25:14.897Z",
+    "changedSources": []
+  },
+  "coordinateAndNormalExitFollowup": {
+    "sourceRun": ".analysis/product-runs/2026-10-21T09-41-56-479Z-render-6d7a8c76",
+    "report": {
+      "schemaVersion": 1,
+      "startedAt": "2026-10-21T09:41:56.481Z",
+      "status": "passed",
+      "sourceHashes": {
+        "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+        "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+        "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+        "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+        "apps/web/src/designValidation.ts": "aff121a50dc1d32a99c249f0b18c99a4ea99beb49606d2d0abca4a91f1d502f7",
+        "apps/web/src/design.ts": "f3d7e53de4cdffea8c1248a5c1c5aa86f16aacb4fac89440db90eea11c4794a6",
+        "apps/web/src/DesignContent.tsx": "f2eb1bdda254bf6e77c880bd0ec97e44afc97a84f4a534cfb5d3816edb80e22b",
+        "apps/web/src/DesignPanel.tsx": "2a3b3260e9370b1d9e2c4c772bd5d2d01a35073fbffc42150a249d4371be925c",
+        "apps/web/src/Inspector.tsx": "4e6cf89d5d0b0626b7d3c325d273580f37bedb6da269c419b50e1b3c15454836",
+        "apps/web/src/paint.ts": "fb8232d25f3e6200844a37534c2babe031356316e23ff598b842b256376592b3",
+        "apps/web/src/materials.ts": "9efedffa4f08f95f47172c30a58d5f83c76b18799d8d02aeda561d10e700f354",
+        "apps/web/src/effectSnapshot.ts": "797aababc7e85f7465816d5b64e8977915b6e45834f45d25e6d95a64aefbbb91",
+        "apps/web/src/importExport.ts": "4af7e31b0f7710f849c40efdcdb3b40fd9c7f474e3853305fcbeaaec549fe358",
+        "apps/web/src/figjamDrawing.ts": "3f795affe9684b7b9f9dfdd54ce4d6b4c57e9607b82d0f84cc41a5995ddd5982",
+        "apps/web/src/CanvasView.tsx": "497cf7e60f370b684de97b377f08a7b429f9a307a614261171fd5b7a0b341d78",
+        "apps/web/src/canvasVisibility.ts": "e6339ce5ddd7d4ec7a04e7749a3e7a90ebd4d1b6051d54108dac3c790557e0a1",
+        "apps/web/src/scriptEngine.ts": "1327973f5cb1ff81f91a566d4c489e152ebcfd45f4c8c4718bbfb4790011f73d",
+        "apps/web/src/useMaterials.ts": "fb7560bb460a19c214789578de1cefbe66645162b72c2f2d72ccb2f67568ccbe",
+        "apps/web/tests/nativeQuit.ts": "a0009100e92f577e561491fdf7cfd8de834696550a330fee5812773c1a465413",
+        "apps/web/src/style.css": "305f7b1ca0bc622a7a3b3803b92cc58ee6e1f2eae5e3cf70c6b86a1bf01f1c7b",
+        "apps/web/tests/render-performance.e2e.ts": "994bfc248272d9fee3c1e89dc2448aa85ec24c834d82467ce5895fabe59d2ea7",
+        "apps/web/tests/design-recovery.e2e.ts": "8e47bc41c6c4c08fe3900bd2d4c52c1fb145d95a16413096ef979d9de7c195b9",
+        "apps/web/src/App.tsx": "e0a0b0a3ad0bcf76fa782b226795c2c3871996728af2e431cd4c6cb9ab1d15cc"
+      },
+      "artifacts": {
+        "profile": "debug",
+        "serverSha256": "c2c375e58ee4df07a5f5c8f325b63691309e97a65b5dd44a743e4be1f36f3712",
+        "webBuildSha256": "fd065c44a81242d1d53e866decf89f26c55cf8d6e60683456e8c348a1d8d0694",
+        "webBuiltAt": "2026-10-21T09:40:41.437Z",
+        "cliSha256": "a6ca7e03973ce2c95d8ab4a7bc48cf6208dce80043f7b601518b485dbe2a82de"
+      },
+      "filter": "지원 디자인 대표 모델",
+      "cases": {
+        "startTime": "2026-10-21T09:42:03.874Z",
+        "duration": 15052.598,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "privateFixtureRemoved": true,
+      "finishedAt": "2026-10-21T09:42:19.171Z",
+      "changedSources": []
+    },
+    "metrics": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "packageBuiltAt": "2026-10-21T06:54:33.796Z",
+      "viewport": {
+        "width": 1440,
+        "height": 994,
+        "deviceScaleFactor": 2
+      },
+      "compare": {
+        "shape": {
+          "geometry": {
+            "web": {
+              "x": 302,
+              "y": 156,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.8",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 302,
+              "y": 156,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.8",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.9447638888888888,
+            "maxChannelError": 29,
+            "channelsOver16Fraction": 0.0009583333333333333,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              230,
+              109,
+              139,
+              255
+            ],
+            "nativeCenter": [
+              232,
+              111,
+              139,
+              255
+            ]
+          }
+        },
+        "path": {
+          "geometry": {
+            "web": {
+              "x": 522,
+              "y": 156,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 522,
+              "y": 156,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.4610694444444444,
+            "maxChannelError": 80,
+            "channelsOver16Fraction": 0.00951388888888889,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              94,
+              109,
+              224,
+              255
+            ],
+            "nativeCenter": [
+              94,
+              109,
+              224,
+              255
+            ]
+          }
+        },
+        "text": {
+          "geometry": {
+            "web": {
+              "x": 742,
+              "y": 156,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(41, 52, 85)",
+              "font": "600 22px / 33px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 742,
+              "y": 156,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(41, 52, 85)",
+              "font": "600 22px / 33px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 5.598236111111111,
+            "maxChannelError": 205,
+            "channelsOver16Fraction": 0.060583333333333336,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              246,
+              247,
+              249,
+              255
+            ],
+            "nativeCenter": [
+              246,
+              247,
+              249,
+              255
+            ]
+          }
+        },
+        "linear": {
+          "geometry": {
+            "web": {
+              "x": 302,
+              "y": 296,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 302,
+              "y": 296,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.28429166666666666,
+            "maxChannelError": 2,
+            "channelsOver16Fraction": 0,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              109,
+              83,
+              178,
+              255
+            ],
+            "nativeCenter": [
+              109,
+              83,
+              177,
+              255
+            ]
+          }
+        },
+        "radial": {
+          "geometry": {
+            "web": {
+              "x": 522,
+              "y": 296,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 522,
+              "y": 296,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.24093055555555556,
+            "maxChannelError": 2,
+            "channelsOver16Fraction": 0,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              237,
+              72,
+              115,
+              255
+            ],
+            "nativeCenter": [
+              237,
+              72,
+              115,
+              255
+            ]
+          }
+        },
+        "mesh": {
+          "geometry": {
+            "web": {
+              "x": 742,
+              "y": 296,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 742,
+              "y": 296,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.08793055555555555,
+            "maxChannelError": 2,
+            "channelsOver16Fraction": 0,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              228,
+              184,
+              245,
+              255
+            ],
+            "nativeCenter": [
+              228,
+              184,
+              245,
+              255
+            ]
+          }
+        },
+        "angular": {
+          "geometry": {
+            "web": {
+              "x": 302,
+              "y": 436,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 302,
+              "y": 436,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.09290277777777778,
+            "maxChannelError": 203,
+            "channelsOver16Fraction": 5.555555555555556e-05,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              180,
+              77,
+              143,
+              255
+            ],
+            "nativeCenter": [
+              180,
+              77,
+              143,
+              255
+            ]
+          }
+        },
+        "shader-fill": {
+          "geometry": {
+            "web": {
+              "x": 522,
+              "y": 436,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 522,
+              "y": 436,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.31527777777777777,
+            "maxChannelError": 2,
+            "channelsOver16Fraction": 0,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              128,
+              76,
+              178,
+              255
+            ],
+            "nativeCenter": [
+              128,
+              77,
+              178,
+              255
+            ]
+          }
+        },
+        "flex": {
+          "geometry": {
+            "web": {
+              "x": 742,
+              "y": 436,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 742,
+              "y": 436,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.0017222222222222222,
+            "maxChannelError": 2,
+            "channelsOver16Fraction": 0,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              237,
+              242,
+              255,
+              255
+            ],
+            "nativeCenter": [
+              237,
+              242,
+              255,
+              255
+            ]
+          }
+        },
+        "instance": {
+          "geometry": {
+            "web": {
+              "x": 302,
+              "y": 576,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 302,
+              "y": 576,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 1.3402777777777777,
+            "maxChannelError": 194,
+            "channelsOver16Fraction": 0.014125,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              237,
+              242,
+              255,
+              255
+            ],
+            "nativeCenter": [
+              237,
+              242,
+              255,
+              255
+            ]
+          }
+        },
+        "theme": {
+          "geometry": {
+            "web": {
+              "x": 522,
+              "y": 576,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            },
+            "native": {
+              "x": 522,
+              "y": 576,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "1",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "none",
+              "blend": "normal",
+              "shadow": "none"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.3909722222222222,
+            "maxChannelError": 2,
+            "channelsOver16Fraction": 0,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              55,
+              163,
+              138,
+              255
+            ],
+            "nativeCenter": [
+              53,
+              163,
+              138,
+              255
+            ]
+          }
+        },
+        "style-inside": {
+          "geometry": {
+            "web": {
+              "x": 302,
+              "y": 716,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.85",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "blur(0.4px)",
+              "blend": "multiply",
+              "shadow": "rgb(36, 50, 79) 0px 0px 0px 5px inset, rgba(36, 46, 72, 0.44) 4px 4px 4px 1px"
+            },
+            "native": {
+              "x": 302,
+              "y": 716,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.85",
+              "outline": "3px",
+              "offset": "0px",
+              "authoredOffset": "",
+              "dpr": 2,
+              "blur": "blur(0.4px)",
+              "blend": "multiply",
+              "shadow": "rgb(36, 50, 79) 0px 0px 0px 5px inset, rgba(36, 46, 72, 0.44) 4px 4px 4px 1px"
+            }
+          },
+          "delta": {
+            "meanChannelError": 1.065236111111111,
+            "maxChannelError": 50,
+            "channelsOver16Fraction": 0.0017916666666666667,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              193,
+              183,
+              190,
+              255
+            ],
+            "nativeCenter": [
+              194,
+              183,
+              191,
+              255
+            ]
+          }
+        },
+        "style-center": {
+          "geometry": {
+            "web": {
+              "x": 522,
+              "y": 716,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.85",
+              "outline": "5px",
+              "offset": "-2px",
+              "authoredOffset": "-2.5px",
+              "dpr": 2,
+              "blur": "blur(0.4px)",
+              "blend": "multiply",
+              "shadow": "rgba(36, 46, 72, 0.44) 4px 4px 4px 1px"
+            },
+            "native": {
+              "x": 522,
+              "y": 716,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.85",
+              "outline": "5px",
+              "offset": "-2.5px",
+              "authoredOffset": "-2.5px",
+              "dpr": 2,
+              "blur": "blur(0.4px)",
+              "blend": "multiply",
+              "shadow": "rgba(36, 46, 72, 0.44) 4px 4px 4px 1px"
+            }
+          },
+          "delta": {
+            "meanChannelError": 2.013027777777778,
+            "maxChannelError": 91,
+            "channelsOver16Fraction": 0.022680555555555554,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              193,
+              183,
+              190,
+              255
+            ],
+            "nativeCenter": [
+              194,
+              183,
+              191,
+              255
+            ]
+          }
+        },
+        "style-outside": {
+          "geometry": {
+            "web": {
+              "x": 742,
+              "y": 716,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.85",
+              "outline": "5px",
+              "offset": "0px",
+              "authoredOffset": "0px",
+              "dpr": 2,
+              "blur": "blur(0.4px)",
+              "blend": "multiply",
+              "shadow": "rgba(36, 46, 72, 0.44) 4px 4px 4px 1px"
+            },
+            "native": {
+              "x": 742,
+              "y": 716,
+              "width": 180,
+              "height": 100,
+              "color": "rgb(40, 49, 66)",
+              "font": "13px Inter, -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans KR\", sans-serif",
+              "opacity": "0.85",
+              "outline": "5px",
+              "offset": "0px",
+              "authoredOffset": "0px",
+              "dpr": 2,
+              "blur": "blur(0.4px)",
+              "blend": "multiply",
+              "shadow": "rgba(36, 46, 72, 0.44) 4px 4px 4px 1px"
+            }
+          },
+          "delta": {
+            "meanChannelError": 0.9489583333333333,
+            "maxChannelError": 41,
+            "channelsOver16Fraction": 0.0009722222222222222,
+            "width": 180,
+            "height": 100,
+            "webCenter": [
+              193,
+              183,
+              190,
+              255
+            ],
+            "nativeCenter": [
+              194,
+              183,
+              191,
+              255
+            ]
+          }
+        }
+      },
+      "cadence": {
+        "web": {
+          "elapsedMs": 2215.0999999046326,
+          "frames": 134,
+          "rafHz": 60.49388289728191,
+          "p50Ms": 16.699999999999818,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.800000000000182,
+          "scripts": 0,
+          "materials": {
+            "renders": 3,
+            "errors": 0,
+            "workerRestarts": 0,
+            "totalMs": 137.90000009536743,
+            "maxMs": 56.90000009536743,
+            "queuePeak": 2,
+            "embeddedFontBytes": 0,
+            "captures": 0,
+            "captureTotalMs": 0,
+            "captureMaxMs": 0,
+            "encodeTotalMs": 1.6000003814697266,
+            "encodeMaxMs": 0.9000000953674316,
+            "encodedBytes": 44976
+          },
+          "dom": {
+            "roots": 14,
+            "nodes": 17,
+            "iframes": 0
+          }
+        },
+        "native": {
+          "elapsedMs": 2206.9000000953674,
+          "frames": 266,
+          "rafHz": 120.5310616650076,
+          "p50Ms": 8.300000000000182,
+          "p95Ms": 9.899999999999636,
+          "maxMs": 10.300000000000182,
+          "scripts": 0,
+          "materials": {
+            "renders": 5,
+            "errors": 0,
+            "workerRestarts": 0,
+            "totalMs": 65.50000047683716,
+            "maxMs": 52.90000009536743,
+            "queuePeak": 2,
+            "embeddedFontBytes": 0,
+            "captures": 0,
+            "captureTotalMs": 0,
+            "captureMaxMs": 0,
+            "encodeTotalMs": 11,
+            "encodeMaxMs": 5.199999809265137,
+            "encodedBytes": 65796
+          },
+          "dom": {
+            "roots": 14,
+            "nodes": 17,
+            "iframes": 0
+          }
+        }
+      },
+      "usage": {
+        "webBefore": [
+          {
+            "id": 9433,
+            "type": "browser",
+            "cpuSeconds": 0.483969
+          },
+          {
+            "id": 9473,
+            "type": "renderer",
+            "cpuSeconds": 0.846968
+          },
+          {
+            "id": 9435,
+            "type": "GPU",
+            "cpuSeconds": 0.406046
+          },
+          {
+            "id": 9436,
+            "type": "network.mojom.NetworkService",
+            "cpuSeconds": 0.096006
+          }
+        ],
+        "webAfter": [
+          {
+            "id": 9433,
+            "type": "browser",
+            "cpuSeconds": 0.506981
+          },
+          {
+            "id": 9473,
+            "type": "renderer",
+            "cpuSeconds": 2.601541
+          },
+          {
+            "id": 9435,
+            "type": "GPU",
+            "cpuSeconds": 0.906773
+          },
+          {
+            "id": 9436,
+            "type": "network.mojom.NetworkService",
+            "cpuSeconds": 0.109322
+          }
+        ],
+        "nativeBefore": [
+          {
+            "id": 9457,
+            "type": "Browser",
+            "cpuSeconds": 0.993137,
+            "workingSetKiB": 163872
+          },
+          {
+            "id": 9466,
+            "type": "GPU",
+            "cpuSeconds": 0.670582,
+            "workingSetKiB": 128448
+          },
+          {
+            "id": 9467,
+            "type": "Utility",
+            "cpuSeconds": 0.217457,
+            "workingSetKiB": 48112
+          },
+          {
+            "id": 9468,
+            "type": "Tab",
+            "cpuSeconds": 0.944185,
+            "workingSetKiB": 202128
+          }
+        ],
+        "nativeAfter": [
+          {
+            "id": 9457,
+            "type": "Browser",
+            "cpuSeconds": 1.029148,
+            "workingSetKiB": 163488
+          },
+          {
+            "id": 9466,
+            "type": "GPU",
+            "cpuSeconds": 1.54567,
+            "workingSetKiB": 112592
+          },
+          {
+            "id": 9467,
+            "type": "Utility",
+            "cpuSeconds": 0.230335,
+            "workingSetKiB": 48144
+          },
+          {
+            "id": 9468,
+            "type": "Tab",
+            "cpuSeconds": 1.640715,
+            "workingSetKiB": 223056
+          }
+        ]
+      },
+      "heap": {
+        "webBefore": {
+          "Documents": 16,
+          "Nodes": 1452,
+          "ScriptDuration": 0,
+          "TaskDuration": 1.1e-05,
+          "JSHeapUsedSize": 12584320,
+          "JSHeapTotalSize": 19939328
+        },
+        "nativeBefore": {
+          "Documents": 16,
+          "Nodes": 1444,
+          "ScriptDuration": 0,
+          "TaskDuration": 1e-05,
+          "JSHeapUsedSize": 15480556,
+          "JSHeapTotalSize": 24133632
+        }
+      },
+      "finalHeap": {
+        "web": {
+          "Documents": 16,
+          "Nodes": 1452,
+          "ScriptDuration": 0,
+          "TaskDuration": 7e-06,
+          "JSHeapUsedSize": 13293992,
+          "JSHeapTotalSize": 22822912
+        },
+        "native": {
+          "Documents": 16,
+          "Nodes": 1524,
+          "ScriptDuration": 0,
+          "TaskDuration": 1.1e-05,
+          "JSHeapUsedSize": 16445940,
+          "JSHeapTotalSize": 31473664
+        }
+      },
+      "scope": "Actual packaged macOS Electron and isolated web Chromium load the same frozen web build, document and ACL. Representative supported model; tolerance mean8/255 and fraction>.16 under12%, geometry/style exact. RAF callback cadence is not compositor presented FPS. CPU cumulative seconds from CDP SystemInfo/Electron getAppMetrics; JS heap separate from OS working set and GPU memory."
+    },
+    "colorCaptureDiagnostic": {
+      "sourcePixels": {
+        "web": [
+          55,
+          163,
+          138,
+          255
+        ],
+        "native": [
+          55,
+          163,
+          138,
+          255
+        ]
+      },
+      "screenCapture": {
+        "web": [
+          55,
+          163,
+          138,
+          255
+        ],
+        "native": [
+          53,
+          163,
+          138,
+          255
+        ]
+      },
+      "pngChunks": {
+        "web": [],
+        "native": [
+          {
+            "type": "iCCP",
+            "length": 300,
+            "name": "_"
+          }
+        ]
+      },
+      "nativeDisplay": {
+        "colorSpace": "{primaries:P3, transfer:{0.0777*x + 0.0000 if abs(x) < 0.0450 else sign(x)*((0.9495*abs(x) + 0.0495)**2.3955 + 0.0003)}, matrix:RGB, range:FULL}",
+        "forcedColorProfile": "",
+        "electron": "44.9.2",
+        "chrome": "152.0.7977.167"
+      },
+      "policy": "Authored CSS and sRGB 2D source exact. Captured native/web RGB compared with existing native paint tolerance 3/255; alpha exact. Display/profile capture boundary is observed, not a claim that its cause was isolated."
+    },
+    "quit": {
+      "status": "passed",
+      "elapsedMs": 315.518458999999,
+      "events": [
+        {
+          "event": "durable-save",
+          "elapsedMs": 7.6524589999989985,
+          "detail": "서버에 저장됨기기에 저장됨 · 참여자 반영 1/1"
+        },
+        {
+          "event": "request",
+          "elapsedMs": 9.009291999998823
+        },
+        {
+          "event": "main",
+          "elapsedMs": 138.1058749999993,
+          "detail": {
+            "event": "before-quit",
+            "at": 1792575738332,
+            "windows": 1
+          }
+        },
+        {
+          "event": "main",
+          "elapsedMs": 139.6127089999991,
+          "detail": {
+            "event": "before-quit",
+            "at": 1792575738335,
+            "windows": 1
+          }
+        },
+        {
+          "event": "main",
+          "elapsedMs": 160.08008399999926,
+          "detail": {
+            "event": "before-quit",
+            "at": 1792575738356,
+            "windows": 0
+          }
+        },
+        {
+          "event": "main",
+          "elapsedMs": 160.12554199999977,
+          "detail": {
+            "event": "will-quit",
+            "at": 1792575738356,
+            "windows": 0
+          }
+        },
+        {
+          "event": "main",
+          "elapsedMs": 160.1282089999986,
+          "detail": {
+            "event": "quit",
+            "at": 1792575738357,
+            "windows": 0
+          }
+        },
+        {
+          "event": "child-exit",
+          "elapsedMs": 314.34483399999954,
+          "detail": {
+            "exitCode": 0,
+            "signalCode": null
+          }
+        },
+        {
+          "event": "child-close",
+          "elapsedMs": 314.6805839999997
+        },
+        {
+          "event": "sdk-close-complete",
+          "elapsedMs": 315.50145899999916
+        }
+      ],
+      "final": {
+        "exitCode": 0,
+        "signalCode": null
+      },
+      "strategy": "sdk",
+      "scope": "Actual app.quit with durable-save precondition. Child exit and stdio-close are distinct; only the spawned child/verified group is cleaned on failure."
+    }
+  },
+  "retainedEditing": {
+    "sourceRun": ".analysis/product-runs/2026-10-21T09-11-08-329Z-render-00b50831",
+    "suiteStatus": "failed",
+    "caseStatus": "passed",
+    "durationMs": 2022,
+    "result": {
+      "before": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1210,
+        "focused": true
+      },
+      "afterSelectionScroll": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1210,
+        "focused": true
+      },
+      "composition": {
+        "expected": "REMOTE-line 0 - shared content\nline 1 - shared content\nline 2 - shared content\nline 3 - shared content\nline 4 - shared content\nline 5 - shared content\nline 6 - shared content\nline 7 - shared content\nline 8 - shared content\nline 9 - shared content\nline 10 - shared content\nline 11 - shared content\nline 12 - shared content\nline 13 - shared content\nline 14 - shared content\nline 15 - shared content\nline 16 - shared content\nline 17 - shared content\nline 18 - shared content\nline 19 - shared content\nline 20 - shared content\nline 21 - shared content\nline 22 - shared content\nline 23 - shared content\nline 24 - shared content\nline 25 - shared content\nline 26 - shared content\nline 27 - shared content\nline 28 - shared content\nline 29 - shared content\nline 30 - shared content\nline 31 - shared content\nline 32 - shared content\nline 33 - shared content\nline 34 - shared content\nline 35 - shared content\nline 36 - shared content\nline 37 - shared content\nline 38 - shared content\nline 39 - shared content\nline 40 - shared content\nline 41 - shared content\nline 42 - shared content\nline 43 - shared content\nline 44 - shared content\nline 45 - shared content\nline 46 - shared content\nline 47 - shared content\nline 48 - shared content\nline 49 - shared content\nline 50 - shared content\nline 51 - shared content\nline 52 - shared content\nline 53 - shared content\nline 54 - shared content\nline 55 - shared content\nline 56 - shared content\nline 57 - shared content\nline 58 - shared content\nline 59 - shared content\nline 60 - shared content\nline 61 - shared content\nline 62 - shared content\nline 63 - shared content\nline 64 - shared content\nline 65 - shared content\nline 66 - shared content\nline 67 - shared content\nline 68 - shared content\nline 69 - shared content\nline 70 - shared content\nline 71 - shared content\nline 72 - shared content\nline 73 - shared content\nline 74 - shared content\nline 75 - shared content\nline 76 - shared content\nline 77 - shared content\nline 78 - shared content\nline 79 - shared content한글!",
+        "actual": "REMOTE-line 0 - shared content\nline 1 - shared content\nline 2 - shared content\nline 3 - shared content\nline 4 - shared content\nline 5 - shared content\nline 6 - shared content\nline 7 - shared content\nline 8 - shared content\nline 9 - shared content\nline 10 - shared content\nline 11 - shared content\nline 12 - shared content\nline 13 - shared content\nline 14 - shared content\nline 15 - shared content\nline 16 - shared content\nline 17 - shared content\nline 18 - shared content\nline 19 - shared content\nline 20 - shared content\nline 21 - shared content\nline 22 - shared content\nline 23 - shared content\nline 24 - shared content\nline 25 - shared content\nline 26 - shared content\nline 27 - shared content\nline 28 - shared content\nline 29 - shared content\nline 30 - shared content\nline 31 - shared content\nline 32 - shared content\nline 33 - shared content\nline 34 - shared content\nline 35 - shared content\nline 36 - shared content\nline 37 - shared content\nline 38 - shared content\nline 39 - shared content\nline 40 - shared content\nline 41 - shared content\nline 42 - shared content\nline 43 - shared content\nline 44 - shared content\nline 45 - shared content\nline 46 - shared content\nline 47 - shared content\nline 48 - shared content\nline 49 - shared content\nline 50 - shared content\nline 51 - shared content\nline 52 - shared content\nline 53 - shared content\nline 54 - shared content\nline 55 - shared content\nline 56 - shared content\nline 57 - shared content\nline 58 - shared content\nline 59 - shared content\nline 60 - shared content\nline 61 - shared content\nline 62 - shared content\nline 63 - shared content\nline 64 - shared content\nline 65 - shared content\nline 66 - shared content\nline 67 - shared content\nline 68 - shared content\nline 69 - shared content\nline 70 - shared content\nline 71 - shared content\nline 72 - shared content\nline 73 - shared content\nline 74 - shared content\nline 75 - shared content\nline 76 - shared content\nline 77 - shared content\nline 78 - shared content\nline 79 - shared content한글!"
+      },
+      "sameEditorNode": true,
+      "sameLocalFormNode": true,
+      "requestDraftWasNotShared": true,
+      "errors": [],
+      "scope": "Real CodeMirror and CDP browser composition while camera changes and second user inserts Y.Text. This is not OS-native/physical keyboard IME evidence. Selected request device-only form retained without executing HTTP or sharing credentials."
+    },
+    "note": "native CSS 기대값 실패와 구분된 실제 두 사용자 CM/조합·요청 초안 case. CDP 조합이며 OS 물리 IME가 아니다."
+  },
+  "recoveryEvidence": "docs/design/evidence/2026-10-21-design-recovery.json",
+  "largeCanvasMetrics": {
+    "count": 5000,
+    "idle": {
+      "elapsedMs": 2216.5999999046326,
+      "frames": 134,
+      "rafHz": 60.45294595586269,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.700000000000728,
+      "maxMs": 16.80000000000109,
+      "scripts": 1,
+      "materials": {
+        "renders": 41,
+        "errors": 0,
+        "workerRestarts": 0,
+        "totalMs": 527.7999982833862,
+        "maxMs": 77.19999980926514,
+        "queuePeak": 1,
+        "embeddedFontBytes": 0,
+        "captures": 0,
+        "captureTotalMs": 0,
+        "captureMaxMs": 0,
+        "encodeTotalMs": 12.50000286102295,
+        "encodeMaxMs": 0.6000003814697266,
+        "encodedBytes": 45840
+      },
+      "dom": {
+        "roots": 4,
+        "nodes": 7,
+        "iframes": 0
+      }
+    },
+    "pan": {
+      "elapsedMs": 2207.2999997138977,
+      "frames": 133,
+      "rafHz": 60.254609711973444,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.799999999999272,
+      "maxMs": 16.80000000000109,
+      "scripts": 1,
+      "materials": {
+        "renders": 58,
+        "errors": 0,
+        "workerRestarts": 0,
+        "totalMs": 634.0999975204468,
+        "maxMs": 77.19999980926514,
+        "queuePeak": 1,
+        "embeddedFontBytes": 0,
+        "captures": 0,
+        "captureTotalMs": 0,
+        "captureMaxMs": 0,
+        "encodeTotalMs": 17.30000400543213,
+        "encodeMaxMs": 0.6000003814697266,
+        "encodedBytes": 65322
+      },
+      "dom": {
+        "roots": 4,
+        "nodes": 7,
+        "iframes": 0
+      }
+    },
+    "offscreen": {
+      "before": {
+        "elapsedMs": 307.3999996185303,
+        "frames": 20,
+        "rafHz": 65.06180879902118,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 16.700000000000728,
+        "maxMs": 16.80000000000109,
+        "scripts": 1,
+        "materials": {
+          "renders": 60,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 647.3999977111816,
+          "maxMs": 77.19999980926514,
+          "queuePeak": 1,
+          "embeddedFontBytes": 0,
+          "captures": 0,
+          "captureTotalMs": 0,
+          "captureMaxMs": 0,
+          "encodeTotalMs": 17.800004482269287,
+          "encodeMaxMs": 0.6000003814697266,
+          "encodedBytes": 67614
+        },
+        "dom": {
+          "roots": 1,
+          "nodes": 19,
+          "iframes": 0
+        }
+      },
+      "after": {
+        "elapsedMs": 2211.8999996185303,
+        "frames": 134,
+        "rafHz": 60.58140061626202,
+        "p50Ms": 16.700000000000728,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 16.80000000000291,
+        "scripts": 1,
+        "materials": {
+          "renders": 60,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 647.3999977111816,
+          "maxMs": 77.19999980926514,
+          "queuePeak": 1,
+          "embeddedFontBytes": 0,
+          "captures": 0,
+          "captureTotalMs": 0,
+          "captureMaxMs": 0,
+          "encodeTotalMs": 17.800004482269287,
+          "encodeMaxMs": 0.6000003814697266,
+          "encodedBytes": 67614
+        },
+        "dom": {
+          "roots": 1,
+          "nodes": 19,
+          "iframes": 0
+        }
+      }
+    },
+    "restored": {
+      "elapsedMs": 2204.300000190735,
+      "frames": 134,
+      "rafHz": 60.79027355097091,
+      "p50Ms": 16.69999999999709,
+      "p95Ms": 16.700000000004366,
+      "maxMs": 16.80000000000291,
+      "scripts": 2,
+      "materials": {
+        "renders": 78,
+        "errors": 0,
+        "workerRestarts": 0,
+        "totalMs": 1716.799997806549,
+        "maxMs": 843.9000000953674,
+        "queuePeak": 1,
+        "embeddedFontBytes": 0,
+        "captures": 0,
+        "captureTotalMs": 0,
+        "captureMaxMs": 0,
+        "encodeTotalMs": 23.300005435943604,
+        "encodeMaxMs": 0.6000003814697266,
+        "encodedBytes": 88238
+      },
+      "dom": {
+        "roots": 4,
+        "nodes": 7,
+        "iframes": 0
+      }
+    },
+    "heapBefore": {
+      "Documents": 50,
+      "Nodes": 25851,
+      "ScriptDuration": 0,
+      "TaskDuration": 9e-06,
+      "JSHeapUsedSize": 111978376,
+      "JSHeapTotalSize": 160743424
+    },
+    "heapAfter": {
+      "Documents": 37,
+      "Nodes": 25715,
+      "ScriptDuration": 0,
+      "TaskDuration": 1e-05,
+      "JSHeapUsedSize": 88913576,
+      "JSHeapTotalSize": 154288128
+    },
+    "cpuBefore": [
+      {
+        "id": 95416,
+        "type": "browser",
+        "cpuSeconds": 0.512492
+      },
+      {
+        "id": 95523,
+        "type": "renderer",
+        "cpuSeconds": 1.715717
+      },
+      {
+        "id": 95521,
+        "type": "renderer",
+        "cpuSeconds": 2.215764
+      },
+      {
+        "id": 95421,
+        "type": "GPU",
+        "cpuSeconds": 0.262436
+      },
+      {
+        "id": 95422,
+        "type": "network.mojom.NetworkService",
+        "cpuSeconds": 0.189476
+      }
+    ],
+    "cpuAfter": [
+      {
+        "id": 95416,
+        "type": "browser",
+        "cpuSeconds": 0.573708
+      },
+      {
+        "id": 95523,
+        "type": "renderer",
+        "cpuSeconds": 3.851521
+      },
+      {
+        "id": 95521,
+        "type": "renderer",
+        "cpuSeconds": 4.354171
+      },
+      {
+        "id": 95421,
+        "type": "GPU",
+        "cpuSeconds": 0.594882
+      },
+      {
+        "id": 95422,
+        "type": "network.mojom.NetworkService",
+        "cpuSeconds": 0.206677
+      }
+    ],
+    "scope": "Two real contexts in one isolated web Chromium. CPU cumulative seconds for each process; RAF callback cadence is not compositor FPS. GPU jobs and Script Worker messages observed without replacing their execution. Background runtime host processes intentionally remain owner-controlled.",
+    "errors": []
+  },
+  "cpuDeltas": {
+    "largeCanvasAllIsolatedBrowserProcesses": [
+      {
+        "id": 95416,
+        "type": "browser",
+        "cpuSeconds": 0.061216
+      },
+      {
+        "id": 95523,
+        "type": "renderer",
+        "cpuSeconds": 2.135804
+      },
+      {
+        "id": 95521,
+        "type": "renderer",
+        "cpuSeconds": 2.138407
+      },
+      {
+        "id": 95421,
+        "type": "GPU",
+        "cpuSeconds": 0.332446
+      },
+      {
+        "id": 95422,
+        "type": "network.mojom.NetworkService",
+        "cpuSeconds": 0.017201
+      }
+    ],
+    "matrixWeb": [
+      {
+        "id": 9433,
+        "type": "browser",
+        "cpuSeconds": 0.023012
+      },
+      {
+        "id": 9473,
+        "type": "renderer",
+        "cpuSeconds": 1.754573
+      },
+      {
+        "id": 9435,
+        "type": "GPU",
+        "cpuSeconds": 0.500727
+      },
+      {
+        "id": 9436,
+        "type": "network.mojom.NetworkService",
+        "cpuSeconds": 0.013316
+      }
+    ],
+    "matrixNative": [
+      {
+        "id": 9457,
+        "type": "Browser",
+        "cpuSeconds": 0.036011
+      },
+      {
+        "id": 9466,
+        "type": "GPU",
+        "cpuSeconds": 0.875088
+      },
+      {
+        "id": 9467,
+        "type": "Utility",
+        "cpuSeconds": 0.012878
+      },
+      {
+        "id": 9468,
+        "type": "Tab",
+        "cpuSeconds": 0.69653
+      }
+    ],
+    "scope": "누적 CPU seconds의 snapshot 차이. Large는 두 active context의 browser 전체, matrix는 두 순차2.2초 pan 구간을 감싼 전체 프로세스 간격이다. CPU%나 page TaskDuration으로 환산하지 않는다."
+  },
+  "earlierNativeCadence": {
+    "sourceRun": ".analysis/product-runs/2026-10-21T09-23-18-160Z-render-0462ade8",
+    "cadence": {
+      "web": {
+        "elapsedMs": 2205.7000002861023,
+        "frames": 134,
+        "rafHz": 60.751688798394525,
+        "p50Ms": 16.69999999999891,
+        "p95Ms": 16.799999999999272,
+        "maxMs": 16.80000000000109,
+        "scripts": 0,
+        "materials": {
+          "renders": 3,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 297.2999997138977,
+          "maxMs": 193.19999980926514,
+          "queuePeak": 2,
+          "embeddedFontBytes": 0,
+          "captures": 0,
+          "captureTotalMs": 0,
+          "captureMaxMs": 0,
+          "encodeTotalMs": 1.4999995231628418,
+          "encodeMaxMs": 0.7999997138977051,
+          "encodedBytes": 44976
+        },
+        "dom": {
+          "roots": 14,
+          "nodes": 17,
+          "iframes": 0
+        }
+      },
+      "native": {
+        "elapsedMs": 2202.300000190735,
+        "frames": 200,
+        "rafHz": 90.81414883652481,
+        "p50Ms": 8.299999999999272,
+        "p95Ms": 10.100000000000364,
+        "maxMs": 549.8000000000011,
+        "scripts": 0,
+        "materials": {
+          "renders": 3,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 283.2999997138977,
+          "maxMs": 267.69999980926514,
+          "queuePeak": 2,
+          "embeddedFontBytes": 0,
+          "captures": 0,
+          "captureTotalMs": 0,
+          "captureMaxMs": 0,
+          "encodeTotalMs": 10.5,
+          "encodeMaxMs": 7.800000190734863,
+          "encodedBytes": 44836
+        },
+        "dom": {
+          "roots": 14,
+          "nodes": 17,
+          "iframes": 0
+        }
+      }
+    },
+    "note": "native 초기 callback gap549.8ms가 포함된 이전 통과 실행도 보존; 최신120.5 RAF Hz를 일정한 presented FPS로 일반화하지 않음."
+  },
+  "priorRuns": [
+    {
+      "sourceRun": ".analysis/product-runs/2026-10-21T09-04-29-070Z-render-05b620cf",
+      "status": "failed",
+      "reason": "선택된 Script Inspector의 별도 VM 실행과 native/web DPR 차이를 canvas 중단/표현 계약과 분리",
+      "changedSources": []
+    },
+    {
+      "sourceRun": ".analysis/product-runs/2026-10-21T09-11-08-329Z-render-00b50831",
+      "status": "failed",
+      "reason": "3개 case는 통과; 별도 native CSS 색 표기 기대값이 rgb/rgba 정규화와 불일치",
+      "changedSources": []
+    },
+    {
+      "sourceRun": ".analysis/product-runs/2026-10-21T09-14-05-998Z-render-c8d0b559",
+      "status": "failed",
+      "reason": "기대색55를 바꾸지 않고 native PNG red53의 실제 차이를 진단",
+      "changedSources": []
+    },
+    {
+      "sourceRun": ".analysis/product-runs/2026-10-21T09-17-39-309Z-render-ec253621",
+      "status": "failed",
+      "reason": "DPR만으로 computed offset을 예측한 가설을 기각",
+      "changedSources": []
+    },
+    {
+      "sourceRun": ".analysis/product-runs/2026-10-21T09-29-07-763Z-render-1e7921e8",
+      "status": "failed",
+      "reason": "좌표·14모델·성능은 통과했으나 마지막 native 프로세스 종료12초 지연",
+      "changedSources": []
+    },
+    {
+      "sourceRun": ".analysis/product-runs/2026-10-21T09-33-13-515Z-render-7195a2d8",
+      "status": "failed",
+      "reason": "저장완료·will/quit40ms 이후 PID12초 생존; 강제 cleanup은 성공으로 세지 않음",
+      "changedSources": []
+    },
+    {
+      "sourceRun": ".analysis/product-runs/2026-10-21T09-38-05-173Z-render-02e9234e",
+      "status": "failed",
+      "reason": "supported SDK close도 will/quit468ms 이후 PID12초 생존; 원인 미확정",
+      "changedSources": []
+    }
+  ],
+  "limits": [
+    "Web Chromium156과 macOS arm64 Electron44.9.2/Chromium152의 대표14모델·동일 viewport/DPR2 비교다. 모든OS/GPU/입력조합의 pixel identity가 아니다.",
+    "position/size/authored style은 exact; computed outlineOffset만 관측0.5CSSpx 차이를 별도 허용·기록. Pixel은 mean8/255와 차이16초과 채널비율12% 미만이며, 테마 source는 exact/native capture RGB3/255·alpha exact 정책이다.",
+    "native PNG iCCP/P3와 web forced sRGB 경계를 확인했다. red55→53의 최종 인과를 특정하거나 기대색53으로 바꾸지 않았다.",
+    "JS heap과 per-process working set은 GPU memory나 공유 pages를 제거한 전체 물리 footprint가 아니다. 메모리 누수 부재의 장시간 증명도 아니다.",
+    "RAF callback cadence는 compositor/물리 display 제출 FPS가 아니다. Renderer sampler 자체 RAF는 관측을 위해 실행한다.",
+    "명시적으로 보이는 Script Inspector는 캔버스와 별도 실행 surface이며, 현재 편집중/focused 본문과 선택 request의 개인 초안은 보존한다. 서버 PTY/browser/DB host 프로세스를 화면 밖이라는 이유로 종료하지 않는다.",
+    "Shader 후처리 texture 전체·회전 ancestor·미해석 imported transform/effect는 잘못 자르지 않도록 보수적으로 유지한다. 원문/권한/undo를 culling이 변경하지 않는다.",
+    "실제 app.quit와 supported SDK close의 간헐12초 PID 지연이 관측됐다. 마지막 정상exit0/stdio close315ms도 확인했지만 이 성공으로 이전 실패의 원인 해결을 주장하지 않는다."
+  ],
+  "validation": {
+    "unit": "task test:web 95/95 PASS",
+    "types": "task lint:web PASS",
+    "fixtures": "task verify:render; 필터와 고정 build는 각 report에 보존"
+  },
+  "normalQuitWithoutInspectorEvidence": "docs/design/evidence/2026-10-21-desktop-quit.json",
+  "lowZoomFollowup": {
+    "sourceRun": ".analysis/product-runs/2026-10-21T10-20-32-866Z-render-997d063d",
+    "report": {
+      "schemaVersion": 1,
+      "startedAt": "2026-10-21T10:20:32.869Z",
+      "status": "passed",
+      "sourceHashes": {
+        "apps/web/src/document.ts": "602296a047124ce01ae903f0d44837e3a1bd5c6007c4f6449a7936f2e683eae2",
+        "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+        "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+        "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+        "apps/web/src/designValidation.ts": "aff121a50dc1d32a99c249f0b18c99a4ea99beb49606d2d0abca4a91f1d502f7",
+        "apps/web/src/design.ts": "f3d7e53de4cdffea8c1248a5c1c5aa86f16aacb4fac89440db90eea11c4794a6",
+        "apps/web/src/DesignContent.tsx": "f2eb1bdda254bf6e77c880bd0ec97e44afc97a84f4a534cfb5d3816edb80e22b",
+        "apps/web/src/DesignPanel.tsx": "2a3b3260e9370b1d9e2c4c772bd5d2d01a35073fbffc42150a249d4371be925c",
+        "apps/web/src/Inspector.tsx": "4e6cf89d5d0b0626b7d3c325d273580f37bedb6da269c419b50e1b3c15454836",
+        "apps/web/src/paint.ts": "fb8232d25f3e6200844a37534c2babe031356316e23ff598b842b256376592b3",
+        "apps/web/src/materials.ts": "9efedffa4f08f95f47172c30a58d5f83c76b18799d8d02aeda561d10e700f354",
+        "apps/web/src/effectSnapshot.ts": "797aababc7e85f7465816d5b64e8977915b6e45834f45d25e6d95a64aefbbb91",
+        "apps/web/src/importExport.ts": "4af7e31b0f7710f849c40efdcdb3b40fd9c7f474e3853305fcbeaaec549fe358",
+        "apps/web/src/figjamDrawing.ts": "3f795affe9684b7b9f9dfdd54ce4d6b4c57e9607b82d0f84cc41a5995ddd5982",
+        "apps/web/src/CanvasView.tsx": "497cf7e60f370b684de97b377f08a7b429f9a307a614261171fd5b7a0b341d78",
+        "apps/web/src/canvasVisibility.ts": "e6339ce5ddd7d4ec7a04e7749a3e7a90ebd4d1b6051d54108dac3c790557e0a1",
+        "apps/web/src/scriptEngine.ts": "1327973f5cb1ff81f91a566d4c489e152ebcfd45f4c8c4718bbfb4790011f73d",
+        "apps/web/src/useMaterials.ts": "fb7560bb460a19c214789578de1cefbe66645162b72c2f2d72ccb2f67568ccbe",
+        "apps/web/tests/nativeQuit.ts": "a0009100e92f577e561491fdf7cfd8de834696550a330fee5812773c1a465413",
+        "apps/web/src/style.css": "305f7b1ca0bc622a7a3b3803b92cc58ee6e1f2eae5e3cf70c6b86a1bf01f1c7b",
+        "apps/web/tests/render-performance.e2e.ts": "8781b34e531778910cf2b8b1dd484be861e2029b60b113532b05075fec227408",
+        "apps/web/tests/design-recovery.e2e.ts": "8e47bc41c6c4c08fe3900bd2d4c52c1fb145d95a16413096ef979d9de7c195b9",
+        "apps/web/src/App.tsx": "e0a0b0a3ad0bcf76fa782b226795c2c3871996728af2e431cd4c6cb9ab1d15cc"
+      },
+      "artifacts": {
+        "profile": "debug",
+        "serverSha256": "c120e24e2a49bbc59fd6375c2e4ca9bbc81ccaf3c64bf23f91d29716496b88d3",
+        "webBuildSha256": "a8805daed06c90f7f5a22c55199a6c1fe65d8cd3516256a71e8858cbc65c1034",
+        "webBuiltAt": "2026-10-21T10:08:38.985Z",
+        "cliSha256": "a6ca7e03973ce2c95d8ab4a7bc48cf6208dce80043f7b601518b485dbe2a82de"
+      },
+      "filter": "카메라 이동 중 실제",
+      "cases": {
+        "startTime": "2026-10-21T10:20:35.461Z",
+        "duration": 3913.2690000000002,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "privateFixtureRemoved": true,
+      "finishedAt": "2026-10-21T10:20:39.409Z",
+      "changedSources": []
+    },
+    "result": {
+      "before": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1210,
+        "focused": true
+      },
+      "lowZoom": {
+        "percent": 15,
+        "atLowZoom": {
+          "anchor": 0,
+          "focus": 2,
+          "selection": "li",
+          "scroll": 1210,
+          "focused": true
+        },
+        "afterZoomRestore": {
+          "anchor": 0,
+          "focus": 2,
+          "selection": "li",
+          "scroll": 1186,
+          "focused": true
+        },
+        "sourceUnchanged": true,
+        "requestDraftPreserved": true
+      },
+      "afterSelectionScroll": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1186,
+        "focused": true
+      },
+      "composition": {
+        "expected": "REMOTE-line 0 - shared content\nline 1 - shared content\nline 2 - shared content\nline 3 - shared content\nline 4 - shared content\nline 5 - shared content\nline 6 - shared content\nline 7 - shared content\nline 8 - shared content\nline 9 - shared content\nline 10 - shared content\nline 11 - shared content\nline 12 - shared content\nline 13 - shared content\nline 14 - shared content\nline 15 - shared content\nline 16 - shared content\nline 17 - shared content\nline 18 - shared content\nline 19 - shared content\nline 20 - shared content\nline 21 - shared content\nline 22 - shared content\nline 23 - shared content\nline 24 - shared content\nline 25 - shared content\nline 26 - shared content\nline 27 - shared content\nline 28 - shared content\nline 29 - shared content\nline 30 - shared content\nline 31 - shared content\nline 32 - shared content\nline 33 - shared content\nline 34 - shared content\nline 35 - shared content\nline 36 - shared content\nline 37 - shared content\nline 38 - shared content\nline 39 - shared content\nline 40 - shared content\nline 41 - shared content\nline 42 - shared content\nline 43 - shared content\nline 44 - shared content\nline 45 - shared content\nline 46 - shared content\nline 47 - shared content\nline 48 - shared content\nline 49 - shared content\nline 50 - shared content\nline 51 - shared content\nline 52 - shared content\nline 53 - shared content\nline 54 - shared content\nline 55 - shared content\nline 56 - shared content\nline 57 - shared content\nline 58 - shared content\nline 59 - shared content\nline 60 - shared content\nline 61 - shared content\nline 62 - shared content\nline 63 - shared content\nline 64 - shared content\nline 65 - shared content\nline 66 - shared content\nline 67 - shared content\nline 68 - shared content\nline 69 - shared content\nline 70 - shared content\nline 71 - shared content\nline 72 - shared content\nline 73 - shared content\nline 74 - shared content\nline 75 - shared content\nline 76 - shared content\nline 77 - shared content\nline 78 - shared content\nline 79 - shared content한글!",
+        "actual": "REMOTE-line 0 - shared content\nline 1 - shared content\nline 2 - shared content\nline 3 - shared content\nline 4 - shared content\nline 5 - shared content\nline 6 - shared content\nline 7 - shared content\nline 8 - shared content\nline 9 - shared content\nline 10 - shared content\nline 11 - shared content\nline 12 - shared content\nline 13 - shared content\nline 14 - shared content\nline 15 - shared content\nline 16 - shared content\nline 17 - shared content\nline 18 - shared content\nline 19 - shared content\nline 20 - shared content\nline 21 - shared content\nline 22 - shared content\nline 23 - shared content\nline 24 - shared content\nline 25 - shared content\nline 26 - shared content\nline 27 - shared content\nline 28 - shared content\nline 29 - shared content\nline 30 - shared content\nline 31 - shared content\nline 32 - shared content\nline 33 - shared content\nline 34 - shared content\nline 35 - shared content\nline 36 - shared content\nline 37 - shared content\nline 38 - shared content\nline 39 - shared content\nline 40 - shared content\nline 41 - shared content\nline 42 - shared content\nline 43 - shared content\nline 44 - shared content\nline 45 - shared content\nline 46 - shared content\nline 47 - shared content\nline 48 - shared content\nline 49 - shared content\nline 50 - shared content\nline 51 - shared content\nline 52 - shared content\nline 53 - shared content\nline 54 - shared content\nline 55 - shared content\nline 56 - shared content\nline 57 - shared content\nline 58 - shared content\nline 59 - shared content\nline 60 - shared content\nline 61 - shared content\nline 62 - shared content\nline 63 - shared content\nline 64 - shared content\nline 65 - shared content\nline 66 - shared content\nline 67 - shared content\nline 68 - shared content\nline 69 - shared content\nline 70 - shared content\nline 71 - shared content\nline 72 - shared content\nline 73 - shared content\nline 74 - shared content\nline 75 - shared content\nline 76 - shared content\nline 77 - shared content\nline 78 - shared content\nline 79 - shared content한글!"
+      },
+      "sameEditorNode": true,
+      "sameLocalFormNode": true,
+      "requestDraftWasNotShared": true,
+      "errors": [],
+      "scope": "Real CodeMirror and CDP browser composition while camera changes and second user inserts Y.Text. This is not OS-native/physical keyboard IME evidence. Selected request device-only form retained without executing HTTP or sharing credentials."
+    },
+    "viewportMeasurements": {
+      "before": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1210,
+        "focused": true
+      },
+      "beforeViewport": {
+        "scrollTop": 1210,
+        "scrollHeight": 1385,
+        "clientHeight": 166,
+        "contentHeight": 1385,
+        "paddingTop": "12px",
+        "paddingBottom": "12px",
+        "font": "12px / 16.8px ui-monospace, monospace",
+        "lineHeight": "16.8px",
+        "fontStatus": "loaded",
+        "scale": 1,
+        "selectionY": 146.75,
+        "gaps": [
+          "688.672px"
+        ],
+        "visible": [
+          {
+            "text": "line 70 - shared content",
+            "top": -5.421875,
+            "height": 16.796875
+          },
+          {
+            "text": "line 71 - shared content",
+            "top": 11.375,
+            "height": 16.796875
+          },
+          {
+            "text": "line 72 - shared content",
+            "top": 28.171875,
+            "height": 16.796875
+          },
+          {
+            "text": "line 73 - shared content",
+            "top": 44.96875,
+            "height": 16.796875
+          },
+          {
+            "text": "line 74 - shared content",
+            "top": 61.765625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 75 - shared content",
+            "top": 78.5625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 76 - shared content",
+            "top": 95.359375,
+            "height": 16.796875
+          },
+          {
+            "text": "line 77 - shared content",
+            "top": 112.15625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 78 - shared content",
+            "top": 128.953125,
+            "height": 16.796875
+          },
+          {
+            "text": "line 79 - shared content",
+            "top": 145.75,
+            "height": 16.796875
+          }
+        ]
+      },
+      "atLowZoom": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1210,
+        "focused": true
+      },
+      "lowZoomViewport": {
+        "scrollTop": 1210,
+        "scrollHeight": 1385,
+        "clientHeight": 166,
+        "contentHeight": 1385,
+        "paddingTop": "12px",
+        "paddingBottom": "12px",
+        "font": "12px / 16.8px ui-monospace, monospace",
+        "lineHeight": "16.8px",
+        "fontStatus": "loaded",
+        "scale": 0.1499997793910015,
+        "selectionY": 146.7502972097823,
+        "gaps": [
+          "688.672px"
+        ],
+        "visible": [
+          {
+            "text": "line 70 - shared content",
+            "top": -5.421964354435841,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 71 - shared content",
+            "top": 11.374935349212302,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 72 - shared content",
+            "top": 28.171835052860445,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 73 - shared content",
+            "top": 44.96873475650859,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 74 - shared content",
+            "top": 61.76563446015673,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 75 - shared content",
+            "top": 78.56253416380487,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 76 - shared content",
+            "top": 95.35943386745302,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 77 - shared content",
+            "top": 112.15633357110116,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 78 - shared content",
+            "top": 128.9532332747493,
+            "height": 16.796899703648144
+          },
+          {
+            "text": "line 79 - shared content",
+            "top": 145.75013297839743,
+            "height": 16.796899703648144
+          }
+        ]
+      },
+      "immediateRestore": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1186,
+        "focused": true
+      },
+      "immediateViewport": {
+        "scrollTop": 1186,
+        "scrollHeight": 1368,
+        "clientHeight": 166,
+        "contentHeight": 1368,
+        "paddingTop": "12px",
+        "paddingBottom": "12px",
+        "font": "12px / 16.8px ui-monospace, monospace",
+        "lineHeight": "16.8px",
+        "fontStatus": "loaded",
+        "scale": 1,
+        "selectionY": 153.953125,
+        "gaps": [],
+        "visible": [
+          {
+            "text": "line 69 - shared content",
+            "top": -15.015625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 70 - shared content",
+            "top": 1.78125,
+            "height": 16.796875
+          },
+          {
+            "text": "line 71 - shared content",
+            "top": 18.578125,
+            "height": 16.796875
+          },
+          {
+            "text": "line 72 - shared content",
+            "top": 35.375,
+            "height": 16.796875
+          },
+          {
+            "text": "line 73 - shared content",
+            "top": 52.171875,
+            "height": 16.796875
+          },
+          {
+            "text": "line 74 - shared content",
+            "top": 68.96875,
+            "height": 16.796875
+          },
+          {
+            "text": "line 75 - shared content",
+            "top": 85.765625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 76 - shared content",
+            "top": 102.5625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 77 - shared content",
+            "top": 119.359375,
+            "height": 16.796875
+          },
+          {
+            "text": "line 78 - shared content",
+            "top": 136.15625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 79 - shared content",
+            "top": 152.953125,
+            "height": 16.796875
+          }
+        ]
+      },
+      "afterZoomRestore": {
+        "anchor": 0,
+        "focus": 2,
+        "selection": "li",
+        "scroll": 1186,
+        "focused": true
+      },
+      "restoredViewport": {
+        "scrollTop": 1186,
+        "scrollHeight": 1368,
+        "clientHeight": 166,
+        "contentHeight": 1368,
+        "paddingTop": "12px",
+        "paddingBottom": "12px",
+        "font": "12px / 16.8px ui-monospace, monospace",
+        "lineHeight": "16.8px",
+        "fontStatus": "loaded",
+        "scale": 1,
+        "selectionY": 153.953125,
+        "gaps": [],
+        "visible": [
+          {
+            "text": "line 69 - shared content",
+            "top": -15.015625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 70 - shared content",
+            "top": 1.78125,
+            "height": 16.796875
+          },
+          {
+            "text": "line 71 - shared content",
+            "top": 18.578125,
+            "height": 16.796875
+          },
+          {
+            "text": "line 72 - shared content",
+            "top": 35.375,
+            "height": 16.796875
+          },
+          {
+            "text": "line 73 - shared content",
+            "top": 52.171875,
+            "height": 16.796875
+          },
+          {
+            "text": "line 74 - shared content",
+            "top": 68.96875,
+            "height": 16.796875
+          },
+          {
+            "text": "line 75 - shared content",
+            "top": 85.765625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 76 - shared content",
+            "top": 102.5625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 77 - shared content",
+            "top": 119.359375,
+            "height": 16.796875
+          },
+          {
+            "text": "line 78 - shared content",
+            "top": 136.15625,
+            "height": 16.796875
+          },
+          {
+            "text": "line 79 - shared content",
+            "top": 152.953125,
+            "height": 16.796875
+          }
+        ]
+      }
+    },
+    "method": "실제 Ctrl+mouse.wheel로15% 표시와360px 객체의54px bbox 확인 후 같은anchor로100%복귀. 기존 화면밖 pan·두 사용자 한글CDP/Y.Text·개인 요청 초안 검사도 유지.",
+    "interpretation": "CM 가상gap688.672px이 실제줄로 재측정되며 contentHeight1385→1368, scrollTop1210→1186, 선택 viewportY146.75→153.95(7.20px) 보정. 같은DOM·원문·선택/포커스 exact, 이전보인line70~79가모두남고line69만추가. 실제1줄높이16.797px 안의 의미적문맥을 검증하며 rawscroll 숫자가같다고주장하지 않음.",
+    "priorFailedRuns": [
+      ".analysis/product-runs/2026-10-21T10-11-43-381Z-render-fe75cfa3",
+      ".analysis/product-runs/2026-10-21T10-16-44-608Z-render-de47e7b7"
+    ],
+    "productChange": false
+  },
+  "gpuActiveNormalQuitFollowup": {
+    "evidence": "docs/design/evidence/2026-10-21-desktop-gpu-quit.json",
+    "sourceRun": ".analysis/product-runs/2026-10-21T11-07-19-534Z-desktop-gpu-quit-fa9d986f",
+    "sourceReportSha256": "759f1f6f45d60b65cbf8b162165807487cf02fef257775676668093747a41e3d",
+    "normalExitMs": [
+      861.4125829999994,
+      269.9057079999984,
+      371.36675000000105
+    ],
+    "changedSources": [],
+    "scope": "Fixed9d316b88 macOS package; real timeShader/effect+Mesh+default/0/±360 Angular, renderer CDP detached, same native client applies new peer revision, normal AppKit quit3/3 with child/owner cleanup. Earlier SDK shutdown failures remain unexplained; no full performance matrix rerun."
+  },
+  "sdkPublicCloseHarnessFollowup": {
+    "probeEvidence": "docs/design/evidence/2026-10-21-desktop-sdk-quit.json",
+    "ownerEvidence": "docs/design/evidence/2026-10-21-owner-sdk-close.json",
+    "status": "passed",
+    "ownerCases": 11,
+    "normalCloseMs": [
+      304.0836250000002,
+      940.1612920000007
+    ],
+    "scope": "Public SDK close harness correction only, actual same-package owner11-case regression. No performance matrix rerun or product change; earlier intermittent SDK shutdown cause not established."
+  }
+}

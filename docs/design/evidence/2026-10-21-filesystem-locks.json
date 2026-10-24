@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "status": "reproduced",
+  "observedAt": "2026-10-21T09:44:39Z",
+  "environment": {
+    "host": "macOS arm64, Docker Desktop Linux VM",
+    "dockerServerVersion": "29.3.1",
+    "dockerOs": "linux",
+    "dockerArchitecture": "aarch64",
+    "kernel": "6.12.76-linuxkit",
+    "image": "workanything-ci-verification:0.1.0",
+    "imageId": "sha256:b2ad37c7b4a10e6845f08e19e334d89760e05225e0abf9b0949962b83787f7cd",
+    "imagePlatform": "linux/arm64 Ubuntu24.04"
+  },
+  "probe": {
+    "original": ".analysis/ci-lock-probe/probe.py",
+    "publicSourceText": "2026-10-21-filesystem-lock-probe.txt",
+    "sha256": "f91ca203db6d1e02a7b0670bf5308e2549bd0d8c172188890764d4e1bc933647",
+    "command": ["docker", "run", "--rm", "--mount", "type=bind,src=/Users/danghamo/Documents/gituhb/workanything/.analysis/ci-lock-probe,dst=/probe", "--entrypoint", "python3", "workanything-ci-verification:0.1.0", "/probe/probe.py"],
+    "method": "First Linux Python process holds fcntl.flock(LOCK_EX|LOCK_NB); an independent child opens the same inode and attempts the same lock while the first lock remains held. Each uniquely named probe file is removed by its creator.",
+    "exitCode": 0,
+    "observations": [
+      { "filesystem": "/tmp", "mount": "native Linux container writable filesystem", "secondLockAcquired": false },
+      { "filesystem": "/probe", "mount": "macOS repository path shared through Docker Desktop bind mount", "secondLockAcquired": true }
+    ]
+  },
+  "precedingProductCiFailure": {
+    "run": ".analysis/product-runs/2026-10-21T09-21-41-831Z-ci-8b8de380",
+    "failedTest": "local_owner_requires_matching_instance_before_sending_credentials",
+    "expectedExitCode": 4,
+    "actualExitCode": 5,
+    "actualErrorCode": "OWNER_NOT_RUNNING",
+    "diagnosis": "The fixture's first exclusive lock did not prevent the separate Linux CLI process from acquiring the same host-shared file lock. The independent flock probe reproduced that filesystem behavior."
+  },
+  "decision": {
+    "productCiTemporaryDirectory": "native Linux container /tmp",
+    "selfhostOrchestrationTemporaryDirectory": "host-shared private source path needed for nested Docker mount visibility",
+    "selfhostProductDatabase": "named Linux Docker volume",
+    "existingExclusiveLockAssertionPreserved": true,
+    "productionDataDirectoryAndOtherProcessesTouched": false
+  },
+  "limits": [
+    "A two-process diagnostic on this image, Docker Desktop version and shared path. It does not establish behavior of all bind mounts, filesystems, operating systems or advisory-lock APIs.",
+    "The probe does not test SQLite WAL durability, power loss or every storage failure. Product lock and SQLite tests retain their separate acceptance criteria.",
+    "Changing the local CI TMPDIR preserves the original exclusive-owner assertion; it is not a bypass of product storage locking.",
+    "Product CI was still running after this observation; this diagnostic and the passing selfhost job do not mark the full CI requirement complete."
+  ]
+}

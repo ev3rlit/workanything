@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "target-missed",
+  "rawPath": ".analysis/task-runs/rust-native-performance-20261022T005228Z-9e13fd30/performance.json",
+  "rawSha256": "e1df27bdfc7f6c5dd4c6ee6eda4fdceb7374074acccd0165fc6819dfe74158e8",
+  "inputProof": {
+    "path": ".analysis/task-runs/rust-desktop-linux-20261022T004659Z-fe34e72311/report.json",
+    "sha256": "ecffca6d821029c88c80b9b08ff5dc0a9dabad615249a1f47dd0b239063142e2",
+    "sourceSnapshotSha256": "c61cec613af374966534774eca185b2c3e958c19a59317f0b933fa04d082a7f2",
+    "binaries": {
+      "wa-desktop": "2eda40243bf75c0afa9bc1247bae4b00aa84dac9b61df2bb6015b39693b48451",
+      "wa-server": "f913962a97724424822cf0d0d4b4e6931e0f745c8f44b2dfafd4737232801006",
+      "wa": "4d21cd609cdf3e602a43e8ef01bb221046ecf89c658419de713b5c4435213f49",
+      "wa-script-worker": "ca5c0f1258088ff92728b6e0a1601ba6a1a9c5c1076da731299bf5ccb8138930",
+      "wa-material-worker": "6544a39f1ea181f39044d17cf4d8cddbb409490b4c93cdac43979f9dc1f705db"
+    },
+    "readOnlyRuntimeHelperSha256": "7b6169b025b0c87b59fd120e3bf06af72d534b6a99db8bafdc5200fb451805e0",
+    "scope": "Only immutable binary/source inputs reused; this is a new performance execution."
+  },
+  "fullMatrix": false,
+  "cases": [
+    {
+      "name": "objects-100-delay-0",
+      "sampleCount": 4,
+      "pixelTimeouts": 0,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 605.989208,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "traffic": [
+        {
+          "actor": "alice",
+          "toAuthorityBytes": 7612,
+          "toClientBytes": 15397,
+          "connections": 0
+        },
+        {
+          "actor": "bob",
+          "toAuthorityBytes": 1508,
+          "toClientBytes": 13665,
+          "connections": 0
+        }
+      ],
+      "targetPassed": false,
+      "frameTrace": {
+        "alice": {
+          "exists": true,
+          "sha256": "90bfc1b9efd5a4f8f813a5b85bb5103d45ca9f580dd25d4d0bdd3398442cf8fa",
+          "frames": 310,
+          "invalidLines": 0,
+          "p95": {
+            "updateWorkMs": 45.923832999999995,
+            "updateIntervalMs": 353.25775,
+            "eframePreviousCpuMs": 242.1741180419922
+          },
+          "phasesP95": {
+            "auth-close": 0.014667,
+            "canvas-plan-paint": 12.980417,
+            "device-font-state": 0.062959,
+            "dialogs-web-device": 1.101166,
+            "navigation-inspector": 7.251625000000001,
+            "transport-and-jobs": 0.287875
+          },
+          "scope": "App update phases / previous eframe CPU, not input or presented-frame timestamps; complete document-mode frames only."
+        },
+        "bob": {
+          "exists": true,
+          "sha256": "7fe6d34fe0a58a7fbc5586820eaf47d8e93a4dd6907f73e4c78497436fd71068",
+          "frames": 161,
+          "invalidLines": 0,
+          "p95": {
+            "updateWorkMs": 58.773125,
+            "updateIntervalMs": 365.75287499999996,
+            "eframePreviousCpuMs": 241.50479125976562
+          },
+          "phasesP95": {
+            "auth-close": 0.016792,
+            "canvas-plan-paint": 15.376166,
+            "device-font-state": 0.091166,
+            "dialogs-web-device": 2.1160419999999998,
+            "navigation-inspector": 11.973374999999999,
+            "transport-and-jobs": 15.439292
+          },
+          "scope": "App update phases / previous eframe CPU, not input or presented-frame timestamps; complete document-mode frames only."
+        }
+      },
+      "p50PixelMs": 1416.756834,
+      "p50PixelLowerBoundMs": null,
+      "p95PixelMs": 2222.525084,
+      "p95PixelLowerBoundMs": null
+    }
+  ],
+  "scope": "Derived metrics only. Raw observations are preserved. A timed-out pixel sample is right-censored, never an exact last-capture latency.",
+  "summarizerSourceSha256": "41f0578f80f16dc8f7b1b659ec3d457b2b5e974347889d3f032dfa6119735ab9",
+  "measuredSamples": 4,
+  "pixelTimeouts": 0
+}

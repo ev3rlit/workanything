@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "classification": "diagnostic-control-only",
+  "productValidation": false,
+  "recordedAt": "2026-10-21T16:39:57.922Z",
+  "scope": "동일 Electron native runtime의 최소 data:창 정상 종료 비교 네 건을 보존한다. 앞선 두 준비 실패와 후속 두3회통과를 구분하며 제품 종료 검증으로 계산하지 않는다.",
+  "command": "task verify:desktop-quit:control",
+  "comparisonManifest": "apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/desktop-build.json",
+  "comparisonManifestSha256": "b08b6ed41045012d28659e3850bcfd91ef4fc20bafd79830b280b37efc5eab85",
+  "platform": {
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.2\nBuildVersion:\t\t25C56",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "chromium": "152.0.7977.167",
+    "dpo": "disabled, same selected product policy"
+  },
+  "runs": [
+    {
+      "id": "ab731307",
+      "source": ".analysis/product-runs/2026-10-21T16-25-53-431Z-desktop-quit-control-ab731307",
+      "status": "failed",
+      "appRuns": 0,
+      "setupFailure": true,
+      "rounds": [],
+      "error": "Exact native framework must match the selected product\n+ actual - expected\n\n+ 'b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af'\n- '11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25'\n",
+      "forcedMainCleanup": null,
+      "forcedHelperCleanup": null,
+      "sourceUnchanged": true,
+      "privateFixtureRemoved": true,
+      "raw": {
+        "path": "ab731307/desktop-quit-control.json",
+        "bytes": 1760,
+        "sha256": "066a3186bb676809a1d0bb6c3bd4804a6eb9dd3968aeec79824ed63bd5822fa3",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-25-53-431Z-desktop-quit-control-ab731307/desktop-quit-control.json"
+      },
+      "runner": {
+        "path": "ab731307/runner-source.mjs",
+        "bytes": 10458,
+        "sha256": "34343eeb3b7df585b4434684b9a5a3b3e9e83353490991aaf50176b0eca99d15",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-25-53-431Z-desktop-quit-control-ab731307/runner-source.mjs"
+      }
+    },
+    {
+      "id": "2ad7b529",
+      "source": ".analysis/product-runs/2026-10-21T16-28-15-932Z-desktop-quit-control-2ad7b529",
+      "status": "failed",
+      "appRuns": 0,
+      "setupFailure": true,
+      "rounds": [],
+      "error": "Exact native framework must match the selected product\n+ actual - expected\n\n+ 'b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af'\n- '11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25'\n",
+      "forcedMainCleanup": null,
+      "forcedHelperCleanup": null,
+      "sourceUnchanged": true,
+      "privateFixtureRemoved": true,
+      "raw": {
+        "path": "2ad7b529/desktop-quit-control.json",
+        "bytes": 1760,
+        "sha256": "3a603c2aff884ebf0a92b7633a039be19144bab8a4ce52328763b9b890ff656d",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-28-15-932Z-desktop-quit-control-2ad7b529/desktop-quit-control.json"
+      },
+      "runner": {
+        "path": "2ad7b529/runner-source.mjs",
+        "bytes": 10474,
+        "sha256": "86c538edd4fccf79564ddfc7c578a856de93a479d573acfba0fe0936ab453dbf",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-28-15-932Z-desktop-quit-control-2ad7b529/runner-source.mjs"
+      }
+    },
+    {
+      "id": "bcb9fd51",
+      "source": ".analysis/product-runs/2026-10-21T16-30-50-634Z-desktop-quit-control-bcb9fd51",
+      "status": "passed",
+      "appRuns": 3,
+      "setupFailure": false,
+      "rounds": [
+        {
+          "index": 1,
+          "status": "passed",
+          "exitMs": 2249.620083,
+          "observedHelpers": null
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitMs": 731.608916000001,
+          "observedHelpers": null
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitMs": 1871.8320420000018,
+          "observedHelpers": null
+        }
+      ],
+      "error": null,
+      "forcedMainCleanup": null,
+      "forcedHelperCleanup": null,
+      "sourceUnchanged": true,
+      "privateFixtureRemoved": true,
+      "raw": {
+        "path": "bcb9fd51/desktop-quit-control.json",
+        "bytes": 13314,
+        "sha256": "fa6c0324b52a719d445094c977fadb24af8784b0aabd29e0134d9fab6fd455a7",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-50-634Z-desktop-quit-control-bcb9fd51/desktop-quit-control.json"
+      },
+      "runner": {
+        "path": "bcb9fd51/runner-source.mjs",
+        "bytes": 12896,
+        "sha256": "7ebe9f311a8ec587cb4e85b44205b67a15fe53cba707bf87e6f8af321becfe7f",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-30-50-634Z-desktop-quit-control-bcb9fd51/runner-source.mjs"
+      }
+    },
+    {
+      "id": "e878ca3f",
+      "source": ".analysis/product-runs/2026-10-21T16-35-57-713Z-desktop-quit-control-e878ca3f",
+      "status": "passed",
+      "appRuns": 3,
+      "setupFailure": false,
+      "rounds": [
+        {
+          "index": 1,
+          "status": "passed",
+          "exitMs": 1602.75475,
+          "observedHelpers": {
+            "pids": [
+              44900,
+              44907,
+              44908
+            ],
+            "remaining": [],
+            "scope": "Exact PIDs observed before quit; a reused PID outside this private bundle is not counted or signalled."
+          }
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "exitMs": 2196.42325,
+          "observedHelpers": {
+            "pids": [
+              44980,
+              44981,
+              44983
+            ],
+            "remaining": [],
+            "scope": "Exact PIDs observed before quit; a reused PID outside this private bundle is not counted or signalled."
+          }
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "exitMs": 1567.2776669999985,
+          "observedHelpers": {
+            "pids": [
+              45042,
+              45043,
+              45044
+            ],
+            "remaining": [],
+            "scope": "Exact PIDs observed before quit; a reused PID outside this private bundle is not counted or signalled."
+          }
+        }
+      ],
+      "error": null,
+      "forcedMainCleanup": null,
+      "forcedHelperCleanup": null,
+      "sourceUnchanged": true,
+      "privateFixtureRemoved": true,
+      "raw": {
+        "path": "e878ca3f/desktop-quit-control.json",
+        "bytes": 14085,
+        "sha256": "f947778222311d831624d43465a3060d8601e6151c7fbb5a0b75f560acf25059",
+        "exactCopyOf": ".analysis/product-runs/2026-10-21T16-35-57-713Z-desktop-quit-control-e878ca3f/desktop-quit-control.json"
+      },
+      "runner": {
+        "path": "e878ca3f/runner-source.mjs",
+        "bytes": 14682,
+        "sha256": "8e444690fa11f141f72bd0dd603fab2e24fc4007f705b10dc5cf0417652688ba",
+        "exactCopyOf": "scripts/tests/desktop-quit-control.mjs"
+      }
+    }
+  ],
+  "frameworkComparison": {
+    "originalWholeShaDifferent": true,
+    "controlOriginalSha256": "b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af",
+    "productOriginalSha256": "11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25",
+    "verifiedBy": {
+      "method": "Official codesign removes signatures from detached nonexecuted data copies; only the documented34-byte ASAR digest slot is normalized in memory. Actual signed app binaries remain unchanged.",
+      "packagerMacSourceSha256": "9e98677902faca282d44697c2e6a0fe2157165d4cc14f733f2ced213e36d7184",
+      "control": {
+        "originalSha256": "b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af",
+        "uuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+        "normalizedBytes": 201584792,
+        "normalizedSha256": "32f0d4b88411cc5c4ac3e69b48907ba5eaf1cc90cdac2465c4f82f61cb983381",
+        "integritySlotOffset": 198132056
+      },
+      "product": {
+        "originalSha256": "11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25",
+        "uuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+        "normalizedBytes": 201584792,
+        "normalizedSha256": "32f0d4b88411cc5c4ac3e69b48907ba5eaf1cc90cdac2465c4f82f61cb983381",
+        "integritySlotOffset": 198132056
+      }
+    },
+    "integritySlot": {
+      "bytes": 34,
+      "offset": 198132056,
+      "meaning": "used1 + version1 + SHA25632",
+      "source": "upstream/packager-mac.js",
+      "sourceSha256": "9e98677902faca282d44697c2e6a0fe2157165d4cc14f733f2ced213e36d7184",
+      "packageVersion": "20.3.0",
+      "license": "BSD-2-Clause; upstream/Packager-LICENSE"
+    },
+    "preservation": "코드서명 제거는 분리된비실행.data 사본에만 적용하고34byte정규화는메모리버퍼에만적용. actual signed package와Framework는수정하지않으며원본SHA를사후재검사했다.",
+    "nativeUuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+    "normalizedSha256": "32f0d4b88411cc5c4ac3e69b48907ba5eaf1cc90cdac2465c4f82f61cb983381",
+    "normalizedBytes": 201584792
+  },
+  "setupFailureMeaning": "ab731307/2ad7b529는서명·ASARdigest차이를허용하지않은wholeSHAassertion에서중단하여spawn된control app0회. 앱/제품정상종료실패로집계하지않는다.",
+  "deadlineDifference": {
+    "bcb9fd51": "12초wait는AppKit helper반환후시작. 보고exitMs는helper호출전부터포함. 실제3회모두12초미만이지만개선후deadline검증과구분한다.",
+    "e878ca3f": "helper호출직전시각부터child close까지총12초. helper반환후남은시간만대기하고elapsed<=12000·exit0/signalnull·mainPID소멸·관측한privatehelper PID소멸을검사했다.",
+    "helperCleanup": "관측된자기helper PID의bundle경로정체성만확인. 재사용된PID나다른앱은정리대상이아니다. 검사는별도3초상한."
+  },
+  "actualControlAppRuns": 6,
+  "successfulControlRounds": 6,
+  "productAppRuns": 0,
+  "forcedCleanupInSuccessfulRuns": 0,
+  "privateFixturesRemoved": true,
+  "sourceUnchangedAcrossRuns": true,
+  "limits": [
+    "제품HTTP/persist:workanything partition/Yjs·IndexedDB문서/shader작업량/Rust서버를제외한최소창이다. 일반Chromium서비스/기본storage도없다고주장하지않는다.",
+    "동일native UUID·정규화SHA의최소창성공은WorkAnything의원인규명이나미해결native post-quit tail해결을증명하지않는다.",
+    "후속성공6회에서실패후sample분기는실행되지않았으며새실패스택을얻지못했다.",
+    "Nodeinspector/CDP/app.exit/GPU·sandbox비활성화/OS권한변경/다른사용자프로필조작없음.",
+    "이문서작업은기존원본복사·해시·문서검사만수행했다. 앱·control·제품테스트를재실행하지않았다."
+  ],
+  "related": {
+    "unresolvedProduct": "docs/design/evidence/2026-10-21-desktop-scope-followup.json",
+    "symbolication": "docs/design/evidence/desktop-quit-native-trace-2026-10-21/symbolication/interpretation.json"
+  },
+  "artifacts": {
+    "directory": "docs/design/evidence/desktop-quit-control-2026-10-21",
+    "manifest": "docs/design/evidence/desktop-quit-control-2026-10-21/manifest.json"
+  },
+  "docsCheck": {
+    "status": "passed",
+    "markdown": 121,
+    "json": 335,
+    "jsonExamples": 5,
+    "source": "docs-check.log"
+  }
+}

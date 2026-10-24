@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "mode": "one-hour",
+  "status": "failed",
+  "phase": "failed",
+  "at": "2026-10-21T13:05:56.041Z",
+  "targetSeconds": 3600,
+  "elapsedSeconds": 181.44745979200002,
+  "traffic": {
+    "owner": {
+      "responses": 0,
+      "bytes": 0,
+      "jpegChanges": 0,
+      "lastSha": "",
+      "errors": 0,
+      "statuses": {
+        "200": 366
+      },
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 334,
+      "bytes": 5037576,
+      "jpegChanges": 185,
+      "lastSha": "616f1fea3caded0291f1f6d2b22d92ef8e63e9f4c5865499f164baed998b8da3",
+      "errors": 0,
+      "statuses": {
+        "200": 334
+      },
+      "fetchErrors": 0
+    }
+  },
+  "rounds": 3,
+  "events": 0
+}

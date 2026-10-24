@@ -1,0 +1,138 @@
+{
+  "date": "2026-10-23",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "새 Electron 프로필 무로그인 개인 진입",
+      "status": "passed",
+      "result": {
+        "canvasCount": 1,
+        "stableWorker": "personal-2114c048-b8ee-4625-976a-b9507fa7520b",
+        "accountCreated": false
+      }
+    },
+    {
+      "name": "실제 UI 한글 본문·첨부 저장과 Rust CLI 조회",
+      "status": "passed",
+      "result": {
+        "objects": 2,
+        "attachmentBytesPersisted": true
+      }
+    },
+    {
+      "name": "CLI 공통 명령이 열린 Electron에 반영·개인 undo 유지",
+      "status": "passed",
+      "result": {
+        "directDatabaseWrite": false,
+        "commonCoreCommand": true,
+        "cliUndoRedo": true
+      }
+    },
+    {
+      "name": "기존 CLI·Agent Skills의 개인 owner prefix와 CRUD·context 계약",
+      "status": "passed",
+      "result": {
+        "sameCoreProtocol": true,
+        "projectCanvasCrud": true,
+        "scopedContext": true,
+        "noTeamLogin": true
+      }
+    },
+    {
+      "name": "설정 로그인 취소·주소 변경 시 개인 renderer 유지",
+      "status": "passed",
+      "result": {
+        "sameCanvas": true
+      }
+    },
+    {
+      "name": "Electron 개인 프로젝트·캔버스 생성·이름 변경·삭제 후 원본 복귀",
+      "status": "passed",
+      "result": {
+        "nativeOwnerCrud": true,
+        "originalDocumentPreserved": true
+      }
+    },
+    {
+      "name": "개인 owner capability와 iframe 권한 분리",
+      "status": "passed",
+      "result": {
+        "anonymousOwnerDenied": true,
+        "iframeBridgeAbsent": true
+      }
+    },
+    {
+      "name": "협업 로그인 없이 명시 승인한 개인 PTY 실행·해제",
+      "status": "passed",
+      "result": {
+        "explicitApproval": true,
+        "realPty": true,
+        "localPathAndSessionNotInDocument": true
+      }
+    },
+    {
+      "name": "정상 종료·같은 프로필 재실행 복원",
+      "status": "passed",
+      "result": {
+        "lastCanvas": true,
+        "body": true,
+        "attachment": true,
+        "worker": true
+      }
+    },
+    {
+      "name": "강제 종료 후 owner 저장·첨부 복원",
+      "status": "passed",
+      "result": {
+        "savedDocument": true,
+        "attachments": true
+      }
+    },
+    {
+      "name": "실제 owner transaction 실패·메모리 내보내기·owner 재시작 후 같은 편집 재시도",
+      "status": "passed",
+      "result": {
+        "fault": "own stopped fixture SQLite trigger",
+        "transactionFailure": true,
+        "falseSuccess": false,
+        "memoryExport": true,
+        "ownerRestartWithoutRendererReload": true,
+        "retrySameDocument": true
+      }
+    },
+    {
+      "name": "정지한 개인 owner 백업·빈 디렉터리 복원·새 Electron 프로필 재열기",
+      "status": "passed",
+      "result": {
+        "serverBackup": true,
+        "emptyDirectoryRestore": true,
+        "newProfile": true,
+        "documentAndAttachments": true,
+        "newCapabilitySameWorker": true,
+        "privatePluginPackageAndAssetSha": true,
+        "restoredRenderer": true
+      }
+    }
+  ],
+  "scope": "Actual packaged Electron executable and bundled React/Rust/CLI in a new profile on this host. No notarization, publication or other-platform claim.",
+  "sources": {
+    "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+    "apps/desktop/main.cjs": "b696b78a4200ddbef16a4e17a1b2007fb934c5c32f01f25b65a6ff3200377bb7",
+    "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+    "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+    "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+    "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+    "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+    "apps/desktop/settings.html": "d7be822892e1ae722265f900dc3082dac8af5839c7b0cd3310497b40ee24187c",
+    "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+    "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+    "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+    "target/debug/wa-server": "4facdb7025fb5d0022da45c092b27a03435c8390fa19fb01755d24b893f6efe6",
+    "target/debug/wa": "5e816bb31ad4e53a4d550aed16800b0a3ee68be97ac7ae92ba2d20d54bb45b10"
+  },
+  "packageManifest": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-22T19-29-55-270Z-e628bfb3/desktop-build.json",
+  "webBuild": "e0478fcd398ecbff9f1609195c21c9dcc50afe28614da0648f59c650e752cd4a",
+  "actualAsarVerified": true,
+  "finishedAt": "2026-10-22T19:31:40.809Z",
+  "normalExit": true
+}

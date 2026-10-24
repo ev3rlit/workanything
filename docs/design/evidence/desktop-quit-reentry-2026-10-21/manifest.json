@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-21T14:58:25.821990+00:00",
+  "algorithm": "sha256",
+  "summary": {
+    "path": "docs/design/evidence/2026-10-21-desktop-quit-reentry.json",
+    "bytes": 12279,
+    "sha256": "ca108ba91fc260897ad35634b8a82eb53de01af9f47e10bca4c3469d04f772af"
+  },
+  "scope": "Each raw report/log/harness is byte-identical to its declared source. Source snapshots and derived metadata are separately labeled. The original failure status and files are preserved.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2213,
+      "sha256": "7506ee7fac5a14a93bee1badd526fdf48d16d014a58837ce2b288600b293edf8"
+    },
+    {
+      "path": "baseline-diagnostic/harness-source.mjs",
+      "bytes": 8161,
+      "sha256": "e667d61b791006fb1d47d77593d3bc011139ef32a08dff19f85cc96e9024d9de",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-27-10-293Z-desktop-quit-reentry-8ac8001e/harness-source.mjs"
+    },
+    {
+      "path": "baseline-diagnostic/native-output.log",
+      "bytes": 12886,
+      "sha256": "39bb5eed69ac6b70f8e102cc1de4fd66715f89bb311db1b26813b87604c1a3c3",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-27-10-293Z-desktop-quit-reentry-8ac8001e/native-output.log"
+    },
+    {
+      "path": "baseline-diagnostic/package-identity.json",
+      "bytes": 987,
+      "sha256": "81cbb7fdc4b23b7a5b7182031c8e30ea8744631782f0bbc532dc46c86bbf36b9"
+    },
+    {
+      "path": "baseline-diagnostic/report.json",
+      "bytes": 21126,
+      "sha256": "71b479c003ea0f3f8979bdb532259eb353749684fbd161d6006a5f22e9a95bc0",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-27-10-293Z-desktop-quit-reentry-8ac8001e/desktop-quit-reentry.json"
+    },
+    {
+      "path": "baseline-product/harness-source.mjs",
+      "bytes": 8754,
+      "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4",
+      "exactCopyOf": "scripts/tests/desktop-quit-reentry.mjs"
+    },
+    {
+      "path": "baseline-product/native-output.log",
+      "bytes": 42,
+      "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-49-00-768Z-desktop-quit-reentry-2e8b7b3a/native-output.log"
+    },
+    {
+      "path": "baseline-product/package-identity.json",
+      "bytes": 1047,
+      "sha256": "136501206309e38b77a80cef1a122b445e42a8167d520b82aafadbcb51faa10a"
+    },
+    {
+      "path": "baseline-product/report.json",
+      "bytes": 2326,
+      "sha256": "a5426ee0830f4dd9391de27af0a99d2f055159b4e82e9a6fe5235c9874ec15ac",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-49-00-768Z-desktop-quit-reentry-2e8b7b3a/desktop-quit-reentry.json"
+    },
+    {
+      "path": "copy-provenance.json",
+      "bytes": 6281,
+      "sha256": "ede0ad8b509aebf70391fbdc6f339bae7740c3a1af007058206be93b3df0f13f"
+    },
+    {
+      "path": "fixed-coalescing/harness-source.mjs",
+      "bytes": 8754,
+      "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4",
+      "exactCopyOf": "scripts/tests/desktop-quit-reentry.mjs"
+    },
+    {
+      "path": "fixed-coalescing/native-output.log",
+      "bytes": 42,
+      "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-33-17-515Z-desktop-quit-reentry-3882c8f5/native-output.log"
+    },
+    {
+      "path": "fixed-coalescing/package-identity.json",
+      "bytes": 1047,
+      "sha256": "b0631aa98bd5821e921274d7ab7bb80eecc37a1b630ed44bb67b91a476a01509"
+    },
+    {
+      "path": "fixed-coalescing/report.json",
+      "bytes": 1906,
+      "sha256": "5dd1548da407ea5f5d2634def5f9e1c5c4fd7ea0ced4d409e4a279e4adf3af4c",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-33-17-515Z-desktop-quit-reentry-3882c8f5/desktop-quit-reentry.json"
+    },
+    {
+      "path": "fixed-latest-policy/harness-source.mjs",
+      "bytes": 8754,
+      "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4",
+      "exactCopyOf": "scripts/tests/desktop-quit-reentry.mjs"
+    },
+    {
+      "path": "fixed-latest-policy/native-output.log",
+      "bytes": 42,
+      "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-52-39-684Z-desktop-quit-reentry-35d1e118/native-output.log"
+    },
+    {
+      "path": "fixed-latest-policy/package-identity.json",
+      "bytes": 1050,
+      "sha256": "dc798fdaba9a1a14fff73ab18a1453dc9beb2dd57dc651f0e36ba9105982196f"
+    },
+    {
+      "path": "fixed-latest-policy/report.json",
+      "bytes": 1906,
+      "sha256": "5e5af2af832522bacc77ffa0c3d957b4a49cb4bcd1a9b58a0688f9301580db5c",
+      "exactCopyOf": ".analysis/product-runs/2026-10-21T14-52-39-684Z-desktop-quit-reentry-35d1e118/desktop-quit-reentry.json"
+    },
+    {
+      "path": "sources/current-harness.mjs",
+      "bytes": 8754,
+      "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+    },
+    {
+      "path": "sources/lifecycle.test.cjs",
+      "bytes": 5972,
+      "sha256": "a7cade69324ebd1b67ab5f4049a348c78948d462c37022bbbd12a01e49757d89"
+    },
+    {
+      "path": "sources/main-baseline-diagnostic.cjs",
+      "bytes": 22006,
+      "sha256": "b8b42abfe0fe071dfe02137d2e983c63407b02fcf011c982da5ad657dec41a69"
+    },
+    {
+      "path": "sources/main-baseline-product.cjs",
+      "bytes": 15981,
+      "sha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe"
+    },
+    {
+      "path": "sources/main-fixed-coalescing.cjs",
+      "bytes": 16546,
+      "sha256": "d018efe3f689c54ee26a735155f7cd480138f6cec254aed641b4a6c3e8f9478b"
+    },
+    {
+      "path": "sources/main-fixed-latest-policy.cjs",
+      "bytes": 17132,
+      "sha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf"
+    },
+    {
+      "path": "sources/reentry-only.patch",
+      "bytes": 4197,
+      "sha256": "98bb81fbc4112ffba0ea765032e4abe8027e60933292f1b7afe9c0875bbfd9cd"
+    },
+    {
+      "path": "validation/desktop-tests.log",
+      "bytes": 2141,
+      "sha256": "903ed85d27d3427893075f107437b6962c3c61ea8b9afbfac4e7cfc00a5489af"
+    },
+    {
+      "path": "validation/docs-check.log",
+      "bytes": 224,
+      "sha256": "e01cd963e116d9c622e521a64b422bb558c2016c9d5f7d7a477f24e8728f2a2c",
+      "scope": "Successful task docs:check after public summary/README/manifest creation."
+    },
+    {
+      "path": "validation/latest-task.log",
+      "bytes": 194,
+      "sha256": "26e98f6f83789d2190c6796263483f049e07fa96e84ab1cdd229b354e1cad946"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "kind": "frozen-rust-release-package",
+  "status": "passed",
+  "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "runnerSha256": "6b45683d07578143f7e4f53610a1b5a925d02576ce3c8a665c0fd493949e3b4d",
+  "startedAt": "2026-10-22T00:09:49.753813+00:00",
+  "limitations": [
+    "macOS native GUI launch, OS input and IME were not run by this verifier",
+    "CLI/API editing is not a simultaneous native GUI collaboration measurement",
+    "ad-hoc signing is not notarization",
+    "external device/DB/media engines and Windows physical hardware require their separate evidence"
+  ],
+  "manifest": "/Users/danghamo/Documents/gituhb/workanything/apps/rust-desktop/dist/20261022T000244Z-d30a06bf/manifest.json",
+  "manifestSha256": "ed5591dbefac57360875877ff2abbf49eb2afe5066edb2e4e6fa158b260349f8",
+  "builtAt": "20261022T000244Z-d30a06bf",
+  "buildEvidence": "/Users/danghamo/Documents/gituhb/workanything/.analysis/task-runs/rust-package-20261022T000244Z-d30a06bf",
+  "binarySha256": {
+    "wa-desktop": "573fceb518cf565794300ac29d34c2adae407b1bc71bfaf7d1ac6cc82c4a19da",
+    "wa-server": "7acae6681971b3f26bde29f7df33767d16a573b3182e34d9007c9bcbbd826995",
+    "wa": "66d16b0c761abd37d7335a5a5023523b9e23a713bfb4cfaeb62574c5001a9597",
+    "wa-script-worker": "63f635c58dfb8822e2e86249ccaf7670ec40fc209e53b8d016d6483b2f40d332",
+    "wa-material-worker": "d68e68fceff36b88ed8b8a7c6828adb71d7c96c650b0227ffb790ea271c67771"
+  },
+  "frozenSourceFilesVerified": 436,
+  "checkoutChangesDuringPackageBuild": [],
+  "dependencies": 924,
+  "signing": "ad-hoc; not notarized",
+  "notarized": false,
+  "workers": {
+    "script": "actual isolated QuickJS node conversion",
+    "material": "actual 8x8 GPU flat-red RGBA checksum and PNG header",
+    "materialAdapter": "Apple M1 Max · Metal",
+    "frameSha256": "0d1b5807a072040df4aab5871837e4296ddafc56a83226a1d098e6e86961c001",
+    "pngSha256": "79220e9e48837f320e832da4691dea438fb254b1af412698c2bef0cbb159d57e",
+    "lookupScope": "both verified workers are exact siblings of packaged wa-desktop; GUI host invocation is not claimed"
+  },
+  "serverRestarted": true,
+  "generalParticipants": 2,
+  "packageBinariesUnchangedAfterExecution": true,
+  "passed": [
+    "frozen source/build receipt and signed binary SHA256",
+    "reviewed library/third-party source and Cargo.lock resources",
+    "MPL source crate checksums",
+    "desktop --help exits before profile/GUI startup",
+    "packaged API server without React web assets",
+    "two nonadmin CLI profiles and project ACL",
+    "common CAS UTF16 edits and document convergence",
+    "owned authority restart and durable re-edit",
+    "server logout/token revocation and explicit relogin",
+    "actual sibling QuickJS worker",
+    "actual sibling GPU worker frame and EOF lifetime"
+  ],
+  "elapsedSeconds": 32.94083333294839
+}

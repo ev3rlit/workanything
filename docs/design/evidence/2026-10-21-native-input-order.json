@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "scope": "A failed 2725.962-second attempt and a separate real X11 host-only ordering diagnostic. Neither is a one-hour pass. The original fixture DOM was not captured before cleanup; no exact original cause claim.",
+  "failedAttempt": {
+    "run": ".analysis/product-runs/2026-10-21T13-55-57-796Z-native-window-soak-0692608f",
+    "status": "failed",
+    "targetSeconds": 3600,
+    "actualElapsedSeconds": 2725.962409661,
+    "completedRounds": 45,
+    "lastCompletedRound": 44,
+    "events": [
+      {
+        "type": "share-and-role-revocation",
+        "at": "2026-10-21T14:06:23.595Z",
+        "elapsedSeconds": 600.0624103570001,
+        "result": {
+          "viewerInput403": true,
+          "privateReadAndInput403": true,
+          "reshared": true
+        },
+        "durationMs": 946.2958339999896
+      },
+      {
+        "type": "client-reload-reconnect",
+        "at": "2026-10-21T14:11:23.655Z",
+        "elapsedSeconds": 900.120428786,
+        "result": {
+          "client": "peer",
+          "hostRestarted": false,
+          "sessionUnchanged": true
+        },
+        "durationMs": 670.83808399993
+      },
+      {
+        "type": "share-and-role-revocation",
+        "at": "2026-10-21T14:16:23.642Z",
+        "elapsedSeconds": 1200.106272089,
+        "result": {
+          "viewerInput403": true,
+          "privateReadAndInput403": true,
+          "reshared": true
+        },
+        "durationMs": 1217.548209000146
+      },
+      {
+        "type": "share-and-role-revocation",
+        "at": "2026-10-21T14:26:23.788Z",
+        "elapsedSeconds": 1800.2485894879999,
+        "result": {
+          "viewerInput403": true,
+          "privateReadAndInput403": true,
+          "reshared": true
+        },
+        "durationMs": 1043.235375000164
+      },
+      {
+        "type": "client-reload-reconnect",
+        "at": "2026-10-21T14:26:24.833Z",
+        "elapsedSeconds": 1801.293447697,
+        "result": {
+          "client": "owner",
+          "hostRestarted": false,
+          "sessionUnchanged": true
+        },
+        "durationMs": 883.0204159999266
+      },
+      {
+        "type": "share-and-role-revocation",
+        "at": "2026-10-21T14:36:23.620Z",
+        "elapsedSeconds": 2400.0759317200004,
+        "result": {
+          "viewerInput403": true,
+          "privateReadAndInput403": true,
+          "reshared": true
+        },
+        "durationMs": 1333.7768340003677
+      },
+      {
+        "type": "peer-network-offline-reconnect",
+        "at": "2026-10-21T14:41:23.714Z",
+        "elapsedSeconds": 2700.1696893570006,
+        "result": {
+          "actualOfflineMs": 9856.982503999956,
+          "hostRestarted": false
+        },
+        "durationMs": 9887.112588000018
+      }
+    ],
+    "trafficAtFailure": {
+      "owner": {
+        "responses": 5119,
+        "bytes": 79533566,
+        "jpegChanges": 2775,
+        "lastSha": "f260311862459dc7fb5de1899f7684f6cfdf4c10b33d54b1c4cac3f172f496e1",
+        "errors": 0,
+        "statuses": {
+          "200": 5119
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T14:41:49.501Z",
+        "fetchErrors": 0
+      },
+      "peer": {
+        "responses": 5066,
+        "bytes": 78796484,
+        "jpegChanges": 2753,
+        "lastSha": "f260311862459dc7fb5de1899f7684f6cfdf4c10b33d54b1c4cac3f172f496e1",
+        "errors": 0,
+        "statuses": {
+          "200": 5066,
+          "403": 4
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T14:41:49.503Z",
+        "fetchErrors": 7
+      }
+    },
+    "error": "Error: Deadline actual native value\n    at eventually (file:///app/soak/soak.mjs:19:191)\n    at async file:///app/soak/soak.mjs:200:153",
+    "failureResources": {
+      "processRssBytes": 3949121536,
+      "processCount": 43,
+      "threadCount": 359,
+      "cgroup": {
+        "memory.current": "1813630976\n",
+        "memory.peak": "1815322624\n",
+        "memory.max": "3221225472\n",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "pids.current": "360\n",
+        "pids.max": "384\n",
+        "pids.peak": "367\n",
+        "pids.events": "max 0\n"
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "sharedMemory": {
+        "/dev/shm": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 124011,
+          "bavail": 124011,
+          "files": 2044506,
+          "ffree": 2044260,
+          "totalBytes": 1073741824,
+          "usedBytes": 565792768,
+          "availableBytes": 507949056,
+          "visibleDirectoryEntries": 0
+        },
+        "/tmp": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 255720,
+          "bavail": 255720,
+          "files": 2044506,
+          "ffree": 2043840,
+          "totalBytes": 1073741824,
+          "usedBytes": 26312704,
+          "availableBytes": 1047429120,
+          "visibleDirectoryEntries": 11
+        }
+      }
+    },
+    "screenshotObservation": "Both original screenshots show input round- and last committed command round44. Source DOM selection and key trace were not collected before cleanup and cannot be recovered from this terminated run."
+  },
+  "orderingDiagnostic": {
+    "run": ".analysis/product-runs/2026-10-21T14-51-29-295Z-native-window-e25992b0",
+    "status": "passed",
+    "changedSources": [],
+    "scope": "Real current native-host RPC/XTest delay0, own source plus own other-focus window. No Rust/CLI transport, product GUI or one-hour claim. One text dispatch per trial; no retry. Each actual-value check keeps the15000ms limit.",
+    "immediateFocus": {
+      "completedTrials": 17,
+      "mismatches": 1,
+      "firstMismatchIndex": 16,
+      "expected": "round-45",
+      "actual": "round",
+      "selectedRangeBeforeText": [
+        0,
+        8
+      ],
+      "textStartedAt": 1792594306206,
+      "textResponseAt": 1792594306330,
+      "focusStartedAt": 1792594306330,
+      "focusReturnedAt": 1792594306369,
+      "activeBeforeText": "8388611",
+      "activeAfterFocus": "8388619",
+      "sourceEventsDuringText": [
+        {
+          "type": "keydown",
+          "at": 1792594306329,
+          "key": "r",
+          "code": "KeyR",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "round-44",
+          "start": 0,
+          "end": 8,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "input",
+          "at": 1792594306329,
+          "trusted": true,
+          "value": "r",
+          "start": 1,
+          "end": 1,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keyup",
+          "at": 1792594306329,
+          "key": "r",
+          "code": "KeyR",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "r",
+          "start": 1,
+          "end": 1,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keydown",
+          "at": 1792594306329,
+          "key": "o",
+          "code": "KeyO",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "r",
+          "start": 1,
+          "end": 1,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "input",
+          "at": 1792594306329,
+          "trusted": true,
+          "value": "ro",
+          "start": 2,
+          "end": 2,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keyup",
+          "at": 1792594306330,
+          "key": "o",
+          "code": "KeyO",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "ro",
+          "start": 2,
+          "end": 2,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keydown",
+          "at": 1792594306330,
+          "key": "u",
+          "code": "KeyU",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "ro",
+          "start": 2,
+          "end": 2,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "input",
+          "at": 1792594306330,
+          "trusted": true,
+          "value": "rou",
+          "start": 3,
+          "end": 3,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keyup",
+          "at": 1792594306333,
+          "key": "u",
+          "code": "KeyU",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "rou",
+          "start": 3,
+          "end": 3,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keydown",
+          "at": 1792594306333,
+          "key": "n",
+          "code": "KeyN",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "rou",
+          "start": 3,
+          "end": 3,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "input",
+          "at": 1792594306333,
+          "trusted": true,
+          "value": "roun",
+          "start": 4,
+          "end": 4,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keyup",
+          "at": 1792594306333,
+          "key": "n",
+          "code": "KeyN",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "roun",
+          "start": 4,
+          "end": 4,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "keydown",
+          "at": 1792594306333,
+          "key": "d",
+          "code": "KeyD",
+          "trusted": true,
+          "ctrl": false,
+          "shift": false,
+          "alt": false,
+          "meta": false,
+          "value": "roun",
+          "start": 4,
+          "end": 4,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "input",
+          "at": 1792594306333,
+          "trusted": true,
+          "value": "round",
+          "start": 5,
+          "end": 5,
+          "active": "INPUT",
+          "hasFocus": true
+        },
+        {
+          "type": "blur",
+          "at": 1792594306339,
+          "trusted": true,
+          "value": "round",
+          "start": 5,
+          "end": 5,
+          "active": "INPUT",
+          "hasFocus": false
+        },
+        {
+          "type": "blur",
+          "at": 1792594306339,
+          "trusted": true,
+          "value": "round",
+          "start": 5,
+          "end": 5,
+          "active": "INPUT",
+          "hasFocus": false
+        }
+      ]
+    },
+    "observeFirst": {
+      "completedTrials": 24,
+      "mismatches": 0,
+      "actualValueLimitMs": 15000
+    },
+    "inputDispatchesPerTrial": 1,
+    "inputResends": 0,
+    "productInputDelayChange": false,
+    "conclusion": "The immediate focus move reproduced partial trusted input; observation-first matched24/24. This justifies correcting the test observation order, without asserting that the unobserved original45minute failure had an identical cause."
+  },
+  "manifest": "native-input-order-2026-10-21/manifest.json",
+  "oneHourVerified": false
+}

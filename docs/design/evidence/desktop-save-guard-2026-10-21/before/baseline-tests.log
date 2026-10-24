@@ -1,0 +1,138 @@
+task: [desktop:test] node scripts/dev/desktop.mjs test
+TAP version 13
+# Subtest: macOS excludes only the experimental reporting backend and retains existing feature choices
+ok 1 - macOS excludes only the experimental reporting backend and retains existing feature choices
+  ---
+  duration_ms: 7.141083
+  type: 'test'
+  ...
+# Subtest: overlapping quit requests share one save query and dialog, and cancellation permits a later request
+ok 2 - overlapping quit requests share one save query and dialog, and cancellation permits a later request
+  ---
+  duration_ms: 5.314917
+  type: 'test'
+  ...
+# Subtest: quit confirms an unsent locally stored change while connecting
+not ok 3 - quit confirms an unsent locally stored change while connecting
+  ---
+  duration_ms: 3.155375
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/desktop/tests/lifecycle.test.cjs:142:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/desktop/tests/lifecycle.test.cjs:173:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: quit confirms an unsent locally stored change while denied
+not ok 4 - quit confirms an unsent locally stored change while denied
+  ---
+  duration_ms: 1.677167
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/desktop/tests/lifecycle.test.cjs:142:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/desktop/tests/lifecycle.test.cjs:173:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: quit confirms an existing document whose renderer save query fails
+not ok 5 - quit confirms an existing document whose renderer save query fails
+  ---
+  duration_ms: 2.057958
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/desktop/tests/lifecycle.test.cjs:181:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/desktop/tests/lifecycle.test.cjs:192:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a second stop joins the pending child cleanup after the shared server reference is detached
+ok 6 - a second stop joins the pending child cleanup after the shared server reference is detached
+  ---
+  duration_ms: 8.714208
+  type: 'test'
+  ...
+# Subtest: repeated before-quit events finalize only once and only after the owned server stops
+ok 7 - repeated before-quit events finalize only once and only after the owned server stops
+  ---
+  duration_ms: 1.15575
+  type: 'test'
+  ...
+# Subtest: server endpoint accepts HTTPS and loopback but rejects filesystem credentials or hidden URL data
+ok 8 - server endpoint accepts HTTPS and loopback but rejects filesystem credentials or hidden URL data
+  ---
+  duration_ms: 1.127417
+  type: 'test'
+  ...
+# Subtest: unprivileged web navigation supports OIDC HTTPS without permitting executable protocols
+ok 9 - unprivileged web navigation supports OIDC HTTPS without permitting executable protocols
+  ---
+  duration_ms: 0.26925
+  type: 'test'
+  ...
+# Subtest: CLI hint contains endpoint only and shell-quotes a device path
+ok 10 - CLI hint contains endpoint only and shell-quotes a device path
+  ---
+  duration_ms: 0.154583
+  type: 'test'
+  ...
+# Subtest: packaging rejects an absent completion marker, missing index and files changed during copy
+ok 11 - packaging rejects an absent completion marker, missing index and files changed during copy
+  ---
+  duration_ms: 36.198792
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 8
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.166667
+file:///Users/danghamo/Documents/gituhb/workanything/scripts/dev/desktop.mjs:18
+async function command(binary,args,options={}){const child=spawn(binary,args,{cwd:ROOT,stdio:'inherit',...options});await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',code=>code===0?resolve():reject(new Error(`${path.basename(binary)} exited ${code}`)));});}
+                                                                                                                                                                                                                                       ^
+
+Error: node exited 1
+    at ChildProcess.<anonymous> (file:///Users/danghamo/Documents/gituhb/workanything/scripts/dev/desktop.mjs:18:232)
+    at Object.onceWrapper (node:events:633:26)
+    at ChildProcess.emit (node:events:518:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5)
+
+Node.js v22.16.0
+task: Failed to run task "desktop:test": exit status 1

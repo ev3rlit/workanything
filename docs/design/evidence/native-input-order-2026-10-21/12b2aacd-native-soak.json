@@ -1,0 +1,1976 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T15:11:10.716Z",
+  "status": "passed",
+  "mode": "smoke",
+  "targetSeconds": 60,
+  "cases": [
+    {
+      "name": "explicit isolated own X11 registration and production server gate",
+      "status": "passed",
+      "details": {
+        "exactOwnWindowOnly": true,
+        "sourceHandleNotExposed": true,
+        "sandbox": true,
+        "platform": "linux-x11"
+      },
+      "durationMs": 2303
+    },
+    {
+      "name": "actual Electron product private frame and denied observer",
+      "status": "passed",
+      "details": {
+        "ownerDecoded": true,
+        "decodedBluePixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "observerDenied": true,
+        "cliFrameBytes": 13996,
+        "cliFrameSha256": "2af66c4ab2ed63b9fcc22975710cf43cc6ee3633da280a17b3106a553ab8c359",
+        "observedAt": "2026-10-21T15:11:32.388Z",
+        "privateFileMode": "0600",
+        "noDesktopPermissionsExpanded": true
+      },
+      "durationMs": 19319
+    },
+    {
+      "name": "start actual changing stream and two-GUI observation",
+      "status": "passed",
+      "details": {
+        "actualSecondsTarget": 60,
+        "clockTickIntervalSeconds": 5,
+        "guiSampleIntervalSeconds": 5,
+        "cliInputIntervalSeconds": 10
+      },
+      "durationMs": 1976
+    },
+    {
+      "name": "final explicit PNG and host restart retain document image",
+      "status": "passed",
+      "details": {
+        "snapshotBytes": 23062,
+        "sha256": "b59ff79d23f09988ffa6ea98ef705578ca4f10ba977a9dfe8d91f2840165f939",
+        "width": 720,
+        "height": 480,
+        "bothGuiFallbackDecoded": true,
+        "restartRegistrations": 0,
+        "restartSessions": 0,
+        "oldSession404": true
+      },
+      "durationMs": 2077
+    }
+  ],
+  "scope": "Actual selected own OS window on isolated Linux X11/Xvfb, opt-in native host, production Rust/CLI, unchanged Electron product main.cjs and second authenticated GUI. Diagnostic300s and smoke60s never prove the full3600s period.",
+  "liveUiObservation": {
+    "mode": "product-live-canvas-v1",
+    "selector": "[data-object-id=\"native-fixture\"] .native-window-stage > canvas",
+    "loads": "Accumulated differences in the product completed decode-and-draw frameSequence, including reset segments after revocation. No img load or copied observation canvas.",
+    "freshness": "Product frameDrawnAt timestamp after actual drawImage.",
+    "pixels": "Direct two 4-byte getImageData reads at clock(100,220) and command(320,220), at 1Hz and during observations/input waits; timer stops on pagehide/unload/reinstrument."
+  },
+  "limits": [
+    "Own test fixture and dedicated X11 display only. XTest is OS-generated input, not physical hardware.",
+    "No Windows/macOS/Wayland/PipeWire or arbitrary external-user window support claim.",
+    "Global X11 input focus can race other local apps; use a dedicated trusted X11 session.",
+    "Earlier A/B/C runs used img-load observation with an extra canvas copy/readback per frame; this D observer also changes that measurement overhead. A memory difference is not attributable to the product UI change alone."
+  ],
+  "freeze": {
+    "web": {
+      "sha256": "104ccb4c0b448496b5a37b66be72bd19d8a6901172af28b690dd01d9ed584c2b",
+      "builtAt": "2026-10-21T14:49:58.364Z"
+    },
+    "sources": {
+      "crates/wa-cli/Cargo.toml": "c232cbda9b42bf3ca9adbbd2a7abc3cdd785782b7964026c8efde13c0274ea25",
+      "crates/wa-cli/src/agent.rs": "0e8ee966bd3c2234535d899e6e1332d112e7bb0bf36a78ed65b46253762acb2a",
+      "crates/wa-cli/src/agent_worker.rs": "79eafe46d466d0024d5bf487a096924fb9b1d64c9fc2a54656fdd129aa061c64",
+      "crates/wa-cli/src/api.rs": "252b91411e696ebe80278f8cd8c9b214320842fe28410806bfb504b86fb4fec0",
+      "crates/wa-cli/src/browser.rs": "3a220432891fe042bbea50b1fbf9602f60258ce8b1398ca301cff0743021632a",
+      "crates/wa-cli/src/capabilities.rs": "f79b0f27cdf36abb9b46c4269f608ad7e2e0cf217a30a543a82deb2e1d286f37",
+      "crates/wa-cli/src/config.rs": "6ca2d3511b6b1b464b368701655a722d8598804efdb1a6fcc7ce53c0886014c8",
+      "crates/wa-cli/src/history.rs": "e73e8f45f9f8aa1c1b56518ceec37cbd53f5a78557661a065badb52f1b026e05",
+      "crates/wa-cli/src/identity.rs": "e92dfa4af3f8af67840750008dc15d5cf662776b1450c1ed87903b23a0fb6853",
+      "crates/wa-cli/src/main.rs": "1c05a3f0c2d59f364a5a559469d3a59aaf9cdd04372401805e3621304c00b910",
+      "crates/wa-cli/src/media.rs": "58c709fac3e089287e828b42813163b6af82c1b9d78b09e0a46606620adb59a0",
+      "crates/wa-cli/src/native_window.rs": "831ec160466f8a4ab17a0d78f2fcffb59f2c504dee4c2432097d4ae3850bccac",
+      "crates/wa-cli/src/owner.rs": "030352ad984a76823bf54f0f531dbbf45fe4ac151e6f9a08aa1d6750184590e6",
+      "crates/wa-cli/src/plugins.rs": "ffe628e3febf5b8d202b572061bcbb94fcc3a55e797177be22574cc8df1dc297",
+      "crates/wa-cli/src/runtime.rs": "1f8bcab8e33d3b39514c8de1047a2d8929ba6955ec652d685f66beba83ee9458",
+      "crates/wa-cli/src/runtime_code.rs": "588f17cfd47994dc97ef8434a00e71a376b4e53c601bcbde5466143941f0e2be",
+      "crates/wa-cli/src/snapshots.rs": "b927c0a50a73b28b535c5b7d8ae48d39338543adfec17af0b296c434f1cabe69",
+      "crates/wa-cli/tests/contract.rs": "9dc5961e18571c53b7793c02a7e70a68549852a07447c574e6aeba9e4cdedd9d",
+      "crates/wa-core/Cargo.toml": "ec63ba5a8b3b5b62dc65582747775aa0134492341cbe3e4e9e76ec2e16aeb97a",
+      "crates/wa-core/src/context.rs": "12b33849fccd9ea77606b8831065b471469d130a3b3c75f93a9601f0385057f1",
+      "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+      "crates/wa-core/src/object_views.rs": "6cbbf422fb2e45dafcaf99ccb00c23f630dccf3629e8bb90b8157c306c821ff2",
+      "crates/wa-server/Cargo.toml": "cf5a8992bdd75e345c617d86f7ad6e01a085b8c41a27b744900bb79aad966064",
+      "crates/wa-server/src/agents.rs": "0043fc89168509ba5b361230d78658b5d72310e6820d32c85958ea8cc5369221",
+      "crates/wa-server/src/agents_tests.rs": "4aa084dde6e0f2f7d29dd7c4abe5e6b1a628cf535a15b1df0d746a8da3391322",
+      "crates/wa-server/src/assets.rs": "31c29958f64f1026179bee6288cee506f44908079377a425d3d3b07373cc1d58",
+      "crates/wa-server/src/assets_tests.rs": "d25cc7c7939306d4925f531eae7fc63dd476c52d6b2c2a66558d69af5acb9fb4",
+      "crates/wa-server/src/backup_tests.rs": "7ef534008c9e63a2484edfd3e62602e223a03e0603ad764e0dc9c9a6929edbcb",
+      "crates/wa-server/src/browser.rs": "bf58a45376afebc98a6e108e619e9527ac611bb2a124160012e8be77404dca02",
+      "crates/wa-server/src/code_runner.rs": "9083f40d5fa8baaf7f9807e306517ce9b4b946a0740dc3a213df3cf3893c7e0f",
+      "crates/wa-server/src/dashboard.rs": "8961af7521df54b0fe09e2a9f1505d0ab78e884f230f9d21512200715be66914",
+      "crates/wa-server/src/data_tools.rs": "7e11597f449d1ee8855af35ce00b47b3731df3b2719a4a9acdfcae537ec735cb",
+      "crates/wa-server/src/identity.rs": "d466dc76a23f93f26f72552b4c3478df469c0eb39291b89d6fedd5f69174d00a",
+      "crates/wa-server/src/identity_tests.rs": "40f8040822803de153c3e3c5eb6523751fc573e709fcf2a48d078e3dfdca9660",
+      "crates/wa-server/src/integrity.rs": "582b55710fa178a554c99c976f0f7cdb3ab13591ef1f0811dc898b9e089ad733",
+      "crates/wa-server/src/live_browser.rs": "1de291af939d6469fd541a622957ad29e03098d871de855f1f7a571db65d2b46",
+      "crates/wa-server/src/live_window.rs": "29006c65a8a2be26c0766d53d6fd754c416acf75066c7d7d489cf7857114968d",
+      "crates/wa-server/src/local_owner.rs": "46820276a4e0c06baa1890bca82a7acf6c455ba002fed8de72cfb2aa7814bb4c",
+      "crates/wa-server/src/main.rs": "8d6e1516e2c92c76f7a082807232287e259cf283128f4688f408df6de78bc115",
+      "crates/wa-server/src/media.rs": "58f104e664f439fe175f7783e702d3cb1cf2e04c8bf8a3725748d7999a3738de",
+      "crates/wa-server/src/metrics.rs": "8a17bdd5e4d21cb82cea0217753bdc3e3655191fc6349700928831e189c0d1b3",
+      "crates/wa-server/src/operations.rs": "ce4884f7030445d1c18d1b889f31d765a6c9d9b0f7b83c359a712ce03a64f38f",
+      "crates/wa-server/src/operations_tests.rs": "ead0060e8f6af55f5353ce5c5131e8e8abc8c1288dfdac4ba7447c3f626880d0",
+      "crates/wa-server/src/plugins.rs": "f5ee27d671bcd5e771a0a73c9415bdd98d702305aade8210fe3d428faafd4d81",
+      "crates/wa-server/src/plugins_tests.rs": "ea721bceb2ddefad952bca58b7724cc5ad3b5bbd7a0157104a89e9f9425c95d6",
+      "crates/wa-server/src/review.rs": "547f521d6d4238ea2b6e9c8b3b3ce5b8c8a9d0da6b012cc993ab41fe1d5d075b",
+      "crates/wa-server/src/routes.rs": "3e9c627b2af90f4d04216aace9a8661f588c84addf5b576b289f68f9f6bc53de",
+      "crates/wa-server/src/runtime.rs": "7bc97142cbbe2244c53e0b7840e659c6f173784711b5d94b232e9b669bbf5e09",
+      "crates/wa-server/src/runtime_tests.rs": "a6c5ea079f776c458671c2735d6019bdb0101c372cde5c2e7250bc33b0321dcb",
+      "crates/wa-server/src/snapshots.rs": "5db20393dfe3d2c389140d88de09561434d1393b0aaf89c26842ec58284f3c8b",
+      "crates/wa-server/src/snapshots_tests.rs": "403c97e6863908ed380e0a913b70cbd3e3d3d64a66f867edf2a89b3d2da1a27d",
+      "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+      "crates/wa-server/src/store.rs": "0a1d807ba89af88c2d5b1d01f7bc5c9c9ba63f5e25b89b2cef5343e8f1a184c1",
+      "crates/wa-server/tests/fixtures/counter-v1.json": "cfd84e4ee38f20e972f24a543b7f4527ef75692cbf682948dc11f75b7930946c",
+      "crates/wa-server/tests/fixtures/counter-v2.json": "36c94a44ba5e89ab7c55dff1da91a62df8f2f2d2ae73caa49e05aac3801b1b05",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "deploy/Dockerfile": "4907d0949a4744ce493d89763b5cba4b415174e724f913ad14647db266088d69",
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/capture.js": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/tests/capture-buffer.test.cjs": "a11aae0db70c7da5abec1ddae841cf01146304dae32e96864cd671cc904ab1f5",
+      "apps/native-host/tests/open-lifetime.test.cjs": "6c9077f992bba5459090cb107a90c5cbd34b5175804f1fa412cbb145a46bd48e",
+      "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+      "apps/native-host/tests/register-args.test.cjs": "f6548061b436f9e4963a24d3536f9d0d503f57029fe70ead68e58636a986db6b",
+      "apps/native-host/tests/x11-focus.test.cjs": "582ad95f8ef2df53a060f00adab490ab50b4f6d6481f0986ba874e8395da83f0",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "scripts/native-window/buffer-isolation.mjs": "dfae1d8847d9921d2ff40ba723c157332b4c66edc895c27170e99411ea51b803",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+      "scripts/native-window/focus-fault.mjs": "af8ff93e39dea49335e82f39ebb9c3c4c1e8865ed58da05430011b65809c4e18",
+      "scripts/native-window/host-smoke.mjs": "4aa15ad403205c2544c2038ca83ca68d7fc84c4689d869fd34196539820eed48",
+      "scripts/native-window/input-order.mjs": "208e716299feda828c6de0ca323275e5bed53e813e3dd53cecab62715d10c4e1",
+      "scripts/native-window/product.mjs": "4ff2c3daf1e8299218d6d27abd7ab54b3e198af2098d224c3fa0cb44b12a825b",
+      "scripts/native-window/registration-cycle.mjs": "3b5e99da49c8e0d8e84405012fd2de7a2e2d65f0ae9b2ba28f97126b92a0763c",
+      "scripts/native-window/run.mjs": "afdf442cdb581229046dcb089fa840a34c38332e21d0cfa9240ab6ba0cb46143",
+      "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+      "scripts/native-window/soak-memory.mjs": "412a32e677a843773e70ee100d87713dfed506c823876195b5e8ef8ff9f8483a",
+      "scripts/native-window/soak-run.mjs": "9f26def20a7d8df584c5ecf5c8bac2ebbf694250a393ad2e1723c49bfde6f1e0",
+      "scripts/native-window/soak.mjs": "25d3747ac376c7bb9f32b792acefbd9f984089809469993f562cd57005644cec",
+      "deploy/native-host/verification.Dockerfile": "802810629d40429d097c3baa5adae9f0b1395fe449e6bd72b3f3d841b947d2c3",
+      "apps/web/src/NativeWindowPanel.tsx": "d3a455f0ee1dd9d7d24cf171a046ad6ab03202b54f8e7890a00d61cad3bb49a6",
+      "apps/web/src/liveFrame.ts": "672ef94744ee0b72b71d72b40d9a1f2135152ccf3f54b3e2e181f85dceaed25f",
+      "apps/web/src/native-window.css": "f0e3c75d413118fc84088ce8e5e64e4c62dddc3e720488cbb665023d1de92ca8",
+      "apps/web/src/content.tsx": "8dfbc798277fcb032189d44ba5b4459bd2932566dcd793f3ea313abdd5f17327",
+      "apps/web/src/Inspector.tsx": "c13a4e22b553156c06913d6c7ceccc8ef9aabfaac1097dc92ade034ef3479227",
+      "apps/web/src/importExport.ts": "637c8b8f58394568eeb9f6592c55f59bedd8972b5d70b21afca3824b4961b768",
+      "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+    }
+  },
+  "currentNativeHostOverlay": false,
+  "captureSourceSha256": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+  "fixtureInputTraceInstalled": true,
+  "focusObservations": [
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:11:19.122Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:11:19.198Z",
+          "sinceStartMs": 75.03241700000035,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 5.732625000000553
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": false,
+      "pendingInput": null,
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 86.265625
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:11:20.806Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:11:20.845Z",
+          "sinceStartMs": 38.554541999999856,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.756166000001031
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": false,
+      "pendingInput": null,
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 51.61595800000032
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:11:35.507Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:11:35.591Z",
+          "sinceStartMs": 83.77791700000307,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 7.182624999997643
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 0,
+        "expected": "round-0",
+        "at": "2026-10-21T15:11:35.290Z",
+        "confirmedAt": "2026-10-21T15:11:35.507Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 100.11229200000162
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:11:45.056Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:11:45.129Z",
+          "sinceStartMs": 72.87249999999767,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.411584000001312
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 1,
+        "expected": "round-1",
+        "at": "2026-10-21T15:11:44.926Z",
+        "confirmedAt": "2026-10-21T15:11:45.056Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 83.29287499999919
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:11:57.167Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:11:57.242Z",
+          "sinceStartMs": 75.356915999997,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.541875000002619
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 2,
+        "expected": "round-2",
+        "at": "2026-10-21T15:11:57.071Z",
+        "confirmedAt": "2026-10-21T15:11:57.166Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 84.88445800000045
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:12:05.478Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:12:05.550Z",
+          "sinceStartMs": 71.17062499999884,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.857292000000598
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 3,
+        "expected": "round-3",
+        "at": "2026-10-21T15:12:05.379Z",
+        "confirmedAt": "2026-10-21T15:12:05.478Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 80.69433299999946
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:12:18.871Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:12:18.942Z",
+          "sinceStartMs": 70.24212500000431,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.176833999998053
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 4,
+        "expected": "round-4",
+        "at": "2026-10-21T15:12:18.782Z",
+        "confirmedAt": "2026-10-21T15:12:18.871Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 78.5369170000049
+    },
+    {
+      "phase": "harness-observer-focus",
+      "at": "2026-10-21T15:12:25.316Z",
+      "queries": [
+        {
+          "attempt": 1,
+          "at": "2026-10-21T15:12:25.389Z",
+          "sinceStartMs": 72.99433400000271,
+          "timeoutMs": 400,
+          "stdout": "29360131\n",
+          "stderr": "",
+          "actualXid": "29360131",
+          "durationMs": 4.187375000008615
+        }
+      ],
+      "windowActivations": 1,
+      "inputAlreadyConfirmed": true,
+      "pendingInput": {
+        "round": 5,
+        "expected": "round-5",
+        "at": "2026-10-21T15:12:25.214Z",
+        "confirmedAt": "2026-10-21T15:12:25.316Z"
+      },
+      "policy": "Reuse host requireActiveWindow/missingActiveProperty: only exact missing-property reads share400ms additional budget. Different XID/error fails immediately; no OS input resend.",
+      "expectedXid": "29360131",
+      "status": "passed",
+      "durationMs": 82.67750000000524
+    }
+  ],
+  "initialWindowObservation": [
+    {
+      "phase": "initial-product-window-open",
+      "samples": [
+        {
+          "at": 1792595475803,
+          "drawnAt": 1792595475685,
+          "sequence": 1,
+          "pixel": [
+            246,
+            246,
+            244,
+            255
+          ],
+          "command": [
+            246,
+            246,
+            244,
+            255
+          ]
+        },
+        {
+          "at": 1792595476086,
+          "drawnAt": 1792595475685,
+          "sequence": 1,
+          "pixel": [
+            246,
+            246,
+            244,
+            255
+          ],
+          "command": [
+            246,
+            246,
+            244,
+            255
+          ]
+        },
+        {
+          "at": 1792595476404,
+          "drawnAt": 1792595476261,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595476711,
+          "drawnAt": 1792595476261,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595477006,
+          "drawnAt": 1792595476786,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595477279,
+          "drawnAt": 1792595476786,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-fixture-focus",
+      "samples": [
+        {
+          "at": 1792595477543,
+          "drawnAt": 1792595477308,
+          "sequence": 4,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595477805,
+          "drawnAt": 1792595477308,
+          "sequence": 4,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595478069,
+          "drawnAt": 1792595477846,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595478337,
+          "drawnAt": 1792595477846,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595478606,
+          "drawnAt": 1792595478371,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595478869,
+          "drawnAt": 1792595478371,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-product-focus-again",
+      "samples": [
+        {
+          "at": 1792595479219,
+          "drawnAt": 1792595478894,
+          "sequence": 7,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595479488,
+          "drawnAt": 1792595479418,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595479752,
+          "drawnAt": 1792595479418,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595480020,
+          "drawnAt": 1792595479940,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595480280,
+          "drawnAt": 1792595479940,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792595480544,
+          "drawnAt": 1792595480461,
+          "sequence": 10,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "coveredWindowProbe": {
+    "focused": {
+      "source": false,
+      "product": true
+    },
+    "geometry": {
+      "product": {
+        "x": 80,
+        "y": 77,
+        "width": 1440,
+        "height": 973
+      },
+      "source": {
+        "x": 20,
+        "y": 30,
+        "width": 720,
+        "height": 480
+      },
+      "sampledPoint": {
+        "x": 120,
+        "y": 250
+      },
+      "sampledPointCovered": true,
+      "ownProductActiveVerified": true
+    },
+    "samples": [
+      {
+        "at": 1792595480883,
+        "drawnAt": 1792595480461,
+        "sequence": 10,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595481397,
+        "drawnAt": 1792595480981,
+        "sequence": 11,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595481912,
+        "drawnAt": 1792595481509,
+        "sequence": 12,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595482425,
+        "drawnAt": 1792595482029,
+        "sequence": 13,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595482947,
+        "drawnAt": 1792595482551,
+        "sequence": 14,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595483461,
+        "drawnAt": 1792595483072,
+        "sequence": 15,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595483973,
+        "drawnAt": 1792595483593,
+        "sequence": 16,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595484483,
+        "drawnAt": 1792595484114,
+        "sequence": 17,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595484997,
+        "drawnAt": 1792595484633,
+        "sequence": 18,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595485508,
+        "drawnAt": 1792595485160,
+        "sequence": 19,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792595486024,
+        "drawnAt": 1792595485682,
+        "sequence": 20,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595486535,
+        "drawnAt": 1792595486202,
+        "sequence": 21,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595487053,
+        "drawnAt": 1792595486723,
+        "sequence": 22,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595487612,
+        "drawnAt": 1792595487243,
+        "sequence": 23,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595488126,
+        "drawnAt": 1792595487766,
+        "sequence": 24,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595488637,
+        "drawnAt": 1792595488287,
+        "sequence": 25,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595489150,
+        "drawnAt": 1792595488811,
+        "sequence": 26,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595489665,
+        "drawnAt": 1792595489329,
+        "sequence": 27,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595490179,
+        "drawnAt": 1792595489856,
+        "sequence": 28,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792595490694,
+        "drawnAt": 1792595490377,
+        "sequence": 29,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "at": "2026-10-21T15:11:35.290Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1.3856361670000006,
+      "controller": "operator",
+      "inputToBothGuiMs": 335.6914169999982,
+      "fixture": {
+        "round": 0,
+        "tick": 2,
+        "lastInput": {
+          "value": "round-0",
+          "trusted": true,
+          "at": 1792595495444
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792595495340,
+          "loads": 38,
+          "changes": 0
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792595495325,
+          "loads": 3,
+          "changes": 0
+        }
+      ],
+      "cli": {
+        "bytes": 15456,
+        "sha256": "6f2e3f67039eae8e56e088afba78c1f8198f7dd0459161bbc5e54272119bb129",
+        "privateMode": "0600"
+      },
+      "revision": 5
+    },
+    {
+      "round": 1,
+      "at": "2026-10-21T15:11:44.926Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 11.307995714,
+      "controller": "peer",
+      "inputToBothGuiMs": 638.6741249999977,
+      "fixture": {
+        "round": 1,
+        "tick": 4,
+        "lastInput": {
+          "value": "round-1",
+          "trusted": true,
+          "at": 1792595505054
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792595505469,
+          "loads": 57,
+          "changes": 3
+        },
+        {
+          "clock": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792595505465,
+          "loads": 22,
+          "changes": 3
+        }
+      ],
+      "cli": {
+        "bytes": 14860,
+        "sha256": "73e749630795a1983a02a08f1e560f66dbd6a09bff8c594d692c81519e6618fe",
+        "privateMode": "0600"
+      },
+      "revision": 9
+    },
+    {
+      "round": 2,
+      "at": "2026-10-21T15:11:57.071Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 23.346524302000002,
+      "controller": "operator",
+      "inputToBothGuiMs": 544.8590839999961,
+      "fixture": {
+        "round": 2,
+        "tick": 7,
+        "lastInput": {
+          "value": "round-2",
+          "trusted": true,
+          "at": 1792595517164
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792595517604,
+          "loads": 80,
+          "changes": 7
+        },
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792595517510,
+          "loads": 42,
+          "changes": 7
+        }
+      ],
+      "cli": {
+        "bytes": 14822,
+        "sha256": "98f43745cd08add04ed66e48e24f3ff301693796728f8fb4f502e567764b76e1",
+        "privateMode": "0600"
+      },
+      "revision": 16
+    },
+    {
+      "round": 3,
+      "at": "2026-10-21T15:12:05.379Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 31.881845306,
+      "controller": "peer",
+      "inputToBothGuiMs": 758.2817500000019,
+      "fixture": {
+        "round": 3,
+        "tick": 9,
+        "lastInput": {
+          "value": "round-3",
+          "trusted": true,
+          "at": 1792595525471
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792595526078,
+          "loads": 96,
+          "changes": 9
+        },
+        {
+          "clock": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792595526096,
+          "loads": 3,
+          "changes": 1
+        }
+      ],
+      "cli": {
+        "bytes": 15246,
+        "sha256": "37817b3981d9dcc20d99f4f7afe80bcf6450fdb9d7caf8b6de48885f0e59ae94",
+        "privateMode": "0600"
+      },
+      "revision": 20
+    },
+    {
+      "round": 4,
+      "at": "2026-10-21T15:12:18.782Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 45.20301893799999,
+      "controller": "operator",
+      "inputToBothGuiMs": 695.7386249999981,
+      "fixture": {
+        "round": 4,
+        "tick": 11,
+        "lastInput": {
+          "value": "round-4",
+          "trusted": true,
+          "at": 1792595538869
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792595539428,
+          "loads": 121,
+          "changes": 13
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792595539431,
+          "loads": 22,
+          "changes": 5
+        }
+      ],
+      "cli": {
+        "bytes": 15023,
+        "sha256": "97fb4ea79106867ea04b115d666269145a56ccb1c6de97049817d70aafea8f4e",
+        "privateMode": "0600"
+      },
+      "revision": 27
+    },
+    {
+      "round": 5,
+      "at": "2026-10-21T15:12:25.214Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 52.058555524,
+      "controller": "peer",
+      "inputToBothGuiMs": 1115.8342919999996,
+      "fixture": {
+        "round": 5,
+        "tick": 13,
+        "lastInput": {
+          "value": "round-5",
+          "trusted": true,
+          "at": 1792595545311
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792595545848,
+          "loads": 3,
+          "changes": 1
+        },
+        {
+          "clock": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792595546261,
+          "loads": 35,
+          "changes": 7
+        }
+      ],
+      "cli": {
+        "bytes": 15052,
+        "sha256": "f7b46d53a6f7bc2c2c3a462040d10e5cc53c14774dcef9157ec65e300cdafdc4",
+        "privateMode": "0600"
+      },
+      "revision": 31
+    }
+  ],
+  "events": [
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:11:54.501Z",
+      "elapsedSeconds": 20.202189509,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 2198.7658349999983
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T15:12:04.532Z",
+      "elapsedSeconds": 30.233786472000002,
+      "result": {
+        "client": "peer",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 456.820000000007
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T15:12:14.464Z",
+      "elapsedSeconds": 40.165627269000005,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1171.6217920000054
+    },
+    {
+      "type": "peer-network-offline-reconnect",
+      "at": "2026-10-21T15:12:15.639Z",
+      "elapsedSeconds": 41.340585978,
+      "result": {
+        "actualOfflineMs": 2799.248210000005,
+        "hostRestarted": false
+      },
+      "durationMs": 2802.140127000006
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T15:12:24.371Z",
+      "elapsedSeconds": 50.07281581499999,
+      "result": {
+        "client": "owner",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 467.39812600000005
+    }
+  ],
+  "soakStartedAt": "2026-10-21T15:11:34.298Z",
+  "trafficAtStart": {
+    "owner": {
+      "responses": 36,
+      "bytes": 467216,
+      "jpegChanges": 14,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 36
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:11:34.308Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 1,
+      "bytes": 14001,
+      "jpegChanges": 0,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 1
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:11:34.318Z",
+      "fetchErrors": 0
+    }
+  },
+  "streamSessionIdUnchanged": true,
+  "focusMeasurement": "OS active-window verification and geometry; Playwright focus emulation explicitly disabled for both Electron pages",
+  "sampleCount": 12,
+  "lastSample": {
+    "at": "2026-10-21T15:12:34.508Z",
+    "elapsedSeconds": 60.20937036099999,
+    "traffic": {
+      "owner": {
+        "responses": 149,
+        "bytes": 2172866,
+        "jpegChanges": 78,
+        "lastSha": "86a9da3f2453b5314a212ad415348e4348e695464026e7eff9e45341c2f2941a",
+        "errors": 0,
+        "statuses": {
+          "200": 149
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T15:12:34.474Z",
+        "fetchErrors": 0
+      },
+      "peer": {
+        "responses": 105,
+        "bytes": 1582607,
+        "jpegChanges": 62,
+        "lastSha": "86a9da3f2453b5314a212ad415348e4348e695464026e7eff9e45341c2f2941a",
+        "errors": 0,
+        "statuses": {
+          "200": 106,
+          "403": 1
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T15:12:34.477Z",
+        "fetchErrors": 5
+      }
+    },
+    "decoded": {
+      "owner": {
+        "loads": 19,
+        "changes": 3,
+        "resets": 0,
+        "last": "[[189,71,145,255],[20,142,166,255]]",
+        "firstAt": 1792595544774,
+        "lastAt": 1792595554184,
+        "currentLive": true,
+        "sequence": 19,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          20,
+          142,
+          166,
+          255
+        ],
+        "lastSampledAt": 1792595554478,
+        "lastChangeAt": 1792595551827
+      },
+      "peer": {
+        "loads": 50,
+        "changes": 9,
+        "resets": 2,
+        "last": "[[189,71,145,255],[20,142,166,255]]",
+        "firstAt": 1792595524903,
+        "lastAt": 1792595553978,
+        "currentLive": true,
+        "sequence": 31,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          20,
+          142,
+          166,
+          255
+        ],
+        "lastSampledAt": 1792595554480,
+        "lastChangeAt": 1792595551940
+      }
+    },
+    "memory": {
+      "processRssBytes": 3222065152,
+      "processCount": 43,
+      "threadCount": 361,
+      "cgroup": {
+        "memory.current": "1036197888\n",
+        "memory.peak": "1042419712\n",
+        "memory.max": "3221225472\n",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "pids.current": "361\n",
+        "pids.max": "384\n",
+        "pids.peak": "368\n",
+        "pids.events": "max 0\n"
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "sharedMemory": {
+        "/dev/shm": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 203804,
+          "bavail": 203804,
+          "files": 2044506,
+          "ffree": 2044342,
+          "totalBytes": 1073741824,
+          "usedBytes": 238960640,
+          "availableBytes": 834781184,
+          "visibleDirectoryEntries": 0
+        },
+        "/tmp": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 255966,
+          "bavail": 255966,
+          "files": 2044506,
+          "ffree": 2043879,
+          "totalBytes": 1073741824,
+          "usedBytes": 25305088,
+          "availableBytes": 1048436736,
+          "visibleDirectoryEntries": 11
+        }
+      }
+    }
+  },
+  "memoryFirst": {
+    "processRssBytes": 3134894080,
+    "processCount": 43,
+    "threadCount": 365,
+    "cgroup": {
+      "memory.current": "958578688\n",
+      "memory.peak": "961863680\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "365\n",
+      "pids.max": "384\n",
+      "pids.peak": "368\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 239167,
+        "bavail": 239167,
+        "files": 2044506,
+        "ffree": 2044367,
+        "totalBytes": 1073741824,
+        "usedBytes": 94113792,
+        "availableBytes": 979628032,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255990,
+        "bavail": 255990,
+        "files": 2044506,
+        "ffree": 2043881,
+        "totalBytes": 1073741824,
+        "usedBytes": 25206784,
+        "availableBytes": 1048535040,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryMaxRss": 3229564928,
+  "actualContinuousSeconds": 60.172741861000006,
+  "soakCompletedAt": "2026-10-21T15:12:34.471Z",
+  "traffic": {
+    "owner": {
+      "responses": 149,
+      "bytes": 2172866,
+      "jpegChanges": 78,
+      "lastSha": "86a9da3f2453b5314a212ad415348e4348e695464026e7eff9e45341c2f2941a",
+      "errors": 0,
+      "statuses": {
+        "200": 149
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:12:34.518Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 106,
+      "bytes": 1597610,
+      "jpegChanges": 62,
+      "lastSha": "86a9da3f2453b5314a212ad415348e4348e695464026e7eff9e45341c2f2941a",
+      "errors": 0,
+      "statuses": {
+        "200": 106,
+        "403": 1
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T15:12:34.519Z",
+      "fetchErrors": 5
+    }
+  },
+  "trafficDuring": {
+    "owner": {
+      "frames": 113,
+      "bytes": 1705650,
+      "jpegChanges": 64
+    },
+    "peer": {
+      "frames": 105,
+      "bytes": 1583609,
+      "jpegChanges": 62
+    }
+  },
+  "decodedSegments": {
+    "owner": [
+      {
+        "loads": 130,
+        "changes": 14,
+        "resets": 0,
+        "last": "[[111,65,187,255],[111,65,187,255]]",
+        "firstAt": 1792595494150,
+        "lastAt": 1792595544159,
+        "currentLive": true,
+        "sequence": 130,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "command": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "lastSampledAt": 1792595544375,
+        "lastChangeAt": 1792595542281
+      },
+      {
+        "loads": 19,
+        "changes": 3,
+        "resets": 0,
+        "last": "[[189,71,145,255],[20,142,166,255]]",
+        "firstAt": 1792595544774,
+        "lastAt": 1792595554184,
+        "currentLive": true,
+        "sequence": 19,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          20,
+          142,
+          166,
+          255
+        ],
+        "lastSampledAt": 1792595554520,
+        "lastChangeAt": 1792595551827
+      }
+    ],
+    "peer": [
+      {
+        "loads": 55,
+        "changes": 8,
+        "resets": 1,
+        "last": "[[37,89,211,255],[199,60,83,255]]",
+        "firstAt": 1792595493801,
+        "lastAt": 1792595524361,
+        "currentLive": true,
+        "sequence": 16,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          199,
+          60,
+          83,
+          255
+        ],
+        "lastSampledAt": 1792595524534,
+        "lastChangeAt": 1792595522290
+      },
+      {
+        "loads": 51,
+        "changes": 9,
+        "resets": 2,
+        "last": "[[189,71,145,255],[20,142,166,255]]",
+        "firstAt": 1792595524903,
+        "lastAt": 1792595554491,
+        "currentLive": true,
+        "sequence": 32,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          20,
+          142,
+          166,
+          255
+        ],
+        "lastSampledAt": 1792595554522,
+        "lastChangeAt": 1792595551940
+      }
+    ]
+  },
+  "decodedTotals": {
+    "owner": 149,
+    "peer": 106
+  },
+  "hostRestartedDuringPeriod": false,
+  "sourceWindowClosedDuringPeriod": false,
+  "memoryLast": {
+    "processRssBytes": 3222110208,
+    "processCount": 43,
+    "threadCount": 361,
+    "cgroup": {
+      "memory.current": "1035558912\n",
+      "memory.peak": "1042419712\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "361\n",
+      "pids.max": "384\n",
+      "pids.peak": "368\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 203804,
+        "bavail": 203804,
+        "files": 2044506,
+        "ffree": 2044342,
+        "totalBytes": 1073741824,
+        "usedBytes": 238960640,
+        "availableBytes": 834781184,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255966,
+        "bavail": 255966,
+        "files": 2044506,
+        "ffree": 2043879,
+        "totalBytes": 1073741824,
+        "usedBytes": 25305088,
+        "availableBytes": 1048436736,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryRssGrowthBytes": 87216128,
+  "oneHourVerified": false,
+  "finishedAt": "2026-10-21T15:12:36.750Z"
+}

@@ -1,0 +1,147 @@
+--- main-baseline-product.cjs
++++ main-fixed-coalescing.cjs
+@@ -58,7 +58,10 @@
+   settingsWindow,
+   server,
+   stopping = false,
++  stoppingTask,
+   quitting = false,
++  quitRequest,
++  quitShutdown,
+   quitReady = false,
+   restartTimer,
+   restarts = 0,
+@@ -165,29 +168,37 @@
+ }
+ async function stopServer() {
+   clearTimeout(restartTimer);
++  if (stoppingTask) return stoppingTask;
+   if (!server) return;
+   stopping = true;
+   const child = server;
+   server = undefined;
+-  child.stdin.end();
+-  for (
+-    let n = 0;
+-    n < 40 && child.exitCode === null && child.signalCode === null;
+-    n++
+-  )
+-    await delay(100);
+-  if (child.exitCode === null && child.signalCode === null) {
+-    child.kill("SIGINT");
++  stoppingTask = (async () => {
++    child.stdin.end();
+     for (
+       let n = 0;
+-      n < 20 && child.exitCode === null && child.signalCode === null;
++      n < 40 && child.exitCode === null && child.signalCode === null;
+       n++
+     )
+       await delay(100);
+-  }
+-  if (child.exitCode === null && child.signalCode === null)
+-    child.kill("SIGKILL");
+-  stopping = false;
++    if (child.exitCode === null && child.signalCode === null) {
++      child.kill("SIGINT");
++      for (
++        let n = 0;
++        n < 20 && child.exitCode === null && child.signalCode === null;
++        n++
++      )
++        await delay(100);
++    }
++    if (child.exitCode === null && child.signalCode === null)
++      child.kill("SIGKILL");
++  })();
++  try {
++    await stoppingTask;
++  } finally {
++    stopping = false;
++    stoppingTask = undefined;
++  }
+ }
+ async function startLocal() {
+   await mkdir(dataDir, { recursive: true, mode: 0o700 });
+@@ -374,26 +385,34 @@
+ }
+ async function requestQuit() {
+   if (quitting) return;
+-  let status = "";
++  if (quitRequest) return quitRequest;
++  quitRequest = (async () => {
++    let status = "";
++    try {
++      status = await mainWindow?.webContents.executeJavaScript(
++        "document.querySelector('.save-status')?.textContent || ''",
++      );
++    } catch {}
++    if (/저장 중|오프라인|로컬에/.test(status)) {
++      const answer = await dialog.showMessageBox(mainWindow, {
++        type: "warning",
++        message: "아직 서버에 반영되지 않은 변경이 있습니다.",
++        detail:
++          "브라우저의 로컬 복구 데이터는 이 기기에 남습니다. 연결 상태를 확인하거나 앱을 종료할 수 있습니다.",
++        buttons: ["계속 작업", "앱 종료"],
++        defaultId: 0,
++        cancelId: 0,
++      });
++      if (answer.response === 0) return;
++    }
++    quitting = true;
++    app.quit();
++  })();
+   try {
+-    status = await mainWindow?.webContents.executeJavaScript(
+-      "document.querySelector('.save-status')?.textContent || ''",
+-    );
+-  } catch {}
+-  if (/저장 중|오프라인|로컬에/.test(status)) {
+-    const answer = await dialog.showMessageBox(mainWindow, {
+-      type: "warning",
+-      message: "아직 서버에 반영되지 않은 변경이 있습니다.",
+-      detail:
+-        "브라우저의 로컬 복구 데이터는 이 기기에 남습니다. 연결 상태를 확인하거나 앱을 종료할 수 있습니다.",
+-      buttons: ["계속 작업", "앱 종료"],
+-      defaultId: 0,
+-      cancelId: 0,
+-    });
+-    if (answer.response === 0) return;
+-  }
+-  quitting = true;
+-  app.quit();
++    await quitRequest;
++  } finally {
++    quitRequest = undefined;
++  }
+ }
+ async function unloadMain() {
+   if (!mainWindow || mainWindow.isDestroyed()) return;
+@@ -530,14 +549,19 @@
+     return;
+   }
+   quitting = true;
+-  mainWindow?.destroy();
+-  settingsWindow?.destroy();
+-  void stopServer().finally(() => {
+-    quitReady = true;
+-    mainWindow?.destroy();
+-    settingsWindow?.destroy();
+-    app.quit();
+-  });
++  if (quitShutdown) return;
++  quitShutdown = Promise.resolve()
++    .then(async () => {
++      mainWindow?.destroy();
++      settingsWindow?.destroy();
++      await stopServer();
++    })
++    .finally(() => {
++      quitReady = true;
++      mainWindow?.destroy();
++      settingsWindow?.destroy();
++      app.quit();
++    });
+ });
+ app.on("window-all-closed", () => {
+   if (!quitting) app.quit();

@@ -1,0 +1,59 @@
+task: [desktop:test] node scripts/dev/desktop.mjs test
+TAP version 13
+# Subtest: macOS excludes only the experimental reporting backend and retains existing feature choices
+ok 1 - macOS excludes only the experimental reporting backend and retains existing feature choices
+  ---
+  duration_ms: 5.671041
+  type: 'test'
+  ...
+# Subtest: overlapping quit requests share one save query and dialog, and cancellation permits a later request
+ok 2 - overlapping quit requests share one save query and dialog, and cancellation permits a later request
+  ---
+  duration_ms: 4.980042
+  type: 'test'
+  ...
+# Subtest: a second stop joins the pending child cleanup after the shared server reference is detached
+ok 3 - a second stop joins the pending child cleanup after the shared server reference is detached
+  ---
+  duration_ms: 2.541709
+  type: 'test'
+  ...
+# Subtest: repeated before-quit events finalize only once and only after the owned server stops
+ok 4 - repeated before-quit events finalize only once and only after the owned server stops
+  ---
+  duration_ms: 1.233916
+  type: 'test'
+  ...
+# Subtest: server endpoint accepts HTTPS and loopback but rejects filesystem credentials or hidden URL data
+ok 5 - server endpoint accepts HTTPS and loopback but rejects filesystem credentials or hidden URL data
+  ---
+  duration_ms: 0.71225
+  type: 'test'
+  ...
+# Subtest: unprivileged web navigation supports OIDC HTTPS without permitting executable protocols
+ok 6 - unprivileged web navigation supports OIDC HTTPS without permitting executable protocols
+  ---
+  duration_ms: 0.167583
+  type: 'test'
+  ...
+# Subtest: CLI hint contains endpoint only and shell-quotes a device path
+ok 7 - CLI hint contains endpoint only and shell-quotes a device path
+  ---
+  duration_ms: 0.135459
+  type: 'test'
+  ...
+# Subtest: packaging rejects an absent completion marker, missing index and files changed during copy
+ok 8 - packaging rejects an absent completion marker, missing index and files changed during copy
+  ---
+  duration_ms: 19.785042
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.045958

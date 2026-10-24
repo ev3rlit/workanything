@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "mode": "one-hour",
+  "status": "failed",
+  "phase": "failed",
+  "at": "2026-10-21T14:41:49.503Z",
+  "targetSeconds": 3600,
+  "elapsedSeconds": 2725.962409661,
+  "traffic": {
+    "owner": {
+      "responses": 5119,
+      "bytes": 79533566,
+      "jpegChanges": 2775,
+      "lastSha": "f260311862459dc7fb5de1899f7684f6cfdf4c10b33d54b1c4cac3f172f496e1",
+      "errors": 0,
+      "statuses": {
+        "200": 5119
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T14:41:49.501Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 5066,
+      "bytes": 78796484,
+      "jpegChanges": 2753,
+      "lastSha": "f260311862459dc7fb5de1899f7684f6cfdf4c10b33d54b1c4cac3f172f496e1",
+      "errors": 0,
+      "statuses": {
+        "200": 5066,
+        "403": 4
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T14:41:49.503Z",
+      "fetchErrors": 7
+    }
+  },
+  "rounds": 45,
+  "events": 7
+}

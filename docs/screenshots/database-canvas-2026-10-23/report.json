@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "manifest": "/Users/danghamo/Documents/gituhb/workanything/.analysis/database-canvas/final-desktop-build.json",
+  "cases": [
+    "connect once → execute SQL directly on canvas → 3 visible rows and automatic personal persistence",
+    "deselection and offscreen pan preserve the private connection",
+    "write SQL rejected; last successful result remains visible",
+    "keyboard execution and empty result",
+    "in-flight SQL cancellation",
+    "resized 380px object keeps SQL actions and scrollable results accessible",
+    "disconnect preserves result; document contains SQL/result without credentials or connection ID",
+    "restart restores SQL/result without automatic reconnection or execution"
+  ]
+}

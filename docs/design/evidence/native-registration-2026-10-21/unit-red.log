@@ -1,0 +1,212 @@
+TAP version 13
+# Subtest: registration is opaque, create is private, only shared controller can input and revoke resets controller
+ok 1 - registration is opaque, create is private, only shared controller can input and revoke resets controller
+  ---
+  duration_ms: 2.350667
+  type: 'test'
+  ...
+# Subtest: ended target cannot receive input, session IDs and registrations never survive host restart
+ok 2 - ended target cannot receive input, session IDs and registrations never survive host restart
+  ---
+  duration_ms: 0.383084
+  type: 'test'
+  ...
+# Subtest: revocation is checked after queued input and duplicate target has exactly one session
+not ok 3 - revocation is checked after queued input and duplicate target has exactly one session
+  ---
+  duration_ms: 0.908
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:117:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'NATIVE_IN_USE',
+    +   status: 400
+    -   code: 'NATIVE_REGISTRATION',
+    -   status: 404
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'NATIVE_REGISTRATION'
+    status: 404
+  actual:
+  error: '선택한 OS 창은 이미 하나의 입력 세션에 연결되어 있습니다'
+  stack: |-
+    fail (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:10:9)
+    NativeHost.rpc (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:168:9)
+    TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:137:29)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:137:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: concurrent create reserves the target before opening a capture and invalid object opens nothing
+not ok 4 - concurrent create reserves the target before opening a capture and invalid object opens nothing
+  ---
+  duration_ms: 0.417875
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:162:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'NATIVE_IN_USE',
+    +   status: 400
+    -   code: 'NATIVE_REGISTRATION',
+    -   status: 404
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'NATIVE_REGISTRATION'
+    status: 404
+  actual:
+  error: '선택한 OS 창은 이미 하나의 입력 세션에 연결되어 있습니다'
+  stack: |-
+    fail (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:10:9)
+    NativeHost.rpc (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:168:9)
+    TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:184:29)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:184:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 32 explicit register/create/close cycles do not consume the outstanding-registration budget
+not ok 5 - 32 explicit register/create/close cycles do not consume the outstanding-registration budget
+  ---
+  duration_ms: 1.467541
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:196:1'
+  failureType: 'testCodeFailure'
+  error: '등록은 최대 16개입니다'
+  code: 'NATIVE_LIMIT'
+  stack: |-
+    fail (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:10:9)
+    NativeHost.register (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:107:7)
+    async TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:202:26)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 16 currently unused registrations remain bounded and consuming one frees its slot
+not ok 6 - 16 currently unused registrations remain bounded and consuming one frees its slot
+  ---
+  duration_ms: 0.453125
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:213:1'
+  failureType: 'testCodeFailure'
+  error: '등록은 최대 16개입니다'
+  code: 'NATIVE_LIMIT'
+  stack: |-
+    fail (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:10:9)
+    NativeHost.register (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:107:7)
+    async TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:223:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: four current sessions or pending opens remain bounded; replay is404 even at capacity
+not ok 7 - four current sessions or pending opens remain bounded; replay is404 even at capacity
+  ---
+  duration_ms: 0.493333
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:229:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      Comparison {
+    +   code: 'NATIVE_LIMIT',
+    +   status: 400
+    -   code: 'NATIVE_REGISTRATION',
+    -   status: 404
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'NATIVE_REGISTRATION'
+    status: 404
+  actual:
+  error: '동시 연결은 최대 4개입니다'
+  stack: |-
+    fail (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:10:9)
+    NativeHost.rpc (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:152:9)
+    create (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:237:32)
+    TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:242:24)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:242:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: failed opens consume their one-shot IDs, release pending targets and permit32 explicit retries
+not ok 8 - failed opens consume their one-shot IDs, release pending targets and permit32 explicit retries
+  ---
+  duration_ms: 1.355459
+  type: 'test'
+  location: '/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:248:1'
+  failureType: 'testCodeFailure'
+  error: '등록은 최대 16개입니다'
+  code: 'NATIVE_LIMIT'
+  stack: |-
+    fail (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:10:9)
+    NativeHost.register (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/policy.cjs:107:7)
+    async TestContext.<anonymous> (/Users/danghamo/Documents/gituhb/workanything/apps/native-host/tests/policy.test.cjs:253:26)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a failure after a capture handle is allocated closes it and never revives its consumed ID
+ok 9 - a failure after a capture handle is allocated closes it and never revives its consumed ID
+  ---
+  duration_ms: 0.489708
+  type: 'test'
+  ...
+# Subtest: bounded queue cannot postpone immediate sharing revocation and queued peer frames are denied
+ok 10 - bounded queue cannot postpone immediate sharing revocation and queued peer frames are denied
+  ---
+  duration_ms: 0.653084
+  type: 'test'
+  ...
+# Subtest: control revocation during OS focus preparation is checked immediately before XTest dispatch
+ok 11 - control revocation during OS focus preparation is checked immediately before XTest dispatch
+  ---
+  duration_ms: 0.235
+  type: 'test'
+  ...
+# Subtest: ended capture blocks input even while process/window identity still matches and registration cannot be reused
+ok 12 - ended capture blocks input even while process/window identity still matches and registration cannot be reused
+  ---
+  duration_ms: 0.149916
+  type: 'test'
+  ...
+# Subtest: display permission is limited to pending own local main frame and rejects camera/audio/other origins
+ok 13 - display permission is limited to pending own local main frame and rejects camera/audio/other origins
+  ---
+  duration_ms: 0.097584
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 7
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.442167

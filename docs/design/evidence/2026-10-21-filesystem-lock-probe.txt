@@ -1,0 +1,14 @@
+import fcntl, subprocess, sys, json, os
+if len(sys.argv)>1:
+ with open(sys.argv[1],"r+b") as f:
+  try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB); locked=True
+  except BlockingIOError: locked=False
+ print(json.dumps({"secondLockAcquired":locked}))
+else:
+ for folder in ["/tmp", "/probe"]:
+  name=folder+"/wa-lock-test-"+str(os.getpid())
+  with open(name,"w+b") as f:
+   fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+   r=subprocess.run([sys.executable,__file__,name],text=True,capture_output=True,check=True)
+   print(json.dumps({"filesystem":folder,**json.loads(r.stdout)}))
+  os.unlink(name)

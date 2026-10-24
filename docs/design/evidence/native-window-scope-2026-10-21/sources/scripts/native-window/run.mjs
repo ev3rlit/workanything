@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateWebBuild } from '../../apps/web/build-ready.mjs';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), id = randomUUID().slice(0, 8), name = `wa-native-product-${id}`;
+const run = path.join(root, '.analysis/product-runs', `${new Date().toISOString().replace(/[:.]/g, '-')}-native-window-${id}`), privateDir = await mkdtemp(path.join(tmpdir(), 'wa-native-product-'));
+await mkdir(run, { recursive: true, mode: 0o700 });
+const hostOnly = process.env.WA_NATIVE_WINDOW_HOST_ONLY === '1';
+const productScript=process.env.WA_NATIVE_WINDOW_PRODUCT_SCRIPT??'product.mjs';assert(['product.mjs','scope-lifecycle.mjs'].includes(productScript));
+const diagnosticScript = process.env.WA_NATIVE_WINDOW_DIAGNOSTIC_SCRIPT ?? 'host-smoke.mjs';assert(['host-smoke.mjs','focus-fault.mjs','buffer-isolation.mjs','input-order.mjs'].includes(diagnosticScript));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex'), report = { schemaVersion: 1, startedAt: new Date().toISOString(), status: 'running', sourceHashes: {} };
+async function execute(binary, args, timeout = 30000, live = false) { const child = spawn(binary, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] }); let out = '', errors = ''; child.stdout.on('data', bytes => { out += bytes; if (live) process.stdout.write(bytes); }); child.stderr.on('data', bytes => { errors = (errors + bytes).slice(-12000); if (live) process.stderr.write(bytes); }); const timer = setTimeout(() => child.kill('SIGKILL'), timeout); try { const [code] = await once(child, 'close'); assert.equal(code, 0, errors); return args[0] === 'logs' ? out + errors : out; } finally { clearTimeout(timer); } }
+const docker = (...args) => execute('docker', args);
+async function freeze(relative, to) { const bytes = await readFile(path.join(root, relative)); report.sourceHashes[relative] = hash(bytes); await mkdir(path.dirname(to), { recursive: true }); await writeFile(to, bytes); }
+async function tree(relative, to) { for (const entry of await readdir(path.join(root, relative), { withFileTypes: true })) { if (['dist', 'node_modules', '.DS_Store'].includes(entry.name) || (relative === 'apps/desktop' && ['resources', 'tests'].includes(entry.name))) continue; const from = path.join(relative, entry.name), target = path.join(to, entry.name); if (entry.isDirectory()) await tree(from, target); else if (entry.isFile()) await freeze(from, target); } }
+try {
+  const web = await validateWebBuild(path.join(root, 'apps/web/dist')); await cp(path.join(root, 'apps/web/dist'), path.join(privateDir, 'web'), { recursive: true }); report.web = { sha256: web.sha256, builtAt: web.manifest.builtAt }; assert.equal((await validateWebBuild(path.join(privateDir, 'web'))).sha256, web.sha256);
+  await tree('crates', path.join(privateDir, 'crates')); for (const file of ['Cargo.toml', 'Cargo.lock']) await freeze(file, path.join(privateDir, file));
+  await freeze('deploy/Dockerfile', path.join(privateDir, 'Server.Dockerfile')); await tree('apps/native-host', path.join(privateDir, 'native-host')); await tree('apps/desktop', path.join(privateDir, 'desktop'));  await tree('scripts/native-window', path.join(privateDir, 'scripts')); await freeze('deploy/native-host/verification.Dockerfile', path.join(privateDir, 'Verification.Dockerfile'));
+  for (const file of ['apps/web/src/NativeWindowPanel.tsx', 'apps/web/src/liveFrame.ts', 'apps/web/src/native-window.css', 'apps/web/src/content.tsx', 'apps/web/src/Inspector.tsx', 'apps/web/src/importExport.ts', 'deploy/browser-host/seccomp.workanything.json']) report.sourceHashes[file] = hash(await readFile(path.join(root, file)));
+  const rust = hash(JSON.stringify(Object.entries(report.sourceHashes).filter(([file]) => file.startsWith('crates/') || file.startsWith('Cargo.')).sort())), binaries = `workanything-native-binaries:${rust.slice(0, 12)}`, image = `workanything-native-product:${id}`;
+  if (!hostOnly) { console.log('Build frozen current Linux server/CLI'); await execute('docker', ['build', '--quiet', '--target', 'rust', '--tag', binaries, '--file', path.join(privateDir, 'Server.Dockerfile'), privateDir], 900000, true);
+  report.binaryImage = JSON.parse(await docker('image', 'inspect', binaries))[0].Id; report.rustSha256 = rust;
+  await writeFile(path.join(privateDir, 'freeze.json'), JSON.stringify({ web: report.web, sources: report.sourceHashes }));
+  await execute('docker', ['build', '--quiet', '--tag', image, '--build-arg', `BINARY_IMAGE=${binaries}`, '--file', path.join(privateDir, 'Verification.Dockerfile'), privateDir], 300000, true);
+  }
+  const runtimeImage = hostOnly ? process.env.WA_NATIVE_WINDOW_DIAGNOSTIC_IMAGE : image; assert(runtimeImage); report.diagnosticOnly = hostOnly;report.currentNativeHostOverlay=hostOnly;report.diagnosticScript=hostOnly?diagnosticScript:null;report.productScript=hostOnly?null:productScript;
+  report.image = JSON.parse(await docker('image', 'inspect', runtimeImage))[0].Id;
+  await docker('run', '--detach', '--name', name, '--network', 'none', ...(hostOnly&&diagnosticScript==='buffer-isolation.mjs'?['--no-healthcheck']:[]), '--init', '--read-only', '--tmpfs', '/tmp:rw,size=1g,mode=1777', '--tmpfs', '/home/node:rw,size=200m,uid=1000,gid=1000', '--shm-size', '1g', '--memory', '3g', '--pids-limit', '384', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', '--security-opt', `seccomp=${path.join(root, 'deploy/browser-host/seccomp.workanything.json')}`, '--mount', `type=bind,src=${run},dst=/output`, ...(hostOnly ? ['--mount', `type=bind,src=${privateDir}/native-host,dst=/app/native-host,readonly`, '--mount', `type=bind,src=${privateDir}/scripts,dst=/app/scripts/native-window,readonly`] : []), runtimeImage, ...(hostOnly ? ['node', `/app/scripts/native-window/${diagnosticScript}`] : productScript==='product.mjs'?[]:['node', `/app/scripts/native-window/${productScript}`]));
+  const config = JSON.parse(await docker('inspect', name))[0]; assert.equal(config.Config.User, 'node'); assert.equal(config.HostConfig.NetworkMode, 'none'); assert(config.HostConfig.ReadonlyRootfs); assert(!config.HostConfig.Privileged);
+  report.isolation = { nonRoot: true, network: 'none', readOnlyRoot: true, capDropAll: true, noNewPrivileges: true, selectedOwnFixtureOnly: true,memoryBytes:config.HostConfig.Memory,sharedMemoryBytes:config.HostConfig.ShmSize,pidsLimit:config.HostConfig.PidsLimit,...(hostOnly&&diagnosticScript==='buffer-isolation.mjs'?{inheritedHealthcheckDisabled:true,inheritedHealthcheckReason:'Unused BrowserHost4788 probe; actual native host/API/stream checks remain active'}:{}) };
+  const deadlineMs=hostOnly&&diagnosticScript==='buffer-isolation.mjs'?300000:180000;report.executionDeadlineMs=deadlineMs;
+  const end = Date.now() + deadlineMs; let done = false; while (Date.now() < end) { const state = JSON.parse(await docker('inspect', '--format', '{{json .State}}', name)); if (!state.Running) { done = true; report.exitCode = state.ExitCode; break; } await new Promise(resolve => setTimeout(resolve, 750)); }
+  assert(done, `Native window execution${deadlineMs}ms deadline`); report.product = JSON.parse(await readFile(path.join(run, 'native-window-product.json'), 'utf8')); assert.equal(report.product.status, 'passed', report.product.error); assert.equal(report.exitCode, 0); report.status = 'passed';
+} catch (error) { report.status = 'failed'; report.error = error.message; process.exitCode = 1; console.error(error.message); }
+finally { await docker('logs', name).then(out => writeFile(path.join(run, 'container.log'), out)).catch(() => {}); await docker('rm', '--force', name).catch(() => {}); await rm(privateDir, { recursive: true, force: true }); report.privateFixtureRemoved = true; report.changedSources = []; for (const [file, sha] of Object.entries(report.sourceHashes)) if (hash(await readFile(path.join(root, file))) !== sha) report.changedSources.push(file); report.finishedAt = new Date().toISOString(); await writeFile(path.join(run, 'native-window.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' }); console.log(`Evidence: ${path.relative(root, path.join(run, 'native-window.json'))}`); }

@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T14:39:28.230Z",
+  "package": {
+    "builtAt": "2026-10-21T14:18:18.670Z",
+    "manifest": ".analysis/product-runs/2026-10-21T14-18-03-190Z-desktop-quit-trace-package-69df7e30/diagnostic-desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "86028a6dbb0a8b246ea7914951d38b211c096f8b3c0c62011cb68f9b85f5c31d",
+    "manifestSha256": "9de7295affde7a27a182e3ab81bade859e47fea2d4ba94f94c7c60e913949344",
+    "diagnosticOnly": true,
+    "originalManifestSha256": "62ea47e96185f187aa55792b28c3c4ffb5207b476aed11731b666dc7ba20d3dc",
+    "originalMainSha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+    "diagnosticMainSha256": "b8b42abfe0fe071dfe02137d2e983c63407b02fcf011c982da5ad657dec41a69"
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T14:39:35.985Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T14:39:38.132Z",
+          "rendererAt": 1792593578128,
+          "connection": "unknown",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:38.198Z",
+          "rendererAt": 1792593578195,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": null
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:38.271Z",
+          "rendererAt": 1792593578254,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:38.337Z",
+          "rendererAt": 1792593578335,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:39.949Z",
+          "rendererAt": 1792593579947,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:40.028Z",
+          "rendererAt": 1792593580027,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:36.348Z",
+          "stage": "native-startup",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"trace-enabled\",\"sequence\":1,\"at\":1792593576347,\"pid\":57346,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":0,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[]}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:36.391Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:36.949Z",
+          "stage": "connect-renderer-cdp",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"window-created\",\"sequence\":2,\"at\":1792593576949,\"pid\":57346,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":0,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:37.143Z",
+          "stage": "open-gpu-canvas",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"window-created\",\"sequence\":3,\"at\":1792593577142,\"pid\":57346,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":0,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":2,\"resourceTypes\":[\"FSReqCallback\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":2}\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T14:39:41.541Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.048Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":4,\"at\":1792593582047,\"pid\":57346,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":1,\"defaultPreventedAtHandler\":false}\n[WA_QUIT_TRACE]{\"event\":\"before-quit-prevented\",\"sequence\":5,\"at\":1792593582047,\"pid\":57346,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.048Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"request-quit-start\",\"sequence\":6,\"at\":1792593582047,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n[WA_QUIT_TRACE]{\"event\":\"save-query-start\",\"sequence\":7,\"at\":1792593582047,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.048Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"save-query-result\",\"sequence\":8,\"at\":1792593582048,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1,\"queryCompleted\":true,\"statusPresent\":true,\"guardWouldWarn\":false,\"offline\":false,\"saving\":false,\"serverSaved\":true,\"deviceStored\":true,\"deviceBusy\":false}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.048Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"request-quit-accepted\",\"sequence\":9,\"at\":1792593582048,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":10,\"at\":1792593582048,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":2,\"defaultPreventedAtHandler\":false}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.048Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit-prevented\",\"sequence\":11,\"at\":1792593582048,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":true,\"windowCount\":2,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":2}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.048Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"window-closed-observer\",\"sequence\":12,\"at\":1792593582048,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":true,\"settingsPresent\":true,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":1}\n[WA_QUIT_TRACE]{\"event\":\"main-window-closed\",\"sequence\":13,\"at\":1792593582048,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":true,\"settingsPresent\":true,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"]}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.050Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"window-closed-observer\",\"sequence\":14,\"at\":1792593582050,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":true,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":2}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.055Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"stop-server-start\",\"sequence\":15,\"at\":1792593582055,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57350,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"stopId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.055Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"server-child-stdin-ended\",\"sequence\":16,\"at\":1792593582055,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"stopId\":1,\"childPid\":57350}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.056Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"webcontents-destroyed\",\"sequence\":17,\"at\":1792593582056,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\",\"Timeout\"],\"windowId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.058Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"webcontents-destroyed\",\"sequence\":18,\"at\":1792593582057,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\",\"Timeout\"],\"windowId\":2}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.064Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"server-child-exit\",\"sequence\":19,\"at\":1792593582063,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\",\"Timeout\"],\"stopId\":1,\"childPid\":57350,\"code\":0,\"signal\":null}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.156Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"stop-server-done\",\"sequence\":20,\"at\":1792593582156,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"stopId\":1,\"childPid\":57350,\"code\":0,\"signal\":null}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.156Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit-stop-finally\",\"sequence\":21,\"at\":1792593582156,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":2}\n[WA_QUIT_TRACE]{\"event\":\"quit-ready\",\"sequence\":22,\"at\":1792593582156,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":2}\n[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":23,\"at\":1792593582156,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":3,\"defaultPreventedAtHandler\":false}\n[WA_QUIT_TRACE]{\"event\":\"will-quit\",\"sequence\":24,\"at\":1792593582156,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"defaultPreventedAtObserver\":false}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.156Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"node-exit\",\"sequence\":25,\"at\":1792593582156,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"code\":0}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:42.156Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"quit\",\"sequence\":26,\"at\":1792593582156,\"pid\":57346,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"defaultPreventedAtObserver\":false,\"code\":0}\n"
+        },
+        {
+          "event": "quit-wait-state",
+          "at": "2026-10-21T14:39:42.551Z",
+          "stage": "normal-appkit-termination",
+          "appAlive": true,
+          "serverAlive": false,
+          "exitCode": null,
+          "signal": null
+        },
+        {
+          "event": "quit-wait-state",
+          "at": "2026-10-21T14:39:43.051Z",
+          "stage": "normal-appkit-termination",
+          "appAlive": true,
+          "serverAlive": false,
+          "exitCode": null,
+          "signal": null
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T14:39:43.082Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T14:39:43.083Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 57346,
+      "comparisonArgv": {
+        "appPid": 57346,
+        "spawnArgs": [
+          "--remote-debugging-port=0",
+          "--remote-debugging-address=127.0.0.1",
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "observedFeatureArguments": [
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "gpuSecuritySwitchesUnchanged": true
+      },
+      "serverPid": 57350,
+      "ready": true,
+      "instanceId": "ec3a6840-916f-4535-b4b6-1853f2f7e4d4",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.5131999998092651,
+      "gpu": {
+        "effectTimeBefore": 0.5131999998092651,
+        "effectTimeAfter": 1.6211999998092652,
+        "metrics": {
+          "renders": 10,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 96.40000057220459,
+          "maxMs": 69.59999990463257,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 24.90000009536743,
+          "captureMaxMs": 24.90000009536743,
+          "encodeTotalMs": 17.700000286102295,
+          "encodeMaxMs": 6.299999713897705,
+          "encodedBytes": 121694
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-1.png",
+        "screenshotSha256": "51063e3cf04dbc6eaad6b7158f190ab35a00a0977ab8b0bf27cb9af1ccb3dcd9"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "a82aa9b7-8529-4453-8b1d-367c3182dd2b",
+        "appliedRevision": "30271a07-f874-4fc1-8084-d3021ad463b7",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:39:41.541Z",
+        "files": [],
+        "durationMs": 7.533041999999114,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T14:39:40.028Z",
+        "rendererAt": 1792593580027,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 1541.9045419999984,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:39:43.087Z",
+        "files": [],
+        "durationMs": 4.305749999999534,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T14:39:43.087Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.348Z",
+          "rendererAt": 1792593584291,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.387Z",
+          "rendererAt": 1792593584356,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.388Z",
+          "rendererAt": 1792593584380,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.388Z",
+          "rendererAt": 1792593584385,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T14:39:44.458Z",
+          "rendererAt": 1792593584456,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.500Z",
+          "rendererAt": 1792593584498,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.548Z",
+          "rendererAt": 1792593584521,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.550Z",
+          "rendererAt": 1792593584543,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:44.593Z",
+          "rendererAt": 1792593584591,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:46.109Z",
+          "rendererAt": 1792593586108,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:46.189Z",
+          "rendererAt": 1792593586188,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:43.281Z",
+          "stage": "native-startup",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"trace-enabled\",\"sequence\":1,\"at\":1792593583281,\"pid\":57408,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":0,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[]}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:43.292Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:43.815Z",
+          "stage": "connect-renderer-cdp",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"window-created\",\"sequence\":2,\"at\":1792593583814,\"pid\":57408,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":0,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":1}\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T14:39:47.697Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.731Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":3,\"at\":1792593587730,\"pid\":57408,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":1,\"defaultPreventedAtHandler\":false}\n[WA_QUIT_TRACE]{\"event\":\"before-quit-prevented\",\"sequence\":4,\"at\":1792593587730,\"pid\":57408,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.731Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"request-quit-start\",\"sequence\":5,\"at\":1792593587730,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n[WA_QUIT_TRACE]{\"event\":\"save-query-start\",\"sequence\":6,\"at\":1792593587730,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.731Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"save-query-result\",\"sequence\":7,\"at\":1792593587731,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1,\"queryCompleted\":true,\"statusPresent\":true,\"guardWouldWarn\":false,\"offline\":false,\"saving\":false,\"serverSaved\":true,\"deviceStored\":true,\"deviceBusy\":false}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.731Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"request-quit-accepted\",\"sequence\":8,\"at\":1792593587731,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.731Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":9,\"at\":1792593587731,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":2,\"defaultPreventedAtHandler\":false}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.731Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit-prevented\",\"sequence\":10,\"at\":1792593587731,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":2}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.731Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"window-closed-observer\",\"sequence\":11,\"at\":1792593587731,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":1}\n[WA_QUIT_TRACE]{\"event\":\"main-window-closed\",\"sequence\":12,\"at\":1792593587731,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"]}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.740Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"stop-server-start\",\"sequence\":13,\"at\":1792593587740,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57417,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"stopId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.740Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"server-child-stdin-ended\",\"sequence\":14,\"at\":1792593587740,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"stopId\":1,\"childPid\":57417}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.741Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"webcontents-destroyed\",\"sequence\":15,\"at\":1792593587741,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\",\"Timeout\"],\"windowId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.745Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"server-child-exit\",\"sequence\":16,\"at\":1792593587745,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\",\"Timeout\"],\"stopId\":1,\"childPid\":57417,\"code\":0,\"signal\":null}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.841Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"stop-server-done\",\"sequence\":17,\"at\":1792593587841,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"stopId\":1,\"childPid\":57417,\"code\":0,\"signal\":null}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:47.841Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit-stop-finally\",\"sequence\":18,\"at\":1792593587841,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":2}\n[WA_QUIT_TRACE]{\"event\":\"quit-ready\",\"sequence\":19,\"at\":1792593587841,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":2}\n[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":20,\"at\":1792593587841,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":3,\"defaultPreventedAtHandler\":false}\n[WA_QUIT_TRACE]{\"event\":\"will-quit\",\"sequence\":21,\"at\":1792593587841,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"defaultPreventedAtObserver\":false}\n[WA_QUIT_TRACE]{\"event\":\"node-exit\",\"sequence\":22,\"at\":1792593587841,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"code\":0}\n[WA_QUIT_TRACE]{\"event\":\"quit\",\"sequence\":23,\"at\":1792593587841,\"pid\":57408,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"defaultPreventedAtObserver\":false,\"code\":0}\n"
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T14:39:48.206Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T14:39:48.206Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 57408,
+      "comparisonArgv": {
+        "appPid": 57408,
+        "spawnArgs": [
+          "--remote-debugging-port=0",
+          "--remote-debugging-address=127.0.0.1",
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "observedFeatureArguments": [
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "gpuSecuritySwitchesUnchanged": true
+      },
+      "serverPid": 57417,
+      "ready": true,
+      "instanceId": "2ae08803-10c6-4a7e-9146-7361eb99ec00",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.4377999997138977,
+      "gpu": {
+        "effectTimeBefore": 0.4377999997138977,
+        "effectTimeAfter": 1.3085,
+        "metrics": {
+          "renders": 9,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 158.5,
+          "maxMs": 127.90000009536743,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 16,
+          "captureMaxMs": 16,
+          "encodeTotalMs": 12.800000667572021,
+          "encodeMaxMs": 3.200000286102295,
+          "encodedBytes": 121670
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-2.png",
+        "screenshotSha256": "47646fb09de87e055c72a0ec1dea386a0b9f6e642b44df96e749647bc59f754c"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "277be08c-4d11-4deb-8252-871d4c6885be",
+        "appliedRevision": "42e04e44-6518-4d1a-bacb-e10bf7fc84d6",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:39:47.697Z",
+        "files": [],
+        "durationMs": 6.463458000001992,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T14:39:46.189Z",
+        "rendererAt": 1792593586188,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 509.2775839999995,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:39:48.212Z",
+        "files": [],
+        "durationMs": 5.443416000001889,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "stage": "complete",
+      "startedAt": "2026-10-21T14:39:48.212Z",
+      "noNodeInspector": true,
+      "rendererCdpOnly": true,
+      "rendererObservations": [
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:49.263Z",
+          "rendererAt": 1792593589262,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:49.290Z",
+          "rendererAt": 1792593589289,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:49.295Z",
+          "rendererAt": 1792593589293,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "beforeunload",
+          "receivedAt": "2026-10-21T14:39:49.301Z",
+          "rendererAt": 1792593589298,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "pagehide",
+          "receivedAt": "2026-10-21T14:39:49.307Z",
+          "rendererAt": 1792593589303,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:49.342Z",
+          "rendererAt": 1792593589341,
+          "connection": "connecting",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:49.368Z",
+          "rendererAt": 1792593589366,
+          "connection": "online",
+          "serverSaved": false,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 1
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:49.370Z",
+          "rendererAt": 1792593589370,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:49.437Z",
+          "rendererAt": 1792593589434,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:50.991Z",
+          "rendererAt": 1792593590990,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": false,
+          "deviceBusy": true,
+          "guardWouldWarn": true,
+          "localError": false,
+          "pending": 0
+        },
+        {
+          "event": "status",
+          "receivedAt": "2026-10-21T14:39:51.071Z",
+          "rendererAt": 1792593591070,
+          "connection": "online",
+          "serverSaved": true,
+          "deviceStored": true,
+          "deviceBusy": false,
+          "guardWouldWarn": false,
+          "localError": false,
+          "pending": 0
+        }
+      ],
+      "processEvents": [
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:48.397Z",
+          "stage": "native-startup",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"trace-enabled\",\"sequence\":1,\"at\":1792593588396,\"pid\":57463,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":0,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[]}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:48.413Z",
+          "stage": "native-startup",
+          "text": "\nDevTools listening on [fixture-url]\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:48.885Z",
+          "stage": "connect-renderer-cdp",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"window-created\",\"sequence\":2,\"at\":1792593588885,\"pid\":57463,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":0,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":1}\n"
+        },
+        {
+          "event": "appkit-termination-request",
+          "at": "2026-10-21T14:39:52.577Z",
+          "stage": "normal-appkit-termination"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.616Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":3,\"at\":1792593592616,\"pid\":57463,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":1,\"defaultPreventedAtHandler\":false}\n[WA_QUIT_TRACE]{\"event\":\"before-quit-prevented\",\"sequence\":4,\"at\":1792593592616,\"pid\":57463,\"requestSequence\":0,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.617Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"request-quit-start\",\"sequence\":5,\"at\":1792593592616,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n[WA_QUIT_TRACE]{\"event\":\"save-query-start\",\"sequence\":6,\"at\":1792593592616,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.617Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"save-query-result\",\"sequence\":7,\"at\":1792593592617,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":false,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1,\"queryCompleted\":true,\"statusPresent\":true,\"guardWouldWarn\":false,\"offline\":false,\"saving\":false,\"serverSaved\":true,\"deviceStored\":true,\"deviceBusy\":false}\n[WA_QUIT_TRACE]{\"event\":\"request-quit-accepted\",\"sequence\":8,\"at\":1792593592617,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":1,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"requestId\":1}\n[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":9,\"at\":1792593592617,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":2,\"defaultPreventedAtHandler\":false}\n[WA_QUIT_TRACE]{\"event\":\"before-quit-prevented\",\"sequence\":10,\"at\":1792593592617,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":false,\"settingsPresent\":false,\"windowCount\":1,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"beforeQuitId\":2}\n[WA_QUIT_TRACE]{\"event\":\"window-closed-observer\",\"sequence\":11,\"at\":1792593592617,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"windowId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.617Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"main-window-closed\",\"sequence\":12,\"at\":1792593592617,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":0,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":true,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"]}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.625Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"stop-server-start\",\"sequence\":13,\"at\":1792593592625,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":57466,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"stopId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.625Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"server-child-stdin-ended\",\"sequence\":14,\"at\":1792593592625,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\"],\"stopId\":1,\"childPid\":57466}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.625Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"webcontents-destroyed\",\"sequence\":15,\"at\":1792593592625,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\",\"Timeout\"],\"windowId\":1}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.630Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"server-child-exit\",\"sequence\":16,\"at\":1792593592630,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":true,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"SimpleShutdownWrap\",\"SimpleShutdownWrap\",\"PipeWrap\",\"PipeWrap\",\"ProcessWrap\",\"PipeWrap\",\"Timeout\"],\"stopId\":1,\"childPid\":57466,\"code\":0,\"signal\":null}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.726Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"stop-server-done\",\"sequence\":17,\"at\":1792593592726,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"stopId\":1,\"childPid\":57466,\"code\":0,\"signal\":null}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.726Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"before-quit-stop-finally\",\"sequence\":18,\"at\":1792593592726,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":false,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":2}\n[WA_QUIT_TRACE]{\"event\":\"quit-ready\",\"sequence\":19,\"at\":1792593592726,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":2,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":2}\n[WA_QUIT_TRACE]{\"event\":\"before-quit\",\"sequence\":20,\"at\":1792593592726,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"beforeQuitId\":3,\"defaultPreventedAtHandler\":false}\n[WA_QUIT_TRACE]{\"event\":\"will-quit\",\"sequence\":21,\"at\":1792593592726,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"defaultPreventedAtObserver\":false}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.726Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"node-exit\",\"sequence\":22,\"at\":1792593592726,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"code\":0}\n"
+        },
+        {
+          "event": "child-stderr",
+          "at": "2026-10-21T14:39:52.726Z",
+          "stage": "normal-appkit-termination",
+          "text": "[WA_QUIT_TRACE]{\"event\":\"quit\",\"sequence\":23,\"at\":1792593592726,\"pid\":57463,\"requestSequence\":1,\"stopSequence\":1,\"beforeQuitSequence\":3,\"quitting\":true,\"quitReady\":true,\"stopping\":false,\"serverPid\":null,\"serverExitCode\":null,\"mainPresent\":false,\"mainDestroyed\":true,\"settingsPresent\":false,\"windowCount\":0,\"resourceTypes\":[\"PipeWrap\"],\"defaultPreventedAtObserver\":false,\"code\":0}\n"
+        },
+        {
+          "event": "child-exit",
+          "at": "2026-10-21T14:39:52.786Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "event": "child-stdio-close",
+          "at": "2026-10-21T14:39:52.786Z",
+          "stage": "normal-appkit-termination",
+          "code": 0,
+          "signal": null
+        }
+      ],
+      "appPid": 57463,
+      "comparisonArgv": {
+        "appPid": 57463,
+        "spawnArgs": [
+          "--remote-debugging-port=0",
+          "--remote-debugging-address=127.0.0.1",
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "observedFeatureArguments": [
+          "--disable-features=DeclarativePerformanceObserver"
+        ],
+        "gpuSecuritySwitchesUnchanged": true
+      },
+      "serverPid": 57466,
+      "ready": true,
+      "instanceId": "97586175-043e-42e4-8ecf-ea0c73146891",
+      "visibilityBefore": {
+        "state": "visible",
+        "focus": true
+      },
+      "visibilityAfter": {
+        "state": "visible",
+        "focus": true
+      },
+      "effectTimeBefore": 0.4485,
+      "gpu": {
+        "effectTimeBefore": 0.4485,
+        "effectTimeAfter": 1.3054000000953674,
+        "metrics": {
+          "renders": 10,
+          "errors": 0,
+          "workerRestarts": 0,
+          "totalMs": 65,
+          "maxMs": 40.59999990463257,
+          "queuePeak": 6,
+          "embeddedFontBytes": 0,
+          "captures": 1,
+          "captureTotalMs": 25.699999809265137,
+          "captureMaxMs": 25.699999809265137,
+          "encodeTotalMs": 12.699999809265137,
+          "encodeMaxMs": 2.3000001907348633,
+          "encodedBytes": 121734
+        },
+        "angularSamples": {
+          "gpu-angular": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-zero": [
+            [
+              211,
+              89,
+              153,
+              255
+            ],
+            [
+              190,
+              91,
+              162,
+              255
+            ]
+          ],
+          "gpu-angular-turn": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ],
+          "gpu-angular-negative": [
+            [
+              83,
+              101,
+              206,
+              255
+            ],
+            [
+              165,
+              94,
+              172,
+              255
+            ]
+          ]
+        },
+        "screenshot": "gpu-canvas-3.png",
+        "screenshotSha256": "ce45e76eb21c1338fe4724cc4db1ee563fcca2d6b3e841dba318c5ce917b1f3b"
+      },
+      "rendererDebuggerDisconnected": true,
+      "documentSurvivedDetach": {
+        "nativeClientId": "477caa8c-7007-4176-8d89-20ed25082670",
+        "appliedRevision": "c9a7514b-431c-4c0b-99a0-fecccf7c2f94",
+        "sameSocketAfterNewPeerChange": true
+      },
+      "performanceStoreBeforeQuit": {
+        "observedAt": "2026-10-21T14:39:52.577Z",
+        "files": [],
+        "durationMs": 4.38445800000045,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "rendererStateAtQuitRequest": {
+        "event": "status",
+        "receivedAt": "2026-10-21T14:39:51.071Z",
+        "rendererAt": 1792593591070,
+        "connection": "online",
+        "serverSaved": true,
+        "deviceStored": true,
+        "deviceBusy": false,
+        "guardWouldWarn": false,
+        "localError": false,
+        "pending": 0
+      },
+      "normalTerminationRequested": true,
+      "exitMs": 209.3906670000033,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "performanceStoreAfterQuit": {
+        "observedAt": "2026-10-21T14:39:52.793Z",
+        "files": [],
+        "durationMs": 6.7583750000012515,
+        "method": "Read-only directory/stat inspection of this own disposable profile. The Chromium-defined DPO database is never opened or read."
+      },
+      "ownerRecordRemoved": true
+    }
+  ],
+  "sourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "b3d0d42c5bd68e1c56a0f728c1257f97a977d63190fbb1f62e49b47f1caa008a",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "diagnosticComparison": {
+    "feature": "DeclarativePerformanceObserver",
+    "argument": "--disable-features=DeclarativePerformanceObserver",
+    "fixedPackageManifestSha256": "9de7295affde7a27a182e3ab81bade859e47fea2d4ba94f94c7c60e913949344",
+    "chromiumCommit": "dd78960ccd8a03a2fe1f629543d27783885b78e9",
+    "guardSources": [
+      {
+        "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/content/browser/storage_partition_impl.cc",
+        "sha256": "4b6338ca50957ea1ff759ace79aa048178d8161b049a7b65c6bc6015eb39626e",
+        "lines": "1613-1617"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+        "sha256": "5392a91cb03f5d0a427d5e0a0a06c9c1ef4f00cc8499dbce28fd7eec3a5a6e02",
+        "lines": "2228-2238"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/content/browser/declarative_performance_observer/declarative_performance_observer_store.cc",
+        "sha256": "bb381cfaa0d644b01be42f0364b3dd4a5c8c3c9a2042580e45de7745378b13c9",
+        "lines": "36-37,375-397,551-566"
+      }
+    ],
+    "scope": "Diagnostic feature comparison only. Original-phase main, GPU scene, sandbox/security,12s deadline and normal quit assertions are unchanged. This is not a canonical product feature decision."
+  },
+  "sdk": {
+    "version": "1.64.1",
+    "coreBundleSha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+    "contract": "Installed connectOverCDPImpl supplies browserProcess.close=doClose; doClose awaits transport closeAndWait and artifact cleanup. Public Browser.close disconnects this connection, rather than issuing Electron app.quit."
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T14:39:52.827Z",
+  "changedSources": [],
+  "scope": "3/3 normal quit rounds passed. The planned probe reuses one private local-server profile and GPU-active shared canvas. No Node inspector. Renderer CDP observes time shader/effect progress, then public Browser.close disconnects. Independent authenticated peer observes the same native client applying a new revision after detach. Only normal exact-PID AppKit quit with exit0/server-owner cleanup counts as pass; original product source/bundle unchanged; separate insertion-only diagnostic main stderr trace enabled, no GPU or sandbox disabling/physical input claim.",
+  "diagnosticLimits": [
+    "Save-state and renderer unload observers send only status codes/booleans to this fixture-owned loopback receiver after CDP detach. They do not prevent unload, autoaccept dialogs, replace product methods or wait for device durability before the original quit request.",
+    "An after-deadline own-PID sample and renderer-CDP reattachment never turn the original12s failure into a pass. This explicitly selected diagnostic repack additionally records main-process quit/save-query/native-dialog decisions as generic structured stderr; it does not modify those decisions.",
+    "At most one slow-tail sample is triggered when the exact owned app remains alive beyond2s while its server is already gone. Sampling has observer overhead and can perturb timing; it is not a product shutdown change or a relaxed12s criterion.",
+    "Only DeclarativePerformanceObserver is disabled in this explicitly opted-in comparison on the immutable original-phase diagnostic package. A small passing comparison does not establish long-run stability or authorize a canonical product flag."
+  ]
+}

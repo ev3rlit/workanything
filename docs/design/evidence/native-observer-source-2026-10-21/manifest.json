@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-21T17:03:00.260342+00:00",
+  "algorithm": "sha256",
+  "status": "source-review-only",
+  "summary": {
+    "path": "docs/design/evidence/2026-10-21-native-observer-source.json",
+    "bytes": 23686,
+    "sha256": "6ce20c783f9787c52eec29e1540a6f7a460e4f38240c828c36ef9b6e671be947"
+  },
+  "files": [
+    {
+      "path": "docs/design/evidence/2026-10-21-native-observer-source.json",
+      "bytes": 23686,
+      "sha256": "6ce20c783f9787c52eec29e1540a6f7a460e4f38240c828c36ef9b6e671be947"
+    },
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/Chromium-LICENSE",
+      "bytes": 1536,
+      "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b"
+    },
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/InspectorNetworkAgent-source-license.txt",
+      "bytes": 1563,
+      "sha256": "cc9e16719866bcea3cc9bfca203ce7db99a50addc862fe2ad0606a66b6bdff7a"
+    },
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/Playwright-LICENSE",
+      "bytes": 11601,
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "path": "docs/design/evidence/native-observer-source-2026-10-21/notices/Playwright-NOTICE",
+      "bytes": 254,
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    }
+  ],
+  "privateSourceFiles": [
+    {
+      "path": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1/inspector_network_agent.cc",
+      "bytes": 119475,
+      "lines": 2969,
+      "sha256": "9026665eb122d3a335ded423519c63c73c8c15c0a0dc6b126d5ee8b25a690d8d",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/core/inspector/inspector_network_agent.cc",
+      "publicCopy": false
+    },
+    {
+      "path": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1/network_resources_data.cc",
+      "bytes": 17975,
+      "lines": 495,
+      "sha256": "b09d532abe76123ebd788d97c0ac1d4cc2e65409b184ef5249198073bbee9bf5",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/core/inspector/network_resources_data.cc",
+      "publicCopy": false
+    },
+    {
+      "path": ".analysis/source-reviews/2026-10-21T17-00-23Z-native-observer-48c2c9b1/network_resources_data.h",
+      "bytes": 10741,
+      "lines": 265,
+      "sha256": "d21878a24b022e0a1472a1596f1f5a8afc3b5ab6b4b04d48aecd577e87bc593a",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/dd78960ccd8a03a2fe1f629543d27783885b78e9/third_party/blink/renderer/core/inspector/network_resources_data.h",
+      "publicCopy": false
+    }
+  ],
+  "existingInstalledSourceFiles": [
+    {
+      "path": "node_modules/playwright-core/lib/coreBundle.js",
+      "bytes": 3585406,
+      "lines": 78041,
+      "sha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+      "url": "https://github.com/microsoft/playwright/tree/v1.64.1/packages/playwright-core/src",
+      "publicCopy": false
+    },
+    {
+      "path": "node_modules/playwright-core/package.json",
+      "bytes": 876,
+      "lines": 34,
+      "sha256": "8aa1c9863fa8dea324e674254158cdc79440f4124ef2d84d38053013541cb7d6",
+      "publicCopy": false
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 226885,
+      "lines": 6338,
+      "sha256": "a19ad8b7dccf90defc0f686f01a9f5ed3020e598e4fc036c1b357e02ae99ff4e",
+      "publicCopy": false
+    },
+    {
+      "path": "scripts/native-window/soak.mjs",
+      "bytes": 50396,
+      "lines": 321,
+      "sha256": "c81d8083134fb6e330313c3f7c28afbaac20aaad9385ebdfd693832f6c94d080",
+      "publicCopy": false
+    }
+  ],
+  "scope": "새 sourcefacts·고지 파일만 공개했다. hash는 읽은 선택 파일과 section의 동일성 기준이며 실행 당시 전체 이미지의 원자적 snapshot이나 실제 메모리 인과 실험이 아니다."
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scope": "Repair nine clickable links into private .analysis files using unchanged real public evidence; preserve each original local path.",
+  "detectedBy": ".analysis/product-runs/2026-10-21T09-36-45-119Z-ci-98f4e46d/source task docs:check, workflow log also retained at .analysis/ci-product-native-tmp-live.log lines1767-1777",
+  "review": "All seven original JSON files were parsed and inspected. They contain fixture object IDs, boolean assertions, run config and passing test results; no bearer credentials, passwords, private auth headers or share tickets were found. A test title mentioning token is not a credential value.",
+  "files": [
+    { "public": "2026-10-21-extensions-initial-browser.json", "original": ".analysis/product-tests/runs/2026-10-21T01-01-36-280Z-4145-bfa5085e/results.json", "sha256": "7c2442475ea285d55429cbbe1fd8aef76355d54ef242cba771382cce0068ccc0" },
+    { "public": "2026-10-21-extensions-initial-summary.json", "original": ".analysis/product-tests/runs/2026-10-21T01-01-36-280Z-4145-bfa5085e/extension-summary.json", "sha256": "9b7f1b839835b0dce623c03917727c1b0dae281e0b2e31c20b7e31920dab84a7" },
+    { "public": "2026-10-21-history-browser.json", "original": ".analysis/product-tests/runs/2026-10-21T01-31-43-654Z-30034-500efdcf/results.json", "sha256": "38889880a9360261d6974e5cb8ce9280839bbca0224eac6f771d3cf737c2f326" },
+    { "public": "2026-10-21-history-summary.json", "original": ".analysis/product-tests/runs/2026-10-21T01-31-43-654Z-30034-500efdcf/history-snapshot-summary.json", "sha256": "c74095308fa43a6b11f5da5e8927518462632e3fd7f3b0cd320ef857339278a7" },
+    { "public": "2026-10-21-snapshot-recovery-summary.json", "original": ".analysis/product-tests/runs/2026-10-21T01-31-43-654Z-30034-500efdcf/snapshot-recovery-summary.json", "sha256": "190bc1ca55ef2843f19ee647c6debcd748980a319c1e8a978e9a8948a2769d81" },
+    { "public": "2026-10-21-sharing-browser.json", "original": ".analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/results.json", "sha256": "4ebd410a51fdc13ed4f5c3c14fcfa655b0503081afcf19a7d5464773d787dee5" },
+    { "public": "2026-10-21-restore-summary-browser.json", "original": ".analysis/product-tests/runs/2026-10-21T02-33-07-923Z-80683-1ea89667/results.json", "sha256": "83252428ebe45aaf039aa74b5adb0e06f70feba5ca8409e3835fffc97cd46687" }
+  ],
+  "otherSnapshotIssue": {
+    "path": "README.md -> docs/design/evidence/2026-10-21-dev-smoke.json",
+    "reason": "The workflow source snapshot captured the new README link before the real public evidence file had been copied. The actual evidence now exists; a fresh source snapshot includes it. No placeholder was created."
+  },
+  "limits": [
+    "These are earlier real passing runs at their original times; existing later combined extension/review evidence is retained separately.",
+    "Repairing source-visible links does not mark the ongoing product CI workflow or the whole product complete. The documentation checker remains enabled."
+  ]
+}

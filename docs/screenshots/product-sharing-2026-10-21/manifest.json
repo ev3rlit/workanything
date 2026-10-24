@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-10-21",
+  "environment": "macOS headless Chromium, isolated self-hosted Rust server, frozen production web assets",
+  "notes": [
+    "Shared read link input is explicitly masked in the history dialog screenshot.",
+    "No ticket values or credentials are included in these PNG copies."
+  ],
+  "images": [
+    {
+      "file": "snapshot-viewer-desktop.png",
+      "source": ".analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/snapshot-viewer-desktop.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 89383,
+      "sha256": "27306cdf616333b6c6273a9fd6907d498e4dc38eb32e55637f5384b0573d5b0b"
+    },
+    {
+      "file": "snapshot-viewer-mobile.png",
+      "source": ".analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/snapshot-viewer-mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 31978,
+      "sha256": "11e15bc3411baabbc2604dd7458d55c615208142b65cc5a54a6832375093752a"
+    },
+    {
+      "file": "snapshot-history-dialog.png",
+      "source": ".analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/snapshot-history-dialog.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 155659,
+      "sha256": "8b2d4295260006c53a2af8c532f753192b73f11f7dafef225f1c9ca6e90cd55b"
+    },
+    {
+      "file": "restore-summary-desktop.png",
+      "source": ".analysis/product-tests/runs/2026-10-21T02-33-07-923Z-80683-1ea89667/restore-summary-desktop.png",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 122850,
+      "sha256": "4b82da74d105d35110ef846aa787fcc9a5a0643b485e06307d6cdd31eff81cb1"
+    },
+    {
+      "file": "restore-summary-mobile.png",
+      "source": ".analysis/product-tests/runs/2026-10-21T02-33-07-923Z-80683-1ea89667/restore-summary-mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 63030,
+      "sha256": "e794e03b95ff49d57094fc6531c92b6079cacfa09f2378e5afd1e7ea53a78123"
+    }
+  ]
+}

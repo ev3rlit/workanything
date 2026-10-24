@@ -1,0 +1,19 @@
+{
+  "binarySha256": "065998b8c26ebc5f04a7a7299c0689ca8b1161092bf8a3008de45dfd6eda2c14",
+  "canvasLayersSourceSha256": "27ec6747ab130790931c0fd6cb30a0a96c6bec046ab941e478296f3443cfeb75",
+  "command": "task rust:test -- real_native_widget -- --ignored --nocapture",
+  "gpuSourceSha256": "6bfce2ac17606dca6dc2c2728a2ec31799cde705f0b26364934962bee83ff68f",
+  "height": 64,
+  "kind": "real-native-widget-gpu",
+  "limitations": [
+    "headless offscreen GPU; no OS GUI input"
+  ],
+  "lockSha256": "50321478f20eda4b7befe779ce467b95e0f45233bcf1e0ee2d5a95ef4d500487",
+  "passed": [
+    "actual egui meshes and fontatlas rendered on GPU",
+    "readback bounded PNG",
+    "premultiplied alpha converted for PNG"
+  ],
+  "pngSha256": "f7ead49bb0b7900c1af8a2bcee7db594a1ae4b3e9b8b9ced49c5bb37035a0946",
+  "width": 64
+}

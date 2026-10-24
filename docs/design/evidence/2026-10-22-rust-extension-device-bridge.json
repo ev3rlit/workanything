@@ -1,0 +1,31 @@
+{
+  "cases": [
+    "missing device and wrong owner denied",
+    "grant requires explicit native confirmation",
+    "grant creation does not execute resource",
+    "run requires second explicit confirmation",
+    "actual HTTP GET and response cookie excluded",
+    "actual workspace file read",
+    "actual SQLite read-only query",
+    "actual approved pinned Python source run",
+    "code approval requires source review GET",
+    "private result withheld before explicit third release",
+    "reply pinned to original renderer request",
+    "private IDs/interpreter/config not returned",
+    "grant revoked after release",
+    "host close revokes existing private grant",
+    "host close cancels running code",
+    "viewer private execution keeps document write forbidden",
+    "document state/revision and private IDs remain unchanged"
+  ],
+  "elapsedMs": 18778,
+  "schema": 1,
+  "scope": "Native DeviceBridge review/register/run/release state and background API against fresh actual authority and viewer-owned device; IPC nonce/schema separately tested by wa-webview; locked-Mac pointer/iframe delivery excluded",
+  "secrets": "No token, private connection/preview/grant ID or source output stored",
+  "serverBinarySha256": "74266588bf19ec08728631694918b7f81aeb9323ae6179ac881fe5c9df576423",
+  "sourceSha256": {
+    "webDevice": "5a90f5c035c21a5e7b430f96ec2d1a5cd5c29d2dc3dde1a4d52da3c80caa5341",
+    "webPanel": "c6c6dd2605c9186f0f624bcf843641f45bd9d11e1fede514b40638d5538ab8e3"
+  },
+  "success": true
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "f171e091",
+  "name": "wa-native-soak-f171e091",
+  "run": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091",
+  "createdAt": "2026-10-21T16:31:14.403Z",
+  "mode": "memory-diagnostic",
+  "targetSeconds": 600,
+  "imageId": "sha256:5bd8af69a7e861af7c3e3e01011fec74a032bc0fd0b9313ba2de9afd81a31dab",
+  "currentNativeHostOverlay": false,
+  "sourceProof": {
+    "path": "docs/design/evidence/2026-10-21-linux-native-product-canonical.json",
+    "sha256": "bac4e96b8f8b0ad9b2e6d722bb70f93e6b50c33405b40258d658d76aa3e5cf22"
+  },
+  "sourceHashes": {
+    "scripts/native-window/soak.mjs": "67adaac01b66f329283a5b31f5b71ce58ad174c2c41b424835a0de3c2c3ec304",
+    "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+    "scripts/native-window/soak-run.mjs": "e4fb5c59cfc2031574512781cb165582a828486c56a052cdf899f97ab893aa7a",
+    "scripts/native-window/memory-diagnostic.mjs": "f2fe089db09e6738092d52eb9c92448fab5c92b5fb64584bc74cc7e1e00fe625",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "memorySnapshotSeconds": [
+    180,
+    600
+  ],
+  "isolation": {
+    "nonRoot": true,
+    "readOnlyRoot": true,
+    "network": "none",
+    "capDropAll": true,
+    "noNewPrivileges": true,
+    "seccomp": true,
+    "memoryBytes": 3221225472,
+    "sharedMemoryBytes": 1073741824,
+    "pidsLimit": 384,
+    "inheritedHealthcheckDisabled": true,
+    "inheritedHealthcheckReason": "Unused BrowserHost4788 probe; actual native/API/state/decoded-frame checks remain active"
+  }
+}

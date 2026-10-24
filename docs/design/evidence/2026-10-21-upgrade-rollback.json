@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T03:12:39.065Z",
+  "cases": [
+    {
+      "name": "preserved actual historical server and CLI create a real schema one installation",
+      "status": "passed",
+      "durationMs": 1008,
+      "details": {
+        "actualHistoricalServerExecuted": true,
+        "actualHistoricalCliExecuted": true,
+        "createdDatabaseSchemaVersion": 1,
+        "independentAccounts": 2
+      }
+    },
+    {
+      "name": "current server upgrades original version one and serves the unchanged historical CLI protocol",
+      "status": "passed",
+      "durationMs": 1466,
+      "details": {
+        "from": 1,
+        "to": 2,
+        "preservedUserIds": true,
+        "preservedCanvasRevisionBeforeFurtherEdit": true,
+        "historicalCliReadAndWriteProtocolVersion": 1
+      }
+    },
+    {
+      "name": "historical binary restores pre-upgrade archive into a new directory and both existing users reedit",
+      "status": "passed",
+      "durationMs": 152,
+      "details": {
+        "rollbackDatabaseSchemaVersion": 1,
+        "existingUsersReedited": 2,
+        "historicalAttachmentPreserved": true,
+        "upgradedOriginalUnchanged": true
+      }
+    }
+  ],
+  "artifacts": {
+    "legacy-wa-server": {
+      "source": "apps/desktop/dist/2026-10-21T02-18-05-595Z-8ce7eaf9/WorkAnything-darwin-arm64/WorkAnything.app/Contents/Resources/bin/wa-server",
+      "sha256": "006b439e703f625790ee31d3deda7fe54957ab7cf94eb74d8b39629b21a9ec2b"
+    },
+    "legacy-wa": {
+      "source": "apps/desktop/dist/2026-10-21T02-18-05-595Z-8ce7eaf9/WorkAnything-darwin-arm64/WorkAnything.app/Contents/Resources/bin/wa",
+      "sha256": "edf1f53ec58923e1272d2d92fe66804c28d91e0e0732bd0683a485891be01d99"
+    },
+    "current-wa-server": {
+      "source": "target/debug/wa-server",
+      "sha256": "422ca0450d4fabc6dafa44c0fbc4b841e464770ec5bdd4c245c21ee5640cd4b7"
+    },
+    "current-wa": {
+      "source": "target/debug/wa",
+      "sha256": "c6dce950161a01c9c74cea3ba9f6034d7763607271c4498dcf808c0a5dc56454"
+    }
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.16.0"
+  },
+  "limits": [
+    "Both historical binaries and new server are executed in fresh native directories on this host, not across all release versions or operating systems.",
+    "Rollback restores the pre-upgrade archive to a separate new directory; changes after upgrading are intentionally absent from that historical archive.",
+    "The preserved original bundle and the upgraded database are never opened for writing by an older binary."
+  ],
+  "finishedAt": "2026-10-21T03:12:41.910Z",
+  "testSha256": "697039d279685fcc19a1b388a77f8f28ccef95ffe972fd7b9c72e6e46f2a47f8",
+  "testChangedDuringRun": false
+}

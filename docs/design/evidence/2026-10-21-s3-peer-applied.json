@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T04:03:39.094Z",
+  "cases": [
+    {
+      "name": "configured private S3 stores and serves authenticated bytes without leaking endpoint or credentials",
+      "status": "passed",
+      "durationMs": 559
+    },
+    {
+      "name": "two production browsers report real sync and update application round trips separately from server processing",
+      "status": "passed",
+      "durationMs": 3573,
+      "details": {
+        "browsers": 2,
+        "realProductionDocumentSession": true,
+        "metrics": {
+          "syncSamples": 2,
+          "updateSamples": 2,
+          "syncSumSeconds": 0.045925459,
+          "updateSumSeconds": 0.028822083999999998,
+          "trackerCapacityPerConnection": 128,
+          "clientReportsAfterAnimationFrames": 2
+        },
+        "portableBundleIncludesVerifiedAssetAndCrdt": true
+      }
+    },
+    {
+      "name": "pinned snapshot bytes and canonical fallback survive remote corruption and object backfill",
+      "status": "passed",
+      "durationMs": 1996,
+      "details": {
+        "sha256IntegrityChecked": true,
+        "corruptionFallbackExplicit": true,
+        "missingS3ObjectRepopulated": true,
+        "snapshotGenerationUnaffected": true,
+        "revokedAccessDenied": true
+      }
+    },
+    {
+      "name": "S3 outage is explicit and cannot turn a failed remote upload into a successful database commit",
+      "status": "passed",
+      "durationMs": 934,
+      "details": {
+        "unavailableReadUsesExplicitCanonicalFallback": true,
+        "failedUploadRowsAdded": 0,
+        "offlineBackupDoesNotRequireObjectStore": true,
+        "readonlyArchiveUnchanged": true
+      }
+    },
+    {
+      "name": "new installation restores private S3 settings and existing user access even while original bucket is unavailable",
+      "status": "passed",
+      "durationMs": 930,
+      "details": {
+        "noAssetEnvironmentOnFirstRestoredStart": true,
+        "restoredPrivateStorageSettings": true,
+        "existingAccountsAndAclRetained": true,
+        "originalS3NotRequiredForPortableRecovery": true
+      }
+    },
+    {
+      "name": "operator endpoint override rehydrates a new private bucket and existing users edit the restored document",
+      "status": "passed",
+      "durationMs": 3674,
+      "details": {
+        "separateObjectStoreAndVolume": true,
+        "originalCanonicalBytesRehydrated": true,
+        "previousPinnedAssetPreserved": true,
+        "existingUsersReedited": 2
+      }
+    }
+  ],
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v22.16.0"
+  },
+  "limits": [
+    "S3 compatibility uses fixed source-built MinIO/mc in disposable Linux containers; it is not a production MinIO deployment or a test of every S3 provider.",
+    "Product server and two independent Chromium contexts run on this host; the object stores have an internal Docker network without external egress.",
+    "S3 hybrid storage keeps canonical SQLite bytes. It provides S3 delivery and portable recovery, not database space reduction.",
+    "Peer application timing is server Instant send-to-presence round trip after production client document application and two animation frames, not human reading or synchronized one-way network delay."
+  ],
+  "sources": {
+    "crates/wa-server/src/assets.rs": "31c29958f64f1026179bee6288cee506f44908079377a425d3d3b07373cc1d58",
+    "crates/wa-server/src/assets_tests.rs": "d25cc7c7939306d4925f531eae7fc63dd476c52d6b2c2a66558d69af5acb9fb4",
+    "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+    "crates/wa-server/src/metrics.rs": "8a17bdd5e4d21cb82cea0217753bdc3e3655191fc6349700928831e189c0d1b3",
+    "crates/wa-server/src/routes.rs": "309c9859ec3f22523605a47d656cea58668042087bc85fd4189b6d2722ec1be8",
+    "crates/wa-server/src/operations.rs": "48e4b933efc7ff21257ea2f8c6df29589597852086a418f04925bcea9200e32a",
+    "crates/wa-server/src/main.rs": "f52a8cb8f0270dd055bb0a42890cfb27e7125503bae0b42903a73db0dd421f5f",
+    "apps/web/src/document.ts": "5ff2695ddf16b524e4c8e58ebb241e0317584098a61f5a21db705697eda9d0e9",
+    "apps/web/src/importExport.ts": "6a387026230fc846787274fabad26bd9805aa06fc9516d3f94166f277bee4355",
+    "Cargo.lock": "083618ec7225b5b51c82131e19eb7b4d5407e2accf4359ba5e77de717641fde8",
+    "deploy/testing/minio.Dockerfile": "f08bec0335a8f41e36331aa5fbd0b3fe0d2a712078ee39453c1121ccd6672d19"
+  },
+  "artifacts": {
+    "frozenBeforeExecution": true,
+    "binaries": {
+      "wa-server": "b8ad1c0feb789175bd26ee35cdef239cda536f4db93476150ac007a974ddfbbe",
+      "wa": "43f4ed5b76fa6dcbf8a3698934f3cf193780172b2cb8cf9ca74097080134c8fc"
+    },
+    "webManifestSha256": "ff6065ad895a9e52f2f53cd4329eb2696d621ae82de480a9422180143f041638"
+  },
+  "fixture": {
+    "image": "workanything-minio-fixture:2025-10-15",
+    "imageId": "sha256:1e4fb66bfbed022b050f9426ee31d1487e8b36b70cd26af7cdfb652483980bcc",
+    "os": "linux",
+    "architecture": "arm64",
+    "user": "10001:10001",
+    "minioSource": "https://github.com/minio/minio/tree/RELEASE.2025-10-15T17-29-55Z",
+    "mcSource": "https://github.com/minio/mc/tree/RELEASE.2025-08-13T08-35-41Z",
+    "license": "AGPL-3.0; separate source-built test fixture, not linked into product",
+    "networkExternalEgress": false,
+    "relay": {
+      "image": "caddy:2.9.1-alpine",
+      "imageId": "sha256:b4e3952384eb9524a887633ce65c752dd7c71314d2c2acf98cd5c715aaa534f0",
+      "hostAccess": "loopback published relay on normal bridge forwards only to private internal S3",
+      "objectStoreInternalNetworkOnly": true
+    }
+  },
+  "peerApplication": {
+    "syncSamples": 2,
+    "updateSamples": 2,
+    "syncSumSeconds": 0.045925459,
+    "updateSumSeconds": 0.028822083999999998,
+    "trackerCapacityPerConnection": 128,
+    "clientReportsAfterAnimationFrames": 2
+  },
+  "finishedAt": "2026-10-21T04:04:00.293Z",
+  "testSha256": "745e34217871229651300dc0a6e442d9e7862eeb08f9c8a31b6d8f7d23798387",
+  "testChangedDuringRun": false,
+  "sourcesChangedDuringRun": []
+}

@@ -1,0 +1,218 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { EventEmitter } = require("node:events");
+const { readFileSync } = require("node:fs");
+const { createRequire } = require("node:module");
+const path = require("node:path");
+const vm = require("node:vm");
+
+function deferred() {
+  let resolve;
+  const promise = new Promise((done) => (resolve = done));
+  return { promise, resolve };
+}
+function fixture(options = {}) {
+  const app = new EventEmitter(),
+    timers = [],
+    dialogs = [],
+    switches = new Map([["disable-features", options.disabledFeatures ?? ""]]);
+  let quits = 0;
+  Object.assign(app, {
+    isPackaged: false,
+    setName() {},
+    setPath() {},
+    enableSandbox() {},
+    commandLine: {
+      getSwitchValue: (key) => switches.get(key) ?? "",
+      appendSwitch: (key, value) => switches.set(key, value),
+    },
+    requestSingleInstanceLock: () => true,
+    getPath: () => "/unused-lifecycle-fixture",
+    whenReady: () => new Promise(() => {}), // No filesystem/server startup in this unit fixture.
+    quit: () => {
+      quits++;
+    },
+  });
+  const filename = path.resolve(__dirname, "../main.cjs"),
+    load = createRequire(filename);
+  const electron = {
+    app,
+    ipcMain: { handle() {} },
+    dialog: {
+      showMessageBox: () => {
+        const answer = deferred();
+        dialogs.push(answer);
+        return answer.promise;
+      },
+    },
+  };
+  const module = { exports: {} };
+  // Execute the actual module; expose its private entry points only in this test VM.
+  const source =
+    readFileSync(filename, "utf8") +
+    `
+    module.exports = { requestQuit, stopServer,
+      setServer(value) { server = value; },
+      setMainWindow(value) { mainWindow = value; },
+      acceptQuit() { quitting = true; },
+      state() { return { quitting, quitReady, stopping }; }
+    };`;
+  vm.runInNewContext(
+    `(function(require, module, exports, __filename, __dirname) { ${source}\n})`,
+    {
+      process: { env: {}, platform: options.platform ?? process.platform },
+      console,
+      setTimeout: (callback) => {
+        timers.push(callback);
+        return callback;
+      },
+      clearTimeout() {},
+      URL,
+      Buffer,
+    },
+    { filename },
+  )(
+    (name) => (name === "electron" ? electron : load(name)),
+    module,
+    module.exports,
+    filename,
+    path.dirname(filename),
+  );
+  return {
+    api: module.exports,
+    app,
+    timers,
+    dialogs,
+    switches,
+    quits: () => quits,
+  };
+}
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+
+test("macOS excludes only the experimental reporting backend and retains existing feature choices", () => {
+  const mac = fixture({
+    platform: "darwin",
+    disabledFeatures: "ExistingChoice,DeclarativePerformanceObserver",
+  });
+  assert.equal(
+    mac.switches.get("disable-features"),
+    "ExistingChoice,DeclarativePerformanceObserver",
+  );
+  assert.deepEqual([...mac.switches.keys()], ["disable-features"]);
+  const linux = fixture({
+    platform: "linux",
+    disabledFeatures: "ExistingChoice",
+  });
+  assert.equal(linux.switches.get("disable-features"), "ExistingChoice");
+});
+
+test("overlapping quit requests share one save query and dialog, and cancellation permits a later request", async () => {
+  const f = fixture(),
+    query = deferred();
+  let queries = 0;
+  f.api.setMainWindow({
+    webContents: {
+      executeJavaScript: () => {
+        queries++;
+        return query.promise;
+      },
+    },
+  });
+  const first = f.api.requestQuit(),
+    second = f.api.requestQuit();
+  assert.equal(queries, 1);
+  query.resolve("기기 저장 중");
+  await tick();
+  assert.equal(f.dialogs.length, 1);
+  f.dialogs[0].resolve({ response: 0 });
+  await Promise.all([first, second]);
+  assert.equal(f.api.state().quitting, false);
+  assert.equal(f.quits(), 0);
+  const retry = f.api.requestQuit();
+  await tick();
+  assert.equal(queries, 2);
+  assert.equal(f.dialogs.length, 2);
+  f.dialogs[1].resolve({ response: 1 });
+  await retry;
+  assert.equal(f.api.state().quitting, true);
+  assert.equal(f.quits(), 1);
+});
+
+test("a second stop joins the pending child cleanup after the shared server reference is detached", async () => {
+  const f = fixture();
+  let ends = 0,
+    secondFinished = false;
+  const child = {
+    exitCode: null,
+    signalCode: null,
+    stdin: {
+      end: () => {
+        ends++;
+      },
+    },
+    kill() {
+      throw Error("Unexpected forced stop");
+    },
+  };
+  f.api.setServer(child);
+  const first = f.api.stopServer(),
+    second = f.api.stopServer().then(() => {
+      secondFinished = true;
+    });
+  await tick();
+  assert.equal(ends, 1);
+  assert.equal(secondFinished, false);
+  assert.equal(f.api.state().stopping, true);
+  child.exitCode = 0;
+  f.timers.shift()();
+  await Promise.all([first, second]);
+  assert.equal(f.api.state().stopping, false);
+  assert.equal(secondFinished, true);
+});
+
+test("repeated before-quit events finalize only once and only after the owned server stops", async () => {
+  const f = fixture();
+  let ends = 0,
+    destroys = 0,
+    prevented = 0;
+  const child = {
+    exitCode: null,
+    signalCode: null,
+    stdin: {
+      end: () => {
+        ends++;
+      },
+    },
+    kill() {
+      throw Error("Unexpected forced stop");
+    },
+  };
+  f.api.setServer(child);
+  f.api.setMainWindow({
+    destroy: () => {
+      destroys++;
+    },
+  });
+  f.api.acceptQuit();
+  const event = {
+    preventDefault: () => {
+      prevented++;
+    },
+  };
+  f.app.emit("before-quit", event);
+  f.app.emit("before-quit", event);
+  await tick();
+  assert.equal(prevented, 2);
+  assert.equal(ends, 1);
+  assert.equal(destroys, 1);
+  assert.equal(f.api.state().quitReady, false);
+  assert.equal(f.quits(), 0);
+  child.exitCode = 0;
+  f.timers.shift()();
+  await tick();
+  assert.equal(f.api.state().quitReady, true);
+  assert.equal(f.quits(), 1);
+  f.app.emit("before-quit", event);
+  assert.equal(prevented, 2);
+  assert.equal(f.quits(), 1);
+});

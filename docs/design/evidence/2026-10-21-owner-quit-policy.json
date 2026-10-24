@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "source": ".analysis/product-runs/2026-10-21T14-50-43-275Z-owner-c36dd8d6/owner.json",
+  "rawManifest": "docs/design/evidence/desktop-quit-policy-2026-10-21/owner/manifest.json",
+  "package": "9fa40686",
+  "packageBuiltAt": "2026-10-21T14:44:02.055Z",
+  "packageMainSha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf",
+  "runtimePolicy": {
+    "declarativePerformanceObserver": "disabled-on-macos"
+  },
+  "harnessSha256": "3fc1a3e1b371811dff603e993fb9f59a05ca79f1103a020103426b7fee2d07f6",
+  "harnessProvenance": "SHA registered at READY before root execution; source was frozen during the run and exact source copied after completion. Owner raw schema does not itself include sourceHashes.",
+  "ownerCases": 11,
+  "caseNames": [
+    "native desktop publishes private live owner; CLI instance handshake never grants account access",
+    "project and multiple canvas CRUD use same ACL from CLI and live native/second GUI",
+    "closed canvas stays under same directory owner; two real CLI writers converge and stale CAS fails",
+    "another server same data directory cannot replace owner or touch closed documents",
+    "headless/server/gui-target capabilities verify actual private JSON files; no imaginary CLI renderer",
+    "permission revocation applies equally to local discovery and configured server endpoint",
+    "killed owner leaves stale descriptor but CLI refuses offline direct writes; native supervisor recovers same document",
+    "actual GUI exports HTML and PNG on same owner; CLI reports renderer limitation correctly",
+    "native parent death releases storage lock and record; explicit restart preserves server session and canvas",
+    "normal desktop restart automatically restores last canvas with its authenticated device preference",
+    "explicit dashboard choice survives native restart without forgetting cached canvas"
+  ],
+  "publicPerformanceObserver": {
+    "marker": "wa-owner-performance-47efd015-b3ad-48ce-bd33-0d6cd8ef9d15",
+    "observedName": "wa-owner-performance-47efd015-b3ad-48ce-bd33-0d6cd8ef9d15",
+    "entryType": "mark",
+    "startTime": 380.2000002861023,
+    "duration": 0,
+    "disconnectCalled": true,
+    "ownMarkCleared": true
+  },
+  "normalCloses": [
+    {
+      "publicSdkClose": true,
+      "milliseconds": 2436.9648339999994,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    },
+    {
+      "publicSdkClose": true,
+      "milliseconds": 2043.1641249999993,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    }
+  ],
+  "cleanup": {
+    "bounded": true,
+    "trackedChildren": 36,
+    "remaining": [],
+    "profileProcessesTerminated": 0,
+    "privateFixtureRemoved": true
+  },
+  "limits": [
+    "The API uses the real first native HTTP window, original public PerformanceObserver constructor/observe callback and performance.mark. It disconnects and clears only its own unique mark. No API replacement/mock.",
+    "The captured PerformanceEntry startTime is relative to document navigation and is not callback latency. The probe has a2s outer bound; it adds no new owner case or product flow.",
+    "Two normal close times include supported SDK close and PID/server/owner-record verification. Intentional parent-death and fixture cleanup events remain distinct from asserted normal closes.",
+    "This verifies one ordinary mark observation, not every PerformanceObserver entry type or all renderer APIs.",
+    "GPU-only4f0 scope remains unchanged; the API proof is this separately run owner11 followup. No one-hour native-window stream/input or all-platform claim.",
+    "Prior original12s and diagnostic failures remain immutable. No unconditional app.exit/timeout increase/forced-success."
+  ]
+}

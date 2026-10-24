@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "path": ".analysis/product-runs/2026-10-21T02-25-35-720Z-performance-c5c2a5f8/performance.json",
+      "sha256": "0e9712d3ea2c9cfdb603023f81bb7c7b2cf49abc9f7a4610526ea6e887a34ea8"
+    },
+    {
+      "path": ".analysis/product-runs/2026-10-21T02-25-35-720Z-performance-c5c2a5f8/browser/performance-100-0.json",
+      "sha256": "2074b93496e9a1c1f8cdebad3bbb0e3d331ba32290e72ac71f72a19245e73670"
+    },
+    {
+      "path": ".analysis/product-runs/2026-10-21T02-25-35-720Z-performance-c5c2a5f8/browser/performance-100-50.json",
+      "sha256": "08bb2bacbc332164d87d86a1ed386736308572344fa195fe3c2e90bdf1f71b34"
+    },
+    {
+      "path": ".analysis/product-runs/2026-10-21T02-25-35-720Z-performance-c5c2a5f8/browser/performance-1000-0.json",
+      "sha256": "9105e27da1a20cc6cdc15997ad668db20ede2dfc9cb4075a14219a6b8e8953e1"
+    },
+    {
+      "path": ".analysis/product-runs/2026-10-21T02-25-35-720Z-performance-c5c2a5f8/browser/performance-1000-50.json",
+      "sha256": "89170e86a97b3c45873b2489847cd896eb142b456e7d2f5231b5324a84b41059"
+    }
+  ],
+  "run": {
+    "schemaVersion": 1,
+    "startedAt": "2026-10-21T02:25:35.721Z",
+    "status": "passed",
+    "sourceHashes": {
+      "apps/web/src/document.ts": "b45653972bec51ce54f71288d38395b4fcdda8db9004a746ef9f777ac21172de",
+      "apps/web/src/App.tsx": "ed9e99a808d71071cc851c6f4e4148edbf7338b3c899837e6121b8ca9ba0b642",
+      "apps/web/src/CanvasView.tsx": "028096fd47a310a8fb43d7c7b1e061c86b9bee48705800552752ad33e8a64149",
+      "crates/wa-server/src/metrics.rs": "4d4f655f5eec68be0b6b8ab7de7e912770e661f532d4ed76a1afbbe2b0a2137b",
+      "crates/wa-server/src/store.rs": "8f3e91ace41a0a97cfbc554c4f0afe2db7306bf77505f022af8311a3acb03f64",
+      "apps/web/tests/sync-observability.e2e.ts": "b31364741d7b26b66b1962e1d34bcae8decb00889fa64379b15f66c1517007b5",
+      "scripts/tests/performance.mjs": "6e02adf50817a10f7aab15ec3d964dee5debef953c14fc6b071429ce3bea341a"
+    },
+    "artifacts": {
+      "profile": "release",
+      "serverSha256": "2f4ed61e9c9c181e8a476b0105eb3128fdeeb37dbe1df98e5d54a852260a4595",
+      "webBuildSha256": "3c5bef6efe5f87de12a01c77c2a4bafc624b01cae88466ccd5c740fa3df5d9dd",
+      "webBuiltAt": "2026-10-21T02:25:03.046Z",
+      "webFiles": 364
+    },
+    "cases": {
+      "startTime": "2026-10-21T02:25:37.543Z",
+      "duration": 25609.941,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "privateFixtureRemoved": true,
+    "finishedAt": "2026-10-21T02:26:03.201Z",
+    "changedSources": []
+  },
+  "measurements": [
+    {
+      "schemaVersion": 1,
+      "document": {
+        "objects": 100,
+        "bodyCharsPerBackgroundObject": 360,
+        "renderedObjects": 1
+      },
+      "network": {
+        "oneWayInjectedDelayMs": 0,
+        "lossPercent": 0,
+        "bandwidthLimit": null
+      },
+      "environment": {
+        "browser": "156.0.8078.4",
+        "platform": "darwin",
+        "arch": "arm64",
+        "production": true
+      },
+      "measurement": "Owner beforeinput event to peer text DOM update plus two animation frames; same host clocks; actual authenticated Rust/Yrs server; WebSocket proxy forwards all actual messages.",
+      "samplesMs": [
+        40.300048828125,
+        32,
+        41.89990234375,
+        41.199951171875,
+        42.60009765625,
+        43.10009765625,
+        43.89990234375,
+        43.500244140625,
+        42,
+        43.60009765625,
+        43.699951171875,
+        29.60009765625,
+        42.300048828125,
+        43.39990234375,
+        43.199951171875,
+        29.800048828125,
+        46.000244140625,
+        39.2001953125,
+        49.800048828125,
+        41.2001953125,
+        42.800048828125,
+        47.800048828125,
+        43.699951171875,
+        46.60009765625
+      ],
+      "p50Ms": 42.800048828125,
+      "p95Ms": 47.800048828125,
+      "initialConnectMs": 541.4396670000001,
+      "reconnectMs": 81.93383400000039,
+      "traffic": {
+        "total": {
+          "sentBytes": 11907,
+          "receivedBytes": 539831,
+          "sentMessages": 103,
+          "receivedMessages": 227
+        },
+        "edits": {
+          "sentBytes": 9854,
+          "receivedBytes": 51132,
+          "sentMessages": 86,
+          "receivedMessages": 198
+        },
+        "reconnect": {
+          "sentBytes": 788,
+          "receivedBytes": 164317,
+          "sentMessages": 7,
+          "receivedMessages": 15
+        }
+      },
+      "targets": {
+        "p95Ms": 500,
+        "reconnectMs": 5000
+      },
+      "limitations": [
+        "Single macOS host, two independent browser contexts; no claim for physical WAN, packet loss, mobile CPU or OS IME.",
+        "Traffic counts JSON WebSocket application payload bytes, not TLS/TCP overhead; rendering measurement is a paint opportunity, not physical display scanout."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "document": {
+        "objects": 100,
+        "bodyCharsPerBackgroundObject": 360,
+        "renderedObjects": 1
+      },
+      "network": {
+        "oneWayInjectedDelayMs": 50,
+        "lossPercent": 0,
+        "bandwidthLimit": null
+      },
+      "environment": {
+        "browser": "156.0.8078.4",
+        "platform": "darwin",
+        "arch": "arm64",
+        "production": true
+      },
+      "measurement": "Owner beforeinput event to peer text DOM update plus two animation frames; same host clocks; actual authenticated Rust/Yrs server; WebSocket proxy forwards all actual messages.",
+      "samplesMs": [
+        139,
+        142.89990234375,
+        145.199951171875,
+        143.300048828125,
+        139.2001953125,
+        144.10009765625,
+        144.699951171875,
+        145.39990234375,
+        142.39990234375,
+        138.900146484375,
+        138.199951171875,
+        144.699951171875,
+        147.300048828125,
+        141.599853515625,
+        144,
+        145.599853515625,
+        137.599853515625,
+        145.10009765625,
+        141.10009765625,
+        129,
+        144.300048828125,
+        138.800048828125,
+        145.199951171875,
+        139.5
+      ],
+      "p50Ms": 142.89990234375,
+      "p95Ms": 145.599853515625,
+      "initialConnectMs": 742.6426249999995,
+      "reconnectMs": 363.47279100000014,
+      "traffic": {
+        "total": {
+          "sentBytes": 13602,
+          "receivedBytes": 547481,
+          "sentMessages": 118,
+          "receivedMessages": 257
+        },
+        "edits": {
+          "sentBytes": 11662,
+          "receivedBytes": 59292,
+          "sentMessages": 102,
+          "receivedMessages": 230
+        },
+        "reconnect": {
+          "sentBytes": 909,
+          "receivedBytes": 164841,
+          "sentMessages": 8,
+          "receivedMessages": 17
+        }
+      },
+      "targets": {
+        "p95Ms": 750,
+        "reconnectMs": 5000
+      },
+      "limitations": [
+        "Single macOS host, two independent browser contexts; no claim for physical WAN, packet loss, mobile CPU or OS IME.",
+        "Traffic counts JSON WebSocket application payload bytes, not TLS/TCP overhead; rendering measurement is a paint opportunity, not physical display scanout."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "document": {
+        "objects": 1000,
+        "bodyCharsPerBackgroundObject": 360,
+        "renderedObjects": 1
+      },
+      "network": {
+        "oneWayInjectedDelayMs": 0,
+        "lossPercent": 0,
+        "bandwidthLimit": null
+      },
+      "environment": {
+        "browser": "156.0.8078.4",
+        "platform": "darwin",
+        "arch": "arm64",
+        "production": true
+      },
+      "measurement": "Owner beforeinput event to peer text DOM update plus two animation frames; same host clocks; actual authenticated Rust/Yrs server; WebSocket proxy forwards all actual messages.",
+      "samplesMs": [
+        117.2001953125,
+        91.60009765625,
+        104.199951171875,
+        101.000244140625,
+        103.10009765625,
+        110,
+        124,
+        109.10009765625,
+        109.300048828125,
+        107.199951171875,
+        107.2001953125,
+        105.699951171875,
+        107.000244140625,
+        112.800048828125,
+        113,
+        95.7001953125,
+        120.60009765625,
+        98.900146484375,
+        174.800048828125,
+        128.2001953125,
+        106.400146484375,
+        91.300048828125,
+        112,
+        94.400146484375
+      ],
+      "p50Ms": 107.199951171875,
+      "p95Ms": 128.2001953125,
+      "initialConnectMs": 1062.7842090000013,
+      "reconnectMs": 802.6022079999984,
+      "traffic": {
+        "total": {
+          "sentBytes": 13790,
+          "receivedBytes": 4930677,
+          "sentMessages": 120,
+          "receivedMessages": 261
+        },
+        "edits": {
+          "sentBytes": 11622,
+          "receivedBytes": 59306,
+          "sentMessages": 102,
+          "receivedMessages": 230
+        },
+        "reconnect": {
+          "sentBytes": 906,
+          "receivedBytes": 1625557,
+          "sentMessages": 8,
+          "receivedMessages": 17
+        }
+      },
+      "targets": {
+        "p95Ms": 500,
+        "reconnectMs": 5000
+      },
+      "limitations": [
+        "Single macOS host, two independent browser contexts; no claim for physical WAN, packet loss, mobile CPU or OS IME.",
+        "Traffic counts JSON WebSocket application payload bytes, not TLS/TCP overhead; rendering measurement is a paint opportunity, not physical display scanout."
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "document": {
+        "objects": 1000,
+        "bodyCharsPerBackgroundObject": 360,
+        "renderedObjects": 1
+      },
+      "network": {
+        "oneWayInjectedDelayMs": 50,
+        "lossPercent": 0,
+        "bandwidthLimit": null
+      },
+      "environment": {
+        "browser": "156.0.8078.4",
+        "platform": "darwin",
+        "arch": "arm64",
+        "production": true
+      },
+      "measurement": "Owner beforeinput event to peer text DOM update plus two animation frames; same host clocks; actual authenticated Rust/Yrs server; WebSocket proxy forwards all actual messages.",
+      "samplesMs": [
+        200.699951171875,
+        209.500244140625,
+        194.5,
+        194.39990234375,
+        209.900146484375,
+        193.300048828125,
+        340,
+        210.800048828125,
+        192.599853515625,
+        194.5,
+        194,
+        193.099853515625,
+        209.800048828125,
+        207.400146484375,
+        209.89990234375,
+        194,
+        193.400146484375,
+        192.800048828125,
+        192.60009765625,
+        195.39990234375,
+        224.89990234375,
+        192.10009765625,
+        209.099853515625,
+        210.39990234375
+      ],
+      "p50Ms": 194.5,
+      "p95Ms": 224.89990234375,
+      "initialConnectMs": 1276.5254590000004,
+      "reconnectMs": 800.2191249999996,
+      "traffic": {
+        "total": {
+          "sentBytes": 14570,
+          "receivedBytes": 4933821,
+          "sentMessages": 126,
+          "receivedMessages": 273
+        },
+        "edits": {
+          "sentBytes": 12396,
+          "receivedBytes": 62960,
+          "sentMessages": 108,
+          "receivedMessages": 244
+        },
+        "reconnect": {
+          "sentBytes": 909,
+          "receivedBytes": 1625557,
+          "sentMessages": 8,
+          "receivedMessages": 17
+        }
+      },
+      "targets": {
+        "p95Ms": 750,
+        "reconnectMs": 5000
+      },
+      "limitations": [
+        "Single macOS host, two independent browser contexts; no claim for physical WAN, packet loss, mobile CPU or OS IME.",
+        "Traffic counts JSON WebSocket application payload bytes, not TLS/TCP overhead; rendering measurement is a paint opportunity, not physical display scanout."
+      ]
+    }
+  ]
+}

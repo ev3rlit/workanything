@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact source bytes and original completed reports; derived package identities retain original manifest hashes.",
+  "runs": [
+    {
+      "label": "baseline-diagnostic",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-27-10-293Z-desktop-quit-reentry-8ac8001e",
+      "status": "failed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 673.4739999999999
+      },
+      "serverAtAppExit": {
+        "pid": 49381,
+        "parent": 1,
+        "state": "T",
+        "command": "[verified private child]"
+      },
+      "parentExitedBeforeServer": true,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "baseline-diagnostic/report.json",
+        "bytes": 21126,
+        "sha256": "71b479c003ea0f3f8979bdb532259eb353749684fbd161d6006a5f22e9a95bc0"
+      },
+      "nativeOutput": {
+        "path": "baseline-diagnostic/native-output.log",
+        "bytes": 12886,
+        "sha256": "39bb5eed69ac6b70f8e102cc1de4fd66715f89bb311db1b26813b87604c1a3c3"
+      },
+      "harness": {
+        "path": "baseline-diagnostic/harness-source.mjs",
+        "bytes": 8161,
+        "sha256": "e667d61b791006fb1d47d77593d3bc011139ef32a08dff19f85cc96e9024d9de"
+      },
+      "main": {
+        "path": "sources/main-baseline-diagnostic.cjs",
+        "bytes": 22006,
+        "sha256": "b8b42abfe0fe071dfe02137d2e983c63407b02fcf011c982da5ad657dec41a69"
+      },
+      "packageIdentity": {
+        "path": "baseline-diagnostic/package-identity.json",
+        "bytes": 987,
+        "sha256": "81cbb7fdc4b23b7a5b7182031c8e30ea8744631782f0bbc532dc46c86bbf36b9"
+      }
+    },
+    {
+      "label": "baseline-product",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-49-00-768Z-desktop-quit-reentry-2e8b7b3a",
+      "status": "failed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 279.3276250000001
+      },
+      "serverAtAppExit": {
+        "pid": 63647,
+        "parent": 1,
+        "state": "T",
+        "command": "[verified private child]"
+      },
+      "parentExitedBeforeServer": true,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "baseline-product/report.json",
+        "bytes": 2326,
+        "sha256": "a5426ee0830f4dd9391de27af0a99d2f055159b4e82e9a6fe5235c9874ec15ac"
+      },
+      "nativeOutput": {
+        "path": "baseline-product/native-output.log",
+        "bytes": 42,
+        "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c"
+      },
+      "harness": {
+        "path": "baseline-product/harness-source.mjs",
+        "bytes": 8754,
+        "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+      },
+      "main": {
+        "path": "sources/main-baseline-product.cjs",
+        "bytes": 15981,
+        "sha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe"
+      },
+      "packageIdentity": {
+        "path": "baseline-product/package-identity.json",
+        "bytes": 1047,
+        "sha256": "136501206309e38b77a80cef1a122b445e42a8167d520b82aafadbcb51faa10a"
+      }
+    },
+    {
+      "label": "fixed-coalescing",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-33-17-515Z-desktop-quit-reentry-3882c8f5",
+      "status": "passed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 6365.989458999999
+      },
+      "serverAtAppExit": null,
+      "parentExitedBeforeServer": false,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "fixed-coalescing/report.json",
+        "bytes": 1906,
+        "sha256": "5dd1548da407ea5f5d2634def5f9e1c5c4fd7ea0ced4d409e4a279e4adf3af4c"
+      },
+      "nativeOutput": {
+        "path": "fixed-coalescing/native-output.log",
+        "bytes": 42,
+        "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c"
+      },
+      "harness": {
+        "path": "fixed-coalescing/harness-source.mjs",
+        "bytes": 8754,
+        "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+      },
+      "main": {
+        "path": "sources/main-fixed-coalescing.cjs",
+        "bytes": 16546,
+        "sha256": "d018efe3f689c54ee26a735155f7cd480138f6cec254aed641b4a6c3e8f9478b"
+      },
+      "packageIdentity": {
+        "path": "fixed-coalescing/package-identity.json",
+        "bytes": 1047,
+        "sha256": "b0631aa98bd5821e921274d7ab7bb80eecc37a1b630ed44bb67b91a476a01509"
+      }
+    },
+    {
+      "label": "fixed-latest-policy",
+      "sourceRun": ".analysis/product-runs/2026-10-21T14-52-39-684Z-desktop-quit-reentry-35d1e118",
+      "status": "passed",
+      "requestCount": 2,
+      "appExit": {
+        "code": 0,
+        "signal": null,
+        "milliseconds": 6294.219709000001
+      },
+      "serverAtAppExit": null,
+      "parentExitedBeforeServer": false,
+      "privateFixtureRemoved": true,
+      "report": {
+        "path": "fixed-latest-policy/report.json",
+        "bytes": 1906,
+        "sha256": "5e5af2af832522bacc77ffa0c3d957b4a49cb4bcd1a9b58a0688f9301580db5c"
+      },
+      "nativeOutput": {
+        "path": "fixed-latest-policy/native-output.log",
+        "bytes": 42,
+        "sha256": "797765d9c0000a421864a584fb1be5910f7a2b251010dd31820faf90799d189c"
+      },
+      "harness": {
+        "path": "fixed-latest-policy/harness-source.mjs",
+        "bytes": 8754,
+        "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+      },
+      "main": {
+        "path": "sources/main-fixed-latest-policy.cjs",
+        "bytes": 17132,
+        "sha256": "9982011858c25a5b897487f55182eb3aa9e8207911b8ed63e3f05b440f2ce5bf"
+      },
+      "packageIdentity": {
+        "path": "fixed-latest-policy/package-identity.json",
+        "bytes": 1050,
+        "sha256": "dc798fdaba9a1a14fff73ab18a1453dc9beb2dd57dc651f0e36ba9105982196f"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "sources/lifecycle.test.cjs",
+      "bytes": 5972,
+      "sha256": "a7cade69324ebd1b67ab5f4049a348c78948d462c37022bbbd12a01e49757d89"
+    },
+    {
+      "path": "sources/current-harness.mjs",
+      "bytes": 8754,
+      "sha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+    }
+  ]
+}

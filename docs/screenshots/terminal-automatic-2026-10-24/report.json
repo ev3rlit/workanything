@@ -1,0 +1,190 @@
+{
+  "startedAt": "2026-10-23T16:04:55.372Z",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "새 개인 프로필의 기본 실행과 앱 전용 폴더, 생성 전 세션 없음",
+      "status": "passed",
+      "detail": {
+        "noLogin": true,
+        "defaultEnabled": true,
+        "ownedDefaultWorkspace": true,
+        "noTerminalBeforeUserCreation": true
+      }
+    },
+    {
+      "name": "사용자 팔레트 생성이 실제 셸을 시작하고 canvas에서 printf 입력/출력",
+      "status": "passed",
+      "detail": {
+        "objectId": "4721dc1d-113e-4168-823c-5b4908fda6fa",
+        "userPaletteCreation": true,
+        "immediatePty": true,
+        "noInspectorStart": true,
+        "actualPrintf": true,
+        "privateOutput": true,
+        "startButtons": 0
+      }
+    },
+    {
+      "name": "실제 포인터 resize와 선택 해제·오프스크린의 xterm/PTY/입력 draft 보존",
+      "status": "passed",
+      "detail": {
+        "before": {
+          "cols": 86,
+          "rows": 20
+        },
+        "after": {
+          "cols": 107,
+          "rows": 26
+        },
+        "sameNode": true,
+        "connected": true,
+        "offscreen": true,
+        "samePty": true,
+        "typedDraftSurvived": true
+      }
+    },
+    {
+      "name": "canvas 종료 후 Enter로 새 셸을 열고 시작 버튼은 없음",
+      "status": "passed",
+      "detail": {
+        "stopped": true,
+        "enterNewPty": true,
+        "startButtons": 0,
+        "actualPrintf": true,
+        "noSharedSessionOrTranscript": true
+      }
+    },
+    {
+      "name": "복제·삭제 undo의 개인 터미널은 plain shell로 연결",
+      "status": "passed",
+      "detail": {
+        "duplicatePlainShell": true,
+        "undoPlainShell": true,
+        "samePtyAfterUndo": true,
+        "startButtons": 0,
+        "storedCommandsNotExecuted": true
+      }
+    },
+    {
+      "name": "원격 command·파일 가져오기는 plain shell만 연결하고 명령 원문은 미실행",
+      "status": "passed",
+      "detail": {
+        "ownerCommandFixtureOnly": true,
+        "actualFileImport": true,
+        "importedId": "56a542b1-c650-415f-adda-61132346877d",
+        "personalPlainShells": true,
+        "markerFileAbsent": true,
+        "startButtons": 0
+      }
+    },
+    {
+      "name": "reload·개인 프로필 재열기는 plain shell 자동 연결, 저장 명령은 미실행",
+      "status": "passed",
+      "detail": {
+        "actualWindowReload": true,
+        "samePrivateProfileReopened": true,
+        "documentExact": true,
+        "terminalObjects": 4,
+        "distinctReopenedShells": 4,
+        "storedCommandsNotExecuted": true,
+        "markerFileAbsent": true,
+        "startButtons": 0
+      }
+    },
+    {
+      "name": "재열기 후에도 종료·Enter는 새 셸, 실제 입력과 개인 데이터 경계 유지",
+      "status": "passed",
+      "detail": {
+        "reopenedAutoShell": true,
+        "enterNewPty": true,
+        "broughtToFrontWithUi": true,
+        "actualPrintf": true,
+        "noPrivateStateInDocument": true,
+        "explicitStop": true,
+        "startButtons": 0
+      }
+    },
+    {
+      "name": "기기 실행 꺼짐에서는 새 개인 터미널과 reload가 셸을 만들지 않음",
+      "status": "passed",
+      "detail": {
+        "explicitDisable": true,
+        "newObjectNoBinding": true,
+        "reloadNoBinding": true,
+        "deviceRequestDenied": true,
+        "enableThenMountPlainShell": true,
+        "markerFileAbsent": true,
+        "startButtons": 0
+      }
+    },
+    {
+      "name": "보기 전용 mount는 새 셸을 만들지 않고 편집 복귀 후 plain shell 연결",
+      "status": "passed",
+      "detail": {
+        "readOnlyMount": true,
+        "newObjectNoBinding": true,
+        "existingSessionsOnly": true,
+        "editModeReturnPlainShell": true,
+        "markerFileAbsent": true,
+        "startButtons": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "manifest": "/Users/danghamo/Documents/gituhb/workanything/.analysis/terminal-inline/automatic-desktop-build.json",
+  "manifestSha256": "0a6775305344f0238bd67902c479ac3fa04208e9d167addb37e764a24e98bfdb",
+  "build": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "builtAt": "2026-10-23T16:03:33.887Z",
+    "webSha256": "056c08776c339fee3818ddfa1274c1211f3dcbffb8adfc35fc1241d2861564c0",
+    "binaries": {
+      "wa-server": "ce753d126e1e45b60d6618df340d59cb23896636ea8f6365c2b1e8c2f45fbaaa",
+      "wa": "40a891c2017a11cd7e85adcb2bf8eaa9a08429fec6baa29d11c95541bd9702d6"
+    },
+    "executableSha256": "209539d7ec5d5612aaa44bf86291e52a39ea44f8a8d49005f81e967c0f992228",
+    "archiveSha256": "7a4f1c968b4e20a669f7fbaac6b2a3ae3dbc0392e5ed6540a0de181ea0429ad9",
+    "sources": {
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/main.cjs": "65b66fa629fae00e9600bc20a700c88ec5bc30e6ec55695312becb8de505d30f",
+      "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+      "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+      "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+      "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.html": "4e03a1eeea7873da2e45df03b7a275de703d38e3e925602863f41bab51fbf645",
+      "apps/desktop/settings.js": "8204c142e5181784ab128fc9d16ec8504656fc3ce46e7098d3f475a2592b74cc",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "target/release/wa-server": "ce753d126e1e45b60d6618df340d59cb23896636ea8f6365c2b1e8c2f45fbaaa",
+      "target/release/wa": "40a891c2017a11cd7e85adcb2bf8eaa9a08429fec6baa29d11c95541bd9702d6"
+    }
+  },
+  "limits": [
+    "이 호스트의 정확한 패키지와 별도 개인 프로필만 사용한다.",
+    "UI 생성·입력·resize·선택·재시작·가져오기는 실제 조작이며 owner command는 원격 문서 유입 fixture에만 사용한다.",
+    "POSIX printf 실제 입력 검증이며 Windows·실제 다인 협업·물리 IME·설치 배포/공증은 이 실행 범위가 아니다.",
+    "raw 프로필·owner 키·개인 로그는 .analysis에만 남기며 공개 근거로 복사하지 않는다.",
+    "팀 문서의 자동 연결 금지는 이번 native 실행에서 미실행이며 제품 단위 검증과 구분한다."
+  ],
+  "policy": {
+    "personalMountAutoPlainShell": true,
+    "storedDocumentCommandExecution": false,
+    "enterAfterExit": true
+  },
+  "harnessSha256": "260b72e8c05d244ce54fcb921947432d7880dc62495c7bc00cd5b94dc0c2c35a",
+  "environment": {
+    "electron": "44.9.2",
+    "chrome": "152.0.7977.167",
+    "node": "24.22.0",
+    "appVersion": "0.1.0"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 968,
+    "dpr": 1,
+    "zoom": 1
+  },
+  "finishedAt": "2026-10-23T16:05:33.190Z"
+}

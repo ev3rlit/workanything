@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/native-soak.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/native-soak.json",
+      "bytes": 96254,
+      "sha256": "5b5c67586219407c262c5b6a5532b0df0a34614f7f8ef4684348bd9e4c99b619"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/memory-diagnostics.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/memory-diagnostics.ndjson",
+      "bytes": 17907,
+      "sha256": "3512674c5a522f5b7e79174f131cef70c7671d4bb0d584f7e5263a7e7321e5ef"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/job.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/job.json",
+      "bytes": 1695,
+      "sha256": "b6758e99f7725c7bdf035b9be0dea219d891567a8fe804d17fa93a2cde954138"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/collection.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/collection.json",
+      "bytes": 1281,
+      "sha256": "6a6672404ac59328a681fae1fb11932fda7c02de5cc0a6fc68e5707487fa0577"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/samples.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/samples.ndjson",
+      "bytes": 84175,
+      "sha256": "7f15fba388d1c1c11a7a3aad8604b7e5cf57a8e26f96eb2e8aa457eda31cc67c"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/rounds.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/rounds.ndjson",
+      "bytes": 6611,
+      "sha256": "b59f66831b9f8199c6c444325ea5b813bd56403ac75d656a1a64c2e59c65d658"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/progress.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/progress.json",
+      "bytes": 1071,
+      "sha256": "7272674c211a86c500428730c69a90f221fd3e4ab2fac62d744cb5dc058f4b11"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/focus-observations.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/focus-observations.ndjson",
+      "bytes": 8158,
+      "sha256": "5317c767f9fa959552d7fcb5c6ed332c502fe7f03c7eef6a9d26c0fbbb852758"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/renderer-events.ndjson",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/renderer-events.ndjson",
+      "bytes": 406,
+      "sha256": "06454ddaed86dd9a195677187f8ab10b253f0c9c36de0d5e19323e6577a958f0"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/terminal-state.json",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/terminal-state.json",
+      "bytes": 269,
+      "sha256": "2be013600829bfa01fa31c668452eb979d006259137960a9bff7494d98a26d0c"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/container.log",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/container.log",
+      "bytes": 886,
+      "sha256": "0c075a1cb4102611c8a41aa7e0df2b494da7449761031409ec2e5ae4e4586b9d"
+    },
+    {
+      "path": "docs/design/evidence/native-memory-2026-10-21/native-soak-host.log",
+      "rawSource": ".analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/native-soak-host.log",
+      "bytes": 753,
+      "sha256": "2ff516c643e5ebf6a1f90e0b8df2397a3437bcb88642956f4022ab15486a2002"
+    }
+  ],
+  "secretShapeMatches": 0,
+  "snapshotPrivateFieldMatches": 0,
+  "scope": "Exact12raw copies. Two targeted snapshots store role/PID/numeric memory and explicit errors only; no argv/env/private window content."
+}

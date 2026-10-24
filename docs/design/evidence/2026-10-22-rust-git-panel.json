@@ -1,0 +1,27 @@
+{
+  "cases": [
+    "actual commit and branch exploration",
+    "structured changed rename/deletion files",
+    "UTF8 space and C-quoted path preservation",
+    "actual single-file commit patch",
+    "actual worktree HEAD/index/content and untracked separation",
+    "path traversal and option injection rejected",
+    "private reads leave document revision unchanged",
+    "explicit snapshot WS CAS converges",
+    "snapshot keeps foreign namespace and excludes host binding",
+    "line comment pins real commit/path/side/line/source fingerprint",
+    "peer geometry retained through comment and personal undo/redo",
+    "previous anchor preserved after newer worktree snapshot",
+    "stale line selection rejected",
+    "worktree comment uses observed-content fingerprint rather than fake commit",
+    "viewer own-device read separate from document write",
+    "scope close discards late private result"
+  ],
+  "elapsedMs": 9488,
+  "panelSourceSha256": "5bd147c95d85a4811e6771b15f973cafa3fb8f6546a0d7f98bdf620e96111344",
+  "schema": 1,
+  "scope": "Rust GitPanel helpers and background API with actual isolated Git, private device and two DocumentSession clients; locked native pointer/visual/IME excluded",
+  "secrets": "No token, local checkout path or private file result stored in evidence",
+  "serverBinarySha256": "8058b4e1da3fec1c0e69b5e9399d20c6540fb89a7bc63ab31460dd0c68a327ee",
+  "success": true
+}

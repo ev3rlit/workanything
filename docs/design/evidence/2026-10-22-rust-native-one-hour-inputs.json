@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "afc221a0",
+  "container": "wa-rust-native-soak-afc221a0",
+  "imageId": "sha256:d3cbd096540889d66a1bfae2a760ae0df95c227ec98b3c40269f37243e5af185",
+  "requestedSeconds": 3600,
+  "mode": "one-hour",
+  "createdAt": "2026-10-21T23:55:27Z",
+  "sourceHashes": {
+    "scripts/verify/rust_native_soak_runner.cjs": "79a157b7a4da176cea9b89d192f41c6a4bb56f73e162e2c5580a70cc4a23289e",
+    "scripts/verify/rust_native_soak_fixture.cjs": "709eca267d171984eee913767d3577bb6076a90af70ef6d860a31bca995d4f77",
+    "scripts/verify/rust_native_soak.py": "8a4d744475368b3fa1e8935067206d985415f82f0817fa83871963d956bb54ae"
+  },
+  "runtimeProof": {
+    "path": ".analysis/task-runs/rust-device-linux-20261021T230755Z-2b3bdb73/report.json",
+    "sha256": "e7a6077e446240c4257f35005230ca860404097a22dd2e9a8fb536705ea42c4b",
+    "sourceSnapshotSha256": "143dd58e453b2785a59a592455f3cf5907300512af6b82dc16025b54eb557aec",
+    "binaries": {
+      "serverSha256": "535528432885360c8a4e71d147a210b7f7d1e3451f5e07ebea337a235c9bb7ff",
+      "cliSha256": "c81bc99d4528bfed81c3ceb574b565bd772736855ffa4ffda1d769cff33fba28",
+      "deviceSourceSha256": "c2832b001935dd79409aa32eb2d15045592989751588c5eba591238d3d239244"
+    },
+    "scope": "Pinned Rust runtime inputs reused for a new measured execution; earlier test results are not reused as this soak result."
+  },
+  "containerId": "05fa63a81f726b48d0797f9f9ccd587f267bd6150d3947209b7c7847665ba18d"
+}

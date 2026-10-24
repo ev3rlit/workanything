@@ -1,0 +1,98 @@
+{
+  "status": "failed",
+  "mode": "web",
+  "results": [
+    {
+      "name": "새 개인 문서640×460·즉시 입력·영속 raw정본",
+      "status": "passed",
+      "detail": {
+        "objectId": "0b51f167-72a3-4dc7-9905-64bf21ff2704",
+        "defaultWidth": 640,
+        "defaultHeight": 460,
+        "rawExact": true,
+        "noDoubleClick": true
+      }
+    },
+    {
+      "name": "제목·강조·목록·인용은실제CSS서식과숨겨진마커",
+      "status": "passed",
+      "detail": {
+        "heading": true,
+        "strong": true,
+        "emphasis": true,
+        "listIndent": true,
+        "quote": true,
+        "markersHidden": true,
+        "imageDecode": true,
+        "sourceExact": true
+      }
+    },
+    {
+      "name": "링크 modifier 클릭과원문보존·플랫폼열기정책",
+      "status": "passed",
+      "detail": {
+        "actualModifierPointer": true,
+        "actualPopup": true,
+        "ownedRouteDestination": true,
+        "rawExact": true
+      }
+    },
+    {
+      "name": "checkbox직전입력을undo가보존하고한글자표시만복원",
+      "status": "passed",
+      "detail": {
+        "singleCharacterChange": true,
+        "precedingInputRetained": true,
+        "ownUndo": true,
+        "inputToCheckMs": 75,
+        "within400ms": true
+      }
+    },
+    {
+      "name": "숨김marker경계Backspace와방향/End/전체선택/목록Enter",
+      "status": "passed",
+      "detail": {
+        "boldPairBackspace": true,
+        "codePairBackspace": true,
+        "arrowAndEnd": true,
+        "listEnterContinuation": true,
+        "selectAllReplacesSource": true
+      }
+    },
+    {
+      "name": "toolbar9종은선택wrap·한번undo·Y.Text원문보존",
+      "status": "passed",
+      "detail": {
+        "formats": [
+          "제목",
+          "굵게",
+          "기울임",
+          "글머리 목록",
+          "번호 목록",
+          "체크 목록",
+          "인용",
+          "코드",
+          "링크"
+        ],
+        "actualPointer": true,
+        "singleUndoEach": true
+      }
+    },
+    {
+      "name": "외부원문CRLF·링크·이미지·표·fence는보기만으로변경안됨",
+      "status": "failed",
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-object-id=\"ee94d903-9c84-4c56-8bd1-7d361660510f\"]').locator('.wa-md-table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-object-id=\"ee94d903-9c84-4c56-8bd1-7d361660510f\"]').locator('.wa-md-table') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-object-id=\"ee94d903-9c84-4c56-8bd1-7d361660510f\"]').locator('.wa-md-table')\u001b[22m\n\u001b[2m    34 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+    }
+  ],
+  "screenshots": [
+    "web-direct-rich-input.png",
+    "web-live-heading-format.png",
+    "web-live-css-and-widgets.png",
+    "web-link-popup.png",
+    "web-marker-boundary-and-navigation.png",
+    "web-toolbar-selection-undo.png",
+    "web-failure.png"
+  ],
+  "pageErrors": [],
+  "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-object-id=\"ee94d903-9c84-4c56-8bd1-7d361660510f\"]').locator('.wa-md-table')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('[data-object-id=\"ee94d903-9c84-4c56-8bd1-7d361660510f\"]').locator('.wa-md-table') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-object-id=\"ee94d903-9c84-4c56-8bd1-7d361660510f\"]').locator('.wa-md-table')\u001b[22m\n\u001b[2m    34 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+}

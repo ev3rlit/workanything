@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "savedDate": "2026-10-21",
+  "environment": {
+    "platform": "macOS arm64",
+    "driver": "Playwright 1.64.1",
+    "browser": "headless Chromium",
+    "baseURL": "http://127.0.0.1:60943"
+  },
+  "evidence": "../../design/evidence/2026-10-21-html-svg-import.json",
+  "sourceReportSha256": "93cddffc60240fdb3c6db2d792e8433caf9326b27e0ef6d4243d2d12b3ac92e7",
+  "images": [
+    {
+      "file": "import-sources.png",
+      "source": ".analysis/product-runs/2026-10-21T05-05-39-731Z-runtime-ui-d7256161/browser-run/import-sources.png",
+      "sha256": "aeb8c0d6326f544daf01d322b91dcaea6fd47ffd1ec2e63b800130510f36215a",
+      "bytes": 169315,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "import-localhost-selection.png",
+      "source": ".analysis/product-runs/2026-10-21T05-05-39-731Z-runtime-ui-d7256161/browser-run/import-localhost-selection.png",
+      "sha256": "7cb336022ee9d5613f19ea0ff1a73e7d0fb0bf64f0a0d9f48931b58606ce9858",
+      "bytes": 149057,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "import-standalone-html.png",
+      "source": ".analysis/product-runs/2026-10-21T05-27-04-405Z-runtime-ui-068c3a8e/browser-run/import-standalone-html.png",
+      "sha256": "51b47cad3515d70cf7f09574943d88d40f48b95c4966443a6389f7966cbeb12b",
+      "bytes": 11367,
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "import-standalone-tailwind.png",
+      "source": ".analysis/product-runs/2026-10-21T05-27-04-405Z-runtime-ui-068c3a8e/browser-run/import-standalone-tailwind.png",
+      "sha256": "51b47cad3515d70cf7f09574943d88d40f48b95c4966443a6389f7966cbeb12b",
+      "bytes": 11367,
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "followupEvidence": "../../design/evidence/2026-10-21-html-assets-portable.json",
+  "followupSourceReportSha256": "b5b178408aec04c6df1c9bbfab6704ceab39673a39fa81c2fefaeb7fc6ebf2a6"
+}

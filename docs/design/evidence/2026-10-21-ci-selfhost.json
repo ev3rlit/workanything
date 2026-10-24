@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T09:33:02.577Z",
+  "status": "passed",
+  "job": "selfhost",
+  "runner": "act 0.2.89; Linux arm64 Ubuntu 24.04 container on Docker Desktop",
+  "limits": [
+    "Local execution of GitHub Actions workflow, not a hosted GitHub run.",
+    "Remote cache and upload-artifact steps are disabled only under ACT; commands, setup actions and assertions are unchanged.",
+    "Source copy has a synthetic local Git commit; the user checkout is not initialized or published."
+  ],
+  "image": "workanything-ci-verification:0.1.0",
+  "imageId": "sha256:b2ad37c7b4a10e6845f08e19e334d89760e05225e0abf9b0949962b83787f7cd",
+  "sourceSha256": "ab829f8b090c5d8df4475b7047264ed557cc840eb0931a0cd124337777ae6389",
+  "actVersion": "act version 0.2.89",
+  "exitCode": 0,
+  "timedOut": false,
+  "completion": {
+    "schemaVersion": 1,
+    "job": "selfhost",
+    "completedAt": "2026-10-21T09:39:07.204Z",
+    "localAct": true,
+    "integrationEvidence": [
+      ".analysis/product-runs/2026-10-21T09-34-17-017Z-selfhost-6675b279/selfhost.json"
+    ]
+  },
+  "finishedAt": "2026-10-21T09:39:15.687Z",
+  "sourcePreserved": true
+}

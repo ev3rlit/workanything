@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {parseArgs} from 'node:util';
+import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+const source=await readFile('scripts/native-window/soak-run.mjs','utf8');
+const prefix=source.slice(source.indexOf('const {values,positionals}'),source.indexOf('const pointer=')).replace('parseArgs({options:','parseArgs({args:flags,options:');
+for(const flags of [[],['--smoke'],['--diagnostic'],['--memory-diagnostic'],['--memory-diagnostic','--without-body-observer']])vm.runInNewContext(prefix,{flags:['start',...flags],parseArgs,assert});
+for(const flags of [['--without-body-observer'],['--smoke','--without-body-observer'],['--diagnostic','--without-body-observer'],['--smoke','--memory-diagnostic','--without-body-observer']])assert.throws(()=>vm.runInNewContext(prefix,{flags:['start',...flags],parseArgs,assert}));
+const soak=await readFile('scripts/native-window/soak.mjs','utf8');
+const body=soak.slice(soak.indexOf('await page.addInitScript(enabled=>')+'await page.addInitScript('.length,soak.indexOf('},bodyObserverEnabled);')+1);
+for(const enabled of [false,true]){
+  let clones=0,hashes=0;
+  const response={url:'http://127.0.0.1/api/canvases/c/runtime/native-windows/s/frame',ok:true,clone(){clones++;return{arrayBuffer:async()=>new Uint8Array([255,216,255]).buffer};}};
+  const original=Promise.resolve(response),context={window:{fetch:()=>original},Uint8Array,Error,crypto:{subtle:{digest:async()=>{hashes++;return new Uint8Array(32).buffer;}}}};
+  const install=vm.runInNewContext('('+body+')',context);install(enabled);assert.equal(context.window.fetch('frame'),original);await original;await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal(clones,enabled?1:0);assert.equal(hashes,enabled?1:0);
+  const metric=context.window.__nativeSoakNetwork;assert.equal(metric.frames,enabled?1:null);assert.equal(metric.bytes,enabled?3:null);assert.equal(metric.lastSha,enabled?'0'.repeat(64):null);assert.equal(metric.fetchErrors,0);
+}
+const heapSource=soak.slice(soak.indexOf('async function uiHeap(page) {'),soak.indexOf('async function targetedMemory(target) {'));
+const heap=vm.runInNewContext(heapSource+';uiHeap',{Date,Number,Object,Promise,Error,setTimeout,clearTimeout});let sent=[];
+const page={context:()=>({newCDPSession:async()=>({send:async name=>{sent.push(name);return{usedSize:7,totalSize:10};},detach:async()=>{}})})};
+const result=await heap(page);assert.equal(result.value.usedSize,7);assert.equal(result.value.embedderHeapUsedSize,null);assert.equal(result.value.backingStorageSize,null);assert.deepEqual(sent,['Runtime.getHeapUsage']);
+const old=await readFile('.analysis/product-runs/2026-10-21T16-31-14-401Z-native-window-soak-f171e091/source/soak.mjs','utf8');
+const loop=text=>text.slice(text.indexOf('  const roundInterval='),text.indexOf('  report.actualContinuousSeconds='));assert.equal(loop(soak),loop(old));
+const monitor=text=>text.slice(text.indexOf('async function monitor(){'),text.indexOf('async function recordEvent('));assert.equal(monitor(soak),monitor(old));
+const png=text=>text.slice(text.indexOf("  await step('final explicit PNG"),text.indexOf("  report.status='passed'"));assert.equal(png(soak),png(old));
+assert(soak.includes("if(bodyObserverEnabled)assert(traffic[name].responses>=targetSeconds*.4"));assert(soak.includes("assert(report.decodedTotals[name]>=targetSeconds*.4"));assert(soak.includes('report.oneHourVerified=targetSeconds===3600'));
+assert(!soak.includes('collectGarbage'));
+for(const file of ['docs/design/evidence/native-memory-2026-10-21/manifest.json','docs/design/evidence/native-one-hour-2026-10-21/manifest.json'])for(const row of JSON.parse(await readFile(file,'utf8')).files)assert.equal(createHash('sha256').update(await readFile(row.path)).digest('hex'),row.sha256);
+console.log('PASS mode protection: body-off requires600memory mode; default60/300/3600 accepted unchanged');
+console.log('PASS isolated wrapper unit: body-off clone/SHA calls0, null body metrics, original fetch Promise preserved; enabled clone/SHA1');
+console.log('PASS optional CDP heap fields remain null; Runtime.getHeapUsage only; no forced GC');
+console.log('PASS livecanvas monitor, event/input loop and PNG/restart source bytes unchanged from f171');
+console.log('PASS f17112 and26918 published raw hashes preserved; no app/Docker launched in preflight');

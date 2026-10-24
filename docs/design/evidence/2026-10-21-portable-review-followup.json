@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T09:04:29.062Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+    "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+    "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+    "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+    "apps/web/tests/decisions-templates.e2e.ts": "25ed878897bdd2418aca84026c7437b5ee7ba8aac72217660d56d95e70665996"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "659789bf2265d0945b6accfcb9595fef9a1e36e9852227c896ecf0248243aadf",
+    "webBuildSha256": "79fc739ed06d8bdb7de2017996cad37aed90fec6deda40715deceedeb0325747",
+    "webBuiltAt": "2026-10-21T09:03:16.790Z"
+  },
+  "filter": "가져온 결정",
+  "cases": {
+    "startTime": "2026-10-21T09:04:32.787Z",
+    "duration": 4489.409,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T09:04:37.395Z",
+  "changedSources": []
+}

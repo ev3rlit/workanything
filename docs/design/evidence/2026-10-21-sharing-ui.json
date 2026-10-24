@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-21",
+  "environment": "macOS arm64, native Rust self-hosted API, headless Chromium; isolated ports and private fixture data",
+  "scope": "History GUI, anonymous immutable snapshot viewer, common static HTML/Tailwind renderer, personal CLI token and logout",
+  "runs": [
+    {"command": "WA_TEST_URL=http://127.0.0.1:4987 task test:web:e2e -- snapshot-ui.e2e.ts transfer.e2e.ts history-snapshots.e2e.ts", "result": "pass", "tests": 5, "seconds": 29.1, "path": ".analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1", "frozenWebManifest": ".analysis/product-tests/runs/2026-10-21T02-20-51-547Z-72005-500a29a1/frozen-web-manifest.json"},
+    {"command": "WA_TEST_URL=http://127.0.0.1:4991 task test:web:e2e -- restore-summary.e2e.ts", "result": "pass", "tests": 1, "seconds": 2.9, "path": ".analysis/product-tests/runs/2026-10-21T02-33-07-923Z-80683-1ea89667", "purpose": "Focused follow-up after readable restore summary was added; prior unchanged five paths were not rerun"},
+    {"command": "CARGO_NET_OFFLINE=true task test", "result": "pass", "cliTests": 10, "coreTests": 2, "serverTests": 33, "webTests": 19},
+    {"command": "CARGO_NET_OFFLINE=true task lint", "result": "pass"},
+    {"command": "CARGO_NET_OFFLINE=true task build", "result": "pass", "warnings": ["Existing large Vite chunks and mixed static/dynamic DesignContent imports"]}
+  ],
+  "verified": [
+    "App hash routing opens snapshot without an account; editor and OIDC hooks remain in their own mounted workspace component",
+    "Actual GUI history preview, reason, explicit confirmation, restore and personal undo preserving a later peer comment",
+    "Readable restore summary identifies object/field, current and target values, including foreign comment author/text; raw JSON is optional",
+    "Desktop/mobile dialog bounds, fixed navigation, no horizontal panel spill, empty snapshot and invalid-address states",
+    "Ticket hash and generation changes reload the viewer; current auth reads member-only shares; 30-second checks hide revoked content",
+    "Image attachment bytes remain immutable across generations and live edits; JSON download schema and asset bytes match the server",
+    "Actual PDF first-page PNG, one-second PCM WAV and 320x180 two-second MP4 decode in static snapshot",
+    "Table cells, board cards, vote counts, comments and explicitly saved HTTP response body appear in HTML",
+    "Shared viewer and standalone HTML/Tailwind use one HtmlSource renderer; generated code never executes and no external requests occur",
+    "Actual CLI personal token create/list/revoke, token-stdin verification and 0600 storage without secret echo; logout removes that token session and metadata while preserving another session",
+    "Actual closed local port distinguishes removed device credentials from unconfirmed remote session revocation",
+    "Actual ACK then SIGKILL, restart, operator backup and fresh-directory restore preserve frozen assets and allow editing afterward"
+  ],
+  "privacy": [
+    "New browser run roots use POSIX mode 0700; traces may contain fixture authentication headers and remain private",
+    "Read link input is masked by password presentation and screenshot masking; real CLI tickets use environment rather than argv in this test",
+    "Fixture read shares are revoked during cleanup even if the GUI test fails",
+    "An earlier immediate string assertion printed a fixture read link; that fixture was immediately revoked and the assertion now waits on a boolean without printing the link"
+  ],
+  "retainedTestCorrections": [
+    {"path": ".analysis/product-tests/runs/2026-10-21T01-57-24-897Z-52022-2c87f80f", "reason": "Test expected current title in JSON Patch; RFC6902 preview correctly contains the target value"},
+    {"path": ".analysis/product-tests/runs/2026-10-21T01-58-23-321Z-52657-620eefb7", "reason": "Test read the old input before asynchronous ticket rotation completed; it now waits without exposing ticket values"}
+  ],
+  "limits": [
+    "PDF static preview is the first page of at most eight files, 1024 pixels and five seconds per file; original pages and comments remain in download",
+    "External media URLs are not fetched or frozen automatically; browsers must support attached media codecs",
+    "Static extension views preserve original JSON instead of executing extension JavaScript",
+    "These are native macOS/Chromium checks, not all browser/OS or the final Linux deployment image",
+    "Existing DESIGN.md and design sidecar were preserved; independent whole-surface Impeccable review is deferred to the parent because all four agent slots were occupied"
+  ],
+  "screenshots": "docs/screenshots/product-sharing-2026-10-21/manifest.json"
+}

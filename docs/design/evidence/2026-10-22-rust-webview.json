@@ -1,0 +1,23 @@
+{
+  "arch": "aarch64",
+  "elapsedMs": 3101,
+  "error": null,
+  "os": "macos",
+  "pluginProbe": {
+    "asset": "data:text/plain;base64,ZGV2aWNlLXByaXZhdGUtYXNzZXQ=",
+    "networkBlocked": true,
+    "parentBlocked": true,
+    "storageBlocked": true
+  },
+  "schema": 1,
+  "scope": "actual native test harness; product multi-user UI and pixel/IME/Wayland verification remain separate",
+  "success": true,
+  "tests": [
+    "native eframe parent and wry child creation",
+    "two independent incognito cookie stores",
+    "opaque sandbox plugin SDK ready/read/asset/proposal",
+    "plugin DOM/storage/network boundary",
+    "native zoom/clip/occlusion/focus cleanup",
+    "new incognito session after child destruction"
+  ]
+}

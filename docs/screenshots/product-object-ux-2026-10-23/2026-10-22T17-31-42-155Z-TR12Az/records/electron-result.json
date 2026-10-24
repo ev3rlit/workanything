@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "webBuild": "f00978da80d5f66b0dad1e724990de373c0e7c147f1fb2cd66f7fb3bf6a27e6d",
+  "sources": {
+    "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+    "apps/desktop/main.cjs": "98d92f28bf884bf2fbf55e7917a64c4e0440417b277f740e191d18920e201fc4",
+    "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+    "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+    "apps/desktop/device-relay.cjs": "4c9b4ad2f034a1de05345dbeeda1390da64baca58a9a00af48c2b5c56d95f7e7",
+    "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+    "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+    "apps/desktop/settings.html": "b03c08b2e5e0f0b09e5e7ff6f81109dee7b5f2030ea4ea8ebc63363783de7f90",
+    "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+    "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+    "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+    "target/debug/wa-server": "229e26cca7c3fa29f23ef58553b0110360608688947630c4e4d0e5d6bce1a80f",
+    "target/debug/wa": "5e816bb31ad4e53a4d550aed16800b0a3ee68be97ac7ae92ba2d20d54bb45b10"
+  },
+  "checks": [
+    "새 private profile·계정 생성 없이 개인 진입",
+    "실제 Rust 개인 owner에 전종·첨부 저장",
+    "실제 앱 정상 종료·동일 프로필 재실행·문서/첨부/오프라인 입력 복원"
+  ],
+  "limits": [
+    "현재 macOS/architecture의 격리 Electron 소스 셸·production React·debug Rust owner; 설치 패키지/서명 배포 검증 아님",
+    "물리 한글 IME·스크린리더는 별도 검증",
+    "PTY/DB/브라우저/OS host 실제 실행은 별도 fixture 검증"
+  ],
+  "normalExit": true
+}

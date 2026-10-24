@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "observed",
+  "failureReport": ".analysis/task-runs/rust-material-linux-20261021T230202Z-325d7969/report.json",
+  "sourceSnapshotSha256": "2aec7b7ee30cdf524871b9d2ca0ea4ccd4609009a9b791d0204b5fc62b496fa1",
+  "frozenTextSpecSourceSha256": "918e1dc96250db0ebe0e569bfe9c5b4d16cf8c35b0df09fa635a2443882c77fe",
+  "frozenSourceDeclaresAnywhere": true,
+  "buildLogSha256": "e760d221aba01cfbe87953ac81f9aea444bca904af1613fdca8dcc0caa7aefa3",
+  "observed": [
+    "The frozen source archive declares TextSpec.anywhere.",
+    "The recovered BuildKit log skips recompiling wa-canvas, compiles wa-render and rejects TextSpec.anywhere as absent."
+  ],
+  "inference": "Cargo reused an older workspace rlib under preserved source mtimes and a shared target cache. The mtime mechanism is inferred; the source/build type mismatch is directly observed.",
+  "repair": "Acquire the BuildKit target cache with sharing=locked, then touch workspace product sources in the VM before cargo build. Dependency sources are not rewritten.",
+  "limits": [
+    "Earlier frozen tests retain their exact binary and source claims; a current-source compilation claim requires the repaired build pipeline."
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "run": "/Users/danghamo/Documents/gituhb/workanything/.analysis/task-runs/rust-native-soak-20261021T235527Z-afc221a0",
+  "container": "wa-rust-native-soak-afc221a0",
+  "running": false,
+  "status": "passed",
+  "progress": {
+    "status": "passed",
+    "mode": "one-hour",
+    "startedAt": "2026-10-21T23:55:29.217Z",
+    "measurementStartedAt": "2026-10-21T23:55:35.250Z",
+    "elapsedSeconds": 3610.241378525,
+    "requestedSeconds": 3600,
+    "frames": 7200,
+    "frameBytes": 144219370,
+    "inputs": 65,
+    "samples": 241,
+    "stage": "final-close-keeps-original-window-and-document-source",
+    "lastSample": {
+      "at": "2026-10-22T00:55:35.291Z",
+      "elapsedSeconds": 3600.0016291460006,
+      "processes": [
+        {
+          "role": "authority",
+          "pid": 184,
+          "rssKiB": 59568,
+          "state": "S"
+        },
+        {
+          "role": "owner-cli",
+          "pid": 190,
+          "rssKiB": 14188,
+          "state": "S"
+        },
+        {
+          "role": "owner-cli-child",
+          "pid": 192,
+          "rssKiB": 41648,
+          "state": "S"
+        },
+        {
+          "role": "peer-cli",
+          "pid": 200,
+          "rssKiB": 13868,
+          "state": "S"
+        },
+        {
+          "role": "peer-cli-child",
+          "pid": 202,
+          "rssKiB": 32260,
+          "state": "S"
+        },
+        {
+          "role": "owned-window",
+          "pid": 105,
+          "rssKiB": 154880,
+          "state": "S"
+        },
+        {
+          "role": "owned-window-child",
+          "pid": 108,
+          "rssKiB": 54100,
+          "state": "S"
+        },
+        {
+          "role": "owned-window-child",
+          "pid": 109,
+          "rssKiB": 54616,
+          "state": "S"
+        },
+        {
+          "role": "owned-window-child",
+          "pid": 131,
+          "rssKiB": 122972,
+          "state": "S"
+        },
+        {
+          "role": "owned-window-child",
+          "pid": 111,
+          "rssKiB": 14328,
+          "state": "S"
+        },
+        {
+          "role": "owned-window-child",
+          "pid": 152,
+          "rssKiB": 122028,
+          "state": "S"
+        }
+      ],
+      "sumRssKiB": 684456,
+      "cgroupMemoryBytes": 435703808,
+      "cgroupPids": 141,
+      "loopback": {
+        "rxBytes": 558901066,
+        "txBytes": 558901066
+      },
+      "frames": 7200,
+      "frameBytes": 144219370
+    }
+  },
+  "fullHourPassed": true,
+  "summary": {
+    "actualContinuousSeconds": 3600.0010608960006,
+    "effectiveFps": 1.9999994106135066,
+    "frameBytes": 144219370,
+    "jpegBytesPerSecond": 40060.92430542378,
+    "largestFrameGapMs": 3652.1142519999994,
+    "peakCgroupMemoryBytes": 790466560,
+    "peakSumRssKiB": 687492,
+    "error": null
+  },
+  "containerState": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-21T23:55:27.990217548Z",
+    "FinishedAt": "2026-10-22T00:56:10.271793386Z"
+  },
+  "sourceProof": {
+    "path": ".analysis/task-runs/rust-device-linux-20261021T230755Z-2b3bdb73/report.json",
+    "sha256": "e7a6077e446240c4257f35005230ca860404097a22dd2e9a8fb536705ea42c4b",
+    "sourceSnapshotSha256": "143dd58e453b2785a59a592455f3cf5907300512af6b82dc16025b54eb557aec",
+    "binaries": {
+      "serverSha256": "535528432885360c8a4e71d147a210b7f7d1e3451f5e07ebea337a235c9bb7ff",
+      "cliSha256": "c81bc99d4528bfed81c3ceb574b565bd772736855ffa4ffda1d769cff33fba28",
+      "deviceSourceSha256": "c2832b001935dd79409aa32eb2d15045592989751588c5eba591238d3d239244"
+    },
+    "scope": "Pinned Rust runtime inputs reused for a new measured execution; earlier test results are not reused as this soak result."
+  },
+  "collectorSourceSha256": "51bef4df8e94f9363558735ac291c308d770c1894e37555a585fe27e7878dac6",
+  "runtimeSourceComparison": {
+    "scope": "Hash comparison only. The hour validates the frozen binaries; matching selected files is not a current whole-workspace pass.",
+    "files": [
+      {
+        "path": "crates/wa-device/src/lib.rs",
+        "frozenSha256": "c2832b001935dd79409aa32eb2d15045592989751588c5eba591238d3d239244",
+        "currentSha256": "c2832b001935dd79409aa32eb2d15045592989751588c5eba591238d3d239244",
+        "unchanged": true
+      },
+      {
+        "path": "crates/wa-cli/src/main.rs",
+        "frozenSha256": "3ddc107a0754c2c93d3e6405f65921adb0c934c1b000c772b9032e32001ae72a",
+        "currentSha256": "3ddc107a0754c2c93d3e6405f65921adb0c934c1b000c772b9032e32001ae72a",
+        "unchanged": true
+      },
+      {
+        "path": "crates/wa-server/src/device.rs",
+        "frozenSha256": "376ad849f500e88cd9f4253f44d7a1a6a66e6c79c84e4407d0f9892069c788ce",
+        "currentSha256": "376ad849f500e88cd9f4253f44d7a1a6a66e6c79c84e4407d0f9892069c788ce",
+        "unchanged": true
+      },
+      {
+        "path": "crates/wa-server/src/device_relay.rs",
+        "frozenSha256": "70c3ad06127c65a92caa0b5d91df29b2893629b527c87a2b3e04949c28d49e92",
+        "currentSha256": "70c3ad06127c65a92caa0b5d91df29b2893629b527c87a2b3e04949c28d49e92",
+        "unchanged": true
+      },
+      {
+        "path": "crates/wa-server/src/live_window.rs",
+        "frozenSha256": "b26d2d8f8b7272203a78a29a6db3bf3e27e827b1afa6e751c3c7c25618fb80c1",
+        "currentSha256": "b26d2d8f8b7272203a78a29a6db3bf3e27e827b1afa6e751c3c7c25618fb80c1",
+        "unchanged": true
+      },
+      {
+        "path": "crates/wa-server/src/native_content_host.rs",
+        "frozenSha256": "2a0a2d0a56ab6443ce487dac21beb013cecb85b7f93f15903bd5988c8d8c907d",
+        "currentSha256": "2a0a2d0a56ab6443ce487dac21beb013cecb85b7f93f15903bd5988c8d8c907d",
+        "unchanged": true
+      },
+      {
+        "path": "crates/wa-server/src/local_owner.rs",
+        "frozenSha256": "46820276a4e0c06baa1890bca82a7acf6c455ba002fed8de72cfb2aa7814bb4c",
+        "currentSha256": "46820276a4e0c06baa1890bca82a7acf6c455ba002fed8de72cfb2aa7814bb4c",
+        "unchanged": true
+      },
+      {
+        "path": "crates/wa-server/src/runtime.rs",
+        "frozenSha256": "f5ffaef1efb80a2398d916fc113548773253acb02c20b1173e2ccb815c9f19ee",
+        "currentSha256": "5ac7e127b5c1a5081e98cd700cf2a6ab8d11402eee1cd040c9aaeb3ab21d3835",
+        "unchanged": false
+      },
+      {
+        "path": "crates/wa-server/src/store.rs",
+        "frozenSha256": "0a1d807ba89af88c2d5b1d01f7bc5c9c9ba63f5e25b89b2cef5343e8f1a184c1",
+        "currentSha256": "cc280bf893448afdcc0db6d4a7d2b4a61637ee09f8fc3b3adaa2e4cd1d7d2fcb",
+        "unchanged": false
+      },
+      {
+        "path": "crates/wa-server/src/main.rs",
+        "frozenSha256": "681e1ff0723661e8b8f7da2ad053d0bd2707d982a235a41be924bb5b84752c9f",
+        "currentSha256": "681e1ff0723661e8b8f7da2ad053d0bd2707d982a235a41be924bb5b84752c9f",
+        "unchanged": true
+      }
+    ]
+  },
+  "observations": {
+    "independentDecodedSamples": 240,
+    "independentClockPixelColors": 49,
+    "allInputs": 65,
+    "inputsDuringMeasuredInterval": 59
+  },
+  "containerRemoved": true
+}

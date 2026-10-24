@@ -1,0 +1,141 @@
+{
+  "recordedBeforeFailureCleanup": true,
+  "error": "Bounded timeout: close",
+  "time": 1792598521450,
+  "app": {
+    "pidAlive": true,
+    "exitCode": null,
+    "signal": null,
+    "stdoutEnded": false,
+    "stdoutDestroyed": false,
+    "stderrEnded": false,
+    "stderrDestroyed": false,
+    "contextClosed": true,
+    "rendererConnected": null,
+    "sdkWindows": 0
+  },
+  "serverPid": 16373,
+  "serverAlive": false,
+  "mainEvents": [
+    {
+      "event": "observers-installed",
+      "time": 1792598507057,
+      "monotonicNs": "5559948951981166",
+      "pid": 16366
+    },
+    {
+      "event": "window-observed",
+      "time": 1792598507472,
+      "monotonicNs": "5559949366118291",
+      "id": 1,
+      "destroyed": false,
+      "visible": false,
+      "url": "",
+      "loading": false
+    },
+    {
+      "event": "before-quit",
+      "time": 1792598509452,
+      "monotonicNs": "5559951346318583",
+      "defaultPrevented": true,
+      "inspectorActive": true,
+      "resources": [
+        "PipeWrap",
+        "PipeWrap",
+        "PipeWrap",
+        "ProcessWrap",
+        "PipeWrap"
+      ],
+      "windows": [
+        {
+          "id": 1,
+          "destroyed": false,
+          "visible": true,
+          "url": "http://127.0.0.1:62937/#canvas=9ce2b97d-be22-432f-8c8b-68e8915df7d0",
+          "loading": false
+        }
+      ]
+    },
+    {
+      "event": "before-quit",
+      "time": 1792598509453,
+      "monotonicNs": "5559951347053541",
+      "defaultPrevented": true,
+      "inspectorActive": true,
+      "resources": [
+        "PipeWrap",
+        "PipeWrap",
+        "PipeWrap",
+        "ProcessWrap",
+        "PipeWrap"
+      ],
+      "windows": [
+        {
+          "id": 1,
+          "destroyed": false,
+          "visible": true,
+          "url": "http://127.0.0.1:62937/#canvas=9ce2b97d-be22-432f-8c8b-68e8915df7d0",
+          "loading": false
+        }
+      ]
+    },
+    {
+      "event": "window-closed",
+      "time": 1792598509453,
+      "monotonicNs": "5559951347263375",
+      "id": 1
+    },
+    {
+      "event": "webcontents-destroyed",
+      "time": 1792598509464,
+      "monotonicNs": "5559951358385541",
+      "id": 1
+    },
+    {
+      "event": "before-quit",
+      "time": 1792598509563,
+      "monotonicNs": "5559951457242708",
+      "defaultPrevented": false,
+      "inspectorActive": true,
+      "resources": [
+        "PipeWrap"
+      ],
+      "windows": []
+    },
+    {
+      "event": "will-quit",
+      "time": 1792598509563,
+      "monotonicNs": "5559951457451708",
+      "defaultPrevented": false,
+      "inspectorActive": true,
+      "resources": [
+        "PipeWrap"
+      ],
+      "windows": []
+    },
+    {
+      "event": "node-exit",
+      "time": 1792598509563,
+      "monotonicNs": "5559951457525833",
+      "code": 0
+    },
+    {
+      "event": "quit",
+      "time": 1792598509563,
+      "monotonicNs": "5559951457572000",
+      "defaultPrevented": false,
+      "code": 0,
+      "inspectorActive": true,
+      "resources": [
+        "PipeWrap"
+      ],
+      "windows": []
+    }
+  ],
+  "appProcess": "16366 16199 Rs     0:00.61 00:15 /Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/WorkAnything-darwin-arm64/WorkAnything.app/Contents/MacOS/WorkAnything",
+  "serverProcess": "",
+  "ownerFileExists": false,
+  "inspectorHttp": {
+    "error": "TypeError"
+  }
+}

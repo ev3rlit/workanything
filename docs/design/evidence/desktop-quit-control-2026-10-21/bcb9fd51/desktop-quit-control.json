@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T16:30:50.639Z",
+  "comparisonManifest": "apps/desktop/dist/2026-10-21T16-01-09-930Z-bc83a35a/desktop-build.json",
+  "comparisonManifestSha256": "b08b6ed41045012d28659e3850bcfd91ef4fc20bafd79830b280b37efc5eab85",
+  "sourceHashes": {
+    "scripts/tests/desktop-quit-control.mjs": "7ebe9f311a8ec587cb4e85b44205b67a15fe53cba707bf87e6f8af321becfe7f",
+    "scripts/tests/owned-process-state.mjs": "d2a72071b6321e3fd17b750c25c1e4535fe615c91e0b63a0169475ddda229ebb",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55"
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "events": [
+        {
+          "event": "ready",
+          "time": 1792600261899,
+          "monotonicNs": "5561703761836000",
+          "pid": 41105,
+          "versions": {
+            "node": "24.22.0",
+            "acorn": "8.18.0",
+            "ada": "4.0.0",
+            "amaro": "1.1.11",
+            "ares": "1.34.8",
+            "brotli": "1.2.0",
+            "cldr": "48.0",
+            "icu": "78.2",
+            "llhttp": "9.4.3",
+            "merve": "1.2.2",
+            "modules": "149",
+            "napi": "10",
+            "nbytes": "0.1.4",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.70.0",
+            "nghttp3": "",
+            "ngtcp2": "",
+            "openssl": "0.0.0",
+            "simdjson": "4.6.11",
+            "simdutf": "7.7.0",
+            "sqlite": "3.53.4",
+            "tz": "2026d",
+            "undici": "7.29.1",
+            "unicode": "17.0",
+            "uv": "1.52.1",
+            "uvwasi": "0.0.23",
+            "v8": "15.2.124.43-electron.0",
+            "zlib": "1.3.2.1-motley",
+            "zstd": "1.6.0",
+            "electron": "44.9.2",
+            "chrome": "152.0.7977.167"
+          },
+          "dpoDisabled": true
+        },
+        {
+          "event": "before-quit",
+          "time": 1792600264048,
+          "monotonicNs": "5561705909987625"
+        },
+        {
+          "event": "window-closed",
+          "time": 1792600264050,
+          "monotonicNs": "5561705912876625"
+        },
+        {
+          "event": "will-quit",
+          "time": 1792600264051,
+          "monotonicNs": "5561705912906708"
+        },
+        {
+          "event": "node-exit",
+          "time": 1792600264051,
+          "monotonicNs": "5561705912941416",
+          "code": 0
+        },
+        {
+          "event": "quit",
+          "time": 1792600264051,
+          "monotonicNs": "5561705912948250",
+          "code": 0
+        }
+      ],
+      "beforeQuit": {
+        "at": "2026-10-21T16:31:03.411Z",
+        "rootPid": 41105,
+        "loadAverage": [
+          43.79248046875,
+          46.62548828125,
+          47.611328125
+        ],
+        "availableParallelism": 10,
+        "freeMemoryBytes": 166641664,
+        "totalMemoryBytes": 34359738368,
+        "processes": [
+          {
+            "pid": 41105,
+            "parentPid": 40996,
+            "state": "Ss",
+            "cpuPercent": 0.1,
+            "rssKiB": 165056,
+            "elapsed": "00:05",
+            "type": "owned-main",
+            "utility": null
+          },
+          {
+            "pid": 41130,
+            "parentPid": 41105,
+            "state": "S",
+            "cpuPercent": 0.1,
+            "rssKiB": 82896,
+            "elapsed": "00:02",
+            "type": "gpu-process",
+            "utility": null
+          },
+          {
+            "pid": 41131,
+            "parentPid": 41105,
+            "state": "S",
+            "cpuPercent": 0,
+            "rssKiB": 47456,
+            "elapsed": "00:02",
+            "type": "utility",
+            "utility": "network.mojom.NetworkService"
+          },
+          {
+            "pid": 41132,
+            "parentPid": 41105,
+            "state": "S",
+            "cpuPercent": 0,
+            "rssKiB": 90352,
+            "elapsed": "00:02",
+            "type": "renderer",
+            "utility": null
+          }
+        ],
+        "errors": [],
+        "durationMs": 150.7736249999998,
+        "truncated": false
+      },
+      "quitRequestedAt": "2026-10-21T16:31:03.562Z",
+      "exitMs": 2249.620083
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "events": [
+        {
+          "event": "ready",
+          "time": 1792600266502,
+          "monotonicNs": "5561708364615750",
+          "pid": 41188,
+          "versions": {
+            "node": "24.22.0",
+            "acorn": "8.18.0",
+            "ada": "4.0.0",
+            "amaro": "1.1.11",
+            "ares": "1.34.8",
+            "brotli": "1.2.0",
+            "cldr": "48.0",
+            "icu": "78.2",
+            "llhttp": "9.4.3",
+            "merve": "1.2.2",
+            "modules": "149",
+            "napi": "10",
+            "nbytes": "0.1.4",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.70.0",
+            "nghttp3": "",
+            "ngtcp2": "",
+            "openssl": "0.0.0",
+            "simdjson": "4.6.11",
+            "simdutf": "7.7.0",
+            "sqlite": "3.53.4",
+            "tz": "2026d",
+            "undici": "7.29.1",
+            "unicode": "17.0",
+            "uv": "1.52.1",
+            "uvwasi": "0.0.23",
+            "v8": "15.2.124.43-electron.0",
+            "zlib": "1.3.2.1-motley",
+            "zstd": "1.6.0",
+            "electron": "44.9.2",
+            "chrome": "152.0.7977.167"
+          },
+          "dpoDisabled": true
+        },
+        {
+          "event": "before-quit",
+          "time": 1792600268197,
+          "monotonicNs": "5561710059752416"
+        },
+        {
+          "event": "window-closed",
+          "time": 1792600268200,
+          "monotonicNs": "5561710062423875"
+        },
+        {
+          "event": "will-quit",
+          "time": 1792600268200,
+          "monotonicNs": "5561710062454458"
+        },
+        {
+          "event": "node-exit",
+          "time": 1792600268200,
+          "monotonicNs": "5561710062489458",
+          "code": 0
+        },
+        {
+          "event": "quit",
+          "time": 1792600268200,
+          "monotonicNs": "5561710062496166",
+          "code": 0
+        }
+      ],
+      "beforeQuit": {
+        "at": "2026-10-21T16:31:08.008Z",
+        "rootPid": 41188,
+        "loadAverage": [
+          47.73291015625,
+          47.39501953125,
+          47.876953125
+        ],
+        "availableParallelism": 10,
+        "freeMemoryBytes": 135299072,
+        "totalMemoryBytes": 34359738368,
+        "processes": [
+          {
+            "pid": 41188,
+            "parentPid": 40996,
+            "state": "Rs",
+            "cpuPercent": 0.1,
+            "rssKiB": 160880,
+            "elapsed": "00:03",
+            "type": "owned-main",
+            "utility": null
+          },
+          {
+            "pid": 41190,
+            "parentPid": 41188,
+            "state": "S",
+            "cpuPercent": 0,
+            "rssKiB": 78080,
+            "elapsed": "00:02",
+            "type": "gpu-process",
+            "utility": null
+          },
+          {
+            "pid": 41192,
+            "parentPid": 41188,
+            "state": "R",
+            "cpuPercent": 0,
+            "rssKiB": 46416,
+            "elapsed": "00:02",
+            "type": "utility",
+            "utility": "network.mojom.NetworkService"
+          },
+          {
+            "pid": 41195,
+            "parentPid": 41188,
+            "state": "S",
+            "cpuPercent": 0,
+            "rssKiB": 90320,
+            "elapsed": "00:02",
+            "type": "renderer",
+            "utility": null
+          }
+        ],
+        "errors": [],
+        "durationMs": 147.08849999999802,
+        "truncated": false
+      },
+      "quitRequestedAt": "2026-10-21T16:31:08.155Z",
+      "exitMs": 731.608916000001
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "events": [
+        {
+          "event": "ready",
+          "time": 1792600269420,
+          "monotonicNs": "5561711282706750",
+          "pid": 41228,
+          "versions": {
+            "node": "24.22.0",
+            "acorn": "8.18.0",
+            "ada": "4.0.0",
+            "amaro": "1.1.11",
+            "ares": "1.34.8",
+            "brotli": "1.2.0",
+            "cldr": "48.0",
+            "icu": "78.2",
+            "llhttp": "9.4.3",
+            "merve": "1.2.2",
+            "modules": "149",
+            "napi": "10",
+            "nbytes": "0.1.4",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.70.0",
+            "nghttp3": "",
+            "ngtcp2": "",
+            "openssl": "0.0.0",
+            "simdjson": "4.6.11",
+            "simdutf": "7.7.0",
+            "sqlite": "3.53.4",
+            "tz": "2026d",
+            "undici": "7.29.1",
+            "unicode": "17.0",
+            "uv": "1.52.1",
+            "uvwasi": "0.0.23",
+            "v8": "15.2.124.43-electron.0",
+            "zlib": "1.3.2.1-motley",
+            "zstd": "1.6.0",
+            "electron": "44.9.2",
+            "chrome": "152.0.7977.167"
+          },
+          "dpoDisabled": true
+        },
+        {
+          "event": "before-quit",
+          "time": 1792600271117,
+          "monotonicNs": "5561712979163500"
+        },
+        {
+          "event": "window-closed",
+          "time": 1792600271120,
+          "monotonicNs": "5561712981888916"
+        },
+        {
+          "event": "will-quit",
+          "time": 1792600271120,
+          "monotonicNs": "5561712981915250"
+        },
+        {
+          "event": "node-exit",
+          "time": 1792600271120,
+          "monotonicNs": "5561712981947375",
+          "code": 0
+        },
+        {
+          "event": "quit",
+          "time": 1792600271120,
+          "monotonicNs": "5561712981953916",
+          "code": 0
+        }
+      ],
+      "beforeQuit": {
+        "at": "2026-10-21T16:31:10.926Z",
+        "rootPid": 41228,
+        "loadAverage": [
+          47.73291015625,
+          47.39501953125,
+          47.876953125
+        ],
+        "availableParallelism": 10,
+        "freeMemoryBytes": 96436224,
+        "totalMemoryBytes": 34359738368,
+        "processes": [
+          {
+            "pid": 41228,
+            "parentPid": 40996,
+            "state": "Rs",
+            "cpuPercent": 0.2,
+            "rssKiB": 160864,
+            "elapsed": "00:02",
+            "type": "owned-main",
+            "utility": null
+          },
+          {
+            "pid": 41230,
+            "parentPid": 41228,
+            "state": "R",
+            "cpuPercent": 0,
+            "rssKiB": 77760,
+            "elapsed": "00:01",
+            "type": "gpu-process",
+            "utility": null
+          },
+          {
+            "pid": 41231,
+            "parentPid": 41228,
+            "state": "S",
+            "cpuPercent": 0,
+            "rssKiB": 46752,
+            "elapsed": "00:01",
+            "type": "utility",
+            "utility": "network.mojom.NetworkService"
+          },
+          {
+            "pid": 41232,
+            "parentPid": 41228,
+            "state": "S",
+            "cpuPercent": 0,
+            "rssKiB": 90320,
+            "elapsed": "00:02",
+            "type": "renderer",
+            "utility": null
+          }
+        ],
+        "errors": [],
+        "durationMs": 131.81433300000208,
+        "truncated": false
+      },
+      "quitRequestedAt": "2026-10-21T16:31:11.058Z",
+      "exitMs": 1871.8320420000018
+    }
+  ],
+  "limits": [
+    "Diagnostic minimal Electron window only, not product validation. No Rust server, document, collaboration or product JS runs.",
+    "Normal exact-PID AppKit termination retains the original12s criterion; after a sealed failure only, one1-second sample may use15s for tool completion.",
+    "Own disposable profile/package only. No Node inspector, renderer CDP, app.exit, GPU or sandbox disabling, system permission changes or unrelated process sampling."
+  ],
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.2\nBuildVersion:\t\t25C56",
+  "frameworkSha256": "b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af",
+  "productFrameworkSha256": "11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25",
+  "nativeCodeComparison": {
+    "method": "Official codesign removes signatures from detached nonexecuted data copies; only the documented34-byte ASAR digest slot is normalized in memory. Actual signed app binaries remain unchanged.",
+    "packagerMacSourceSha256": "9e98677902faca282d44697c2e6a0fe2157165d4cc14f733f2ced213e36d7184",
+    "control": {
+      "originalSha256": "b7f325fd636c357eac3833ae68a337241da6b00469c58e8c69feb0de8638e5af",
+      "uuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+      "normalizedBytes": 201584792,
+      "normalizedSha256": "32f0d4b88411cc5c4ac3e69b48907ba5eaf1cc90cdac2465c4f82f61cb983381",
+      "integritySlotOffset": 198132056
+    },
+    "product": {
+      "originalSha256": "11873980e695ac7bf26f61de3792f7b810ec1e04fd12968cb70eb79b843b8a25",
+      "uuid": "4C4C44EA-5555-3144-A11F-60664A3F9C72",
+      "normalizedBytes": 201584792,
+      "normalizedSha256": "32f0d4b88411cc5c4ac3e69b48907ba5eaf1cc90cdac2465c4f82f61cb983381",
+      "integritySlotOffset": 198132056
+    }
+  },
+  "controlMainSha256": "9b79d115dc1466a207566b2f10622694affdfe719a8be0f7d6bc95b287b4d34d",
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T16:31:13.017Z",
+  "changedSources": []
+}

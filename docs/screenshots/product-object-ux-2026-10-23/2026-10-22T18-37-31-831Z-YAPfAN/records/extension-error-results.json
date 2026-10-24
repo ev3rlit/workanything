@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "stage": "runtime error",
+  "errors": [
+    "UX renderer failure"
+  ],
+  "error": "\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-object-id=\"ux-renderer-fault\"]').locator('.object-fallback')\nExpected substring: \u001b[32m\"확장 보기에서 오류가 발생했습니다\"\u001b[39m\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('[data-object-id=\"ux-renderer-fault\"]').locator('.object-fallback') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-object-id=\"ux-renderer-fault\"]').locator('.object-fallback')\u001b[22m\n"
+}

@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T06:55:03.498Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "b26e457a5436897f04937759df4575bc378156a6d3fa2cf575243adbd4cf84e4",
+    "apps/web/src/content.tsx": "24af208390adbef77db966d25920ff90c48c0dd56eae38f6aaa1ede6035ada00",
+    "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+    "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+    "apps/web/src/paint.ts": "e05f2ddf8920c681b2ec1efa87bea5a76f64f5927db1175bb3733c1d9ec92c47",
+    "apps/web/src/design.ts": "bdd59c35490ab6c7bf49ba526aa14b0c7c8ae31da28ab86f8d364b4ba4b6294a",
+    "apps/web/src/DesignContent.tsx": "b88ccffcd64c0cd5bc34c0b8af9272ca71900efcda20ba607b163b405e8ddcdc",
+    "apps/web/src/PaintEditor.tsx": "09f3d4d532e0c93abd937e3e2431adc692f954b4ae3af2efab57b4e066b0fcd0",
+    "apps/web/src/materials.ts": "bc17ae12ccb7db9625a45c47d9c6682726b87f630c7b472a1e2243ee4c09a88d",
+    "apps/web/src/material.worker.ts": "1a008223c975bba7da915365651a8f631d153b6fb028222e31cbb83260422f9a",
+    "apps/web/src/shaderPolicy.ts": "f51ffb264680594f0821232bb9b89ca6beb1126116e4cd3f12825f511ebcf0c7",
+    "apps/web/src/ShaderPanel.tsx": "66ed67e070ceb4df43af6150a2b10c3393a7ddb98492faad6d02bbde2b988520",
+    "apps/web/src/useMaterials.ts": "fb7560bb460a19c214789578de1cefbe66645162b72c2f2d72ccb2f67568ccbe",
+    "apps/web/src/effectSnapshot.ts": "33513141cf8c3bea598f4aef974fd6d383bbe71080e99fd8f9ecea98653177b1",
+    "apps/web/src/captureDesign.ts": "c0699a888093a4fa386e4f28239dbdb57f920dbfe25ef88799e0b0b1b94472ed",
+    "apps/web/src/ShaderSurface.tsx": "84720c4d8a9ff36395dfbe83fce10cb4cb51f2cffe3a01f55d0a0126f839a878",
+    "apps/web/src/importBackgrounds.ts": "9be76e6b64d274960e2ba9291b0f1c9d7e8cb587b421ac46135f065f4745c5df",
+    "apps/web/tests/effects.e2e.ts": "df9cd8147f916207d2560bffc9e8245a063c5d0fb83602ba04cbc9ad870fd073",
+    "apps/web/tests/effects-assets.e2e.ts": "a99ef34a262e4a2f7bfcfc87ae09c7a1574a571ed3c74dbc38ed1166c2de9aa1"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "95b301f580df3af591612384dd0c18f944785cfef3fbe7167ddb728e45c2878b",
+    "webBuildSha256": "065f637c363cc4597b1c1355c8e1a1f8566ce62e83e615a6634f0c8eb199295c",
+    "webBuiltAt": "2026-10-21T06:54:35.018Z"
+  },
+  "filter": null,
+  "cases": {
+    "startTime": "2026-10-21T06:55:06.260Z",
+    "duration": 131038.58999999998,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T06:57:17.359Z",
+  "changedSources": [],
+  "rawReport": ".analysis/product-runs/2026-10-21T06-55-03-496Z-effects-2f5a200b/effects.json",
+  "rawReportSha256": "6febe64f564d73bd1bf8b9e23cb177d00a37414324f50e4c1df41a7ec5a91b04",
+  "scope": [
+    "실제 두 사용자 Mesh 속성 동시 변경·상대 보존·개인 undo",
+    "Linear/Radial size/rotation/stop alpha, Angular/실제 bilinear Mesh",
+    "제한된 GLSL time/pointer/number/color/bool·문서 변수 입력과 실패·복구",
+    "실제 Inter 첨부·인증 이미지·상속 축·원문 갱신 직후 적용 프레임 고정",
+    "명시 PNG·HTML/PDF/ZIP·선택 Shader/변수/폰트 의존성",
+    "실제 macOS .app과 웹의 5 paint×5 RGBA 표본 및 3 stroke align 합성 비교",
+    "가시성 최소화·복원 캐시 보존 및 후속 실제 새 GPU 프레임 증가·정상 app.quit 상한"
+  ],
+  "pixelComparison": {
+    "paintSamples": {
+      "packageBuiltAt": "2026-10-21T06:54:33.796Z",
+      "browser": {
+        "mesh": [
+          [
+            219,
+            123,
+            160,
+            255
+          ],
+          [
+            163,
+            160,
+            154,
+            255
+          ],
+          [
+            34,
+            183,
+            112,
+            255
+          ],
+          [
+            110,
+            189,
+            191,
+            255
+          ],
+          [
+            162,
+            208,
+            193,
+            255
+          ]
+        ],
+        "linear": [
+          [
+            255,
+            0,
+            0,
+            122
+          ],
+          [
+            212,
+            0,
+            43,
+            136
+          ],
+          [
+            69,
+            0,
+            185,
+            182
+          ],
+          [
+            0,
+            0,
+            255,
+            204
+          ],
+          [
+            0,
+            0,
+            255,
+            204
+          ]
+        ],
+        "radial": [
+          [
+            0,
+            0,
+            255,
+            204
+          ],
+          [
+            128,
+            0,
+            126,
+            132
+          ],
+          [
+            180,
+            0,
+            70,
+            102
+          ],
+          [
+            8,
+            0,
+            246,
+            200
+          ],
+          [
+            0,
+            0,
+            255,
+            204
+          ]
+        ],
+        "angular": [
+          [
+            39,
+            0,
+            216,
+            181
+          ],
+          [
+            33,
+            0,
+            222,
+            184
+          ],
+          [
+            206,
+            0,
+            46,
+            88
+          ],
+          [
+            177,
+            0,
+            78,
+            104
+          ],
+          [
+            175,
+            0,
+            78,
+            105
+          ]
+        ],
+        "shader-fill": [
+          [
+            89,
+            22,
+            128,
+            255
+          ],
+          [
+            89,
+            65,
+            128,
+            255
+          ],
+          [
+            89,
+            129,
+            128,
+            255
+          ],
+          [
+            89,
+            192,
+            128,
+            255
+          ],
+          [
+            89,
+            235,
+            128,
+            255
+          ]
+        ]
+      },
+      "native": {
+        "mesh": [
+          [
+            219,
+            123,
+            160,
+            255
+          ],
+          [
+            163,
+            160,
+            154,
+            255
+          ],
+          [
+            34,
+            183,
+            112,
+            255
+          ],
+          [
+            110,
+            189,
+            191,
+            255
+          ],
+          [
+            162,
+            208,
+            193,
+            255
+          ]
+        ],
+        "linear": [
+          [
+            255,
+            0,
+            0,
+            122
+          ],
+          [
+            212,
+            0,
+            43,
+            136
+          ],
+          [
+            69,
+            0,
+            185,
+            182
+          ],
+          [
+            0,
+            0,
+            255,
+            204
+          ],
+          [
+            0,
+            0,
+            255,
+            204
+          ]
+        ],
+        "radial": [
+          [
+            0,
+            0,
+            255,
+            204
+          ],
+          [
+            128,
+            0,
+            126,
+            132
+          ],
+          [
+            180,
+            0,
+            70,
+            102
+          ],
+          [
+            8,
+            0,
+            246,
+            200
+          ],
+          [
+            0,
+            0,
+            255,
+            204
+          ]
+        ],
+        "angular": [
+          [
+            39,
+            0,
+            216,
+            181
+          ],
+          [
+            33,
+            0,
+            222,
+            184
+          ],
+          [
+            206,
+            0,
+            46,
+            88
+          ],
+          [
+            177,
+            0,
+            78,
+            104
+          ],
+          [
+            175,
+            0,
+            78,
+            105
+          ]
+        ],
+        "shader-fill": [
+          [
+            89,
+            22,
+            128,
+            255
+          ],
+          [
+            89,
+            65,
+            128,
+            255
+          ],
+          [
+            89,
+            129,
+            128,
+            255
+          ],
+          [
+            89,
+            192,
+            128,
+            255
+          ],
+          [
+            89,
+            235,
+            128,
+            255
+          ]
+        ]
+      },
+      "comparison": "actual same frozen web model in macOS packaged Chromium vs web Chromium; 5 points/paint tolerance 3/255; not physical OS IME"
+    },
+    "styleMeanAbsoluteChannelError": {
+      "inside": 1.9529166666666666,
+      "center": 2.19921875,
+      "outside": 3.3389583333333333
+    },
+    "styleTolerance": 8,
+    "rgbaTolerance": 3,
+    "note": "RGBA8의 0.7 float32 uniform은 red178/179를 허용하며 alpha/나머지 채널은 정확히 검사한다."
+  },
+  "cost": {
+    "actor": "웹 owner 한 페이지의 local Worker",
+    "returnedJobs": 963,
+    "successfulJobs": 961,
+    "expectedErrorJobs": 2,
+    "returnedJobWallMs": 3940.1999926567078,
+    "maxJobWallMs": 152.40000009536743,
+    "meanReturnedJobWallMs": 4.091588777421296,
+    "queuePeak": 18,
+    "captures": 16,
+    "captureWallMs": 314.2999997138977,
+    "maxCaptureWallMs": 50.40000009536743,
+    "pngEncodeWallMs": 188.20000457763672,
+    "maxPngEncodeWallMs": 1.6000003814697266,
+    "encodedDataUriCharacters": 1457994,
+    "workflowWallMs": 131038.58999999998,
+    "limits": [
+      "전체2.2분은 로그인·UI·다운로드·native 조작을 포함하며 현재 report에 세부 단계 시간이 없다. 원인과 FPS를 이 값으로 추론하지 않는다.",
+      "GPU 작업 wall time은 native compile/draw/transfer를 포함한다. GPU 메모리·OS CPU 사용률·WAN·다중 GPU 벤치마크가 아니다.",
+      "실제 플랫폼은 macOS arm64의 Electron/Chromium과 web Chromium이다. Windows/Linux native·physical OS IME·SkSL/SDF/backdrop 입력은 검증하지 않았다."
+    ],
+    "workflowIntervals": {
+      "source": "원본 artifact 파일 mtime과 fixture 코드 순서의 대조. 개별 API call의 timer가 아님.",
+      "nativeStylesWrittenAt": "2026-10-21T06:55:39.256Z",
+      "nativePixelsWrittenAt": "2026-10-21T06:55:43.649Z",
+      "ownerMetricsWrittenAt": "2026-10-21T06:57:17.136Z",
+      "lastIntervalMs": 93487,
+      "lastIntervalScope": "native pixels 저장 뒤 ElectronApplication.close()와 owner metrics 조회를 포함. 설치 Playwright SDK의 BrowserContext.close()/before-quit 상호작용은 별도 owner 검증에서 확인했으며, 이 구간을 GPU 렌더 비용에 넣지 않는다."
+    }
+  },
+  "nativeLifecycleFollowup": {
+    "report": ".analysis/product-runs/2026-10-21T07-33-58-987Z-effects-48eef011/effects.json",
+    "sha256": "fac8949c86c9e84689a10fc74154042d3b64b9233bba28ae48638a80032e7db3",
+    "status": "1 filtered case passed, changedSources []",
+    "artifacts": {
+      "profile": "debug",
+      "serverSha256": "6ffdee12682401b651f0da2fae020bbe71b3f55dcb932b11b910ab18a2afa809",
+      "webBuildSha256": "ea6c60e7282fc63cc5870aa92ce0780697b223198374c46a502315d65630146f",
+      "webBuiltAt": "2026-10-21T07:26:23.583Z"
+    },
+    "timings": [
+      {
+        "stage": "start",
+        "elapsedMs": 0.01779199999998582
+      },
+      {
+        "stage": "two-client-open",
+        "elapsedMs": 1396.4118749999998
+      },
+      {
+        "stage": "ui-and-static-exports-complete",
+        "elapsedMs": 20131.448417
+      },
+      {
+        "stage": "native-launch-start",
+        "elapsedMs": 20171.428375
+      },
+      {
+        "stage": "native-app-open",
+        "elapsedMs": 21634.041042
+      },
+      {
+        "stage": "native-paints-ready",
+        "elapsedMs": 21883.963959
+      },
+      {
+        "stage": "native-style-comparison-complete",
+        "elapsedMs": 22756.964334
+      },
+      {
+        "stage": "native-restored-new-gpu-frame",
+        "elapsedMs": 26824.878459
+      },
+      {
+        "stage": "native-pixels-written",
+        "elapsedMs": 27092.748334
+      },
+      {
+        "stage": "native-quit-start",
+        "elapsedMs": 27092.7605
+      },
+      {
+        "stage": "native-quit-complete",
+        "elapsedMs": 27189.139417000002
+      },
+      {
+        "stage": "owner-metrics-read",
+        "elapsedMs": 27204.144167000002
+      }
+    ],
+    "intervalMs": {
+      "uiAndStaticExport": 20131.448417,
+      "nativeLaunchToPaints": 1712.535584000001,
+      "styleComparison": 873.0003749999996,
+      "minimizeRestoreWith3500msPause": 4067.9141249999993,
+      "realAppQuit": 96.37891700000182,
+      "ownerMetricsRead": 15.004750000000058
+    },
+    "scope": "실제 app.quit → before-quit → 소유 ChildProcess exit를 상한 안에서 기다렸다. BrowserContext.close를 정상 종료로 대체하지 않는다. 최소화 복원 뒤 새 GPU frame의 data-time 증가를 양수 조건으로 확인했다.",
+    "note": "이전131초실행 원본을 보존하며 약93.5초SDK종료구간과 GPU렌더 비용을 구분한다. 강제cleanup이 통과 기준이 아니며 이 run의 정상app.quit는96.38ms였다."
+  }
+}

@@ -1,0 +1,5 @@
+PASS mode protection: body-off requires600memory mode; default60/300/3600 accepted unchanged
+PASS isolated wrapper unit: body-off clone/SHA calls0, null body metrics, original fetch Promise preserved; enabled clone/SHA1
+PASS optional CDP heap fields remain null; Runtime.getHeapUsage only; no forced GC
+PASS livecanvas monitor, event/input loop and PNG/restart source bytes unchanged from f171
+PASS f17112 and26918 published raw hashes preserved; no app/Docker launched in preflight

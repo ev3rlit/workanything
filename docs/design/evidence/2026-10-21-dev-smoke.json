@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-21",
+  "result": "passed",
+  "scope": "Actual task dev with two fresh loopback ports and a private temporary data directory; actual GUI login/create/edit, real CLI and proxied canvas WebSocket, SIGINT child lifecycle",
+  "actualRun": ".analysis/product-runs/2026-10-21T09-35-42-259Z-dev-smoke-73c96208/dev-smoke.json",
+  "command": "task verify:dev",
+  "tests": 4,
+  "durationSeconds": 6.233,
+  "startedAt": "2026-10-21T09:35:42.260Z",
+  "finishedAt": "2026-10-21T09:35:48.493Z",
+  "artifacts": {
+    "cliSha256": "a6ca7e03973ce2c95d8ab4a7bc48cf6208dce80043f7b601518b485dbe2a82de",
+    "sources": {
+      "apps/web/vite.config.ts": "50d938a16fdadeacae0543353ce4c3e841ca850f6e1e66a0fc5f62ce82f59c95",
+      "apps/web/package.json": "6670397cb7e6d6eec543876b03ac869f3fc118ed3865582032382a0208e945ce",
+      "scripts/dev/product.py": "cd129ef5c93b7a247bd6b33026d20eff5168961340f1c0a417746049f2b26457",
+      "Taskfile.yml": "680783fb5d824870b535101ffa9ef87bac76604d13ef85c94a3f972b364476bf",
+      "scripts/tests/dev-smoke.mjs": "3385a978852a9b60392d01664963d462b8a8f8ce0fab74d0380d38b5fa8e59a8"
+    },
+    "serverSha256": "c2c375e58ee4df07a5f5c8f325b63691309e97a65b5dd44a743e4be1f36f3712"
+  },
+  "endpoints": {
+    "apiPort": 59601,
+    "webPort": 59602,
+    "original4780Observed": false,
+    "existingOtherViteCount": 2
+  },
+  "cases": [
+    {
+      "name": "task dev uses requested API/Vite ports and the same disposable owner",
+      "status": "passed",
+      "milliseconds": 2890,
+      "details": {
+        "directAndProxiedInstanceMatch": true,
+        "privateOwnerRecordMatches": true,
+        "original4780NotUsed": true,
+        "viteSourceHTML": true,
+        "printedURLsMatch": true
+      }
+    },
+    {
+      "name": "actual Vite GUI login/create/edit and CLI read share the document",
+      "status": "passed",
+      "milliseconds": 2795,
+      "details": {
+        "actualGUILogin": true,
+        "actualGUIProjectAndCanvasCreated": true,
+        "koreanEmojiBodyReadByCLI": true,
+        "canvasWebSocketUsesVitePort": true,
+        "actualSyncAndACK": true
+      }
+    },
+    {
+      "name": "CLI mutation broadcasts through the Vite WebSocket proxy to the open GUI",
+      "status": "passed",
+      "milliseconds": 129,
+      "details": {
+        "actualCLIProcess": true,
+        "expectedRevision": true,
+        "commandBroadcastRevisionMatches": true,
+        "guiInspectorUpdated": true,
+        "sourceBodyPreserved": true,
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "SIGINT stops only owned task/API/Vite children and releases both temporary ports",
+      "status": "passed",
+      "milliseconds": 138,
+      "details": {
+        "signal": "SIGINT",
+        "forcedCleanup": false,
+        "ownedChildrenExited": true,
+        "temporaryPortsReleased": true,
+        "existing4780Preserved": null,
+        "existingOtherViteSurvived": 2,
+        "privateDataDirectoryOnly": true
+      }
+    }
+  ],
+  "cleanup": {
+    "forcedCleanup": false,
+    "remaining": [],
+    "temporaryPortsReleased": true,
+    "browserProcessExited": true,
+    "privateFixtureRemoved": true
+  },
+  "ownedProcessCount": 6,
+  "regressionBoundary": [
+    "Vite proxy follows WA_BIND rather than hardcoded4780; WA_DEV_PORT is configured with strictPort and the npm dev command no longer overrides it",
+    "Direct API owner, Vite proxy owner and private temporary owner.json instance are equal; actual Vite HTML contains /@vite/client",
+    "GUI canvas socket connects to the requested Vite port; actual sync/ACK and CLI command revision update were observed",
+    "SIGINT only targets the spawned task process group; its server/npm/Vite descendants stop and both temporary ports become bindable",
+    "The two existing Vite processes remain alive. The raw4780 owner probe could not identify an instance; follow-up health200/owner404 and long-lived PIDs show an older server remained alive. Endpoint absence must not be interpreted as server absence.",
+    "Test-only Playwright transport close timer is bounded by explicit runner exit only after child/browser PID and port checks; product dev processes need no forced cleanup"
+  ],
+  "retainedFailure": ".analysis/product-runs/2026-10-21T09-32-06-871Z-dev-smoke-c0891479/dev-smoke.json",
+  "testCorrection": "Initial fixture expected obsolete first-canvas empty-state button after project creation; current dashboard exposes the existing 새 캔버스 navigation button. Product UI was not changed.",
+  "earlierPassedRun": ".analysis/product-runs/2026-10-21T09-33-22-225Z-dev-smoke-a822a37c/dev-smoke.json",
+  "screenshots": "docs/screenshots/product-dev-2026-10-21/manifest.json",
+  "notClaimed": [
+    "Actual task dev and Vite development modules, not a production build or installed Linux image",
+    "Disposable loopback ports/data and one actual GUI account on macOS; Windows signal handling not tested",
+    "No separate production build or Linux installer rerun is claimed for this dev-only configuration follow-up",
+    "Wildcard bind normalization and invalid/occupied-port diagnostics are implemented configuration rules; this actual GUI run used explicit IPv4 loopback",
+    "Only one GUI account is used here; prior multi-user collaboration proofs remain separate"
+  ],
+  "legacy4780Followup": {
+    "actualDiagnostic": ".analysis/product-runs/2026-10-21T09-35-42-259Z-dev-smoke-73c96208/legacy-4780-diagnostic.json",
+    "observedAt": "2026-10-21T09:39:31.707534+00:00",
+    "healthHTTP": 200,
+    "health": {
+      "ok": true,
+      "protocolVersion": 1,
+      "schemaVersion": 1
+    },
+    "ownerHTTP": 404,
+    "existingProcesses": [
+      {
+        "pid": 28188,
+        "role": "Python product.py server launcher",
+        "elapsed": "over8hours"
+      },
+      {
+        "pid": 28189,
+        "parentPid": 28188,
+        "role": "existing Rust server on127.0.0.1:4780",
+        "elapsed": "over8hours"
+      }
+    ],
+    "rawSmokeRecordPreserved": true,
+    "interpretation": "A pre-existing older server is alive on4780. Its owner endpoint is absent(404), so the smoke raw original4780Observed=false/existing4780Preserved=null means instance unavailable through that endpoint; it is not evidence that no server was running. No process or var data was changed.",
+    "processOrDataChanges": false
+  }
+}

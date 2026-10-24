@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 1,
+  "status": "target-missed",
+  "cases": [
+    {
+      "name": "objects-100-delay-0",
+      "objects": 100,
+      "oneWayDelayMs": 0,
+      "samples": [
+        {
+          "index": 0,
+          "target": "I",
+          "pixelMatched": true,
+          "pixelLatencyMs": 1060.195125,
+          "pixelDeadlineMs": 5000,
+          "pixelLatencyLowerBoundMs": null,
+          "localSourcePixelLatencyMs": 1016.036667,
+          "maxLocalCaptureMs": 16.523,
+          "xTestCallMs": 0.411833,
+          "pollCount": 71,
+          "maxCaptureMs": 17.609833,
+          "largestPollGapMs": 87.928666,
+          "authorityAndRemoteValueConfirmed": true,
+          "confirmationAfterPixelMs": 1006.526959,
+          "authorityUpdates": [
+            {
+              "revision": "1c90553b-f982-4f17-888a-bcb6d34bdf21",
+              "receivedAfterXTestMs": 841.6065
+            }
+          ],
+          "proxyChunks": [
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 161,
+              "receivedAfterXTestMs": 805.942834,
+              "forwardedAfterXTestMs": 805.997167
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 433,
+              "receivedAfterXTestMs": 838.520125,
+              "forwardedAfterXTestMs": 838.753875
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 703,
+              "receivedAfterXTestMs": 838.713,
+              "forwardedAfterXTestMs": 838.761834
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 838.7755,
+              "forwardedAfterXTestMs": 838.797959
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 838.980792,
+              "forwardedAfterXTestMs": 838.996584
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 1068.331125,
+              "forwardedAfterXTestMs": 1068.459042
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 1258.049709,
+              "forwardedAfterXTestMs": 1258.107334
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 1258.414459,
+              "forwardedAfterXTestMs": 1259.28725
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 2,
+              "receivedAfterXTestMs": 4.415416,
+              "forwardedAfterXTestMs": 4.459708
+            },
+            {
+              "actor": "bob",
+              "direction": "toAuthorityBytes",
+              "bytes": 6,
+              "receivedAfterXTestMs": 4.573708,
+              "forwardedAfterXTestMs": 4.612833
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 703,
+              "receivedAfterXTestMs": 839.059542,
+              "forwardedAfterXTestMs": 839.08225
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 886.665375,
+              "forwardedAfterXTestMs": 891.345375
+            },
+            {
+              "actor": "bob",
+              "direction": "toAuthorityBytes",
+              "bytes": 377,
+              "receivedAfterXTestMs": 1035.394542,
+              "forwardedAfterXTestMs": 1035.6705
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 1106.637375,
+              "forwardedAfterXTestMs": 1106.675125
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 1259.319334,
+              "forwardedAfterXTestMs": 1259.340542
+            }
+          ],
+          "proxyChunkScope": "Opaque TCP chunks including presence; no chunk is labeled a text commit without decoding."
+        },
+        {
+          "index": 1,
+          "target": "M",
+          "pixelMatched": true,
+          "pixelLatencyMs": 2246.240709,
+          "pixelDeadlineMs": 5000,
+          "pixelLatencyLowerBoundMs": null,
+          "localSourcePixelLatencyMs": 1615.094501,
+          "maxLocalCaptureMs": 28.499875,
+          "xTestCallMs": 2.243167,
+          "pollCount": 99,
+          "maxCaptureMs": 104.764417,
+          "largestPollGapMs": 188.446042,
+          "authorityAndRemoteValueConfirmed": true,
+          "confirmationAfterPixelMs": 871.435542,
+          "authorityUpdates": [
+            {
+              "revision": "4debe3c7-5661-46bd-9869-732065fa5585",
+              "receivedAfterXTestMs": 1439.200584
+            }
+          ],
+          "proxyChunks": [
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 472.775375,
+              "forwardedAfterXTestMs": 472.828167
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 474.092125,
+              "forwardedAfterXTestMs": 475.705542
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 173,
+              "receivedAfterXTestMs": 1293.197501,
+              "forwardedAfterXTestMs": 1293.309417
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 1334.127834,
+              "forwardedAfterXTestMs": 1336.268042
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 1935,
+              "receivedAfterXTestMs": 1443.009126,
+              "forwardedAfterXTestMs": 1443.052542
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 2216.145376,
+              "forwardedAfterXTestMs": 2239.475834
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 2240.347751,
+              "forwardedAfterXTestMs": 2240.447876
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 2240.752709,
+              "forwardedAfterXTestMs": 2240.766084
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 473.479334,
+              "forwardedAfterXTestMs": 473.978625
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 1502,
+              "receivedAfterXTestMs": 1439.327709,
+              "forwardedAfterXTestMs": 1439.371126
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 2240.093584,
+              "forwardedAfterXTestMs": 2240.184418
+            },
+            {
+              "actor": "bob",
+              "direction": "toAuthorityBytes",
+              "bytes": 377,
+              "receivedAfterXTestMs": 2239.120126,
+              "forwardedAfterXTestMs": 2240.412501
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 2240.736001,
+              "forwardedAfterXTestMs": 2240.815876
+            }
+          ],
+          "proxyChunkScope": "Opaque TCP chunks including presence; no chunk is labeled a text commit without decoding."
+        },
+        {
+          "index": 2,
+          "target": "I",
+          "pixelMatched": true,
+          "pixelLatencyMs": 1346.444708,
+          "pixelDeadlineMs": 5000,
+          "pixelLatencyLowerBoundMs": null,
+          "localSourcePixelLatencyMs": 1155.363166,
+          "maxLocalCaptureMs": 11.634708,
+          "xTestCallMs": 1.24825,
+          "pollCount": 98,
+          "maxCaptureMs": 18.274916,
+          "largestPollGapMs": 69.828958,
+          "authorityAndRemoteValueConfirmed": true,
+          "confirmationAfterPixelMs": 1378.664584,
+          "authorityUpdates": [
+            {
+              "revision": "2664d7f3-12b4-4a75-b8a9-43d393198f25",
+              "receivedAfterXTestMs": 1085.979875
+            }
+          ],
+          "proxyChunks": [
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 400.062541,
+              "forwardedAfterXTestMs": 401.796041
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 401.489583,
+              "forwardedAfterXTestMs": 402.314083
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 181,
+              "receivedAfterXTestMs": 1008.400083,
+              "forwardedAfterXTestMs": 1008.51925
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 1052.278541,
+              "forwardedAfterXTestMs": 1052.323708
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 1943,
+              "receivedAfterXTestMs": 1084.383875,
+              "forwardedAfterXTestMs": 1084.610041
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 1296.500875,
+              "forwardedAfterXTestMs": 1296.543541
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 1296.834041,
+              "forwardedAfterXTestMs": 1296.999291
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 1331.333291,
+              "forwardedAfterXTestMs": 1331.393666
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 401.523999,
+              "forwardedAfterXTestMs": 401.806666
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 723,
+              "receivedAfterXTestMs": 1084.6205,
+              "forwardedAfterXTestMs": 1084.654041
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 1086.800541,
+              "forwardedAfterXTestMs": 1086.823916
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 1296.844291,
+              "forwardedAfterXTestMs": 1297.045666
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 1331.429666,
+              "forwardedAfterXTestMs": 1331.563166
+            },
+            {
+              "actor": "bob",
+              "direction": "toAuthorityBytes",
+              "bytes": 377,
+              "receivedAfterXTestMs": 1330.912333,
+              "forwardedAfterXTestMs": 1331.573833
+            }
+          ],
+          "proxyChunkScope": "Opaque TCP chunks including presence; no chunk is labeled a text commit without decoding."
+        },
+        {
+          "index": 3,
+          "target": "M",
+          "pixelMatched": true,
+          "pixelLatencyMs": 979.950001,
+          "pixelDeadlineMs": 5000,
+          "pixelLatencyLowerBoundMs": null,
+          "localSourcePixelLatencyMs": 881.874876,
+          "maxLocalCaptureMs": 52.841708,
+          "xTestCallMs": 7.853334,
+          "pollCount": 66,
+          "maxCaptureMs": 19.303291,
+          "largestPollGapMs": 98.1495,
+          "authorityAndRemoteValueConfirmed": true,
+          "confirmationAfterPixelMs": 1093.288709,
+          "authorityUpdates": [
+            {
+              "revision": "ae8da26c-5616-4fbc-bf13-768e091dbb33",
+              "receivedAfterXTestMs": 774.149959
+            }
+          ],
+          "proxyChunks": [
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 230.045459,
+              "forwardedAfterXTestMs": 230.151167
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 243.564584,
+              "forwardedAfterXTestMs": 243.630459
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 193,
+              "receivedAfterXTestMs": 752.764917,
+              "forwardedAfterXTestMs": 752.851709
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 773.602792,
+              "forwardedAfterXTestMs": 773.617876
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 433,
+              "receivedAfterXTestMs": 773.552501,
+              "forwardedAfterXTestMs": 773.661001
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 735,
+              "receivedAfterXTestMs": 773.835667,
+              "forwardedAfterXTestMs": 773.848084
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 820.076334,
+              "forwardedAfterXTestMs": 820.124626
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 975.552876,
+              "forwardedAfterXTestMs": 975.574292
+            },
+            {
+              "actor": "alice",
+              "direction": "toAuthorityBytes",
+              "bytes": 628,
+              "receivedAfterXTestMs": 1071.121292,
+              "forwardedAfterXTestMs": 1071.490167
+            },
+            {
+              "actor": "alice",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 1074.120542,
+              "forwardedAfterXTestMs": 1074.142542
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 242.65375,
+              "forwardedAfterXTestMs": 297.1495
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 735,
+              "receivedAfterXTestMs": 773.873126,
+              "forwardedAfterXTestMs": 773.917084
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 774.010292,
+              "forwardedAfterXTestMs": 774.036334
+            },
+            {
+              "actor": "bob",
+              "direction": "toAuthorityBytes",
+              "bytes": 377,
+              "receivedAfterXTestMs": 975.263126,
+              "forwardedAfterXTestMs": 975.293209
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 534,
+              "receivedAfterXTestMs": 975.725251,
+              "forwardedAfterXTestMs": 975.741667
+            },
+            {
+              "actor": "bob",
+              "direction": "toClientBytes",
+              "bytes": 787,
+              "receivedAfterXTestMs": 1074.149459,
+              "forwardedAfterXTestMs": 1074.322876
+            }
+          ],
+          "proxyChunkScope": "Opaque TCP chunks including presence; no chunk is labeled a text commit without decoding."
+        }
+      ],
+      "resources": [
+        {
+          "at": 1792629549.5565557,
+          "processes": [
+            {
+              "role": "authority",
+              "pid": 139,
+              "rssKiB": 65892
+            },
+            {
+              "role": "alice",
+              "pid": 149,
+              "rssKiB": 209392
+            },
+            {
+              "role": "bob",
+              "pid": 151,
+              "rssKiB": 209904
+            }
+          ],
+          "cgroupMemoryBytes": 390696960
+        },
+        {
+          "at": 1792629551.7114558,
+          "processes": [
+            {
+              "role": "authority",
+              "pid": 139,
+              "rssKiB": 66164
+            },
+            {
+              "role": "alice",
+              "pid": 149,
+              "rssKiB": 209588
+            },
+            {
+              "role": "bob",
+              "pid": 151,
+              "rssKiB": 209908
+            }
+          ],
+          "cgroupMemoryBytes": 391847936
+        },
+        {
+          "at": 1792629555.2837622,
+          "processes": [
+            {
+              "role": "authority",
+              "pid": 139,
+              "rssKiB": 66364
+            },
+            {
+              "role": "alice",
+              "pid": 149,
+              "rssKiB": 209720
+            },
+            {
+              "role": "bob",
+              "pid": 151,
+              "rssKiB": 210040
+            }
+          ],
+          "cgroupMemoryBytes": 392318976
+        },
+        {
+          "at": 1792629558.5236213,
+          "processes": [
+            {
+              "role": "authority",
+              "pid": 139,
+              "rssKiB": 66752
+            },
+            {
+              "role": "alice",
+              "pid": 149,
+              "rssKiB": 209788
+            },
+            {
+              "role": "bob",
+              "pid": 151,
+              "rssKiB": 210044
+            }
+          ],
+          "cgroupMemoryBytes": 393080832
+        },
+        {
+          "at": 1792629560.9238942,
+          "processes": [
+            {
+              "role": "authority",
+              "pid": 139,
+              "rssKiB": 66924
+            },
+            {
+              "role": "alice",
+              "pid": 149,
+              "rssKiB": 209916
+            },
+            {
+              "role": "bob",
+              "pid": 151,
+              "rssKiB": 210048
+            }
+          ],
+          "cgroupMemoryBytes": 393646080
+        }
+      ],
+      "goals": {
+        "p95PixelLatencyMsBelow": 500,
+        "reconnectPixelMsBelow": 5000
+      },
+      "stage": "measure-sample-3",
+      "glyphOracle": {
+        "roi": [
+          2180,
+          571,
+          120,
+          48
+        ],
+        "stableDistinctInkPixels": 25,
+        "signatureSha256": "ad65e169fa0304bc10c7f55e0e9f1ac888d9030ab3abff75e23f3342ea26a548",
+        "requiredPixelMatch": 0.97,
+        "oppositeStateMatchBelow": 0.5,
+        "pixelRule": "Stable high-contrast dark glyph topology (RGB sum<450); light foreign selection fill is not glyph ink.",
+        "localRoi": [
+          920,
+          571,
+          120,
+          48
+        ],
+        "localSignatureSha256": "ad65e169fa0304bc10c7f55e0e9f1ac888d9030ab3abff75e23f3342ea26a548",
+        "calibration": "Four captures per known M/I source state; stable distinct ink only; API calibration is not measured input."
+      },
+      "authorityObserverScope": "Receipt of persisted authority broadcasts over a separate direct WS; upper-bound observation, not exact server commit or screen latency.",
+      "authorityObserverLibrary": "libsoup 3.2.3",
+      "caretPresenceNegativeControl": "passed; select/focus without mutation keeps actual M glyph ROI",
+      "traffic": [
+        {
+          "actor": "alice",
+          "toAuthorityBytes": 7643,
+          "toClientBytes": 15420,
+          "connections": 0
+        },
+        {
+          "actor": "bob",
+          "toAuthorityBytes": 1535,
+          "toClientBytes": 13688,
+          "connections": 0
+        }
+      ],
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 389.026667,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "p50PixelMs": 1060.195125,
+      "p95PixelMs": 2246.240709,
+      "p95PixelLowerBoundMs": null,
+      "pixelTimeouts": 0,
+      "percentileMethod": "nearest rank; all requested samples including misses retained",
+      "targetPassed": false,
+      "status": "target-missed"
+    }
+  ],
+  "scope": [
+    "Actual isolated Linux Rust release apps, two independent profiles, XTest input and remote egui glyph ROI pixels.",
+    "No API/AT-SPI acknowledgement is called screen latency. Those values only confirm the displayed document state.",
+    "Private Xvfb software renderer, same machine, no physical display, WAN, packet loss, TLS or Windows/macOS latency claim.",
+    "Proxy counts TCP stream payload bytes including HTTP/WebSocket headers; excludes IP/TCP framing and is not JSON-only traffic.",
+    "Each peer link delays both TCP stream directions by the configured one-way delay; no intentional bandwidth cap or loss."
+  ],
+  "fullMatrix": false,
+  "buildProfile": "release",
+  "tcpNoDelay": true,
+  "diagnostic": true,
+  "environment": {
+    "screen": [
+      2560,
+      1440,
+      24
+    ],
+    "peerWindow": [
+      1200,
+      1040
+    ],
+    "architecture": "aarch64",
+    "kernel": "Linux 6.12.76-linuxkit",
+    "glibc": "glibc 2.36",
+    "onlineCpuCount": 6,
+    "loadAverageAtStart": [
+      30.8974609375,
+      33.61181640625,
+      29.9560546875
+    ],
+    "cpuMax": "max 100000",
+    "x11Library": "libX11.so.6",
+    "xtstLibrary": "libXtst.so.6",
+    "keyboard": "XTest Shift+m/i; US xkb; no IME latency claim"
+  },
+  "startedAt": 1792629472.4886563,
+  "delayCalibration": [
+    {
+      "oneWayDelayMs": 0,
+      "tcpNoDelay": true,
+      "echoRttSamplesMs": [
+        12.224292,
+        0.116916,
+        0.0795,
+        0.207083,
+        0.033792,
+        0.157875
+      ],
+      "medianEchoRttMs": 0.1373955,
+      "pipelineBytes": 524288,
+      "pipelineChunks": 8,
+      "pipelineInputGapMs": 3,
+      "pipelineFirstByteMs": 6.484334,
+      "pipelineLastByteMs": 48.355875,
+      "scope": "Observed own loopback TCP echo through both scheduled directions; not remote application latency."
+    },
+    {
+      "oneWayDelayMs": 50,
+      "tcpNoDelay": true,
+      "echoRttSamplesMs": [
+        128.837958,
+        102.9505,
+        103.142625,
+        104.889125,
+        104.154291,
+        102.776333
+      ],
+      "medianEchoRttMs": 103.648458,
+      "pipelineBytes": 524288,
+      "pipelineChunks": 8,
+      "pipelineInputGapMs": 3,
+      "pipelineFirstByteMs": 104.062333,
+      "pipelineLastByteMs": 162.020542,
+      "scope": "Observed own loopback TCP echo through both scheduled directions; not remote application latency."
+    }
+  ],
+  "mesaPackages": "libgl1-mesa-dri:arm64\t22.3.6-1+deb12u2\nlibglx-mesa0:arm64\t22.3.6-1+deb12u2\nmesa-vulkan-drivers:arm64\t22.3.6-1+deb12u2",
+  "requestedSamples": 4,
+  "finishedAt": 1792629564.8338253
+}

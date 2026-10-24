@@ -1,0 +1,88 @@
+{
+  "run": "/Users/danghamo/Documents/gituhb/workanything/.analysis/task-runs/rust-native-performance-20261022T002059Z-80314814",
+  "container": "wa-rust-native-perf-80314814",
+  "containerState": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-10-22T00:20:59.768098965Z",
+    "FinishedAt": "2026-10-22T00:30:39.712228761Z"
+  },
+  "status": "target-missed",
+  "cases": [
+    {
+      "name": "objects-100-delay-0",
+      "status": "target-missed",
+      "p50PixelMs": 695.546833,
+      "p95PixelMs": 1060.879542,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 169.196375,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "targetPassed": false,
+      "samples": 24
+    },
+    {
+      "name": "objects-100-delay-50",
+      "status": "target-missed",
+      "p50PixelMs": 1074.931043,
+      "p95PixelMs": 1603.120792,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 502.603334,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "targetPassed": false,
+      "samples": 24
+    },
+    {
+      "name": "objects-1000-delay-0",
+      "status": "target-missed",
+      "p50PixelMs": 2135.266501,
+      "p95PixelMs": 3885.539668,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 909.691334,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "targetPassed": false,
+      "samples": 24
+    },
+    {
+      "name": "objects-1000-delay-50",
+      "status": "target-missed",
+      "p50PixelMs": 2405.940876,
+      "p95PixelMs": 4989.239252,
+      "reconnect": {
+        "pixelMatched": true,
+        "pixelMs": 1707.083084,
+        "authorityAndRemoteValueConfirmed": true
+      },
+      "targetPassed": false,
+      "samples": 24
+    }
+  ],
+  "containerRemoved": true,
+  "inputProof": {
+    "path": ".analysis/task-runs/rust-desktop-linux-20261021T235841Z-8e003966fb/report.json",
+    "sha256": "24668132cbf6071dceef2efbef8c3f0bcf9d76a4a6d915b72eac3c2e31dbff99",
+    "sourceSnapshotSha256": "baa8b15eee29c1078379b70f2d1c2a06d9cc36276cf1c0d6ce2a716472e9f6ee",
+    "binaries": {
+      "wa-desktop": "1a4d5d14d2d49dff8fa45318dc795dc0458d1feba1c120cba7102b6d69268bf2",
+      "wa-server": "f913962a97724424822cf0d0d4b4e6931e0f745c8f44b2dfafd4737232801006",
+      "wa": "4d21cd609cdf3e602a43e8ef01bb221046ecf89c658419de713b5c4435213f49",
+      "wa-script-worker": "ca5c0f1258088ff92728b6e0a1601ba6a1a9c5c1076da731299bf5ccb8138930",
+      "wa-material-worker": "6544a39f1ea181f39044d17cf4d8cddbb409490b4c93cdac43979f9dc1f705db"
+    },
+    "readOnlyRuntimeHelperSha256": "033f47a009a937588ecc6e6ba0f52fd55226ee44ca4670372a06c704914f08d8",
+    "scope": "Only immutable binary/source inputs reused; this is a new performance execution."
+  },
+  "collectorSourceSha256": "6daef43c6666d48fcecf112bd7471de19a983b5089342be56295c1c2c3410081"
+}

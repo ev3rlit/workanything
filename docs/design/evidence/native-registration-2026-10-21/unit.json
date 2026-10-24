@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "unit-passed-runtime-pending",
+  "red": {
+    "command": "node --test apps/native-host/tests/policy.test.cjs",
+    "passed": 7,
+    "failed": 6,
+    "log": ".analysis/product-runs/2026-10-21T12-10-30-067Z-native-registration-unit/red.log",
+    "sha256": "eb447671979612c640ed2dcfb842020c6f19d3164134842cdfd2c60b59f06f62"
+  },
+  "green": {
+    "command": "node --test apps/native-host/tests/policy.test.cjs",
+    "passed": 13,
+    "failed": 0,
+    "log": ".analysis/product-runs/2026-10-21T12-10-30-067Z-native-registration-unit/green-formatted.log",
+    "sha256": "82fa3b3f1d2cc0509518531d84df978cc851a55935cfd5821074ba817b0769db"
+  },
+  "parentTask": {
+    "command": "task test:native-host",
+    "passed": 14,
+    "failed": 0,
+    "log": ".analysis/product-runs/2026-10-21T12-10-30-067Z-native-registration-unit/parent-task14.log",
+    "sha256": "58b0a8075f717b3ab70f1437c6b4d5a52047fc24a2da0fd6a17321b25cbb8483"
+  },
+  "currentSourceHashes": {
+    "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+    "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+    "scripts/native-window/registration-cycle.mjs": "ed9a9710e28ced543a30e09947eb9207ab0024e13646a0577046d9b3ce82a671"
+  },
+  "limits": [
+    "Actual32-capture Linux flow is prepared, not yet executed. Do not treat unit success or the older fixed-image1h run as current-policy runtime evidence.",
+    "Child full task originally encountered listen EPERM in the independent registration-argument test; parent full task14 subsequently passed without an approval override."
+  ]
+}

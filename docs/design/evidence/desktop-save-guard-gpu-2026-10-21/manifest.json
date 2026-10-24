@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-10-21T16:40:35.159781+00:00",
+  "status": "passed",
+  "command": "task verify:desktop-gpu-quit",
+  "toolExitCode": 0,
+  "toolExitProvenance": "Root가 완료된 task session21578 exit0를 직접 수집했다. 이 기록 하위작업은 재실행하지 않았다.",
+  "raw": {
+    "source": ".analysis/product-runs/2026-10-21T16-37-25-154Z-desktop-gpu-quit-27a8e785/desktop-gpu-quit.json",
+    "public": "docs/design/evidence/2026-10-21-desktop-save-guard-gpu.json",
+    "bytes": 32444,
+    "sha256": "c67a696bb085ad0eba363a74e9fad496c63064586cae15a83907ae79c45c1e06",
+    "exactCopy": true
+  },
+  "package": {
+    "builtAt": "2026-10-21T16:28:06.359Z",
+    "manifest": "apps/desktop/dist/2026-10-21T16-28-00-507Z-370475fd/desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "e646f7893024559e5147137b426034456e4cffd20c3ae3942a42d5c6dca0a073",
+    "manifestSha256": "582bb37b892315730ac6c075446190ca9d2aca628155f51ce5557b17cf9bdf7b"
+  },
+  "passedRounds": 3,
+  "plannedRounds": 3,
+  "exitMs": [
+    838.8647079999992,
+    233.29116599999907,
+    321.2652079999971
+  ],
+  "assertions": {
+    "actualTimeShaderProgress": true,
+    "actualAngularPixels": true,
+    "rendererDebuggerDetached": true,
+    "sameNativeClientAppliedNewPeerRevision": true,
+    "normalAppKitTermination": true,
+    "appServerAndOwnerGone": true,
+    "dpoDatabaseAbsentBeforeAndAfter": true,
+    "privateFixtureRemoved": true,
+    "changedSources": []
+  },
+  "samplePolicy": {
+    "mode": "after-deadline",
+    "collectionSeconds": 1,
+    "toolDeadlineMs": 15000,
+    "normalExitDeadlineMs": 12000
+  },
+  "afterDeadlineSampleExecuted": false,
+  "failureSamplingBranchVerified": false,
+  "ownProcessObservation": {
+    "helper": "scripts/tests/owned-process-state.mjs",
+    "scope": "종료 요청 전 자체 main과 조회 당시 자식 metadata를 읽고 실패 뒤에만 다시 읽는 관측을 추가했다. 이번3회는 실패가 없어 실패 후 조회·sample 분기는 실행되지 않았다. 앱·자체 서버/owner 정리 assertion과 모든 Chromium helper PID 소멸의 별도 검증을 혼동하지 않는다.",
+    "beforeQuitDurationsMs": [
+      169.765625,
+      162.317583,
+      200.64133299999958
+    ]
+  },
+  "runSourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": "2d21d5d897455df571a3adc6aac1a6aa5a63a27ddebbf244a833312c9c97c92e",
+    "scripts/tests/owned-process-state.mjs": "d2a72071b6321e3fd17b750c25c1e4535fe615c91e0b63a0169475ddda229ebb",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+    "scripts/tests/activate-owned.swift": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3"
+  },
+  "currentSelectedSourceHashes": {
+    "scripts/tests/desktop-gpu-quit.mjs": {
+      "sha256": "2d21d5d897455df571a3adc6aac1a6aa5a63a27ddebbf244a833312c9c97c92e",
+      "matchesRunSourceHash": true
+    },
+    "scripts/tests/owned-process-state.mjs": {
+      "sha256": "d2a72071b6321e3fd17b750c25c1e4535fe615c91e0b63a0169475ddda229ebb",
+      "matchesRunSourceHash": true
+    },
+    "scripts/tests/terminate-owned.swift": {
+      "sha256": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55",
+      "matchesRunSourceHash": true
+    },
+    "scripts/tests/activate-owned.swift": {
+      "sha256": "4c00ab71fa7b680ae2328b9018a7c7393eb88b32cbf00b54a40600450a51f7e3",
+      "matchesRunSourceHash": true
+    }
+  },
+  "sourceHashCaptureStartedAt": "2026-10-21T16:40:35.158213+00:00",
+  "sourceHashCaptureFinishedAt": "2026-10-21T16:40:35.159619+00:00",
+  "originalScreenshots": [
+    {
+      "source": ".analysis/product-runs/2026-10-21T16-37-25-154Z-desktop-gpu-quit-27a8e785/gpu-canvas-1.png",
+      "bytes": 155740,
+      "sha256": "66bb0e03c0a4f54fffd656d777d8623a07f393b5499276173dd7dea1c4864df1",
+      "publicCopy": false
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T16-37-25-154Z-desktop-gpu-quit-27a8e785/gpu-canvas-2.png",
+      "bytes": 156315,
+      "sha256": "7109106fae18f9bc1bc636c1ad4cc62728c50b5dcc4932a37a537781558de0ef",
+      "publicCopy": false
+    },
+    {
+      "source": ".analysis/product-runs/2026-10-21T16-37-25-154Z-desktop-gpu-quit-27a8e785/gpu-canvas-3.png",
+      "bytes": 156664,
+      "sha256": "46045d1dbe19a3299373c0b5f363dd437dc52dc44bdff18c38c7b07d7247e762",
+      "publicCopy": false
+    }
+  ],
+  "screenshotScope": "이미지3개의 원본 SHA를 대조했다. 이 작은 후속 기록은 원본 JSON exact copy와 이 manifest만 새로 공개하며 이미지 원본은 기존 .analysis 실행 폴더에 보존한다.",
+  "related": {
+    "saveGuard": "docs/design/evidence/2026-10-21-desktop-save-guard.json",
+    "saveGuardSha256": "3a1de0db2a2ab4f0bcb2e584b465bafd26f333c69f49c517dac90f12234b2676",
+    "releaseField": "structuredSaveGuardFollowup.gpuRegression",
+    "priorTailFailures": "docs/design/evidence/2026-10-21-desktop-scope-followup.json"
+  },
+  "nativePostQuitTailResolved": false,
+  "limits": [
+    "동일370475fd의 별도GPU3회 실행이며 저장 가드6경로·일반taskcheck·최소Electron control과 서로 다른 출처다. 원본 저장 가드 JSON은 변경하지 않았다.",
+    "Node inspector 없이 실제GPU렌더를 관측한 renderer CDP를 공개Browser.close로 해제한 뒤 동일nativeclient의새peerrevision적용을 확인했다. 물리 입력·실제OSmodal·모든성능API검증으로 확대하지 않는다.",
+    "원래12초 정상종료 판정은 유지하고 강제정리를 성공으로 세지 않았다. 이번3회 성공은 앞선 간헐nativeC++post-quit tail을 해결했다는 증거가 아니며 기존실패원본을 보존한다.",
+    "선택script hash와 package manifest 연결은 원자적 전체workspace snapshot이 아니다. 이번후속은 장시간native스트림·메모리진단·Windows실행·전체최신CI를 검증하지 않는다."
+  ]
+}

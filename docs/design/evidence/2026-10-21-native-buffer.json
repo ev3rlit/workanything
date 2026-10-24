@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "scope": "Three actual300second diagnostics and a separate host-only four-stage resource observation. Not a one-hour pass or established crash root cause.",
+  "conditions": {
+    "memoryBytes": 3221225472,
+    "sharedMemoryBytes": 1073741824,
+    "pidsLimit": 384,
+    "source": "Own exact720x480X11 fixture",
+    "fullPeriodSeconds": 3600
+  },
+  "variants": [
+    {
+      "label": "A",
+      "change": "Original per-request canvas",
+      "run": "2026-10-21T13-13-29-261Z-native-window-soak-e078c0f1",
+      "imageId": "sha256:8e5214021d995a6e70d839e7b88c4c2c539e56717c4b30a3edabb8a6f1de8dc6",
+      "currentNativeHostOverlay": false,
+      "captureSourceSha256": null,
+      "actualSeconds": 300.02853580299995,
+      "rounds": 5,
+      "samples": 20,
+      "cgroupPeakBytes": 2981560320,
+      "sharedMemoryPeak": {
+        "at": "2026-10-21T13:16:54.565Z",
+        "filesystems": {
+          "/dev/shm": {
+            "type": 16914836,
+            "bsize": 4096,
+            "blocks": 262144,
+            "bfree": 842,
+            "bavail": 842,
+            "files": 2044506,
+            "ffree": 2044145,
+            "totalBytes": 1073741824,
+            "usedBytes": 1070292992,
+            "availableBytes": 3448832,
+            "visibleDirectoryEntries": 0
+          },
+          "/tmp": {
+            "type": 16914836,
+            "bsize": 4096,
+            "blocks": 262144,
+            "bfree": 255620,
+            "bavail": 255620,
+            "files": 2044506,
+            "ffree": 2043879,
+            "totalBytes": 1073741824,
+            "usedBytes": 26722304,
+            "availableBytes": 1047019520,
+            "visibleDirectoryEntries": 11
+          }
+        }
+      },
+      "kernelEvents": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "trafficDuring": {
+        "owner": {
+          "frames": 558,
+          "bytes": 8433228,
+          "jpegChanges": 304
+        },
+        "peer": {
+          "frames": 558,
+          "bytes": 8431744,
+          "jpegChanges": 304
+        }
+      },
+      "finalPng": {
+        "snapshotBytes": 23189,
+        "sha256": "283ccf11c01f4892eb6fe5787e7b0d242c9c98de856adccd74a2e66e9c4535c7",
+        "width": 720,
+        "height": 480,
+        "bothGuiFallbackDecoded": true,
+        "restartRegistrations": 0,
+        "restartSessions": 0,
+        "oldSession404": true
+      },
+      "oneHourVerified": false
+    },
+    {
+      "label": "B",
+      "change": "One reused canvas/context, resize only when dimensions change",
+      "run": "2026-10-21T13-20-52-198Z-native-window-soak-9343110b",
+      "imageId": "sha256:8e5214021d995a6e70d839e7b88c4c2c539e56717c4b30a3edabb8a6f1de8dc6",
+      "currentNativeHostOverlay": true,
+      "captureSourceSha256": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+      "actualSeconds": 300.205862843,
+      "rounds": 5,
+      "samples": 20,
+      "cgroupPeakBytes": 2456915968,
+      "sharedMemoryPeak": {
+        "at": "2026-10-21T13:24:23.718Z",
+        "filesystems": {
+          "/dev/shm": {
+            "type": 16914836,
+            "bsize": 4096,
+            "blocks": 262144,
+            "bfree": 842,
+            "bavail": 842,
+            "files": 2044506,
+            "ffree": 2044145,
+            "totalBytes": 1073741824,
+            "usedBytes": 1070292992,
+            "availableBytes": 3448832,
+            "visibleDirectoryEntries": 0
+          },
+          "/tmp": {
+            "type": 16914836,
+            "bsize": 4096,
+            "blocks": 262144,
+            "bfree": 255625,
+            "bavail": 255625,
+            "files": 2044506,
+            "ffree": 2043879,
+            "totalBytes": 1073741824,
+            "usedBytes": 26701824,
+            "availableBytes": 1047040000,
+            "visibleDirectoryEntries": 11
+          }
+        }
+      },
+      "kernelEvents": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "trafficDuring": {
+        "owner": {
+          "frames": 548,
+          "bytes": 8282788,
+          "jpegChanges": 301
+        },
+        "peer": {
+          "frames": 548,
+          "bytes": 8282788,
+          "jpegChanges": 301
+        }
+      },
+      "finalPng": {
+        "snapshotBytes": 22927,
+        "sha256": "bd73ef2753fe2f95c83c145d03c15e588f35724ea5622754a91056cab00b7b42",
+        "width": 720,
+        "height": 480,
+        "bothGuiFallbackDecoded": true,
+        "restartRegistrations": 0,
+        "restartSessions": 0,
+        "oldSession404": true
+      },
+      "oneHourVerified": false
+    },
+    {
+      "label": "C",
+      "change": "B plus capture-only standard willReadFrequently hint; removed after inconclusive benefit",
+      "run": "2026-10-21T13-27-11-821Z-native-window-soak-99b7bc8f",
+      "imageId": "sha256:8e5214021d995a6e70d839e7b88c4c2c539e56717c4b30a3edabb8a6f1de8dc6",
+      "currentNativeHostOverlay": true,
+      "captureSourceSha256": "a7f84ff9e0da60f410f12ae24f3fce472cb531c742fd71796b0a352d7da41c39",
+      "actualSeconds": 300.05713247,
+      "rounds": 5,
+      "samples": 20,
+      "cgroupPeakBytes": 2442145792,
+      "sharedMemoryPeak": {
+        "at": "2026-10-21T13:30:39.038Z",
+        "filesystems": {
+          "/dev/shm": {
+            "type": 16914836,
+            "bsize": 4096,
+            "blocks": 262144,
+            "bfree": 330,
+            "bavail": 330,
+            "files": 2044506,
+            "ffree": 2044135,
+            "totalBytes": 1073741824,
+            "usedBytes": 1072390144,
+            "availableBytes": 1351680,
+            "visibleDirectoryEntries": 0
+          },
+          "/tmp": {
+            "type": 16914836,
+            "bsize": 4096,
+            "blocks": 262144,
+            "bfree": 255607,
+            "bavail": 255607,
+            "files": 2044506,
+            "ffree": 2043879,
+            "totalBytes": 1073741824,
+            "usedBytes": 26775552,
+            "availableBytes": 1046966272,
+            "visibleDirectoryEntries": 11
+          }
+        }
+      },
+      "kernelEvents": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "trafficDuring": {
+        "owner": {
+          "frames": 557,
+          "bytes": 8417976,
+          "jpegChanges": 302
+        },
+        "peer": {
+          "frames": 557,
+          "bytes": 8417987,
+          "jpegChanges": 302
+        }
+      },
+      "finalPng": {
+        "snapshotBytes": 23189,
+        "sha256": "283ccf11c01f4892eb6fe5787e7b0d242c9c98de856adccd74a2e66e9c4535c7",
+        "width": 720,
+        "height": 480,
+        "bothGuiFallbackDecoded": true,
+        "restartRegistrations": 0,
+        "restartSessions": 0,
+        "oldSession404": true
+      },
+      "oneHourVerified": false
+    }
+  ],
+  "currentDecision": "Keep one capture canvas/context and dimension guards. Remove readback hint because the shared-memory maximum did not improve. UI canvas/bitmap lifetime is a separate subsequent change.",
+  "limits": [
+    "Natural garbage collection occurred; no renderer crash was reproduced in A/B/C.",
+    "No per-frame encoder CPU measurements exist for a comparative CPU claim.",
+    "C has process RSS/cgroup snapshots but no separate per-FD snapshot.",
+    "Micro uses runtime image0d0a2883 with current host overlay; A/B/C use product image8e5214. Micro unused UI source hashes changed during an independent UI edit and are preserved as such."
+  ],
+  "canvasProductFollowup": {
+    "label": "D",
+    "rawReport": "native-buffer-2026-10-21/D-native-soak.json",
+    "manifest": "native-buffer-2026-10-21/D-manifest.json",
+    "imageId": "sha256:7b7a8c9861fc1ab9780d76add3f037741ba0a59cf3d1b06485edc965949d581e",
+    "status": "passed",
+    "actualSeconds": 300.151765513,
+    "oneHourVerified": false,
+    "cgroupPeakBytes": 1423052800,
+    "sharedMemoryPeakBytes": 567222272,
+    "kernelEvents": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "pids": {
+      "pids.current": "359\n",
+      "pids.max": "384\n",
+      "pids.peak": "371\n",
+      "pids.events": "max 0\n"
+    },
+    "trafficDuring": {
+      "owner": {
+        "frames": 553,
+        "bytes": 8354615,
+        "jpegChanges": 300
+      },
+      "peer": {
+        "frames": 553,
+        "bytes": 8354615,
+        "jpegChanges": 300
+      }
+    },
+    "finalPng": {
+      "snapshotBytes": 23189,
+      "sha256": "283ccf11c01f4892eb6fe5787e7b0d242c9c98de856adccd74a2e66e9c4535c7",
+      "width": 720,
+      "height": 480,
+      "bothGuiFallbackDecoded": true,
+      "restartRegistrations": 0,
+      "restartSessions": 0,
+      "oldSession404": true
+    },
+    "limits": [
+      "Product renderer changed to one canvas with bitmap.close; observer also changed to direct canvas reads and draw counters. Memory differences are not attributable to UI alone.",
+      "This run lasts300seconds and never proves3600seconds."
+    ]
+  }
+}

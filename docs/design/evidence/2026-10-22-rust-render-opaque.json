@@ -1,0 +1,151 @@
+{
+  "status": "passed-independent-pdf-parse-and-rasterize",
+  "command": [
+    "cargo",
+    "run",
+    "-p",
+    "wa-render",
+    "--example",
+    "verify_render",
+    "--",
+    "/Users/danghamo/Documents/gituhb/workanything/.analysis/task-runs/rust-render-20261022T001229Z-2c10d8"
+  ],
+  "pdfPages": 2,
+  "binarySha256": "84d6c3b5072842b72cd59150de13206ca8635d92c8e0402a341d40350000685f",
+  "files": {
+    "build-source.json": "35a36e58804f4cf88b90f66304cf9e50c7eb3b1c341e3089ad8b1cde6b977a57",
+    "canvas-tailwind.html": "5c3a99f7142b0b0b3b34f4c5640cb96f1e06776bc0a2d34b64a85aacc6bf9bca",
+    "canvas-tailwind.html.png": "5faf42c74e19f5864f75c4ca0c424e39965b4dad1490e1fe51b3ae279913a894",
+    "canvas.html": "533eef779fb2da8750903a9c176a729d5bcaadf8d573df6ad4a3950a7b9d2085",
+    "canvas.html.png": "5faf42c74e19f5864f75c4ca0c424e39965b4dad1490e1fe51b3ae279913a894",
+    "canvas.jpg": "fbfb0fc19ad9a857266b1f01a8098b007c15e56d48ebd436534ab61190a2b8bf",
+    "canvas.pdf": "4b2008b3d32f6f8d60f9cfe7d1aff6fec12503f97ee48eab3bc447f92534d9b4",
+    "canvas.png": "eca8f0bb0dbf5a909db2e37c78e9c405e081570aa06cc069631012f4bb979973",
+    "canvas.svg": "bb9fafc2ebab7bf6dfc41a663e24ff0039b6fcd300965c4adb665b4e34759802",
+    "canvas.webp": "85a80b30d21b214847568183420094c179d43e3bf0be3ce72684bcac2a57a9cb",
+    "canvas.zip": "e18375fb025397f584aeb61480993b0f13968358f124d497fcd048386c21a617",
+    "html-report.json": "50cc3c1a19b55823a742e886cdeb2f31ab3c32f4d632e0dbff069799ec885513",
+    "pdfinfo.txt": "92945a13db30187cd0b96d517c531ec2c85659fe360dd77d02767f07c2b41cc3",
+    "slide-1.png": "e5cd233df2f56c71ddc2eb109b38af0594e8c50f8f49ec4a94c537f7e3f3fc6c",
+    "slide-2.png": "41253d6604c57d942501600a21f79201b034258a8ea5ccaccdf44e9961cfcd09",
+    "slides.pdf": "74ea127d1a7d9ecded90ce38e19774003e32a73c315d7963adc0debf2de17907",
+    "source.json": "dde0bdeb4c68d71453804a12a40df6b49e04fa1a8576d2307f3e8b16b919f8d3"
+  },
+  "sourceSha256": {
+    "Cargo.toml": "0efc380592ada7aeebc8ea94ac1e9b0e35413d86dd9802e8885471b42d1feb01",
+    "Cargo.lock": "584eeed5756b15b8617a84dc5866eac39d69d87b5e4e98e36c6be1b780dc1e95",
+    "scripts/verify/rust_render.py": "20433c98a7f6fc2fbdd642227ad65fef253077aa4918fb24b418f1c63bc43092",
+    "scripts/verify/rust_export_html.mjs": "8c330ceee0c632a74e36fd6b8d71a5adbe2e95ad93c7a80d8a1acec2a6ba68b5",
+    "crates/wa-core/Cargo.toml": "ec63ba5a8b3b5b62dc65582747775aa0134492341cbe3e4e9e76ec2e16aeb97a",
+    "crates/wa-core/src/context.rs": "12b33849fccd9ea77606b8831065b471469d130a3b3c75f93a9601f0385057f1",
+    "crates/wa-core/src/lib.rs": "71d7f807e1f55771637cabaed0b6dc20b392ae781a981ad5cd68b129a177c02c",
+    "crates/wa-core/src/media_mime.rs": "a443e34e2da8d0969ce12364f9c76d73ffd24ff2cb7a6654ad07566dc05f01fe",
+    "crates/wa-core/src/object_views.rs": "6cbbf422fb2e45dafcaf99ccb00c23f630dccf3629e8bb90b8157c306c821ff2",
+    "crates/wa-canvas/Cargo.toml": "16a3c9df2dfb1fc51a741cd8359b64603f40bf826022e268d4d8ccf09d7f995c",
+    "crates/wa-canvas/examples/verify_portable.rs": "fc1dfeaafbc0c1f6c98cbd7c84896e82ebc63248eb4b0476999e540b8516b716",
+    "crates/wa-canvas/src/bin/wa-script-worker.rs": "c0499b1f0f3a84b94ec5bde0815dd4a4005e9ffcaf685cd748c2b1fe492fc5c5",
+    "crates/wa-canvas/src/export.rs": "95d294907e53b89ca0dd85ac7c7e06df825e3dd3baa8a74ccea2d44f34adaaab",
+    "crates/wa-canvas/src/font.rs": "63d75a90ebc5896d821831984eb8afde99870b61342ee348acef1ad97120e22e",
+    "crates/wa-canvas/src/geometry.rs": "15125e8d49eae9640c8ce42e3b293a2fbb0143b070e341e0799523ff5ad3785d",
+    "crates/wa-canvas/src/html.rs": "05f2e2f7900b8ac74f2da72b0fd4f4db56895111c5b7b2743bebe99baa02fca4",
+    "crates/wa-canvas/src/icons.rs": "52bed6fd958fd0a2c4872d02257b5aaacd825cc43e6fe6d510556d7dfac41bf5",
+    "crates/wa-canvas/src/json_review.rs": "ede0498fc2c5d5dd6d6b1b2f2f16742c1a09167b1dbed6f508186b3b2daf37e5",
+    "crates/wa-canvas/src/layers.rs": "bbdaf044a3dad520b56873f34c7dcb412f2f6467c76e35736b2b9a2062a1a0e1",
+    "crates/wa-canvas/src/layout.rs": "b006abfbd76176ce30667855412b1e86546e6da3cd1a6735c01b0a999cacb83d",
+    "crates/wa-canvas/src/lib.rs": "d2fb5d714b1724035c2827752b965423d00515999100736dc77098ff3fb9bd52",
+    "crates/wa-canvas/src/libraries.rs": "70a6d43b47ffbf0dd51b25621f046b1e2e568b2573389a75f016ecf7a4a98069",
+    "crates/wa-canvas/src/paint.rs": "eed26236652110d0d53f86d6c455e99aaf1bcfacc653367b9262a8fcdc4e6dc7",
+    "crates/wa-canvas/src/portable.rs": "a62eb1b28628fe2cee87ba11d63294f6c3f35e491d3bf7b92a1dd584357e6da7",
+    "crates/wa-canvas/src/script.rs": "381a983bce63b85960f7fd19281c3da3a51cbf1ad6c99da0b57b8d3cf6e6c46e",
+    "crates/wa-canvas/src/tests.rs": "f48e92015991bf1ccc9e24d417e1b1d70a4393ee8e3d163c82f8396df722d12e",
+    "crates/wa-canvas/src/text.rs": "918e1dc96250db0ebe0e569bfe9c5b4d16cf8c35b0df09fa635a2443882c77fe",
+    "crates/wa-canvas/src/tokens.rs": "427daf8c1160aa6f46b4a19eff78c16a3f40d49367fb6d1ee0129ec702b92410",
+    "crates/wa-canvas/tests/script_worker.rs": "7db84cebbfe447891ffd814aedeee7043119b58a06c86b2b01fc0c7a431db886",
+    "crates/wa-render/Cargo.toml": "6be179c5193a94142c0fd8ec88ffc81bfc6b24b630c3073eab7d074bb2850b23",
+    "crates/wa-render/examples/verify_render.rs": "a61230c73c6cb00edf74bf28a875cdef1e847b2496f51ec417b0efa7390fb42e",
+    "crates/wa-render/src/lib.rs": "64ee34a61435dc975fca3bf30c21852ab21e831e6d26520175624cfa4fd3dc97",
+    "crates/wa-render/src/text_layout.rs": "3a50e4f24282aa012b613a2761b3a071c73a1cadd957e8868a7fd1e3de34b418"
+  },
+  "visualReview": {
+    "status": "passed",
+    "method": "All four PNG files are byte-identical to previously inspected CSS/Tailwind and both PDF page rasters.",
+    "inspectedAndPreservedAt": "docs/screenshots/product-rust-exports-2026-10-22",
+    "scope": "Standalone renderer and isolated Chromium/PDF tools; no native GUI export click claim."
+  },
+  "rawDirectory": ".analysis/task-runs/rust-render-20261022T001229Z-2c10d8",
+  "htmlValidation": {
+    "status": "passed",
+    "browser": "156.0.8078.4",
+    "results": [
+      {
+        "file": "canvas.html",
+        "boxes": [
+          {
+            "text": "함께 만드는 캔버스\nRust · 한글 · UTF-8",
+            "x": 28,
+            "y": 40,
+            "width": 420,
+            "fontSize": "26px",
+            "wrap": "anywhere",
+            "lineHeight": "normal",
+            "textColor": "rgb(24, 48, 71)",
+            "objectBackground": "rgba(0, 0, 0, 0)",
+            "clip": "hidden",
+            "original": "text-0"
+          },
+          {
+            "text": "함께 만드는 캔버스\nRust · 한글 · UTF-8",
+            "x": 628,
+            "y": 40,
+            "width": 420,
+            "fontSize": "26px",
+            "wrap": "anywhere",
+            "lineHeight": "normal",
+            "textColor": "rgb(24, 48, 71)",
+            "objectBackground": "rgba(0, 0, 0, 0)",
+            "clip": "hidden",
+            "original": "text-1"
+          }
+        ],
+        "remoteRequests": 0,
+        "screenshot": "canvas.html.png",
+        "sha256": "5faf42c74e19f5864f75c4ca0c424e39965b4dad1490e1fe51b3ae279913a894"
+      },
+      {
+        "file": "canvas-tailwind.html",
+        "boxes": [
+          {
+            "text": "함께 만드는 캔버스\nRust · 한글 · UTF-8",
+            "x": 28,
+            "y": 40,
+            "width": 420,
+            "fontSize": "26px",
+            "wrap": "anywhere",
+            "lineHeight": "normal",
+            "textColor": "rgb(24, 48, 71)",
+            "objectBackground": "rgba(0, 0, 0, 0)",
+            "clip": "hidden",
+            "original": "text-0"
+          },
+          {
+            "text": "함께 만드는 캔버스\nRust · 한글 · UTF-8",
+            "x": 628,
+            "y": 40,
+            "width": 420,
+            "fontSize": "26px",
+            "wrap": "anywhere",
+            "lineHeight": "normal",
+            "textColor": "rgb(24, 48, 71)",
+            "objectBackground": "rgba(0, 0, 0, 0)",
+            "clip": "hidden",
+            "original": "text-1"
+          }
+        ],
+        "remoteRequests": 0,
+        "screenshot": "canvas-tailwind.html.png",
+        "sha256": "5faf42c74e19f5864f75c4ca0c424e39965b4dad1490e1fe51b3ae279913a894"
+      }
+    ],
+    "scope": "Fresh standalone semantic CSS and Tailwind HTML rendered in an isolated Chromium; not native GUI export input."
+  }
+}

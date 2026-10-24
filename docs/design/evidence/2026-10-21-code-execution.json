@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-21",
+  "result": "passed",
+  "scope": "Actual operator-opt-in server code-block execution through installed Node/Python/Bash, real CLI and two production GUI accounts; separate from Script object generation",
+  "actualRun": ".analysis/product-runs/2026-10-21T07-52-53-716Z-code-execution-d1c5441d/code-execution.json",
+  "tests": 11,
+  "durationSeconds": 18.6,
+  "command": "task verify:code",
+  "artifacts": {
+    "serverSha256": "a22fcf01745cb5102320c654b8c891fe891d1c7beed5e1903fbca1ffa31aba99",
+    "cliSha256": "e12f8ecf4f5a62ca257964a34e7859a3f4eedeb2d26acb5a1dc6ec12e991ef9b",
+    "webBuildSha256": "00e4b70a04bc20fb25cd58d979cf2cbf8a14632626f4a609fa52573cb4819f26",
+    "webBuiltAt": "2026-10-21T07:51:16.011Z"
+  },
+  "verified": [
+    "Actual installed JavaScript/Python/Bash each preserve Korean/emoji stdout and separate stderr; WA and unrelated host secrets are absent from cleared child environment",
+    "Global server admin plus project admin, attached canonical workspace and operator opt-in required; own public project admin alone cannot execute",
+    "Frozen source/language/revision/digest reviewed before explicit confirmation; stale CAS and confirmation omission denied; each preview starts at most once",
+    "Another actor cannot inspect private job; normal execution does not mutate document or automatically share result",
+    "Actual exit9 failure, combined stdout/stderr65536-byte bound and1016ms termination for1000ms deadline",
+    "Actual background grandchildren cannot create delayed files after cancellation or role revocation; granting role again never reruns code",
+    "Rust server SIGSTOP for2500ms: independent Bash guardian1000ms deadline prevents actual2000ms delayed filesystem effect",
+    "Four actual concurrent owned groups across two operators; user limit2 and cancellation verified",
+    "Two actual production GUIs review/confirm/run, retain result privately, explicitly freeze source/stdout/stderr into shared JSON; source remains unchanged and own undo removes only shared result across peer",
+    "CLI writes real reparsed0600 result JSON; explicit result publishing uses common CAS/idempotency/command broadcast",
+    "Actual Rust SIGKILL closes guardian parent pipe; delayed grandchild effect absent; restart returns disconnected private run and never reruns; shared document/result recover",
+    "Restart without workspace-root has disabled capability and rejects preview; runtime binding is not implicitly restored"
+  ],
+  "guiRendererFollowup": {
+    "actualRun": ".analysis/product-runs/2026-10-21T07-55-58-122Z-code-execution-62500f08/code-execution.json",
+    "command": "WA_CODE_GUI_ONLY=1 task verify:code",
+    "tests": 1,
+    "caseSeconds": 2.7,
+    "purpose": "Wait for actual shared JSON renderer content, select frozen result and inspect real screenshot; excludes lazy-loading placeholder"
+  },
+  "sqlEvidence": "docs/design/evidence/2026-10-21-runtime-ui.json",
+  "sqlScope": "Existing actual read-only SQLite editor, cancellation, failure and explicit shared result; no SQL writes claimed",
+  "screenshots": "docs/screenshots/product-code-execution-2026-10-21/manifest.json",
+  "cleanup": {
+    "remaining": [],
+    "privateFixtureRemoved": true
+  },
+  "notClaimed": [
+    "Unix/macOS arm64 tested; Windows explicitly unsupported until process-tree termination is implemented and verified",
+    "Trusted host process isolation, not an OS sandbox or defense against a privileged program deliberately escaping its process group",
+    "No interpreter installation, arbitrary package availability or model billing/API proxy",
+    "Private in-memory source/results expire after10minutes or restart; only explicitly shared common document result is durable and backed up",
+    "Frozen result means source/output captured at execution time, not immunity from later explicit document editing"
+  ],
+  "retainedFailures": [
+    ".analysis/product-runs/2026-10-21T07-45-54-708Z-code-execution-67c58ef5",
+    ".analysis/product-runs/2026-10-21T07-47-04-039Z-code-execution-e05b69bb"
+  ],
+  "sharingStatusFollowup": {
+    "actualRun": ".analysis/product-runs/2026-10-21T08-45-35-000Z-code-execution-87ab243d/code-execution.json",
+    "command": "WA_CODE_GUI_ONLY=1 task verify:code",
+    "tests": 1,
+    "caseSeconds": 3.917,
+    "purpose": "Actual two GUIs confirm publication status text, fixed shared JSON renderer and own undo; original private execution record remains private while the published copy follows document history",
+    "assertion": "After explicit publish: 결과 사본을 문서에 공유했습니다; misleading 아직 문서에 공유되지 않음 absent",
+    "artifacts": {
+      "serverSha256": "87d085326fec0ef772fbdac07301d19b1db9c26efd16bb98ea39f81fd6c54e30",
+      "cliSha256": "3ddbf43d62f776f6d4f110c55d6b81acc2d9862f956138bec2ac9ea769ae4592",
+      "webBuildSha256": "3c88f09ea3b0df2cdbfb9379beef6df6f2607a57e39bc8c75194056b73cfde00",
+      "webBuiltAt": "2026-10-21T08:41:45.237Z",
+      "runnerSha256": "5a8728042efafee3fc1955bf68f97844f2413cedc4d6f5fcd2c9dc50e3f35923",
+      "frozen": true
+    },
+    "cleanup": {
+      "remaining": [],
+      "privateFixtureRemoved": true
+    }
+  }
+}

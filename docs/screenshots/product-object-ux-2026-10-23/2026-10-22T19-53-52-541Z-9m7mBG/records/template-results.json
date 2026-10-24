@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "stage": "templates",
+  "results": [
+    {
+      "todo": "OBJ-V05",
+      "variant": "feature",
+      "readingOrder": [
+        "OBJ-V05 feature · 기능 검토",
+        "구현·검토 작업",
+        "인수 데이터 계약",
+        "기능 검토 결정"
+      ],
+      "checks": [
+        "3child 계층·비중첩·좌상작업/우상검증/하단결정",
+        "각child 실제선택·본문/상태확인",
+        "연결ID·표시title 일치",
+        "결정이유 실제한글입력·채택 저장"
+      ],
+      "screenshots": [
+        "design-template-feature-hierarchy.png",
+        "design-template-feature-board.png",
+        "design-template-feature-jsonschema.png",
+        "design-template-feature-decision.png",
+        "design-template-feature-started.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V05",
+      "variant": "api",
+      "readingOrder": [
+        "OBJ-V05 api · API 설계",
+        "API 계약",
+        "명시적 요청 검증",
+        "API 설계 결정"
+      ],
+      "checks": [
+        "3child 계층·비중첩·좌상작업/우상검증/하단결정",
+        "각child 실제선택·본문/상태확인",
+        "연결ID·표시title 일치",
+        "결정이유 실제한글입력·채택 저장"
+      ],
+      "screenshots": [
+        "design-template-api-hierarchy.png",
+        "design-template-api-openapi.png",
+        "design-template-api-request.png",
+        "design-template-api-decision.png",
+        "design-template-api-started.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V05",
+      "variant": "bug",
+      "readingOrder": [
+        "OBJ-V05 bug · 버그 재현",
+        "재현·수정 작업",
+        "기대·실제 결과",
+        "버그 재현 결정"
+      ],
+      "checks": [
+        "3child 계층·비중첩·좌상작업/우상검증/하단결정",
+        "각child 실제선택·본문/상태확인",
+        "연결ID·표시title 일치",
+        "결정이유 실제한글입력·채택 저장"
+      ],
+      "screenshots": [
+        "design-template-bug-hierarchy.png",
+        "design-template-bug-board.png",
+        "design-template-bug-table.png",
+        "design-template-bug-decision.png",
+        "design-template-bug-started.png"
+      ]
+    }
+  ]
+}

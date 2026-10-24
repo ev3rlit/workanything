@@ -1,0 +1,162 @@
+{
+  "startedAt": "2026-10-22T19:46:40.003Z",
+  "finishedAt": "2026-10-22T19:47:21.617Z",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "personal terminal: no login, explicit native approval, real input/output, clipboard and explicit stop",
+      "status": "passed",
+      "detail": {
+        "noLogin": true,
+        "explicitApproval": true,
+        "realPty": true,
+        "clipboard": true,
+        "explicitStop": true
+      }
+    },
+    {
+      "name": "two real React clients: device selection, explicit observer grant, stream observation and unauthorized input denial",
+      "status": "passed",
+      "detail": {
+        "twoElectronClients": true,
+        "explicitGrant": true,
+        "relay": true,
+        "streamSame": true,
+        "unassignedInput403": true,
+        "observers": 2
+      }
+    },
+    {
+      "name": "terminal owns inner scroll, copies output, follows object resize, and snapshot undo never stops the PTY",
+      "status": "passed",
+      "detail": {
+        "innerScroll": true,
+        "clipboard": true,
+        "colsBefore": 80,
+        "colsAfter": 136,
+        "snapshotOwnUndo": true,
+        "ptyStillRunning": true
+      }
+    },
+    {
+      "name": "temporary relay transport interruption recovers the same PTY without creating or replaying a command",
+      "status": "passed",
+      "detail": {
+        "ownedRelayParentPaused": true,
+        "actualQueueTimeout": true,
+        "samePty": true,
+        "offsetRecovery": true,
+        "noAutomaticExecution": true
+      }
+    },
+    {
+      "name": "explicit input transfer, current role downgrade, observer revoke, and owner-only stop boundaries",
+      "status": "passed",
+      "detail": {
+        "explicitHandoff": true,
+        "currentRole403": true,
+        "observerRevoke": true,
+        "futureOutputHidden": true,
+        "peerStop403": true,
+        "ownerStop": true,
+        "bindingsDeviceOnly": true
+      }
+    },
+    {
+      "name": "viewer owns a separate explicitly approved PTY without gaining document publish permission",
+      "status": "passed",
+      "detail": {
+        "viewer": true,
+        "explicitNativeApproval": true,
+        "separateOwnDevice": true,
+        "ownInput": true,
+        "ownStop": true,
+        "sharedPublishDisabled": true,
+        "frameInputBlocked": true,
+        "frameReloadObserved": true,
+        "frameStopDisabled": true
+      }
+    }
+  ],
+  "limits": [
+    "Two actual source Electron apps and frozen production React, not installed distributions.",
+    "Only owned disposable workspaces and explicit collaboration fixture accounts. No OS sandbox or physical-device claim.",
+    "Relay recovery pauses only the owned relay parent; its PTY child stays running. No request or UI response is mocked, and stopping a device never recreates its PTY."
+  ],
+  "aliceFreeze": {
+    "sources": {
+      "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+      "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "b696b78a4200ddbef16a4e17a1b2007fb934c5c32f01f25b65a6ff3200377bb7",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+      "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "d7be822892e1ae722265f900dc3082dac8af5839c7b0cd3310497b40ee24187c",
+      "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+      "binary:wa": "5e816bb31ad4e53a4d550aed16800b0a3ee68be97ac7ae92ba2d20d54bb45b10",
+      "binary:wa-server": "4facdb7025fb5d0022da45c092b27a03435c8390fa19fb01755d24b893f6efe6"
+    },
+    "webBuild": "032aeb6344deeedce8e68076c5534f05d022f9168b202ca6f20d14275c0e65d3",
+    "environment": {
+      "viewport": {
+        "width": 1440,
+        "height": 968,
+        "devicePixelRatio": 2,
+        "visualViewportScale": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) WorkAnything/0.1.0 Chrome/152.0.7977.167 Electron/44.9.2 Safari/537.36"
+      },
+      "versions": {
+        "electron": "44.9.2",
+        "chrome": "152.0.7977.167",
+        "node": "24.22.0"
+      },
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  },
+  "bobFreeze": {
+    "sources": {
+      "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+      "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "b696b78a4200ddbef16a4e17a1b2007fb934c5c32f01f25b65a6ff3200377bb7",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+      "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "d7be822892e1ae722265f900dc3082dac8af5839c7b0cd3310497b40ee24187c",
+      "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+      "binary:wa": "5e816bb31ad4e53a4d550aed16800b0a3ee68be97ac7ae92ba2d20d54bb45b10",
+      "binary:wa-server": "4facdb7025fb5d0022da45c092b27a03435c8390fa19fb01755d24b893f6efe6"
+    },
+    "webBuild": "032aeb6344deeedce8e68076c5534f05d022f9168b202ca6f20d14275c0e65d3",
+    "environment": {
+      "viewport": {
+        "width": 1440,
+        "height": 968,
+        "devicePixelRatio": 2,
+        "visualViewportScale": 1,
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) WorkAnything/0.1.0 Chrome/152.0.7977.167 Electron/44.9.2 Safari/537.36"
+      },
+      "versions": {
+        "electron": "44.9.2",
+        "chrome": "152.0.7977.167",
+        "node": "24.22.0"
+      },
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  },
+  "sourceHashes": {
+    "apps/web/src/RuntimePanel.tsx": "c3d919f98186a6416a26f7e9e6103b462029d3f0f02b87efb3f91b68501c0dc3",
+    "apps/web/src/content.tsx": "401679158612cc60ba6720ca6c821145d0cf82c0fc5faca3df4ba6c345e49a6a",
+    "apps/web/src/api.ts": "48650d2a438aa52b93abc9378a54203ac96827eaa6b5972b3bde28549c2f991d",
+    "apps/web/src/document.ts": "ed659e366e0ec2d808930aa0600422f05655619af2e45b52ccc0fb290be86340",
+    "scripts/verify/terminal_ux.mjs": "216e33ed99ac9a65d4b08fdc9831e4eb11378ff7a944bb7e784dbc263e0e2a39",
+    "scripts/verify/personal_electron_fixture.mjs": "1f2c6fddda8009a396397e2ef327a2a07e5cfff9ba6af2be505f6fd0c512be31"
+  }
+}

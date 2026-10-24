@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T05:48:25.364Z",
+  "cases": [
+    {
+      "name": "nonblocking start",
+      "status": "passed"
+    },
+    {
+      "name": "actual active TLS worker status",
+      "status": "passed",
+      "observedRounds": 1
+    },
+    {
+      "name": "explicit cancellation reflected by status",
+      "status": "passed"
+    },
+    {
+      "name": "repeat cleanup safe; owned containers volumes and private directory absent",
+      "status": "passed"
+    }
+  ],
+  "limits": [
+    "Control lifecycle regression only; cancelled 90-second request is not a passed product soak.",
+    "Uses new verification project/data; the completed one-hour evidence and its resources are not reused."
+  ],
+  "managedRun": ".analysis/product-runs/2026-10-21T05-48-25-428Z-installation-soak-eb94b7df",
+  "testScriptSha256": "7240cb9fac4ef8318fc29911bacd8313c3bd9c29bd7383c26695634ba75daaa5",
+  "finishedAt": "2026-10-21T05:49:48.022Z"
+}

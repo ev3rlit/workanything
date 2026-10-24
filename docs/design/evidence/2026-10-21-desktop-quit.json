@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "startedAt": "2026-10-21T09:48:27.084Z",
+  "package": {
+    "builtAt": "2026-10-21T09:43:07.797Z",
+    "manifest": "apps/desktop/dist/2026-10-21T09-42-57-962Z-2c1a326b/desktop-build.json",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "executableSha256": "4b7a8d7c2d70baf0dcf24aa88ad74684b4c6c1630cceb0af24245a7dd948bff3",
+    "manifestSha256": "20a9b2f08679441b3def55cea69c8fe5d747b96f3c353108527c9e75d7b18315"
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "status": "passed",
+      "startedAt": "2026-10-21T09:48:34.297Z",
+      "noNodeInspector": true,
+      "noRemoteDebugging": true,
+      "appPid": 14136,
+      "serverPid": 14179,
+      "ready": true,
+      "instanceId": "2750b3fb-230f-4825-b313-ccd58f5e7e99",
+      "normalTerminationRequested": true,
+      "exitMs": 701.4033329999984,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "startedAt": "2026-10-21T09:48:38.865Z",
+      "noNodeInspector": true,
+      "noRemoteDebugging": true,
+      "appPid": 14191,
+      "serverPid": 14194,
+      "ready": true,
+      "instanceId": "6b4f978d-5fa0-41f3-b7a6-6cb22fbfd267",
+      "normalTerminationRequested": true,
+      "exitMs": 260.0035839999982,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "startedAt": "2026-10-21T09:48:39.877Z",
+      "noNodeInspector": true,
+      "noRemoteDebugging": true,
+      "appPid": 14207,
+      "serverPid": 14210,
+      "ready": true,
+      "instanceId": "7f401977-8609-4300-8202-4f91121e6c3a",
+      "normalTerminationRequested": true,
+      "exitMs": 1882.862165999999,
+      "exitCode": 0,
+      "signal": null,
+      "appGone": true,
+      "serverGone": true,
+      "ownerRecordRemoved": true
+    }
+  ],
+  "sourceHashes": {
+    "scripts/tests/desktop-quit.mjs": "73887ead8a07952b430edf3633883f826b1dd656faef12e8ed746a810d01fef1",
+    "scripts/tests/terminate-owned.swift": "74f6f7b8ee7abe274fc8e221c7d0e2cd3c106b14436d35c2a54c5b4d26100a55"
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T09:48:42.534Z",
+  "changedSources": [],
+  "scope": "Three real fresh app processes reuse one private local-server profile, without Node inspector/remote debugging/Playwright. Normal NSRunningApplication.terminate targets only the spawned PID/executable; no force termination is counted as pass. No claim about GPU-heavy scene quit or physical input.",
+  "sourceRun": ".analysis/product-runs/2026-10-21T09-48-27-081Z-desktop-quit-47962234",
+  "limits": [
+    "실제 no-Node-inspector/remote-debugging 정상 AppKit 종료3회다. GPU-heavy 장면의 SDK 종료 지연 원인 해결이나 모든 종료 조건을 증명하지 않는다.",
+    "같은 private local-server profile의 세 앱/자식 서버·owner record 정리만 확인하며 사용자 앱·프로필·권한은 변경하지 않았다."
+  ]
+}

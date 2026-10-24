@@ -1,0 +1,10 @@
+task: [verify:desktop-save-guard] node scripts/tests/desktop-save-guard.mjs
+PASS save guard freeze current production package and open own app
+Error: Deadline initial saved document
+    at eventually (file:///Users/danghamo/Documents/gituhb/workanything/scripts/tests/desktop-save-guard.mjs:22:140)
+    at async file:///Users/danghamo/Documents/gituhb/workanything/scripts/tests/desktop-save-guard.mjs:49:486
+    at async bounded (file:///Users/danghamo/Documents/gituhb/workanything/scripts/tests/desktop-save-guard.mjs:21:63)
+    at async step (file:///Users/danghamo/Documents/gituhb/workanything/scripts/tests/desktop-save-guard.mjs:24:124)
+    at async file:///Users/danghamo/Documents/gituhb/workanything/scripts/tests/desktop-save-guard.mjs:47:2
+Evidence: .analysis/product-runs/2026-10-21T16-29-37-467Z-desktop-save-guard-a356db9d/desktop-save-guard.json
+task: Failed to run task "verify:desktop-save-guard": exit status 1

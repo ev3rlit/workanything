@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T08:45:34.272Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "8587f9a5ccc2510e08463877953a88674547f4449f4940e92eb05980316fb3a2",
+    "apps/web/src/content.tsx": "5d6180697a6ef80d8b2d809d73fd6fee28cfd8ad0fa2098e78b2c49e49bd4fd9",
+    "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+    "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+    "apps/web/src/design.ts": "fe21d1ea32f85aa6b40282339babd862495d30072ac8747aa3b9fa1c2e4edee9",
+    "apps/web/src/DesignPanel.tsx": "50113c9dc23e2f8a0bf609bdc6dfe981eebb9cf62090e88e597245c5893d5805",
+    "apps/web/src/DesignContent.tsx": "f2eb1bdda254bf6e77c880bd0ec97e44afc97a84f4a534cfb5d3816edb80e22b",
+    "apps/web/src/CanvasView.tsx": "4968cb0bf567b01f8efefd89faf533544ce56359033e29b636b9a7090aebaa43",
+    "apps/web/tests/vector-editing.e2e.ts": "c9dc79b64699f751797d9355d6cf192dc155f21979983aed37386042d4e2f539"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "87d085326fec0ef772fbdac07301d19b1db9c26efd16bb98ea39f81fd6c54e30",
+    "webBuildSha256": "3c88f09ea3b0df2cdbfb9379beef6df6f2607a57e39bc8c75194056b73cfde00",
+    "webBuiltAt": "2026-10-21T08:41:45.237Z"
+  },
+  "filter": null,
+  "cases": {
+    "startTime": "2026-10-21T08:45:38.285Z",
+    "duration": 6833.716,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T08:45:45.196Z",
+  "changedSources": []
+}

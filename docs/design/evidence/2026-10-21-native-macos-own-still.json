@@ -1,0 +1,73 @@
+{
+  "allWindowEnumerationUsed": false,
+  "api": "AppKit own window -> ScreenCaptureKit current-process-only single-window filter",
+  "configuration": {
+    "audio": false,
+    "childWindows": false,
+    "cursor": false,
+    "height": 432,
+    "maxFramesPerSecond": 5,
+    "queueDepth": 3,
+    "width": 640
+  },
+  "deadlines": {
+    "cleanupMs": 3000,
+    "firstFrameMs": 8000,
+    "operationMs": 18000,
+    "outerProcessMs": 24000
+  },
+  "error": {
+    "code": -3811,
+    "domain": "com.apple.ScreenCaptureKit.SCStreamErrorDomain"
+  },
+  "finishedAt": "2026-10-21T10:21:50.867Z",
+  "limits": [
+    "Own temporary AppKit fixture only; no WorkAnything product integration.",
+    "No TCC/OS setting/input source change, permission prompt API, global display, other app, cursor or audio capture.",
+    "A complete OS CVPixelBuffer and decoded PNG are checked; browser MediaStream/codec decoding is not exercised."
+  ],
+  "osInputAttempted": false,
+  "osVersion": "Version 26.2 (Build 25C56)",
+  "ownWindowClosed": true,
+  "phase": "screenshot-manager-own-window",
+  "pid": 41552,
+  "reason": "Public capture API returned an error; no retry or permission change",
+  "schemaVersion": 1,
+  "screenPermissionRequested": false,
+  "screenPreflightGranted": true,
+  "selectedOwnWindow": {
+    "active": true,
+    "exactTitleMatched": true,
+    "onScreen": true,
+    "pid": 41552,
+    "windowNumber": 126366
+  },
+  "selection": {
+    "currentProcessWindowCount": 1,
+    "exactMatchCount": 1,
+    "keyWindow": false,
+    "minimized": false,
+    "ownWindowNumber": 126366,
+    "titleMatches": true,
+    "visible": true
+  },
+  "startedAt": "2026-10-21T10:21:49Z",
+  "status": "blocked",
+  "unrelatedWindowPixelsRequested": false,
+  "swift": "Apple Swift version 6.3.2 (swiftlang-6.3.2.1.108 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "processTimedOut": false,
+  "spawnedPid": 41552,
+  "artifacts": {},
+  "frameworkStderrBytes": 0,
+  "sourceHashes": {
+    "scripts/tests/native-macos-own.mjs": "02e85a5984851c0ba02a47281d42f18092fcf7e1e44302bdd138cb3ce5649a1f",
+    "scripts/tests/native-macos-own.swift": "c77c365d9572289e9e0e4482e001a16a6f9b92a98cc4c75aadb64b1b442d716d"
+  },
+  "privateFixtureRemoved": true,
+  "sourceRun": ".analysis/product-runs/2026-10-21T10-21-41-186Z-native-macos-own-cd9f1ee4",
+  "changedSources": []
+}

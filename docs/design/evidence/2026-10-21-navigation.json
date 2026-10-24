@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-21",
+  "result": "passed",
+  "scope": "App background metadata offline cache fallback and online revalidation; layer roving keyboard; stale old WebSocket close guard",
+  "actualRun": ".analysis/product-runs/2026-10-21T06-50-47-948Z-navigation-701a87aa",
+  "tests": 2,
+  "durationSeconds": 6.0,
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "fd1ae1ea663bdddbb4b81927092d34d0308c8cdec6f1ad2d1655dbff571b587a",
+    "webBuildSha256": "eeb202c8d765d30e2b9e07b91c900d9003b682b61effa83f5a4d048a4e4d20c2",
+    "webBuiltAt": "2026-10-21T06:49:09.537Z"
+  },
+  "sourceChangesDuringRun": [],
+  "summaries": [
+    ".analysis/product-runs/2026-10-21T06-50-47-948Z-navigation-701a87aa/browser/navigation-offline-summary.json",
+    ".analysis/product-runs/2026-10-21T06-50-47-948Z-navigation-701a87aa/browser/navigation-keyboard-summary.json"
+  ],
+  "verified": [
+    "Full actual service-worker shell dependencies present before offline reload; cached document remains visible",
+    "Only status0 NETWORK_UNAVAILABLE + navigator.offline + confirmed device metadata cache uses neutral notice; known empty plugin list counts as cached",
+    "Online event reloads projects/canvases/plugin types and clears only background error state",
+    "Explicit project-delete network failure remains visible after online refresh until user dismisses; real server project still exists and delete is not replayed",
+    "Fresh profile with no navigation cache still shows offline network failure",
+    "Actual server logout revokes session; HTTP401 remains visible",
+    "Actual WebSocket onclose delivery delayed1200ms; old callback fires after new connection sync; new socket remains online and receives actual server mutation",
+    "Layer list has one tab stop; Arrow/Home/End move focus; Space multi-selects; Enter focuses actual canvas region; filtered list retains tab stop",
+    "Navigation keys do not nudge or mutate document; server revision and all object values are unchanged"
+  ],
+  "notClaimed": [
+    "No emulated document or successful mutation replaces actual API/CRDT; the socket fixture changes close-callback timing only",
+    "No WAN/packet-loss or all browser/OS certification",
+    "Following parent search/reveal changes after this frozen build require their own verification; background metadata/roving baseline is recorded here"
+  ],
+  "regressionsAddressed": [
+    "Generic Failed to fetch toast persisted after offline reload and successful rejoin",
+    "Old socket close callback could overwrite a newer ready connection"
+  ],
+  "verificationCommand": "task verify:navigation",
+  "duplicateIndependentRun": ".analysis/product-runs/2026-10-21T06-51-28-040Z-navigation-3b491917/navigation.json",
+  "duplicateDurationSeconds": 5.5,
+  "screenshots": "docs/screenshots/product-navigation-2026-10-21/manifest.json"
+}

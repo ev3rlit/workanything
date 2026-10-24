@@ -1,0 +1,1534 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T13:49:42.643Z",
+  "status": "passed",
+  "mode": "diagnostic",
+  "targetSeconds": 300,
+  "cases": [
+    {
+      "name": "explicit isolated own X11 registration and production server gate",
+      "status": "passed",
+      "details": {
+        "exactOwnWindowOnly": true,
+        "sourceHandleNotExposed": true,
+        "sandbox": true,
+        "platform": "linux-x11"
+      },
+      "durationMs": 2196
+    },
+    {
+      "name": "actual Electron product private frame and denied observer",
+      "status": "passed",
+      "details": {
+        "ownerDecoded": true,
+        "decodedBluePixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "observerDenied": true,
+        "cliFrameBytes": 13996,
+        "cliFrameSha256": "2af66c4ab2ed63b9fcc22975710cf43cc6ee3633da280a17b3106a553ab8c359",
+        "observedAt": "2026-10-21T13:50:03.963Z",
+        "privateFileMode": "0600",
+        "noDesktopPermissionsExpanded": true
+      },
+      "durationMs": 19096
+    },
+    {
+      "name": "start actual changing stream and two-GUI observation",
+      "status": "passed",
+      "details": {
+        "actualSecondsTarget": 300,
+        "clockTickIntervalSeconds": 5,
+        "guiSampleIntervalSeconds": 15,
+        "cliInputIntervalSeconds": 60
+      },
+      "durationMs": 1941
+    },
+    {
+      "name": "final explicit PNG and host restart retain document image",
+      "status": "passed",
+      "details": {
+        "snapshotBytes": 23189,
+        "sha256": "283ccf11c01f4892eb6fe5787e7b0d242c9c98de856adccd74a2e66e9c4535c7",
+        "width": 720,
+        "height": 480,
+        "bothGuiFallbackDecoded": true,
+        "restartRegistrations": 0,
+        "restartSessions": 0,
+        "oldSession404": true
+      },
+      "durationMs": 1883
+    }
+  ],
+  "scope": "Actual selected own OS window on isolated Linux X11/Xvfb, opt-in native host, production Rust/CLI, unchanged Electron product main.cjs and second authenticated GUI. Diagnostic300s and smoke60s never prove the full3600s period.",
+  "liveUiObservation": {
+    "mode": "product-live-canvas-v1",
+    "selector": "[data-object-id=\"native-fixture\"] .native-window-stage > canvas",
+    "loads": "Accumulated differences in the product completed decode-and-draw frameSequence, including reset segments after revocation. No img load or copied observation canvas.",
+    "freshness": "Product frameDrawnAt timestamp after actual drawImage.",
+    "pixels": "Direct two 4-byte getImageData reads at clock(100,220) and command(320,220), at 1Hz and during observations/input waits; timer stops on pagehide/unload/reinstrument."
+  },
+  "limits": [
+    "Own test fixture and dedicated X11 display only. XTest is OS-generated input, not physical hardware.",
+    "No Windows/macOS/Wayland/PipeWire or arbitrary external-user window support claim.",
+    "Global X11 input focus can race other local apps; use a dedicated trusted X11 session.",
+    "Earlier A/B/C runs used img-load observation with an extra canvas copy/readback per frame; this D observer also changes that measurement overhead. A memory difference is not attributable to the product UI change alone."
+  ],
+  "freeze": {
+    "web": {
+      "sha256": "d9965fbc97bcb4b67c1975989caa1297d24093a41fa8f71b294379c73e549ef5",
+      "builtAt": "2026-10-21T13:45:02.360Z"
+    },
+    "sources": {
+      "crates/wa-cli/Cargo.toml": "c232cbda9b42bf3ca9adbbd2a7abc3cdd785782b7964026c8efde13c0274ea25",
+      "crates/wa-cli/src/agent.rs": "0e8ee966bd3c2234535d899e6e1332d112e7bb0bf36a78ed65b46253762acb2a",
+      "crates/wa-cli/src/agent_worker.rs": "79eafe46d466d0024d5bf487a096924fb9b1d64c9fc2a54656fdd129aa061c64",
+      "crates/wa-cli/src/api.rs": "252b91411e696ebe80278f8cd8c9b214320842fe28410806bfb504b86fb4fec0",
+      "crates/wa-cli/src/browser.rs": "3a220432891fe042bbea50b1fbf9602f60258ce8b1398ca301cff0743021632a",
+      "crates/wa-cli/src/capabilities.rs": "f79b0f27cdf36abb9b46c4269f608ad7e2e0cf217a30a543a82deb2e1d286f37",
+      "crates/wa-cli/src/config.rs": "6ca2d3511b6b1b464b368701655a722d8598804efdb1a6fcc7ce53c0886014c8",
+      "crates/wa-cli/src/history.rs": "e73e8f45f9f8aa1c1b56518ceec37cbd53f5a78557661a065badb52f1b026e05",
+      "crates/wa-cli/src/identity.rs": "e92dfa4af3f8af67840750008dc15d5cf662776b1450c1ed87903b23a0fb6853",
+      "crates/wa-cli/src/main.rs": "1c05a3f0c2d59f364a5a559469d3a59aaf9cdd04372401805e3621304c00b910",
+      "crates/wa-cli/src/media.rs": "58c709fac3e089287e828b42813163b6af82c1b9d78b09e0a46606620adb59a0",
+      "crates/wa-cli/src/native_window.rs": "831ec160466f8a4ab17a0d78f2fcffb59f2c504dee4c2432097d4ae3850bccac",
+      "crates/wa-cli/src/owner.rs": "030352ad984a76823bf54f0f531dbbf45fe4ac151e6f9a08aa1d6750184590e6",
+      "crates/wa-cli/src/plugins.rs": "ffe628e3febf5b8d202b572061bcbb94fcc3a55e797177be22574cc8df1dc297",
+      "crates/wa-cli/src/runtime.rs": "1f8bcab8e33d3b39514c8de1047a2d8929ba6955ec652d685f66beba83ee9458",
+      "crates/wa-cli/src/runtime_code.rs": "588f17cfd47994dc97ef8434a00e71a376b4e53c601bcbde5466143941f0e2be",
+      "crates/wa-cli/src/snapshots.rs": "b927c0a50a73b28b535c5b7d8ae48d39338543adfec17af0b296c434f1cabe69",
+      "crates/wa-cli/tests/contract.rs": "9dc5961e18571c53b7793c02a7e70a68549852a07447c574e6aeba9e4cdedd9d",
+      "crates/wa-core/Cargo.toml": "ec63ba5a8b3b5b62dc65582747775aa0134492341cbe3e4e9e76ec2e16aeb97a",
+      "crates/wa-core/src/context.rs": "12b33849fccd9ea77606b8831065b471469d130a3b3c75f93a9601f0385057f1",
+      "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+      "crates/wa-core/src/object_views.rs": "6cbbf422fb2e45dafcaf99ccb00c23f630dccf3629e8bb90b8157c306c821ff2",
+      "crates/wa-server/Cargo.toml": "cf5a8992bdd75e345c617d86f7ad6e01a085b8c41a27b744900bb79aad966064",
+      "crates/wa-server/src/agents.rs": "0043fc89168509ba5b361230d78658b5d72310e6820d32c85958ea8cc5369221",
+      "crates/wa-server/src/agents_tests.rs": "4aa084dde6e0f2f7d29dd7c4abe5e6b1a628cf535a15b1df0d746a8da3391322",
+      "crates/wa-server/src/assets.rs": "31c29958f64f1026179bee6288cee506f44908079377a425d3d3b07373cc1d58",
+      "crates/wa-server/src/assets_tests.rs": "d25cc7c7939306d4925f531eae7fc63dd476c52d6b2c2a66558d69af5acb9fb4",
+      "crates/wa-server/src/backup_tests.rs": "7ef534008c9e63a2484edfd3e62602e223a03e0603ad764e0dc9c9a6929edbcb",
+      "crates/wa-server/src/browser.rs": "bf58a45376afebc98a6e108e619e9527ac611bb2a124160012e8be77404dca02",
+      "crates/wa-server/src/code_runner.rs": "9083f40d5fa8baaf7f9807e306517ce9b4b946a0740dc3a213df3cf3893c7e0f",
+      "crates/wa-server/src/dashboard.rs": "8961af7521df54b0fe09e2a9f1505d0ab78e884f230f9d21512200715be66914",
+      "crates/wa-server/src/data_tools.rs": "7e11597f449d1ee8855af35ce00b47b3731df3b2719a4a9acdfcae537ec735cb",
+      "crates/wa-server/src/identity.rs": "d466dc76a23f93f26f72552b4c3478df469c0eb39291b89d6fedd5f69174d00a",
+      "crates/wa-server/src/identity_tests.rs": "40f8040822803de153c3e3c5eb6523751fc573e709fcf2a48d078e3dfdca9660",
+      "crates/wa-server/src/integrity.rs": "582b55710fa178a554c99c976f0f7cdb3ab13591ef1f0811dc898b9e089ad733",
+      "crates/wa-server/src/live_browser.rs": "1de291af939d6469fd541a622957ad29e03098d871de855f1f7a571db65d2b46",
+      "crates/wa-server/src/live_window.rs": "29006c65a8a2be26c0766d53d6fd754c416acf75066c7d7d489cf7857114968d",
+      "crates/wa-server/src/local_owner.rs": "46820276a4e0c06baa1890bca82a7acf6c455ba002fed8de72cfb2aa7814bb4c",
+      "crates/wa-server/src/main.rs": "8d6e1516e2c92c76f7a082807232287e259cf283128f4688f408df6de78bc115",
+      "crates/wa-server/src/media.rs": "58f104e664f439fe175f7783e702d3cb1cf2e04c8bf8a3725748d7999a3738de",
+      "crates/wa-server/src/metrics.rs": "8a17bdd5e4d21cb82cea0217753bdc3e3655191fc6349700928831e189c0d1b3",
+      "crates/wa-server/src/operations.rs": "ce4884f7030445d1c18d1b889f31d765a6c9d9b0f7b83c359a712ce03a64f38f",
+      "crates/wa-server/src/operations_tests.rs": "ead0060e8f6af55f5353ce5c5131e8e8abc8c1288dfdac4ba7447c3f626880d0",
+      "crates/wa-server/src/plugins.rs": "f5ee27d671bcd5e771a0a73c9415bdd98d702305aade8210fe3d428faafd4d81",
+      "crates/wa-server/src/plugins_tests.rs": "ea721bceb2ddefad952bca58b7724cc5ad3b5bbd7a0157104a89e9f9425c95d6",
+      "crates/wa-server/src/review.rs": "547f521d6d4238ea2b6e9c8b3b3ce5b8c8a9d0da6b012cc993ab41fe1d5d075b",
+      "crates/wa-server/src/routes.rs": "3e9c627b2af90f4d04216aace9a8661f588c84addf5b576b289f68f9f6bc53de",
+      "crates/wa-server/src/runtime.rs": "7bc97142cbbe2244c53e0b7840e659c6f173784711b5d94b232e9b669bbf5e09",
+      "crates/wa-server/src/runtime_tests.rs": "a6c5ea079f776c458671c2735d6019bdb0101c372cde5c2e7250bc33b0321dcb",
+      "crates/wa-server/src/snapshots.rs": "5db20393dfe3d2c389140d88de09561434d1393b0aaf89c26842ec58284f3c8b",
+      "crates/wa-server/src/snapshots_tests.rs": "403c97e6863908ed380e0a913b70cbd3e3d3d64a66f867edf2a89b3d2da1a27d",
+      "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+      "crates/wa-server/src/store.rs": "0a1d807ba89af88c2d5b1d01f7bc5c9c9ba63f5e25b89b2cef5343e8f1a184c1",
+      "crates/wa-server/tests/fixtures/counter-v1.json": "cfd84e4ee38f20e972f24a543b7f4527ef75692cbf682948dc11f75b7930946c",
+      "crates/wa-server/tests/fixtures/counter-v2.json": "36c94a44ba5e89ab7c55dff1da91a62df8f2f2d2ae73caa49e05aac3801b1b05",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "deploy/Dockerfile": "4907d0949a4744ce493d89763b5cba4b415174e724f913ad14647db266088d69",
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/capture.js": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/tests/capture-buffer.test.cjs": "a11aae0db70c7da5abec1ddae841cf01146304dae32e96864cd671cc904ab1f5",
+      "apps/native-host/tests/open-lifetime.test.cjs": "6c9077f992bba5459090cb107a90c5cbd34b5175804f1fa412cbb145a46bd48e",
+      "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+      "apps/native-host/tests/register-args.test.cjs": "f6548061b436f9e4963a24d3536f9d0d503f57029fe70ead68e58636a986db6b",
+      "apps/native-host/tests/x11-focus.test.cjs": "582ad95f8ef2df53a060f00adab490ab50b4f6d6481f0986ba874e8395da83f0",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "scripts/native-window/buffer-isolation.mjs": "dfae1d8847d9921d2ff40ba723c157332b4c66edc895c27170e99411ea51b803",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+      "scripts/native-window/focus-fault.mjs": "af8ff93e39dea49335e82f39ebb9c3c4c1e8865ed58da05430011b65809c4e18",
+      "scripts/native-window/host-smoke.mjs": "4aa15ad403205c2544c2038ca83ca68d7fc84c4689d869fd34196539820eed48",
+      "scripts/native-window/product.mjs": "4ff2c3daf1e8299218d6d27abd7ab54b3e198af2098d224c3fa0cb44b12a825b",
+      "scripts/native-window/registration-cycle.mjs": "3b5e99da49c8e0d8e84405012fd2de7a2e2d65f0ae9b2ba28f97126b92a0763c",
+      "scripts/native-window/run.mjs": "6ad627b4ae8fc480b18fda01b45aa113ab6ed12519851a080df33fb9eb8c3b27",
+      "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+      "scripts/native-window/soak-memory.mjs": "d62c3956b1428a71db74f032e674cf97f4d359f542b08b773e8b0fb8752dab83",
+      "scripts/native-window/soak-run.mjs": "0cc7d6deb6c9f6fbeacccd0d6ad70a7be35598e197232eb4a2a2f85789c25b29",
+      "scripts/native-window/soak.mjs": "5346bbd9426a14015312a6c1a8bbdfb451fecf784e5187910b87a33d59ece5f0",
+      "deploy/native-host/verification.Dockerfile": "802810629d40429d097c3baa5adae9f0b1395fe449e6bd72b3f3d841b947d2c3",
+      "apps/web/src/NativeWindowPanel.tsx": "d3a455f0ee1dd9d7d24cf171a046ad6ab03202b54f8e7890a00d61cad3bb49a6",
+      "apps/web/src/liveFrame.ts": "672ef94744ee0b72b71d72b40d9a1f2135152ccf3f54b3e2e181f85dceaed25f",
+      "apps/web/src/native-window.css": "f0e3c75d413118fc84088ce8e5e64e4c62dddc3e720488cbb665023d1de92ca8",
+      "apps/web/src/content.tsx": "8dfbc798277fcb032189d44ba5b4459bd2932566dcd793f3ea313abdd5f17327",
+      "apps/web/src/Inspector.tsx": "c13a4e22b553156c06913d6c7ceccc8ef9aabfaac1097dc92ade034ef3479227",
+      "apps/web/src/importExport.ts": "637c8b8f58394568eeb9f6592c55f59bedd8972b5d70b21afca3824b4961b768",
+      "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+    }
+  },
+  "currentNativeHostOverlay": false,
+  "captureSourceSha256": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+  "initialWindowObservation": [
+    {
+      "phase": "initial-product-window-open",
+      "samples": [
+        {
+          "at": 1792590587490,
+          "drawnAt": 1792590587333,
+          "sequence": 1,
+          "pixel": [
+            246,
+            246,
+            244,
+            255
+          ],
+          "command": [
+            246,
+            246,
+            244,
+            255
+          ]
+        },
+        {
+          "at": 1792590587795,
+          "drawnAt": 1792590587333,
+          "sequence": 1,
+          "pixel": [
+            246,
+            246,
+            244,
+            255
+          ],
+          "command": [
+            246,
+            246,
+            244,
+            255
+          ]
+        },
+        {
+          "at": 1792590588091,
+          "drawnAt": 1792590587859,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590588395,
+          "drawnAt": 1792590587859,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590588658,
+          "drawnAt": 1792590588414,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590588925,
+          "drawnAt": 1792590588414,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-fixture-focus",
+      "samples": [
+        {
+          "at": 1792590589199,
+          "drawnAt": 1792590588937,
+          "sequence": 4,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590589475,
+          "drawnAt": 1792590589464,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590589743,
+          "drawnAt": 1792590589464,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590590011,
+          "drawnAt": 1792590589996,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590590276,
+          "drawnAt": 1792590589996,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590590541,
+          "drawnAt": 1792590590526,
+          "sequence": 7,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-product-focus-again",
+      "samples": [
+        {
+          "at": 1792590590884,
+          "drawnAt": 1792590590526,
+          "sequence": 7,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590591148,
+          "drawnAt": 1792590591050,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590591410,
+          "drawnAt": 1792590591050,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590591673,
+          "drawnAt": 1792590591572,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590591942,
+          "drawnAt": 1792590591572,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590592204,
+          "drawnAt": 1792590592094,
+          "sequence": 10,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "coveredWindowProbe": {
+    "focused": {
+      "source": false,
+      "product": true
+    },
+    "geometry": {
+      "product": {
+        "x": 80,
+        "y": 77,
+        "width": 1440,
+        "height": 973
+      },
+      "source": {
+        "x": 20,
+        "y": 30,
+        "width": 720,
+        "height": 480
+      },
+      "sampledPoint": {
+        "x": 120,
+        "y": 250
+      },
+      "sampledPointCovered": true,
+      "ownProductActiveVerified": true
+    },
+    "samples": [
+      {
+        "at": 1792590592539,
+        "drawnAt": 1792590592094,
+        "sequence": 10,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590594222,
+        "drawnAt": 1792590594116,
+        "sequence": 12,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590594858,
+        "drawnAt": 1792590594748,
+        "sequence": 13,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590595376,
+        "drawnAt": 1792590595268,
+        "sequence": 14,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590595896,
+        "drawnAt": 1792590595789,
+        "sequence": 15,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590596411,
+        "drawnAt": 1792590596327,
+        "sequence": 16,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590596929,
+        "drawnAt": 1792590596851,
+        "sequence": 17,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590597442,
+        "drawnAt": 1792590597383,
+        "sequence": 18,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590597955,
+        "drawnAt": 1792590597909,
+        "sequence": 19,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590598470,
+        "drawnAt": 1792590598428,
+        "sequence": 20,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590598985,
+        "drawnAt": 1792590598951,
+        "sequence": 21,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590599503,
+        "drawnAt": 1792590599483,
+        "sequence": 22,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590600020,
+        "drawnAt": 1792590600007,
+        "sequence": 23,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590600545,
+        "drawnAt": 1792590600535,
+        "sequence": 24,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590601068,
+        "drawnAt": 1792590601062,
+        "sequence": 25,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590601601,
+        "drawnAt": 1792590601584,
+        "sequence": 26,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590602122,
+        "drawnAt": 1792590602107,
+        "sequence": 27,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "at": "2026-10-21T13:50:06.343Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1.0520676679999996,
+      "controller": "operator",
+      "inputToBothGuiMs": 529.8126250000023,
+      "fixture": {
+        "round": 0,
+        "tick": 2,
+        "lastInput": {
+          "value": "round-0",
+          "trusted": true,
+          "at": 1792590606683
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792590606723,
+          "loads": 35,
+          "changes": 0
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792590606726,
+          "loads": 3,
+          "changes": 0
+        }
+      ],
+      "cli": {
+        "bytes": 14007,
+        "sha256": "a0e8c6dbd3ae09f2a735f9b80f4d75ae2088c80a3ee078d5e55bebe73dd84710",
+        "privateMode": "0600"
+      },
+      "revision": 5
+    },
+    {
+      "round": 1,
+      "at": "2026-10-21T13:51:06.583Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 61.897418570000006,
+      "controller": "peer",
+      "inputToBothGuiMs": 1171.4177500000078,
+      "fixture": {
+        "round": 1,
+        "tick": 15,
+        "lastInput": {
+          "value": "round-1",
+          "trusted": true,
+          "at": 1792590666816
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792590667678,
+          "loads": 146,
+          "changes": 13
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792590667665,
+          "loads": 114,
+          "changes": 13
+        }
+      ],
+      "cli": {
+        "bytes": 14779,
+        "sha256": "cc4de509fa88ce23696f90b85102568c8d1211f1cc7557214d86a9d8f9e7cdc7",
+        "privateMode": "0600"
+      },
+      "revision": 9
+    },
+    {
+      "round": 2,
+      "at": "2026-10-21T13:52:06.609Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 121.934413557,
+      "controller": "operator",
+      "inputToBothGuiMs": 1202.4366260000097,
+      "fixture": {
+        "round": 2,
+        "tick": 27,
+        "lastInput": {
+          "value": "round-2",
+          "trusted": true,
+          "at": 1792590726738
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792590727706,
+          "loads": 257,
+          "changes": 26
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792590727708,
+          "loads": 225,
+          "changes": 26
+        }
+      ],
+      "cli": {
+        "bytes": 15264,
+        "sha256": "effc3b5167407e1dc25bee42216984e7c2d2ed38cdf527425d716988ba8112c8",
+        "privateMode": "0600"
+      },
+      "revision": 13
+    },
+    {
+      "round": 3,
+      "at": "2026-10-21T13:53:06.475Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 181.031906709,
+      "controller": "peer",
+      "inputToBothGuiMs": 433.7867499999993,
+      "fixture": {
+        "round": 3,
+        "tick": 38,
+        "lastInput": {
+          "value": "round-3",
+          "trusted": true,
+          "at": 1792590786611
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792590786850,
+          "loads": 367,
+          "changes": 38
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792590786831,
+          "loads": 335,
+          "changes": 38
+        }
+      ],
+      "cli": {
+        "bytes": 15147,
+        "sha256": "f69462974285dc1d488c44e2640e5cccf8752d598c1fd3be818724fd44db8ff5",
+        "privateMode": "0600"
+      },
+      "revision": 17
+    },
+    {
+      "round": 4,
+      "at": "2026-10-21T13:54:06.486Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 241.629040986,
+      "controller": "operator",
+      "inputToBothGuiMs": 1015.8508339999826,
+      "fixture": {
+        "round": 4,
+        "tick": 51,
+        "lastInput": {
+          "value": "round-4",
+          "trusted": true,
+          "at": 1792590846615
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792590847423,
+          "loads": 479,
+          "changes": 51
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792590847416,
+          "loads": 447,
+          "changes": 51
+        }
+      ],
+      "cli": {
+        "bytes": 15072,
+        "sha256": "c58c2348d60aa857492324ece8210ba26b81303d01841af65abc413c4a2001a3",
+        "privateMode": "0600"
+      },
+      "revision": 21
+    }
+  ],
+  "events": [],
+  "soakStartedAt": "2026-10-21T13:50:05.898Z",
+  "trafficAtStart": {
+    "owner": {
+      "responses": 34,
+      "bytes": 439495,
+      "jpegChanges": 14,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 34
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T13:50:05.900Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 2,
+      "bytes": 28002,
+      "jpegChanges": 0,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 2
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T13:50:05.901Z",
+      "fetchErrors": 0
+    }
+  },
+  "streamSessionIdUnchanged": true,
+  "focusMeasurement": "OS active-window verification and geometry; Playwright focus emulation explicitly disabled for both Electron pages",
+  "sampleCount": 20,
+  "lastSample": {
+    "at": "2026-10-21T13:55:06.094Z",
+    "elapsedSeconds": 300.18851680499995,
+    "traffic": {
+      "owner": {
+        "responses": 587,
+        "bytes": 8794110,
+        "jpegChanges": 314,
+        "lastSha": "fc627a0a316f99dd56d6d68d65ebbb7e2787b19945411d228d507253e3cb11ef",
+        "errors": 0,
+        "statuses": {
+          "200": 587
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T13:55:06.061Z",
+        "fetchErrors": 0
+      },
+      "peer": {
+        "responses": 555,
+        "bytes": 8382617,
+        "jpegChanges": 300,
+        "lastSha": "fc627a0a316f99dd56d6d68d65ebbb7e2787b19945411d228d507253e3cb11ef",
+        "errors": 0,
+        "statuses": {
+          "200": 555
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T13:55:06.064Z",
+        "fetchErrors": 0
+      }
+    },
+    "decoded": {
+      "owner": {
+        "loads": 587,
+        "changes": 63,
+        "resets": 0,
+        "last": "[[189,71,145,255],[111,65,187,255]]",
+        "firstAt": 1792590605862,
+        "lastAt": 1792590905832,
+        "currentLive": true,
+        "sequence": 587,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "lastSampledAt": 1792590906065,
+        "lastChangeAt": 1792590903901
+      },
+      "peer": {
+        "loads": 555,
+        "changes": 63,
+        "resets": 0,
+        "last": "[[189,71,145,255],[111,65,187,255]]",
+        "firstAt": 1792590605886,
+        "lastAt": 1792590905824,
+        "currentLive": true,
+        "sequence": 555,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "lastSampledAt": 1792590906067,
+        "lastChangeAt": 1792590903905
+      }
+    },
+    "memory": {
+      "processRssBytes": 3601035264,
+      "processCount": 43,
+      "threadCount": 359,
+      "cgroup": {
+        "memory.current": "1417330688\n",
+        "memory.peak": "1423052800\n",
+        "memory.max": "3221225472\n",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "pids.current": "359\n",
+        "pids.max": "384\n",
+        "pids.peak": "371\n",
+        "pids.events": "max 0\n"
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "sharedMemory": {
+        "/dev/shm": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 124878,
+          "bavail": 124878,
+          "files": 2044506,
+          "ffree": 2044264,
+          "totalBytes": 1073741824,
+          "usedBytes": 562241536,
+          "availableBytes": 511500288,
+          "visibleDirectoryEntries": 0
+        },
+        "/tmp": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 255963,
+          "bavail": 255963,
+          "files": 2044506,
+          "ffree": 2043877,
+          "totalBytes": 1073741824,
+          "usedBytes": 25317376,
+          "availableBytes": 1048424448,
+          "visibleDirectoryEntries": 11
+        }
+      }
+    }
+  },
+  "memoryFirst": {
+    "processRssBytes": 3122388992,
+    "processCount": 43,
+    "threadCount": 355,
+    "cgroup": {
+      "memory.current": "949891072\n",
+      "memory.peak": "978534400\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "355\n",
+      "pids.max": "384\n",
+      "pids.peak": "364\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 233529,
+        "bavail": 233529,
+        "files": 2044506,
+        "ffree": 2044371,
+        "totalBytes": 1073741824,
+        "usedBytes": 117207040,
+        "availableBytes": 956534784,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255996,
+        "bavail": 255996,
+        "files": 2044506,
+        "ffree": 2043881,
+        "totalBytes": 1073741824,
+        "usedBytes": 25182208,
+        "availableBytes": 1048559616,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryMaxRss": 3602440192,
+  "actualContinuousSeconds": 300.151765513,
+  "soakCompletedAt": "2026-10-21T13:55:06.057Z",
+  "traffic": {
+    "owner": {
+      "responses": 587,
+      "bytes": 8794110,
+      "jpegChanges": 314,
+      "lastSha": "fc627a0a316f99dd56d6d68d65ebbb7e2787b19945411d228d507253e3cb11ef",
+      "errors": 0,
+      "statuses": {
+        "200": 587
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T13:55:06.101Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 555,
+      "bytes": 8382617,
+      "jpegChanges": 300,
+      "lastSha": "fc627a0a316f99dd56d6d68d65ebbb7e2787b19945411d228d507253e3cb11ef",
+      "errors": 0,
+      "statuses": {
+        "200": 555
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T13:55:06.103Z",
+      "fetchErrors": 0
+    }
+  },
+  "trafficDuring": {
+    "owner": {
+      "frames": 553,
+      "bytes": 8354615,
+      "jpegChanges": 300
+    },
+    "peer": {
+      "frames": 553,
+      "bytes": 8354615,
+      "jpegChanges": 300
+    }
+  },
+  "decodedSegments": {
+    "owner": [
+      {
+        "loads": 587,
+        "changes": 63,
+        "resets": 0,
+        "last": "[[189,71,145,255],[111,65,187,255]]",
+        "firstAt": 1792590605862,
+        "lastAt": 1792590905832,
+        "currentLive": true,
+        "sequence": 587,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "lastSampledAt": 1792590906105,
+        "lastChangeAt": 1792590903901
+      }
+    ],
+    "peer": [
+      {
+        "loads": 555,
+        "changes": 63,
+        "resets": 0,
+        "last": "[[189,71,145,255],[111,65,187,255]]",
+        "firstAt": 1792590605886,
+        "lastAt": 1792590905824,
+        "currentLive": true,
+        "sequence": 555,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          189,
+          71,
+          145,
+          255
+        ],
+        "command": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "lastSampledAt": 1792590906112,
+        "lastChangeAt": 1792590903905
+      }
+    ]
+  },
+  "decodedTotals": {
+    "owner": 587,
+    "peer": 555
+  },
+  "hostRestartedDuringPeriod": false,
+  "sourceWindowClosedDuringPeriod": false,
+  "memoryLast": {
+    "processRssBytes": 3601072128,
+    "processCount": 43,
+    "threadCount": 359,
+    "cgroup": {
+      "memory.current": "1417367552\n",
+      "memory.peak": "1423052800\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "359\n",
+      "pids.max": "384\n",
+      "pids.peak": "371\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 124878,
+        "bavail": 124878,
+        "files": 2044506,
+        "ffree": 2044264,
+        "totalBytes": 1073741824,
+        "usedBytes": 562241536,
+        "availableBytes": 511500288,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255963,
+        "bavail": 255963,
+        "files": 2044506,
+        "ffree": 2043877,
+        "totalBytes": 1073741824,
+        "usedBytes": 25317376,
+        "availableBytes": 1048424448,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryRssGrowthBytes": 478683136,
+  "oneHourVerified": false,
+  "finishedAt": "2026-10-21T13:55:08.255Z"
+}

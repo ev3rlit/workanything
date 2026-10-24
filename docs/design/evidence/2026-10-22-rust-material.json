@@ -1,0 +1,19 @@
+{
+  "adapter": "Apple M1 Max · Metal",
+  "cases": [
+    "real-native-gpu-glsl-naga-solid-color-uniform-png-readback",
+    "native-top-left-coordinates-time-and-pointer-inputs",
+    "content-texture-four-stage-ordered-effect-chain",
+    "finite-policy-and-actual-glsl-errors-rejected-worker-recovery",
+    "explicit-shutdown-revokes-native-worker",
+    "owned-stalled-worker-hard-deadline-process-group-cleanup"
+  ],
+  "limits": [
+    "Actual native GPU pixels and isolated worker; egui GUI and exported document snapshots are separate",
+    "No historical WebGL proof reused"
+  ],
+  "platform": "macos",
+  "schemaVersion": 1,
+  "status": "passed",
+  "workerSha256": "dae7aa441a3c33b5b782b69510e9fac124aa866f4c5737cc44b1aa4fd7ab795e"
+}

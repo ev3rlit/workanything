@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T08:35:44.349Z",
+  "status": "passed",
+  "sourceHashes": {
+    "deploy/verification-ime/native.Dockerfile": "050595707a81827b7d3488e16af4193658cd2e237ffa53ffdef6cc2858c23534",
+    "deploy/verification-ime/native-package.json": "fc02b5a34f2807111468890c15920a7fdba33ad72e6f0bf54446011db5e98103",
+    "deploy/verification-ime/native-package-lock.json": "c38ddde8c07b6201da304db8d3ea2ba506f55dbf1d007b7bc339006d2c5bf9c8",
+    "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34",
+    "scripts/verification-ime/native.cjs": "5210dbe18f7d4a89f3b58d24757cd4de6628675b00f4728ae34ed3411a321904",
+    "scripts/verification-ime/session.sh": "e34f21b579feded342e2011d1c3d1fc57492b8eb961944c83f5c93e9a1a11fe0",
+    "scripts/verification-ime/run-native.mjs": "6ae92290b13fe0a6899e81e9fa20c94faf11d9aaffa29262e66c04fd3dc60604"
+  },
+  "image": {
+    "id": "sha256:0d0a28835910c80241d2d4176c772b17603339c9bac447d31133ac38a397dcaf",
+    "os": "linux",
+    "architecture": "arm64"
+  },
+  "electronBinarySha256": "857b5f35b17c32bda18ec13c36a3090c457941957530cd54d9acb7fa43d2e580",
+  "isolation": {
+    "nonRoot": true,
+    "readOnlyRoot": true,
+    "noNewPrivileges": true,
+    "capDropAll": true,
+    "network": "none",
+    "memoryBytes": 2147483648,
+    "pidsLimit": 256,
+    "seccompSha256": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+  },
+  "exitCode": 0,
+  "native": {
+    "schemaVersion": 1,
+    "startedAt": "2026-10-21T08:35:48.008Z",
+    "status": "passed",
+    "platform": "linux",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "chromium": "152.0.7977.167",
+    "scope": "Own disposable Electron window in isolated Linux X11/Xvfb. Capability probe, not production WorkAnything integration.",
+    "limits": [
+      "No physical keyboard/human claim; xdotool uses XTest.",
+      "X11 Docker VM only; Wayland/PipeWire, Windows/macOS, other users and arbitrary app control are not tested."
+    ],
+    "phase": "complete",
+    "sandbox": {
+      "enabled": true,
+      "noSandboxSwitch": false
+    },
+    "selection": {
+      "sourceCount": 1,
+      "nativeIdExact": true,
+      "uniqueTitleExact": true,
+      "focused": true,
+      "visible": true
+    },
+    "osInput": {
+      "value": "linux-os-input",
+      "events": [
+        {
+          "value": "l",
+          "trusted": true
+        },
+        {
+          "value": "li",
+          "trusted": true
+        },
+        {
+          "value": "lin",
+          "trusted": true
+        },
+        {
+          "value": "linu",
+          "trusted": true
+        },
+        {
+          "value": "linux",
+          "trusted": true
+        },
+        {
+          "value": "linux-",
+          "trusted": true
+        },
+        {
+          "value": "linux-o",
+          "trusted": true
+        },
+        {
+          "value": "linux-os",
+          "trusted": true
+        },
+        {
+          "value": "linux-os-",
+          "trusted": true
+        },
+        {
+          "value": "linux-os-i",
+          "trusted": true
+        },
+        {
+          "value": "linux-os-in",
+          "trusted": true
+        },
+        {
+          "value": "linux-os-inp",
+          "trusted": true
+        },
+        {
+          "value": "linux-os-inpu",
+          "trusted": true
+        },
+        {
+          "value": "linux-os-input",
+          "trusted": true
+        }
+      ],
+      "domFocus": true
+    },
+    "stream": {
+      "width": 720,
+      "height": 480,
+      "readyState": 4,
+      "pixel": [
+        30,
+        91,
+        211,
+        255
+      ],
+      "firstDecodedFrame": true,
+      "exactOwnSource": true,
+      "rendererReferencePixel": [
+        37,
+        89,
+        214,
+        255
+      ],
+      "maxChannelDifference": 7
+    },
+    "composition": {
+      "overflow": "hidden",
+      "zoom": 1.25,
+      "nodeBridge": "undefined",
+      "focused": true,
+      "outsideTarget": "BODY",
+      "occludingTarget": "occlusion",
+      "zoomFactor": 1.25,
+      "snapshotBytes": 23834
+    },
+    "finishedAt": "2026-10-21T08:35:49.769Z"
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T08:35:50.400Z",
+  "rawEvidence": {
+    "path": ".analysis/product-runs/2026-10-21T08-35-44-347Z-linux-native-f520df04/linux-native.json",
+    "sha256": "7655f88f4909ec287bc3c89de8699850ea6daa5fe60c5af9d1165250fb7f385d"
+  }
+}

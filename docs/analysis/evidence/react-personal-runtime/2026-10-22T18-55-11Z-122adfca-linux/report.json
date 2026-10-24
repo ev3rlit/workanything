@@ -1,0 +1,248 @@
+{
+  "startedAt": "2026-10-22T18:55:18.503Z",
+  "finishedAt": "2026-10-22T18:55:35.515Z",
+  "status": "passed",
+  "platform": "linux",
+  "cases": [
+    {
+      "name": "execution approval boundary, no account and no automatic browser",
+      "status": "passed",
+      "detail": {
+        "nativeApproval": true,
+        "noLogin": true
+      }
+    },
+    {
+      "name": "OBJ13 Git and OBJ14 workspace: exact checkout/worktree binding, branches/status/diff, explicit snapshot and undo",
+      "status": "passed",
+      "detail": {
+        "checkout": true,
+        "worktree": true,
+        "koreanPaths": true,
+        "gitViews": [
+          "log",
+          "branches",
+          "status",
+          "diff"
+        ],
+        "explicitSnapshot": true,
+        "ownUndo": true,
+        "disconnect": true
+      }
+    },
+    {
+      "name": "OBJ15 browser: private live page, actual projected input, source freshness, selected-element capture, viewport/zoom and stop",
+      "status": "passed",
+      "detail": {
+        "livePrivate": true,
+        "mouse": true,
+        "keyboard": true,
+        "freshStaleFresh": true,
+        "elementCapture": true,
+        "phone150Input": true,
+        "scroll": true,
+        "snapshotSha256": "957d044310fb8e92ca4ac1636c91df3f79689401123c4c21b64baced03bb5537",
+        "stopped": true,
+        "targetReceivedAppAuth": false
+      }
+    },
+    {
+      "name": "OBJ16 preview: distinct disposable cookie scope, actual live create/close, saved fallback and no auto restart",
+      "status": "passed",
+      "detail": {
+        "differentPrivateCookies": true,
+        "explicitSnapshot": true,
+        "reopenNoExecution": true
+      }
+    },
+    {
+      "name": "OBJ17 native window platform state or exact-owned X11 live/input/PNG/detach",
+      "status": "passed",
+      "detail": {
+        "registration": true,
+        "exactOwnedWindow": true,
+        "liveFrame": true,
+        "textInput": true,
+        "privatePng": true,
+        "detachPreservesSnapshot": true,
+        "detachKeepsExternalApp": true,
+        "closedWindowFallback": true
+      }
+    },
+    {
+      "name": "actual Electron IBus Hangul reaches current personal editor with trusted native composition and durable reload",
+      "status": "passed",
+      "detail": {
+        "engine": "hangul",
+        "trustedStartPreeditAndInput": true,
+        "commitEventTrusted": false,
+        "events": [
+          {
+            "type": "compositionstart",
+            "data": "",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "ㅎ",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "ㅎ",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "하",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "하",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "한",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "한",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": null,
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionend",
+            "data": "",
+            "trusted": false,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "한",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionstart",
+            "data": "",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "ㄱ",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "ㄱ",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "그",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "그",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "글",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "글",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionupdate",
+            "data": "",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": null,
+            "trusted": true,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "compositionend",
+            "data": "",
+            "trusted": false,
+            "target": "오브젝트 본문"
+          },
+          {
+            "type": "input",
+            "data": "글",
+            "trusted": true,
+            "target": "오브젝트 본문"
+          }
+        ],
+        "durableReload": true
+      }
+    },
+    {
+      "name": "device permission revoke stops private runtimes while saved document/attachments stay readable",
+      "status": "passed",
+      "detail": {
+        "executionRevoked": true,
+        "documentReadable": true
+      }
+    }
+  ],
+  "limits": [
+    "Current source Electron shell and frozen production web, not a packaged installer.",
+    "Owned disposable Git/web/window fixtures only. Provider source marker comparison is not build attestation.",
+    "X11 and IME checks, when present, use an isolated Linux container/Xvfb/IBus and XTest keys; no physical hardware, Wayland or Windows claim."
+  ],
+  "freeze": {
+    "sources": {
+      "apps/desktop/device-relay.cjs": "e2af7d053e4d0588a3b9b2396b9997d6e25877a5f2f5639eb4e0f0a40461c297",
+      "apps/desktop/gateway.cjs": "6b7bb6e987189edd3c3c320a8ddc65a7e293d439295cf91ea4585ef4a6fcd72d",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "cf88f6880b838445c28c5ee8ec1713e9ae0ca1135dc315ebcdc9eb75384fabf6",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/personal-preload.cjs": "dc3f5b13ea0ffbce5a3f77c3d04b3a91f68bc11cc86c802c1e1fb40c43c5c5d1",
+      "apps/desktop/policy.cjs": "3b24984059862ae711f31739f70653f013ea41d6b000ae93b510e900911fc115",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "d7be822892e1ae722265f900dc3082dac8af5839c7b0cd3310497b40ee24187c",
+      "apps/desktop/settings.js": "4fd3e1bff02d465b34ec9d01a5e5751f1e71421368cbaea1649d359140b75d63",
+      "binary:wa": "26e89b575ab5f8a7f9948f579bd0901a96aa66aac9784f51ac44a83575c44b30",
+      "binary:wa-server": "c614b1bf595aca3d35fb2206b911178a195264eaa9c38c26ab0641e685062ec0"
+    },
+    "webBuild": "b4db2a8ba4f8e958777410fb67a71f317efac7abfcdd4a8537e06bd3318e6631"
+  }
+}

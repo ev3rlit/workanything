@@ -1,0 +1,4371 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T13:55:59.830Z",
+  "status": "failed",
+  "mode": "one-hour",
+  "targetSeconds": 3600,
+  "cases": [
+    {
+      "name": "explicit isolated own X11 registration and production server gate",
+      "status": "passed",
+      "details": {
+        "exactOwnWindowOnly": true,
+        "sourceHandleNotExposed": true,
+        "sandbox": true,
+        "platform": "linux-x11"
+      },
+      "durationMs": 2511
+    },
+    {
+      "name": "actual Electron product private frame and denied observer",
+      "status": "passed",
+      "details": {
+        "ownerDecoded": true,
+        "decodedBluePixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "observerDenied": true,
+        "cliFrameBytes": 13971,
+        "cliFrameSha256": "078ceba5b0ca6760c44e11f0a9ab5447b17800d51b0f1b64db27e6cdace8279c",
+        "observedAt": "2026-10-21T13:56:22.113Z",
+        "privateFileMode": "0600",
+        "noDesktopPermissionsExpanded": true
+      },
+      "durationMs": 19722
+    },
+    {
+      "name": "start actual changing stream and two-GUI observation",
+      "status": "passed",
+      "details": {
+        "actualSecondsTarget": 3600,
+        "clockTickIntervalSeconds": 5,
+        "guiSampleIntervalSeconds": 15,
+        "cliInputIntervalSeconds": 60
+      },
+      "durationMs": 1427
+    }
+  ],
+  "scope": "Actual selected own OS window on isolated Linux X11/Xvfb, opt-in native host, production Rust/CLI, unchanged Electron product main.cjs and second authenticated GUI. Diagnostic300s and smoke60s never prove the full3600s period.",
+  "liveUiObservation": {
+    "mode": "product-live-canvas-v1",
+    "selector": "[data-object-id=\"native-fixture\"] .native-window-stage > canvas",
+    "loads": "Accumulated differences in the product completed decode-and-draw frameSequence, including reset segments after revocation. No img load or copied observation canvas.",
+    "freshness": "Product frameDrawnAt timestamp after actual drawImage.",
+    "pixels": "Direct two 4-byte getImageData reads at clock(100,220) and command(320,220), at 1Hz and during observations/input waits; timer stops on pagehide/unload/reinstrument."
+  },
+  "limits": [
+    "Own test fixture and dedicated X11 display only. XTest is OS-generated input, not physical hardware.",
+    "No Windows/macOS/Wayland/PipeWire or arbitrary external-user window support claim.",
+    "Global X11 input focus can race other local apps; use a dedicated trusted X11 session.",
+    "Earlier A/B/C runs used img-load observation with an extra canvas copy/readback per frame; this D observer also changes that measurement overhead. A memory difference is not attributable to the product UI change alone."
+  ],
+  "freeze": {
+    "web": {
+      "sha256": "d9965fbc97bcb4b67c1975989caa1297d24093a41fa8f71b294379c73e549ef5",
+      "builtAt": "2026-10-21T13:45:02.360Z"
+    },
+    "sources": {
+      "crates/wa-cli/Cargo.toml": "c232cbda9b42bf3ca9adbbd2a7abc3cdd785782b7964026c8efde13c0274ea25",
+      "crates/wa-cli/src/agent.rs": "0e8ee966bd3c2234535d899e6e1332d112e7bb0bf36a78ed65b46253762acb2a",
+      "crates/wa-cli/src/agent_worker.rs": "79eafe46d466d0024d5bf487a096924fb9b1d64c9fc2a54656fdd129aa061c64",
+      "crates/wa-cli/src/api.rs": "252b91411e696ebe80278f8cd8c9b214320842fe28410806bfb504b86fb4fec0",
+      "crates/wa-cli/src/browser.rs": "3a220432891fe042bbea50b1fbf9602f60258ce8b1398ca301cff0743021632a",
+      "crates/wa-cli/src/capabilities.rs": "f79b0f27cdf36abb9b46c4269f608ad7e2e0cf217a30a543a82deb2e1d286f37",
+      "crates/wa-cli/src/config.rs": "6ca2d3511b6b1b464b368701655a722d8598804efdb1a6fcc7ce53c0886014c8",
+      "crates/wa-cli/src/history.rs": "e73e8f45f9f8aa1c1b56518ceec37cbd53f5a78557661a065badb52f1b026e05",
+      "crates/wa-cli/src/identity.rs": "e92dfa4af3f8af67840750008dc15d5cf662776b1450c1ed87903b23a0fb6853",
+      "crates/wa-cli/src/main.rs": "1c05a3f0c2d59f364a5a559469d3a59aaf9cdd04372401805e3621304c00b910",
+      "crates/wa-cli/src/media.rs": "58c709fac3e089287e828b42813163b6af82c1b9d78b09e0a46606620adb59a0",
+      "crates/wa-cli/src/native_window.rs": "831ec160466f8a4ab17a0d78f2fcffb59f2c504dee4c2432097d4ae3850bccac",
+      "crates/wa-cli/src/owner.rs": "030352ad984a76823bf54f0f531dbbf45fe4ac151e6f9a08aa1d6750184590e6",
+      "crates/wa-cli/src/plugins.rs": "ffe628e3febf5b8d202b572061bcbb94fcc3a55e797177be22574cc8df1dc297",
+      "crates/wa-cli/src/runtime.rs": "1f8bcab8e33d3b39514c8de1047a2d8929ba6955ec652d685f66beba83ee9458",
+      "crates/wa-cli/src/runtime_code.rs": "588f17cfd47994dc97ef8434a00e71a376b4e53c601bcbde5466143941f0e2be",
+      "crates/wa-cli/src/snapshots.rs": "b927c0a50a73b28b535c5b7d8ae48d39338543adfec17af0b296c434f1cabe69",
+      "crates/wa-cli/tests/contract.rs": "9dc5961e18571c53b7793c02a7e70a68549852a07447c574e6aeba9e4cdedd9d",
+      "crates/wa-core/Cargo.toml": "ec63ba5a8b3b5b62dc65582747775aa0134492341cbe3e4e9e76ec2e16aeb97a",
+      "crates/wa-core/src/context.rs": "12b33849fccd9ea77606b8831065b471469d130a3b3c75f93a9601f0385057f1",
+      "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+      "crates/wa-core/src/object_views.rs": "6cbbf422fb2e45dafcaf99ccb00c23f630dccf3629e8bb90b8157c306c821ff2",
+      "crates/wa-server/Cargo.toml": "cf5a8992bdd75e345c617d86f7ad6e01a085b8c41a27b744900bb79aad966064",
+      "crates/wa-server/src/agents.rs": "0043fc89168509ba5b361230d78658b5d72310e6820d32c85958ea8cc5369221",
+      "crates/wa-server/src/agents_tests.rs": "4aa084dde6e0f2f7d29dd7c4abe5e6b1a628cf535a15b1df0d746a8da3391322",
+      "crates/wa-server/src/assets.rs": "31c29958f64f1026179bee6288cee506f44908079377a425d3d3b07373cc1d58",
+      "crates/wa-server/src/assets_tests.rs": "d25cc7c7939306d4925f531eae7fc63dd476c52d6b2c2a66558d69af5acb9fb4",
+      "crates/wa-server/src/backup_tests.rs": "7ef534008c9e63a2484edfd3e62602e223a03e0603ad764e0dc9c9a6929edbcb",
+      "crates/wa-server/src/browser.rs": "bf58a45376afebc98a6e108e619e9527ac611bb2a124160012e8be77404dca02",
+      "crates/wa-server/src/code_runner.rs": "9083f40d5fa8baaf7f9807e306517ce9b4b946a0740dc3a213df3cf3893c7e0f",
+      "crates/wa-server/src/dashboard.rs": "8961af7521df54b0fe09e2a9f1505d0ab78e884f230f9d21512200715be66914",
+      "crates/wa-server/src/data_tools.rs": "7e11597f449d1ee8855af35ce00b47b3731df3b2719a4a9acdfcae537ec735cb",
+      "crates/wa-server/src/identity.rs": "d466dc76a23f93f26f72552b4c3478df469c0eb39291b89d6fedd5f69174d00a",
+      "crates/wa-server/src/identity_tests.rs": "40f8040822803de153c3e3c5eb6523751fc573e709fcf2a48d078e3dfdca9660",
+      "crates/wa-server/src/integrity.rs": "582b55710fa178a554c99c976f0f7cdb3ab13591ef1f0811dc898b9e089ad733",
+      "crates/wa-server/src/live_browser.rs": "1de291af939d6469fd541a622957ad29e03098d871de855f1f7a571db65d2b46",
+      "crates/wa-server/src/live_window.rs": "29006c65a8a2be26c0766d53d6fd754c416acf75066c7d7d489cf7857114968d",
+      "crates/wa-server/src/local_owner.rs": "46820276a4e0c06baa1890bca82a7acf6c455ba002fed8de72cfb2aa7814bb4c",
+      "crates/wa-server/src/main.rs": "8d6e1516e2c92c76f7a082807232287e259cf283128f4688f408df6de78bc115",
+      "crates/wa-server/src/media.rs": "58f104e664f439fe175f7783e702d3cb1cf2e04c8bf8a3725748d7999a3738de",
+      "crates/wa-server/src/metrics.rs": "8a17bdd5e4d21cb82cea0217753bdc3e3655191fc6349700928831e189c0d1b3",
+      "crates/wa-server/src/operations.rs": "ce4884f7030445d1c18d1b889f31d765a6c9d9b0f7b83c359a712ce03a64f38f",
+      "crates/wa-server/src/operations_tests.rs": "ead0060e8f6af55f5353ce5c5131e8e8abc8c1288dfdac4ba7447c3f626880d0",
+      "crates/wa-server/src/plugins.rs": "f5ee27d671bcd5e771a0a73c9415bdd98d702305aade8210fe3d428faafd4d81",
+      "crates/wa-server/src/plugins_tests.rs": "ea721bceb2ddefad952bca58b7724cc5ad3b5bbd7a0157104a89e9f9425c95d6",
+      "crates/wa-server/src/review.rs": "547f521d6d4238ea2b6e9c8b3b3ce5b8c8a9d0da6b012cc993ab41fe1d5d075b",
+      "crates/wa-server/src/routes.rs": "3e9c627b2af90f4d04216aace9a8661f588c84addf5b576b289f68f9f6bc53de",
+      "crates/wa-server/src/runtime.rs": "7bc97142cbbe2244c53e0b7840e659c6f173784711b5d94b232e9b669bbf5e09",
+      "crates/wa-server/src/runtime_tests.rs": "a6c5ea079f776c458671c2735d6019bdb0101c372cde5c2e7250bc33b0321dcb",
+      "crates/wa-server/src/snapshots.rs": "5db20393dfe3d2c389140d88de09561434d1393b0aaf89c26842ec58284f3c8b",
+      "crates/wa-server/src/snapshots_tests.rs": "403c97e6863908ed380e0a913b70cbd3e3d3d64a66f867edf2a89b3d2da1a27d",
+      "crates/wa-server/src/socket.rs": "4564d7cd5c5bf5de701b9bdbedd1940728056350f885d9f159086c08df78921f",
+      "crates/wa-server/src/store.rs": "0a1d807ba89af88c2d5b1d01f7bc5c9c9ba63f5e25b89b2cef5343e8f1a184c1",
+      "crates/wa-server/tests/fixtures/counter-v1.json": "cfd84e4ee38f20e972f24a543b7f4527ef75692cbf682948dc11f75b7930946c",
+      "crates/wa-server/tests/fixtures/counter-v2.json": "36c94a44ba5e89ab7c55dff1da91a62df8f2f2d2ae73caa49e05aac3801b1b05",
+      "Cargo.toml": "a9dd4d9eea50de3ba9778a749018477a3a113db012c1e6e3e802a4989e4712db",
+      "Cargo.lock": "99fd4c3fedc259b41518bf7e3434c6307092fe6782e90ed5a8947e9d7b18eedf",
+      "deploy/Dockerfile": "4907d0949a4744ce493d89763b5cba4b415174e724f913ad14647db266088d69",
+      "apps/native-host/capture.html": "bf60821ab04196e1ce396668887565631d5d2826fb6e11d177cd6205fb60af13",
+      "apps/native-host/capture.js": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+      "apps/native-host/main.cjs": "f1ad6515bad160987791b68481e1f303c19adfe24a9433f35b918ce7d6ed0968",
+      "apps/native-host/open-lifetime.cjs": "2d2aae81b443192400b8049c89d657c44a435e6ff9dfb53460b3decfe2cf1009",
+      "apps/native-host/package.json": "9e41ffb52390012e6cda91842c1f8649627ae6678eb5d5c11b86aa6a98ad1425",
+      "apps/native-host/policy.cjs": "3bb9c5620826f1f86a354d14604c3c95b6e552dd45da945836e26319071a988e",
+      "apps/native-host/register.mjs": "8300afdccd5f1cb1dced4cad1b8f954c016d8c99d4725eb6f62839c8bb4ce41f",
+      "apps/native-host/tests/capture-buffer.test.cjs": "a11aae0db70c7da5abec1ddae841cf01146304dae32e96864cd671cc904ab1f5",
+      "apps/native-host/tests/open-lifetime.test.cjs": "6c9077f992bba5459090cb107a90c5cbd34b5175804f1fa412cbb145a46bd48e",
+      "apps/native-host/tests/policy.test.cjs": "1a39e9ec83906a16773232a6891e45eee04e5988b298c5ca5c1b5d82a5cadcae",
+      "apps/native-host/tests/register-args.test.cjs": "f6548061b436f9e4963a24d3536f9d0d503f57029fe70ead68e58636a986db6b",
+      "apps/native-host/tests/x11-focus.test.cjs": "582ad95f8ef2df53a060f00adab490ab50b4f6d6481f0986ba874e8395da83f0",
+      "apps/native-host/x11-focus.cjs": "2f7ecc3aae049e46ec15a8c9bfd940e364433e8757833026ddfb0e9029ca8712",
+      "apps/desktop/icon.svg": "29eee4097cd65616895ad0d716e1ef18a47ae3b553d41627fb32d1ea1ddb02d0",
+      "apps/desktop/main.cjs": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+      "apps/desktop/package.json": "ba92f94c708fdc8eb2890e1b5136ddf68bfd11782274b54b2cdbf69dc5e91028",
+      "apps/desktop/policy.cjs": "11a3bad57e245d943cc9a207b2648c751950a6b2cf21296dc8e1fccb8a13bd76",
+      "apps/desktop/settings-preload.cjs": "a22b4fff7141e2f16e6b2d35b2b1017432df892c126bf290c4576aab540eaf3b",
+      "apps/desktop/settings.css": "e15f47e3623613897c84eaa2f9be9ee71fb049aac734faf24fcda729cd4cfb83",
+      "apps/desktop/settings.html": "c62a216a9967f969346837a3fee3091850631fcde680f33d62dec4d8b0040243",
+      "apps/desktop/settings.js": "2cc507edc37041451e5d58aa46d58a1dea1af8f29c6c4f9cbb5a964b765b1a8e",
+      "scripts/native-window/buffer-isolation.mjs": "dfae1d8847d9921d2ff40ba723c157332b4c66edc895c27170e99411ea51b803",
+      "scripts/native-window/fixture.cjs": "8a9b69a6f76c762f738eca1ba293e739dcad4c11666342de72b84afa4d6c7090",
+      "scripts/native-window/focus-fault.mjs": "af8ff93e39dea49335e82f39ebb9c3c4c1e8865ed58da05430011b65809c4e18",
+      "scripts/native-window/host-smoke.mjs": "4aa15ad403205c2544c2038ca83ca68d7fc84c4689d869fd34196539820eed48",
+      "scripts/native-window/product.mjs": "4ff2c3daf1e8299218d6d27abd7ab54b3e198af2098d224c3fa0cb44b12a825b",
+      "scripts/native-window/registration-cycle.mjs": "3b5e99da49c8e0d8e84405012fd2de7a2e2d65f0ae9b2ba28f97126b92a0763c",
+      "scripts/native-window/run.mjs": "6ad627b4ae8fc480b18fda01b45aa113ab6ed12519851a080df33fb9eb8c3b27",
+      "scripts/native-window/soak-fixture.cjs": "d7cb60b8cd3cd9c62b1d5910393a5ba6a251f6b72283cc29ad6d9e53edcf790f",
+      "scripts/native-window/soak-memory.mjs": "d62c3956b1428a71db74f032e674cf97f4d359f542b08b773e8b0fb8752dab83",
+      "scripts/native-window/soak-run.mjs": "0cc7d6deb6c9f6fbeacccd0d6ad70a7be35598e197232eb4a2a2f85789c25b29",
+      "scripts/native-window/soak.mjs": "5346bbd9426a14015312a6c1a8bbdfb451fecf784e5187910b87a33d59ece5f0",
+      "deploy/native-host/verification.Dockerfile": "802810629d40429d097c3baa5adae9f0b1395fe449e6bd72b3f3d841b947d2c3",
+      "apps/web/src/NativeWindowPanel.tsx": "d3a455f0ee1dd9d7d24cf171a046ad6ab03202b54f8e7890a00d61cad3bb49a6",
+      "apps/web/src/liveFrame.ts": "672ef94744ee0b72b71d72b40d9a1f2135152ccf3f54b3e2e181f85dceaed25f",
+      "apps/web/src/native-window.css": "f0e3c75d413118fc84088ce8e5e64e4c62dddc3e720488cbb665023d1de92ca8",
+      "apps/web/src/content.tsx": "8dfbc798277fcb032189d44ba5b4459bd2932566dcd793f3ea313abdd5f17327",
+      "apps/web/src/Inspector.tsx": "c13a4e22b553156c06913d6c7ceccc8ef9aabfaac1097dc92ade034ef3479227",
+      "apps/web/src/importExport.ts": "637c8b8f58394568eeb9f6592c55f59bedd8972b5d70b21afca3824b4961b768",
+      "deploy/browser-host/seccomp.workanything.json": "35291a8dca6898b6c1f2febb631399f9d4488c2003e64d3bbede1b7ac9f18c34"
+    }
+  },
+  "currentNativeHostOverlay": false,
+  "captureSourceSha256": "5cabd3ffd0ecdd2fd84ff9c663ef69e9733f09d899e1a09788784fdd342bc0cb",
+  "initialWindowObservation": [
+    {
+      "phase": "initial-product-window-open",
+      "samples": [
+        {
+          "at": 1792590965138,
+          "drawnAt": 1792590964957,
+          "sequence": 1,
+          "pixel": [
+            246,
+            246,
+            244,
+            255
+          ],
+          "command": [
+            246,
+            246,
+            244,
+            255
+          ]
+        },
+        {
+          "at": 1792590965405,
+          "drawnAt": 1792590964957,
+          "sequence": 1,
+          "pixel": [
+            246,
+            246,
+            244,
+            255
+          ],
+          "command": [
+            246,
+            246,
+            244,
+            255
+          ]
+        },
+        {
+          "at": 1792590965668,
+          "drawnAt": 1792590965481,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590965935,
+          "drawnAt": 1792590965481,
+          "sequence": 2,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590966196,
+          "drawnAt": 1792590966005,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590966458,
+          "drawnAt": 1792590966005,
+          "sequence": 3,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-fixture-focus",
+      "samples": [
+        {
+          "at": 1792590966727,
+          "drawnAt": 1792590966528,
+          "sequence": 4,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590967018,
+          "drawnAt": 1792590966528,
+          "sequence": 4,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590967296,
+          "drawnAt": 1792590967060,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590967560,
+          "drawnAt": 1792590967060,
+          "sequence": 5,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590967823,
+          "drawnAt": 1792590967582,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590968086,
+          "drawnAt": 1792590967582,
+          "sequence": 6,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "own-product-focus-again",
+      "samples": [
+        {
+          "at": 1792590968434,
+          "drawnAt": 1792590968106,
+          "sequence": 7,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590968695,
+          "drawnAt": 1792590968625,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590968960,
+          "drawnAt": 1792590968625,
+          "sequence": 8,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590969225,
+          "drawnAt": 1792590969153,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590969488,
+          "drawnAt": 1792590969153,
+          "sequence": 9,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        },
+        {
+          "at": 1792590969750,
+          "drawnAt": 1792590969672,
+          "sequence": 10,
+          "pixel": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "coveredWindowProbe": {
+    "focused": {
+      "source": false,
+      "product": true
+    },
+    "geometry": {
+      "product": {
+        "x": 80,
+        "y": 77,
+        "width": 1440,
+        "height": 973
+      },
+      "source": {
+        "x": 20,
+        "y": 30,
+        "width": 720,
+        "height": 480
+      },
+      "sampledPoint": {
+        "x": 120,
+        "y": 250
+      },
+      "sampledPointCovered": true,
+      "ownProductActiveVerified": true
+    },
+    "samples": [
+      {
+        "at": 1792590970089,
+        "drawnAt": 1792590969672,
+        "sequence": 10,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590970604,
+        "drawnAt": 1792590970199,
+        "sequence": 11,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590971119,
+        "drawnAt": 1792590970724,
+        "sequence": 12,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590971633,
+        "drawnAt": 1792590971247,
+        "sequence": 13,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590972148,
+        "drawnAt": 1792590971769,
+        "sequence": 14,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590972661,
+        "drawnAt": 1792590972291,
+        "sequence": 15,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590973182,
+        "drawnAt": 1792590972811,
+        "sequence": 16,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590973698,
+        "drawnAt": 1792590973333,
+        "sequence": 17,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590974211,
+        "drawnAt": 1792590973855,
+        "sequence": 18,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590974725,
+        "drawnAt": 1792590974378,
+        "sequence": 19,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 0
+      },
+      {
+        "at": 1792590975269,
+        "drawnAt": 1792590974904,
+        "sequence": 20,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590975783,
+        "drawnAt": 1792590975425,
+        "sequence": 21,
+        "pixel": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590976315,
+        "drawnAt": 1792590975953,
+        "sequence": 22,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590976837,
+        "drawnAt": 1792590976473,
+        "sequence": 23,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590977361,
+        "drawnAt": 1792590976994,
+        "sequence": 24,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590977877,
+        "drawnAt": 1792590977516,
+        "sequence": 25,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590978395,
+        "drawnAt": 1792590978041,
+        "sequence": 26,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590978941,
+        "drawnAt": 1792590978609,
+        "sequence": 27,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590979460,
+        "drawnAt": 1792590979131,
+        "sequence": 28,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      },
+      {
+        "at": 1792590980041,
+        "drawnAt": 1792590979658,
+        "sequence": 29,
+        "pixel": [
+          36,
+          163,
+          118,
+          255
+        ],
+        "command": [
+          37,
+          89,
+          211,
+          255
+        ],
+        "sourceTick": 1
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "at": "2026-10-21T13:56:24.157Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 0.9775915419999983,
+      "controller": "operator",
+      "inputToBothGuiMs": 310.70320899999933,
+      "fixture": {
+        "round": 0,
+        "tick": 2,
+        "lastInput": {
+          "value": "round-0",
+          "trusted": true,
+          "at": 1792590984333
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792590983920,
+          "loads": 36,
+          "changes": 0
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792590983927,
+          "loads": 2,
+          "changes": 0
+        }
+      ],
+      "cli": {
+        "bytes": 15485,
+        "sha256": "1bb1d69d77c000ac261ea352830927530a7fb0a2d0ae73a526516b5742863401",
+        "privateMode": "0600"
+      },
+      "revision": 5
+    },
+    {
+      "round": 1,
+      "at": "2026-10-21T13:57:24.325Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 61.543996527,
+      "controller": "peer",
+      "inputToBothGuiMs": 662.3527499999909,
+      "fixture": {
+        "round": 1,
+        "tick": 14,
+        "lastInput": {
+          "value": "round-1",
+          "trusted": true,
+          "at": 1792591044549
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792591044945,
+          "loads": 148,
+          "changes": 13
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792591044933,
+          "loads": 114,
+          "changes": 13
+        }
+      ],
+      "cli": {
+        "bytes": 14833,
+        "sha256": "efa53bf6e0b6682c1b9ae0fdd0e53c5894e4c1e3d745bdfb821b9bdfb98168b1",
+        "privateMode": "0600"
+      },
+      "revision": 9
+    },
+    {
+      "round": 2,
+      "at": "2026-10-21T13:58:24.076Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 121.191613347,
+      "controller": "operator",
+      "inputToBothGuiMs": 616.2982090000005,
+      "fixture": {
+        "round": 2,
+        "tick": 26,
+        "lastInput": {
+          "value": "round-2",
+          "trusted": true,
+          "at": 1792591104181
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792591104624,
+          "loads": 260,
+          "changes": 26
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792591104618,
+          "loads": 226,
+          "changes": 26
+        }
+      ],
+      "cli": {
+        "bytes": 15129,
+        "sha256": "9467bb63c96316d5c4ba6eaa398091f9aa4c6404f2b8c80cddda69e66fe5e7e6",
+        "privateMode": "0600"
+      },
+      "revision": 13
+    },
+    {
+      "round": 3,
+      "at": "2026-10-21T13:59:24.128Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 181.73173979,
+      "controller": "peer",
+      "inputToBothGuiMs": 1104.9107920000097,
+      "fixture": {
+        "round": 3,
+        "tick": 39,
+        "lastInput": {
+          "value": "round-3",
+          "trusted": true,
+          "at": 1792591164363
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792591165124,
+          "loads": 373,
+          "changes": 39
+        },
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792591165129,
+          "loads": 339,
+          "changes": 39
+        }
+      ],
+      "cli": {
+        "bytes": 15059,
+        "sha256": "646561808f8bbc3a7f1ebbddd59f48b3c2cdd6be24f74754a5c609994a22b844",
+        "privateMode": "0600"
+      },
+      "revision": 17
+    },
+    {
+      "round": 4,
+      "at": "2026-10-21T14:00:24.255Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 241.377475943,
+      "controller": "operator",
+      "inputToBothGuiMs": 578.6687919999822,
+      "fixture": {
+        "round": 4,
+        "tick": 50,
+        "lastInput": {
+          "value": "round-4",
+          "trusted": true,
+          "at": 1792591224400
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792591224809,
+          "loads": 484,
+          "changes": 51
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792591224812,
+          "loads": 450,
+          "changes": 51
+        }
+      ],
+      "cli": {
+        "bytes": 15072,
+        "sha256": "c58c2348d60aa857492324ece8210ba26b81303d01841af65abc413c4a2001a3",
+        "privateMode": "0600"
+      },
+      "revision": 21
+    },
+    {
+      "round": 5,
+      "at": "2026-10-21T14:01:24.090Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 301.08439184499997,
+      "controller": "peer",
+      "inputToBothGuiMs": 478.4985009999946,
+      "fixture": {
+        "round": 5,
+        "tick": 62,
+        "lastInput": {
+          "value": "round-5",
+          "trusted": true,
+          "at": 1792591284220
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792591284492,
+          "loads": 595,
+          "changes": 64
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792591284488,
+          "loads": 561,
+          "changes": 64
+        }
+      ],
+      "cli": {
+        "bytes": 15140,
+        "sha256": "fd03ed2316902b9f12d5fb5df7bebd304f0e7238fd1bd67609b0e3adba7908f2",
+        "privateMode": "0600"
+      },
+      "revision": 25
+    },
+    {
+      "round": 6,
+      "at": "2026-10-21T14:02:24.294Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 361.830002247,
+      "controller": "operator",
+      "inputToBothGuiMs": 1032.6834999999846,
+      "fixture": {
+        "round": 6,
+        "tick": 75,
+        "lastInput": {
+          "value": "round-6",
+          "trusted": true,
+          "at": 1792591344424
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792591345221,
+          "loads": 707,
+          "changes": 77
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792591344980,
+          "loads": 673,
+          "changes": 77
+        }
+      ],
+      "cli": {
+        "bytes": 15091,
+        "sha256": "c622fdb3fc0ae04eea0339882747a435195c5be6f6e4ee214f69dd18c35b01c5",
+        "privateMode": "0600"
+      },
+      "revision": 29
+    },
+    {
+      "round": 7,
+      "at": "2026-10-21T14:03:24.250Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 421.18437206600004,
+      "controller": "peer",
+      "inputToBothGuiMs": 436.94020800001454,
+      "fixture": {
+        "round": 7,
+        "tick": 86,
+        "lastInput": {
+          "value": "round-7",
+          "trusted": true,
+          "at": 1792591404363
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792591404614,
+          "loads": 819,
+          "changes": 90
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792591404608,
+          "loads": 785,
+          "changes": 90
+        }
+      ],
+      "cli": {
+        "bytes": 14926,
+        "sha256": "ec9fbead608e754164a19f5590b7f2cba32a3fb0eaba6f00b77948120bd6116d",
+        "privateMode": "0600"
+      },
+      "revision": 33
+    },
+    {
+      "round": 8,
+      "at": "2026-10-21T14:04:24.076Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 481.22118171899996,
+      "controller": "operator",
+      "inputToBothGuiMs": 591.0872920000111,
+      "fixture": {
+        "round": 8,
+        "tick": 98,
+        "lastInput": {
+          "value": "round-8",
+          "trusted": true,
+          "at": 1792591464236
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792591464641,
+          "loads": 930,
+          "changes": 103
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792591464643,
+          "loads": 896,
+          "changes": 103
+        }
+      ],
+      "cli": {
+        "bytes": 15255,
+        "sha256": "d249c9ca42e72485d0f7141997fed03d7daee35581bb3f68e207d96bd5f25864",
+        "privateMode": "0600"
+      },
+      "revision": 37
+    },
+    {
+      "round": 9,
+      "at": "2026-10-21T14:05:24.123Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 541.2361809129999,
+      "controller": "peer",
+      "inputToBothGuiMs": 615.5575420000823,
+      "fixture": {
+        "round": 9,
+        "tick": 110,
+        "lastInput": {
+          "value": "round-9",
+          "trusted": true,
+          "at": 1792591524223
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792591524657,
+          "loads": 1041,
+          "changes": 116
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792591524536,
+          "loads": 1007,
+          "changes": 116
+        }
+      ],
+      "cli": {
+        "bytes": 15029,
+        "sha256": "eb5859ede9cfdd638bb3c984262ec4783f7df6bdb4b7ee90e4c9f4e47ecfbc14",
+        "privateMode": "0600"
+      },
+      "revision": 41
+    },
+    {
+      "round": 10,
+      "at": "2026-10-21T14:06:25.141Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 602.1009841489999,
+      "controller": "operator",
+      "inputToBothGuiMs": 448.7046660000924,
+      "fixture": {
+        "round": 10,
+        "tick": 123,
+        "lastInput": {
+          "value": "round-10",
+          "trusted": true,
+          "at": 1792591585270
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792591585491,
+          "loads": 1156,
+          "changes": 129
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792591585469,
+          "loads": 1121,
+          "changes": 129
+        }
+      ],
+      "cli": {
+        "bytes": 15627,
+        "sha256": "d66e7b854e96bb3daa065e8025f959a4c79c81dec452ae9608953b93ec2c6054",
+        "privateMode": "0600"
+      },
+      "revision": 48
+    },
+    {
+      "round": 11,
+      "at": "2026-10-21T14:07:24.186Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 661.635032802,
+      "controller": "peer",
+      "inputToBothGuiMs": 951.5707499999553,
+      "fixture": {
+        "round": 11,
+        "tick": 135,
+        "lastInput": {
+          "value": "round-11",
+          "trusted": true,
+          "at": 1792591644322
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792591645044,
+          "loads": 1265,
+          "changes": 141
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792591645050,
+          "loads": 1230,
+          "changes": 141
+        }
+      ],
+      "cli": {
+        "bytes": 15451,
+        "sha256": "3da07e2562a3b0919f3220c45deaea2df5b8f15a4d699622172a4a704e9dea66",
+        "privateMode": "0600"
+      },
+      "revision": 52
+    },
+    {
+      "round": 12,
+      "at": "2026-10-21T14:08:24.146Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 721.3827569550001,
+      "controller": "operator",
+      "inputToBothGuiMs": 740.5932500000345,
+      "fixture": {
+        "round": 12,
+        "tick": 146,
+        "lastInput": {
+          "value": "round-12",
+          "trusted": true,
+          "at": 1792591704238
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792591704791,
+          "loads": 1378,
+          "changes": 154
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792591704786,
+          "loads": 1343,
+          "changes": 154
+        }
+      ],
+      "cli": {
+        "bytes": 15438,
+        "sha256": "1b155c292d4a571ca7e7d3235f34e8760096c2047f39a910e79b9ac74ab17b65",
+        "privateMode": "0600"
+      },
+      "revision": 56
+    },
+    {
+      "round": 13,
+      "at": "2026-10-21T14:09:24.058Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 781.4581883159999,
+      "controller": "peer",
+      "inputToBothGuiMs": 907.9758750000037,
+      "fixture": {
+        "round": 13,
+        "tick": 158,
+        "lastInput": {
+          "value": "round-13",
+          "trusted": true,
+          "at": 1792591764193
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792591764934,
+          "loads": 1490,
+          "changes": 167
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792591764945,
+          "loads": 1455,
+          "changes": 167
+        }
+      ],
+      "cli": {
+        "bytes": 15488,
+        "sha256": "17935304c1dcf1b2b945684788838c55c6531ff8c4ba5d5152f073ce29fb19e6",
+        "privateMode": "0600"
+      },
+      "revision": 60
+    },
+    {
+      "round": 14,
+      "at": "2026-10-21T14:10:24.086Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 841.5557925090001,
+      "controller": "operator",
+      "inputToBothGuiMs": 975.3332090000622,
+      "fixture": {
+        "round": 14,
+        "tick": 171,
+        "lastInput": {
+          "value": "round-14",
+          "trusted": true,
+          "at": 1792591824208
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792591825003,
+          "loads": 1603,
+          "changes": 180
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792591825012,
+          "loads": 1568,
+          "changes": 180
+        }
+      ],
+      "cli": {
+        "bytes": 15438,
+        "sha256": "6ab2b331e132abd23ed376b08192f21e81fa21330894c7e585207dc6447a1964",
+        "privateMode": "0600"
+      },
+      "revision": 64
+    },
+    {
+      "round": 15,
+      "at": "2026-10-21T14:11:24.797Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 902.40015287,
+      "controller": "peer",
+      "inputToBothGuiMs": 1106.8214589999989,
+      "fixture": {
+        "round": 15,
+        "tick": 183,
+        "lastInput": {
+          "value": "round-15",
+          "trusted": true,
+          "at": 1792591884930
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792591885486,
+          "loads": 1717,
+          "changes": 193
+        },
+        {
+          "clock": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792591885849,
+          "loads": 4,
+          "changes": 1
+        }
+      ],
+      "cli": {
+        "bytes": 15217,
+        "sha256": "110ebbf577e63a64821af8b896f968c4fe09297974188a532d0826e9d92a77bd",
+        "privateMode": "0600"
+      },
+      "revision": 68
+    },
+    {
+      "round": 16,
+      "at": "2026-10-21T14:12:24.119Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 961.482208106,
+      "controller": "operator",
+      "inputToBothGuiMs": 872.7073749999981,
+      "fixture": {
+        "round": 16,
+        "tick": 194,
+        "lastInput": {
+          "value": "round-16",
+          "trusted": true,
+          "at": 1792591944257
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792591944978,
+          "loads": 1827,
+          "changes": 205
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792591944952,
+          "loads": 114,
+          "changes": 13
+        }
+      ],
+      "cli": {
+        "bytes": 15580,
+        "sha256": "900832cbb33b8aadb3f0feb9cf2b38f56db1cbd14960dc9f784a570f7de71945",
+        "privateMode": "0600"
+      },
+      "revision": 72
+    },
+    {
+      "round": 17,
+      "at": "2026-10-21T14:13:24.119Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1021.700635091,
+      "controller": "peer",
+      "inputToBothGuiMs": 1091.0991669999203,
+      "fixture": {
+        "round": 17,
+        "tick": 207,
+        "lastInput": {
+          "value": "round-17",
+          "trusted": true,
+          "at": 1792592004288
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792592005199,
+          "loads": 1941,
+          "changes": 218
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792592005195,
+          "loads": 228,
+          "changes": 26
+        }
+      ],
+      "cli": {
+        "bytes": 15494,
+        "sha256": "25832a4157e95374235a72fa31415541480b9b6063e8b68fe3e0f7b713a33240",
+        "privateMode": "0600"
+      },
+      "revision": 76
+    },
+    {
+      "round": 18,
+      "at": "2026-10-21T14:14:24.160Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1081.4710234939998,
+      "controller": "operator",
+      "inputToBothGuiMs": 812.4712920000311,
+      "fixture": {
+        "round": 18,
+        "tick": 218,
+        "lastInput": {
+          "value": "round-18",
+          "trusted": true,
+          "at": 1792592064268
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792592064941,
+          "loads": 2052,
+          "changes": 231
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792592064934,
+          "loads": 339,
+          "changes": 39
+        }
+      ],
+      "cli": {
+        "bytes": 15702,
+        "sha256": "f17b86ecb8c258ef86db8636855ef3efbf7ae8e19e36058498fe6a0967bf9551",
+        "privateMode": "0600"
+      },
+      "revision": 80
+    },
+    {
+      "round": 19,
+      "at": "2026-10-21T14:15:24.173Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1141.283476896,
+      "controller": "peer",
+      "inputToBothGuiMs": 611.3374999999069,
+      "fixture": {
+        "round": 19,
+        "tick": 230,
+        "lastInput": {
+          "value": "round-19",
+          "trusted": true,
+          "at": 1792592124392
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792592124772,
+          "loads": 2165,
+          "changes": 244
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792592124749,
+          "loads": 452,
+          "changes": 52
+        }
+      ],
+      "cli": {
+        "bytes": 15713,
+        "sha256": "bd93f00699b8d803bb55cbb8b4750a19092958056921e94d3bee560de16d65d9",
+        "privateMode": "0600"
+      },
+      "revision": 84
+    },
+    {
+      "round": 20,
+      "at": "2026-10-21T14:16:25.283Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1202.804923298,
+      "controller": "operator",
+      "inputToBothGuiMs": 1014.2374589999672,
+      "fixture": {
+        "round": 20,
+        "tick": 243,
+        "lastInput": {
+          "value": "round-20",
+          "trusted": true,
+          "at": 1792592185388
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792592186217,
+          "loads": 2280,
+          "changes": 258
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792592186212,
+          "loads": 566,
+          "changes": 66
+        }
+      ],
+      "cli": {
+        "bytes": 15795,
+        "sha256": "d1af4d400822d908686a51503ddcb0d81d99288b8e2c9b5ab437fc63bf3657e5",
+        "privateMode": "0600"
+      },
+      "revision": 91
+    },
+    {
+      "round": 21,
+      "at": "2026-10-21T14:17:24.057Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1261.313687826,
+      "controller": "peer",
+      "inputToBothGuiMs": 755.3043329999782,
+      "fixture": {
+        "round": 21,
+        "tick": 254,
+        "lastInput": {
+          "value": "round-21",
+          "trusted": true,
+          "at": 1792592244228
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792592244685,
+          "loads": 2388,
+          "changes": 270
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792592244690,
+          "loads": 674,
+          "changes": 78
+        }
+      ],
+      "cli": {
+        "bytes": 15724,
+        "sha256": "1fbfc44befa904f0cb72f85e10aa7ca9a75df2adb53407ed8dacdd6ee610b916",
+        "privateMode": "0600"
+      },
+      "revision": 95
+    },
+    {
+      "round": 22,
+      "at": "2026-10-21T14:18:24.356Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1321.8394200199998,
+      "controller": "operator",
+      "inputToBothGuiMs": 977.8118330000434,
+      "fixture": {
+        "round": 22,
+        "tick": 267,
+        "lastInput": {
+          "value": "round-22",
+          "trusted": true,
+          "at": 1792592304462
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792592305286,
+          "loads": 2501,
+          "changes": 283
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792592305231,
+          "loads": 787,
+          "changes": 91
+        }
+      ],
+      "cli": {
+        "bytes": 15763,
+        "sha256": "def19b433f0dba05c146fe103861979d7b0d363a65ff032d18465a229a71e50a",
+        "privateMode": "0600"
+      },
+      "revision": 99
+    },
+    {
+      "round": 23,
+      "at": "2026-10-21T14:19:24.173Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1381.810859297,
+      "controller": "peer",
+      "inputToBothGuiMs": 1146.266832999885,
+      "fixture": {
+        "round": 23,
+        "tick": 279,
+        "lastInput": {
+          "value": "round-23",
+          "trusted": true,
+          "at": 1792592364377
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792592365282,
+          "loads": 2612,
+          "changes": 296
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792592365277,
+          "loads": 898,
+          "changes": 104
+        }
+      ],
+      "cli": {
+        "bytes": 15584,
+        "sha256": "2a97cfbd25eaf40781672f4275e8b5d7033b8bb21cf656bba206a532567101a3",
+        "privateMode": "0600"
+      },
+      "revision": 103
+    },
+    {
+      "round": 24,
+      "at": "2026-10-21T14:20:25.635Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1443.697116574,
+      "controller": "operator",
+      "inputToBothGuiMs": 1524.570958999917,
+      "fixture": {
+        "round": 24,
+        "tick": 291,
+        "lastInput": {
+          "value": "round-24",
+          "trusted": true,
+          "at": 1792592425850
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792592427089,
+          "loads": 2724,
+          "changes": 310
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792592427107,
+          "loads": 1010,
+          "changes": 118
+        }
+      ],
+      "cli": {
+        "bytes": 15915,
+        "sha256": "54691c48c65a037d2ad45e715dcb9ed83a3dc03e791faac621af840d3ed964c2",
+        "privateMode": "0600"
+      },
+      "revision": 107
+    },
+    {
+      "round": 25,
+      "at": "2026-10-21T14:21:24.076Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1501.58843881,
+      "controller": "peer",
+      "inputToBothGuiMs": 978.5184589999262,
+      "fixture": {
+        "round": 25,
+        "tick": 303,
+        "lastInput": {
+          "value": "round-25",
+          "trusted": true,
+          "at": 1792592484171
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792592485002,
+          "loads": 2832,
+          "changes": 322
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792592485005,
+          "loads": 1118,
+          "changes": 130
+        }
+      ],
+      "cli": {
+        "bytes": 15638,
+        "sha256": "d4fde138ea9e5de4dc8ed9f81be55abdd437421724eeb0592b1232389f06ff9e",
+        "privateMode": "0600"
+      },
+      "revision": 111
+    },
+    {
+      "round": 26,
+      "at": "2026-10-21T14:22:24.138Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1561.807883379,
+      "controller": "operator",
+      "inputToBothGuiMs": 1135.7978759999387,
+      "fixture": {
+        "round": 26,
+        "tick": 315,
+        "lastInput": {
+          "value": "round-26",
+          "trusted": true,
+          "at": 1792592544304
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792592545244,
+          "loads": 2945,
+          "changes": 335
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792592545066,
+          "loads": 1231,
+          "changes": 143
+        }
+      ],
+      "cli": {
+        "bytes": 15770,
+        "sha256": "ab8d0f477d8db82921dfa5602454421b39a27e70bbeb47dd1a3d73e6c02b07a7",
+        "privateMode": "0600"
+      },
+      "revision": 115
+    },
+    {
+      "round": 27,
+      "at": "2026-10-21T14:23:24.363Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1621.6768147809998,
+      "controller": "peer",
+      "inputToBothGuiMs": 818.7363749998622,
+      "fixture": {
+        "round": 27,
+        "tick": 327,
+        "lastInput": {
+          "value": "round-27",
+          "trusted": true,
+          "at": 1792592604538
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792592605114,
+          "loads": 3056,
+          "changes": 348
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792592605111,
+          "loads": 1342,
+          "changes": 156
+        }
+      ],
+      "cli": {
+        "bytes": 15745,
+        "sha256": "26b35d47f9dd85f070c8b719e0cfb2e9c2fca63dcfceeef6b642bce8f19cdfcb",
+        "privateMode": "0600"
+      },
+      "revision": 119
+    },
+    {
+      "round": 28,
+      "at": "2026-10-21T14:24:24.211Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1681.460883392,
+      "controller": "operator",
+      "inputToBothGuiMs": 757.5027920000721,
+      "fixture": {
+        "round": 28,
+        "tick": 338,
+        "lastInput": {
+          "value": "round-28",
+          "trusted": true,
+          "at": 1792592664327
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792592664873,
+          "loads": 3169,
+          "changes": 361
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792592664876,
+          "loads": 1455,
+          "changes": 169
+        }
+      ],
+      "cli": {
+        "bytes": 15738,
+        "sha256": "ade47a7ab70f1c89b1bf86db10775a12065a1b7d9b91c2940ea9a96b48ed8a14",
+        "privateMode": "0600"
+      },
+      "revision": 123
+    },
+    {
+      "round": 29,
+      "at": "2026-10-21T14:25:24.170Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1741.152368503,
+      "controller": "peer",
+      "inputToBothGuiMs": 462.4737919999752,
+      "fixture": {
+        "round": 29,
+        "tick": 350,
+        "lastInput": {
+          "value": "round-29",
+          "trusted": true,
+          "at": 1792592724311
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792592724582,
+          "loads": 3281,
+          "changes": 374
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792592724586,
+          "loads": 1567,
+          "changes": 182
+        }
+      ],
+      "cli": {
+        "bytes": 15764,
+        "sha256": "c95efc00d0cddc2bd688bae2df5b2990c20d2f476440c66ab032bcad4eb99f10",
+        "privateMode": "0600"
+      },
+      "revision": 127
+    },
+    {
+      "round": 30,
+      "at": "2026-10-21T14:26:26.194Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1803.7698494889999,
+      "controller": "operator",
+      "inputToBothGuiMs": 1081.1344169999938,
+      "fixture": {
+        "round": 30,
+        "tick": 363,
+        "lastInput": {
+          "value": "round-30",
+          "trusted": true,
+          "at": 1792592786343
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792592787083,
+          "loads": 4,
+          "changes": 1
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792592787242,
+          "loads": 1681,
+          "changes": 196
+        }
+      ],
+      "cli": {
+        "bytes": 15759,
+        "sha256": "2d16f13aa5687c0be0b9e6c91989922f2764265470bca0b779f5e7d90110e827",
+        "privateMode": "0600"
+      },
+      "revision": 134
+    },
+    {
+      "round": 31,
+      "at": "2026-10-21T14:27:24.182Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1861.828600891,
+      "controller": "peer",
+      "inputToBothGuiMs": 1151.1496670001652,
+      "fixture": {
+        "round": 31,
+        "tick": 375,
+        "lastInput": {
+          "value": "round-31",
+          "trusted": true,
+          "at": 1792592844435
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792592845293,
+          "loads": 111,
+          "changes": 13
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792592845043,
+          "loads": 1788,
+          "changes": 208
+        }
+      ],
+      "cli": {
+        "bytes": 15499,
+        "sha256": "c9a50864865af4ca7158f84e91c27b675c1bbb088e765e7ee6f900d4b73f1d56",
+        "privateMode": "0600"
+      },
+      "revision": 138
+    },
+    {
+      "round": 32,
+      "at": "2026-10-21T14:28:24.293Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1921.417473502,
+      "controller": "operator",
+      "inputToBothGuiMs": 634.3943340000696,
+      "fixture": {
+        "round": 32,
+        "tick": 386,
+        "lastInput": {
+          "value": "round-32",
+          "trusted": true,
+          "at": 1792592904480
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792592904882,
+          "loads": 223,
+          "changes": 26
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792592904875,
+          "loads": 1900,
+          "changes": 221
+        }
+      ],
+      "cli": {
+        "bytes": 15858,
+        "sha256": "cf458c17f81486cca764511067c16a35d9f710a11e901790966ff63de23fec67",
+        "privateMode": "0600"
+      },
+      "revision": 142
+    },
+    {
+      "round": 33,
+      "at": "2026-10-21T14:29:24.174Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 1981.190383279,
+      "controller": "peer",
+      "inputToBothGuiMs": 438.7336250001099,
+      "fixture": {
+        "round": 33,
+        "tick": 398,
+        "lastInput": {
+          "value": "round-33",
+          "trusted": true,
+          "at": 1792592964329
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792592964535,
+          "loads": 333,
+          "changes": 39
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792592964525,
+          "loads": 2010,
+          "changes": 234
+        }
+      ],
+      "cli": {
+        "bytes": 17044,
+        "sha256": "905ad6c4f9ce8f7e563b2c39ba9207b329e02613c2bda262a7917d35a5e4040d",
+        "privateMode": "0600"
+      },
+      "revision": 146
+    },
+    {
+      "round": 34,
+      "at": "2026-10-21T14:30:24.116Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2041.563910723,
+      "controller": "operator",
+      "inputToBothGuiMs": 958.308999999892,
+      "fixture": {
+        "round": 34,
+        "tick": 411,
+        "lastInput": {
+          "value": "round-34",
+          "trusted": true,
+          "at": 1792593024246
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792593025005,
+          "loads": 446,
+          "changes": 52
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792593025003,
+          "loads": 2123,
+          "changes": 247
+        }
+      ],
+      "cli": {
+        "bytes": 15756,
+        "sha256": "57935e2491ee663773508e483162aa0ce27715d4a8f1f34048dd140d697866d8",
+        "privateMode": "0600"
+      },
+      "revision": 150
+    },
+    {
+      "round": 35,
+      "at": "2026-10-21T14:31:24.151Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2101.8995546670003,
+      "controller": "peer",
+      "inputToBothGuiMs": 1241.975416999776,
+      "fixture": {
+        "round": 35,
+        "tick": 423,
+        "lastInput": {
+          "value": "round-35",
+          "trusted": true,
+          "at": 1792593084403
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792593085352,
+          "loads": 558,
+          "changes": 65
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792593085343,
+          "loads": 2235,
+          "changes": 260
+        }
+      ],
+      "cli": {
+        "bytes": 15769,
+        "sha256": "b2075a7e9a6f97d23d28c367134d967f8320e228a940a144c012316115a0badc",
+        "privateMode": "0600"
+      },
+      "revision": 154
+    },
+    {
+      "round": 36,
+      "at": "2026-10-21T14:32:24.342Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2161.3336299860002,
+      "controller": "operator",
+      "inputToBothGuiMs": 461.7563749998808,
+      "fixture": {
+        "round": 36,
+        "tick": 434,
+        "lastInput": {
+          "value": "round-36",
+          "trusted": true,
+          "at": 1792593144474
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792593144689,
+          "loads": 665,
+          "changes": 78
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792593144694,
+          "loads": 2342,
+          "changes": 273
+        }
+      ],
+      "cli": {
+        "bytes": 15763,
+        "sha256": "55e368e25deb3f6251f02cb8cf4206d762809c15cb4e65c71a7fe510791c71dc",
+        "privateMode": "0600"
+      },
+      "revision": 158
+    },
+    {
+      "round": 37,
+      "at": "2026-10-21T14:33:24.444Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2221.8401069720003,
+      "controller": "peer",
+      "inputToBothGuiMs": 910.3438760000281,
+      "fixture": {
+        "round": 37,
+        "tick": 447,
+        "lastInput": {
+          "value": "round-37",
+          "trusted": true,
+          "at": 1792593204597
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792593205296,
+          "loads": 778,
+          "changes": 91
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            20,
+            142,
+            166,
+            255
+          ],
+          "observedAt": 1792593205316,
+          "loads": 2455,
+          "changes": 286
+        }
+      ],
+      "cli": {
+        "bytes": 15725,
+        "sha256": "c201c8010367806c965cdd9f427974f5a00c11772bcd0ffee903435463699602",
+        "privateMode": "0600"
+      },
+      "revision": 162
+    },
+    {
+      "round": 38,
+      "at": "2026-10-21T14:34:23.977Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2281.10358325,
+      "controller": "operator",
+      "inputToBothGuiMs": 638.980874999892,
+      "fixture": {
+        "round": 38,
+        "tick": 458,
+        "lastInput": {
+          "value": "round-38",
+          "trusted": true,
+          "at": 1792593264158
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792593264536,
+          "loads": 890,
+          "changes": 104
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "observedAt": 1792593264538,
+          "loads": 2567,
+          "changes": 299
+        }
+      ],
+      "cli": {
+        "bytes": 15756,
+        "sha256": "64167ada30df96c654b5dd3f8565e731a220d52e9c0b0fa0208088a7472c73b4",
+        "privateMode": "0600"
+      },
+      "revision": 166
+    },
+    {
+      "round": 39,
+      "at": "2026-10-21T14:35:24.188Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2341.664425902,
+      "controller": "peer",
+      "inputToBothGuiMs": 986.1592509998009,
+      "fixture": {
+        "round": 39,
+        "tick": 471,
+        "lastInput": {
+          "value": "round-39",
+          "trusted": true,
+          "at": 1792593324335
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792593325108,
+          "loads": 1004,
+          "changes": 117
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            109,
+            134,
+            33,
+            255
+          ],
+          "observedAt": 1792593325102,
+          "loads": 2681,
+          "changes": 312
+        }
+      ],
+      "cli": {
+        "bytes": 15566,
+        "sha256": "ec471253bbccea947a4e72a2fe0b642bc1d1ed5ef8e1711a6d6440dbf5d969b2",
+        "privateMode": "0600"
+      },
+      "revision": 170
+    },
+    {
+      "round": 40,
+      "at": "2026-10-21T14:36:25.324Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2402.2976505130005,
+      "controller": "operator",
+      "inputToBothGuiMs": 485.30287500005215,
+      "fixture": {
+        "round": 40,
+        "tick": 483,
+        "lastInput": {
+          "value": "round-40",
+          "trusted": true,
+          "at": 1792593385412
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792593385744,
+          "loads": 1118,
+          "changes": 131
+        },
+        {
+          "clock": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "command": [
+            37,
+            89,
+            211,
+            255
+          ],
+          "observedAt": 1792593385740,
+          "loads": 2794,
+          "changes": 326
+        }
+      ],
+      "cli": {
+        "bytes": 15868,
+        "sha256": "b743d08ab5030f2236dca44c4c2ddd54de3d89d2c3ab15c303696c920ea7894d",
+        "privateMode": "0600"
+      },
+      "revision": 177
+    },
+    {
+      "round": 41,
+      "at": "2026-10-21T14:37:23.993Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2461.653552874,
+      "controller": "peer",
+      "inputToBothGuiMs": 1176.041501000058,
+      "fixture": {
+        "round": 41,
+        "tick": 495,
+        "lastInput": {
+          "value": "round-41",
+          "trusted": true,
+          "at": 1792593444148
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792593445065,
+          "loads": 1230,
+          "changes": 143
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            36,
+            163,
+            118,
+            255
+          ],
+          "observedAt": 1792593444690,
+          "loads": 2905,
+          "changes": 338
+        }
+      ],
+      "cli": {
+        "bytes": 15521,
+        "sha256": "1df69023c0d7d89965154db4f7b8bb201a55f6376e681ae21f828806ae9380dd",
+        "privateMode": "0600"
+      },
+      "revision": 181
+    },
+    {
+      "round": 42,
+      "at": "2026-10-21T14:38:24.088Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2521.069110985,
+      "controller": "operator",
+      "inputToBothGuiMs": 495.9298340003006,
+      "fixture": {
+        "round": 42,
+        "tick": 506,
+        "lastInput": {
+          "value": "round-42",
+          "trusted": true,
+          "at": 1792593504186
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792593504489,
+          "loads": 1343,
+          "changes": 156
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "observedAt": 1792593504492,
+          "loads": 3018,
+          "changes": 351
+        }
+      ],
+      "cli": {
+        "bytes": 15728,
+        "sha256": "f1b80f5ac8bf1c0cedbcc00f9a2c045eedf4e075bce203ea15b2ee34c0ebffb7",
+        "privateMode": "0600"
+      },
+      "revision": 185
+    },
+    {
+      "round": 43,
+      "at": "2026-10-21T14:39:24.093Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2581.183440678,
+      "controller": "peer",
+      "inputToBothGuiMs": 608.8789579998702,
+      "fixture": {
+        "round": 43,
+        "tick": 518,
+        "lastInput": {
+          "value": "round-43",
+          "trusted": true,
+          "at": 1792593564303
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792593564657,
+          "loads": 1456,
+          "changes": 169
+        },
+        {
+          "clock": [
+            189,
+            71,
+            145,
+            255
+          ],
+          "command": [
+            166,
+            102,
+            28,
+            255
+          ],
+          "observedAt": 1792593564649,
+          "loads": 3131,
+          "changes": 364
+        }
+      ],
+      "cli": {
+        "bytes": 15772,
+        "sha256": "2a2c5ac984190b330a00eacc19d5572804e4b8d551f97f6898c1dc6963f1d988",
+        "privateMode": "0600"
+      },
+      "revision": 189
+    },
+    {
+      "round": 44,
+      "at": "2026-10-21T14:40:24.375Z",
+      "sourceFocusAfterInput": false,
+      "productFocusAfterInput": true,
+      "elapsedSeconds": 2642.000788914,
+      "controller": "operator",
+      "inputToBothGuiMs": 1140.649833000265,
+      "fixture": {
+        "round": 44,
+        "tick": 531,
+        "lastInput": {
+          "value": "round-44",
+          "trusted": true,
+          "at": 1792593624627
+        },
+        "trusted": true
+      },
+      "gui": [
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792593625207,
+          "loads": 1569,
+          "changes": 182
+        },
+        {
+          "clock": [
+            199,
+            60,
+            83,
+            255
+          ],
+          "command": [
+            111,
+            65,
+            187,
+            255
+          ],
+          "observedAt": 1792593625445,
+          "loads": 3245,
+          "changes": 377
+        }
+      ],
+      "cli": {
+        "bytes": 15716,
+        "sha256": "bacbd15fc3b675f77203fb968b0abea2ed4cccbecc1521fa59d0792c94c75b52",
+        "privateMode": "0600"
+      },
+      "revision": 193
+    }
+  ],
+  "events": [
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T14:06:23.595Z",
+      "elapsedSeconds": 600.0624103570001,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 946.2958339999896
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T14:11:23.655Z",
+      "elapsedSeconds": 900.120428786,
+      "result": {
+        "client": "peer",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 670.83808399993
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T14:16:23.642Z",
+      "elapsedSeconds": 1200.106272089,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1217.548209000146
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T14:26:23.788Z",
+      "elapsedSeconds": 1800.2485894879999,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1043.235375000164
+    },
+    {
+      "type": "client-reload-reconnect",
+      "at": "2026-10-21T14:26:24.833Z",
+      "elapsedSeconds": 1801.293447697,
+      "result": {
+        "client": "owner",
+        "hostRestarted": false,
+        "sessionUnchanged": true
+      },
+      "durationMs": 883.0204159999266
+    },
+    {
+      "type": "share-and-role-revocation",
+      "at": "2026-10-21T14:36:23.620Z",
+      "elapsedSeconds": 2400.0759317200004,
+      "result": {
+        "viewerInput403": true,
+        "privateReadAndInput403": true,
+        "reshared": true
+      },
+      "durationMs": 1333.7768340003677
+    },
+    {
+      "type": "peer-network-offline-reconnect",
+      "at": "2026-10-21T14:41:23.714Z",
+      "elapsedSeconds": 2700.1696893570006,
+      "result": {
+        "actualOfflineMs": 9856.982503999956,
+        "hostRestarted": false
+      },
+      "durationMs": 9887.112588000018
+    }
+  ],
+  "soakStartedAt": "2026-10-21T13:56:23.528Z",
+  "trafficAtStart": {
+    "owner": {
+      "responses": 35,
+      "bytes": 453324,
+      "jpegChanges": 14,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 35
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T13:56:23.531Z",
+      "fetchErrors": 0
+    },
+    "peer": {
+      "responses": 1,
+      "bytes": 14001,
+      "jpegChanges": 0,
+      "lastSha": "5816b2b91b1dc9d26d9c78f683295939de28cedb582911ae54820f3059775350",
+      "errors": 0,
+      "statuses": {
+        "200": 1
+      },
+      "observationUnavailable": false,
+      "lastConfirmedAt": "2026-10-21T13:56:23.534Z",
+      "fetchErrors": 0
+    }
+  },
+  "streamSessionIdUnchanged": true,
+  "focusMeasurement": "OS active-window verification and geometry; Playwright focus emulation explicitly disabled for both Electron pages",
+  "sampleCount": 179,
+  "lastSample": {
+    "at": "2026-10-21T14:41:08.619Z",
+    "elapsedSeconds": 2685.0750560580004,
+    "traffic": {
+      "owner": {
+        "responses": 5042,
+        "bytes": 78341137,
+        "jpegChanges": 2733,
+        "lastSha": "8982c735cf6b0fefa63be5cbba874e4b0d797ee30bc0d96747e8aee121b84d9b",
+        "errors": 0,
+        "statuses": {
+          "200": 5042
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T14:41:08.602Z",
+        "fetchErrors": 0
+      },
+      "peer": {
+        "responses": 5005,
+        "bytes": 77852570,
+        "jpegChanges": 2719,
+        "lastSha": "8982c735cf6b0fefa63be5cbba874e4b0d797ee30bc0d96747e8aee121b84d9b",
+        "errors": 0,
+        "statuses": {
+          "200": 5005,
+          "403": 4
+        },
+        "observationUnavailable": false,
+        "lastConfirmedAt": "2026-10-21T14:41:08.604Z",
+        "fetchErrors": 0
+      }
+    },
+    "decoded": {
+      "owner": {
+        "loads": 1651,
+        "changes": 191,
+        "resets": 0,
+        "last": "[[166,102,28,255],[111,65,187,255]]",
+        "firstAt": 1792592785409,
+        "lastAt": 1792593668292,
+        "currentLive": true,
+        "sequence": 1651,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          166,
+          102,
+          28,
+          255
+        ],
+        "command": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "lastSampledAt": 1792593668605,
+        "lastChangeAt": 1792593665699
+      },
+      "peer": {
+        "loads": 3327,
+        "changes": 386,
+        "resets": 3,
+        "last": "[[166,102,28,255],[111,65,187,255]]",
+        "firstAt": 1792591884223,
+        "lastAt": 1792593668289,
+        "currentLive": true,
+        "sequence": 536,
+        "width": 720,
+        "height": 480,
+        "clock": [
+          166,
+          102,
+          28,
+          255
+        ],
+        "command": [
+          111,
+          65,
+          187,
+          255
+        ],
+        "lastSampledAt": 1792593668607,
+        "lastChangeAt": 1792593666320
+      }
+    },
+    "memory": {
+      "processRssBytes": 3929653248,
+      "processCount": 43,
+      "threadCount": 359,
+      "cgroup": {
+        "memory.current": "1790226432\n",
+        "memory.peak": "1800253440\n",
+        "memory.max": "3221225472\n",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "pids.current": "359\n",
+        "pids.max": "384\n",
+        "pids.peak": "367\n",
+        "pids.events": "max 0\n"
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "sharedMemory": {
+        "/dev/shm": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 124523,
+          "bavail": 124523,
+          "files": 2044506,
+          "ffree": 2044261,
+          "totalBytes": 1073741824,
+          "usedBytes": 563695616,
+          "availableBytes": 510046208,
+          "visibleDirectoryEntries": 0
+        },
+        "/tmp": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 255722,
+          "bavail": 255722,
+          "files": 2044506,
+          "ffree": 2043840,
+          "totalBytes": 1073741824,
+          "usedBytes": 26304512,
+          "availableBytes": 1047437312,
+          "visibleDirectoryEntries": 11
+        }
+      }
+    }
+  },
+  "memoryFirst": {
+    "processRssBytes": 3103608832,
+    "processCount": 43,
+    "threadCount": 358,
+    "cgroup": {
+      "memory.current": "923201536\n",
+      "memory.peak": "946692096\n",
+      "memory.max": "3221225472\n",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+      "pids.current": "358\n",
+      "pids.max": "384\n",
+      "pids.peak": "367\n",
+      "pids.events": "max 0\n"
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "sharedMemory": {
+      "/dev/shm": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 233512,
+        "bavail": 233512,
+        "files": 2044506,
+        "ffree": 2044369,
+        "totalBytes": 1073741824,
+        "usedBytes": 117276672,
+        "availableBytes": 956465152,
+        "visibleDirectoryEntries": 0
+      },
+      "/tmp": {
+        "type": 16914836,
+        "bsize": 4096,
+        "blocks": 262144,
+        "bfree": 255993,
+        "bavail": 255993,
+        "files": 2044506,
+        "ffree": 2043881,
+        "totalBytes": 1073741824,
+        "usedBytes": 25194496,
+        "availableBytes": 1048547328,
+        "visibleDirectoryEntries": 11
+      }
+    }
+  },
+  "memoryMaxRss": 3940368384,
+  "error": "Error: Deadline actual native value\n    at eventually (file:///app/soak/soak.mjs:19:191)\n    at async file:///app/soak/soak.mjs:200:153",
+  "failureObservation": {
+    "at": "2026-10-21T14:41:49.275Z",
+    "memory": {
+      "processRssBytes": 3949121536,
+      "processCount": 43,
+      "threadCount": 359,
+      "cgroup": {
+        "memory.current": "1813630976\n",
+        "memory.peak": "1815322624\n",
+        "memory.max": "3221225472\n",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "pids.current": "360\n",
+        "pids.max": "384\n",
+        "pids.peak": "367\n",
+        "pids.events": "max 0\n"
+      },
+      "events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "sharedMemory": {
+        "/dev/shm": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 124011,
+          "bavail": 124011,
+          "files": 2044506,
+          "ffree": 2044260,
+          "totalBytes": 1073741824,
+          "usedBytes": 565792768,
+          "availableBytes": 507949056,
+          "visibleDirectoryEntries": 0
+        },
+        "/tmp": {
+          "type": 16914836,
+          "bsize": 4096,
+          "blocks": 262144,
+          "bfree": 255720,
+          "bavail": 255720,
+          "files": 2044506,
+          "ffree": 2043840,
+          "totalBytes": 1073741824,
+          "usedBytes": 26312704,
+          "availableBytes": 1047429120,
+          "visibleDirectoryEntries": 11
+        }
+      }
+    },
+    "wmProcesses": [
+      {
+        "pid": 13,
+        "command": [
+          "Xvfb",
+          ":97",
+          "-screen",
+          "0",
+          "1600x1100x24",
+          "-nolisten",
+          "tcp"
+        ],
+        "state": "Name:\tXvfb\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t13\nNgid:\t0\nPid:\t13\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t13\nNSpid:\t13\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  252792 kB\nVmSize:\t  252792 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   91088 kB\nVmRSS:\t   91088 kB\nRssAnon:\t   27108 kB\nRssFile:\t   48668 kB\nRssShmem:\t   15312 kB\nVmData:\t   19688 kB\nVmStk:\t     132 kB\nVmExe:\t    1980 kB\nVmLib:\t  193532 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000000418064ef\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1506383\nnonvoluntary_ctxt_switches:\t97555\n"
+      },
+      {
+        "pid": 23,
+        "command": [
+          "openbox"
+        ],
+        "state": "Name:\topenbox\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t23\nNgid:\t0\nPid:\t23\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t23\nNSpid:\t23\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  285644 kB\nVmSize:\t  252912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23052 kB\nVmRSS:\t   23052 kB\nRssAnon:\t    7304 kB\nRssFile:\t   15740 kB\nRssShmem:\t       8 kB\nVmData:\t   22684 kB\nVmStk:\t     132 kB\nVmExe:\t     372 kB\nVmLib:\t   61032 kB\nVmPTE:\t     172 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000141b15edf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4790\nnonvoluntary_ctxt_switches:\t951\n"
+      }
+    ],
+    "processes": [
+      {
+        "pid": 1,
+        "command": [
+          "/sbin/docker-init",
+          "--",
+          "sh",
+          "/app/scripts/verification-ime/session.sh",
+          "node",
+          "/app/soak/soak.mjs"
+        ],
+        "state": "Name:\tdocker-init\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t1\nNgid:\t0\nPid:\t1\nPPid:\t0\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t1\nNSpid:\t1\nNSpgid:\t1\nNSsid:\t1\nKthread:\t0\nVmPeak:\t     864 kB\nVmSize:\t     864 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t     464 kB\nVmRSS:\t     464 kB\nRssAnon:\t      44 kB\nRssFile:\t     420 kB\nRssShmem:\t       0 kB\nVmData:\t     172 kB\nVmStk:\t     132 kB\nVmExe:\t     528 kB\nVmLib:\t       8 kB\nVmPTE:\t      36 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000300000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2767\nnonvoluntary_ctxt_switches:\t27\n"
+      },
+      {
+        "pid": 10,
+        "command": [
+          "sh",
+          "/app/scripts/verification-ime/session.sh",
+          "node",
+          "/app/soak/soak.mjs"
+        ],
+        "state": "Name:\tsh\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t10\nNgid:\t0\nPid:\t10\nPPid:\t6\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t10\nNSpid:\t10\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t    2324 kB\nVmSize:\t    2324 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    1452 kB\nVmRSS:\t    1452 kB\nRssAnon:\t     104 kB\nRssFile:\t    1348 kB\nRssShmem:\t       0 kB\nVmData:\t     220 kB\nVmStk:\t     132 kB\nVmExe:\t     120 kB\nVmLib:\t    1728 kB\nVmPTE:\t      40 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000014002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t30\nnonvoluntary_ctxt_switches:\t3\n"
+      },
+      {
+        "pid": 104,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/soak/soak-fixture.cjs"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t104\nNgid:\t0\nPid:\t104\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t104\nNSpid:\t104\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t1532485300 kB\nVmSize:\t1518112184 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  155316 kB\nVmRSS:\t  152124 kB\nRssAnon:\t   30780 kB\nRssFile:\t  119780 kB\nRssShmem:\t    1564 kB\nVmData:\t  557100 kB\nVmStk:\t     136 kB\nVmExe:\t  155920 kB\nVmLib:\t   45972 kB\nVmPTE:\t     916 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t32\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100014203\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5710\nnonvoluntary_ctxt_switches:\t2263\n"
+      },
+      {
+        "pid": 107,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t107\nNgid:\t0\nPid:\t107\nPPid:\t104\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t107\nNSpid:\t107\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t54825912 kB\nVmSize:\t54825912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54152 kB\nVmRSS:\t   54152 kB\nRssAnon:\t   10016 kB\nRssFile:\t   44136 kB\nRssShmem:\t       0 kB\nVmData:\t    6028 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     412 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t7\nnonvoluntary_ctxt_switches:\t21\n"
+      },
+      {
+        "pid": 108,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t108\nNgid:\t0\nPid:\t108\nPPid:\t104\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t108\t1\nNSpid:\t108\t1\nNSpgid:\t104\t0\nNSsid:\t104\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54656 kB\nVmRSS:\t   54656 kB\nRssAnon:\t   10152 kB\nRssFile:\t   44504 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     416 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t55\n"
+      },
+      {
+        "pid": 110,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t110\nNgid:\t0\nPid:\t110\nPPid:\t108\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t110\t3\nNSpid:\t110\t3\nNSpgid:\t104\t0\nNSsid:\t104\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   14336 kB\nVmRSS:\t   14336 kB\nRssAnon:\t   10152 kB\nRssFile:\t    4184 kB\nRssShmem:\t       0 kB\nVmData:\t    6172 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     300 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t2\n"
+      },
+      {
+        "pid": 13,
+        "command": [
+          "Xvfb",
+          ":97",
+          "-screen",
+          "0",
+          "1600x1100x24",
+          "-nolisten",
+          "tcp"
+        ],
+        "state": "Name:\tXvfb\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t13\nNgid:\t0\nPid:\t13\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t13\nNSpid:\t13\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  252792 kB\nVmSize:\t  252792 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   91088 kB\nVmRSS:\t   91088 kB\nRssAnon:\t   27108 kB\nRssFile:\t   48668 kB\nRssShmem:\t   15312 kB\nVmData:\t   19688 kB\nVmStk:\t     132 kB\nVmExe:\t    1980 kB\nVmLib:\t  193532 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000000418064ef\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1506383\nnonvoluntary_ctxt_switches:\t97555\n"
+      },
+      {
+        "pid": 137,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=b140f56d-1eb5-41a8-8262-6ec57661bb3c,no_channel --user-data-dir=/tmp/native-window-soak-fixture --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,15092346094568807283,397657914393511044,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRe"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t137\nNgid:\t0\nPid:\t137\nPPid:\t107\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t137\nNSpid:\t137\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t55200276 kB\nVmSize:\t55198548 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  125788 kB\nVmRSS:\t  124792 kB\nRssAnon:\t   26292 kB\nRssFile:\t   93520 kB\nRssShmem:\t    4980 kB\nVmData:\t  180912 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t  227608 kB\nVmPTE:\t     852 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t21\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1746\nnonvoluntary_ctxt_switches:\t216\n"
+      },
+      {
+        "pid": 138,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=b140f56d-1eb5-41a8-8262-6ec57661bb3c,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,15092346094568807283,397657914393511044,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11786153477084928054,2258980490166260751,4 --trace-process-track-uuid=3190708989122997041"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t138\nNgid:\t0\nPid:\t138\nPPid:\t104\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t138\nNSpid:\t138\nNSpgid:\t104\nNSsid:\t104\nKthread:\t0\nVmPeak:\t54900672 kB\nVmSize:\t54900672 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   75096 kB\nVmRSS:\t   75096 kB\nRssAnon:\t   11260 kB\nRssFile:\t   63624 kB\nRssShmem:\t     212 kB\nVmData:\t   81704 kB\nVmStk:\t     132 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     512 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t10\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001002\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t740\nnonvoluntary_ctxt_switches:\t90\n"
+      },
+      {
+        "pid": 148,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=b140f56d-1eb5-41a8-8262-6ec57661bb3c,no_channel --user-data-dir=/tmp/native-window-soak-fixture --enable-sandbox --app-path=/app/soak --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77600380985 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,15092346094568807283,397657914393511044,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREn"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t148\nNgid:\t0\nPid:\t148\nPPid:\t110\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t148\t4\t1\nNSpid:\t148\t4\t1\nNSpgid:\t104\t0\t0\nNSsid:\t104\t0\t0\nKthread:\t0\nVmPeak:\t1518679796 kB\nVmSize:\t1517954104 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  133656 kB\nVmRSS:\t  133656 kB\nRssAnon:\t   37424 kB\nRssFile:\t   93276 kB\nRssShmem:\t    2956 kB\nVmData:\t  382364 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   45448 kB\nVmPTE:\t     800 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t11\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014a25\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t56474\nnonvoluntary_ctxt_switches:\t3655\n"
+      },
+      {
+        "pid": 187,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron /app/native-host/main.cjs"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t187\nNgid:\t0\nPid:\t187\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t187\nNSpid:\t187\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t1532485640 kB\nVmSize:\t1518658376 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  171260 kB\nVmRSS:\t  168836 kB\nRssAnon:\t   41424 kB\nRssFile:\t  122708 kB\nRssShmem:\t    4704 kB\nVmData:\t  593752 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   45452 kB\nVmPTE:\t    1484 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t36\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100004203\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t195499\nnonvoluntary_ctxt_switches:\t38748\n"
+      },
+      {
+        "pid": 190,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t190\nNgid:\t0\nPid:\t190\nPPid:\t187\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t190\nNSpid:\t190\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t54825912 kB\nVmSize:\t54825912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54144 kB\nVmRSS:\t   54144 kB\nRssAnon:\t   10020 kB\nRssFile:\t   44124 kB\nRssShmem:\t       0 kB\nVmData:\t    6076 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t9\n"
+      },
+      {
+        "pid": 191,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t191\nNgid:\t0\nPid:\t191\nPPid:\t187\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t191\t1\nNSpid:\t191\t1\nNSpgid:\t187\t0\nNSsid:\t187\t0\nKthread:\t0\nVmPeak:\t54826044 kB\nVmSize:\t54826044 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54676 kB\nVmRSS:\t   54676 kB\nRssAnon:\t   10156 kB\nRssFile:\t   44520 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     272 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     416 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t4\n"
+      },
+      {
+        "pid": 193,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t193\nNgid:\t0\nPid:\t193\nPPid:\t191\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t193\t3\nNSpid:\t193\t3\nNSpgid:\t187\t0\nNSsid:\t187\t0\nKthread:\t0\nVmPeak:\t54826044 kB\nVmSize:\t54826044 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   14088 kB\nVmRSS:\t   14088 kB\nRssAnon:\t   10152 kB\nRssFile:\t    3936 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     272 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     288 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t3\n"
+      },
+      {
+        "pid": 215,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=2b5a6159-b19a-439a-a787-0a27a8629c94,no_channel --user-data-dir=/tmp/wa-native-soak/host-2ecced5a-95c2-4339-826d-f1209d5a6b1b --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,1687780471038350090,13039602884814792215,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6310209072523369816,8865297929597003023,4 --trace-process-track-uuid=3190708988185955192"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t215\nNgid:\t0\nPid:\t215\nPPid:\t190\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t215\nNSpid:\t215\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t55193280 kB\nVmSize:\t55193280 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  117704 kB\nVmRSS:\t  117704 kB\nRssAnon:\t   26192 kB\nRssFile:\t   90836 kB\nRssShmem:\t     676 kB\nVmData:\t  180536 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t  227608 kB\nVmPTE:\t     828 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t21\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1334\nnonvoluntary_ctxt_switches:\t143\n"
+      },
+      {
+        "pid": 219,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=2b5a6159-b19a-439a-a787-0a27a8629c94,no_channel --user-data-dir=/tmp/wa-native-soak/host-2ecced5a-95c2-4339-826d-f1209d5a6b1b --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1687780471038350090,13039602884814792215,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6310209072523369816,8865297929597003023,4 --trace-process-track-uuid=3190708989122997041"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t219\nNgid:\t0\nPid:\t219\nPPid:\t187\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t219\nNSpid:\t219\nNSpgid:\t187\nNSsid:\t187\nKthread:\t0\nVmPeak:\t54900672 kB\nVmSize:\t54900672 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   75432 kB\nVmRSS:\t   75432 kB\nRssAnon:\t   11336 kB\nRssFile:\t   63884 kB\nRssShmem:\t     212 kB\nVmData:\t   81736 kB\nVmStk:\t     132 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     520 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t10\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001002\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t733\nnonvoluntary_ctxt_switches:\t47\n"
+      },
+      {
+        "pid": 23,
+        "command": [
+          "openbox"
+        ],
+        "state": "Name:\topenbox\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t23\nNgid:\t0\nPid:\t23\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t23\nNSpid:\t23\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  285644 kB\nVmSize:\t  252912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   23052 kB\nVmRSS:\t   23052 kB\nRssAnon:\t    7304 kB\nRssFile:\t   15740 kB\nRssShmem:\t       8 kB\nVmData:\t   22684 kB\nVmStk:\t     132 kB\nVmExe:\t     372 kB\nVmLib:\t   61032 kB\nVmPTE:\t     172 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000141b15edf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4790\nnonvoluntary_ctxt_switches:\t951\n"
+      },
+      {
+        "pid": 272,
+        "command": [
+          "/app/bin/wa-server",
+          "--bind",
+          "127.0.0.1:35127",
+          "--data-dir",
+          "/tmp/wa-native-soak/data",
+          "--web-dir",
+          "/app/product-desktop/resources/web",
+          "--workspace-root",
+          "/tmp/wa-native-soak/workspace"
+        ],
+        "state": "Name:\twa-server\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t272\nNgid:\t0\nPid:\t272\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t272\nNSpid:\t272\nNSpgid:\t272\nNSsid:\t272\nKthread:\t0\nVmPeak:\t  905036 kB\nVmSize:\t  839552 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   39788 kB\nVmRSS:\t   39788 kB\nRssAnon:\t   26696 kB\nRssFile:\t   13060 kB\nRssShmem:\t      32 kB\nVmData:\t   52392 kB\nVmStk:\t     132 kB\nVmExe:\t   18800 kB\nVmLib:\t    2320 kB\nVmPTE:\t     232 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t8\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000442\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t297\nnonvoluntary_ctxt_switches:\t120\n"
+      },
+      {
+        "pid": 287,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --inspect=0 --remote-debugging-port=0 /app/product-desktop"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t287\nNgid:\t0\nPid:\t287\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t287\nNSpid:\t287\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t1532485640 kB\nVmSize:\t1518167832 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  177640 kB\nVmRSS:\t  166920 kB\nRssAnon:\t   34720 kB\nRssFile:\t  128644 kB\nRssShmem:\t    3556 kB\nVmData:\t  601820 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   45972 kB\nVmPTE:\t    1016 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t36\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100014203\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t68264\nnonvoluntary_ctxt_switches:\t12797\n"
+      },
+      {
+        "pid": 290,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote --no-zygote-sandbox"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t290\nNgid:\t0\nPid:\t290\nPPid:\t287\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t290\nNSpid:\t290\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t54825912 kB\nVmSize:\t54825912 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54112 kB\nVmRSS:\t   54112 kB\nRssAnon:\t   10020 kB\nRssFile:\t   44092 kB\nRssShmem:\t       0 kB\nVmData:\t    6076 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     404 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t1\n"
+      },
+      {
+        "pid": 291,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t291\nNgid:\t0\nPid:\t291\nPPid:\t287\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t291\t1\nNSpid:\t291\t1\nNSpgid:\t287\t0\nNSsid:\t287\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54652 kB\nVmRSS:\t   54652 kB\nRssAnon:\t   10152 kB\nRssFile:\t   44500 kB\nRssShmem:\t       0 kB\nVmData:\t    6124 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     424 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t4\n"
+      },
+      {
+        "pid": 293,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=zygote"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t293\nNgid:\t0\nPid:\t293\nPPid:\t291\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t293\t3\nNSpid:\t293\t3\nNSpgid:\t287\t0\nNSsid:\t287\t0\nKthread:\t0\nVmPeak:\t54826040 kB\nVmSize:\t54826040 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   14344 kB\nVmRSS:\t   14344 kB\nRssAnon:\t   10152 kB\nRssFile:\t    4192 kB\nRssShmem:\t       0 kB\nVmData:\t    6172 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     296 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000000010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t7\n"
+      },
+      {
+        "pid": 30,
+        "command": [
+          "/usr/libexec/dconf-service"
+        ],
+        "state": "Name:\tdconf-service\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t30\nNgid:\t0\nPid:\t30\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t30\nNSpid:\t30\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  222340 kB\nVmSize:\t  156832 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    5192 kB\nVmRSS:\t    5192 kB\nRssAnon:\t     560 kB\nRssFile:\t    4632 kB\nRssShmem:\t       0 kB\nVmData:\t   17088 kB\nVmStk:\t     132 kB\nVmExe:\t      80 kB\nVmLib:\t    7488 kB\nVmPTE:\t      72 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100004003\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t7\nnonvoluntary_ctxt_switches:\t19\n"
+      },
+      {
+        "pid": 316,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=gpu-process --ozone-platform=x11 --enable-crash-reporter=a9d30130-3654-4599-9ae8-df762556cf3d,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,7440520145526990805,16821583336792199248,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t316\nNgid:\t0\nPid:\t316\nPPid:\t290\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t316\nNSpid:\t316\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t55239420 kB\nVmSize:\t55226444 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  157568 kB\nVmRSS:\t  146924 kB\nRssAnon:\t   26568 kB\nRssFile:\t   95500 kB\nRssShmem:\t   24856 kB\nVmData:\t  181248 kB\nVmStk:\t     140 kB\nVmExe:\t  155920 kB\nVmLib:\t  227608 kB\nVmPTE:\t     936 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t21\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2160\nnonvoluntary_ctxt_switches:\t225\n"
+      },
+      {
+        "pid": 320,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=a9d30130-3654-4599-9ae8-df762556cf3d,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7440520145526990805,16821583336792199248,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,5538864005948384291,11999509607980661948,4 --trace-process-track-uuid=3190708989122997041"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t320\nNgid:\t0\nPid:\t320\nPPid:\t287\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t320\nNSpid:\t320\nNSpgid:\t287\nNSsid:\t287\nKthread:\t0\nVmPeak:\t54911320 kB\nVmSize:\t54901080 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   81804 kB\nVmRSS:\t   81612 kB\nRssAnon:\t   13264 kB\nRssFile:\t   67868 kB\nRssShmem:\t     480 kB\nVmData:\t   84888 kB\nVmStk:\t     132 kB\nVmExe:\t  155920 kB\nVmLib:\t   43224 kB\nVmPTE:\t     536 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t10\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001002\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t748\nnonvoluntary_ctxt_switches:\t51\n"
+      },
+      {
+        "pid": 343,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=a9d30130-3654-4599-9ae8-df762556cf3d,no_channel --user-data-dir=/tmp/wa-native-soak/product-profile --enable-sandbox --app-path=/app/product-desktop --enable-sandbox --remote-debugging-port=0 --ozone-platform=x11 --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77601849031 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7440520145526990805,16821583336792199248,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCre"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t343\nNgid:\t0\nPid:\t343\nPPid:\t293\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t343\t4\t1\nNSpid:\t343\t4\t1\nNSpgid:\t287\t0\t0\nNSsid:\t287\t0\t0\nKthread:\t0\nVmPeak:\t1519995976 kB\nVmSize:\t1519982496 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  320144 kB\nVmRSS:\t  256940 kB\nRssAnon:\t  128848 kB\nRssFile:\t  111388 kB\nRssShmem:\t   16704 kB\nVmData:\t  594872 kB\nVmStk:\t     268 kB\nVmExe:\t  155920 kB\nVmLib:\t   45448 kB\nVmPTE:\t    1648 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t12\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014a25\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t76897\nnonvoluntary_ctxt_switches:\t24284\n"
+      },
+      {
+        "pid": 39,
+        "command": [
+          "ibus-daemon",
+          "--daemonize",
+          "--replace",
+          "--xim",
+          "--panel",
+          "disable"
+        ],
+        "state": "Name:\tibus-daemon\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t39\nNgid:\t0\nPid:\t39\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t39\nNSpid:\t39\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  375872 kB\nVmSize:\t  310336 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   10772 kB\nVmRSS:\t   10772 kB\nRssAnon:\t    5880 kB\nRssFile:\t    4892 kB\nRssShmem:\t       0 kB\nVmData:\t   38800 kB\nVmStk:\t     132 kB\nVmExe:\t     184 kB\nVmLib:\t    7976 kB\nVmPTE:\t      96 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100010000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4253\nnonvoluntary_ctxt_switches:\t867\n"
+      },
+      {
+        "pid": 396,
+        "command": [
+          "/opt/wa-native/node_modules/electron/dist/electron --type=renderer --enable-crash-reporter=2b5a6159-b19a-439a-a787-0a27a8629c94,no_channel --user-data-dir=/tmp/wa-native-soak/host-2ecced5a-95c2-4339-826d-f1209d5a6b1b --enable-sandbox --app-path=/app/native-host --enable-sandbox --ozone-platform=x11 --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77603948846 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1687780471038350090,13039602884814792215,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6310209072523369816,8865297929597003023,4 --trace-process-track-uuid=3190708990060038890"
+        ],
+        "state": "Name:\telectron\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t396\nNgid:\t0\nPid:\t396\nPPid:\t193\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t396\t4\t1\nNSpid:\t396\t4\t1\nNSpgid:\t187\t0\t0\nNSsid:\t187\t0\t0\nKthread:\t0\nVmPeak:\t1518681976 kB\nVmSize:\t1518478196 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  646744 kB\nVmRSS:\t  640428 kB\nRssAnon:\t   34852 kB\nRssFile:\t   89220 kB\nRssShmem:\t  516356 kB\nVmData:\t  404668 kB\nVmStk:\t     272 kB\nVmExe:\t  155920 kB\nVmLib:\t   45448 kB\nVmPTE:\t    1852 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t13\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014a25\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t32516\nnonvoluntary_ctxt_switches:\t7632\n"
+      },
+      {
+        "pid": 457,
+        "command": [
+          "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --user-data-dir=/tmp/playwright_chromiumdev_profile-i2PNCF --remote-debugging-pipe --no-startup-window"
+        ],
+        "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t457\nNgid:\t0\nPid:\t457\nPPid:\t81\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t457\nNSpid:\t457\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54961400 kB\nVmSize:\t54953272 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  117080 kB\nVmRSS:\t  114024 kB\nRssAnon:\t   28048 kB\nRssFile:\t   85416 kB\nRssShmem:\t     560 kB\nVmData:\t  229336 kB\nVmStk:\t     140 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     740 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t23\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000001000044eb\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t65537\nnonvoluntary_ctxt_switches:\t12423\n"
+      },
+      {
+        "pid": 46,
+        "command": [
+          "/usr/libexec/ibus-memconf"
+        ],
+        "state": "Name:\tibus-memconf\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t46\nNgid:\t0\nPid:\t46\nPPid:\t39\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t46\nNSpid:\t46\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  223268 kB\nVmSize:\t  157732 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    5908 kB\nVmRSS:\t    5908 kB\nRssAnon:\t     600 kB\nRssFile:\t    5308 kB\nRssShmem:\t       0 kB\nVmData:\t   17088 kB\nVmStk:\t     132 kB\nVmExe:\t      12 kB\nVmLib:\t    7976 kB\nVmPTE:\t      76 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t4\nnonvoluntary_ctxt_switches:\t8\n"
+      },
+      {
+        "pid": 460,
+        "command": [
+          "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --no-zygote-sandbox --headless"
+        ],
+        "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t460\nNgid:\t0\nPid:\t460\nPPid:\t457\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t460\nNSpid:\t460\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54766648 kB\nVmSize:\t54766648 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   40844 kB\nVmRSS:\t   40844 kB\nRssAnon:\t    7768 kB\nRssFile:\t   33076 kB\nRssShmem:\t       0 kB\nVmData:\t    5192 kB\nVmStk:\t     140 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     344 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000000000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t21\n"
+      },
+      {
+        "pid": 461,
+        "command": [
+          "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+        ],
+        "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t461\nNgid:\t0\nPid:\t461\nPPid:\t457\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t461\t1\nNSpid:\t461\t1\nNSpgid:\t457\t0\nNSsid:\t457\t0\nKthread:\t0\nVmPeak:\t54766780 kB\nVmSize:\t54766780 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   41040 kB\nVmRSS:\t   41040 kB\nRssAnon:\t    7900 kB\nRssFile:\t   33140 kB\nRssShmem:\t       0 kB\nVmData:\t    5192 kB\nVmStk:\t     272 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     356 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000000000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t10\n"
+      },
+      {
+        "pid": 463,
+        "command": [
+          "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+        ],
+        "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t463\nNgid:\t0\nPid:\t463\nPPid:\t461\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t463\t3\nNSpid:\t463\t3\nNSpgid:\t457\t0\nNSsid:\t457\t0\nKthread:\t0\nVmPeak:\t54766780 kB\nVmSize:\t54766780 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   11260 kB\nVmRSS:\t   11260 kB\nRssAnon:\t    7896 kB\nRssFile:\t    3364 kB\nRssShmem:\t       0 kB\nVmData:\t    5192 kB\nVmStk:\t     272 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     216 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000000000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t2\n"
+      },
+      {
+        "pid": 48,
+        "command": [
+          "/usr/libexec/ibus-extension-gtk3"
+        ],
+        "state": "Name:\tibus-extension-\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t48\nNgid:\t0\nPid:\t48\nPPid:\t39\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t48\nNSpid:\t48\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  468584 kB\nVmSize:\t  468584 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   80532 kB\nVmRSS:\t   80532 kB\nRssAnon:\t   21220 kB\nRssFile:\t   59304 kB\nRssShmem:\t       8 kB\nVmData:\t   37908 kB\nVmStk:\t     132 kB\nVmExe:\t     152 kB\nVmLib:\t  214816 kB\nVmPTE:\t     420 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t4\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1935\nnonvoluntary_ctxt_switches:\t790\n"
+      },
+      {
+        "pid": 484,
+        "command": [
+          "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless --ozone-platform=headless --use-angle=swiftshader-webgl --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAASAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,2630727090262440591,2137653293000879888,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,Destr"
+        ],
+        "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t484\nNgid:\t0\nPid:\t484\nPPid:\t460\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t484\nNSpid:\t484\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54945800 kB\nVmSize:\t54930528 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   95656 kB\nVmRSS:\t   84560 kB\nRssAnon:\t   17556 kB\nRssFile:\t   54752 kB\nRssShmem:\t   12252 kB\nVmData:\t  154816 kB\nVmStk:\t     144 kB\nVmExe:\t  157504 kB\nVmLib:\t   28260 kB\nVmPTE:\t     544 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t17\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000001000104e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t966\nnonvoluntary_ctxt_switches:\t90\n"
+      },
+      {
+        "pid": 486,
+        "command": [
+          "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --disable-dev-shm-usage --use-angle=swiftshader-webgl --use-gl=angle --mute-audio --headless=old --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,2630727090262440591,2137653293000879888,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElevate,AvoidCorsURLLoaderRestartOnRedirect,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,NetworkTimeServiceQuerying,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7,i,10570680436299677115,14128237290603066419,4 --trace-process-track-uuid=3190708989122997041"
+        ],
+        "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t486\nNgid:\t0\nPid:\t486\nPPid:\t457\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t1024\nGroups:\t1000 \nNStgid:\t486\nNSpid:\t486\nNSpgid:\t457\nNSsid:\t457\nKthread:\t0\nVmPeak:\t54870320 kB\nVmSize:\t54858288 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   81884 kB\nVmRSS:\t   80924 kB\nRssAnon:\t   20092 kB\nRssFile:\t   60400 kB\nRssShmem:\t     432 kB\nVmData:\t  110984 kB\nVmStk:\t     132 kB\nVmExe:\t  157504 kB\nVmLib:\t   16424 kB\nVmPTE:\t     532 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t12\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t00000001000004e8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t722\nnonvoluntary_ctxt_switches:\t56\n"
+      },
+      {
+        "pid": 51,
+        "command": [
+          "/usr/libexec/ibus-x11",
+          "--kill-daemon"
+        ],
+        "state": "Name:\tibus-x11\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t51\nNgid:\t0\nPid:\t51\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t51\nNSpid:\t51\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  452544 kB\nVmSize:\t  387008 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   70864 kB\nVmRSS:\t   70864 kB\nRssAnon:\t   13348 kB\nRssFile:\t   57516 kB\nRssShmem:\t       0 kB\nVmData:\t   21832 kB\nVmStk:\t     132 kB\nVmExe:\t      84 kB\nVmLib:\t  214752 kB\nVmPTE:\t     392 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100004002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t190\nnonvoluntary_ctxt_switches:\t181\n"
+      },
+      {
+        "pid": 515,
+        "command": [
+          "/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=renderer --headless=old --disable-dev-shm-usage --disable-back-forward-cache --disable-background-timer-throttling --disable-breakpad --force-color-profile=srgb --remote-debugging-pipe --allow-pre-commit-input --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --ozone-platform=headless --disable-gpu-compositing --lang=en-US --num-raster-threads=3 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=77620190934 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,2630727090262440591,2137653293000879888,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AimEnabled,AutoDeElev"
+        ],
+        "state": "Name:\tchrome-headless\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t515\nNgid:\t0\nPid:\t515\nPPid:\t463\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t512\nGroups:\t1000 \nNStgid:\t515\t4\t1\nNSpid:\t515\t4\t1\nNSpgid:\t457\t0\t0\nNSsid:\t457\t0\t0\nKthread:\t0\nVmPeak:\t1519946120 kB\nVmSize:\t1519928736 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  292808 kB\nVmRSS:\t  291744 kB\nRssAnon:\t  170408 kB\nRssFile:\t  107664 kB\nRssShmem:\t   13672 kB\nVmData:\t  627216 kB\nVmStk:\t     272 kB\nVmExe:\t  157504 kB\nVmLib:\t   18644 kB\nVmPTE:\t    1612 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t14\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001002\nSigCgt:\t0000000140014eed\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t2\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t61409\nnonvoluntary_ctxt_switches:\t19551\n"
+      },
+      {
+        "pid": 57,
+        "command": [
+          "/usr/libexec/ibus-portal"
+        ],
+        "state": "Name:\tibus-portal\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t57\nNgid:\t0\nPid:\t57\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t57\nNSpid:\t57\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t  231592 kB\nVmSize:\t  231592 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    6132 kB\nVmRSS:\t    6132 kB\nRssAnon:\t     656 kB\nRssFile:\t    5476 kB\nRssShmem:\t       0 kB\nVmData:\t   25412 kB\nVmStk:\t     132 kB\nVmExe:\t      76 kB\nVmLib:\t    7976 kB\nVmPTE:\t      76 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t3\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t43\nnonvoluntary_ctxt_switches:\t14\n"
+      },
+      {
+        "pid": 6,
+        "command": [
+          "dbus-run-session",
+          "--",
+          "sh",
+          "/app/scripts/verification-ime/session.sh",
+          "node",
+          "/app/soak/soak.mjs"
+        ],
+        "state": "Name:\tdbus-run-sessio\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t6\nNgid:\t0\nPid:\t6\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t6\nNSpid:\t6\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t    6240 kB\nVmSize:\t    6240 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    2008 kB\nVmRSS:\t    2008 kB\nRssAnon:\t     240 kB\nRssFile:\t    1768 kB\nRssShmem:\t       0 kB\nVmData:\t     280 kB\nVmStk:\t     132 kB\nVmExe:\t      12 kB\nVmLib:\t    4880 kB\nVmPTE:\t      48 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5\nnonvoluntary_ctxt_switches:\t5\n"
+      },
+      {
+        "pid": 64,
+        "command": [
+          "/usr/libexec/ibus-engine-hangul",
+          "--ibus"
+        ],
+        "state": "Name:\tibus-engine-han\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t64\nNgid:\t0\nPid:\t64\nPPid:\t39\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t64\nNSpid:\t64\nNSpgid:\t39\nNSsid:\t39\nKthread:\t0\nVmPeak:\t  232884 kB\nVmSize:\t  232880 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    7208 kB\nVmRSS:\t    7208 kB\nRssAnon:\t    1480 kB\nRssFile:\t    5720 kB\nRssShmem:\t       8 kB\nVmData:\t   26200 kB\nVmStk:\t     132 kB\nVmExe:\t      32 kB\nVmLib:\t    8260 kB\nVmPTE:\t      80 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t4\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t0000000100000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1309\nnonvoluntary_ctxt_switches:\t602\n"
+      },
+      {
+        "pid": 81,
+        "command": [
+          "node",
+          "/app/soak/soak.mjs"
+        ],
+        "state": "Name:\tnode\nUmask:\t0022\nState:\tR (running)\nTgid:\t81\nNgid:\t0\nPid:\t81\nPPid:\t10\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t81\nNSpid:\t81\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t11776148 kB\nVmSize:\t11775896 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  336184 kB\nVmRSS:\t  336184 kB\nRssAnon:\t  289276 kB\nRssFile:\t   46908 kB\nRssShmem:\t       0 kB\nVmData:\t  374316 kB\nVmStk:\t     132 kB\nVmExe:\t   98740 kB\nVmLib:\t    4356 kB\nVmPTE:\t    7992 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t11\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100014603\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t252059\nnonvoluntary_ctxt_switches:\t47116\n"
+      },
+      {
+        "pid": 9,
+        "command": [
+          "dbus-daemon",
+          "--nofork",
+          "--print-address",
+          "4",
+          "--session"
+        ],
+        "state": "Name:\tdbus-daemon\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t9\nNgid:\t0\nPid:\t9\nPPid:\t6\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t9\nNSpid:\t9\nNSpgid:\t6\nNSsid:\t1\nKthread:\t0\nVmPeak:\t    8384 kB\nVmSize:\t    8352 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    3736 kB\nVmRSS:\t    3736 kB\nRssAnon:\t     524 kB\nRssFile:\t    3212 kB\nRssShmem:\t       0 kB\nVmData:\t     508 kB\nVmStk:\t     132 kB\nVmExe:\t     228 kB\nVmLib:\t    5964 kB\nVmPTE:\t      52 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffff\nThreads:\t1\nSigQ:\t0/63882\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000004001\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\tunknown\nCpus_allowed:\t3f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t179\nnonvoluntary_ctxt_switches:\t64\n"
+      }
+    ],
+    "openboxLogSaved": true,
+    "xvfbLogSaved": true,
+    "meminfo": "MemTotal:       16356048 kB\nMemFree:         1008808 kB\nMemAvailable:   10714444 kB\nBuffers:          809052 kB\nCached:          8874108 kB\nSwapCached:         5568 kB\nActive:          3979856 kB\nInactive:        9557176 kB\nActive(anon):    3208392 kB\nInactive(anon):  1808432 kB\nActive(file):     771464 kB\nInactive(file):  7748744 kB\nUnevictable:         216 kB\nMlocked:               0 kB\nSwapTotal:        524284 kB\nSwapFree:         380000 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:               368 kB\nWriteback:             0 kB\nAnonPages:       3509492 kB\nMapped:          2532956 kB\nShmem:           1163064 kB\nKReclaimable:    1441312 kB\nSlab:            1627084 kB\nSReclaimable:    1441312 kB\nSUnreclaim:       185772 kB\nKernelStack:       21984 kB\nPageTables:        55952 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8702308 kB\nCommitted_AS:   13842992 kB\nVmallocTotal:   135288315904 kB\nVmallocUsed:        7440 kB\nVmallocChunk:          0 kB\nPercpu:             5640 kB\nAnonHugePages:   1681408 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\n",
+    "rendererEvents": [
+      {
+        "event": "app-observers-installed",
+        "at": "2026-10-21T13:56:01.447Z",
+        "name": "source",
+        "pid": 104
+      },
+      {
+        "event": "app-observers-installed",
+        "at": "2026-10-21T13:56:03.061Z",
+        "name": "owner",
+        "pid": 287
+      }
+    ],
+    "activeWindowRead": {
+      "value": "29360131"
+    }
+  },
+  "finishedAt": "2026-10-21T14:41:50.466Z"
+}

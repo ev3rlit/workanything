@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "stage": "missing source",
+  "results": [
+    {
+      "todo": "OBJ-10",
+      "checks": [
+        "2단계 section 중첩",
+        "부모 실제 drag가 손자까지 이동",
+        "소속 없는 겹친 이웃은 불변·가림 화면확인",
+        "한번 undo",
+        "부모 resize가 자식 치수 보존",
+        "손자 개별선택·parent 변경"
+      ],
+      "screenshots": [
+        "design-nested-section-neighbor.png",
+        "design-nested-section-resized.png"
+      ]
+    },
+    {
+      "todo": "OBJ-33",
+      "checks": [
+        "중첩 component 선택→실제 하위instance 생성/렌더",
+        "원본 문구 변경→instance 전파",
+        "원본 위치 이동과 instance 배치 분리"
+      ],
+      "screenshots": [
+        "design-component-nested-propagated.png"
+      ]
+    },
+    {
+      "todo": "OBJ-35",
+      "checks": [
+        "원본slot child 상속",
+        "instance 개별내용 삽입이 상속내용 대체",
+        "내용 실제편집·원본 불변",
+        "개별내용 제거→기본내용 복원",
+        "canonical child 개별선택"
+      ],
+      "screenshots": [
+        "design-slot-instance-replacement.png",
+        "design-slot-inheritance-restored.png"
+      ]
+    },
+    {
+      "todo": "OBJ-34",
+      "checks": [
+        "원본 실제삭제→누락안내·instance 원문불변",
+        "삭제 undo→파생뷰·슬롯 복구"
+      ],
+      "screenshots": [
+        "design-instance-missing-source.png",
+        "design-instance-source-restored.png"
+      ]
+    }
+  ]
+}

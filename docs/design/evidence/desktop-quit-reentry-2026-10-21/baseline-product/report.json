@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "startedAt": "2026-10-21T14:49:00.770Z",
+  "requestCount": 2,
+  "packageManifest": "/Users/danghamo/Documents/gituhb/workanything/apps/desktop/dist/2026-10-21T13-49-38-428Z-70d39b4a/desktop-build.json",
+  "packageManifestSha256": "62ea47e96185f187aa55792b28c3c4ffb5207b476aed11731b666dc7ba20d3dc",
+  "diagnosticOnly": false,
+  "productMainSha256": "e15c4dc9bec3c3f42c85b4d55bc73d5b638a408681af9210d4e48b2d1e45fafe",
+  "scope": "Exact private Electron app and its actual owned Rust server. Stop only the verified child, then invoke app.quit in one real main-process callback. No mock server or replaced product method.",
+  "limits": [
+    "Fault injection with Node inspector attached; not the separate no-inspector single-request native shutdown tail.",
+    "Cleanup signals are separate from the observed normal-exit/server-lifetime invariant."
+  ],
+  "events": [
+    {
+      "event": "owned-server-stopped",
+      "at": "2026-10-21T14:49:02.197Z",
+      "state": "T"
+    },
+    {
+      "event": "app-exit",
+      "code": 0,
+      "signal": null,
+      "at": "2026-10-21T14:49:02.476Z"
+    },
+    {
+      "event": "cleanup-owned-server-continue",
+      "at": "2026-10-21T14:49:02.489Z"
+    }
+  ],
+  "identity": {
+    "appPid": 63641,
+    "serverPid": 63647,
+    "ownerMode": "parent-managed",
+    "privateProfileVerified": true
+  },
+  "before": {
+    "pid": 63647,
+    "parent": 63641,
+    "state": "S",
+    "command": "[verified exact diagnostic binary and private profile]"
+  },
+  "appExit": {
+    "code": 0,
+    "signal": null,
+    "milliseconds": 279.3276250000001
+  },
+  "serverAtAppExit": {
+    "pid": 63647,
+    "parent": 1,
+    "state": "T",
+    "command": "[verified private child]"
+  },
+  "parentExitedBeforeServer": true,
+  "trace": [],
+  "error": "AssertionError [ERR_ASSERTION]: Normal app exit left its stopped storage owner alive\n\ntrue !== false\n\n    at file:///Users/danghamo/Documents/gituhb/workanything/scripts/tests/desktop-quit-reentry.mjs:86:10",
+  "exitObservedBeforeCleanup": {
+    "code": 0,
+    "signal": null,
+    "at": "2026-10-21T14:49:02.476Z"
+  },
+  "serverAfterCleanup": null,
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T14:49:02.595Z",
+  "sourceSha256": "4067a084b90519173f3a114c4c697cde1f6badb259fd7deb785a304c6d197da4"
+}

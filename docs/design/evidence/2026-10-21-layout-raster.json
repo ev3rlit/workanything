@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-21T07:14:24.291Z",
+  "status": "passed",
+  "sourceHashes": {
+    "apps/web/src/document.ts": "b26e457a5436897f04937759df4575bc378156a6d3fa2cf575243adbd4cf84e4",
+    "apps/web/src/content.tsx": "4b7467bf28e17db9eb9d014830ab5fb80c1535bac585f4c8040b3b935d01c36e",
+    "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+    "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+    "apps/web/src/design.ts": "5937f5099f2bb25a6f1383ce52731573a7ce17a87d69d346e9ecaa11b78ffb8c",
+    "apps/web/src/DesignContent.tsx": "b88ccffcd64c0cd5bc34c0b8af9272ca71900efcda20ba607b163b405e8ddcdc",
+    "apps/web/src/DesignPanel.tsx": "bcceb8b4ecb5f1436219d9ab66d2a74d6c212599fd6dfc16e6ec0af8b40d0d8f",
+    "apps/web/src/importExport.ts": "08c13b2d3781c781c5aed33312a2fb05441ed90e843899e3b8f15672ccf5dad0",
+    "apps/web/src/TransferPanel.tsx": "b50ed11c64061f291661fdcd0fabc7067f56f430f531fabb2c3e352a5200049c",
+    "apps/web/tests/layout-raster.e2e.ts": "9c44f620d88cdc0ab4e3d46a2cccdfbf19e2f6a8a22da0db0968a4fd0bcaf60e"
+  },
+  "artifacts": {
+    "profile": "debug",
+    "serverSha256": "6ffdee12682401b651f0da2fae020bbe71b3f55dcb932b11b910ab18a2afa809",
+    "webBuildSha256": "095f5506d734f0107da6960fb46d411310f277faa9378f7584fdfae38815f527",
+    "webBuiltAt": "2026-10-21T07:13:49.729Z"
+  },
+  "filter": null,
+  "cases": {
+    "startTime": "2026-10-21T07:14:28.575Z",
+    "duration": 20535.114,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "privateFixtureRemoved": true,
+  "finishedAt": "2026-10-21T07:14:49.149Z",
+  "changedSources": [],
+  "rawReport": ".analysis/product-runs/2026-10-21T07-14-24-289Z-layout-41efbca5/layout.json",
+  "rawReportSha256": "53d0bba6c79ddce89de10a89d8e2ac73bd8f836a89f5a5c5ce1bcacaf0ec81db",
+  "reproducedBefore": {
+    "path": ".analysis/product-runs/2026-10-21T07-07-41-630Z-layout-46f6ff4f/layout.json",
+    "status": "3/3 failed",
+    "failures": [
+      "clip-only child world position changed",
+      "metadata changed combined bounds and produced blank files",
+      "selected Fill child used stored width 10 instead of derived 220"
+    ]
+  },
+  "scope": [
+    "가로/세로×주축5×교차축3=30조합을두실제계정DOM좌표로비교",
+    "Hug/Fill/fixed·padding/gap·absolute/freeposition·clip/overflow",
+    "상대align변경을보존하는개인gap undo",
+    "PNG/JPEG/WebP 실제MIME·alpha/white background·0.5×/2×·선택/전체",
+    "PDF image dimensions·실제2페이지·개별ZIP2파일(metadata제외)",
+    "Hug180×60과부모Fill220×20선택derivedbounds출력"
+  ],
+  "limitations": [
+    "모델축정렬bounds를기준으로하며경계밖shadow/회전시visualbounds확대는포함하지않는다.",
+    "Wrap/grid/baseline/가중flex-grow/min-maxsize/자동font측정은현재Layout계약이아니다.",
+    "이보고서는추가frozenexport동시변경·한변상한·연결선bounds후속검증이전빌드다."
+  ],
+  "followupPending": {
+    "rawReport": ".analysis/product-runs/2026-10-21T07-27-17-101Z-layout-24a7047c/layout.json",
+    "sha256": "3438fcc319be2578793444e95f0506709bcfb4a882f15fc5fdc9314af69967da",
+    "status": "2 pass / 2 fail",
+    "observations": [
+      "실제두사용자의all-Fill/Hug fallback100×80과child80×60통과",
+      "새기준문서고정은실제상대UIred·출력ZIPblue로통과",
+      "원래10다운로드성공뒤11번째개별WebP는UI생성성공·buttonenabled지만download event가없어120초timeout",
+      "sidecap는내부designnode100%를20000px와비교한fixture오류에서중단되어이run에서실제거부검증미완"
+    ],
+    "nextValidation": "정책을끄지않고선택/전체8회와개별4회를독립새page로검증한다. download10초deadline·UI/iframe/console진단을추가하며실제파일assert는유지한다. 실제자동저장ACK없는성공문구는별도제품UX결함으로추적한다."
+  },
+  "finalFollowup": {
+    "schemaVersion": 1,
+    "startedAt": "2026-10-21T07:57:45.228Z",
+    "status": "passed",
+    "sourceHashes": {
+      "apps/web/src/document.ts": "b26e457a5436897f04937759df4575bc378156a6d3fa2cf575243adbd4cf84e4",
+      "apps/web/src/content.tsx": "4b7467bf28e17db9eb9d014830ab5fb80c1535bac585f4c8040b3b935d01c36e",
+      "crates/wa-core/src/lib.rs": "ecdd120f28fde9abf913b87c9a3315f997425781b56013f75ff49dccd2daad2a",
+      "crates/wa-server/src/socket.rs": "2d142e656f286a81a7c1e61356e29a6c161a9dcd844ac3546fed9c7a1518138d",
+      "apps/web/src/figjamDrawing.ts": "3f795affe9684b7b9f9dfdd54ce4d6b4c57e9607b82d0f84cc41a5995ddd5982",
+      "apps/web/src/design.ts": "9b752172efcf4bc578a8207fee0e584d21f374426ab4d7ee86815adcdf85b8bc",
+      "apps/web/src/DesignContent.tsx": "b88ccffcd64c0cd5bc34c0b8af9272ca71900efcda20ba607b163b405e8ddcdc",
+      "apps/web/src/DesignPanel.tsx": "bcceb8b4ecb5f1436219d9ab66d2a74d6c212599fd6dfc16e6ec0af8b40d0d8f",
+      "apps/web/src/importExport.ts": "98916ddb6731a1dc594f7247fd65c20b421838ad11b43c8102e5d22e0718defb",
+      "apps/web/src/TransferPanel.tsx": "c29ae94315299637d616178d0ae145c04d6f335dd24be1ba0aa0d3fa052512fe",
+      "apps/web/tests/layout-raster.e2e.ts": "9b322e3eaef4eb89eb0de406f0830c6d7f6c6ca72382b1085af6aeef350024df"
+    },
+    "artifacts": {
+      "profile": "debug",
+      "serverSha256": "a22fcf01745cb5102320c654b8c891fe891d1c7beed5e1903fbca1ffa31aba99",
+      "webBuildSha256": "00e4b70a04bc20fb25cd58d979cf2cbf8a14632626f4a609fa52573cb4819f26",
+      "webBuiltAt": "2026-10-21T07:51:16.011Z"
+    },
+    "filter": null,
+    "cases": {
+      "startTime": "2026-10-21T07:57:49.507Z",
+      "duration": 17827.564,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "privateFixtureRemoved": true,
+    "finishedAt": "2026-10-21T07:58:07.376Z",
+    "changedSources": [],
+    "rawReport": ".analysis/product-runs/2026-10-21T07-57-45-225Z-layout-f086ff0a/layout.json",
+    "rawReportSha256": "9a8f6babc8cec1a84f600f0f1bf1be8cb2b4870c0730cdfd278eb1a447072375",
+    "scope": [
+      "두계정H/V30조합·Hug/Fill양축순환fallback·상대변경보존undo",
+      "실제PNG/JPEG/WebP/PDF선택·배율·alpha·개별파일·derivedbounds",
+      "assetfetch대기중memberUIred·고정modelZIPblue",
+      "같은ZIPbytes명시재다운로드·요청안내·단일캐시링크·닫기후BlobURL취소",
+      "20000px와65개개별출력실제거부·부분download/iframe0·문서원문보존"
+    ],
+    "downloadFixtureBoundary": "선택/전체8회와개별4회를독립새페이지로검증했다. 원래11번째download event부재/잘못된성공문구는앞선원본에보존했고제품UI는정직한요청/명시재시도링크로수리했다. 저장완료ACK/브라우저다운로드정책을우회하지않는다."
+  }
+}

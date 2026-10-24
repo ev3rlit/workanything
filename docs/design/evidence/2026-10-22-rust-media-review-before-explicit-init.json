@@ -1,0 +1,31 @@
+{
+  "cases": [
+    "authenticated actual PDF upload and peer/viewer download",
+    "assetId-only source URI supported",
+    "explicit page comment actual WS CAS converges",
+    "source bytes fingerprint and opening revision retained",
+    "null and foreign review remain untouched",
+    "foreign data and peer geometry preserved",
+    "peer authored comments remain through personal undo/redo",
+    "same URI MIME and asset replacement invalidate source",
+    "invalid page and not-ready state rejected",
+    "actual stale server revision rejected",
+    "actual WAV upload and selected time range comment",
+    "time bound and wrong player kind rejected",
+    "viewer media read distinct from document edit denial",
+    "previous source anchors remain unchanged",
+    "actual WAV and MIME aliases retain media Content-Type",
+    "HTML MIME spoof remains download-only and native-rejected",
+    "legacy binary media uses actual bytes for typed adapter"
+  ],
+  "elapsedMs": 11849,
+  "mediaMimeSourceSha256": "a443e34e2da8d0969ce12364f9c76d73ffd24ff2cb7a6654ad07566dc05f01fe",
+  "schema": 1,
+  "scope": "Actual authenticated PDF/WAV assets and two Rust DocumentSession clients with MediaReview operation helpers and injected bounded player state; PDF/audio/video engine decoding and native pointer interaction are separate",
+  "secrets": "No token, file bytes or private paths in public result",
+  "serverBinarySha256": "ff72a7b5ce9ec21ddf48b0e513f14ea128337ac14a8319c23c461ba9f238d49c",
+  "serverRoutesSourceSha256": "6b8fe6ee00ffba22b64cc656b2f2c3abcb3479793e463397ef40c0454594c9a0",
+  "sourceSha256": "f1f127b03e21755bc029e6db4b78047fb85910bcbe797f919ab196cdde19cca7",
+  "success": true,
+  "webPanelSourceSha256": "3427abd65ea6bc09afae0e1654cfd5f3c5e5440e003c38e92da624b01fa08425"
+}

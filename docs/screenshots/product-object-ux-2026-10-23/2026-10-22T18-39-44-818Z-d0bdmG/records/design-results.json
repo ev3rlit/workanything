@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "stage": "style effects",
+  "canvasId": "562f677a-8ec2-478d-884d-5291716aed4a",
+  "results": [
+    {
+      "todo": "OBJ-10",
+      "checks": [
+        "두 실제 Shift 선택→섹션 묶기",
+        "부모 이동이 자식 위치 동반 변경",
+        "한 번 undo로 부모/자식 복구",
+        "자식 독립 선택·부모 해제"
+      ],
+      "screenshots": [
+        "design-section-group-move-undo.png"
+      ]
+    },
+    {
+      "todo": "OBJ-18",
+      "checks": [
+        "가로 Flex·gap·padding 실제 편집",
+        "Hug 높이 계산102px",
+        "Fill 자식276px·정규 너비120 유지",
+        "clip on/off 실제 스타일",
+        "부모 내부 자식 double-click 선택"
+      ],
+      "screenshots": [
+        "design-frame-flex-hug-clip.png",
+        "design-frame-child-fill.png"
+      ]
+    },
+    {
+      "todo": "OBJ-20",
+      "checks": [
+        "검색 heart→실제 glyph 교체",
+        "24×24 작은 크기",
+        "아이콘 색 변경",
+        "glyph 두께1.2/3.2(제어 누락 시 실패근거)"
+      ],
+      "screenshots": [
+        "design-icon-24px-stroke.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V04",
+      "checks": [
+        "HTML/CSS 실제 변환 계층에서 text 선택·편집",
+        "원래 parent 관계 보존",
+        "4개 변환 노드·1개 import 안내"
+      ],
+      "screenshots": [
+        "design-import-HTMLCSS.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V04",
+      "checks": [
+        "Tailwind 실제 변환 계층에서 text 선택·편집",
+        "원래 parent 관계 보존",
+        "4개 변환 노드·1개 import 안내"
+      ],
+      "screenshots": [
+        "design-import-Tailwind.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V04",
+      "checks": [
+        "SVG 실제 변환 계층에서 path 선택·편집",
+        "원래 parent 관계 보존",
+        "2개 변환 노드·1개 import 안내"
+      ],
+      "screenshots": [
+        "design-import-SVG.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V04",
+      "checks": [
+        "Figma JSON 실제 변환 계층에서 text 선택·편집",
+        "원래 parent 관계 보존",
+        "2개 변환 노드·2개 import 안내"
+      ],
+      "screenshots": [
+        "design-import-FigmaJSON.png"
+      ]
+    },
+    {
+      "todo": "OBJ-V06",
+      "checks": [
+        "blur3→0 실제 렌더 복구",
+        "multiply 혼합 실제 computed style",
+        "그림자 추가·X7·blur9 편집",
+        "기존 fill6종 별도전종 캡처와 구분"
+      ],
+      "screenshots": [
+        "design-shadow-blend.png"
+      ]
+    }
+  ],
+  "limits": [
+    "공통 renderer 구조·스타일 실제 조작; 물리 IME/스크린리더/외부host는 별도 근거"
+  ]
+}
