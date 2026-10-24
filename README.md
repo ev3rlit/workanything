@@ -1,5 +1,7 @@
 # WorkAnything
 
+**캔버스 IDE 구현 진행:** 개인 도킹·관리형 파일·같은 파일의 코드/CSV/JSON 보기와 정적 HTML/CSS/JS 실행을 제공한다. Three.js 게임·독립 HUD와 일반 웹 예제는 동일 코어를 사용한다. [새 검증 기록](docs/features/canvas-ide/validation.md)은 실제 두 사용자·CLI·복원·Electron 범위를 구분하며, 완전한 네트워크 차단·전문 IDE 도구·별도 설치는 [후속 TODO](docs/features/canvas-ide/TODO.md)에 남긴다. 실행 호스트는 `task ide:host`로 명시적으로 연결한다.
+
 [Git 제외 목록](docs/development/source-control.md)과 [태그 기반 멀티 플랫폼 릴리즈](docs/development/releases.md)를 제공한다. `v*` 태그 push 시 Taskfile을 통해 macOS ARM64/Intel·Linux x64·Windows x64 Electron 앱을 빌드하고 완성된 산출물을 GitHub Release로 게시한다.
 
 **2026-10-23 개발 방향:** React/TypeScript 웹 앱과 Electron 데스크톱 앱을 주 클라이언트로 계속 발전시킨다. [로그인 없는 개인 작업과 설정 로그인](docs/design/react-personal-workspace.md)을 구현하고, [전체 오브젝트 UX 명세](docs/design/object-ux-review.md)의 요청 범위를 격리 캔버스에서 평가·개선·재검증했다. 구현 선택과 새 실행 근거는 [개인 작업 기록](docs/design/react-personal-implementation.md), 오브젝트별 확인 범위와 후속 플랫폼은 [UX 실행 기록](docs/design/object-ux-2026-10-23.md)에서 확인한다. 제품 전체의 과거 TODO나 V2 전체 완료를 뜻하지 않는다.

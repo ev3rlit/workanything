@@ -152,3 +152,19 @@ WorkAnything의 실제 [2026-10-21 제품 브라우저 실행 캡처](product-20
 ## 2026-10-23 React 오브젝트 UX
 
 [새 평가 화면과 전후 근거](product-object-ux-2026-10-23/README.md): 실제 기본 크기의 전종 fixture, 개별 입력·스크롤·선택·크기와 작은 창의 관찰을 새 실행으로 수집한다. 과거 기능 화면과 분리하며 미실행 상태를 통과로 세지 않는다.
+
+
+[2026-10-25 실제 JavaScript 기기 디버거](canvas-ide-debugger-2026-10-25/README.md)는 source SHA를 확인한 중단점·지역 변수·범위·step·stale·새 snapshot과 paused 실행의 정리를 확인한 후속 화면이다. 기존 native·일반 Browser/Preview 회귀와 문서 role 변경의 별도 근거를 함께 기록했다.
+
+[2026-10-25 실제 CanvasView·Electron 기기 IDE](canvas-ide-device-2026-10-25/README.md)는 편집/입력 경계와 native PNG·당시 소스 ZIP 보존, 캡처 버튼의 가림 개선 전후 화면이다. 기기 승인·창 숨김/최소화·일반 browser/preview 회귀의 실행 조건을 함께 기록했다.
+
+[캔버스 IDE 파일·게임·HUD·일반 웹](canvas-ide-2026-10-24/README.md)은 같은 파일의 표·코드·실제 snapshot 화면과 오류·캡처의 새 브라우저 근거다. [IDE 검증 기록](../features/canvas-ide/validation.md)에 협업·권한·복원과 남은 제한을 구분한다.
+
+[네 캔버스 배치와 개선 전후](docking-layout-2026-10-24/README.md)는 개인 IndexedDB·새 Chromium 프로필의 4분할 실제 화면이다. 탭·교차 편집·배치 복원을 확인한 범위와 미실행인 팀/Electron·성능 인수를 구분한다.
+
+[실제 Electron의 도킹·IDE 파일 재열기](canvas-ide-electron-2026-10-24/README.md)는 production 웹·새 전용 프로필·실제 개인 owner를 사용한 4분할·파일/CSV 편집·종료재시작 보존의 새 근거다. 실행 host와 OS IME·협업·전체 성능 인수는 포함하지 않는다.
+
+[개인 Git checkout의 실제 승인·반영·충돌·재열기](canvas-ide-checkout-2026-10-25/README.md)는 별도 임시 Git 저장소와 production Electron에서 UTF-8/바이너리 관리형 사본, 선택 SHA 저장, 외부 변경 거부와 private 원문/영수증 보존을 확인한 후속 근거다. Git branch 생성·전환이나 Linux 새 설치를 검증했다는 뜻은 아니다.
+
+[별도 Linux 캔버스 IDE 설치·복원](canvas-ide-selfhost-2026-10-25/README.md)은 새 source image·두 named volume·외부 route 없는 namespace의 실제 production Three.js/HUD·일반 웹·파일/CSV/CSS와 source ZIP/WAzip 복원 화면이다. 같은 Mac Linux VM·software WebGL·단일 운영자의 검사이며 다른 물리 서버·전체 UX·성능 완료와 구분한다.
+

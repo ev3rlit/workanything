@@ -2,6 +2,8 @@
 
 ## 가장 중요한 제품 요구
 
+- **2026-10-25 HTML 템플릿 추가:** 기존 캔버스 IDE를 유지하며 별도의 HTML 화면 오브젝트와 Three.js 단일 HTML 템플릿을 추가한다. HTML 오브젝트는 별도 실행 호스트·연결 키 없이 로컬 프레임에서 실행한다. 캔버스에는 화면만 두고 코드와 실행 제어는 인스펙터에 둔다. IDE 전체를 HTML 오브젝트로 대체하거나 기존 프로젝트·파일·검증 자료를 삭제하지 않는다. 범위는 [HTML 오브젝트](docs/features/html-object.md)를 따른다.
+
 - **2026-10-24 명령 정리:** 사용자 요청으로 `verify` 계열 Taskfile 태스크와 그 실행을 위한 자동화 태스크를 제거한다. 다른 이름의 태스크로 다시 만들지 않는다. 일반 `test`·`lint`·`check`·`build`·`e2e`는 유지하며, 과거 문서의 `verify` 명령은 당시 실행 기록으로만 읽는다. 현재 실행 가능한 명령은 루트 Taskfile의 목록을 기준으로 한다. 사용처가 없어진 검증 스크립트·보조 도구·fixture는 참조를 확인해 제거한다. 검증 결과·스크린샷·외부 원본과 현재 사용하는 제품·개발 도구는 보존한다.
 
 - **2026-10-23 최신 방향:** React/TypeScript 웹 앱과 Electron 데스크톱 앱을 주 클라이언트로 계속 발전시키고 UX를 다듬는다. 2026-10-22의 egui/eframe Rust 클라이언트 전체 전환 방향을 대체한다. 기존 `apps/rust-desktop`과 Rust crate·데이터·설정·실행 명령·검증 기록은 보존하며 자동 삭제·재작성하지 않는다. 공통 Rust 코어·서버·CLI·기기 실행·DB는 재사용하고 필요한 통합을 검증한다. [TODO_V2.MD](TODO_V2.MD)의 참여자별 기기 실행·원격 DB 요구는 유지하고, egui 전용 전환 항목은 과거 계획으로 구분한다. 과거 검증을 새 React 경로의 완료 증거로 재사용하지 않는다.
@@ -54,6 +56,7 @@ workanything/
 ├── apps/                     # 협업 UI와 데스크톱 호스트
 │   ├── rust-desktop/         # 보존하는 독립 egui/eframe Rust 클라이언트
 │   ├── web/                  # 주 React·TypeScript 개인 작업·협업 앱
+│   ├── ide-host/             # opt-in 별도 origin의 정적 웹 snapshot 읽기 호스트
 │   ├── desktop/              # Electron 셸·서버 수명·장치별 endpoint 설정
 │   ├── browser-host/         # opt-in 격리 Chromium 세션·화면·입력 host
 │   └── native-host/          # opt-in Linux X11 창 등록·캡처·단일 입력 담당 host

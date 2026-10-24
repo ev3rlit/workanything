@@ -1,0 +1,100 @@
+{
+  "namespace": "workanything.ide-example-dependencies.v1",
+  "recordedAt": "2026-10-24",
+  "build": {
+    "tool": "esbuild",
+    "version": "0.25.12",
+    "options": {
+      "bundle": true,
+      "format": "esm",
+      "platform": "browser",
+      "target": "es2022",
+      "minify": true,
+      "treeShaking": true,
+      "legalComments": "eof",
+      "charset": "utf8"
+    }
+  },
+  "packages": {
+    "three": {
+      "version": "0.186.1",
+      "license": "MIT",
+      "repository": "https://github.com/mrdoob/three.js",
+      "release": "https://github.com/mrdoob/three.js/releases/tag/r186",
+      "resolved": "https://registry.npmjs.org/three/-/three-0.186.1.tgz",
+      "integrity": "sha512-blFeqb49wRCSGUGj7gtpfnSGHy2lwDk94RhUmS1c/hTby70kvChbWpkJ4Pm1390LqzzvTmzgXKHPEafJwCb8jA==",
+      "tarball": {
+        "bytes": 4648523,
+        "sha256": "8cd068708ea44f2c73c944b1cead2ba2f0d5c15c8fc194e5700f4e4f4a033fe7"
+      },
+      "sources": {
+        "build/three.module.js": {
+          "bytes": 662772,
+          "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+        },
+        "build/three.core.js": {
+          "bytes": 1458113,
+          "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+        }
+      },
+      "exports": [
+        "Scene",
+        "Color",
+        "OrthographicCamera",
+        "WebGLRenderer",
+        "Mesh",
+        "BoxGeometry",
+        "SphereGeometry",
+        "CylinderGeometry",
+        "MeshStandardMaterial",
+        "HemisphereLight",
+        "DirectionalLight",
+        "GridHelper",
+        "REVISION"
+      ],
+      "bundle": {
+        "path": "vendor/three.js",
+        "bytes": 540881,
+        "sha256": "97b537966fdbb3d649c0f6bdbd05689bd58db5895ad176d20044f1c977e1dc52"
+      },
+      "licenseFile": {
+        "path": "vendor/three-LICENSE.txt",
+        "bytes": 1081,
+        "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      },
+      "packageFile": {
+        "path": "vendor/three-package.json",
+        "bytes": 3672,
+        "sha256": "f9c474a27c920b9435353a6235968f4453436bee0444fac7e5fd289c8fa463de"
+      }
+    },
+    "papaparse": {
+      "version": "5.7.0",
+      "license": "MIT",
+      "repository": "https://github.com/mholt/PapaParse",
+      "resolved": "https://registry.npmjs.org/papaparse/-/papaparse-5.7.0.tgz",
+      "integrity": "sha512-qBGxg/7Q3Kl9Wfhrz2Z74UnvnHTXLNG6jmKJFeBvP2+y4lV7So+7SR62+Zd47JvdrCkX+nDcnr0ObPzek/+6RA==",
+      "sources": {
+        "papaparse.min.js": {
+          "bytes": 18874,
+          "sha256": "4d5d2d6e3282b66aafaa5e6de8ca3ae06f8d3440111ae99c6a30f6c00cfac33e"
+        }
+      },
+      "bundle": {
+        "path": "vendor/papaparse.js",
+        "bytes": 19019,
+        "sha256": "2447e6807b752bc27684b951e7c5cb027558f35c94d761745578b20aacdeb31c"
+      },
+      "licenseFile": {
+        "path": "vendor/papaparse-LICENSE.txt",
+        "bytes": 1079,
+        "sha256": "99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e"
+      },
+      "packageFile": {
+        "path": "vendor/papaparse-package.json",
+        "bytes": 1398,
+        "sha256": "9277b27ee67eb8314909560b6cca5a7850d044618a5fa62c6bf67781f90aa218"
+      }
+    }
+  }
+}

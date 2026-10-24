@@ -1,0 +1,81 @@
+{
+  "result": "pass",
+  "sourceSha256": {
+    "apps/web/src/ideLanguageEngine.ts": "6d258e54b33594760e30e32c6b07c6a350d14ad9e23629da0262a5053040cf55",
+    "apps/web/src/ideLanguageClient.ts": "8c441d0fc6db912a5b10396ac8ec46f6e95abce2f241083813681c5f8e61d73a",
+    "apps/web/src/ideLanguageModel.ts": "b648e6e3747efe14410172c668a0a7bcdc916e5e605efa25cd094569044988eb",
+    "apps/web/src/ideLanguage.worker.ts": "32c15453843180d1ed05a120a078d47d6479aa7576eaefed1ef52246dbcff7cd",
+    "apps/web/src/ideLanguageTools.tsx": "9b7ef662dd18e6a1c7c4e8a8bb30976f8f2dea290c4cd2a5a7c793ac4b6bbe33",
+    "apps/web/src/content.tsx": "89df237f186b4127cdd07096cebd5d6931c2053d8707889ac3b384fd033f12fb",
+    "apps/web/src/CanvasIdePanel.tsx": "f1f9927f8076c80bf845932d0fb36a192079c3dfb689911e60c9d37fa8a630cd",
+    "apps/web/ideLanguageAssets.ts": "d20cc431323ce8437e2fc7699c2f4e6bdf94e24562ea218016b157212d09697f",
+    "apps/web/package.json": "b8e41763b77e0125a7d6ae64d66dbae9688bd0ddb55eb1e50da8021efff4ec73",
+    "package-lock.json": "76d1bff9cade107b0a22dc170b2ef289f729a10e0e898b33b35112046f6e83fc"
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "browser": "156.0.8078.4",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "client": "actual Vite source modules + real TypeScript WebWorker; fresh personal IndexedDB",
+    "network": "same-host; no simulated latency; fixed compiler/libs from same origin",
+    "crossOriginIsolated": true
+  },
+  "selected": {
+    "line": 2,
+    "position": 29
+  },
+  "stale": {
+    "rejected": true,
+    "message": "원문이 바뀐 오래된 언어 결과입니다. 다시 요청하세요."
+  },
+  "workerRequests": [
+    "http://127.0.0.1:52679/src/ideLanguage.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:52679/src/ideLanguage.worker.ts?worker_file&type=module"
+  ],
+  "memory": {
+    "scope": "CDP Runtime.getHeapUsage per page/worker V8 isolate; native heaps, OS RSS and GPU are not measured",
+    "baseline": {
+      "method": "CDP Runtime.getHeapUsage per actual page/worker isolate; no forced GC",
+      "pageHeap": {
+        "usedSize": 13166840,
+        "totalSize": 20676608,
+        "embedderHeapUsedSize": 2791128,
+        "backingStorageSize": 7000579
+      },
+      "workerHeaps": []
+    },
+    "enabled": {
+      "method": "CDP Runtime.getHeapUsage per actual page/worker isolate; no forced GC",
+      "pageHeap": {
+        "usedSize": 17040896,
+        "totalSize": 25657344,
+        "embedderHeapUsedSize": 9605488,
+        "backingStorageSize": 7073049
+      },
+      "workerHeaps": [
+        {
+          "url": "http://127.0.0.1:52679/src/ideLanguage.worker.ts?worker_file&type=module",
+          "usedSize": 49537456,
+          "totalSize": 77168640,
+          "embedderHeapUsedSize": 602176,
+          "backingStorageSize": 24769154
+        }
+      ]
+    }
+  },
+  "checks": [
+    "semantic property completion",
+    "cross-file definition/reference UTF16",
+    "semantic diagnostics",
+    "actual stale worker response rejected",
+    "review stale disabled",
+    "cross-file rename one undo preserves peer",
+    "worker explicit stop"
+  ],
+  "browserErrors": []
+}

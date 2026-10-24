@@ -1,0 +1,47 @@
+{
+  "result": "pass",
+  "production": true,
+  "webBuildSha256": "6831fa50c1685d0d566ed91be2f8d7b2a299ec9c4c7e7d212cf7e0225670b2f7",
+  "builtAt": "2026-10-24T14:43:53.028Z",
+  "workerAssets": [
+    [
+      "assets/ideLanguage.worker-C6Ijxuw0.js",
+      {
+        "bytes": 6464370,
+        "sha256": "4978628bc9f74cb8ab1a6135072d0f4825c2c8e8c9c709ce304d776e120d5b91"
+      }
+    ]
+  ],
+  "languageLayout": {
+    "toolsHeight": 174.17535400390625,
+    "workbenchHeight": 316.708740234375,
+    "toolsBottom": 822.6033935546875,
+    "workbenchBottom": 822.6033935546875,
+    "outerScroll": 0,
+    "innerScroll": 203
+  },
+  "workerRequests": [
+    "http://127.0.0.1:53655/assets/ideLanguage.worker-C6Ijxuw0.js",
+    "http://127.0.0.1:53655/assets/ideLanguage.worker-C6Ijxuw0.js"
+  ],
+  "node": "v22.16.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "chromium": "156.0.8078.4",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "origin": "http://127.0.0.1:53655",
+  "storage": "fresh Playwright personal IndexedDB then same-profile reload",
+  "network": "same-host; no artificial latency; Chromium offline after first explicit worker use was cached",
+  "checks": [
+    "full product UI creates real managed files",
+    "no compiler worker before opt-in",
+    "production semantic completion/diagnostics",
+    "cross-file rename review and one undo",
+    "saved source reopen",
+    "cached compiler worker restart and diagnostics while offline"
+  ],
+  "browserErrors": []
+}
