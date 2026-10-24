@@ -1,0 +1,30 @@
+[package]
+name = "wa-canvas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+wa-core = { path = "../wa-core" }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+sha2 = "0.10"
+svgtypes = "=0.15.3"
+roxmltree = "=0.21.1"
+zip = { version = "=2.4.2", default-features = false, features = ["deflate"] }
+percent-encoding = "2.3"
+image = { version = "=0.25.10", default-features = false, features = ["png"] }
+pulldown-cmark = { version = "=0.13.4", default-features = false, features = ["html"] }
+mermaid-rs-renderer = { version = "=0.3.1", default-features = false }
+csscolorparser = { version = "=0.9.0", default-features = false, features = ["std", "named-colors"] }
+cssparser = "=0.35.0"
+rquickjs = { version = "=0.9.0", default-features = false }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+wuff = { version = "=0.2.9", default-features = false, features = ["brotli", "z"] }
+ttf-parser = "=0.25.1"
+json-patch = "=4.2.0"
+

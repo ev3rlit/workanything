@@ -1,0 +1,41 @@
+{
+  "id": "org.workanything.counter",
+  "packageVersion": "1.0.0",
+  "hostApiVersion": 1,
+  "schemaVersion": 1,
+  "title": "협업 카운터",
+  "license": "MIT",
+  "permissions": ["document.read", "document.write"],
+  "fields": [
+    {
+      "key": "count",
+      "label": "카운터",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "count": 0
+  },
+  "dataSchema": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": ["count"]
+  },
+  "renderer": {
+    "kind": "iframe",
+    "entry": "counter.html"
+  },
+  "assets": [
+    {
+      "path": "counter.html",
+      "mime": "text/html",
+      "text": "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\"><style>body{margin:0;padding:16px;font:14px system-ui,sans-serif;background:#f6f8fb;color:#172b4d}output{display:block;font-size:42px;font-weight:700;margin:10px 0}button{border:0;border-radius:6px;background:#245cd3;color:white;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5}p{font-size:12px;min-height:16px}</style><strong>협업 카운터</strong><output id=\"count\">0</output><button id=\"increment\" disabled>카운터 1 증가</button><p id=\"error\" role=\"alert\"></p><script>(()=>{const field=\"count\";let state;const count=document.getElementById('count'),button=document.getElementById('increment'),error=document.getElementById('error');workAnything.onState(value=>{state=value;count.textContent=String(value.object.data[field]??0);button.disabled=value.readOnly});button.onclick=async()=>{button.disabled=true;error.textContent='';try{await workAnything.patch({[field]:Number(state.object.data[field]??0)+1},state.revision)}catch(failure){error.textContent=failure.code==='REVISION_CONFLICT'?'다른 변경이 도착했습니다. 상태를 확인하고 다시 눌러 주세요.':failure.message}finally{button.disabled=state.readOnly}}})();</script></html>"
+    }
+  ]
+}

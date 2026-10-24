@@ -1,0 +1,557 @@
+//! Device-private owner, separate from accounts and team ACLs. Only an explicitly
+//! enabled loopback server with a private capability file exposes this API.
+use crate::{store, ApiError, ApiResult, App, Input};
+use axum::{
+    extract::{DefaultBodyLimit, State},
+    http::HeaderMap,
+    routing::post,
+    Extension, Json, Router,
+};
+use base64::{engine::general_purpose::STANDARD, Engine};
+use rusqlite::{params, Connection, OptionalExtension};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::{path::Path, sync::Arc};
+
+pub struct Capability(String);
+pub fn authorized(capability: Option<&Capability>, headers: &HeaderMap) -> bool {
+    let Some(capability) = capability else {
+        return false;
+    };
+    let Ok(token) = crate::bearer(headers) else {
+        return false;
+    };
+    store::digest(token.as_bytes())
+        .bytes()
+        .zip(capability.0.bytes())
+        .fold(0u8, |diff, (a, b)| diff | (a ^ b))
+        == 0
+}
+impl Capability {
+    pub fn read(path: &Path) -> Result<Arc<Self>, Box<dyn std::error::Error>> {
+        let metadata = std::fs::symlink_metadata(path)?;
+        if !metadata.is_file() || metadata.file_type().is_symlink() || metadata.len() > 1024 {
+            return Err("개인 저장 capability 파일이 올바르지 않습니다".into());
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            if metadata.permissions().mode() & 0o077 != 0 {
+                return Err("개인 저장 capability 파일은 0600이어야 합니다".into());
+            }
+        }
+        let token = std::fs::read_to_string(path)?;
+        if token.trim().len() != 64 || !token.trim().bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err("개인 저장 capability 형식 오류".into());
+        }
+        Ok(Arc::new(Self(store::digest(token.trim().as_bytes()))))
+    }
+}
+pub fn initialize(db: &Connection) -> ApiResult<()> {
+    db.execute_batch("CREATE TABLE IF NOT EXISTS personal_records(bucket TEXT NOT NULL,id TEXT NOT NULL,value TEXT NOT NULL,PRIMARY KEY(bucket,id)); CREATE TABLE IF NOT EXISTS personal_documents(id TEXT PRIMARY KEY,state BLOB NOT NULL,revision TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_assets(id TEXT PRIMARY KEY,canvas_id TEXT NOT NULL,name TEXT NOT NULL,mime TEXT NOT NULL,bytes BLOB NOT NULL); CREATE TABLE IF NOT EXISTS personal_commands(canvas_id TEXT NOT NULL,key TEXT NOT NULL,digest TEXT NOT NULL,result TEXT NOT NULL,PRIMARY KEY(canvas_id,key));")?;
+    db.execute_batch("CREATE TABLE IF NOT EXISTS personal_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,canvas_id TEXT NOT NULL,delta BLOB NOT NULL,actor TEXT NOT NULL);CREATE INDEX IF NOT EXISTS personal_events_canvas ON personal_events(canvas_id,seq);")?;
+    Ok(())
+}
+pub fn router() -> Router<App> {
+    Router::new().route(
+        "/personal",
+        post(call).layer(DefaultBodyLimit::max(40 * 1024 * 1024)),
+    )
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    action: String,
+    #[serde(default)]
+    payload: Value,
+}
+async fn call(
+    State(app): State<App>,
+    capability: Option<Extension<Arc<Capability>>>,
+    headers: HeaderMap,
+    Input(request): Input<Request>,
+) -> ApiResult<Json<Value>> {
+    let Some(Extension(capability)) = capability else {
+        return Err(ApiError::not_found());
+    };
+    if store::digest(crate::bearer(&headers)?.as_bytes()) != capability.0 {
+        return Err(ApiError::unauthorized());
+    }
+    let s = app.store.lock().unwrap();
+    Ok(Json(execute(&s.db, &request.action, &request.payload)?))
+}
+fn field<'a>(value: &'a Value, name: &str) -> ApiResult<&'a str> {
+    value[name]
+        .as_str()
+        .filter(|v| !v.is_empty() && v.len() < 1024)
+        .ok_or_else(|| ApiError::bad("VALIDATION_FAILED", "필수 입력을 확인하세요"))
+}
+pub(crate) fn get(db: &Connection, bucket: &str, id: &str) -> ApiResult<Option<Value>> {
+    let value: Option<String> = db
+        .query_row(
+            "SELECT value FROM personal_records WHERE bucket=? AND id=?",
+            params![bucket, id],
+            |r| r.get(0),
+        )
+        .optional()?;
+    value
+        .map(|s| serde_json::from_str(&s).map_err(|_| ApiError::internal()))
+        .transpose()
+}
+pub(crate) fn put(db: &Connection, bucket: &str, id: &str, value: &Value) -> ApiResult<()> {
+    db.execute("INSERT INTO personal_records VALUES(?,?,?) ON CONFLICT(bucket,id) DO UPDATE SET value=excluded.value",params![bucket,id,value.to_string()])?;
+    Ok(())
+}
+pub(crate) fn all(db: &Connection, bucket: &str) -> ApiResult<Vec<Value>> {
+    let mut query =
+        db.prepare("SELECT value FROM personal_records WHERE bucket=? ORDER BY rowid")?;
+    let rows = query
+        .query_map([bucket], |r| r.get::<_, String>(0))?
+        .collect::<Result<Vec<_>, _>>()?;
+    rows.into_iter()
+        .map(|s| serde_json::from_str(&s).map_err(|_| ApiError::internal()))
+        .collect()
+}
+fn require_canvas(db: &Connection, id: &str) -> ApiResult<Value> {
+    get(db, "canvases", id)?.ok_or_else(ApiError::not_found)
+}
+fn new_canvas(db: &Connection, project: &str, title: &str) -> ApiResult<Value> {
+    store::valid_title(title)?;
+    if get(db, "projects", project)?.is_none() {
+        return Err(ApiError::not_found());
+    }
+    let id = store::id();
+    let value = json!({"id":id,"projectId":project,"title":title.trim(),"createdAt":store::now()});
+    put(db, "canvases", &id, &value)?;
+    put(db, "meta", "lastCanvasId", &json!(id))?;
+    Ok(value)
+}
+fn delete_canvas(db: &Connection, id: &str) -> ApiResult<()> {
+    require_canvas(db, id)?;
+    db.execute(
+        "DELETE FROM personal_records WHERE bucket='canvases' AND id=?",
+        [id],
+    )?;
+    db.execute("DELETE FROM personal_documents WHERE id=?", [id])?;
+    db.execute("DELETE FROM personal_assets WHERE canvas_id=?", [id])?;
+    db.execute("DELETE FROM personal_commands WHERE canvas_id=?", [id])?;
+    db.execute("DELETE FROM personal_events WHERE canvas_id=?", [id])?;
+    db.execute(
+        "DELETE FROM personal_records WHERE bucket='transfers' AND substr(id,-length(?))=?",
+        params![format!(":{id}"), format!(":{id}")],
+    )?;
+    crate::personal_agents::remove_canvas(db, id)?;
+    crate::plugins::personal::remove_canvas(db, id)?;
+    Ok(())
+}
+fn asset_id(value: &Value) -> ApiResult<&str> {
+    field(value, "url")?
+        .strip_prefix("personal-asset:")
+        .filter(|id| uuid::Uuid::parse_str(id).is_ok())
+        .ok_or_else(|| ApiError::bad("ASSET_REFERENCE", "개인 첨부 주소를 확인하세요"))
+}
+pub(crate) fn execute(db: &Connection, action: &str, p: &Value) -> ApiResult<Value> {
+    let tx = rusqlite::Transaction::new_unchecked(db, rusqlite::TransactionBehavior::Immediate)?;
+    let result = execute_uncommitted(db, action, p)?;
+    tx.commit()?;
+    Ok(result)
+}
+pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> ApiResult<Value> {
+    let result = match action {
+        "pluginRequest" => crate::plugins::personal::request(db, p)?,
+        "personalAuth" => {
+            let worker = match get(db, "meta", "workerId")? {
+                Some(value) => value,
+                None => {
+                    let value = json!(format!("personal-{}", store::id()));
+                    put(db, "meta", "workerId", &value)?;
+                    value
+                }
+            };
+            json!({"scope":"personal","token":"","user":{"id":worker,"name":"나","email":""}})
+        }
+        "ensurePersonalWorkspace" => {
+            let mut projects = all(db, "projects")?;
+            if projects.is_empty() {
+                let id = store::id();
+                let project = json!({"id":id,"title":"개인 작업","role":"admin"});
+                put(db, "projects", &id, &project)?;
+                projects.push(project);
+            }
+            let mut canvases = all(db, "canvases")?;
+            if canvases.is_empty() {
+                canvases.push(new_canvas(
+                    db,
+                    projects[0]["id"].as_str().unwrap(),
+                    "새 캔버스",
+                )?);
+            }
+            let previous = get(db, "meta", "lastCanvasId")?.unwrap_or(Value::Null);
+            let last = canvases
+                .iter()
+                .find(|c| c["id"] == previous)
+                .unwrap_or(&canvases[0])["id"]
+                .clone();
+            put(db, "meta", "lastCanvasId", &last)?;
+            json!({"projects":projects,"canvases":canvases,"lastCanvasId":last})
+        }
+        "listPersonalProjects" => json!(all(db, "projects")?),
+        "savePersonalRecovery" => {
+            let project = &p["project"];
+            let canvas = &p["canvas"];
+            let project_id = field(project, "id")?;
+            let canvas_id = field(canvas, "id")?;
+            uuid::Uuid::parse_str(project_id)
+                .map_err(|_| ApiError::bad("RECOVERY", "프로젝트 ID를 확인하세요"))?;
+            uuid::Uuid::parse_str(canvas_id)
+                .map_err(|_| ApiError::bad("RECOVERY", "캔버스 ID를 확인하세요"))?;
+            store::valid_title(field(project, "title")?)?;
+            store::valid_title(field(canvas, "title")?)?;
+            if canvas["projectId"] != project_id {
+                return Err(ApiError::bad("RECOVERY", "프로젝트 연결을 확인하세요"));
+            }
+            if get(db, "projects", project_id)?.is_none() {
+                put(db, "projects", project_id, project)?;
+            }
+            if get(db, "canvases", canvas_id)?.is_none() {
+                put(db, "canvases", canvas_id, canvas)?;
+            }
+            if get(db, "meta", "workerId")?.is_none() {
+                if let Some(worker) = p["workerId"]
+                    .as_str()
+                    .filter(|id| id.starts_with("personal-") && id.len() < 128)
+                {
+                    put(db, "meta", "workerId", &json!(worker))?;
+                }
+            }
+            put(db, "meta", "lastCanvasId", &json!(canvas_id))?;
+            Value::Null
+        }
+        "createPersonalProject" => {
+            let title = field(p, "title")?;
+            store::valid_title(title)?;
+            let id = store::id();
+            let value = json!({"id":id,"title":title.trim(),"role":"admin"});
+            put(db, "projects", &id, &value)?;
+            value
+        }
+        "renamePersonalProject" | "renamePersonalCanvas" => {
+            let id = field(p, "id")?;
+            let title = field(p, "title")?;
+            store::valid_title(title)?;
+            let bucket = if action == "renamePersonalProject" {
+                "projects"
+            } else {
+                "canvases"
+            };
+            let mut value = get(db, bucket, id)?.ok_or_else(ApiError::not_found)?;
+            value["title"] = json!(title.trim());
+            put(db, bucket, id, &value)?;
+            Value::Null
+        }
+        "listPersonalCanvases" => json!(all(db, "canvases")?
+            .into_iter()
+            .filter(|c| p["projectId"].is_null() || c["projectId"] == p["projectId"])
+            .collect::<Vec<_>>()),
+        "createPersonalCanvas" => new_canvas(db, field(p, "projectId")?, field(p, "title")?)?,
+        "deletePersonalCanvas" => {
+            delete_canvas(db, field(p, "id")?)?;
+            Value::Null
+        }
+        "deletePersonalProject" => {
+            let id = field(p, "id")?;
+            for c in all(db, "canvases")?.iter().filter(|c| c["projectId"] == id) {
+                delete_canvas(db, c["id"].as_str().unwrap())?;
+            }
+            db.execute(
+                "DELETE FROM personal_records WHERE bucket='projects' AND id=?",
+                [id],
+            )?;
+            Value::Null
+        }
+        "getPersonalLastCanvas" => get(db, "meta", "lastCanvasId")?.unwrap_or(Value::Null),
+        "getPersonalTransfer" => get(db, "transfers", field(p, "key")?)?.unwrap_or(Value::Null),
+        "setPersonalTransfer" => {
+            put(db, "transfers", field(p, "key")?, &p["value"])?;
+            Value::Null
+        }
+        "deletePersonalTransfer" => {
+            db.execute(
+                "DELETE FROM personal_records WHERE bucket='transfers' AND id=?",
+                [field(p, "key")?],
+            )?;
+            Value::Null
+        }
+        "setPersonalLastCanvas" => {
+            let id = field(p, "id")?;
+            require_canvas(db, id)?;
+            put(db, "meta", "lastCanvasId", &json!(id))?;
+            Value::Null
+        }
+        "getPersonalView" => require_canvas(db, field(p, "id")?)?["view"].clone(),
+        "setPersonalView" => {
+            let id = field(p, "id")?;
+            let mut canvas = require_canvas(db, id)?;
+            for key in ["x", "y", "zoom"] {
+                let v = p["view"][key]
+                    .as_f64()
+                    .filter(|n| n.is_finite())
+                    .ok_or_else(|| ApiError::bad("VIEW", "보기 위치를 확인하세요"))?;
+                if key == "zoom" && v <= 0.0 {
+                    return Err(ApiError::bad("VIEW", "배율을 확인하세요"));
+                }
+            }
+            canvas["view"] = p["view"].clone();
+            put(db, "canvases", id, &canvas)?;
+            Value::Null
+        }
+        "putPersonalAsset" => {
+            let canvas = field(p, "canvasId")?;
+            require_canvas(db, canvas)?;
+            let name = field(p, "name")?;
+            let mime = field(p, "mime")?;
+            let bytes = STANDARD
+                .decode(p["base64"].as_str().unwrap_or(""))
+                .map_err(|_| ApiError::bad("ASSET_BYTES", "첨부 형식 오류"))?;
+            if bytes.len() > 16 * 1024 * 1024 {
+                return Err(ApiError::bad(
+                    "ASSET_TOO_LARGE",
+                    "첨부파일은 최대 16MiB입니다",
+                ));
+            }
+            let id = store::id();
+            db.execute(
+                "INSERT INTO personal_assets VALUES(?,?,?,?,?)",
+                params![id, canvas, name, mime, bytes],
+            )?;
+            json!({"id":id,"url":format!("personal-asset:{id}"),"canvasId":canvas,"name":name,"mime":mime,"size":bytes.len()})
+        }
+        "readPersonalAsset" => {
+            let (mime, bytes): (String, Vec<u8>) = db
+                .query_row(
+                    "SELECT mime,bytes FROM personal_assets WHERE id=?",
+                    [asset_id(p)?],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .optional()?
+                .ok_or_else(ApiError::not_found)?;
+            json!({"mime":mime,"base64":STANDARD.encode(bytes)})
+        }
+        "deletePersonalAsset" => {
+            db.execute("DELETE FROM personal_assets WHERE id=?", [asset_id(p)?])?;
+            Value::Null
+        }
+        "listPersonalAssets" => {
+            let mut query = db.prepare(
+                "SELECT id,name,mime,length(bytes) FROM personal_assets WHERE canvas_id=?",
+            )?;
+            let items=query.query_map([field(p,"canvasId")?],|r|{let id:String=r.get(0)?;Ok(json!({"id":id,"url":format!("personal-asset:{id}"),"canvasId":p["canvasId"],"name":r.get::<_,String>(1)?,"mime":r.get::<_,String>(2)?,"size":r.get::<_,i64>(3)?}))})?.collect::<Result<Vec<_>,_>>()?;
+            json!(items)
+        }
+        "documentContext" => {
+            let id = field(p, "id")?;
+            let canvas = require_canvas(db, id)?;
+            let saved: Option<(Vec<u8>, String)> = db
+                .query_row(
+                    "SELECT state,revision FROM personal_documents WHERE id=?",
+                    [id],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .optional()?;
+            let (bytes, revision) =
+                saved.unwrap_or_else(|| (wa_core::state(&wa_core::new_doc()), String::new()));
+            json!({"id":id,"projectId":canvas["projectId"],"title":canvas["title"],"role":"admin","revision":revision,"state":STANDARD.encode(&bytes),"objects":wa_core::objects(&wa_core::load(&bytes)?)?,"schemaVersion":1})
+        }
+        "readDocument" | "saveDocument" | "command" => {
+            let id = field(p, "id")?;
+            require_canvas(db, id)?;
+            let saved: Option<(Vec<u8>, String)> = db
+                .query_row(
+                    "SELECT state,revision FROM personal_documents WHERE id=?",
+                    [id],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .optional()?;
+            let (mut bytes, mut revision) =
+                saved.unwrap_or_else(|| (wa_core::state(&wa_core::new_doc()), String::new()));
+            let mut command_receipt = None;
+            if action == "saveDocument" {
+                let update = STANDARD
+                    .decode(p["state"].as_str().unwrap_or(""))
+                    .map_err(|_| ApiError::bad("DOCUMENT_BYTES", "문서 형식 오류"))?;
+                let (merged, objects) = wa_core::merge(&bytes, &update)?;
+                crate::plugins::validate_personal_change(db, id, &bytes, &objects, None)?;
+                if merged != bytes {
+                    bytes = merged;
+                    revision = store::id();
+                }
+            } else if action == "command" {
+                let cmd: wa_core::Command =
+                    serde_json::from_value(p["command"].clone()).map_err(|_| {
+                        ApiError::bad("VALIDATION_FAILED", "공통 명령 형식을 확인하세요")
+                    })?;
+                let hash = store::digest(p["command"].to_string().as_bytes());
+                let old: Option<(String, String)> = db
+                    .query_row(
+                        "SELECT digest,result FROM personal_commands WHERE canvas_id=? AND key=?",
+                        params![id, cmd.idempotency_key],
+                        |r| Ok((r.get(0)?, r.get(1)?)),
+                    )
+                    .optional()?;
+                if let Some((digest, result)) = old {
+                    if digest != hash {
+                        return Err(ApiError::conflict(
+                            "IDEMPOTENCY_CONFLICT",
+                            "같은 명령 ID에 다른 요청이 저장되어 있습니다",
+                        ));
+                    }
+                    return serde_json::from_str(&result).map_err(|_| ApiError::internal());
+                }
+                if cmd
+                    .expected_revision
+                    .as_ref()
+                    .is_some_and(|r| r != &revision)
+                {
+                    return Err(ApiError::conflict(
+                        "REVISION_CONFLICT",
+                        "문서를 다시 읽고 변경 의도를 확인하세요",
+                    ));
+                }
+                let applied = wa_core::command(&bytes, &cmd)?;
+                crate::plugins::validate_personal_change(db, id, &bytes, &applied.2, Some(&cmd))?;
+                bytes = applied.0;
+                let actor = match get(db, "meta", "workerId")? {
+                    Some(value) => value,
+                    None => {
+                        let value = json!(format!("personal-{}", store::id()));
+                        put(db, "meta", "workerId", &value)?;
+                        value
+                    }
+                };
+                db.execute(
+                    "INSERT INTO personal_events(canvas_id,delta,actor) VALUES(?,?,?)",
+                    params![
+                        id,
+                        applied.1,
+                        actor.as_str().ok_or_else(ApiError::internal)?
+                    ],
+                )?;
+                revision = store::id();
+                command_receipt = Some((cmd.idempotency_key, hash));
+            }
+            let objects = wa_core::objects(&wa_core::load(&bytes)?)?;
+            let mut result =
+                json!({"state":STANDARD.encode(&bytes),"revision":revision,"objects":objects});
+            if action != "readDocument" {
+                db.execute("INSERT INTO personal_documents VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET state=excluded.state,revision=excluded.revision",params![id,bytes,revision])?;
+                let mut canvas = require_canvas(db, id)?;
+                canvas["description"] = crate::dashboard::summary(&objects)["description"].clone();
+                put(db, "canvases", id, &canvas)?;
+            }
+            if let Some((key, hash)) = command_receipt {
+                db.execute(
+                    "INSERT INTO personal_commands VALUES(?,?,?,?)",
+                    params![id, key, hash, result.to_string()],
+                )?;
+            }
+            if action != "command" {
+                let latest: i64 = db.query_row(
+                    "SELECT coalesce(max(seq),0) FROM personal_events WHERE canvas_id=?",
+                    [id],
+                    |r| r.get(0),
+                )?;
+                let mut cursor = latest;
+                let mut updates = Vec::new();
+                if let Some(after) = p["afterCommand"].as_i64().filter(|n| *n >= 0) {
+                    cursor = after;
+                    let mut query=db.prepare("SELECT seq,delta,actor FROM personal_events WHERE canvas_id=? AND seq>? ORDER BY seq LIMIT 100")?;
+                    for row in query.query_map(params![id, after], |r| {
+                        Ok((
+                            r.get::<_, i64>(0)?,
+                            r.get::<_, Vec<u8>>(1)?,
+                            r.get::<_, String>(2)?,
+                        ))
+                    })? {
+                        let (seq, delta, actor) = row?;
+                        cursor = seq;
+                        updates.push(
+                            json!({"cursor":seq,"update":STANDARD.encode(delta),"actor":actor}),
+                        );
+                    }
+                }
+                result["commandCursor"] = json!(cursor);
+                result["commandUpdates"] = json!(updates);
+                result["moreCommands"] = json!(cursor < latest);
+            }
+            result
+        }
+        _ => {
+            return Err(ApiError::bad(
+                "PERSONAL_ACTION",
+                "지원하지 않는 개인 저장 동작입니다",
+            ))
+        }
+    };
+    Ok(result)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn personal_unknown_extension_preserves_payload_and_allows_geometry() {
+        let directory = tempfile::tempdir().unwrap();
+        let s = store::Store::open(&directory.path().join("personal.db")).unwrap();
+        let space = execute(&s.db, "ensurePersonalWorkspace", &Value::Null).unwrap();
+        let id = space["lastCanvasId"].clone();
+        execute(&s.db,"command",&json!({"id":id,"command":{"protocolVersion":1,"schemaVersion":1,"idempotencyKey":"import-unknown","operations":[{"type":"create","object":{"id":"unknown","kind":"plugin:org.example.uninstalled","x":0,"y":0,"width":100,"height":100,"data":{"counter":1}}}]}})).unwrap();
+        let changed = execute(
+            &s.db,
+            "command",
+            &json!({"id":id,"command":{"protocolVersion":1,"schemaVersion":1,"idempotencyKey":"alter-unknown","operations":[{"type":"patch","id":"unknown","changes":{"data":{"counter":2}}}]}}),
+        );
+        assert!(
+            changed.is_err(),
+            "미설치 확장의 원본 payload를 변경하면 안 됩니다"
+        );
+        let moved=execute(&s.db,"command",&json!({"id":id,"command":{"protocolVersion":1,"schemaVersion":1,"idempotencyKey":"move-unknown","operations":[{"type":"patch","id":"unknown","changes":{"x":50}}]}})).unwrap();
+        assert_eq!(moved["objects"][0]["x"], 50.0);
+        assert_eq!(moved["objects"][0]["data"]["counter"], 1);
+    }
+    #[test]
+    fn private_owner_has_stable_identity_no_accounts_and_common_commands() {
+        let directory = tempfile::tempdir().unwrap();
+        let s = store::Store::open(&directory.path().join("personal.db")).unwrap();
+        let a = execute(&s.db, "personalAuth", &Value::Null).unwrap();
+        assert_eq!(a, execute(&s.db, "personalAuth", &Value::Null).unwrap());
+        assert_eq!(
+            s.db.query_row("SELECT count(*) FROM users", [], |r| r.get::<_, i64>(0))
+                .unwrap(),
+            0
+        );
+        let space = execute(&s.db, "ensurePersonalWorkspace", &Value::Null).unwrap();
+        let id = space["lastCanvasId"].clone();
+        assert_eq!(
+            space,
+            execute(&s.db, "ensurePersonalWorkspace", &Value::Null).unwrap()
+        );
+        let cmd = json!({"id":id,"command":{"protocolVersion":1,"schemaVersion":1,"idempotencyKey":"personal-command","operations":[{"type":"create","object":{"id":"note","kind":"sticky","x":0,"y":0,"width":200,"height":100,"text":"개인 문서"}}]}});
+        let changed = execute(&s.db, "command", &cmd).unwrap();
+        assert_eq!(changed["objects"][0]["text"], "개인 문서");
+        assert_eq!(changed, execute(&s.db, "command", &cmd).unwrap());
+        let bad = json!({"id":id,"state":"not-base64"});
+        assert!(execute(&s.db, "saveDocument", &bad).is_err());
+        let read = execute(&s.db, "readDocument", &json!({"id":id})).unwrap();
+        assert_eq!(changed["state"], read["state"]);
+        assert_eq!(read["commandUpdates"], json!([]));
+        let events = execute(&s.db, "readDocument", &json!({"id":id,"afterCommand":0})).unwrap();
+        assert_eq!(events["commandUpdates"].as_array().unwrap().len(), 1);
+        assert_eq!(events["commandUpdates"][0]["actor"], a["user"]["id"]);
+        drop(s);
+        let s = store::Store::open(&directory.path().join("personal.db")).unwrap();
+        assert_eq!(
+            changed["state"],
+            execute(&s.db, "readDocument", &json!({"id":id})).unwrap()["state"]
+        );
+    }
+}

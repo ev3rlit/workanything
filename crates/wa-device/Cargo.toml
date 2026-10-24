@@ -1,0 +1,21 @@
+[package]
+name = "wa-device"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+base64.workspace = true
+thiserror.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "multipart", "rustls-tls-native-roots"] }
+tempfile = "3"
+fs2 = "0.4"
+sha2 = "0.10"
+
+[dev-dependencies]
+wa-canvas = { path = "../wa-canvas" }
+wa-core = { path = "../wa-core" }

@@ -1,0 +1,27 @@
+[package]
+name = "wa-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "wa"
+path = "src/main.rs"
+
+[dependencies]
+wa-core = { path = "../wa-core" }
+wa-device = { path = "../wa-device" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+uuid.workspace = true
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls-native-roots"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "process", "io-util", "signal", "macros", "fs"] }
+sha2 = "0.10"
+tempfile = "3"
+fs2 = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.28", features = ["signal", "process"] }

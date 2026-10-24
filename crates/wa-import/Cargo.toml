@@ -1,0 +1,18 @@
+[package]
+name = "wa-import"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+wa-core = { path = "../wa-core" }
+wa-canvas = { path = "../wa-canvas" }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+scraper = { version = "=0.24.0", default-features = false }
+cssparser = "=0.35.0"
+url = "2"
+base64.workspace = true

@@ -1,0 +1,27 @@
+{
+  "id": "org.workanything.device-review",
+  "packageVersion": "1.0.0",
+  "hostApiVersion": 1,
+  "schemaVersion": 1,
+  "title": "개인 기기 요청 예제",
+  "license": "MIT",
+  "permissions": [
+    "document.read"
+  ],
+  "fields": [],
+  "defaults": {},
+  "dataSchema": {
+    "type": "object"
+  },
+  "renderer": {
+    "kind": "iframe",
+    "entry": "device-review.html"
+  },
+  "assets": [
+    {
+      "path": "device-review.html",
+      "mime": "text/html",
+      "text": "<!doctype html><meta charset=\"utf-8\"><style>body{font:14px system-ui,sans-serif;margin:16px;background:#f6f8fb;color:#172b4d}button{margin:4px;padding:8px}pre{white-space:pre-wrap;overflow:auto;max-height:280px}small{display:block}</style><strong>개인 기기 요청 예제</strong><small>실행은 Rust 네이티브 창에서 검토합니다. 개인 식별자는 그 창에 입력합니다.</small><div id=\"buttons\"></div><p id=\"status\"></p><pre id=\"result\"></pre><script>(()=>{const status=document.getElementById('status'),result=document.getElementById('result');const cases=[['HTTP GET',{type:'http.get',url:'http://127.0.0.1:8080/',headers:{}}],['상대 파일 읽기',{type:'workspace.read',workspaceId:'',path:'README.md'}],['승인된 고정 코드 실행',{type:'code.run',previewId:''}],['읽기 전용 SQL',{type:'db.query',connectionId:'',query:{sql:'SELECT 1 AS value',params:[]}}]];if(typeof workAnything.device!=='function'){status.textContent='개인 기기 검토를 지원하는 Rust 네이티브 호스트가 필요합니다.';return}for(const [label,operation] of cases){const button=document.createElement('button');button.textContent=label;button.onclick=async()=>{button.disabled=true;status.textContent='별도의 Rust 창에서 요청·실행·결과 전달을 확인하세요.';try{const value=await workAnything.device(operation);result.textContent=JSON.stringify(value,null,2);status.textContent='사용자가 명시적으로 전달한 결과입니다. 문서에 자동 저장하지 않습니다.'}catch(error){status.textContent=error.code||error.message}finally{button.disabled=false}};document.getElementById('buttons').appendChild(button)}})();</script>"
+    }
+  ]
+}
