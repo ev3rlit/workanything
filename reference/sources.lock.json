@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "retrieved_date": "2026-10-20",
+  "timezone": "Asia/Seoul",
+  "purpose": "Local reference source checkouts, not WorkAnything build dependencies.",
+  "clone_depth": 1,
+  "dependencies_installed": false,
+  "builds_run": false,
+  "projects": [
+    {
+      "name": "figcraft",
+      "path": "reference/figcraft",
+      "origin": "https://github.com/storytold/figcraft.git",
+      "branch": "main",
+      "commit": "594dc8c6cf50a03b6d88abce877794f286f759b9",
+      "commit_date": "2026-10-19T22:20:57-04:00",
+      "shallow": true,
+      "version": "0.8.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "working_tree_clean": true,
+      "submodules": []
+    },
+    {
+      "name": "desigma",
+      "path": "reference/desigma",
+      "origin": "https://github.com/deepfounder-ai/desigma.git",
+      "branch": "main",
+      "commit": "db4a3cdcac0a2445d2d5ee06c79ef5451c2405ab",
+      "commit_date": "2026-10-17T12:13:37-03:00",
+      "shallow": true,
+      "version": "0.1.0",
+      "declared_license": "MIT OR Apache-2.0",
+      "working_tree_clean": true,
+      "submodules": []
+    },
+    {
+      "name": "openpencil",
+      "path": "reference/openpencil",
+      "origin": "https://github.com/ZSeven-W/openpencil.git",
+      "branch": "main",
+      "commit": "d155cd08c09cdb79f4c0a2c733dc5f9376765abd",
+      "commit_date": "2026-10-17T19:08:33+08:00",
+      "shallow": true,
+      "version": "0.8.5",
+      "declared_license": "MIT",
+      "working_tree_clean": true,
+      "submodules": [
+        {
+          "path": "vendor/agent",
+          "commit": "1bff9040acdfc5aba1cc3574cd37af868bd4a538",
+          "origin": "https://github.com/ZSeven-W/agent-rs.git",
+          "initialized": true
+        },
+        {
+          "path": "vendor/casement",
+          "commit": "ffdd672cbda3abe5cd78d056fb75683f2a74f7fe",
+          "origin": "https://github.com/ZSeven-W/casement.git",
+          "initialized": true
+        },
+        {
+          "path": "vendor/jian",
+          "commit": "338c0ba7356bef76b0cce670d49742ed456df63c",
+          "origin": "https://github.com/ZSeven-W/jian.git",
+          "initialized": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-21T01:00:00+09:00",
+  "title": "Design System: WorkAnything",
+  "extensions": {
+    "shadows": [{"name":"toolbar","value":"0 4px 14px #2026310a","purpose":"캔버스 위 도구 모음"},{"name":"dialog","value":"0 20px 80px #111c3430","purpose":"입력 대화상자"}],
+    "motion": [{"name":"state","value":"background-color .15s, color .15s","purpose":"제어 상태 변화"}],
+    "breakpoints": [{"name":"compact-desktop","value":"1200px"},{"name":"inspector-overlay","value":"960px"},{"name":"navigation-overlay","value":"700px"}]
+  },
+  "components": [
+    {"name":"주요 버튼","kind":"button","refersTo":"button-primary","description":"프로젝트·캔버스 생성과 명시적 저장","html":"<button class=\"ds-primary\">캔버스 만들기</button>","css":".ds-primary{font:550 13px system-ui;background:#2559d6;color:#fff;border:1px solid #2559d6;border-radius:6px;padding:8px 13px;cursor:pointer}.ds-primary:hover{background:#1949bc}.ds-primary:active{background:#123a9a}.ds-primary:focus-visible{outline:2px solid #2559d6;outline-offset:3px}"},
+    {"name":"보조 버튼","kind":"button","description":"공유·관리 등 보조 동작","html":"<button class=\"ds-secondary\">공유</button>","css":".ds-secondary{font:13px system-ui;background:#fff;color:#202631;border:1px solid #d9dfe8;border-radius:6px;padding:7px 11px;cursor:pointer}.ds-secondary:hover{background:#f5f7fa}.ds-secondary:active{background:#e4e9f2}.ds-secondary:focus-visible{outline:2px solid #2559d6;outline-offset:3px}"},
+    {"name":"속성 입력","kind":"input","description":"선택 오브젝트 공통 속성","html":"<label class=\"ds-field\">이름<input value=\"제품 구상\"></label>","css":".ds-field{display:flex;flex-direction:column;gap:7px;font:11px system-ui;color:#606b7b}.ds-field input{font:12px system-ui;border:1px solid #d9dfe8;border-radius:6px;padding:8px 10px;color:#202631;background:#fff}.ds-field input:focus-visible{outline:2px solid #2559d6;outline-offset:3px}"},
+    {"name":"캔버스 탐색","kind":"nav","description":"현재 프로젝트의 다중 캔버스","html":"<nav class=\"ds-nav\"><button>아이디어</button><button class=\"ds-selected\">제품 구상</button></nav>","css":".ds-nav{display:grid;gap:3px;width:210px}.ds-nav button{font:12px system-ui;text-align:left;color:#202631;background:#fff;border:0;border-radius:6px;padding:8px;cursor:pointer}.ds-nav button:hover{background:#eef1f6}.ds-nav .ds-selected{background:#eef3ff;color:#2559d6}.ds-nav button:focus-visible{outline:2px solid #2559d6;outline-offset:2px}"},
+    {"name":"협업 상태","kind":"chip","description":"연결·저장 상태 문장","html":"<span class=\"ds-saved\">서버에 저장됨</span>","css":".ds-saved{font:11px system-ui;color:#177245;padding:4px 6px}"}
+  ],
+  "narrative": {
+    "northStar":"같이 쓰는 작업대",
+    "overview":"흰 패널과 밝은 캔버스로 콘텐츠·선택·협업 상태를 읽기 쉽게 구분한다.",
+    "keyCharacteristics":["콘텐츠 중심","중립색 제어","청색 선택","문장으로 설명하는 저장·권한 상태"],
+    "rules":[{"name":"상태를 읽는 규칙","body":"저장·오프라인·권한 상태는 색과 텍스트를 함께 제공한다.","section":"colors"}],
+    "dos":["콘텐츠 제목과 본문을 우선한다","아이콘 제어에 접근성 이름을 제공한다"],
+    "donts":["실행하지 않은 기능의 성공을 표시하지 않는다"]
+  }
+}

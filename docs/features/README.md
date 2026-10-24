@@ -1,0 +1,97 @@
+# 기능 기획과 참고 분석
+
+## WorkAnything 신규 기능 기획
+
+| 기획 | 범위 | 현재 상태 |
+| --- | --- | --- |
+| [Progressive UI — shadcn 기반 실시간 목업·프로토타입](progressive-ui/README.md) | JSON 패치의 점진 조립·Spec 편집·화면 연결·Play·개인 저장·협업과 독립 검증 기준 | 2026-10-24 기획·설계안, 미구현 |
+
+신규 제품 기획은 아래 Pen 원본 분석과 구분한다. 각 폴더의 기획서와 원자료를 함께 읽으며, 라이브러리 조사나 문서 검사만으로 제품 완료를 표시하지 않는다.
+
+## Pen 1.2.18 기능별 구현 분석
+
+분석일: 2026-10-20. 대상은 제공된 **Pen 1.2.18** (`dev.pencil.desktop`)이다. 사용자가 제시한 21개 기능을 각각 독립 문서로 분석했다. “Create every detail”, “Build with structure”, “Feel right at home”은 분류 문구로, “120 FPS”는 성능 주장으로 다룬다.
+
+이 문서 세트는 실제 번들 코드·스키마·가이드에 대한 **정적 역공학**이다. Pen·번들 agent·MCP 서버·WASM을 실행하지 않았다. 기능을 직접 조작한 결과, 출력 이미지의 시각 검증, 성능 benchmark, 두 사용자의 공동 편집 검증은 없다. 현재 공개 서비스나 다른 버전에 같은 구현이 유지된다는 주장도 아니다.
+
+## 기능 목록과 읽을 내용
+
+| 분류 | 기능 문서 | 이번에 추적한 구현 |
+| --- | --- | --- |
+| Create every detail | [Pen tool](pen-tool.md) | path 생성·곡선 편집·SVG 붙여넣기 |
+| Create every detail | [Gradients](gradients.md) | linear/radial/angular, mesh patch·색 보간 |
+| Create every detail | [Shaders](shaders.md) | source 변환·SkSL RuntimeEffect·uniform·텍스처 |
+| Create every detail | [Effects](effects.md) | 효과 배열·레이어 합성·그림자·blur |
+| Create every detail | [Scale](scale.md) | 기하·텍스트·선·padding·효과의 재귀 배율 |
+| Create every detail | [Pixel grid](pixel-grid.md) | 그리드 표시와 정수·반픽셀 보정 |
+| Create every detail | [Snapping](snapping.md) | 후보 탐색·edge/center·가이드, 독립 등간격 snapping은 미확인 |
+| Build with structure | [Flex layout](flex-layout.md) | fill/hug·정렬·절대 배치·layout 계산 |
+| Build with structure | [Components](components.md) | prototype·instance·속성 override와 저장 |
+| Build with structure | [Component slots](component-slots.md) | slot 후보·고유 children·교체 계약 |
+| Build with structure | [UI libraries](ui-libraries.md) | `.lib.pen` import·별칭·복구·문서와 코드의 차이 |
+| Build with structure | [Variables](variables.md) | typed 변수·테마·참조 해석·변경 전파 |
+| Build with structure | [Layers panel](layers-panel.md) | 트리 가상화·이름·순서·숨김·재부모화 |
+| Build with structure | [Built-in design skills](built-in-design-skills.md) | 번들 가이드·스타일 registry·custom 스킬 |
+| Feel right at home | [Smooth performance / 120 FPS](smooth-performance.md) | render scheduling·culling·자산·pan/zoom, 측정 한계 |
+| Feel right at home | [Familiar shortcuts](familiar-shortcuts.md) | action registry·modifier·키보드 문맥 |
+| Feel right at home | [Measurements](measurements.md) | hover/Alt·좌표·거리 계산·화면 표시 |
+| Feel right at home | [Open design format](open-design-format.md) | JSON·public/private 스키마·로드·직렬화·복구 |
+| Feel right at home | [Export at any size](export-at-any-size.md) | Skia raster/PDF·해상도 제한·자산 settling |
+| Feel right at home | [Slides & presentations](slides-presentations.md) | deck 구조·순서·발표 모드·탐색·PDF |
+| Feel right at home | [Share your work](share-your-work.md) | snapshot/live 게시·해시·업로드·링크 접근 계약 |
+
+각 문서는 제품 동작, 데이터 모델, 실제 코드 경로, 예외와 미확인, 후속 실행 시나리오를 구분한다. WorkAnything 적용 부분은 원본 구현의 사실이 아니라 **별도 설계 제안**이다. 선택한 UI·Rust·협업 엔진이 확정됐다는 의미가 아니다.
+
+## 원본 식별과 근거 경로
+
+| 입력 | 식별 |
+| --- | --- |
+| `Pen.app/Contents/Resources/app.asar` | 235,862,899 bytes; SHA-256 `6faaaf51626805f37818da3d6a3a8af89be004b8e915042f8725d3aa9a2eb439` |
+| renderer `out/editor/assets/index.js` | 8,507,287 bytes; SHA-256 `932665e5eb0a9c7b9ef60b36b583ec0defe50ce9bcd50fc2a940d56abe2a2f46` |
+| packed 텍스트 추출본 | 389개; [추출 manifest](../analysis/evidence/extracted-files.json)의 member·크기·해시·archive offset |
+| unpacked `pen-dev` 문서 | 15개; [문서 manifest](../analysis/evidence/packaged-skill-documents.json)의 경로·크기·해시 |
+
+본문의 `out/...`, `node_modules/@ha/...`는 **ASAR member 경로**다. 로컬에서는 `.analysis/pen-extracted/` 아래 같은 상대 경로로 읽는다. 번들 가이드의 `pen-dev/...`는 `Pen.app/Contents/Resources/app.asar.unpacked/out/skills/` 아래 경로다. `.analysis`의 추출 코드는 분석 입력이며 제품 소스나 배포할 문서의 복제물이 아니다.
+
+줄 표기는 읽기 쉬운 파일의 1 기반 행 번호다. Minified renderer는 **0 기반 UTF-8 byte offset**과 함수·literal을 함께 적었다. UTF-16 JavaScript 문자열 index와 다르며, 동일 파일의 hash를 먼저 확인해야 한다. “부근” 또는 범위 표기는 주변 제어 흐름을 가리키며 exact 함수 시작점으로 해석하지 않는다. 난독화된 짧은 symbol은 이 번들에만 유효하다.
+
+## 근거 수준과 REA 범위
+
+| 수준 | 뜻 |
+| --- | --- |
+| 코드 확인 | 제공된 byte에서 실제 조건·데이터 변환·호출을 읽음; 실행 성공과 다름 |
+| 스키마 확인 | 저장·요청 타입과 제약을 확인; 모든 호출부·서버 강제와 다름 |
+| 번들 문서 주장 | 사용자·agent용 가이드의 설명; 구현 또는 실행 증명이 아님 |
+| 추론 | 관찰한 구조가 시사하는 설계 이유·적용 가능성 |
+| 미확인 | 미분석 native/WASM·서버·실행·복수 사용자·배포 환경의 영역 |
+
+기존 REA parent Evidence `ev_870bf0ef466827d8d6853497627dd7077bb763aab36c0ec87edb147ff03d10f4`는 **14개 선별 desktop/IPC/storage 파일**의 분석이다. Application coverage `partial`, semantic coverage `unknown`이다. 이번 기능 문서의 대형 renderer 제어 흐름은 직접 소스 독해로 확인했으며, 이 REA 그래프가 21개 기능 전체의 의미 분석을 완료했다고 주장하지 않는다.
+
+이번 작업에서는 원본 REA Evidence로부터 `task analysis:summary`를 실행해 새 요약을 `.analysis/task-runs/summary-7uo21g7n/summary.json`에 남겼다. 기존 Evidence ID·한계는 [기존 재현 기록](../analysis/reproduction.md)에서 확인한다. 전체 ASAR 분석의 unpacked Claude 실행 파일 해시 불일치도 해소됐다고 주장하지 않는다.
+
+## 재현과 문서 검증
+
+원본 앱·plist, 389개 추출본, 15개 가이드 **406개 파일**을 보존된 manifest의 hash와 크기로 대조했다. 결과는 `.analysis/task-runs/feature-sources-btlhmzwh/verification.json`이다. 이는 기존 기록과 입력 byte의 일치이며 게시자 신원 인증·실행 검증이 아니다.
+
+```sh
+task analysis:features:verify
+task analysis:feature-source -- out/editor/assets/index.js 'async function Nv(' --context 900 --limit 1
+task analysis:feature-source -- out/editor/assets/index.js --at 1588609 --context 1200
+task analysis:feature-source -- pen-dev/guide/components.md 'cross' --context 500
+task docs:check
+task check
+```
+
+검색 도구는 입력을 literal로 처리하고 제한된 문맥·hash·byte·행만 출력한다. 대상 코드를 import/require/eval하지 않는다. `analysis:features:verify`는 실행할 때마다 새 `.analysis/task-runs/` 기록을 만들며 이전 증거를 덮어쓰지 않는다. 추출본이 없는 환경은 [분석 재현](../analysis/reproduction.md)과 `task analysis:extract`를 먼저 확인한다. 새 추출 디렉터리는 별도 생성되므로 두 기능 task에 `--extracted-root .analysis/task-runs/<새 extract 디렉터리>/pen-extracted`를 전달한다. 이 옵션을 생략하면 기존 `.analysis/pen-extracted/`를 사용한다.
+
+`task check`는 문서 형식과 존재하는 레퍼런스 checkout 검증이다. 기능 동작·120 FPS·내보내기 품질·실시간 협업·셀프호스팅 테스트를 뜻하지 않는다.
+
+## 후속 조사에서 우선 구분할 것
+
+1. **가이드와 코드의 차이:** cross-file component 참조는 가이드의 제한 설명과 달리 library import·별칭·loader 코드가 확인된다.
+2. **포맷과 구현의 차이:** shader 문서의 WebGL fragment GLSL 표현과 실제 SkSL 변환·RuntimeEffect 경로를 구분한다.
+3. **홍보와 측정의 차이:** 큰 캔버스 최적화 코드가 있어도 120 FPS를 측정한 것은 아니다.
+4. **게시와 동기화의 차이:** live 링크 업데이트가 사람 간 동시 편집·수렴을 증명하지 않는다.
+5. **client와 서버의 차이:** access schema·signed URL이 있어도 서버 권한·회수·백업 구현은 미확인이다.
+
+WorkAnything은 [README](../../README.md), [TODO](../../TODO.md), [설계 문서](../README.md)의 **실시간 공동 편집과 완전한 셀프호스팅**을 최우선으로 유지한다. 각 문서의 확인되지 않은 동작을 제품 완료 항목으로 옮기지 않는다.
