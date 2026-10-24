@@ -220,23 +220,13 @@ function info() {
     versions: process.versions,
   };
 }
-let htmlInputNonce = null;
-function htmlPointerLockAllowed(contents, permission, details) {
-  if (permission !== "pointerLock" || !htmlInputNonce || !mainWindow ||
-      mainWindow.isDestroyed() || contents !== mainWindow.webContents ||
-      !mainWindow.isFocused() || details?.isMainFrame !== false ||
-      details.requestingUrl !== "about:srcdoc") return false;
-  const frame = contents.focusedFrame;
-  return !!frame && frame !== contents.mainFrame &&
-    frame.parent === contents.mainFrame && frame.url === "about:srcdoc" &&
-    frame.name === `workanything-html-${htmlInputNonce}`;
-}
+const htmlInput = require("./html-input.cjs").createHtmlInputGate({ window: () => mainWindow, origin: () => uiOrigin });
 function safeSession(target) {
   target.setPermissionRequestHandler((contents, permission, callback, details) =>
-    callback(htmlPointerLockAllowed(contents, permission, details)),
+    callback(htmlInput.allows(contents, permission, details)),
   );
   target.setPermissionCheckHandler((contents, permission, _origin, details) =>
-    htmlPointerLockAllowed(contents, permission, details),
+    htmlInput.allows(contents, permission, details),
   );
 }
 function protect(window) {
@@ -536,7 +526,7 @@ function createMainWindow() {
   const reportVisibility = () => {
     if (mainWindow !== ownedWindow || ownedWindow.isDestroyed()) return;
     const hidden = !ownedWindow.isVisible() || ownedWindow.isMinimized();
-    if (hidden) htmlInputNonce = null;
+    if (hidden) htmlInput.clear();
     if (hidden === lastHidden) return;
     lastHidden = hidden;
     ownedWindow.webContents.send("desktop:window-visibility", hidden);
@@ -548,7 +538,7 @@ function createMainWindow() {
   const visibilityTimer = setInterval(reportVisibility, 500);
   visibilityTimer.unref();
   mainWindow.on("closed", () => {
-    htmlInputNonce = null;
+    htmlInput.clear();
     clearInterval(visibilityTimer);
     progressiveStreams.stopAll();
     mainWindow = undefined;
@@ -557,7 +547,7 @@ function createMainWindow() {
     "did-start-navigation",
     (_event, _url, inPlace, isMainFrame) => {
       if (isMainFrame && !inPlace) {
-        htmlInputNonce = null;
+        htmlInput.clear();
         progressiveStreams.stopAll();
       }
     },
@@ -790,16 +780,7 @@ const personalActions = new Set([
   "deletePersonalTransfer",
   "savePersonalRecovery",
 ]);
-ipcMain.handle("desktop:html-input", (event, nonce, active) => {
-  if (!mainWindow || mainWindow.isDestroyed() ||
-      event.sender !== mainWindow.webContents ||
-      event.senderFrame !== mainWindow.webContents.mainFrame ||
-      new URL(event.senderFrame.url).origin !== uiOrigin ||
-      typeof nonce !== "string" || !/^[a-f0-9-]{36}$/.test(nonce) ||
-      typeof active !== "boolean") throw new Error("HTML 입력은 기본 편집 화면에서만 설정할 수 있습니다.");
-  if (active) htmlInputNonce = nonce;
-  else if (htmlInputNonce === nonce) htmlInputNonce = null;
-});
+ipcMain.handle("desktop:html-input", (event, nonce, active) => htmlInput.set(event, nonce, active));
 ipcMain.handle("desktop:window-visibility-state", async (event) => {
   if (
     !mainWindow ||

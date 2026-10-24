@@ -9,9 +9,9 @@ task desktop:dev
 Rust 서버·CLI만 `cargo build --locked -p wa-server -p wa-cli`로 debug 증분 빌드하고 Vite·현재 Electron 소스를 실행한다. 웹 production 빌드나 Electron 패키징은 하지 않는다. 새 npm 의존성을 추가하지 않고 설치된 Electron·Vite를 재사용한다.
 
 - React·CSS 변경은 실행 중인 Electron 창에 즉시 반영한다.
-- Rust·Electron main/preload·개발 실행기 변경은 명령을 다시 실행한다.
+- Electron main/preload 등 `apps/desktop/` 직접 소스가 바뀌면 기존 앱의 정상 저장·종료가 끝난 뒤 같은 프로필로 자동 재시작한다. 연속 저장은 합치고 같은 내용의 저장은 무시한다. 저장 확인 대화상자는 강제로 닫지 않는다. Rust·개발 실행기 변경은 명령을 다시 실행한다.
 - 앱을 닫거나 터미널에서 Ctrl+C를 누르면 Vite와 앱이 소유한 Rust 서버를 종료한다. 저장 확인이 필요한 경우 기존 앱의 확인 절차가 끝날 때까지 기다리며 시간 제한으로 강제 종료하지 않는다.
-- 기본 Vite 포트는 `127.0.0.1:5173`이다. 포트가 사용 중이면 다른 서버에 연결하거나 포트를 자동 변경하지 않고 실패한다.
+- 기본 Vite 포트는 `127.0.0.1:5173`이다. 사용 중이면 실행기가 Node TCP 바인딩으로 다음 빈 포트를 찾아 Vite·Electron·HMR을 같은 포트에 연결한다. 기존 서버를 종료하거나 재사용하지 않는다. `WA_DEV_PORT`를 명시하면 해당 포트를 고정하며 충돌 시 실패한다. 포트 탐색 직후 다른 프로세스가 같은 포트를 선점하면 Vite의 실제 바인딩 오류를 반환한다.
 
 개발 앱은 `WorkAnything Dev`이며 문서·설정·실행 작업 폴더를 `.analysis/desktop-dev/profile/`에 지속 보관한다. 기존 패키지의 개인 문서를 자동 복사하거나 업로드하지 않는다. 개발 프로필은 Git에서 제외되며 개발 문서를 유지하려면 이 디렉터리도 보존한다. Rust 저장 owner와 장치 실행의 기존 인증·권한 계약을 그대로 사용한다.
 
@@ -30,6 +30,8 @@ WA_DEV_PORT=5174 WA_DESKTOP_DEV_PROFILE=/absolute/path/desktop-dev-profile task 
 개발 경로는 패키징되지 않은 앱에서 명시적으로 켠 경우에만 활성화한다. 패키지에서는 개발 환경 변수를 무시한다. Node integration 비활성화, context isolation, renderer sandbox와 기존 main-process 개인 저장 bridge를 유지한다. `apps/desktop/development.cjs`를 패키지 소스 목록에도 포함해 기존 패키징 경로의 모듈 누락을 방지한다.
 
 ## 2026-10-24 새 검증
+
+아래 기록은 기본 포트 충돌도 실패시키던 당시 실행기의 검증이다. 같은 날 후속 변경에서 기본 포트 자동 선택을 추가했으며, 해당 변경의 실제 앱 실행 검증은 사용자가 진행한다.
 
 - `task desktop:test`: 개발 경로 선택·패키지 격리·기존 권한/저장/종료 계약과 Vite에 자격정보를 전달하지 않는 경계를 포함한 32개 테스트 통과.
 - 실제 `task desktop:dev`: 별도 포트·프로필에서 현재 debug Rust와 Electron을 실행했다. 사용 중인 포트의 기존 Vite는 유지하고 Electron 프로필을 만들지 않는 실패 경로, 실제 터미널 프로세스 그룹의 SIGINT 뒤 Vite 포트·자기 Rust owner PID 종료를 확인했다. [원본 결과·로그](../../.analysis/desktop-dev/lifecycle-result.json)를 보존한다.

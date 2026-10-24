@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-25",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "profile": "existing desktop-dev/profile",
+    "canvas": "Three.js · 작은 블록 월드 4"
+  },
+  "desktopUnitTests": {
+    "command": "task desktop:test",
+    "passed": 55,
+    "failed": 0
+  },
+  "manualActions": [
+    "double click -> HTML input",
+    "WASD movement",
+    "Space jump",
+    "left click remove block",
+    "3 then right click place stone",
+    "first Escape stays HTML input",
+    "second Escape actual canvas focus",
+    "desktop source change -> graceful close -> same profile restart"
+  ],
+  "relativeMouseRotationMeasured": false,
+  "sourceSha256": {
+    "apps/desktop/main.cjs": "b91e1226f5bee6d03a939ccef8fb62edd782077826f8eca2403dd46153c840e2",
+    "apps/desktop/personal-preload.cjs": "8b0e1e44ebccc8935e4ce210527917ed5ca8c4278ab2acc459058110926b9ad4",
+    "apps/desktop/html-input.cjs": "ba756c286ca57e5cc2310e9a02d1324e39150ace0ba5bfb4aaafa9c1d370de61",
+    "apps/web/src/HtmlObject.tsx": "560e657120b12b849f5ff735988522a47e0c01e8eee1e377abc7c13006ecff40",
+    "apps/web/src/htmlPreview.ts": "ee917c9fd6b5d983943a9ce48f893a69256fd7e6ee8aa59c6c07d157782ff29b",
+    "scripts/dev/desktop-dev.mjs": "bfdaa1ddab3198642681dd5d1e0adf7d700df6c8d7c8565d66609610f9ec7aa3",
+    "scripts/dev/desktop-supervisor.mjs": "cdbde47f59523dfa67627cae922e06e0dcd5097769cc3b6ca23c325638cae477"
+  }
+}

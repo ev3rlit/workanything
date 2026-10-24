@@ -26,7 +26,7 @@ async function packageApp(){
   const hashes={},webHashes={};
   try{
     try{await stat(path.join(ROOT,'node_modules/electron/dist/LICENSES.chromium.html'));}catch{await command(process.execPath,[path.join(ROOT,'node_modules/electron/install.js')],{env:{...process.env,electron_config_cache:path.join(ROOT,'.cache/electron')}});}
-    const names=['package.json','main.cjs','policy.cjs','gateway.cjs','device-relay.cjs','development.cjs','progressive-stream.cjs','personal-preload.cjs','settings-preload.cjs','settings.html','settings.js','settings.css','icon.svg']
+    const names=['package.json','main.cjs','html-input.cjs','policy.cjs','gateway.cjs','device-relay.cjs','development.cjs','progressive-stream.cjs','personal-preload.cjs','settings-preload.cjs','settings.html','settings.js','settings.css','icon.svg']
     for(const name of names){const bytes=name==='package.json'?packageBytes:await readFile(path.join(APP,name));await writeFile(path.join(source,name),name==='package.json'?JSON.stringify(configuration.stagedPackage,null,2)+'\n':bytes);hashes[`apps/desktop/${name}`]=sha(bytes);}
     for(const base of ['wa-server','wa']){const name=base+(process.platform==='win32'?'.exe':''),original=path.join(ROOT,'target',profile,name),destination=path.join(bin,name);await copyFile(original,destination);await chmod(destination,(await stat(original)).mode&0o777);hashes[`target/${profile}/${name}`]=sha(await readFile(destination));}
     const sourceWeb=await validateWebBuild(path.join(ROOT,'apps/web/dist'));

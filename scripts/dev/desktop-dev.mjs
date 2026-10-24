@@ -3,7 +3,12 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { createServer as createTcpServer } from "node:net";
 import { createServer } from "vite";
+import {
+  superviseDesktop,
+  watchDesktopSources,
+} from "./desktop-supervisor.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -12,11 +17,24 @@ if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw new Error("WA_DEV_PORT는 1~65535 포트 번호여야 합니다.");
 
 let vite,
-  child,
-  closed,
+  supervisor,
+  stopSourceWatch,
   stoppingTask,
   stopping = false;
 const cancellation = new AbortController();
+function availablePort(candidate) {
+  return new Promise((resolve, reject) => {
+    const probe = createTcpServer();
+    probe.once("error", (error) => {
+      if (error.code === "EADDRINUSE" && candidate < 65535)
+        resolve(availablePort(candidate + 1));
+      else reject(error);
+    });
+    probe.listen(candidate, "127.0.0.1", () => {
+      probe.close((error) => (error ? reject(error) : resolve(candidate)));
+    });
+  });
+}
 function launch(binary, args, options = {}) {
   const processChild = spawn(binary, args, {
     cwd: root,
@@ -36,12 +54,11 @@ function stop() {
   stopping = true;
   cancellation.abort();
   stoppingTask = (async () => {
-    if (child && child.exitCode === null && child.signalCode === null) {
-      // Keep Vite alive until the normal save/quit flow finishes. A pending
-      // save confirmation must not turn into a timed forced termination.
-      child.stdin.end();
-      await closed.catch(() => {});
-    }
+    await stopSourceWatch?.().catch((error) =>
+      console.error(`Electron 소스 감시 종료 실패: ${error.message}`),
+    );
+    // Keep Vite alive while an ordinary save/quit confirmation is pending.
+    await supervisor?.stop();
     await vite?.close();
   })();
   return stoppingTask;
@@ -66,37 +83,53 @@ try {
   else if (result.code !== 0)
     throw new Error(`Rust 빌드 실패 (${result.code ?? result.signal})`);
   else {
+    const selectedPort =
+      process.env.WA_DEV_PORT === undefined ? await availablePort(port) : port;
     vite = await createServer({
       root: path.join(root, "apps/web"),
       configFile: path.join(root, "apps/web/vite.config.ts"),
       mode: "development",
       server: {
         host: "127.0.0.1",
-        port,
+        port: selectedPort,
         strictPort: true,
-        hmr: { host: "127.0.0.1", port, protocol: "ws" },
+        hmr: { host: "127.0.0.1", port: selectedPort, protocol: "ws" },
       },
     });
     if (!stopping) await vite.listen();
     if (!stopping) {
+      const address = vite.httpServer?.address();
+      if (!address || typeof address === "string")
+        throw new Error("Vite 개발 서버의 실제 포트를 확인할 수 없습니다.");
       const env = {
         ...process.env,
-        WA_DESKTOP_DEV_URL: `http://127.0.0.1:${port}`,
+        WA_DESKTOP_DEV_URL: `http://127.0.0.1:${address.port}`,
         WA_DESKTOP_DEV_SUPERVISED: "1",
       };
       delete env.ELECTRON_RUN_AS_NODE;
-      const electron = launch(
-        require("electron"),
-        [path.join(root, "apps/desktop")],
+      stopSourceWatch = await watchDesktopSources(
+        vite.watcher,
+        path.join(root, "apps/desktop"),
+        () => supervisor?.restart(),
         {
-          env,
-          stdio: ["pipe", "inherit", "inherit"],
-          detached: process.platform !== "win32",
+          onError: (error) =>
+            console.error(`Electron 소스 감시 실패: ${error.message}`),
         },
       );
-      child = electron.child;
-      closed = electron.completion;
-      child.stdin.on("error", () => {});
+      if (stopping) await stopSourceWatch();
+      else
+        supervisor = superviseDesktop({
+          launch: () =>
+            launch(require("electron"), [path.join(root, "apps/desktop")], {
+              env,
+              stdio: ["pipe", "inherit", "inherit"],
+              detached: process.platform !== "win32",
+            }),
+          onRestart: () =>
+            console.log(
+              "Electron 소스 변경 · 저장/종료를 기다린 뒤 같은 프로필로 다시 엽니다.",
+            ),
+        });
       console.log(
         `WorkAnything Dev · React 즉시 반영 · Vite ${env.WA_DESKTOP_DEV_URL}`,
       );
@@ -104,10 +137,10 @@ try {
         `개발 데이터: ${env.WA_DESKTOP_DEV_PROFILE || path.join(root, ".analysis/desktop-dev/profile")}`,
       );
       console.log(
-        "앱을 닫거나 Ctrl+C로 종료합니다. Rust·Electron 변경은 task desktop:dev를 다시 실행하세요.",
+        "앱을 닫거나 Ctrl+C로 종료합니다. Electron 소스는 저장 후 자동 재시작하며 Rust 변경은 task desktop:dev를 다시 실행하세요.",
       );
-      const result = await closed;
-      if (!stopping && result.code !== 0)
+      const result = await supervisor?.completion;
+      if (!stopping && result?.code !== 0)
         throw new Error(`Electron 종료 (${result.code ?? result.signal})`);
     }
   }
