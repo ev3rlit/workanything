@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HUD 구성 검토</title>
+    <link rel="stylesheet" href="./styles/hud.css" />
+  </head>
+  <body class="ui-preview">
+    <main class="lab" aria-label="독립 HUD 시안">
+      <header class="masthead">
+        <div class="identity">
+          <img src="./assets/route-mark.svg" alt="" width="30" height="30" />
+          <div>
+            <p class="eyebrow">INTERFACE / 02</p>
+            <h1>상태를 읽는 화면</h1>
+          </div>
+        </div>
+        <output id="run-state" role="status">동일 CSV를 읽는 중…</output>
+      </header>
+      <section class="preview-stage" aria-label="HUD 반응형 미리보기">
+        <div id="hud" class="hud" aria-label="플레이어 상태"></div>
+        <p>게임과 같은 styles/hud.css를 사용합니다.</p>
+      </section>
+      <aside id="fatal" class="notice" role="alert" hidden></aside>
+      <section class="workbench">
+        <div>
+          <p class="eyebrow">COMPONENT CHECK</p>
+          <h2>좁은 폭에서도 분명하게</h2>
+          <p>390px와 넓은 보기에서 같은 파일을 비교하세요.</p>
+        </div>
+        <div class="controls">
+          <button id="damage" type="button">체력 −25</button
+          ><button id="restart" type="button">처음부터</button>
+        </div>
+      </section>
+      <ul
+        id="enemy-readout"
+        class="enemy-readout"
+        aria-label="CSV 대상 정보"
+      ></ul>
+      <footer>
+        이 entry는 UI 상태 검토용입니다. Three.js 장면이나 별도 게임 상태를
+        공유하지 않습니다.
+      </footer>
+    </main>
+    <script type="module" src="./src/ui-preview.js"></script>
+  </body>
+</html>

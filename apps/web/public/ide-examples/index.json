@@ -1,0 +1,277 @@
+{
+  "namespace": "workanything.ide-examples.v1",
+  "version": 1,
+  "examples": {
+    "threejs": {
+      "title": "작은 추적 실험실",
+      "totalBytes": 604073,
+      "files": [
+        {
+          "path": "assets/route-mark.svg",
+          "url": "threejs/assets/route-mark.svg",
+          "mediaType": "image/svg+xml",
+          "bytes": 332,
+          "sha256": "158b7d72be564b30f4dd4087fbf38da4ed6ade81a94ba2cba535ae6268e6c28c"
+        },
+        {
+          "path": "data/enemies.csv",
+          "url": "threejs/data/enemies.csv",
+          "mediaType": "text/csv",
+          "bytes": 123,
+          "sha256": "d95e47361d5b6124280bca909aa7660e561893c27cb126d569d9fcbd5e543733"
+        },
+        {
+          "path": "dependencies.lock.json",
+          "url": "threejs/dependencies.lock.json",
+          "mediaType": "application/json",
+          "bytes": 3229,
+          "sha256": "2b65c91b57eec3951b2b8c3ad5f85fedadd5111182ae61006426339a7626f433"
+        },
+        {
+          "path": "docs/design.md",
+          "url": "threejs/docs/design.md",
+          "mediaType": "text/markdown",
+          "bytes": 2720,
+          "sha256": "cf7a7d52efe82053ed5a2c92d7aa2e19890d2c0ff4cf24726ec240a6291408a8"
+        },
+        {
+          "path": "index.html",
+          "url": "threejs/index.html",
+          "mediaType": "text/html",
+          "bytes": 3021,
+          "sha256": "e6672c72eb0cb015c5b62650731a33ea8caa87fe7a9f082cb4545d33db9896fc"
+        },
+        {
+          "path": "package-lock.json",
+          "url": "threejs/package-lock.json",
+          "mediaType": "application/json",
+          "bytes": 847,
+          "sha256": "d6d4e0b153b001fea67d7de1ee0abc9fb3494f45261bed65f9383ba6c6adb794"
+        },
+        {
+          "path": "package.json",
+          "url": "threejs/package.json",
+          "mediaType": "application/json",
+          "bytes": 274,
+          "sha256": "8b5a70e2b9cba6307ef90d4fd4737ab31b67966b3023365023a2c9c1f1ed9892"
+        },
+        {
+          "path": "src/hud.js",
+          "url": "threejs/src/hud.js",
+          "mediaType": "text/javascript",
+          "bytes": 2360,
+          "sha256": "70769f3ae4d8ed3fe1effaae1e2fdf9d90fcaa64d4db62a6d37b6ad343bf46e2"
+        },
+        {
+          "path": "src/main.js",
+          "url": "threejs/src/main.js",
+          "mediaType": "text/javascript",
+          "bytes": 6845,
+          "sha256": "1db014ba0e73a19d887b1808d16f62172180188073da8f857dc527afe9c6c07c"
+        },
+        {
+          "path": "src/movement.js",
+          "url": "threejs/src/movement.js",
+          "mediaType": "text/javascript",
+          "bytes": 1572,
+          "sha256": "21ead0bf241251e48b14389794f916c0c7339be0e1c259de6fb35902a2f9ebc5"
+        },
+        {
+          "path": "src/simulation.js",
+          "url": "threejs/src/simulation.js",
+          "mediaType": "text/javascript",
+          "bytes": 3722,
+          "sha256": "c874efccdfd6b56885452075b0ed29dae111681bc09a35391943e71d6da84d3d"
+        },
+        {
+          "path": "src/ui-preview.js",
+          "url": "threejs/src/ui-preview.js",
+          "mediaType": "text/javascript",
+          "bytes": 1014,
+          "sha256": "e7f2986616d160177311204c81c23b8a9dc6acd924c8987e1899416db71a4898"
+        },
+        {
+          "path": "styles/hud.css",
+          "url": "threejs/styles/hud.css",
+          "mediaType": "text/css",
+          "bytes": 5156,
+          "sha256": "ad3acc4822d89c1b5858d71eaccc33a753c1156b558e5ae1d2e68c22e914cf4b"
+        },
+        {
+          "path": "ui-preview.html",
+          "url": "threejs/ui-preview.html",
+          "mediaType": "text/html",
+          "bytes": 1829,
+          "sha256": "4b9f11adca9fa9f0736f9fe71eacc74f3399388df4fdb4c8a22629cbf73b4297"
+        },
+        {
+          "path": "vendor/papaparse-LICENSE.txt",
+          "url": "shared/vendor/papaparse-LICENSE.txt",
+          "mediaType": "text/plain",
+          "bytes": 1079,
+          "sha256": "99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e"
+        },
+        {
+          "path": "vendor/papaparse-package.json",
+          "url": "shared/vendor/papaparse-package.json",
+          "mediaType": "application/json",
+          "bytes": 1398,
+          "sha256": "9277b27ee67eb8314909560b6cca5a7850d044618a5fa62c6bf67781f90aa218"
+        },
+        {
+          "path": "vendor/papaparse.js",
+          "url": "shared/vendor/papaparse.js",
+          "mediaType": "text/javascript",
+          "bytes": 19019,
+          "sha256": "2447e6807b752bc27684b951e7c5cb027558f35c94d761745578b20aacdeb31c"
+        },
+        {
+          "path": "vendor/three-LICENSE.txt",
+          "url": "shared/vendor/three-LICENSE.txt",
+          "mediaType": "text/plain",
+          "bytes": 1081,
+          "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+        },
+        {
+          "path": "vendor/three-package.json",
+          "url": "shared/vendor/three-package.json",
+          "mediaType": "application/json",
+          "bytes": 3672,
+          "sha256": "f9c474a27c920b9435353a6235968f4453436bee0444fac7e5fd289c8fa463de"
+        },
+        {
+          "path": "vendor/three.js",
+          "url": "shared/vendor/three.js",
+          "mediaType": "text/javascript",
+          "bytes": 540881,
+          "sha256": "97b537966fdbb3d649c0f6bdbd05689bd58db5895ad176d20044f1c977e1dc52"
+        },
+        {
+          "path": "workanything.project.json",
+          "url": "threejs/workanything.project.json",
+          "mediaType": "application/json",
+          "bytes": 436,
+          "sha256": "aace53bea630240db382e5b9fd805b0936545d7421c93f762045d4eb74d59d8c"
+        },
+        {
+          "path": "source.lock.json",
+          "url": "threejs/source.lock.json",
+          "mediaType": "application/json",
+          "bytes": 3463,
+          "sha256": "3c87545a5266e787124495986d9680e120e45f8653eb91be5743933d3568202f"
+        }
+      ]
+    },
+    "web": {
+      "title": "작은 상점",
+      "totalBytes": 41484,
+      "files": [
+        {
+          "path": "assets/still-life.svg",
+          "url": "web/assets/still-life.svg",
+          "mediaType": "image/svg+xml",
+          "bytes": 649,
+          "sha256": "5e8c44fa432444b9d6608c2797ca782649fea4766d480fe75035713f32597d5a"
+        },
+        {
+          "path": "data/products.csv",
+          "url": "web/data/products.csv",
+          "mediaType": "text/csv",
+          "bytes": 153,
+          "sha256": "fd3cfc514af7ceb62b5eaefc407ff3a44c40ab25d7a1e7ec964ca6f29371c47e"
+        },
+        {
+          "path": "dependencies.lock.json",
+          "url": "web/dependencies.lock.json",
+          "mediaType": "application/json",
+          "bytes": 1469,
+          "sha256": "ff4886aa0f0d1a9568b09bd405f592a19879a14c4d43205c545c568ae17941bc"
+        },
+        {
+          "path": "docs/design.md",
+          "url": "web/docs/design.md",
+          "mediaType": "text/markdown",
+          "bytes": 1588,
+          "sha256": "4409e40f89774824b6f290bc9020d3b45677e784b0424abe6038b5b4fc5efa33"
+        },
+        {
+          "path": "index.html",
+          "url": "web/index.html",
+          "mediaType": "text/html",
+          "bytes": 2505,
+          "sha256": "88dfa8e4548fad37cced63ac2715803fbca3d5dfbcd72277acb47aec645d1b6e"
+        },
+        {
+          "path": "package-lock.json",
+          "url": "web/package-lock.json",
+          "mediaType": "application/json",
+          "bytes": 541,
+          "sha256": "51943356b12d15566bf6d74101c18a1716095aa1913a737158e2104dbc34b18d"
+        },
+        {
+          "path": "package.json",
+          "url": "web/package.json",
+          "mediaType": "application/json",
+          "bytes": 240,
+          "sha256": "2a6b684376b0e8fe562b57b904f61dfa49743ac0528e8224fc20eeefede5d380"
+        },
+        {
+          "path": "pages/catalog.html",
+          "url": "web/pages/catalog.html",
+          "mediaType": "text/html",
+          "bytes": 2236,
+          "sha256": "7ba6ad227ee52a9f2370f0bda27acb9dbc4bfb50cbef114d361b5f8ec8bc0b6e"
+        },
+        {
+          "path": "src/catalog.js",
+          "url": "web/src/catalog.js",
+          "mediaType": "text/javascript",
+          "bytes": 4149,
+          "sha256": "9e6b648396e48c7e13686899bff0c105fc416e035de29fcb16467a692d7954f1"
+        },
+        {
+          "path": "styles/catalog.css",
+          "url": "web/styles/catalog.css",
+          "mediaType": "text/css",
+          "bytes": 3625,
+          "sha256": "41ecc4cf62ac10a99871b76a782e40328a99974eac0479debe8ecfb9212ba2a9"
+        },
+        {
+          "path": "vendor/papaparse-LICENSE.txt",
+          "url": "shared/vendor/papaparse-LICENSE.txt",
+          "mediaType": "text/plain",
+          "bytes": 1079,
+          "sha256": "99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e"
+        },
+        {
+          "path": "vendor/papaparse-package.json",
+          "url": "shared/vendor/papaparse-package.json",
+          "mediaType": "application/json",
+          "bytes": 1398,
+          "sha256": "9277b27ee67eb8314909560b6cca5a7850d044618a5fa62c6bf67781f90aa218"
+        },
+        {
+          "path": "vendor/papaparse.js",
+          "url": "shared/vendor/papaparse.js",
+          "mediaType": "text/javascript",
+          "bytes": 19019,
+          "sha256": "2447e6807b752bc27684b951e7c5cb027558f35c94d761745578b20aacdeb31c"
+        },
+        {
+          "path": "workanything.project.json",
+          "url": "web/workanything.project.json",
+          "mediaType": "application/json",
+          "bytes": 429,
+          "sha256": "d203f5bcc69f0a4e55eb1ac6c9b501d58efe8731be259f6db29d9b3398f52e30"
+        },
+        {
+          "path": "source.lock.json",
+          "url": "web/source.lock.json",
+          "mediaType": "application/json",
+          "bytes": 2404,
+          "sha256": "cb39a6ed7e2e14c940056bc0bf4ca7483f14398eb204dd3d7e72639f7e946ab6"
+        }
+      ]
+    }
+  }
+}

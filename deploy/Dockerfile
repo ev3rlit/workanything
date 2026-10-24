@@ -8,7 +8,28 @@ COPY apps/browser-host/package.json ./apps/browser-host/package.json
 COPY apps/native-host/package.json ./apps/native-host/package.json
 RUN ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 COPY apps/web/ ./apps/web/
+# The web TypeScript project includes browser E2E source imports of this typed
+# host module; keep its source/declaration available without starting the host.
+COPY apps/ide-host/ ./apps/ide-host/
+COPY crates/wa-core/src/ui-presentation-rules.json ./crates/wa-core/src/ui-presentation-rules.json
+COPY docs/features/progressive-ui/third-party-notices.txt ./docs/features/progressive-ui/third-party-notices.txt
 RUN npm run build
+
+# Optional, explicitly started static IDE snapshot host. The Linux-native
+# esbuild package comes from the same lock-based npm install as the web build.
+# The normal server runtime below does not include Node or this host.
+FROM node:22.14.0-bookworm-slim AS ide-host
+WORKDIR /app
+COPY --from=web /src/node_modules/esbuild ./node_modules/esbuild
+COPY --from=web /src/node_modules/@esbuild ./node_modules/@esbuild
+COPY apps/ide-host/main.mjs ./apps/ide-host/main.mjs
+ARG WA_IDE_SOURCE_SHA=unknown
+LABEL org.workanything.ide.source-sha=$WA_IDE_SOURCE_SHA
+USER node
+ENV WA_IDE_PORT=4792 WA_IDE_APP_ORIGIN=http://127.0.0.1:4780
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+    CMD node -e "fetch('http://localhost:'+process.env.WA_IDE_PORT+'/health',{headers:{Origin:process.env.WA_IDE_APP_ORIGIN,Authorization:'Bearer '+process.env.WA_IDE_HOST_TOKEN}}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "apps/ide-host/main.mjs"]
 
 FROM rust:1.88.0-bookworm AS rust
 WORKDIR /src

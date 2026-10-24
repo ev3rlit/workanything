@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>작은 추적 실험실 · Three.js 파일 예제</title>
+    <link rel="stylesheet" href="./styles/hud.css" />
+  </head>
+  <body>
+    <main class="lab" aria-label="작은 추적 실험실">
+      <header class="masthead">
+        <div class="identity">
+          <img src="./assets/route-mark.svg" alt="" width="30" height="30" />
+          <div>
+            <p class="eyebrow">FIELD NOTES / 01</p>
+            <h1>작은 추적 실험실</h1>
+          </div>
+        </div>
+        <output id="run-state" role="status">파일을 읽는 중…</output>
+      </header>
+      <section class="playfield" aria-label="Three.js 실행 화면">
+        <div
+          id="scene"
+          tabindex="0"
+          aria-label="실행 입력: WASD 또는 방향키로 이동, Space로 밀어내기"
+        ></div>
+        <div id="hud" class="hud" aria-label="플레이어 상태"></div>
+        <div class="scene-caption">
+          <span>WASD / 방향키 이동 · Space 밀어내기</span
+          ><output id="position" aria-label="이동 위치">x 0.00 · z 0.00</output>
+        </div>
+      </section>
+      <aside id="fatal" class="notice" role="alert" hidden></aside>
+      <section class="workbench" aria-label="데이터와 실행 제어">
+        <div>
+          <p class="eyebrow">LIVE INPUT</p>
+          <h2>CSV가 움직임을 바꿉니다</h2>
+          <p>
+            data/enemies.csv의 speed · maxHp를 바꾸고 새 실행으로 비교하세요.
+          </p>
+        </div>
+        <div class="controls">
+          <button id="restart" type="button">처음부터</button
+          ><button id="capture" type="button">화면 캡처</button>
+        </div>
+      </section>
+      <ul
+        id="enemy-readout"
+        class="enemy-readout"
+        aria-label="CSV 대상 정보"
+      ></ul>
+      <details class="diagnostics">
+        <summary>진단과 조작 안내</summary>
+        <p>
+          실행 입력을 켠 뒤 화면을 클릭하세요. Escape는 캔버스 편집으로
+          돌아갑니다. 한글 입력 조합 중에는 게임 단축키를 처리하지 않습니다.
+          숨겨진 페이지는 시뮬레이션을 멈춥니다.
+        </p>
+        <button id="lose-context" type="button">WebGL context 손실 시험</button>
+        <p id="context-status">context 정상</p>
+        <output id="frame-count" aria-label="렌더 프레임 수">0 frames</output>
+      </details>
+      <details id="capture-result" class="capture-result" hidden>
+        <summary>임시 캡처 · 실행 종료 시 삭제</summary>
+        <img id="capture-preview" alt="이 실행의 고정 캡처" />
+      </details>
+      <footer>
+        합성 예제 데이터 · 게임 규칙은 이 프로젝트의 소스에만 있습니다.
+      </footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

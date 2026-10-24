@@ -4,6 +4,8 @@
 
 이 구성은 자체 계정·협업 서버·SQLite·첨부 저장을 한 설치에서 실행하기 위한 소스 빌드 구성이다. 외부 AI 서비스나 WorkAnything 유료 계정이 필요하지 않다. 배포 파일이 존재하는 것과 별도 Linux 환경에서 설치·협업·복구 검증을 통과한 것은 구분한다. 실제 실행 증거는 별도 검증 기록으로 확인한다.
 
+캔버스 IDE의 선택 정적 실행 호스트는 [IDE 호스트 설치 절차](ide-host/README.md)를 따른다. 기본 서버 이미지의 실행 경계를 유지하며, 별도 Node target·개인 연결 키·앱과 실행 hostname 분리 및 명시적 실행을 사용한다.
+
 과거 Linux 입력기·native 능력 검증의 전용 도구와 fixture 이미지는 2026-10-24에 제거했다. 결과는 아래 실행 기록에 보존하며 일반 `task check`의 성공만으로 해당 OS 경로를 통과했다고 표시하지 않는다.
 
 `task verify:linux-desktop`는 위 도구 runtime을 재사용해 현재 Linux Rust·실제 WorkAnything main.cjs·생산 웹·BrowserHost를 동결/빌드한 제품 통합 시험이다. [실제 7경로·OS 비교와 제한](../docs/design/linux-desktop-verification.md)을 확인한다. standalone 창 시험이나 Linux installer 검증을 대신하지 않는다.

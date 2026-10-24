@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "title": "작은 상점",
+  "source": "managed",
+  "profiles": {
+    "static": {
+      "kind": "web-static",
+      "version": 1,
+      "lockPath": "dependencies.lock.json",
+      "update": "reload-new-snapshot"
+    }
+  },
+  "entries": {
+    "main": {
+      "path": "index.html",
+      "profileId": "static"
+    },
+    "secondary": {
+      "path": "pages/catalog.html",
+      "profileId": "static"
+    }
+  }
+}

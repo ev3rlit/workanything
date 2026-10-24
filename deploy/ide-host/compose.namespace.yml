@@ -1,0 +1,28 @@
+# Linux namespace-local browser/installations. This preserves the loopback-only
+# host; it does not publish the IDE port to the Docker Desktop host machine.
+# Use this instead of compose.yml above, not together with its host networking.
+services:
+  ide-host:
+    image: ${WA_IDE_IMAGE:-workanything-ide-host:0.1.0}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: ide-host
+    network_mode: service:workanything
+    depends_on:
+      workanything:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+    environment:
+      WA_IDE_APP_ORIGIN: http://127.0.0.1:4780
+      WA_IDE_PORT: ${WA_IDE_PORT:-4792}
+      WA_IDE_HOST_TOKEN: ${WA_IDE_HOST_TOKEN:?set a private random token of at least 32 characters}
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 10s

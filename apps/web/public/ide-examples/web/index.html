@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>작은 상점 · CSV 웹 예제</title>
+    <link rel="stylesheet" href="./styles/catalog.css" />
+  </head>
+  <body>
+    <main class="shop" aria-label="CSV 기반 상품 목록">
+      <header class="shop-heading">
+        <div>
+          <p class="issue">THE SMALL STORE / VOL. 04</p>
+          <h1>좋은 물건을<br />천천히 고릅니다.</h1>
+          <p class="intro">
+            작은 상점의 주간 입고 목록. 상품과 가격, 재고는 같은 CSV 파일에서
+            읽습니다.
+          </p>
+        </div>
+        <img
+          src="./assets/still-life.svg"
+          alt="직접 그린 가방, 컵, 노트의 도형 일러스트"
+          width="180"
+          height="150"
+        />
+      </header>
+      <section class="inventory-heading">
+        <div>
+          <p class="issue">THIS WEEK</p>
+          <h2>선반 위의 목록</h2>
+        </div>
+        <label class="search"
+          ><span>상품 찾기</span
+          ><input
+            id="filter"
+            type="search"
+            placeholder="이름 또는 분류"
+            autocomplete="off"
+        /></label>
+      </section>
+      <p id="status" role="status">data/products.csv를 읽는 중…</p>
+      <p id="failure" class="failure" role="alert" hidden></p>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            상품 이름·금액·재고
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">상품</th>
+              <th scope="col">분류</th>
+              <th scope="col" class="number">가격</th>
+              <th scope="col" class="number">재고</th>
+            </tr>
+          </thead>
+          <tbody id="products"></tbody>
+        </table>
+      </div>
+      <section class="total">
+        <span>표시된 재고 평가액</span
+        ><output id="total" aria-label="재고 평가액">—</output>
+      </section>
+      <footer>
+        <p>합성 예제 데이터입니다. 구매·결제 기능은 없습니다.</p>
+        <p>
+          data/products.csv를 고치고 새 snapshot을 실행해 이름·가격·합계를
+          비교하세요.
+        </p>
+        <a href="./pages/catalog.html">같은 소스의 중첩 entry 열기 →</a>
+      </footer>
+    </main>
+    <script type="module" src="./src/catalog.js"></script>
+  </body>
+</html>
