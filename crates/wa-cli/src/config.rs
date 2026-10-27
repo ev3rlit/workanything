@@ -17,6 +17,16 @@ pub struct Config {
     pub skills: BTreeMap<String, PathBuf>,
     #[serde(default)]
     pub adapters: BTreeMap<String, crate::agent::Profile>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub browser_design: Option<BrowserDesignLink>,
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct BrowserDesignLink {
+    pub id: String,
+    pub server: String,
+    pub token: String,
 }
 
 #[derive(Serialize, Deserialize)]

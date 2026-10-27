@@ -754,6 +754,7 @@ function menu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
 const personalActions = new Set([
+  "uiDesignSelection",
   "personalAuth",
   "ensurePersonalWorkspace",
   "listPersonalProjects",

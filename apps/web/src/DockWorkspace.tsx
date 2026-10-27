@@ -353,6 +353,47 @@ export default function DockWorkspace(props: Props) {
         );
     }
   }, []);
+  const openTool = useCallback(
+    (tool: DockTool) => {
+      const current = modelRef.current;
+      const existing = current.getNodeById(tool);
+      if (existing) {
+        // Reveal the tool even when another tabset was maximized.
+        const maximized = current.getMaximizedTabset();
+        if (maximized && existing.getParent()?.getId() !== maximized.getId())
+          current.doAction(Actions.maximizeToggle(maximized.getId()));
+        current.doAction(Actions.selectTab(tool));
+      } else {
+        const remembered = current.getNodeById(
+          tool === "explorer" ? "navigation" : "properties",
+        );
+        const target =
+          remembered instanceof TabSetNode
+            ? remembered
+            : (current.getActiveTabset() ?? current.getFirstTabSet());
+        if (target)
+          current.doAction(
+            Actions.addTab(
+              {
+                type: "tab",
+                id: tool,
+                name: DOCK_LABELS[tool],
+                component: tool,
+              },
+              target.getId(),
+              remembered || compactRef.current
+                ? DockLocation.CENTER
+                : tool === "explorer"
+                  ? DockLocation.LEFT
+                  : DockLocation.RIGHT,
+              -1,
+              true,
+            ),
+          );
+      }
+    },
+    [toggleTool],
+  );
   const split = (count: 1 | 2 | 4) => {
     if (composing) {
       setNotice("한글 입력을 마친 뒤 탭을 이동하세요.");
@@ -745,8 +786,14 @@ export default function DockWorkspace(props: Props) {
               inspector: slots.inspector,
               canvas: target,
               visible,
+              contextActive:
+                active &&
+                activeCanvas === id &&
+                !!model.getNodeById(dockCanvasId(id)),
               onActivate: () => activate(id),
               toggleTool,
+              openTool,
+              showCanvas: () => openCanvas(item),
             }}
           />
         );

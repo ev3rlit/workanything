@@ -1,5 +1,17 @@
 # 화면 참고 자료
 
+[UI 시안 실제 화면](ui-design-surface-2026-10-27/README.md)은 인디 아케이드의 데스크톱·모바일·전체 페이지, 혼합 발표·모의 테스트·개인 CLI·분할 선택·portable 복원 결과를 보존한다. 실제 macOS IME의 별도 CUA 입력 근거와 자동 제품 검사 범위를 구분한다.
+
+[디자인 시스템 오브젝트](design-system-2026-10-25/README.md)는 사용자가 제공한 Stitch 참고 화면과 새 React 오브젝트의 견본·원문 편집·목업 적용 화면을 구분한다. YAML 편집·개인 저장/재열기·오류 복구의 브라우저 실행과 미실행 협업·Electron 범위를 기록한다.
+
+[디자인 기준표 화면 확인 기록](design-foundation-2026-10-25/README.md)은 생성 UI 확인과 최종 캡처 도구의 빈 이미지 실패를 구분한다.
+
+[디자인 프로토타이핑 B 후속 화면](design-prototyping-b-2026-10-25/README.md)은 도구 행 분리 후 웹·Electron 가림 행렬, 실제 권한/충돌/중단 복구와 일반 제어를 기록한다.
+
+[디자인 프로토타이핑 기준선](design-prototyping-baseline-2026-10-25/README.md)과 [B 구현 후 화면](design-prototyping-2026-10-25/README.md)은 실제 개인/팀 웹·Electron의 관찰과 개선 후 회귀 캡처를 구분한다.
+
+[Google Stitch 미니멀 UX 벤치마크](stitch-ux-2026-10-25/README.md)는 실제 Stitch 상태 10장의 JPEG와 WorkAnything 분석 캔버스의 실제 표시 PNG를 보존한다. [분석과 첨부 포함 캔버스](../analysis/stitch-ux-2026-10-25/README.md)를 함께 확인한다.
+
 [HTML 오브젝트 실제 입력·블록 게임 후속](html-input-2026-10-25/README.md)은 구 main/신 preload 원인과 같은 프로필의 실제 이동·점프·좌/우클릭 블록 편집·두 번 Escape 포커스 복귀를 기록한다.
 
 [2026-10-25 실제 JavaScript 기기 디버거](canvas-ide-debugger-2026-10-25/README.md)는 source SHA를 확인한 중단점·지역 변수·범위·step·stale·새 snapshot과 paused 실행의 정리를 확인한 후속 화면이다. 기존 native·일반 Browser/Preview 회귀와 문서 role 변경의 별도 근거를 함께 기록했다.

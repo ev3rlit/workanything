@@ -78,6 +78,12 @@ async fn call(
         return Err(ApiError::unauthorized());
     }
     let s = app.store.lock().unwrap();
+    if request.action == "uiDesignSelection" {
+        return Ok(Json(crate::ui_selection::personal_publish(
+            &s.db,
+            &request.payload,
+        )?));
+    }
     Ok(Json(execute(&s.db, &request.action, &request.payload)?))
 }
 fn field<'a>(value: &'a Value, name: &str) -> ApiResult<&'a str> {

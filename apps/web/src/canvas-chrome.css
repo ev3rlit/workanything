@@ -1,0 +1,82 @@
+.canvas-workspace {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.canvas-chrome-top,
+.canvas-chrome-bottom {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 7px 10px;
+  background: var(--surface, #fff);
+  min-width: 0;
+}
+.canvas-chrome-top {
+  border-bottom: 1px solid var(--line, #e1e5eb);
+  z-index: 40;
+}
+.canvas-chrome-bottom {
+  border-top: 1px solid var(--line, #e1e5eb);
+  z-index: 35;
+}
+.canvas-workspace > .canvas-surface {
+  min-width: 0;
+  min-height: 0;
+}
+.canvas-workspace .canvas-chrome-top .canvas-toolbar {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: auto;
+  max-width: 100%;
+  flex: 1 1 450px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  box-shadow: none;
+}
+.canvas-workspace .canvas-chrome-top .team-canvas-tools {
+  position: relative;
+  inset: auto;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.canvas-workspace .canvas-chrome-top .object-menu {
+  top: calc(100% + 8px);
+}
+.canvas-workspace .canvas-chrome-bottom .zoom-controls {
+  position: relative;
+  inset: auto;
+  margin-left: auto;
+  flex-wrap: wrap;
+  box-shadow: none;
+}
+.canvas-workspace .canvas-chrome-bottom .selection-actions {
+  position: relative;
+  inset: auto;
+  transform: none;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-shadow: none;
+}
+.canvas-workspace .canvas-chrome-bottom .canvas-help {
+  position: static;
+  margin-right: auto;
+}
+.canvas-workspace .canvas-chrome-top .presentation-warnings {
+  flex-basis: 100%;
+}
+@media (max-width: 700px) {
+  .canvas-chrome-top,
+  .canvas-chrome-bottom {
+    padding: 6px;
+    gap: 6px;
+  }
+}

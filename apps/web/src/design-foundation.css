@@ -1,0 +1,119 @@
+.foundation-panel {
+  min-width: 0;
+}
+.foundation-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.foundation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 10px;
+}
+.foundation-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.foundation-panel select,
+.foundation-panel input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+}
+.foundation-panel details {
+  margin-block: 12px;
+}
+.foundation-panel summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.foundation-tokens fieldset {
+  border: 0;
+  padding: 6px 0 14px;
+  margin: 0;
+  min-width: 0;
+}
+.foundation-tokens legend {
+  padding: 0;
+  font-weight: 600;
+}
+.foundation-token-field {
+  margin-block: 8px;
+  min-width: 0;
+}
+.foundation-token-input {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.foundation-token-input input.foundation-color-picker {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  padding: 2px;
+}
+.foundation-swatch {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.foundation-target {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-block: 7px;
+  font-size: 12px;
+}
+.foundation-target input {
+  margin-top: 3px;
+  flex: none;
+}
+.foundation-target span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.foundation-target small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.foundation-board-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.foundation-review {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 12px;
+}
+.foundation-change {
+  display: grid;
+  gap: 3px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.foundation-change code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: 11px;
+}
+.foundation-change small {
+  color: var(--muted);
+}
+.foundation-source .cm-editor {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--line);
+}
+.foundation-panel .field-error {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

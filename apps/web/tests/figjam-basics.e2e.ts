@@ -58,7 +58,9 @@ async function open(page: Page, base: string, id: string, auth: Auth) {
     auth,
   );
   await page.reload();
-  await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+  await expect(page.locator(".save-status")).toContainText(
+    "팀 서버에 동기화됨",
+  );
 }
 const object = (
   id: string,
@@ -81,11 +83,16 @@ const object = (
   contentVersion: 1,
   data,
 });
-async function select(page: Page, title: string) {
+async function showTool(page: Page, title: "레이어" | "속성") {
+  await page.getByRole("tab", { name: title, exact: true }).click();
+}
+async function select(page: Page, title: string, modifiers: "Shift"[] = []) {
+  await showTool(page, "레이어");
   await page
     .getByRole("listbox", { name: "캔버스 오브젝트", exact: true })
     .getByRole("option", { name: title, exact: true })
-    .click();
+    .click({ modifiers });
+  await showTool(page, "속성");
 }
 async function add(page: Page, title: string) {
   await page
@@ -283,9 +290,7 @@ test("도형선택·공동레이블·연결선과섹션·실제세Mermaid문법"
     await page.getByLabel("Y", { exact: true }).fill("80");
     await page.getByLabel("Y", { exact: true }).press("Tab");
     await page.locator(".inspector-editor [contenteditable=true]").fill("검토");
-    await page
-      .getByRole("option", { name: "시작 도형", exact: true })
-      .click({ modifiers: ["Shift"] });
+    await select(page, "시작 도형", ["Shift"]);
     await page.getByRole("button", { name: "연결", exact: true }).click();
     await expect
       .poll(async () =>
@@ -319,9 +324,11 @@ test("도형선택·공동레이블·연결선과섹션·실제세Mermaid문법"
     await page.getByLabel("오브젝트 이름", { exact: true }).fill("검토 영역");
     await page.getByLabel("X", { exact: true }).fill("800");
     await page.getByLabel("X", { exact: true }).press("Tab");
+    await showTool(peer, "레이어");
     await expect(
       peer.getByRole("option", { name: "검토 영역", exact: true }),
     ).toBeVisible();
+    await showTool(peer, "속성");
     const diagrams = [
       object(
         "mermaid-flow",

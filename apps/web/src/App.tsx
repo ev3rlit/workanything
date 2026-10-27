@@ -804,6 +804,7 @@ export function Editor({
   const layerList = useRef<HTMLDivElement>(null);
   const leftToggle = useRef<HTMLButtonElement>(null);
   const rightToggle = useRef<HTMLButtonElement>(null);
+  const [commandHost, setCommandHost] = useState<HTMLDivElement | null>(null);
   const closePanel = useCallback(
     (side: "left" | "right") => {
       if (side === "left") {
@@ -817,7 +818,7 @@ export function Editor({
     [setLeftOpen, setRightOpen],
   );
   useEffect(() => {
-    if (!active) return;
+    if (!active && !dock?.contextActive) return;
     const escape = (event: KeyboardEvent) => {
       if (
         event.key !== "Escape" ||
@@ -825,6 +826,11 @@ export function Editor({
         document.querySelector("dialog[open]")
       )
         return;
+      if (dock?.contextActive && !dock.visible) {
+        event.preventDefault();
+        dock.showCanvas();
+        return;
+      }
       if (window.innerWidth <= 960 && (leftOpen || rightOpen)) {
         event.preventDefault();
         closePanel(rightOpen ? "right" : "left");
@@ -834,7 +840,7 @@ export function Editor({
     return () => {
       window.removeEventListener("keydown", escape);
     };
-  }, [active, closePanel, leftOpen, rightOpen]);
+  }, [active, closePanel, leftOpen, rightOpen, dock]);
   const [rename, setRename] = useState(false),
     [transferOpen, setTransferOpen] = useState(false),
     [historyOpen, setHistoryOpen] = useState(false),
@@ -978,7 +984,7 @@ export function Editor({
         <EditorPart
           docked={!!dock}
           target={dock?.header}
-          show={!dock || active}
+          show={!dock || dock.contextActive}
         >
           <header className="editor-header">
             <div className="header-start">
@@ -1050,6 +1056,7 @@ export function Editor({
               </span>
             </div>
             <div className="header-end">
+              <div className="editor-command-host" ref={setCommandHost} />
               <div className="presence-avatars" title="현재 참여자">
                 <span className="avatar">{auth.user.name.slice(0, 1)}</span>
                 {state.peers.map((peer) => (
@@ -1169,7 +1176,7 @@ export function Editor({
           <EditorPart
             docked={!!dock}
             target={dock?.explorer}
-            show={!dock || active}
+            show={!dock || dock.contextActive}
           >
             <aside className="editor-sidebar">
               <button
@@ -1390,6 +1397,12 @@ export function Editor({
                 projectId={project.id}
                 title={canvas.title}
                 active={active}
+                commandHost={commandHost ?? undefined}
+                commandActive={!dock || dock.contextActive}
+                onOpenInspector={() => {
+                  if (dock) dock.openTool("inspector");
+                  else setRightOpen(true);
+                }}
               />
             ) : (
               <div className="workspace-access-restricted" role="note">
@@ -1415,16 +1428,20 @@ export function Editor({
           <EditorPart
             docked={!!dock}
             target={dock?.inspector}
-            show={!dock || active}
+            show={!dock || dock.contextActive}
           >
             <>
               <button
-                className="mobile-inspector-close"
+                className={
+                  dock && !dock.visible
+                    ? "dock-inspector-return"
+                    : "mobile-inspector-close"
+                }
                 aria-label="속성 패널 닫기"
-                onClick={() => closePanel("right")}
+                onClick={() => (dock ? dock.showCanvas() : closePanel("right"))}
               >
                 <X size={17} />
-                닫기
+                {dock && !dock.visible ? "캔버스로 돌아가기" : "닫기"}
               </button>
               <PanelBoundary className="inspector">
                 <Inspector
@@ -1435,6 +1452,7 @@ export function Editor({
                   userName={auth.user.name}
                   projectId={project.id}
                   readOnly={!session.editable}
+                  onSelectObject={(id) => setSelected([id])}
                 />
               </PanelBoundary>
             </>

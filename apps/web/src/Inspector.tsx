@@ -1,4 +1,5 @@
 import { ActiveEditorSurface } from "./EditorActivity";
+import UiDraftRecoveryPanel from "./UiDraftRecoveryPanel";
 import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import {
   AlignLeft,
@@ -34,6 +35,7 @@ const CodeExecutionPanel = lazy(() => import("./CodeExecutionPanel"));
 const ImageReviewPanel = lazy(() => import("./ImageReviewPanel"));
 const MediaPanel = lazy(() => import("./MediaPanel"));
 const ProgressivePanel = lazy(() => import("./ProgressivePanel"));
+const DesignFoundationPanel = lazy(() => import("./DesignFoundationPanel"));
 const HtmlInspector = lazy(() => import("./HtmlObject"));
 const CanvasIdeContent = lazy(() =>
   import("./CanvasIdePanel").then((module) => ({
@@ -175,6 +177,7 @@ export default function Inspector({
   plugins,
   projectId,
   readOnly = false,
+  onSelectObject,
 }: {
   session: DocumentSession;
   state: SessionStatus;
@@ -183,6 +186,7 @@ export default function Inspector({
   userName: string;
   projectId: string;
   readOnly?: boolean;
+  onSelectObject?: (id: string) => void;
 }) {
   const [uploadError, setUploadError] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -249,6 +253,50 @@ export default function Inspector({
   const comments = state.objects.filter(
     (item) => item.kind === "comment" && item.data.objectId === object?.id,
   );
+  if (
+    selected.length > 1 &&
+    state.objects.some(
+      (item) => selected.includes(item.id) && item.kind === "ui-screen",
+    )
+  )
+    return (
+      <aside className="inspector">
+        <div className="panel-heading">
+          <h2>{selected.length}개 선택</h2>
+        </div>
+        <UiDraftRecoveryPanel
+          session={session}
+          objects={state.objects}
+          onSelectObject={onSelectObject}
+        />
+        <section className="inspector-section">
+          <Suspense fallback={<p>디자인 기준 준비 중…</p>}>
+            <DesignFoundationPanel
+              session={session}
+              state={state}
+              selected={selected}
+              onSelectObject={onSelectObject}
+              readOnly={!editable}
+            />
+          </Suspense>
+          <p>시안을 수정하거나 시연하려면 화면 하나를 선택하세요.</p>
+          <p className="fine-print">
+            여러 오브젝트의 복제·삭제는 캔버스 도구에서 할 수 있습니다.
+          </p>
+          {state.objects
+            .filter((item) => selected.includes(item.id))
+            .map((item) => (
+              <button
+                key={item.id}
+                className="secondary"
+                onClick={() => onSelectObject?.(item.id)}
+              >
+                {item.title || item.kind} 선택
+              </button>
+            ))}
+        </section>
+      </aside>
+    );
   if (!object)
     return (
       <aside className="inspector">
@@ -275,6 +323,20 @@ export default function Inspector({
             <dd>내 변경 실행 취소</dd>
           </dl>
         </div>
+        <UiDraftRecoveryPanel
+          session={session}
+          objects={state.objects}
+          onSelectObject={onSelectObject}
+        />
+        <Suspense fallback={<p>디자인 기준 준비 중…</p>}>
+          <DesignFoundationPanel
+            session={session}
+            state={state}
+            selected={selected}
+            onSelectObject={onSelectObject}
+            readOnly={!editable}
+          />
+        </Suspense>
         <div className="local-boundary">
           <strong>사용 중인 AI 도구와 연결</strong>
           <p>
@@ -299,6 +361,28 @@ export default function Inspector({
         <span className="kind-label">{plugin?.title ?? object.kind}</span>
       </div>
       <div className="inspector-scroll">
+        {object.kind === "markdown" || object.kind === "ui-screen" ? (
+          <Suspense fallback={<p>디자인 기준 준비 중…</p>}>
+            <DesignFoundationPanel
+              session={session}
+              state={state}
+              selected={selected}
+              onSelectObject={onSelectObject}
+              readOnly={!editable}
+            />
+          </Suspense>
+        ) : null}
+        {object.kind === "design-system" ? (
+          <p className="fine-print">
+            오브젝트 위 선택 도구에서 테마와 DESIGN.md를 편집하고 목업에 적용할
+            수 있습니다.
+          </p>
+        ) : null}
+        <UiDraftRecoveryPanel
+          session={session}
+          objects={state.objects}
+          onSelectObject={onSelectObject}
+        />
         {object.kind === "html" ? (
           <Suspense fallback={<p>HTML 편집 준비 중…</p>}>
             <HtmlInspector
@@ -329,12 +413,15 @@ export default function Inspector({
             </Suspense>
           )
         ) : null}
-        {object.kind === "ui-screen" ? (
+        {object.kind === "ui-screen" &&
+        (object.data.designFoundation as { role?: string } | undefined)
+          ?.role !== "board" ? (
           <Suspense fallback={<p>UI 편집 준비 중…</p>}>
             <ProgressivePanel
               key={object.id}
               object={object}
               session={session}
+              onSelectObject={onSelectObject}
             />
           </Suspense>
         ) : null}
@@ -359,36 +446,48 @@ export default function Inspector({
                 value={object.y}
                 onChange={(y) => update({ y })}
               />
-              <NumberField
-                label="너비"
-                value={object.width}
-                min={1}
-                onChange={(width) => update({ width })}
-              />
-              <NumberField
-                label="높이"
-                value={object.height}
-                min={1}
-                onChange={(height) => update({ height })}
-              />
-            </div>
-            <div className="property-grid">
-              <label className="field-label">
-                색상
-                <div className="color-control">
-                  <input
-                    aria-label="오브젝트 색상"
-                    type="color"
-                    value={
-                      /^#[\da-f]{6}$/i.test(object.color)
-                        ? object.color
-                        : "#ffffff"
-                    }
-                    onChange={(e) => update({ color: e.target.value })}
+              {object.kind !== "ui-design" ? (
+                <>
+                  <NumberField
+                    label="너비"
+                    value={object.width}
+                    min={1}
+                    onChange={(width) => update({ width })}
                   />
-                  <span>{object.color}</span>
-                </div>
-              </label>
+                  <NumberField
+                    label="높이"
+                    value={object.height}
+                    min={1}
+                    onChange={(height) => update({ height })}
+                  />
+                </>
+              ) : null}
+            </div>
+            {object.kind === "ui-design" ? (
+              <p className="fine-print">
+                보기 폭은 시안 선택 도구에서 바꿉니다. 전체 높이는 콘텐츠에 맞춰
+                계산되며 스타일은 반응형 원문에서 수정합니다.
+              </p>
+            ) : null}
+            <div className="property-grid">
+              {object.kind !== "ui-design" ? (
+                <label className="field-label">
+                  색상
+                  <div className="color-control">
+                    <input
+                      aria-label="오브젝트 색상"
+                      type="color"
+                      value={
+                        /^#[\da-f]{6}$/i.test(object.color)
+                          ? object.color
+                          : "#ffffff"
+                      }
+                      onChange={(e) => update({ color: e.target.value })}
+                    />
+                    <span>{object.color}</span>
+                  </div>
+                </label>
+              ) : null}
               {!["ide-project", "ide-file", "ide-view"].includes(
                 object.kind,
               ) ? (

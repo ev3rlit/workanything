@@ -32,6 +32,8 @@ import {
 import { slideHtml, slidesPdf } from "./presentation";
 import "./team.css";
 import StaticFrame from "./StaticFrame";
+import { createPortal } from "react-dom";
+import UiDesignViewer from "./UiDesignViewer";
 type Camera = Pick<CameraPresence, "x" | "y" | "zoom">;
 export default function TeamCanvasTools({
   session,
@@ -41,6 +43,7 @@ export default function TeamCanvasTools({
   camera,
   setCamera,
   surface,
+  interactionRoot,
   projectId,
   title,
   enabled = true,
@@ -52,6 +55,7 @@ export default function TeamCanvasTools({
   camera: Camera;
   setCamera: (value: Camera) => void;
   surface: RefObject<HTMLDivElement | null>;
+  interactionRoot?: RefObject<HTMLDivElement | null>;
   projectId: string;
   title: string;
   enabled?: boolean;
@@ -73,6 +77,9 @@ export default function TeamCanvasTools({
   const stage = useRef<HTMLDivElement>(null),
     savedCamera = useRef<Camera | null>(null),
     cameraRef = useRef(camera);
+  const [testing, setTesting] = useState(false);
+  const savedSelection = useRef<string[] | null>(null),
+    savedFocus = useRef<HTMLElement | null>(null);
   cameraRef.current = camera;
   const scopedFrames = frames.filter((f) =>
       (chosen ?? frames.map((o) => o.id)).includes(f.id),
@@ -105,8 +112,23 @@ export default function TeamCanvasTools({
     },
     [session, surface, setCamera, setSelected],
   );
+  useEffect(() => {
+    setTesting(false);
+  }, [current?.id]);
   const stop = useCallback(() => {
     setActive(null);
+    setTesting(false);
+    if (savedSelection.current) {
+      setSelected(savedSelection.current);
+      savedSelection.current = null;
+    }
+    const focusTarget = savedFocus.current;
+    savedFocus.current = null;
+    requestAnimationFrame(() =>
+      (focusTarget?.isConnected ? focusTarget : surface.current)?.focus({
+        preventScroll: true,
+      }),
+    );
     session.presence({ presentation: { active: false } }, true);
     if (savedCamera.current) {
       setCamera(savedCamera.current);
@@ -114,19 +136,48 @@ export default function TeamCanvasTools({
     }
     if (document.fullscreenElement === stage.current)
       void document.exitFullscreen().catch(() => undefined);
-  }, [session, setCamera]);
-  const start = useCallback((ids: string[]) => {
-    if (!ids.length) {
-      setError("발표할 최상위 프레임을 선택하세요.");
-      return;
-    }
-    savedCamera.current ??= cameraRef.current;
-    setFollow("");
-    setActive(ids);
-    setPosition(0);
-    setOpen(false);
-    setError("");
-  }, []);
+  }, [session, setCamera, setSelected, surface]);
+  const start = useCallback(
+    (ids: string[]) => {
+      if (!ids.length) {
+        setError("발표할 최상위 프레임을 선택하세요.");
+        return;
+      }
+      savedCamera.current ??= cameraRef.current;
+      savedSelection.current ??= [...selected];
+      savedFocus.current ??=
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      setTesting(false);
+      setFollow("");
+      setActive(ids);
+      setPosition(0);
+      setOpen(false);
+      setError("");
+    },
+    [selected],
+  );
+  useEffect(() => {
+    const open = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      if (enabled && detail?.canvasId === session.canvasId)
+        start([detail.objectId]);
+    };
+    window.addEventListener("workanything:ui-design-viewer", open);
+    const exit = (event: Event) => {
+      if (
+        enabled &&
+        (event as CustomEvent).detail?.canvasId === session.canvasId
+      )
+        stop();
+    };
+    window.addEventListener("workanything:ui-design-viewer-exit", exit);
+    return () => {
+      window.removeEventListener("workanything:ui-design-viewer", open);
+      window.removeEventListener("workanything:ui-design-viewer-exit", exit);
+    };
+  }, [enabled, session, start, stop]);
   useEffect(() => {
     if (!enabled) return;
     // The shared presence transport throttles continuous motion and flushes its final value.
@@ -168,7 +219,7 @@ export default function TeamCanvasTools({
   }, [enabled, follow, state.peers, state.connection, setCamera, surface]);
   useEffect(() => {
     if (!enabled) return;
-    const node = surface.current;
+    const node = interactionRoot?.current ?? surface.current;
     if (!node) return;
     const cancel = (event: Event) => {
       if (
@@ -179,13 +230,15 @@ export default function TeamCanvasTools({
         return;
       setFollow("");
     };
-    node.addEventListener("pointerdown", cancel);
-    node.addEventListener("wheel", cancel);
+    // Chrome portals stop React bubbling to avoid canvas gestures. Manual
+    // controls must still end follow before their own pan/zoom is applied.
+    node.addEventListener("pointerdown", cancel, true);
+    node.addEventListener("wheel", cancel, true);
     return () => {
-      node.removeEventListener("pointerdown", cancel);
-      node.removeEventListener("wheel", cancel);
+      node.removeEventListener("pointerdown", cancel, true);
+      node.removeEventListener("wheel", cancel, true);
     };
-  }, [enabled, surface]);
+  }, [enabled, surface, interactionRoot]);
   useEffect(() => {
     if (!enabled) return;
     const update = () => {
@@ -219,6 +272,7 @@ export default function TeamCanvasTools({
     const controller = new AbortController();
     setHtml("");
     setWarnings([]);
+    if (current.kind === "ui-design") return () => controller.abort();
     void slideHtml(current, session, controller.signal)
       .then((result) => {
         if (!controller.signal.aborted) {
@@ -239,6 +293,12 @@ export default function TeamCanvasTools({
   useEffect(() => {
     if (!enabled || !active) return;
     const key = (event: KeyboardEvent) => {
+      if (testing && event.key !== "Escape") return;
+      if (
+        event.key !== "Escape" &&
+        (event.target as HTMLElement).closest(".ui-design-viewer")
+      )
+        return;
       if (
         event.isComposing ||
         (event.target as HTMLElement).closest(
@@ -277,7 +337,7 @@ export default function TeamCanvasTools({
     };
     window.addEventListener("keydown", key, true);
     return () => window.removeEventListener("keydown", key, true);
-  }, [enabled, active, stop]);
+  }, [enabled, active, stop, testing]);
   useEffect(() => {
     const update = () => setFull(document.fullscreenElement === stage.current);
     document.addEventListener("fullscreenchange", update);
@@ -394,8 +454,8 @@ export default function TeamCanvasTools({
               </button>
             </header>
             <p>
-              최상위 프레임·섹션만 발표합니다. 순서는 팀 문서에 저장되며 undo할
-              수 있습니다.
+              문서·다이어그램·프레임·UI 시안을 함께 발표합니다. 순서는 팀 문서에
+              저장되며 실행 취소할 수 있습니다.
             </p>
             <div className="team-actions">
               <button onClick={() => setChosen(frames.map((f) => f.id))}>
@@ -528,82 +588,93 @@ export default function TeamCanvasTools({
           출력 참고: {warnings.join(" · ")}
         </div>
       ) : null}
-      {active ? (
-        <div
-          className="presentation-stage"
-          ref={stage}
-          role="region"
-          aria-label="프레임 발표"
-          onPointerDown={(e) => e.stopPropagation()}
-          tabIndex={-1}
-        >
-          <header>
-            <div>
-              <strong>{current?.title ?? "프레임 없음"}</strong>
-              <span>
-                {position + 1} / {active.length} · 정적 문서 보기
-              </span>
-            </div>
-            <button
-              aria-label="발표 전체 화면"
-              onClick={() =>
-                void (
-                  full
-                    ? document.exitFullscreen()
-                    : stage.current?.requestFullscreen()
-                )?.catch(() =>
-                  setError(
-                    "전체 화면을 열 수 없습니다. 브라우저 권한을 확인하세요.",
-                  ),
-                )
-              }
+      {active
+        ? createPortal(
+            <div
+              className="presentation-stage"
+              ref={stage}
+              role="region"
+              aria-label="프레임 발표"
+              onPointerDown={(e) => e.stopPropagation()}
+              tabIndex={-1}
             >
-              <Maximize size={18} />
-              {full ? "화면 복귀" : "전체 화면"}
-            </button>
-            <button aria-label="발표 종료" onClick={stop}>
-              <X size={19} />
-              종료
-            </button>
-          </header>
-          <div className="presentation-slide">
-            {html ? (
-              <StaticFrame
-                title={`발표 슬라이드 ${current?.title}`}
-                html={html}
-                width={size.width}
-                height={size.height}
-              />
-            ) : (
-              <p role="status">슬라이드를 준비하는 중…</p>
-            )}
-          </div>
-          <footer>
-            <button
-              aria-label="이전 슬라이드"
-              disabled={position === 0}
-              onClick={() => setPosition((i) => i - 1)}
-            >
-              <ChevronLeft size={18} />
-              이전
-            </button>
-            <span>← → 이동 · Home / End · Esc 종료</span>
-            <button
-              aria-label="다음 슬라이드"
-              disabled={position === active.length - 1}
-              onClick={() => setPosition((i) => i + 1)}
-            >
-              다음
-              <ChevronRight size={18} />
-            </button>
-          </footer>
-          {warnings.length ? (
-            <p className="presentation-warnings">
-              정적 보기 참고: {warnings.join(" · ")}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+              <header>
+                <div>
+                  <strong>{current?.title ?? "프레임 없음"}</strong>
+                  <span>
+                    {position + 1} / {active.length} ·{" "}
+                    {testing ? "시안 테스트" : "발표"}
+                  </span>
+                </div>
+                <button
+                  aria-label="발표 전체 화면"
+                  onClick={() =>
+                    void (
+                      full
+                        ? document.exitFullscreen()
+                        : stage.current?.requestFullscreen()
+                    )?.catch(() =>
+                      setError(
+                        "전체 화면을 열 수 없습니다. 브라우저 권한을 확인하세요.",
+                      ),
+                    )
+                  }
+                >
+                  <Maximize size={18} />
+                  {full ? "화면 복귀" : "전체 화면"}
+                </button>
+                <button aria-label="발표 종료" onClick={stop}>
+                  <X size={19} />
+                  종료
+                </button>
+              </header>
+              <div className="presentation-slide">
+                {current?.kind === "ui-design" ? (
+                  <UiDesignViewer
+                    key={current.id}
+                    object={current}
+                    session={session}
+                    onMode={setTesting}
+                  />
+                ) : html ? (
+                  <StaticFrame
+                    title={`발표 슬라이드 ${current?.title}`}
+                    html={html}
+                    width={size.width}
+                    height={size.height}
+                  />
+                ) : (
+                  <p role="status">슬라이드를 준비하는 중…</p>
+                )}
+              </div>
+              <footer>
+                <button
+                  aria-label="이전 슬라이드"
+                  disabled={position === 0}
+                  onClick={() => setPosition((i) => i - 1)}
+                >
+                  <ChevronLeft size={18} />
+                  이전
+                </button>
+                <span>← → 이동 · Home / End · Esc 종료</span>
+                <button
+                  aria-label="다음 슬라이드"
+                  disabled={position === active.length - 1}
+                  onClick={() => setPosition((i) => i + 1)}
+                >
+                  다음
+                  <ChevronRight size={18} />
+                </button>
+              </footer>
+              {warnings.length ? (
+                <p className="presentation-warnings">
+                  정적 보기 참고: {warnings.join(" · ")}
+                </p>
+              ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

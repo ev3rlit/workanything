@@ -80,6 +80,18 @@ if mode == "inspect" {
     ])
 } else if mode == "target" && args.count == 2 {
     try emit(["mode": "read-only", "target": try checkedTarget(URL(fileURLWithPath: args[1]), requireFocus: false).1])
+} else if mode == "focus-owned" && args.count == 2 {
+    // Electron's CDP focus can report DOM focus without activating its native
+    // process. Activate only the freshly created, identity-checked fixture PID.
+    let manifest = URL(fileURLWithPath: args[1])
+    let (fixture, before) = try checkedTarget(manifest, requireFocus: false)
+    guard let app = NSRunningApplication(processIdentifier: fixture.pid), !app.isTerminated else {
+        throw Failure(message: "OWNED_FIXTURE_GONE")
+    }
+    let activated = app.activate(options: [.activateIgnoringOtherApps])
+    usleep(150_000)
+    try emit(["mode": "focus-owned", "activated": activated, "before": before,
+              "after": try checkedTarget(manifest, requireFocus: false).1])
 } else if mode == "restore" && args.count == 2 {
     guard let source = enabledSources().first(where: { property($0, kTISPropertyInputSourceID) as? String == args[1] }) else { throw Failure(message: "SOURCE_NOT_ENABLED") }
     let status = TISSelectInputSource(source)
@@ -125,7 +137,7 @@ if mode == "inspect" {
     try emit(result)
     if failed { exit(1) }
 } else {
-    throw Failure(message: "Expected inspect, target MANIFEST, hangul MANIFEST, hangul-escape MANIFEST or restore SOURCE_ID")
+    throw Failure(message: "Expected inspect, target MANIFEST, focus-owned MANIFEST, hangul MANIFEST, hangul-escape MANIFEST or restore SOURCE_ID")
 }
 }
 do { try main() } catch {

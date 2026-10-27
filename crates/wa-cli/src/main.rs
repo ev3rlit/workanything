@@ -4,6 +4,7 @@ mod api;
 mod browser;
 mod capabilities;
 mod config;
+mod design;
 mod device_session;
 mod history;
 mod ide;
@@ -17,6 +18,7 @@ mod process_guard;
 mod progressive_stream;
 mod runtime;
 mod snapshots;
+mod ui;
 
 use api::{Api, Failure, Result};
 use clap::{Args, Parser, Subcommand};
@@ -54,6 +56,9 @@ struct Cli {
         conflicts_with = "token"
     )]
     personal_secret_file: Option<PathBuf>,
+    /// design connect로 허용한 브라우저 개인 캔버스에 공통 조회/명령을 전달합니다. 팀 인증을 덮어쓰지 않습니다.
+    #[arg(long,global=true,conflicts_with_all=["local_owner","personal_secret_file","token","server"])]
+    browser: bool,
     /// 데스크톱의 0600 device.json. 실행만 이 기기로 보내고 문서는 --server에 저장합니다.
     #[arg(long, env = "WA_DEVICE_DESCRIPTOR", global = true)]
     device_descriptor: Option<PathBuf>,
@@ -74,6 +79,12 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Action {
+    /// 자유 생성 Tailwind 시안의 생성·실제 내부 선택 조회·즉시 수정입니다.
+    #[command(subcommand)]
+    Design(design::Action),
+    /// UI 화면의 명시 파일 제안·필드별 충돌 검토·공통 uiApply 적용. 모델 출력은 명령이 아닙니다.
+    #[command(subcommand)]
+    Ui(ui::Action),
     /// 관리형 IDE 파일의 조회·검색과 원문 SHA/revision을 확인한 편집 제안입니다.
     #[command(subcommand)]
     Ide(ide::Action),
@@ -386,6 +397,11 @@ fn emit_failure(request_id: &str, error: Failure) -> ! {
 }
 
 fn run(cli: Cli) -> Result<Value> {
+    if let Action::Ui(action) = &cli.command {
+        if let Some(result) = ui::offline(action) {
+            return result;
+        }
+    }
     if let Action::Personal(options) = &cli.command {
         return personal::run(options, cli.timeout);
     }
@@ -394,6 +410,23 @@ fn run(cli: Cli) -> Result<Value> {
     }
     let path = config::location(cli.config.as_deref())?;
     let mut config = config::load(&path)?;
+    if cli.browser && config.browser_design.is_none() {
+        return Err(Failure::input(
+            "브라우저 개인 작업에서 CLI 연결 파일을 발급하고 wa design connect로 먼저 연결하세요",
+        ));
+    }
+    let explicit_authority = cli.local_owner.is_some()
+        || cli.personal_secret_file.is_some()
+        || cli.token.is_some()
+        || std::env::var_os("WA_SERVER").is_some()
+        || std::env::args()
+            .any(|argument| argument == "--server" || argument.starts_with("--server="));
+    let browser_link =
+        if cli.browser || (!explicit_authority && matches!(&cli.command, Action::Design(_))) {
+            config.browser_design.as_ref()
+        } else {
+            None
+        };
     let local_only = matches!(&cli.command,Action::Capabilities(options) if options.local_only);
     let (server, delivery) = if let Some(root) = &cli.local_owner {
         if local_only {
@@ -408,18 +441,26 @@ fn run(cli: Cli) -> Result<Value> {
             (endpoint, Some(details))
         }
     } else {
-        (cli.server.clone(), None)
+        (
+            browser_link
+                .map(|link| link.server.clone())
+                .unwrap_or_else(|| cli.server.clone()),
+            None,
+        )
     };
     let normalized = Api::new(&server, None, cli.timeout)?.server;
     let token = if let Some(file) = cli.personal_secret_file.as_deref() {
         Some(personal::read_token(file)?)
     } else {
         cli.token
+            .or_else(|| browser_link.map(|link| link.token.clone()))
             .or_else(|| config.credentials.get(&normalized).cloned())
     };
     let api =
         Api::new(&normalized, token, cli.timeout)?.with_device(cli.device_descriptor.as_deref())?;
     match cli.command {
+        Action::Design(action) => design::run(&api, action, &path, &mut config, cli.timeout),
+        Action::Ui(action) => ui::run(&api, action),
         Action::Ide(action) => ide::run(&api, action),
         Action::Personal(_) => unreachable!(),
         Action::Device(_) => unreachable!(),

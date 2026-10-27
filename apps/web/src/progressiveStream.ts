@@ -22,6 +22,22 @@ export type UiStreamEvent = {
   elements: number;
   patches: number;
 };
+export type UiOutputEnvelope = Readonly<{
+  kind: "undecided" | "plain" | "json" | "jsonl";
+  /** Only an actual closing delimiter sets this; it does not mark the run ready. */
+  closed: boolean;
+}>;
+export type UiStreamOptions = {
+  /** Partial requests start from the reviewed UI; this does not create received events. */
+  initialUi?: boolean;
+  allowScreenMetadata?: boolean;
+  validateComplete?: (screen: UiScreen) => string[];
+};
+type UiTransportSpec = UiSpec &
+  Pick<UiScreen, "theme" | "design" | "viewport" | "images">;
+const metadataKeys = ["theme", "design", "viewport", "images"] as const;
+const trimEnvelopeWhitespace = (value: string) =>
+  value.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, "");
 
 /** Framing/limits belong to the product; actual SpecStream compilation belongs to json-render. */
 export class UiStreamRun {
@@ -30,9 +46,15 @@ export class UiStreamRun {
   screen: UiScreen;
   status: "streaming" | "ready" | "canceled" | "error" = "streaming";
   capability: "patch-stream" | "final-only";
-  private compiler = createSpecStreamCompiler<UiSpec>();
-  private decoder = new TextDecoder("utf-8", { fatal: true });
+  private compiler = createSpecStreamCompiler<UiTransportSpec>();
+  // Keep a BOM in the decoder output so exactly one boundary BOM is handled
+  // in the same way for string chunks and arbitrarily split byte chunks.
+  private decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
   private buffer = "";
+  private finalContent = "";
+  private firstText = true;
+  private envelopeKind: UiOutputEnvelope["kind"] = "undecided";
+  private fenceClosed = false;
   private size = 0;
   private sequence = 0;
   private seen = new Map<number, string>();
@@ -41,16 +63,67 @@ export class UiStreamRun {
     readonly runId: string,
     baseline: UiScreen,
     capability: "patch-stream" | "final-only" = "patch-stream",
+    private readonly options: UiStreamOptions = {},
   ) {
     this.screen = {
       ...structuredClone(baseline),
-      ui: { root: "", elements: {} },
-      interactions: {},
+      ui: options.initialUi
+        ? structuredClone(baseline.ui)
+        : { root: "", elements: {} },
+      interactions: structuredClone(baseline.interactions),
     };
     this.capability = capability;
+    this.compiler.reset({
+      ...(options.initialUi ? structuredClone(baseline.ui) : {}),
+      ...(options.allowScreenMetadata
+        ? Object.fromEntries(
+            metadataKeys
+              .filter((key) => baseline[key] !== undefined)
+              .map((key) => [key, structuredClone(baseline[key])]),
+          )
+        : {}),
+    });
+  }
+  get envelope(): UiOutputEnvelope {
+    return Object.freeze({ kind: this.envelopeKind, closed: this.fenceClosed });
+  }
+  /** Recognizes only one optional outer JSON/JSONL fence; content stays untouched. */
+  private contentLine(raw: string): string | null {
+    const line = trimEnvelopeWhitespace(raw);
+    if (!line)
+      return this.fenceClosed || this.envelopeKind === "undecided" ? null : raw;
+    if (this.fenceClosed)
+      throw Error("출력 코드 펜스 뒤의 설명·추가 블록은 허용하지 않습니다.");
+    if (this.envelopeKind === "undecided") {
+      if (line === "```json" || line === "```jsonl") {
+        this.envelopeKind = line === "```json" ? "json" : "jsonl";
+        return null;
+      }
+      if (line.startsWith("```"))
+        throw Error(
+          "출력은 JSON/JSONL 또는 바깥쪽 json·jsonl 코드 펜스 하나만 허용합니다.",
+        );
+      this.envelopeKind = "plain";
+    }
+    if (
+      line === "```" &&
+      (this.envelopeKind === "json" || this.envelopeKind === "jsonl")
+    ) {
+      this.fenceClosed = true;
+      return null;
+    }
+    if (line.startsWith("```"))
+      throw Error(
+        "중첩·다중 코드 펜스 또는 지원하지 않는 출력 언어는 허용하지 않습니다.",
+      );
+    return raw;
   }
   cancel() {
     if (this.status === "streaming") this.status = "canceled";
+  }
+  /** A local transport/start error is not a fabricated incoming patch event. */
+  stopWithError(message: string) {
+    if (this.status === "streaming") this.fail(message);
   }
   private fail(message: string) {
     this.errors.push(message);
@@ -132,51 +205,95 @@ export class UiStreamRun {
       this.fail("스트림 크기 제한을 초과했습니다.");
       return false;
     }
-    this.buffer += chunk.text;
+    let text = chunk.text;
+    if (this.firstText && text.length) {
+      this.firstText = false;
+      if (text.startsWith("\uFEFF")) text = text.slice(1);
+    }
+    this.buffer += text;
     const receivedAt = chunk.receivedAt ?? Date.now();
     let patches = 0;
+    let recorded = false;
+    const recordPatches = () => {
+      if (!patches || recorded) return;
+      this.events.push({
+        seq: chunk.seq,
+        receivedAt,
+        appliedAt: Date.now(),
+        elements: Object.keys(this.screen.ui.elements).length,
+        patches,
+      });
+      recorded = true;
+    };
     try {
-      if (this.capability === "final-only") {
-        if (!chunk.done) return false;
-        const candidate = JSON.parse(this.buffer);
-        const ui = candidate.ui ?? candidate;
-        const screen = { ...this.screen, ui };
-        const errors = validateScreen(screen);
-        if (errors.length) throw Error(errors.join("\n"));
-        this.screen = screen;
-        patches = 1;
+      const consume = (raw: string, newline: boolean) => {
+        const content = this.contentLine(raw);
+        if (content === null) return;
+        if (this.capability === "final-only")
+          this.finalContent += content + (newline ? "\n" : "");
+        else if (trimEnvelopeWhitespace(content)) {
+          this.patch(trimEnvelopeWhitespace(content));
+          patches++;
+        }
+      };
+      let newline: number;
+      while ((newline = this.buffer.indexOf("\n")) !== -1) {
+        const line = this.buffer.slice(0, newline);
+        this.buffer = this.buffer.slice(newline + 1);
+        consume(line, true);
+      }
+      if (chunk.done) {
+        consume(this.buffer, false);
         this.buffer = "";
-      } else {
-        let newline: number;
-        while ((newline = this.buffer.indexOf("\n")) !== -1) {
-          const line = this.buffer.slice(0, newline).trim();
-          this.buffer = this.buffer.slice(newline + 1);
-          if (line) {
-            this.patch(line);
+        if (
+          (this.envelopeKind === "json" || this.envelopeKind === "jsonl") &&
+          !this.fenceClosed
+        )
+          throw Error(
+            "출력 코드 펜스가 닫히지 않았습니다. 마지막 정상 초안과 원문을 보존했습니다.",
+          );
+      }
+      if (this.capability === "final-only" && chunk.done) {
+        const candidate = JSON.parse(this.finalContent);
+        if (candidate && Array.isArray(candidate.patches)) {
+          if (
+            Object.keys(candidate).some((key) => key !== "patches") ||
+            !candidate.patches.length ||
+            candidate.patches.length > 20000
+          )
+            throw Error("완성본 패치 목록의 형식·한도를 확인하세요.");
+          for (const patch of candidate.patches) {
+            this.patch(JSON.stringify(patch));
             patches++;
           }
+        } else {
+          const ui = candidate.ui ?? candidate;
+          const screen = { ...this.screen, ui };
+          if (this.options.allowScreenMetadata && candidate.ui)
+            for (const key of metadataKeys)
+              if (Object.hasOwn(candidate, key))
+                (screen as unknown as Record<string, unknown>)[key] =
+                  structuredClone(candidate[key]);
+          const errors = validateScreen(screen);
+          if (errors.length) throw Error(errors.join("\n"));
+          this.screen = screen;
+          patches = 1;
         }
-        if (chunk.done && this.buffer.trim()) {
-          this.patch(this.buffer.trim());
-          patches++;
-          this.buffer = "";
-        }
+        this.finalContent = "";
       }
-      if (patches)
-        this.events.push({
-          seq: chunk.seq,
-          receivedAt,
-          appliedAt: Date.now(),
-          elements: Object.keys(this.screen.ui.elements).length,
-          patches,
-        });
+      recordPatches();
       if (chunk.done) {
         const errors = validateScreen(this.screen);
+        if (!errors.length)
+          errors.push(...(this.options.validateComplete?.(this.screen) ?? []));
         if (errors.length) throw Error(errors.join("\n"));
         this.status = "ready";
       }
       return patches > 0;
     } catch (error) {
+      // Validated patches from earlier lines in this same received chunk are
+      // still the last safe draft, even if later content/envelope validation fails.
+      recordPatches();
       this.fail(
         error instanceof Error ? error.message : "스트림을 해석할 수 없습니다.",
       );
@@ -195,7 +312,10 @@ export class UiStreamRun {
       throw Error("지원하지 않는 패치 연산입니다.");
     const safePath = (value: unknown) =>
       typeof value === "string" &&
-      /^\/(root|elements)(\/|$)/.test(value) &&
+      (this.options.allowScreenMetadata
+        ? /^\/(root|elements|theme|design|viewport|images)(\/|$)/
+        : /^\/(root|elements)(\/|$)/
+      ).test(value) &&
       !value
         .split("/")
         .some((part) =>
@@ -222,9 +342,15 @@ export class UiStreamRun {
     const { result, newPatches } = this.compiler.push(line + "\n");
     if (newPatches.length !== 1)
       throw Error("SpecStream 패치를 적용할 수 없습니다.");
-    const ui = structuredClone(result);
-    if (!ui.elements) ui.elements = {};
+    const flat = structuredClone(result);
+    const ui = { root: flat.root, elements: flat.elements ?? {} };
     const candidate = { ...this.screen, ui } as UiScreen;
+    if (this.options.allowScreenMetadata)
+      for (const key of metadataKeys) {
+        if (Object.hasOwn(flat, key))
+          (candidate as unknown as Record<string, unknown>)[key] = flat[key];
+        else delete (candidate as unknown as Record<string, unknown>)[key];
+      }
     // Missing refs and required props may arrive later; forbidden data never enters the draft.
     const errors = validateScreen(candidate, { partial: true });
     if (errors.length) throw Error(errors.join("\n"));
@@ -232,4 +358,4 @@ export class UiStreamRun {
   }
 }
 
-export const UI_STREAM_PROMPT = `출력은 설명과 코드펜스 없이 JSONL SpecStream 패치만 작성하세요. /root와 /elements/{안정적인ID}에 add/replace/remove를 사용하세요. 각 요소는 {type,props,children:[]}입니다. 부모를 먼저 쓰고 참조하는 자식을 이어서 작성하세요. 임의 HTML/JavaScript/CSS/URL/도구 호출은 금지합니다. 허용 컴포넌트: Stack(direction:vertical|horizontal,gap:0..96,padding:0..96), Grid(columns:1..12,gap,padding), Heading(text,level:1|2|3), Text(text,muted:boolean), Card(title,description), Separator, Button(label,variant:default|secondary|outline|destructive|ghost), Input/Textarea(name,label,placeholder,value), Select(name,label,options:string[],value), Checkbox(name,label,checked:boolean), Badge(text,variant), Table(columns:string[],rows:string[][]), Tabs(tabs:string[],value), Dialog(title,description), Skeleton(height), Image(assetId:기존 이미지 ID,fit:cover|contain,alt). 모든 요소는 props.style과 props.responsive를 선택적으로 지원합니다. style은 검증된 크기·정렬·간격·색상·타이포 속성만 사용하고, responsive는 xs(360), sm(480), md(768), lg(1024)에서 덮어쓸 style입니다. 예: style:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:12}, responsive:{md:{columns:3}}. CSS 원문·className·URL은 사용하지 마세요. Image는 이미 제공된 assetId만 참조합니다. props에는 제시한 필드만 사용하세요. text/label/name 등 필수 문구는 문자열입니다. root는 요소 ID 문자열입니다. 모든 참조를 마지막에 완성하세요. 예: {"op":"add","path":"/root","value":"layout"}\n{"op":"add","path":"/elements/layout","value":{"type":"Stack","props":{"direction":"vertical","gap":16,"padding":24},"children":["title"]}}\n{"op":"add","path":"/elements/title","value":{"type":"Heading","props":{"text":"작업 목록","level":1},"children":[]}}`;
+export { UI_STREAM_PROMPT, UI_FINAL_PROMPT } from "./uiGenerationPrompts";

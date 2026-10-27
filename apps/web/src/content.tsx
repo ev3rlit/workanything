@@ -47,6 +47,8 @@ import "./object-views.css";
 import ImageViewport from "./ImageViewport";
 import { useAssetSource } from "./useAssetSource";
 const DataObjects = lazy(() => import("./DataObjectView"));
+const DesignSystemObject = lazy(() => import("./DesignSystemObject"));
+const UiDesignObject = lazy(() => import("./UiDesignObject"));
 const HtmlSurface = lazy(() =>
   import("./HtmlObject").then((module) => ({ default: module.HtmlSurface })),
 );
@@ -692,6 +694,7 @@ export const ObjectContent = memo(function ObjectContent({
   plugin,
   selectedIds = [],
   onSelectObject,
+  interactionActive = true,
 }: {
   object: CanvasObject;
   session: DocumentSession;
@@ -701,7 +704,16 @@ export const ObjectContent = memo(function ObjectContent({
   plugin?: PluginType;
   selectedIds?: string[];
   onSelectObject?: () => void;
+  interactionActive?: boolean;
 }) {
+  if (object.kind === "design-system")
+    return (
+      <Suspense
+        fallback={<div className="object-error">디자인 시스템 준비 중…</div>}
+      >
+        <DesignSystemObject object={object} />
+      </Suspense>
+    );
   if (object.kind === "html")
     return (
       <Suspense fallback={null}>
@@ -714,6 +726,17 @@ export const ObjectContent = memo(function ObjectContent({
         fallback={<div className="object-error">프로젝트 파일 준비 중…</div>}
       >
         <CanvasIdeContent object={object} session={session} />
+      </Suspense>
+    );
+  if (object.kind === "ui-design")
+    return (
+      <Suspense fallback={<div role="status">UI 시안 준비 중…</div>}>
+        <UiDesignObject
+          object={object}
+          session={session}
+          selected={interactionActive && selectedIds.includes(object.id)}
+          onSelectObject={onSelectObject ?? (() => {})}
+        />
       </Suspense>
     );
   if (object.kind === "ui-screen")

@@ -18,6 +18,7 @@ import {
   demoUiScreens,
   readScreen,
   prepareUiCatalogMigration,
+  prototypeFlowScreens,
   screenData,
   stepPlayer,
   validateScreen,
@@ -239,6 +240,76 @@ describe("Progressive UI document boundary", () => {
     expect(other.mockState).toEqual({});
     expect(other.current).toBe(screens[0].screenId);
   });
+  it("scopes prototype playback to reachable screens despite unrelated future, malformed or duplicate screens", () => {
+    const screens = demoUiScreens().map((object) => readScreen(object)!);
+    const future = getScreen();
+    future.screenId = "unrelated-future";
+    future.catalog.version = "future-version";
+    const malformed = {
+      screenId: "unrelated-malformed",
+      interactions: null,
+    } as unknown as UiScreen;
+    const all = [...screens, future, malformed, structuredClone(future)];
+    const before = JSON.stringify(all);
+    expect(() => createPlayer(all, screens[0].screenId)).toThrow();
+    const flow = prototypeFlowScreens(all, screens[0].screenId);
+    expect(flow).toEqual(screens);
+    expect(() => createPlayer(flow, screens[0].screenId)).not.toThrow();
+    expect(JSON.stringify(all)).toBe(before);
+  });
+  it("retains reachable invalid screens and duplicates for validation while exposing flow drift without changing the frozen player", () => {
+    const screens = demoUiScreens().map((object) => readScreen(object)!);
+    const startId = screens[0].screenId;
+    let frozen = createPlayer(prototypeFlowScreens(screens, startId), startId);
+    frozen = stepPlayer(frozen, screens[0].interactions.detail.action);
+    frozen = stepPlayer(frozen, {
+      type: "setMockState",
+      key: "note",
+      value: "고정한 입력",
+    });
+    const before = JSON.stringify(frozen);
+    const changed = structuredClone(screens);
+    changed[3].catalog.version = "future-version";
+    expect(prototypeFlowScreens(changed, startId)).toContain(changed[3]);
+    expect(() =>
+      createPlayer(prototypeFlowScreens(changed, startId), startId),
+    ).toThrow("지원하지 않는 카탈로그");
+    const malformed = structuredClone(screens);
+    malformed[1].interactions = null as unknown as UiScreen["interactions"];
+    expect(() =>
+      createPlayer(prototypeFlowScreens(malformed, startId), startId),
+    ).toThrow("interactions");
+    expect(() =>
+      createPlayer(
+        prototypeFlowScreens(
+          [...screens, structuredClone(screens[1])],
+          startId,
+        ),
+        startId,
+      ),
+    ).toThrow("중복 화면 ID");
+    const disconnected = structuredClone(screens);
+    disconnected[0].interactions = {};
+    expect(prototypeFlowScreens(disconnected, startId)).toEqual([
+      disconnected[0],
+    ]);
+    expect(prototypeFlowScreens(disconnected, startId)).not.toEqual(
+      frozen.screens,
+    );
+    const missing = structuredClone(screens);
+    missing[0].interactions.detail.action = {
+      type: "navigate",
+      screenId: "missing-screen",
+    };
+    const missingPlayer = createPlayer(
+      prototypeFlowScreens(missing, startId),
+      startId,
+    );
+    expect(
+      stepPlayer(missingPlayer, missing[0].interactions.detail.action).error,
+    ).toBe("연결할 화면을 찾을 수 없습니다");
+    expect(JSON.stringify(frozen)).toBe(before);
+  });
   it("includes the connected flow in selected exports and remaps screen links on import", () => {
     const objects = demoUiScreens();
     const closure = dependencyClosure(objects, [objects[0]]);
@@ -246,14 +317,166 @@ describe("Progressive UI document boundary", () => {
     const copies = remapObjects(closure.objects);
     const screenIds = copies.map((o) => readScreen(o)!.screenId);
     expect(screenIds).toEqual(copies.map((o) => o.id));
-    expect(readScreen(copies[0])!.interactions.detail.action).toEqual({
+    expect(
+      Object.values(readScreen(copies[0])!.interactions).map(
+        (interaction) => interaction.action,
+      ),
+    ).toContainEqual({
       type: "navigate",
       screenId: copies[1].id,
     });
-    expect(readScreen(copies[1])!.interactions.complete.action).toEqual({
+    expect(
+      Object.values(readScreen(copies[1])!.interactions).map(
+        (interaction) => interaction.action,
+      ),
+    ).toContainEqual({
       type: "openOverlay",
       screenId: copies[3].id,
     });
+  });
+  it("copies supported screen identities together without rewriting literals or ambiguous mock aliases", () => {
+    const a = createUiScreen("screen-a"),
+      b = createUiScreen("screen-b");
+    a.parentId = "group";
+    const first = readScreen(a)!,
+      second = readScreen(b)!;
+    first.start = true;
+    first.ui.elements.title.props.text = "screen-b button image-asset screen-a";
+    first.images = {
+      "image-asset": {
+        src: "data:image/png;base64,iVBORw0KGgo=",
+        alt: "image-asset",
+      },
+    };
+    first.ui.elements.picture = {
+      type: "Image",
+      props: { assetId: "image-asset", alt: "screen-a" },
+      children: [],
+    };
+    first.ui.elements.layout.children.push("picture");
+    second.ui.elements.uniqueInput = {
+      type: "Input",
+      props: { name: "customerName", value: "screen-a" },
+      children: [],
+    };
+    second.ui.elements.aliasInput = {
+      type: "Input",
+      props: { name: "title" },
+      children: [],
+    };
+    second.ui.elements.layout.children.push("uniqueInput", "aliasInput");
+    for (const [id, action] of Object.entries({
+      self: { type: "navigate", screenId: "screen-a" },
+      cross: { type: "openOverlay", screenId: "screen-b" },
+      external: { type: "navigate", screenId: "not-selected" },
+      unique: { type: "setMockState", key: "uniqueInput", value: "screen-a" },
+      ambiguous: { type: "setMockState", key: "button", value: "button" },
+      named: { type: "setMockState", key: "title", value: "title" },
+    } as Record<string, UiAction>))
+      first.interactions[id] = {
+        id,
+        elementId: "button",
+        event: "press",
+        action,
+      };
+    a.data = screenData(first);
+    b.data = screenData(second);
+    const before = JSON.stringify([a, b]);
+    const [copiedA, copiedB] = remapObjects(
+      [a, b],
+      24,
+      new Map([
+        [a.id, "fresh-a"],
+        [b.id, "fresh-b"],
+        ["group", "fresh-group"],
+      ]),
+    );
+    const nextA = readScreen(copiedA)!,
+      nextB = readScreen(copiedB)!;
+    expect(validateScreen(nextA)).toEqual([]);
+    expect(validateScreen(nextB)).toEqual([]);
+    const allElementIds = [
+      ...Object.keys(nextA.ui.elements),
+      ...Object.keys(nextB.ui.elements),
+    ];
+    expect(new Set(allElementIds).size).toBe(allElementIds.length);
+    expect(
+      allElementIds.some(
+        (id) => id in first.ui.elements || id in second.ui.elements,
+      ),
+    ).toBe(false);
+    expect(
+      Object.keys(nextA.interactions).some((id) => id in first.interactions),
+    ).toBe(false);
+    expect(
+      Object.values(nextA.interactions).every(
+        (interaction) => interaction.elementId in nextA.ui.elements,
+      ),
+    ).toBe(true);
+    const actions = Object.values(nextA.interactions).map(
+      (interaction) => interaction.action,
+    );
+    const copiedInput = Object.entries(nextB.ui.elements).find(
+      ([, element]) => element.props.name === "customerName",
+    )!;
+    expect(actions).toContainEqual({
+      type: "setMockState",
+      key: copiedInput[0],
+      value: "screen-a",
+    });
+    expect(actions).toContainEqual({
+      type: "setMockState",
+      key: "button",
+      value: "button",
+    });
+    expect(actions).toContainEqual({
+      type: "setMockState",
+      key: "title",
+      value: "title",
+    });
+    expect(actions).toContainEqual({ type: "navigate", screenId: "fresh-a" });
+    expect(actions).toContainEqual({
+      type: "openOverlay",
+      screenId: "fresh-b",
+    });
+    expect(actions).toContainEqual({
+      type: "navigate",
+      screenId: "not-selected",
+    });
+    const image = Object.values(nextA.ui.elements).find(
+      (element) => element.type === "Image",
+    )!;
+    expect(image.props.assetId).not.toBe("image-asset");
+    expect(nextA.images![String(image.props.assetId)]).toEqual(
+      first.images["image-asset"],
+    );
+    expect(
+      Object.values(nextA.ui.elements).find(
+        (element) => element.type === "Heading",
+      )!.props.text,
+    ).toBe(first.ui.elements.title.props.text);
+    expect(nextA.start).toBe(true);
+    expect(copiedA.parentId).toBe("fresh-group");
+    expect([copiedA.x, copiedA.y]).toEqual([a.x + 24, a.y + 24]);
+    expect(JSON.stringify([a, b])).toBe(before);
+  });
+  it("keeps legacy supported catalogs unchanged and unavailable catalogs opaque while copying", () => {
+    const legacy = createUiScreen("legacy"),
+      unknown = createUiScreen("unknown");
+    const screen = readScreen(legacy)!;
+    screen.catalog.version = "1.0.0";
+    delete screen.viewport;
+    legacy.data = screenData(screen);
+    const opaque = readScreen(unknown)!;
+    opaque.catalog.version = "future-version";
+    opaque.ui.elements.title.props.objectId = "legacy";
+    unknown.data = screenData(opaque);
+    const raw = structuredClone(unknown.data.progressiveUi);
+    const [copiedLegacy, copiedUnknown] = remapObjects([legacy, unknown]);
+    expect(readScreen(copiedLegacy)!.catalog.version).toBe("1.0.0");
+    expect(readScreen(copiedLegacy)!.ui.root).not.toBe(screen.ui.root);
+    expect(copiedUnknown.id).not.toBe(unknown.id);
+    expect(copiedUnknown.data.progressiveUi).toEqual(raw);
   });
   it("preserves specs, catalog, flow and CRDT through a real portable bundle", async () => {
     const objects = demoUiScreens();

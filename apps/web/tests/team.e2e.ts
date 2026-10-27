@@ -10,6 +10,80 @@ import { PDFDocument } from "pdf-lib";
 import { artifactPath } from "./artifacts";
 const run = promisify(execFile),
   repository = fileURLToPath(new URL("../../../", import.meta.url));
+
+/** Measure the rendered viewport in document coordinates, independently of
+ * the camera-follow implementation and its choice of pixel translation. */
+async function worldViewport(page: Page) {
+  return page.locator(".canvas-surface:visible").evaluate((surface) => {
+    const world = surface.querySelector<HTMLElement>(".canvas-world");
+    if (!world) throw Error("그리기 영역의 world가 없습니다");
+    const bounds = surface.getBoundingClientRect();
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(world).transform);
+    const inverse = matrix.inverse();
+    const points = [
+      { x: 0, y: 0 },
+      { x: bounds.width, y: 0 },
+      { x: 0, y: bounds.height },
+      { x: bounds.width, y: bounds.height },
+    ].map((point) => inverse.transformPoint(point));
+    const left = Math.min(...points.map((point) => point.x));
+    const right = Math.max(...points.map((point) => point.x));
+    const top = Math.min(...points.map((point) => point.y));
+    const bottom = Math.max(...points.map((point) => point.y));
+    return {
+      viewport: { width: bounds.width, height: bounds.height },
+      world: {
+        left,
+        right,
+        top,
+        bottom,
+        width: right - left,
+        height: bottom - top,
+      },
+      center: { x: (left + right) / 2, y: (top + bottom) / 2 },
+      renderedTransform: { x: matrix.e, y: matrix.f, zoom: matrix.a },
+    };
+  });
+}
+async function followingGeometry(presenter: Page, recipient: Page) {
+  let latest:
+    | {
+        presenter: Awaited<ReturnType<typeof worldViewport>>;
+        recipient: Awaited<ReturnType<typeof worldViewport>>;
+      }
+    | undefined;
+  await expect
+    .poll(async () => {
+      const [source, view] = await Promise.all([
+        worldViewport(presenter),
+        worldViewport(recipient),
+      ]);
+      latest = { presenter: source, recipient: view };
+      // A differently sized viewport must retain the same world center and
+      // contain the presenter's visible rectangle. At least one extent fits.
+      return {
+        sameWorldCenter:
+          Math.hypot(
+            view.center.x - source.center.x,
+            view.center.y - source.center.y,
+          ) < 0.25,
+        containsPresenter:
+          view.world.left <= source.world.left + 0.5 &&
+          view.world.right >= source.world.right - 0.5 &&
+          view.world.top <= source.world.top + 0.5 &&
+          view.world.bottom >= source.world.bottom - 0.5,
+        fittedExtent:
+          Math.abs(view.world.width - source.world.width) < 0.5 ||
+          Math.abs(view.world.height - source.world.height) < 0.5,
+      };
+    })
+    .toEqual({
+      sameWorldCenter: true,
+      containsPresenter: true,
+      fittedExtent: true,
+    });
+  return latest!;
+}
 test("팀 문서함·공통 분류·발표 순서·선택 발표·따라가기·보기 링크·실제 PDF", async ({
   browser,
   request,
@@ -34,6 +108,26 @@ test("팀 문서함·공통 분류·발표 순서·선택 발표·따라가기·
   const a = await register("Team Alice"),
     b = await register("Team Bob"),
     headers = { Authorization: `Bearer ${a.token}` };
+  const ownerCameraMessages: { x: number; y: number; zoom: number }[] = [];
+  pages[0].on("websocket", (socket) => {
+    socket.on("framereceived", ({ payload }) => {
+      try {
+        const message = JSON.parse(String(payload)) as {
+          type?: string;
+          userId?: string;
+          camera?: { x: number; y: number; zoom: number };
+        };
+        if (
+          message.type === "presence" &&
+          message.userId === a.user.id &&
+          message.camera
+        )
+          ownerCameraMessages.push(message.camera);
+      } catch {
+        /* Binary/other control frames are not camera presence. */
+      }
+    });
+  });
   const { project } = await (
     await request.post("/api/projects", {
       headers,
@@ -131,7 +225,9 @@ test("팀 문서함·공통 분류·발표 순서·선택 발표·따라가기·
       auth,
     );
     await page.reload();
-    await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+    await expect(page.locator(".save-status")).toContainText(
+      "팀 서버에 동기화됨",
+    );
   };
   try {
     await Promise.all(pages.map((page, i) => login(page, i ? a : b)));
@@ -203,7 +299,9 @@ test("팀 문서함·공통 분류·발표 순서·선택 발표·따라가기·
     await owner
       .getByRole("button", { name: "공유 검토 순서 열기", exact: true })
       .click();
-    await expect(owner.locator(".save-status")).toContainText("서버에 저장됨");
+    await expect(owner.locator(".save-status")).toContainText(
+      "팀 서버에 동기화됨",
+    );
     await owner
       .getByRole("button", { name: "발표·검토 순서", exact: true })
       .click();
@@ -244,17 +342,77 @@ test("팀 문서함·공통 분류·발표 순서·선택 발표·따라가기·
     await peer
       .getByRole("combobox", { name: "참여자 따라가기", exact: true })
       .selectOption({ label: "Team Alice · 발표 중 따라가기" });
+    const followed = await followingGeometry(owner, peer);
+    await writeFile(
+      artifactPath("team-follow-world-geometry.json"),
+      JSON.stringify(followed, null, 2) + "\n",
+    );
+    await peer.screenshot({
+      path: artifactPath("team-follow-world-viewport.png"),
+    });
+    const beforeManual = await worldViewport(peer);
+    await peer.getByRole("button", { name: "확대", exact: true }).click();
+    await expect(
+      peer.getByRole("combobox", { name: "참여자 따라가기", exact: true }),
+    ).toHaveValue("");
+    await expect(
+      peer.getByRole("button", { name: "따라가기 종료", exact: true }),
+    ).toHaveCount(0);
+    await peer.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    const afterManual = await worldViewport(peer);
+    expect(afterManual.world.width).toBeLessThan(beforeManual.world.width);
+    const messagesBeforeNavigation = ownerCameraMessages.length;
+    await owner.keyboard.press("Home");
+    await expect(stage.locator("header")).toContainText("두 번째 시안");
     await expect
-      .poll(async () => [
-        await peer.locator(".canvas-world").getAttribute("style"),
-        await owner.locator(".canvas-world").getAttribute("style"),
-      ])
-      .toEqual(
-        await Promise.all([
-          owner.locator(".canvas-world").getAttribute("style"),
-          owner.locator(".canvas-world").getAttribute("style"),
-        ]),
-      );
+      .poll(async () =>
+        Math.abs(
+          (await worldViewport(owner)).center.x - followed.presenter.center.x,
+        ),
+      )
+      .toBeGreaterThan(100);
+    const ownerAfterNavigation = await worldViewport(owner);
+    await expect
+      .poll(() =>
+        ownerCameraMessages
+          .slice(messagesBeforeNavigation)
+          .some(
+            (camera) =>
+              Math.abs(camera.x - ownerAfterNavigation.renderedTransform.x) <
+                0.01 &&
+              Math.abs(camera.y - ownerAfterNavigation.renderedTransform.y) <
+                0.01 &&
+              Math.abs(
+                camera.zoom - ownerAfterNavigation.renderedTransform.zoom,
+              ) < 0.01,
+          ),
+      )
+      .toBe(true);
+    const peerAfterNavigation = await worldViewport(peer);
+    expect(
+      Math.hypot(
+        peerAfterNavigation.center.x - afterManual.center.x,
+        peerAfterNavigation.center.y - afterManual.center.y,
+      ),
+    ).toBeLessThan(0.25);
+    expect(
+      Math.abs(peerAfterNavigation.world.width - afterManual.world.width),
+    ).toBeLessThan(0.5);
+    await peer.screenshot({
+      path: artifactPath("team-manual-zoom-stopped-follow.png"),
+    });
+    // Rejoin explicitly so the original stop-follow control is tested too.
+    await owner.keyboard.press("End");
+    await expect(stage.locator("header")).toContainText("첫 시안");
+    await peer
+      .getByRole("combobox", { name: "참여자 따라가기", exact: true })
+      .selectOption({ label: "Team Alice · 발표 중 따라가기" });
+    await followingGeometry(owner, peer);
     await owner
       .getByRole("button", { name: "발표 전체 화면", exact: true })
       .click();
@@ -324,6 +482,12 @@ test("팀 문서함·공통 분류·발표 순서·선택 발표·따라가기·
           keyboard: true,
           fullscreen: true,
           peerCameraFollow: true,
+          cameraFollowWorldRect: followed,
+          siblingChromeManualZoomCancelsFollow: true,
+          peerRemainsFixedAfterReceivedPresenterNavigation: {
+            afterManual,
+            peerAfterNavigation,
+          },
           viewOnlyLink: true,
           pdfPages: parsed.getPageCount(),
           separatePdfsZip: true,
@@ -584,7 +748,7 @@ test("명시적 실제 실행 캡처 비교·실제 Node 테스트 로그 구간
       );
       await pages[i].reload();
       await expect(pages[i].locator(".save-status")).toContainText(
-        "서버에 저장됨",
+        "팀 서버에 동기화됨",
       );
     }
     const page = pages[0];

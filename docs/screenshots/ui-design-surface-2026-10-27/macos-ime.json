@@ -1,0 +1,293 @@
+{
+  "date": "2026-10-27",
+  "sourceRun": ".analysis/product-tests/runs/2026-10-26T22-19-26-753Z-89310-52f34ee6/",
+  "platform": "darwin",
+  "webMode": "vite-development",
+  "inputDriver": "native cua_repl",
+  "localTestRuntimeSignature": "ad-hoc",
+  "physicalKeyboard": false,
+  "results": {
+    "startTime": "2026-10-26T22:19:26.757Z",
+    "duration": 64227.645,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "sourceUnchanged": true,
+  "sourceHashes": {
+    "apps/desktop/main.cjs": "89769e15c046e7d3a5696a8c1d7c6c8422dd07073206df1bed0fa0a30c385752",
+    "apps/desktop/personal-preload.cjs": "8b0e1e44ebccc8935e4ce210527917ed5ca8c4278ab2acc459058110926b9ad4",
+    "apps/web/src/UiDesignObject.tsx": "94321feab2611dc4facaeadcc576670441adf9dc42aaf1683827070f3c235604",
+    "apps/web/src/UiDesignFrame.tsx": "902ff45959e4c12eef2ec036f06fde1a27de649f2e779afc0fb13adb3e83367e",
+    "apps/web/src/uiDesignRuntime.ts": "cbf9fdea4af891467dd40481129017ddfb29905876f72a626a187076bfc74ea0",
+    "apps/web/src/uiDesignSession.ts": "4103bf397248d1c229d86b7f836ed46737896e5079321e127d5c34b3b9c6a201",
+    "target/debug/wa": "20e3ee848513ebe1b40d801375ab7edc99869d9a2c0980525e80eddfdbd9e78a",
+    "target/debug/wa-server": "d611efdd0464832d7decb8a0a270deb6f1c852195698cc2351dbbf83c8e22e88"
+  },
+  "scaleEvidence": {
+    "zoom": 1.25,
+    "beforeDevicePixelRatio": 1,
+    "afterDevicePixelRatio": 1.25,
+    "cssLayoutWidth": 390,
+    "selectedElement": "hero-title"
+  },
+  "storedAndRelaunched": true,
+  "inputObservation": {
+    "nativeInputObserved": true,
+    "inputDriver": "cua_repl",
+    "sourceBefore": "com.apple.inputmethod.Korean.2SetKorean",
+    "sourceAfter": "com.apple.inputmethod.Korean.2SetKorean",
+    "sourceSwitched": false,
+    "firstObservedTitle": "한글 ",
+    "afterEscapeTitle": "한글 한",
+    "sourceDialogPreserved": true,
+    "recordedAt": "2026-10-26T22:20:27.968Z"
+  },
+  "events": [
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㅎ",
+      "isComposing": false
+    },
+    {
+      "type": "compositionstart",
+      "isTrusted": true,
+      "data": "오늘의 작은 세계를 만나세요."
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "ㅎ"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "ㅎ",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㅏ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "하"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "하",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㄴ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "한"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "한",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㄱ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "한"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "한",
+      "isComposing": true
+    },
+    {
+      "type": "compositionend",
+      "isTrusted": false,
+      "data": "한"
+    },
+    {
+      "type": "compositionstart",
+      "isTrusted": true,
+      "data": ""
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "ㄱ"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "ㄱ",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㅡ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "그"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "그",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㄹ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "글"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "글",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": " ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "글 "
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "글 ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionend",
+      "isTrusted": false,
+      "data": "글 "
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㅎ",
+      "isComposing": false
+    },
+    {
+      "type": "compositionstart",
+      "isTrusted": true,
+      "data": ""
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "ㅎ"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "ㅎ",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㅏ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "하"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "하",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "ㄴ",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "한"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "한",
+      "isComposing": true
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "Escape",
+      "isComposing": true
+    },
+    {
+      "type": "compositionupdate",
+      "isTrusted": true,
+      "data": "한"
+    },
+    {
+      "type": "input",
+      "isTrusted": true,
+      "data": "한",
+      "isComposing": true
+    },
+    {
+      "type": "compositionend",
+      "isTrusted": false,
+      "data": "한"
+    },
+    {
+      "type": "keydown",
+      "isTrusted": true,
+      "key": "Escape",
+      "isComposing": false
+    }
+  ],
+  "expectedTitle": "한글 한",
+  "screenshot": {
+    "file": "macos-native-ime.png",
+    "sha256": "560e0d6c1dc48e7891b4bf0f422b3f2b7b503f97e242513349da8a003c27f838"
+  },
+  "limits": [
+    "compositionend events observed with isTrusted=false; native start/update/input and Escape were trusted",
+    "No Windows or physical mobile device run",
+    "No input-source setting changed"
+  ]
+}

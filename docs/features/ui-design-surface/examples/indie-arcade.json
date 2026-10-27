@@ -1,0 +1,2109 @@
+[
+  {
+    "id": "indie-home",
+    "kind": "ui-design",
+    "title": "인디 아케이드 · 홈 전체",
+    "x": 60,
+    "y": 150,
+    "width": 1440,
+    "height": 900,
+    "z": 0,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "root": "page",
+        "elements": {
+          "brand": {
+            "tag": "button",
+            "text": "indie arcade",
+            "className": "font-serif text-3xl tracking-tight",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-home"
+                }
+              ]
+            }
+          },
+          "nav-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "nav-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "nav-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "nav": {
+            "tag": "nav",
+            "className": "hidden md:flex items-center gap-8",
+            "children": [
+              "nav-explore",
+              "nav-stories",
+              "nav-list"
+            ]
+          },
+          "menu-button": {
+            "tag": "button",
+            "text": "메뉴",
+            "className": "md:hidden border border-current px-4 py-2",
+            "on": {
+              "click": [
+                {
+                  "type": "toggle",
+                  "key": "menu"
+                }
+              ]
+            }
+          },
+          "header": {
+            "tag": "header",
+            "className": "flex items-center justify-between gap-6 border-b border-[#213b33]/30 px-6 md:px-12 py-4",
+            "children": [
+              "brand",
+              "nav",
+              "menu-button"
+            ]
+          },
+          "menu-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "menu-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "menu-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "menu": {
+            "tag": "nav",
+            "className": "p-6 border-b border-current flex flex-col gap-3",
+            "when": {
+              "key": "menu",
+              "equals": true
+            },
+            "children": [
+              "menu-explore",
+              "menu-list",
+              "menu-stories"
+            ]
+          },
+          "genre-tideline": {
+            "tag": "p",
+            "text": "잔잔한 탐험",
+            "className": "text-sm"
+          },
+          "name-tideline": {
+            "tag": "h3",
+            "text": "파도가 놓고 간 편지",
+            "className": "font-serif text-4xl leading-tight mt-auto max-w-xs"
+          },
+          "copy-tideline": {
+            "tag": "p",
+            "text": "섬의 우체부가 되어, 바다가 돌려준 편지의 주인을 찾습니다.",
+            "className": "text-base leading-7"
+          },
+          "open-tideline": {
+            "tag": "button",
+            "text": "이 세계 살펴보기 →",
+            "className": "text-left underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-detail"
+                }
+              ]
+            }
+          },
+          "game-tideline": {
+            "tag": "article",
+            "className": "bg-[#244e48] text-[#fff6df] p-8 md:p-10 flex flex-col gap-8 min-h-[420px]",
+            "children": [
+              "genre-tideline",
+              "name-tideline",
+              "copy-tideline",
+              "open-tideline"
+            ]
+          },
+          "genre-lasttrain": {
+            "tag": "p",
+            "text": "이야기 퍼즐",
+            "className": "text-sm"
+          },
+          "name-lasttrain": {
+            "tag": "h3",
+            "text": "막차는 별을 지나",
+            "className": "font-serif text-4xl leading-tight mt-auto max-w-xs"
+          },
+          "copy-lasttrain": {
+            "tag": "p",
+            "text": "우주를 달리는 마지막 열차. 승객의 기억으로 다음 역을 엽니다.",
+            "className": "text-base leading-7"
+          },
+          "open-lasttrain": {
+            "tag": "button",
+            "text": "이 세계 살펴보기 →",
+            "className": "text-left underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-detail"
+                }
+              ]
+            }
+          },
+          "game-lasttrain": {
+            "tag": "article",
+            "className": "bg-[#703c45] text-[#fff6df] p-8 md:p-10 flex flex-col gap-8 min-h-[420px]",
+            "children": [
+              "genre-lasttrain",
+              "name-lasttrain",
+              "copy-lasttrain",
+              "open-lasttrain"
+            ]
+          },
+          "genre-moss": {
+            "tag": "p",
+            "text": "느긋한 시뮬레이션",
+            "className": "text-sm"
+          },
+          "name-moss": {
+            "tag": "h3",
+            "text": "이끼 정원의 오후",
+            "className": "font-serif text-4xl leading-tight mt-auto max-w-xs"
+          },
+          "copy-moss": {
+            "tag": "p",
+            "text": "비가 오면 쉬어 가세요. 작은 정원에는 정해진 결말이 없습니다.",
+            "className": "text-base leading-7"
+          },
+          "open-moss": {
+            "tag": "button",
+            "text": "이 세계 살펴보기 →",
+            "className": "text-left underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-detail"
+                }
+              ]
+            }
+          },
+          "game-moss": {
+            "tag": "article",
+            "className": "bg-[#52613b] text-[#fff6df] p-8 md:p-10 flex flex-col gap-8 min-h-[420px]",
+            "children": [
+              "genre-moss",
+              "name-moss",
+              "copy-moss",
+              "open-moss"
+            ]
+          },
+          "hero-title": {
+            "tag": "h1",
+            "text": "오늘은 어떤\n세계에 머물까요?",
+            "className": "font-serif text-[40px] md:text-[88px] leading-[1.05] tracking-[-0.03em] whitespace-pre-line"
+          },
+          "hero-copy": {
+            "tag": "p",
+            "text": "작은 팀이 오래 다듬은 게임, 아직 만나지 못한 이야기. 지금의 기분에 꼭 맞는 한 편을 찾아보세요.",
+            "className": "text-lg leading-8"
+          },
+          "hero-browse": {
+            "tag": "button",
+            "text": "내 기분에 맞는 게임 찾기 →",
+            "className": "bg-[#213b33] text-[#fff6df] px-6 py-4 text-left",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "hero-side": {
+            "tag": "div",
+            "className": "flex flex-col gap-8 max-w-md",
+            "children": [
+              "hero-copy",
+              "hero-browse"
+            ]
+          },
+          "hero": {
+            "tag": "section",
+            "className": "px-6 md:px-12 pt-16 md:pt-24 pb-20 grid gap-12 md:grid-cols-[1.6fr_1fr] items-end",
+            "children": [
+              "hero-title",
+              "hero-side"
+            ]
+          },
+          "picks-title": {
+            "tag": "h2",
+            "text": "이번 주, 오래 남은 세 편",
+            "className": "font-serif text-4xl mb-8"
+          },
+          "picks-grid": {
+            "tag": "div",
+            "className": "grid gap-5 md:grid-cols-3",
+            "children": [
+              "game-tideline",
+              "game-lasttrain",
+              "game-moss"
+            ]
+          },
+          "picks": {
+            "tag": "section",
+            "className": "px-6 md:px-12",
+            "children": [
+              "picks-title",
+              "picks-grid"
+            ]
+          },
+          "story-title": {
+            "tag": "h2",
+            "text": "게임을 만드는 건,\n자기만의 속도를 찾는 일.",
+            "className": "font-serif text-4xl md:text-5xl leading-tight whitespace-pre-line"
+          },
+          "story-copy": {
+            "tag": "p",
+            "text": "‘이끼 정원의 오후’를 만든 가상의 2인 개발팀, 느린숲을 만났습니다. 지우고 다시 만든 계절과, 끝내 남겨 둔 작은 실수에 관한 이야기입니다."
+          },
+          "story-link": {
+            "tag": "button",
+            "text": "느린숲 인터뷰 읽기 →",
+            "className": "underline underline-offset-8",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "story-body": {
+            "tag": "div",
+            "className": "space-y-6 text-lg leading-8",
+            "children": [
+              "story-copy",
+              "story-link"
+            ]
+          },
+          "story": {
+            "tag": "section",
+            "className": "mt-24 py-20 px-6 md:px-12 border-y border-[#213b33]/30 grid md:grid-cols-2 gap-12",
+            "children": [
+              "story-title",
+              "story-body"
+            ]
+          },
+          "soon-title": {
+            "tag": "h2",
+            "text": "다음 모험은\n아직 만드는 중.",
+            "className": "font-serif text-4xl md:text-6xl whitespace-pre-line"
+          },
+          "soon-copy": {
+            "tag": "p",
+            "text": "출시를 기다리는 게임과 먼저 경험할 수 있는 무료 데모를 모았습니다. 완성 전의 세계에 첫 발자국을 남겨 보세요."
+          },
+          "soon-link": {
+            "tag": "button",
+            "text": "출시 예정 · 무료 데모 보기 →",
+            "className": "underline underline-offset-8",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-launch"
+                }
+              ]
+            }
+          },
+          "soon-body": {
+            "tag": "div",
+            "className": "space-y-6 text-lg leading-8",
+            "children": [
+              "soon-copy",
+              "soon-link"
+            ]
+          },
+          "soon": {
+            "tag": "section",
+            "className": "m-6 md:m-12 mt-20 bg-[#edbd57] p-8 md:p-16 grid md:grid-cols-2 gap-10",
+            "children": [
+              "soon-title",
+              "soon-body"
+            ]
+          },
+          "footer-title": {
+            "tag": "p",
+            "text": "작은 게임이 만드는\n넓은 세계.",
+            "className": "font-serif text-3xl whitespace-pre-line leading-snug"
+          },
+          "footer-note": {
+            "tag": "p",
+            "text": "인디 아케이드 · 가상의 게임과 개발자로 구성한 UI 시안입니다. 판매·다운로드·구독은 실행되지 않습니다.",
+            "className": "max-w-md text-sm leading-7 md:justify-self-end"
+          },
+          "footer": {
+            "tag": "footer",
+            "className": "mt-20 border-t border-[#213b33]/30 px-6 md:px-12 py-12 grid gap-8 md:grid-cols-2",
+            "children": [
+              "footer-title",
+              "footer-note"
+            ]
+          },
+          "page": {
+            "tag": "main",
+            "className": "bg-[#f6efdf] text-[#213b33] min-h-screen font-sans",
+            "children": [
+              "header",
+              "menu",
+              "hero",
+              "picks",
+              "story",
+              "soon",
+              "footer"
+            ]
+          }
+        },
+        "initialState": {
+          "menu": false,
+          "query": "",
+          "saved": []
+        },
+        "css": "::selection{background:#edbd57;color:#213b33}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9b431f;outline-offset:4px}h1,h2,h3{word-break:keep-all;text-wrap:balance}p{text-wrap:pretty}"
+      }
+    }
+  },
+  {
+    "id": "indie-browse",
+    "kind": "ui-design",
+    "title": "인디 아케이드 · 탐색",
+    "x": 1640,
+    "y": 150,
+    "width": 1440,
+    "height": 900,
+    "z": 1,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "root": "page",
+        "elements": {
+          "brand": {
+            "tag": "button",
+            "text": "indie arcade",
+            "className": "font-serif text-3xl tracking-tight",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-home"
+                }
+              ]
+            }
+          },
+          "nav-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "nav-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "nav-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "nav": {
+            "tag": "nav",
+            "className": "hidden md:flex items-center gap-8",
+            "children": [
+              "nav-explore",
+              "nav-stories",
+              "nav-list"
+            ]
+          },
+          "menu-button": {
+            "tag": "button",
+            "text": "메뉴",
+            "className": "md:hidden border border-current px-4 py-2",
+            "on": {
+              "click": [
+                {
+                  "type": "toggle",
+                  "key": "menu"
+                }
+              ]
+            }
+          },
+          "header": {
+            "tag": "header",
+            "className": "flex items-center justify-between gap-6 border-b border-[#213b33]/30 px-6 md:px-12 py-4",
+            "children": [
+              "brand",
+              "nav",
+              "menu-button"
+            ]
+          },
+          "menu-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "menu-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "menu-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "menu": {
+            "tag": "nav",
+            "className": "p-6 border-b border-current flex flex-col gap-3",
+            "when": {
+              "key": "menu",
+              "equals": true
+            },
+            "children": [
+              "menu-explore",
+              "menu-list",
+              "menu-stories"
+            ]
+          },
+          "browse-title": {
+            "tag": "h1",
+            "text": "오늘의 기분으로 탐험하기",
+            "className": "font-serif text-4xl md:text-6xl mb-10"
+          },
+          "search-label": {
+            "tag": "label",
+            "text": "게임 이름이나 기분",
+            "className": "block text-sm mb-2",
+            "attrs": {
+              "for": "search"
+            }
+          },
+          "search": {
+            "tag": "input",
+            "attrs": {
+              "type": "search",
+              "placeholder": "예: 잔잔한, 퍼즐, 정원",
+              "aria-label": "게임 검색"
+            },
+            "className": "w-full bg-transparent border-b-2 border-[#213b33] py-4 text-xl",
+            "bind": {
+              "value": "query"
+            }
+          },
+          "filter-0": {
+            "tag": "button",
+            "text": "전체",
+            "className": "border border-[#213b33] px-4 py-2 hover:bg-[#edbd57]",
+            "on": {
+              "click": [
+                {
+                  "type": "set",
+                  "key": "query",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "filter-1": {
+            "tag": "button",
+            "text": "잔잔한",
+            "className": "border border-[#213b33] px-4 py-2 hover:bg-[#edbd57]",
+            "on": {
+              "click": [
+                {
+                  "type": "set",
+                  "key": "query",
+                  "value": "잔잔한"
+                }
+              ]
+            }
+          },
+          "filter-2": {
+            "tag": "button",
+            "text": "퍼즐",
+            "className": "border border-[#213b33] px-4 py-2 hover:bg-[#edbd57]",
+            "on": {
+              "click": [
+                {
+                  "type": "set",
+                  "key": "query",
+                  "value": "퍼즐"
+                }
+              ]
+            }
+          },
+          "filter-3": {
+            "tag": "button",
+            "text": "느긋한",
+            "className": "border border-[#213b33] px-4 py-2 hover:bg-[#edbd57]",
+            "on": {
+              "click": [
+                {
+                  "type": "set",
+                  "key": "query",
+                  "value": "느긋한"
+                }
+              ]
+            }
+          },
+          "filters": {
+            "tag": "div",
+            "className": "flex gap-3 flex-wrap my-8",
+            "children": [
+              "filter-0",
+              "filter-1",
+              "filter-2",
+              "filter-3"
+            ]
+          },
+          "result-genre-tideline": {
+            "tag": "span",
+            "text": "잔잔한 탐험"
+          },
+          "result-title-tideline": {
+            "tag": "h2",
+            "text": "파도가 놓고 간 편지",
+            "className": "font-serif text-3xl"
+          },
+          "result-link-tideline": {
+            "tag": "button",
+            "text": "살펴보기 →",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-detail"
+                }
+              ]
+            }
+          },
+          "result-tideline": {
+            "tag": "article",
+            "className": "py-8 border-t border-[#213b33]/30 grid md:grid-cols-[1fr_2fr_auto] gap-5 items-center",
+            "when": {
+              "key": "query",
+              "search": "파도가 놓고 간 편지 잔잔한 탐험"
+            },
+            "children": [
+              "result-genre-tideline",
+              "result-title-tideline",
+              "result-link-tideline"
+            ]
+          },
+          "result-genre-lasttrain": {
+            "tag": "span",
+            "text": "이야기 퍼즐"
+          },
+          "result-title-lasttrain": {
+            "tag": "h2",
+            "text": "막차는 별을 지나",
+            "className": "font-serif text-3xl"
+          },
+          "result-link-lasttrain": {
+            "tag": "button",
+            "text": "살펴보기 →",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-detail"
+                }
+              ]
+            }
+          },
+          "result-lasttrain": {
+            "tag": "article",
+            "className": "py-8 border-t border-[#213b33]/30 grid md:grid-cols-[1fr_2fr_auto] gap-5 items-center",
+            "when": {
+              "key": "query",
+              "search": "막차는 별을 지나 이야기 퍼즐"
+            },
+            "children": [
+              "result-genre-lasttrain",
+              "result-title-lasttrain",
+              "result-link-lasttrain"
+            ]
+          },
+          "result-genre-moss": {
+            "tag": "span",
+            "text": "느긋한 시뮬레이션"
+          },
+          "result-title-moss": {
+            "tag": "h2",
+            "text": "이끼 정원의 오후",
+            "className": "font-serif text-3xl"
+          },
+          "result-link-moss": {
+            "tag": "button",
+            "text": "살펴보기 →",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-detail"
+                }
+              ]
+            }
+          },
+          "result-moss": {
+            "tag": "article",
+            "className": "py-8 border-t border-[#213b33]/30 grid md:grid-cols-[1fr_2fr_auto] gap-5 items-center",
+            "when": {
+              "key": "query",
+              "search": "이끼 정원의 오후 느긋한 시뮬레이션"
+            },
+            "children": [
+              "result-genre-moss",
+              "result-title-moss",
+              "result-link-moss"
+            ]
+          },
+          "empty-title": {
+            "tag": "h2",
+            "text": "아직 찾지 못한 세계예요.",
+            "className": "font-serif text-3xl mb-6"
+          },
+          "empty-copy": {
+            "tag": "p",
+            "text": "다른 기분이나 짧은 단어로 다시 찾아보세요."
+          },
+          "clear-search": {
+            "tag": "button",
+            "text": "전체 게임 보기",
+            "className": "mt-8 underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "set",
+                  "key": "query",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "empty": {
+            "tag": "section",
+            "className": "py-20 text-center",
+            "when": {
+              "key": "query",
+              "search": "파도가 놓고 간 편지 잔잔한 탐험 막차는 별을 지나 이야기 퍼즐 이끼 정원의 오후 느긋한 시뮬레이션",
+              "not": true
+            },
+            "children": [
+              "empty-title",
+              "empty-copy",
+              "clear-search"
+            ]
+          },
+          "browse": {
+            "tag": "section",
+            "className": "px-6 md:px-12 py-16",
+            "children": [
+              "browse-title",
+              "search-label",
+              "search",
+              "filters",
+              "result-tideline",
+              "result-lasttrain",
+              "result-moss",
+              "empty"
+            ]
+          },
+          "footer-title": {
+            "tag": "p",
+            "text": "작은 게임이 만드는\n넓은 세계.",
+            "className": "font-serif text-3xl whitespace-pre-line leading-snug"
+          },
+          "footer-note": {
+            "tag": "p",
+            "text": "인디 아케이드 · 가상의 게임과 개발자로 구성한 UI 시안입니다. 판매·다운로드·구독은 실행되지 않습니다.",
+            "className": "max-w-md text-sm leading-7 md:justify-self-end"
+          },
+          "footer": {
+            "tag": "footer",
+            "className": "mt-20 border-t border-[#213b33]/30 px-6 md:px-12 py-12 grid gap-8 md:grid-cols-2",
+            "children": [
+              "footer-title",
+              "footer-note"
+            ]
+          },
+          "page": {
+            "tag": "main",
+            "className": "bg-[#f6efdf] text-[#213b33] min-h-screen font-sans",
+            "children": [
+              "header",
+              "menu",
+              "browse",
+              "footer"
+            ]
+          }
+        },
+        "initialState": {
+          "menu": false,
+          "query": "",
+          "saved": []
+        },
+        "css": "::selection{background:#edbd57;color:#213b33}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9b431f;outline-offset:4px}h1,h2,h3{word-break:keep-all;text-wrap:balance}p{text-wrap:pretty}"
+      }
+    }
+  },
+  {
+    "id": "indie-detail",
+    "kind": "ui-design",
+    "title": "인디 아케이드 · 게임 상세",
+    "x": 3220,
+    "y": 150,
+    "width": 1440,
+    "height": 900,
+    "z": 2,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "root": "page",
+        "elements": {
+          "brand": {
+            "tag": "button",
+            "text": "indie arcade",
+            "className": "font-serif text-3xl tracking-tight",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-home"
+                }
+              ]
+            }
+          },
+          "nav-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "nav-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "nav-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "nav": {
+            "tag": "nav",
+            "className": "hidden md:flex items-center gap-8",
+            "children": [
+              "nav-explore",
+              "nav-stories",
+              "nav-list"
+            ]
+          },
+          "menu-button": {
+            "tag": "button",
+            "text": "메뉴",
+            "className": "md:hidden border border-current px-4 py-2",
+            "on": {
+              "click": [
+                {
+                  "type": "toggle",
+                  "key": "menu"
+                }
+              ]
+            }
+          },
+          "header": {
+            "tag": "header",
+            "className": "flex items-center justify-between gap-6 border-b border-[#213b33]/30 px-6 md:px-12 py-4",
+            "children": [
+              "brand",
+              "nav",
+              "menu-button"
+            ]
+          },
+          "menu-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "menu-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "menu-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "menu": {
+            "tag": "nav",
+            "className": "p-6 border-b border-current flex flex-col gap-3",
+            "when": {
+              "key": "menu",
+              "equals": true
+            },
+            "children": [
+              "menu-explore",
+              "menu-list",
+              "menu-stories"
+            ]
+          },
+          "detail-type": {
+            "tag": "p",
+            "text": "잔잔한 탐험 · 파도우편 스튜디오"
+          },
+          "detail-title": {
+            "tag": "h1",
+            "text": "파도가\n놓고 간 편지",
+            "className": "font-serif text-5xl md:text-7xl whitespace-pre-line leading-tight"
+          },
+          "detail-duration": {
+            "tag": "p",
+            "text": "한 번의 여행, 약 3시간 · 가상 게임"
+          },
+          "detail-poster": {
+            "tag": "div",
+            "className": "bg-[#244e48] text-[#fff6df] p-10 min-h-[520px] flex flex-col justify-between",
+            "children": [
+              "detail-type",
+              "detail-title",
+              "detail-duration"
+            ]
+          },
+          "detail-heading": {
+            "tag": "h2",
+            "text": "도착하지 못한 마음을\n배달하는 시간.",
+            "className": "font-serif text-4xl whitespace-pre-line leading-tight"
+          },
+          "detail-description": {
+            "tag": "p",
+            "text": "낡은 자전거와 바닷바람, 그리고 주소가 지워진 편지 한 장. 섬을 천천히 돌며 사람들의 이야기를 모아 보세요. 빠르게 달릴 이유도, 모든 일을 해결할 의무도 없습니다.",
+            "className": "text-lg leading-8 max-w-xl"
+          },
+          "save-game": {
+            "tag": "button",
+            "text": "내 플레이 목록에 저장",
+            "className": "block w-full bg-[#213b33] text-white py-4 px-6",
+            "on": {
+              "click": [
+                {
+                  "type": "add",
+                  "key": "saved",
+                  "value": "tideline"
+                }
+              ]
+            }
+          },
+          "saved-confirm": {
+            "tag": "p",
+            "text": "목록에 저장했어요.",
+            "when": {
+              "key": "saved",
+              "contains": "tideline"
+            }
+          },
+          "go-list": {
+            "tag": "button",
+            "text": "내 목록으로 →",
+            "className": "underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "open-demo": {
+            "tag": "button",
+            "text": "무료 데모 안내",
+            "className": "block border border-[#213b33] py-4 px-6",
+            "on": {
+              "click": [
+                {
+                  "type": "set",
+                  "key": "demo",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "detail-copy": {
+            "tag": "div",
+            "className": "space-y-8 py-6",
+            "children": [
+              "detail-heading",
+              "detail-description",
+              "save-game",
+              "saved-confirm",
+              "go-list",
+              "open-demo"
+            ]
+          },
+          "detail": {
+            "tag": "section",
+            "className": "px-6 md:px-12 py-16 grid md:grid-cols-2 gap-16",
+            "children": [
+              "detail-poster",
+              "detail-copy"
+            ]
+          },
+          "demo-heading": {
+            "tag": "h2",
+            "text": "첫 번째 편지를 만나 보세요.",
+            "className": "font-serif text-4xl mb-6"
+          },
+          "demo-note": {
+            "tag": "p",
+            "text": "모의 안내 화면입니다. 실제 게임을 내려받거나 외부 서비스를 호출하지 않습니다.",
+            "className": "text-lg leading-8"
+          },
+          "demo-close": {
+            "tag": "button",
+            "text": "안내 닫기",
+            "className": "mt-10 underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "set",
+                  "key": "demo",
+                  "value": false
+                }
+              ]
+            }
+          },
+          "demo-modal": {
+            "tag": "section",
+            "attrs": {
+              "role": "dialog",
+              "aria-label": "무료 데모 안내"
+            },
+            "className": "fixed inset-8 md:inset-24 bg-[#edbd57] p-10 border border-[#213b33] z-50",
+            "when": {
+              "key": "demo",
+              "equals": true
+            },
+            "children": [
+              "demo-heading",
+              "demo-note",
+              "demo-close"
+            ]
+          },
+          "footer-title": {
+            "tag": "p",
+            "text": "작은 게임이 만드는\n넓은 세계.",
+            "className": "font-serif text-3xl whitespace-pre-line leading-snug"
+          },
+          "footer-note": {
+            "tag": "p",
+            "text": "인디 아케이드 · 가상의 게임과 개발자로 구성한 UI 시안입니다. 판매·다운로드·구독은 실행되지 않습니다.",
+            "className": "max-w-md text-sm leading-7 md:justify-self-end"
+          },
+          "footer": {
+            "tag": "footer",
+            "className": "mt-20 border-t border-[#213b33]/30 px-6 md:px-12 py-12 grid gap-8 md:grid-cols-2",
+            "children": [
+              "footer-title",
+              "footer-note"
+            ]
+          },
+          "page": {
+            "tag": "main",
+            "className": "bg-[#f6efdf] text-[#213b33] min-h-screen font-sans",
+            "children": [
+              "header",
+              "menu",
+              "detail",
+              "demo-modal",
+              "footer"
+            ]
+          }
+        },
+        "initialState": {
+          "menu": false,
+          "query": "",
+          "saved": []
+        },
+        "css": "::selection{background:#edbd57;color:#213b33}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9b431f;outline-offset:4px}h1,h2,h3{word-break:keep-all;text-wrap:balance}p{text-wrap:pretty}"
+      }
+    }
+  },
+  {
+    "id": "indie-list",
+    "kind": "ui-design",
+    "title": "인디 아케이드 · 플레이 목록",
+    "x": 60,
+    "y": 3350,
+    "width": 1440,
+    "height": 900,
+    "z": 3,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "root": "page",
+        "elements": {
+          "brand": {
+            "tag": "button",
+            "text": "indie arcade",
+            "className": "font-serif text-3xl tracking-tight",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-home"
+                }
+              ]
+            }
+          },
+          "nav-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "nav-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "nav-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "nav": {
+            "tag": "nav",
+            "className": "hidden md:flex items-center gap-8",
+            "children": [
+              "nav-explore",
+              "nav-stories",
+              "nav-list"
+            ]
+          },
+          "menu-button": {
+            "tag": "button",
+            "text": "메뉴",
+            "className": "md:hidden border border-current px-4 py-2",
+            "on": {
+              "click": [
+                {
+                  "type": "toggle",
+                  "key": "menu"
+                }
+              ]
+            }
+          },
+          "header": {
+            "tag": "header",
+            "className": "flex items-center justify-between gap-6 border-b border-[#213b33]/30 px-6 md:px-12 py-4",
+            "children": [
+              "brand",
+              "nav",
+              "menu-button"
+            ]
+          },
+          "menu-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "menu-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "menu-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "menu": {
+            "tag": "nav",
+            "className": "p-6 border-b border-current flex flex-col gap-3",
+            "when": {
+              "key": "menu",
+              "equals": true
+            },
+            "children": [
+              "menu-explore",
+              "menu-list",
+              "menu-stories"
+            ]
+          },
+          "list-title": {
+            "tag": "h1",
+            "text": "다음에 머물 세계",
+            "className": "font-serif text-5xl md:text-7xl mb-12"
+          },
+          "list-empty-title": {
+            "tag": "h2",
+            "text": "아직 첫 게임을 고르지 않았어요.",
+            "className": "font-serif text-3xl mb-6"
+          },
+          "list-explore": {
+            "tag": "button",
+            "text": "취향에 맞는 게임 찾기 →",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "list-empty": {
+            "tag": "div",
+            "className": "py-16 border-y border-[#213b33]/30",
+            "when": {
+              "key": "saved",
+              "empty": true
+            },
+            "children": [
+              "list-empty-title",
+              "list-explore"
+            ]
+          },
+          "list-game": {
+            "tag": "h2",
+            "text": "파도가 놓고 간 편지",
+            "className": "font-serif text-4xl"
+          },
+          "list-remove": {
+            "tag": "button",
+            "text": "목록에서 빼기",
+            "className": "underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "remove",
+                  "key": "saved",
+                  "value": "tideline"
+                }
+              ]
+            }
+          },
+          "list-saved": {
+            "tag": "article",
+            "className": "border-y border-[#213b33]/30 py-10 flex flex-wrap justify-between items-center gap-6",
+            "when": {
+              "key": "saved",
+              "contains": "tideline"
+            },
+            "children": [
+              "list-game",
+              "list-remove"
+            ]
+          },
+          "list": {
+            "tag": "section",
+            "className": "px-6 md:px-12 py-16 min-h-[650px]",
+            "children": [
+              "list-title",
+              "list-empty",
+              "list-saved"
+            ]
+          },
+          "footer-title": {
+            "tag": "p",
+            "text": "작은 게임이 만드는\n넓은 세계.",
+            "className": "font-serif text-3xl whitespace-pre-line leading-snug"
+          },
+          "footer-note": {
+            "tag": "p",
+            "text": "인디 아케이드 · 가상의 게임과 개발자로 구성한 UI 시안입니다. 판매·다운로드·구독은 실행되지 않습니다.",
+            "className": "max-w-md text-sm leading-7 md:justify-self-end"
+          },
+          "footer": {
+            "tag": "footer",
+            "className": "mt-20 border-t border-[#213b33]/30 px-6 md:px-12 py-12 grid gap-8 md:grid-cols-2",
+            "children": [
+              "footer-title",
+              "footer-note"
+            ]
+          },
+          "page": {
+            "tag": "main",
+            "className": "bg-[#f6efdf] text-[#213b33] min-h-screen font-sans",
+            "children": [
+              "header",
+              "menu",
+              "list",
+              "footer"
+            ]
+          }
+        },
+        "initialState": {
+          "menu": false,
+          "query": "",
+          "saved": []
+        },
+        "css": "::selection{background:#edbd57;color:#213b33}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9b431f;outline-offset:4px}h1,h2,h3{word-break:keep-all;text-wrap:balance}p{text-wrap:pretty}"
+      }
+    }
+  },
+  {
+    "id": "indie-interview",
+    "kind": "ui-design",
+    "title": "인디 아케이드 · 개발자 인터뷰",
+    "x": 1640,
+    "y": 3350,
+    "width": 1440,
+    "height": 900,
+    "z": 4,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "root": "page",
+        "elements": {
+          "brand": {
+            "tag": "button",
+            "text": "indie arcade",
+            "className": "font-serif text-3xl tracking-tight",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-home"
+                }
+              ]
+            }
+          },
+          "nav-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "nav-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "nav-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "nav": {
+            "tag": "nav",
+            "className": "hidden md:flex items-center gap-8",
+            "children": [
+              "nav-explore",
+              "nav-stories",
+              "nav-list"
+            ]
+          },
+          "menu-button": {
+            "tag": "button",
+            "text": "메뉴",
+            "className": "md:hidden border border-current px-4 py-2",
+            "on": {
+              "click": [
+                {
+                  "type": "toggle",
+                  "key": "menu"
+                }
+              ]
+            }
+          },
+          "header": {
+            "tag": "header",
+            "className": "flex items-center justify-between gap-6 border-b border-[#213b33]/30 px-6 md:px-12 py-4",
+            "children": [
+              "brand",
+              "nav",
+              "menu-button"
+            ]
+          },
+          "menu-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "menu-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "menu-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "menu": {
+            "tag": "nav",
+            "className": "p-6 border-b border-current flex flex-col gap-3",
+            "when": {
+              "key": "menu",
+              "equals": true
+            },
+            "children": [
+              "menu-explore",
+              "menu-list",
+              "menu-stories"
+            ]
+          },
+          "interview-title": {
+            "tag": "h1",
+            "text": "서두르지 않는 세계를\n만드는 두 사람",
+            "className": "font-serif text-5xl md:text-7xl leading-tight whitespace-pre-line mb-10"
+          },
+          "interview-intro": {
+            "tag": "p",
+            "text": "가상의 개발팀 느린숲 · 윤해와 한솔. ‘이끼 정원의 오후’를 만들며 배운 기다림에 관해 이야기합니다.",
+            "className": "text-xl leading-9 mb-16"
+          },
+          "question-0": {
+            "tag": "h2",
+            "text": "정원은 왜 느리게 자라나요?",
+            "className": "font-serif text-3xl mt-16 mb-6"
+          },
+          "answer-0": {
+            "tag": "p",
+            "text": "해: 게임을 켜자마자 할 일 목록이 뜨는 순간이 싫었어요. 아무것도 하지 않아도 풍경이 조금씩 달라지는 공간을 만들고 싶었습니다.",
+            "className": "text-lg leading-9 max-w-[65ch]"
+          },
+          "question-1": {
+            "tag": "h2",
+            "text": "둘이 작업하면 가장 어려운 점은요?",
+            "className": "font-serif text-3xl mt-16 mb-6"
+          },
+          "answer-1": {
+            "tag": "p",
+            "text": "한솔: 같은 단어를 다르게 이해한다는 거예요. ‘아늑하다’를 설명하는 대신 작은 장면을 만들어 서로 보여 줍니다. 그때부터 이야기가 시작돼요.",
+            "className": "text-lg leading-9 max-w-[65ch]"
+          },
+          "question-2": {
+            "tag": "h2",
+            "text": "첫 플레이어에게 하고 싶은 말",
+            "className": "font-serif text-3xl mt-16 mb-6"
+          },
+          "answer-2": {
+            "tag": "p",
+            "text": "해: 정답을 찾지 않으셔도 돼요. 좋아하는 자리에 돌 하나를 놓아 주세요. 그게 여러분 정원의 시작입니다.",
+            "className": "text-lg leading-9 max-w-[65ch]"
+          },
+          "interview-back": {
+            "tag": "button",
+            "text": "다른 세계도 살펴보기 →",
+            "className": "mt-16 underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "interview": {
+            "tag": "article",
+            "className": "max-w-4xl mx-auto px-6 py-20",
+            "children": [
+              "interview-title",
+              "interview-intro",
+              "question-0",
+              "answer-0",
+              "question-1",
+              "answer-1",
+              "question-2",
+              "answer-2",
+              "interview-back"
+            ]
+          },
+          "footer-title": {
+            "tag": "p",
+            "text": "작은 게임이 만드는\n넓은 세계.",
+            "className": "font-serif text-3xl whitespace-pre-line leading-snug"
+          },
+          "footer-note": {
+            "tag": "p",
+            "text": "인디 아케이드 · 가상의 게임과 개발자로 구성한 UI 시안입니다. 판매·다운로드·구독은 실행되지 않습니다.",
+            "className": "max-w-md text-sm leading-7 md:justify-self-end"
+          },
+          "footer": {
+            "tag": "footer",
+            "className": "mt-20 border-t border-[#213b33]/30 px-6 md:px-12 py-12 grid gap-8 md:grid-cols-2",
+            "children": [
+              "footer-title",
+              "footer-note"
+            ]
+          },
+          "page": {
+            "tag": "main",
+            "className": "bg-[#f6efdf] text-[#213b33] min-h-screen font-sans",
+            "children": [
+              "header",
+              "menu",
+              "interview",
+              "footer"
+            ]
+          }
+        },
+        "initialState": {
+          "menu": false,
+          "query": "",
+          "saved": []
+        },
+        "css": "::selection{background:#edbd57;color:#213b33}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9b431f;outline-offset:4px}h1,h2,h3{word-break:keep-all;text-wrap:balance}p{text-wrap:pretty}"
+      }
+    }
+  },
+  {
+    "id": "indie-launch",
+    "kind": "ui-design",
+    "title": "인디 아케이드 · 출시 예정과 데모",
+    "x": 3220,
+    "y": 3350,
+    "width": 1440,
+    "height": 900,
+    "z": 5,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "root": "page",
+        "elements": {
+          "brand": {
+            "tag": "button",
+            "text": "indie arcade",
+            "className": "font-serif text-3xl tracking-tight",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-home"
+                }
+              ]
+            }
+          },
+          "nav-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "nav-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "nav-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "nav": {
+            "tag": "nav",
+            "className": "hidden md:flex items-center gap-8",
+            "children": [
+              "nav-explore",
+              "nav-stories",
+              "nav-list"
+            ]
+          },
+          "menu-button": {
+            "tag": "button",
+            "text": "메뉴",
+            "className": "md:hidden border border-current px-4 py-2",
+            "on": {
+              "click": [
+                {
+                  "type": "toggle",
+                  "key": "menu"
+                }
+              ]
+            }
+          },
+          "header": {
+            "tag": "header",
+            "className": "flex items-center justify-between gap-6 border-b border-[#213b33]/30 px-6 md:px-12 py-4",
+            "children": [
+              "brand",
+              "nav",
+              "menu-button"
+            ]
+          },
+          "menu-explore": {
+            "tag": "button",
+            "text": "게임 탐색",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-browse"
+                }
+              ]
+            }
+          },
+          "menu-list": {
+            "tag": "button",
+            "text": "내 플레이 목록",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-list"
+                }
+              ]
+            }
+          },
+          "menu-stories": {
+            "tag": "button",
+            "text": "만드는 사람들",
+            "className": "text-sm py-3 hover:underline underline-offset-4",
+            "on": {
+              "click": [
+                {
+                  "type": "navigate",
+                  "target": "indie-interview"
+                }
+              ]
+            }
+          },
+          "menu": {
+            "tag": "nav",
+            "className": "p-6 border-b border-current flex flex-col gap-3",
+            "when": {
+              "key": "menu",
+              "equals": true
+            },
+            "children": [
+              "menu-explore",
+              "menu-list",
+              "menu-stories"
+            ]
+          },
+          "launch-title": {
+            "tag": "h1",
+            "text": "곧 만날 세계들",
+            "className": "font-serif text-5xl md:text-7xl mb-12"
+          },
+          "launch-game": {
+            "tag": "h2",
+            "text": "막차는 별을 지나",
+            "className": "font-serif text-4xl md:text-6xl mb-8"
+          },
+          "launch-copy": {
+            "tag": "p",
+            "text": "출시 예정 · 무료 데모 소개. 별과 별 사이에서 승객의 기억을 잇는 이야기 퍼즐입니다.",
+            "className": "text-xl leading-9 max-w-xl"
+          },
+          "launch-feature": {
+            "tag": "div",
+            "className": "bg-[#703c45] text-[#fff6df] p-10 md:p-16 mb-16",
+            "children": [
+              "launch-game",
+              "launch-copy"
+            ]
+          },
+          "notify-title": {
+            "tag": "h2",
+            "text": "다음 소식을 기다릴까요?",
+            "className": "font-serif text-3xl mb-6"
+          },
+          "notify-note": {
+            "tag": "p",
+            "text": "입력 검증을 체험하는 모의 폼입니다. 이메일을 전송하거나 저장하지 않습니다.",
+            "className": "mb-6"
+          },
+          "email": {
+            "tag": "input",
+            "attrs": {
+              "type": "email",
+              "placeholder": "이메일 주소",
+              "aria-label": "출시 알림 이메일"
+            },
+            "className": "border border-[#213b33] p-4 bg-transparent w-full max-w-md",
+            "bind": {
+              "value": "email"
+            }
+          },
+          "notify": {
+            "tag": "button",
+            "text": "출시 소식 신청 체험",
+            "className": "block bg-[#213b33] text-white px-6 py-4 mt-4",
+            "on": {
+              "click": [
+                {
+                  "type": "validate",
+                  "required": [
+                    "email"
+                  ],
+                  "errorKey": "formError"
+                },
+                {
+                  "type": "set",
+                  "key": "notice",
+                  "value": "모의 신청을 마쳤어요. 실제 이메일은 전송하지 않았습니다."
+                }
+              ]
+            }
+          },
+          "notify-error": {
+            "tag": "p",
+            "className": "mt-4 text-[#9b431f]",
+            "bind": {
+              "text": "formError"
+            }
+          },
+          "notify-success": {
+            "tag": "p",
+            "className": "mt-4",
+            "bind": {
+              "text": "notice"
+            }
+          },
+          "launch": {
+            "tag": "section",
+            "className": "px-6 md:px-12 py-16",
+            "children": [
+              "launch-title",
+              "launch-feature",
+              "notify-title",
+              "notify-note",
+              "email",
+              "notify",
+              "notify-error",
+              "notify-success"
+            ]
+          },
+          "footer-title": {
+            "tag": "p",
+            "text": "작은 게임이 만드는\n넓은 세계.",
+            "className": "font-serif text-3xl whitespace-pre-line leading-snug"
+          },
+          "footer-note": {
+            "tag": "p",
+            "text": "인디 아케이드 · 가상의 게임과 개발자로 구성한 UI 시안입니다. 판매·다운로드·구독은 실행되지 않습니다.",
+            "className": "max-w-md text-sm leading-7 md:justify-self-end"
+          },
+          "footer": {
+            "tag": "footer",
+            "className": "mt-20 border-t border-[#213b33]/30 px-6 md:px-12 py-12 grid gap-8 md:grid-cols-2",
+            "children": [
+              "footer-title",
+              "footer-note"
+            ]
+          },
+          "page": {
+            "tag": "main",
+            "className": "bg-[#f6efdf] text-[#213b33] min-h-screen font-sans",
+            "children": [
+              "header",
+              "menu",
+              "launch",
+              "footer"
+            ]
+          }
+        },
+        "initialState": {
+          "menu": false,
+          "query": "",
+          "saved": []
+        },
+        "css": "::selection{background:#edbd57;color:#213b33}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9b431f;outline-offset:4px}h1,h2,h3{word-break:keep-all;text-wrap:balance}p{text-wrap:pretty}"
+      }
+    }
+  },
+  {
+    "id": "indie-browse-empty",
+    "kind": "ui-design",
+    "title": "탐색 · 빈 결과",
+    "x": 60,
+    "y": 6550,
+    "width": 1440,
+    "height": 900,
+    "z": 6,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "baseId": "indie-browse",
+        "initialState": {
+          "query": "없는게임"
+        }
+      }
+    }
+  },
+  {
+    "id": "indie-list-saved",
+    "kind": "ui-design",
+    "title": "플레이 목록 · 저장 상태",
+    "x": 1640,
+    "y": 6550,
+    "width": 1440,
+    "height": 900,
+    "z": 7,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "baseId": "indie-list",
+        "initialState": {
+          "saved": [
+            "tideline"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "indie-home-menu",
+    "kind": "ui-design",
+    "title": "홈 · 메뉴 열림",
+    "x": 3220,
+    "y": 6550,
+    "width": 1440,
+    "height": 900,
+    "z": 8,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "baseId": "indie-home",
+        "initialState": {
+          "menu": true
+        }
+      }
+    }
+  },
+  {
+    "id": "indie-detail-modal",
+    "kind": "ui-design",
+    "title": "게임 상세 · 데모 안내 열림",
+    "x": 60,
+    "y": 9750,
+    "width": 1440,
+    "height": 900,
+    "z": 9,
+    "color": "#f6efdf",
+    "text": "",
+    "contentVersion": 1,
+    "data": {
+      "uiDesign": {
+        "format": "workanything.ui-design.v1",
+        "baseId": "indie-detail",
+        "initialState": {
+          "demo": true
+        }
+      }
+    }
+  }
+]

@@ -20,6 +20,8 @@ import {
   updatePersonalCanvasDescription,
 } from "./personalStore";
 import { ImeInbox } from "./imeInbox";
+import { validateObjectUiDesignContext } from "./uiDesignContext";
+import { readUiDesign, validateUiDesign } from "./uiDesign";
 import {
   committedPersonalPluginHistory,
   personalPluginAvailable,
@@ -114,6 +116,18 @@ export type Peer = {
 export const LOCAL_ORIGIN = { source: "workanything-ui" };
 export const REMOTE_ORIGIN = { source: "workanything-server" };
 export const COMMAND_ORIGIN = { source: "workanything-own-command" };
+function validateUiObject(value: Pick<CanvasObject, "kind" | "data">) {
+  const errors = validateObjectUiDesignContext(value);
+  if (value.kind === "ui-design") {
+    const design = readUiDesign(value);
+    errors.push(
+      ...(design
+        ? validateUiDesign(design)
+        : ["지원하지 않는 UI 시안 형식입니다."]),
+    );
+  }
+  return errors;
+}
 
 type DocumentPersistence = Pick<
   IndexeddbPersistence,
@@ -570,6 +584,11 @@ function sameJson(left: unknown, right: unknown): boolean {
 }
 
 export function insertObject(doc: Y.Doc, value: CanvasObject): Y.Map<unknown> {
+  const contextErrors = validateUiObject({
+    kind: value.kind,
+    data: sharedData(value.data),
+  });
+  if (contextErrors.length) throw Error(contextErrors.join("\n"));
   const map = new Y.Map<unknown>();
   for (const [key, val] of Object.entries(value))
     if (key !== "text" && val !== undefined)
@@ -1419,6 +1438,26 @@ export class DocumentSession {
   update(id: string, patch: Partial<CanvasObject>): void | Promise<void> {
     const current = this.objects.get(id);
     if (
+      current &&
+      (["ui-screen", "ui-design"].includes(String(current.get("kind"))) ||
+        ["ui-screen", "ui-design"].includes(patch.kind ?? ""))
+    ) {
+      const old = objectFromMap(current),
+        hasData = Object.hasOwn(patch, "data");
+      if (
+        hasData &&
+        (!patch.data ||
+          typeof patch.data !== "object" ||
+          Array.isArray(patch.data))
+      )
+        throw Error("오브젝트 데이터 형식을 확인하세요.");
+      const errors = validateUiObject({
+        kind: patch.kind ?? old.kind,
+        data: hasData ? patchedData(old.data, patch.data!, false) : old.data,
+      });
+      if (errors.length) throw Error(errors.join("\n"));
+    }
+    if (
       this.personal &&
       current &&
       String(current.get("kind")).startsWith("plugin:")
@@ -1496,6 +1535,11 @@ export class DocumentSession {
       ...data,
       review: data.review ?? previousJson?.review,
     });
+    const contextErrors = validateUiObject({
+      kind: String(map.get("kind")),
+      data: next,
+    });
+    if (contextErrors.length) throw Error(contextErrors.join("\n"));
     const apply = () =>
       this.transact(() => {
         const current = this.objects.get(id);

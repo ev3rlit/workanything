@@ -1,12 +1,22 @@
 //! Shared document contract. CRDT bytes, not exported JSON, are the source of truth.
 pub mod canvas_ide;
 mod context;
+pub mod design_foundation;
 pub mod media_mime;
 mod object_views;
 mod progressive_ui;
+pub mod ui_design;
+pub mod ui_design_assets;
+mod ui_design_context;
+mod ui_scoped_change;
 pub use context::{scoped_context, ContextDependency, ContextScope};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+pub use ui_scoped_change::{
+    create as create_ui_scoped_change, review as review_ui_scoped_change, JsonSlot, UiChangeScope,
+    UiDesignContextChange, UiScopedChangeEntry, UiScopedChangeV1, UiScopedConflict,
+    UiScopedCreateOptions, UiScopedDifference, UiScopedGuard, UiScopedProposal, UiScopedReview,
+};
 use yrs::types::ToJson;
 use yrs::updates::{decoder::Decode, encoder::Encode};
 use yrs::{
@@ -26,6 +36,7 @@ pub fn is_builtin_kind(kind: &str) -> bool {
         kind,
         "sticky"
             | "markdown"
+            | "design-system"
             | "code"
             | "mermaid"
             | "shape"
@@ -67,6 +78,7 @@ pub fn is_builtin_kind(kind: &str) -> bool {
             | "variable"
             | "theme"
             | "ui-screen"
+            | "ui-design"
             | "ide-project"
             | "ide-file"
             | "ide-view"
@@ -193,6 +205,30 @@ pub enum Operation {
     Patch {
         id: String,
         changes: serde_json::Map<String, Value>,
+    },
+    UiApply {
+        id: String,
+        change: UiScopedChangeV1,
+        #[serde(
+            default,
+            rename = "designContext",
+            skip_serializing_if = "Option::is_none",
+            deserialize_with = "ui_scoped_change::optional_design_context"
+        )]
+        design_context: Option<UiDesignContextChange>,
+        #[serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            deserialize_with = "design_foundation::optional_change"
+        )]
+        foundation: Option<design_foundation::FoundationChange>,
+        #[serde(
+            default,
+            rename = "sourceGuard",
+            skip_serializing_if = "Option::is_none",
+            deserialize_with = "design_foundation::optional_source_guard"
+        )]
+        source_guard: Option<design_foundation::SourceGuard>,
     },
     Delete {
         id: String,
@@ -386,6 +422,7 @@ pub fn validate_objects(items: &[Object]) -> Result<()> {
         }
         object_views::validate(item)?;
         progressive_ui::validate(item)?;
+        ui_design::validate(item)?;
         if item.id.is_empty()
             || item.id.len() > 128
             || item.kind.is_empty()
@@ -605,6 +642,43 @@ pub fn command(bytes: &[u8], cmd: &Command) -> Result<(Vec<u8>, Vec<u8>, Vec<Obj
                             item.insert(&mut txn, key.as_str(), any(value)?);
                         }
                     }
+                }
+                Operation::UiApply {
+                    id,
+                    change,
+                    design_context,
+                    foundation,
+                    source_guard,
+                } => {
+                    let item = find(&map, &txn, id)?;
+                    let value = serde_json::to_value(item.to_json(&txn))
+                        .map_err(|error| Error(error.to_string()))?;
+                    let object: Object =
+                        serde_json::from_value(value).map_err(|error| Error(error.to_string()))?;
+                    if id != &change.target_object_id {
+                        return Err(Error("UI 변경의 오브젝트 ID가 다릅니다".into()));
+                    }
+                    if let Some(guard) = source_guard {
+                        let source = find(&map, &txn, &guard.id)?;
+                        let source: Object = serde_json::from_value(
+                            serde_json::to_value(source.to_json(&txn))
+                                .map_err(|error| Error(error.to_string()))?,
+                        )
+                        .map_err(|error| Error(error.to_string()))?;
+                        design_foundation::verify_source(&source, guard)?;
+                    }
+                    design_foundation::check_change(
+                        &object,
+                        foundation.as_ref(),
+                        source_guard.as_ref(),
+                    )?;
+                    let mut data =
+                        ui_scoped_change::apply(&object, change, design_context.as_ref())?;
+                    design_foundation::apply_marker(&mut data, foundation.as_ref());
+                    let mut checked = object.clone();
+                    checked.data = data.clone();
+                    validate_objects(&[checked])?;
+                    set_shared(&item, &mut txn, "data", &data)?;
                 }
                 Operation::Delete { id } => {
                     find(&map, &txn, id)?;

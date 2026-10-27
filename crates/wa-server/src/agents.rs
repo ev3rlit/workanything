@@ -842,6 +842,7 @@ pub(crate) fn operation_group(op: &Operation) -> ApiResult<String> {
     Ok(match op {
         Operation::Create { object } => object.id.clone(),
         Operation::Patch { id, .. }
+        | Operation::UiApply { id, .. }
         | Operation::Delete { id }
         | Operation::TextInsert { id, .. }
         | Operation::TextDelete { id, .. } => id.clone(),

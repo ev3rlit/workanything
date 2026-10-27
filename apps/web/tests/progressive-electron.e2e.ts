@@ -930,6 +930,24 @@ test("실제 Electron: 점진 수신·모드 경계·화면 연결·모달·저�
     },
   });
   let electron: ElectronApplication | undefined, page: Page | undefined;
+  let savedCanvasTitle: string | undefined;
+  const closeOwnedElectron = async () => {
+    if (!electron) return;
+    if (hidden)
+      await electron
+        .evaluate(({ dialog }) => {
+          // This disposable test process owns the hidden window. Answer only
+          // its teardown prompt so a failed UI assertion cannot stall cleanup.
+          // This bypass is not evidence for the product's quit/save lifecycle.
+          dialog.showMessageBox = async () => ({
+            response: 1,
+            checkboxChecked: false,
+          });
+        })
+        .catch(() => {});
+    await electron.close();
+    electron = undefined;
+  };
   const start = async () => {
     const env: Record<string, string> = Object.fromEntries(
       Object.entries({
@@ -961,8 +979,20 @@ test("실제 Electron: 점진 수신·모드 경계·화면 연결·모달·저�
         logs.push(message.text() + "\n");
     });
     await expect(
-      page.getByRole("button", { name: "오브젝트 더 보기" }),
+      page.getByRole("heading", { name: "개인 작업", exact: true }),
     ).toBeVisible({ timeout: 30000 });
+    const recent = page.locator(".personal-recent-grid");
+    if (savedCanvasTitle)
+      await recent
+        .getByRole("button", { name: savedCanvasTitle, exact: true })
+        .click();
+    else await recent.getByRole("button").first().click();
+    await expect(
+      page.getByRole("button", { name: "오브젝트 더 보기", exact: true }),
+    ).toBeVisible({ timeout: 30000 });
+    savedCanvasTitle = (
+      await page.locator(".canvas-title:visible").innerText()
+    ).trim();
     return page;
   };
   try {
@@ -1023,6 +1053,7 @@ test("실제 Electron: 점진 수신·모드 경계·화면 연결·모달·저�
     await ui.getByRole("button", { name: "편집", exact: true }).click();
     await frame.getByRole("heading", { name: "새 UI 화면" }).click();
     await expect(p.getByLabel("UI 요소 선택")).toHaveValue("title");
+    await ui.getByText("고급 요소 JSON", { exact: true }).click();
     await p
       .getByLabel("선택 UI 요소 속성")
       .fill(JSON.stringify({ text: "직접 수정한 화면", level: 1 }));
@@ -1319,8 +1350,7 @@ test("실제 Electron: 점진 수신·모드 경계·화면 연결·모달·저�
     await expect(p.locator(".save-status:visible")).toContainText(
       "이 기기에 저장됨",
     );
-    await electron!.close();
-    electron = undefined;
+    await closeOwnedElectron();
     const reopened = await start();
     await reopened
       .getByRole("button", { name: "모두 보기", exact: true })
@@ -1367,7 +1397,7 @@ test("실제 Electron: 점진 수신·모드 경계·화면 연결·모달·저�
     const migration = reopenedUi.getByRole("region", {
       name: "카탈로그 변경 검토",
     });
-    await expect(migration).toContainText("0.0.0-legacy → 1.0.0");
+    await expect(migration).toContainText("0.0.0-legacy → 1.1.0");
     await expect(
       migration
         .frameLocator("iframe")
@@ -1429,7 +1459,7 @@ test("실제 Electron: 점진 수신·모드 경계·화면 연결·모달·저�
               .inputValue(),
           ).progressiveUi.catalog.version,
       )
-      .toBe("1.0.0");
+      .toBe("1.1.0");
     const migratedData = JSON.parse(
       await dataEditor
         .getByLabel("오브젝트 JSON 데이터", { exact: true })
@@ -1483,7 +1513,7 @@ test("실제 Electron: 점진 수신·모드 경계·화면 연결·모달·저�
     }
     throw error;
   } finally {
-    await electron?.close().catch(() => {});
+    await closeOwnedElectron().catch(() => {});
     await vite.close();
     await writeFile(join(directory, "electron.log"), logs.join(""));
   }

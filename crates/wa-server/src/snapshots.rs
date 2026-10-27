@@ -9,7 +9,7 @@ use axum::{
 use base64::{engine::general_purpose::STANDARD, Engine};
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Deserialize;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use wa_core::{Command, Object, Operation};
 
 pub fn initialize(db: &Connection) -> ApiResult<()> {
@@ -176,7 +176,49 @@ fn source(
     let bytes = revision_state(&s.db, canvas, &revision)?;
     Ok((revision, title, bytes))
 }
-fn referenced_assets(value: &Value, ids: &mut BTreeSet<String>) {
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+enum SnapshotAssetReference {
+    Current(String),
+    Frozen {
+        snapshot: String,
+        generation: u32,
+        asset: String,
+    },
+}
+fn stored_asset_reference(reference: &str) -> Option<SnapshotAssetReference> {
+    let part = |value: &str| {
+        !value.is_empty()
+            && value.len() <= 128
+            && value
+                .bytes()
+                .all(|c| c.is_ascii_alphanumeric() || c == b'-' || c == b'_')
+    };
+    match reference.split('/').collect::<Vec<_>>().as_slice() {
+        ["", "api", "assets", asset] if part(asset) => {
+            Some(SnapshotAssetReference::Current((*asset).into()))
+        }
+        ["", "api", "snapshots", snapshot, "versions", generation, "assets", asset]
+            if part(snapshot) && part(asset) =>
+        {
+            let generation = generation.parse::<u32>().ok().filter(|value| *value > 0)?;
+            Some(SnapshotAssetReference::Frozen {
+                snapshot: (*snapshot).into(),
+                generation,
+                asset: (*asset).into(),
+            })
+        }
+        _ => None,
+    }
+}
+fn frozen_asset_target(reference: &str, id: &str, generation: u32) -> String {
+    match stored_asset_reference(reference) {
+        Some(
+            SnapshotAssetReference::Current(asset) | SnapshotAssetReference::Frozen { asset, .. },
+        ) => format!("/api/snapshots/{id}/versions/{generation}/assets/{asset}"),
+        None => reference.to_owned(),
+    }
+}
+fn referenced_assets(value: &Value, ids: &mut BTreeSet<SnapshotAssetReference>) -> ApiResult<()> {
     match value {
         Value::String(text) => {
             for segment in text.split("/api/assets/").skip(1) {
@@ -185,22 +227,68 @@ fn referenced_assets(value: &Value, ids: &mut BTreeSet<String>) {
                     .take_while(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '_')
                     .collect();
                 if !id.is_empty() {
-                    ids.insert(id);
+                    ids.insert(SnapshotAssetReference::Current(id));
                 }
             }
         }
         Value::Array(items) => {
             for item in items {
-                referenced_assets(item, ids)
+                referenced_assets(item, ids)?;
             }
         }
         Value::Object(items) => {
-            for item in items.values() {
-                referenced_assets(item, ids)
+            if items.get("kind").and_then(Value::as_str) == Some("ui-design") {
+                let object: Object = serde_json::from_value(value.clone()).map_err(|_| {
+                    ApiError::bad("UI_DESIGN_ASSETS", "시안 자산 형식을 확인하세요")
+                })?;
+                for reference in wa_core::ui_design::asset_references(&object) {
+                    ids.insert(stored_asset_reference(&reference).ok_or_else(|| {
+                        ApiError::bad("SNAPSHOT_ASSET", "시안 첨부를 저장한 뒤 고정하세요")
+                    })?);
+                }
+                for (key, value) in object.data.as_object().into_iter().flatten() {
+                    if key != "uiDesign" {
+                        referenced_assets(value, ids)?;
+                    }
+                }
+                return Ok(());
+            }
+            let ui_screen = items.get("kind").and_then(Value::as_str) == Some("ui-screen");
+            if ui_screen {
+                let object: Object = serde_json::from_value(value.clone()).map_err(|_| {
+                    ApiError::bad("UI_DESIGN_ASSETS", "UI 화면의 자산 문서 형식을 확인하세요")
+                })?;
+                for reference in wa_core::ui_design_assets::references(&object)
+                    .map_err(|error| ApiError::bad("UI_DESIGN_ASSETS", &error.to_string()))?
+                {
+                    let reference = stored_asset_reference(&reference).ok_or_else(|| {
+                        ApiError::bad(
+                            "SNAPSHOT_ASSET",
+                            "디자인 규칙 첨부를 이 프로젝트의 저장 첨부로 가져온 뒤 고정하세요",
+                        )
+                    })?;
+                    ids.insert(reference);
+                }
+            }
+            for (key, item) in items {
+                if ui_screen && key == "data" {
+                    if let Some(data) = item.as_object() {
+                        for (field, value) in data {
+                            if !["designContext", "progressiveUi", "designRuleAssets"]
+                                .contains(&field.as_str())
+                            {
+                                referenced_assets(value, ids)?;
+                            }
+                        }
+                    }
+                    continue;
+                }
+                referenced_assets(item, ids)?;
             }
         }
         _ => {}
     }
+    Ok(())
 }
 fn add_version(
     db: &Connection,
@@ -216,26 +304,55 @@ fn add_version(
     referenced_assets(
         &serde_json::to_value(objects).map_err(|_| ApiError::internal())?,
         &mut ids,
-    );
+    )?;
     db.execute(
         "INSERT INTO snapshot_versions VALUES(?,?,?,?,?,?,?)",
         params![id, generation, revision, title, bytes, actor, store::now()],
     )?;
     let mut total = 0usize;
-    for asset in ids {
-        let data: Option<(String, String, Vec<u8>)> = db
-            .query_row(
-                "SELECT name,mime,bytes FROM assets WHERE id=? AND project_id=?",
-                params![asset, project],
-                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
-            )
-            .optional()?;
+    let mut copied = BTreeMap::<String, (String, String, Vec<u8>)>::new();
+    for reference in ids {
+        let (asset, data): (String, Option<(String, String, Vec<u8>)>) = match reference {
+            SnapshotAssetReference::Current(asset) => {
+                let data = db
+                    .query_row(
+                        "SELECT name,mime,bytes FROM assets WHERE id=? AND project_id=?",
+                        params![asset, project],
+                        |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                    )
+                    .optional()?;
+                (asset, data)
+            }
+            SnapshotAssetReference::Frozen {
+                snapshot,
+                generation,
+                asset,
+            } => {
+                // The caller already administers this project. As with access(),
+                // revoked heads are unavailable; the join prevents crossing projects.
+                let data = db.query_row(
+                    "SELECT a.name,a.mime,a.bytes FROM snapshot_assets a JOIN snapshot_heads h ON h.id=a.snapshot_id JOIN canvases c ON c.id=h.canvas_id WHERE a.snapshot_id=? AND a.generation=? AND a.asset_id=? AND h.revoked=0 AND c.project_id=?",
+                    params![snapshot, generation, asset, project],
+                    |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                ).optional()?;
+                (asset, data)
+            }
+        };
         let (name, mime, data) = data.ok_or_else(|| {
             ApiError::bad(
                 "SNAPSHOT_ASSET",
                 "참조 첨부가 없거나 이 프로젝트의 첨부가 아닙니다",
             )
         })?;
+        if let Some(previous) = copied.get(&asset) {
+            if previous != &(name, mime, data) {
+                return Err(ApiError::bad(
+                    "SNAPSHOT_ASSET_CONFLICT",
+                    "같은 첨부 ID의 서로 다른 고정 원문입니다. 원본 공유를 확인하세요",
+                ));
+            }
+            continue;
+        }
         total += data.len();
         if total > 100 * 1024 * 1024 {
             return Err(ApiError::bad(
@@ -247,6 +364,7 @@ fn add_version(
             "INSERT INTO snapshot_assets VALUES(?,?,?,?,?,?)",
             params![id, generation, asset, name, mime, data],
         )?;
+        copied.insert(asset, (name, mime, data));
     }
     Ok(())
 }
@@ -466,7 +584,7 @@ pub fn access(s: &Store, h: &HeaderMap, id: &str) -> ApiResult<Value> {
     )?;
     Ok(current)
 }
-fn rewrite_assets(value: &mut Value, id: &str, generation: u32) {
+fn rewrite_assets(value: &mut Value, id: &str, generation: u32) -> ApiResult<()> {
     match value {
         Value::String(text) => {
             *text = text.replace(
@@ -476,16 +594,69 @@ fn rewrite_assets(value: &mut Value, id: &str, generation: u32) {
         }
         Value::Array(items) => {
             for item in items {
-                rewrite_assets(item, id, generation)
+                rewrite_assets(item, id, generation)?;
             }
         }
         Value::Object(items) => {
-            for item in items.values_mut() {
-                rewrite_assets(item, id, generation)
+            if items.get("kind").and_then(Value::as_str) == Some("ui-design") {
+                let mut object: Object = serde_json::from_value(Value::Object(items.clone()))
+                    .map_err(|_| {
+                        ApiError::bad("UI_DESIGN_ASSETS", "시안 자산 형식을 확인하세요")
+                    })?;
+                wa_core::ui_design::remap_assets(&mut object, |reference| {
+                    frozen_asset_target(reference, id, generation)
+                });
+                let data = items
+                    .get_mut("data")
+                    .and_then(Value::as_object_mut)
+                    .ok_or_else(ApiError::internal)?;
+                for (key, value) in data.iter_mut() {
+                    if key != "uiDesign" {
+                        rewrite_assets(value, id, generation)?;
+                    }
+                }
+                data.insert("uiDesign".into(), object.data["uiDesign"].clone());
+                return Ok(());
+            }
+            let ui_screen = items.get("kind").and_then(Value::as_str) == Some("ui-screen");
+            if ui_screen {
+                let mut object: Object = serde_json::from_value(Value::Object(items.clone()))
+                    .map_err(|_| {
+                        ApiError::bad("UI_DESIGN_ASSETS", "UI 화면의 자산 문서 형식을 확인하세요")
+                    })?;
+                wa_core::ui_design_assets::remap(&mut object, |reference| {
+                    frozen_asset_target(reference, id, generation)
+                })
+                .map_err(|error| ApiError::bad("UI_DESIGN_ASSETS", &error.to_string()))?;
+                if let Some(aliases) = object.data.get("designRuleAssets") {
+                    items
+                        .get_mut("data")
+                        .and_then(Value::as_object_mut)
+                        .ok_or_else(|| {
+                            ApiError::bad("UI_DESIGN_ASSETS", "UI 화면 데이터를 확인하세요")
+                        })?
+                        .insert("designRuleAssets".into(), aliases.clone());
+                }
+            }
+            for (key, item) in items.iter_mut() {
+                if ui_screen && key == "data" {
+                    if let Some(data) = item.as_object_mut() {
+                        for (field, value) in data {
+                            if !["designContext", "progressiveUi", "designRuleAssets"]
+                                .contains(&field.as_str())
+                            {
+                                rewrite_assets(value, id, generation)?;
+                            }
+                        }
+                    }
+                    continue;
+                }
+                rewrite_assets(item, id, generation)?;
             }
         }
         _ => {}
     }
+    Ok(())
 }
 pub fn version(
     s: &Store,
@@ -500,7 +671,7 @@ pub fn version(
     let mut objects = serde_json::to_value(crate::integrity::persisted_objects(&bytes)?)
         .map_err(|_| ApiError::internal())?;
     if !include_assets {
-        rewrite_assets(&mut objects, id, generation);
+        rewrite_assets(&mut objects, id, generation)?;
     }
     let mut result = json!({"snapshot":{"id":id,"generation":generation,"sourceRevision":revision,"title":title,"createdBy":actor,"createdAt":created,"visibility":current["visibility"]},"readOnly":true,"objects":objects,"protocolVersion":1,"schemaVersion":1});
     if include_assets {
@@ -572,3 +743,96 @@ async fn asset(
 #[cfg(test)]
 #[path = "snapshots_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod ui_rule_asset_tests {
+    use super::*;
+    #[test]
+    fn ui_rule_asset_snapshot_maps_only_alias_targets_and_keeps_rule_hash() {
+        let reference = "/api/assets/rule-image";
+        let text = format!("![문화센터]({reference})\r\n`/api/assets/literal-only`\r\n");
+        let context = json!({"format":"workanything.ui-design-context.v1","rules":{"rule":{"sourceRevision":null,"text":text,"sha256":store::digest(text.as_bytes())}}});
+        let ui = json!({"catalog":{"version":"future"},"literal":"/api/assets/ui-literal"});
+        let mut value = json!({"id":"ui","kind":"ui-screen","x":0,"y":0,"width":420,"height":560,"data":{"designContext":context,"progressiveUi":ui}});
+        let mut ids = BTreeSet::new();
+        referenced_assets(&value, &mut ids).unwrap();
+        assert_eq!(
+            ids,
+            BTreeSet::from([SnapshotAssetReference::Current("rule-image".into())])
+        );
+        rewrite_assets(&mut value, "frozen", 3).unwrap();
+        assert_eq!(value["data"]["designContext"], context);
+        assert_eq!(value["data"]["progressiveUi"], ui);
+        assert_eq!(
+            value["data"]["designRuleAssets"]["aliases"][reference],
+            "/api/snapshots/frozen/versions/3/assets/rule-image"
+        );
+    }
+    #[test]
+    fn ui_rule_asset_nested_snapshot_copies_bytes_and_checks_project_and_revocation() {
+        let db = Connection::open_in_memory().unwrap();
+        db.execute_batch("CREATE TABLE canvases(id TEXT PRIMARY KEY,project_id TEXT); CREATE TABLE snapshot_heads(id TEXT PRIMARY KEY,canvas_id TEXT,revoked INTEGER); CREATE TABLE snapshot_versions(snapshot_id TEXT,generation INTEGER,source_revision TEXT,title TEXT,state BLOB,actor TEXT,created INTEGER); CREATE TABLE snapshot_assets(snapshot_id TEXT,generation INTEGER,asset_id TEXT,name TEXT,mime TEXT,bytes BLOB,PRIMARY KEY(snapshot_id,generation,asset_id)); CREATE TABLE assets(id TEXT,project_id TEXT,name TEXT,mime TEXT,bytes BLOB); INSERT INTO canvases VALUES('source-canvas','project'); INSERT INTO snapshot_heads VALUES('source','source-canvas',0);").unwrap();
+        db.execute(
+            "INSERT INTO snapshot_assets VALUES('source',2,'rule-image','rule.png','image/png',?)",
+            [b"immutable image".as_slice()],
+        )
+        .unwrap();
+        let reference = "/api/assets/original-image";
+        let frozen = "/api/snapshots/source/versions/2/assets/rule-image";
+        let text = format!("![문화센터]({reference})\r\n");
+        let object: Object = serde_json::from_value(json!({"id":"ui","kind":"ui-screen","x":0,"y":0,"width":420,"height":560,"data":{"progressiveUi":{"format":"workanything.progressive-ui.v1","screenId":"ui","catalog":{"id":"wa.shadcn.mockup","version":"1.1.0"},"theme":"light","ui":{"root":"root","elements":{"root":{"type":"Text","props":{"text":"화면"},"childOrder":{}}}},"interactions":{}},"designContext":{"format":"workanything.ui-design-context.v1","rules":{"rule":{"sourceRevision":null,"text":text,"sha256":store::digest(text.as_bytes())}}},"designRuleAssets":{"format":"workanything.ui-design-rule-assets.v1","aliases":{reference:frozen}}}})).unwrap();
+        let (state, _, _) =
+            wa_core::restore(&wa_core::state(&wa_core::new_doc()), &[object.clone()]).unwrap();
+        add_version(&db, "copy", 1, "project", ("rev", "copy", &state), "actor").unwrap();
+        let bytes: Vec<u8> = db.query_row("SELECT bytes FROM snapshot_assets WHERE snapshot_id='copy' AND generation=1 AND asset_id='rule-image'", [], |row| row.get(0)).unwrap();
+        assert_eq!(bytes, b"immutable image");
+        let mut rendered = serde_json::to_value(&object).unwrap();
+        rewrite_assets(&mut rendered, "copy", 1).unwrap();
+        assert_eq!(
+            rendered["data"]["designContext"],
+            object.data["designContext"]
+        );
+        assert_eq!(
+            rendered["data"]["designRuleAssets"]["aliases"][reference],
+            "/api/snapshots/copy/versions/1/assets/rule-image"
+        );
+        assert_eq!(
+            add_version(
+                &db,
+                "foreign",
+                1,
+                "other-project",
+                ("rev", "foreign", &state),
+                "actor"
+            )
+            .unwrap_err()
+            .code,
+            "SNAPSHOT_ASSET"
+        );
+        db.execute("UPDATE snapshot_heads SET revoked=1 WHERE id='source'", [])
+            .unwrap();
+        assert_eq!(
+            add_version(
+                &db,
+                "revoked",
+                1,
+                "project",
+                ("rev", "revoked", &state),
+                "actor"
+            )
+            .unwrap_err()
+            .code,
+            "SNAPSHOT_ASSET"
+        );
+        db.execute("DELETE FROM snapshot_assets WHERE snapshot_id='source'", [])
+            .unwrap();
+        let retained: Vec<u8> = db
+            .query_row(
+                "SELECT bytes FROM snapshot_assets WHERE snapshot_id='copy'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(retained, b"immutable image");
+    }
+}

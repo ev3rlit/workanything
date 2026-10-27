@@ -2,7 +2,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
 const { PassThrough } = require("node:stream");
-const { mkdtemp, writeFile, rm } = require("node:fs/promises");
+const { mkdtemp, writeFile, readFile, rm } = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
 const { createProgressiveStreams } = require("../progressive-stream.cjs");
@@ -57,6 +57,7 @@ async function fixture(t, overrides = {}) {
   const emit = (data) =>
     children[0].child.stdout.write(JSON.stringify(data) + "\n");
   return {
+    config,
     streams,
     children,
     sent,
@@ -74,10 +75,61 @@ test("profile list exposes only safe model metadata and declares complete-file c
     command: "/private/agent",
     args: ["--output", "{output}"],
   });
-  assert.deepEqual(await f.streams.list(), [
-    { id: "model", label: "내 모델", model: "local", capability: "final-only" },
-  ]);
+  const metadata = await f.streams.list();
+  assert.match(metadata[0].profileVersion, /^[a-f0-9]{64}$/);
+  assert.deepEqual(
+    metadata.map(({ profileVersion, ...value }) => value),
+    [
+      {
+        id: "model",
+        label: "내 모델",
+        model: "local",
+        transport: "stdio",
+        capability: "final-only",
+      },
+    ],
+  );
   assert(!JSON.stringify(await f.streams.list()).includes("PRIVATE_KEY"));
+});
+
+test("reviewed private profile cannot change before start and CLI receives a frozen private config", async (t) => {
+  const f = await fixture(t);
+  const version = (await f.streams.list())[0].profileVersion;
+  const config = JSON.parse(await readFile(f.config, "utf8"));
+  Object.values(config.adapters)[0].endpoint =
+    "http://127.0.0.1:8098/v1/chat/completions";
+  await writeFile(f.config, JSON.stringify(config));
+  await assert.rejects(
+    f.streams.start({
+      runId: "review-stale",
+      profileId: "model",
+      profileVersion: version,
+      prompt: "검토한 요청",
+    }),
+    /검토 후 모델 연결 설정/,
+  );
+  assert.equal(f.children.length, 0);
+  const latest = (await f.streams.list())[0];
+  await f.streams.start({
+    runId: "review-current",
+    profileId: "model",
+    profileVersion: latest.profileVersion,
+    prompt: "검토한 요청",
+  });
+  const args = f.children[0].args,
+    frozen = args[args.indexOf("--config") + 1];
+  assert.notEqual(frozen, f.config);
+  Object.values(config.adapters)[0].endpoint =
+    "http://127.0.0.1:8099/v1/chat/completions";
+  await writeFile(f.config, JSON.stringify(config));
+  const frozenData = JSON.parse(await readFile(frozen, "utf8"));
+  assert.equal(
+    Object.values(frozenData.adapters)[0].endpoint,
+    "http://127.0.0.1:8098/v1/chat/completions",
+  );
+  assert(!JSON.stringify(latest).includes("endpoint"));
+  assert(!JSON.stringify(latest).includes("PRIVATE_KEY"));
+  f.children[0].child.emit("close", 0);
 });
 
 test("real-time IPC chunks are bounded, sequenced and omit profile/process secrets", async (t) => {

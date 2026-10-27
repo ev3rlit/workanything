@@ -1,0 +1,2847 @@
+{
+  "runtime": "web",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+  "deviceScaleFactor": 1,
+  "pageErrors": [],
+  "fixtureSetup": "Shipped UI Spec JSON editor plus ordinary object size/name inputs; fixed authored content, no model",
+  "fixture": {
+    "format": "workanything.progressive-ui.v1",
+    "screenId": "ab0eb586-4e05-4715-891a-d1b4f618d1b7",
+    "catalog": {
+      "id": "wa.shadcn.mockup",
+      "version": "1.1.0"
+    },
+    "theme": "light",
+    "viewport": {
+      "width": 900,
+      "height": 1200
+    },
+    "ui": {
+      "root": "layout",
+      "elements": {
+        "layout": {
+          "type": "Stack",
+          "props": {
+            "direction": "vertical",
+            "gap": 18,
+            "padding": 24
+          },
+          "children": [
+            "title",
+            "description",
+            "name",
+            "button",
+            "card"
+          ]
+        },
+        "title": {
+          "type": "Heading",
+          "props": {
+            "text": "동네 문화센터 — 초보자와 가족이 함께하는 주말 도예 클래스 예약 화면과 긴 한국어 입력 상태",
+            "level": 1
+          },
+          "children": []
+        },
+        "description": {
+          "type": "Text",
+          "props": {
+            "text": "지역 주민 누구나 주말 수업에 참여할 수 있습니다. 긴 한국어 안내와 입력 오류 설명이 여러 줄로 표시되어도 예약자 이름과 다음 동작을 찾을 수 있어야 합니다."
+          },
+          "children": []
+        },
+        "name": {
+          "type": "Input",
+          "props": {
+            "name": "reservationName",
+            "label": "예약자 이름",
+            "placeholder": "신청자 이름을 입력하세요"
+          },
+          "children": []
+        },
+        "button": {
+          "type": "Button",
+          "props": {
+            "label": "참여 인원과 예약 내용을 확인하고 다음 단계로"
+          },
+          "children": []
+        },
+        "card": {
+          "type": "Card",
+          "props": {
+            "title": "참여 전 확인 사항",
+            "description": "준비물과 취소 안내를 확인하세요. 예약 변경은 신청한 문화센터에 문의할 수 있습니다."
+          },
+          "children": []
+        }
+      }
+    },
+    "interactions": {}
+  },
+  "records": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "targetZoom": 0.5,
+      "actualZoom": 0.5,
+      "explicitSetup": {
+        "fitZoom": 0.395,
+        "ctrlWheelDeltaY": -29.46529169013372,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 264.328125,
+        "y": 193,
+        "width": 882.875,
+        "height": 654
+      },
+      "workspace": {
+        "x": 264.328125,
+        "y": 132,
+        "width": 882.875,
+        "height": 768
+      },
+      "move": {
+        "rect": {
+          "x": 480.9691467285156,
+          "y": 205,
+          "width": 14,
+          "height": 13
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 487.9691467285156,
+            "y": 211.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-grip-horizontal"
+          },
+          {
+            "x": 484.4691467285156,
+            "y": 208.25,
+            "clear": true,
+            "hit": "svg.lucide lucide-grip-horizontal"
+          },
+          {
+            "x": 491.4691467285156,
+            "y": 214.75,
+            "clear": true,
+            "hit": "svg.lucide lucide-grip-horizontal"
+          }
+        ]
+      },
+      "resize": {
+        "rect": {
+          "x": 927.9691162109375,
+          "y": 817,
+          "width": 4.5,
+          "height": 4.5
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 930.2191162109375,
+            "y": 819.25,
+            "clear": true,
+            "hit": "BUTTON.resize-handle"
+          },
+          {
+            "x": 929.0941162109375,
+            "y": 818.125,
+            "clear": true,
+            "hit": "BUTTON.resize-handle"
+          },
+          {
+            "x": 931.3441162109375,
+            "y": 820.375,
+            "clear": true,
+            "hit": "BUTTON.resize-handle"
+          }
+        ]
+      },
+      "selectedInput": {
+        "rect": {
+          "x": 505.4691450972865,
+          "y": 328.109375,
+          "width": 400.9999727448801,
+          "height": 15.75
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 545.5691423717745,
+            "y": 335.984375,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          },
+          {
+            "x": 705.9691314697266,
+            "y": 335.984375,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          },
+          {
+            "x": 866.3691205676787,
+            "y": 335.984375,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          }
+        ]
+      },
+      "trigger": {
+        "rect": {
+          "x": 970.09375,
+          "y": 145,
+          "width": 160,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1050.09375,
+            "y": 162,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 978.09375,
+            "y": 153,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          },
+          {
+            "x": 1122.09375,
+            "y": 171,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 853.890625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 870.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 861.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 879.890625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 483,
+          "y": 113,
+          "width": 460,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 713,
+            "y": 129,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 491,
+            "y": 121,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 935,
+            "y": 137,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 330.890625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 347.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 338.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 356.890625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 522.390625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 539.390625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 530.390625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 548.390625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 908.734375,
+          "y": 10.5,
+          "width": 34,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 925.734375,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 916.734375,
+            "y": 18.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 934.734375,
+            "y": 36.5,
+            "clear": true,
+            "hit": "BUTTON.design-command-trigger"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "targetZoom": 1,
+      "actualZoom": 1,
+      "explicitSetup": {
+        "fitZoom": 0.395,
+        "ctrlWheelDeltaY": -116.10868926012688,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 264.328125,
+        "y": 193,
+        "width": 882.875,
+        "height": 654
+      },
+      "workspace": {
+        "x": 264.328125,
+        "y": 132,
+        "width": 882.875,
+        "height": 768
+      },
+      "move": {
+        "rect": {
+          "x": 256.93829345703125,
+          "y": -110,
+          "width": 28,
+          "height": 26
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 1150.938232421875,
+          "y": 1114,
+          "width": 9,
+          "height": 9
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": 305.938290194573,
+          "y": 136.21875,
+          "width": 801.9999454897602,
+          "height": 31.5
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "selected input outside visible canvas; inspector alternative measured separately"
+      },
+      "trigger": {
+        "rect": {
+          "x": 970.09375,
+          "y": 145,
+          "width": 160,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1050.09375,
+            "y": 162,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 978.09375,
+            "y": 153,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          },
+          {
+            "x": 1122.09375,
+            "y": 171,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 521.890625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 538.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 529.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 547.890625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 483,
+          "y": 113,
+          "width": 460,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 713,
+            "y": 129,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 491,
+            "y": 121,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 935,
+            "y": 137,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 330.890625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 347.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 338.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 356.890625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 522.390625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 539.390625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 530.390625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 548.390625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 908.734375,
+          "y": 10.5,
+          "width": 34,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 925.734375,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 916.734375,
+            "y": 18.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 934.734375,
+            "y": 36.5,
+            "clear": true,
+            "hit": "BUTTON.design-command-trigger"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "targetZoom": 2,
+      "actualZoom": 2,
+      "explicitSetup": {
+        "fitZoom": 0.395,
+        "ctrlWheelDeltaY": -202.75208683012005,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 264.328125,
+        "y": 193,
+        "width": 882.875,
+        "height": 654
+      },
+      "workspace": {
+        "x": 264.328125,
+        "y": 132,
+        "width": 882.875,
+        "height": 768
+      },
+      "move": {
+        "rect": {
+          "x": -191.12347412109375,
+          "y": -740,
+          "width": 56,
+          "height": 52
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 1596.87646484375,
+          "y": 1708,
+          "width": 18,
+          "height": 18
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": -93.12347738355199,
+          "y": -247.5625,
+          "width": 1603.9999454897602,
+          "height": 63
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "selected input outside visible canvas; inspector alternative measured separately"
+      },
+      "trigger": {
+        "rect": {
+          "x": 970.09375,
+          "y": 145,
+          "width": 160,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1050.09375,
+            "y": 162,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 978.09375,
+            "y": 153,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          },
+          {
+            "x": 1122.09375,
+            "y": 171,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 521.890625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 538.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 529.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 547.890625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 483,
+          "y": 113,
+          "width": 460,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 713,
+            "y": 129,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 491,
+            "y": 121,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 935,
+            "y": 137,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 330.890625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 347.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 338.890625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 356.890625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 1169.203125,
+          "y": 522.390625,
+          "width": 256.796875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 1297.6015625,
+            "y": 539.390625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1177.203125,
+            "y": 530.390625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1418,
+            "y": 548.390625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 908.734375,
+          "y": 10.5,
+          "width": 34,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 925.734375,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 916.734375,
+            "y": 18.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 934.734375,
+            "y": 36.5,
+            "clear": true,
+            "hit": "BUTTON.design-command-trigger"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "targetZoom": 0.5,
+      "actualZoom": 0.499999,
+      "explicitSetup": {
+        "fitZoom": 0.251667,
+        "ctrlWheelDeltaY": -85.81266416735534,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 228,
+        "y": 233,
+        "width": 568,
+        "height": 482
+      },
+      "workspace": {
+        "x": 228,
+        "y": 132,
+        "width": 568,
+        "height": 636
+      },
+      "move": {
+        "rect": {
+          "x": 287.00030517578125,
+          "y": 159.0004119873047,
+          "width": 13.999969482421875,
+          "height": 12.999984741210938
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 733.999755859375,
+          "y": 770.9996337890625,
+          "width": 4.4998779296875,
+          "height": 4.5
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": 311.5002758136571,
+          "y": 282.10963466768476,
+          "width": 400.9995094078421,
+          "height": 15.74997993940503
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 351.6002267544413,
+            "y": 289.98462463738724,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          },
+          {
+            "x": 512.0000305175781,
+            "y": 289.98462463738724,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          },
+          {
+            "x": 672.399834280715,
+            "y": 289.98462463738724,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          }
+        ]
+      },
+      "trigger": {
+        "rect": {
+          "x": 647,
+          "y": 186,
+          "width": 131.96875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 712.984375,
+            "y": 203,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 655,
+            "y": 194,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          },
+          {
+            "x": 770.96875,
+            "y": 212,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 818,
+          "y": 456.1875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 473.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 464.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 482.1875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 275,
+          "y": 105.15625,
+          "width": 460,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 505,
+            "y": 121.15625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 283,
+            "y": 113.15625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 727,
+            "y": 129.15625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 818,
+          "y": 330.1875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 347.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 338.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 356.1875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 818,
+          "y": 455.6875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 472.6875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 463.6875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 481.6875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 492.734375,
+          "y": 10.5,
+          "width": 34,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 509.734375,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 500.734375,
+            "y": 18.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 518.734375,
+            "y": 36.5,
+            "clear": true,
+            "hit": "BUTTON.design-command-trigger"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "targetZoom": 1,
+      "actualZoom": 0.999999,
+      "explicitSetup": {
+        "fitZoom": 0.251667,
+        "ctrlWheelDeltaY": -172.4560617373485,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 228,
+        "y": 233,
+        "width": 568,
+        "height": 482
+      },
+      "workspace": {
+        "x": 228,
+        "y": 132,
+        "width": 568,
+        "height": 636
+      },
+      "move": {
+        "rect": {
+          "x": 62.0006103515625,
+          "y": -155.9991455078125,
+          "width": 27.999969482421875,
+          "height": 26
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 955.9993896484375,
+          "y": 1067.9991455078125,
+          "width": 9,
+          "height": 9
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": 111.0005451023977,
+          "y": 90.2192724407814,
+          "width": 801.9989097952047,
+          "height": 31.499955866691067
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "selected input outside visible canvas; inspector alternative measured separately"
+      },
+      "trigger": {
+        "rect": {
+          "x": 647,
+          "y": 186,
+          "width": 131.96875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 712.984375,
+            "y": 203,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 655,
+            "y": 194,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          },
+          {
+            "x": 770.96875,
+            "y": 212,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 818,
+          "y": 456.1875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 473.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 464.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 482.1875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 275,
+          "y": 105.15625,
+          "width": 460,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 505,
+            "y": 121.15625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 283,
+            "y": 113.15625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 727,
+            "y": 129.15625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 818,
+          "y": 330.1875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 347.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 338.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 356.1875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 818,
+          "y": 455.6875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 472.6875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 463.6875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 481.6875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 492.734375,
+          "y": 10.5,
+          "width": 34,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 509.734375,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 500.734375,
+            "y": 18.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 518.734375,
+            "y": 36.5,
+            "clear": true,
+            "hit": "BUTTON.design-command-trigger"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "targetZoom": 2,
+      "actualZoom": 2,
+      "explicitSetup": {
+        "fitZoom": 0.251667,
+        "ctrlWheelDeltaY": -259.0994593073417,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 228,
+        "y": 233,
+        "width": 568,
+        "height": 482
+      },
+      "workspace": {
+        "x": 228,
+        "y": 132,
+        "width": 568,
+        "height": 636
+      },
+      "move": {
+        "rect": {
+          "x": -387.998779296875,
+          "y": -785.998291015625,
+          "width": 55.99993896484375,
+          "height": 52
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 1399.998779296875,
+          "y": 1661.998291015625,
+          "width": 18,
+          "height": 18
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": -289.9989097952046,
+          "y": -293.5614551184372,
+          "width": 1603.9978195904093,
+          "height": 62.999911733382135
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "selected input outside visible canvas; inspector alternative measured separately"
+      },
+      "trigger": {
+        "rect": {
+          "x": 647,
+          "y": 186,
+          "width": 131.96875,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 712.984375,
+            "y": 203,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 655,
+            "y": 194,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          },
+          {
+            "x": 770.96875,
+            "y": 212,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 818,
+          "y": 456.1875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 473.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 464.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 482.1875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 275,
+          "y": 105.15625,
+          "width": 460,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 505,
+            "y": 121.15625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 283,
+            "y": 113.15625,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 727,
+            "y": 129.15625,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 818,
+          "y": 330.1875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 347.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 338.1875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 356.1875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 818,
+          "y": 455.6875,
+          "width": 192,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 914,
+            "y": 472.6875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 826,
+            "y": 463.6875,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 1002,
+            "y": 481.6875,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 492.734375,
+          "y": 10.5,
+          "width": 34,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 509.734375,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 500.734375,
+            "y": 18.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 518.734375,
+            "y": 36.5,
+            "clear": true,
+            "hit": "BUTTON.design-command-trigger"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "targetZoom": 0.5,
+      "actualZoom": 0.499999,
+      "explicitSetup": {
+        "fitZoom": 0.296667,
+        "ctrlWheelDeltaY": -65.24972509615519,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 0,
+        "y": 257,
+        "width": 390,
+        "height": 536
+      },
+      "workspace": {
+        "x": 0,
+        "y": 128,
+        "width": 390,
+        "height": 716
+      },
+      "move": {
+        "rect": {
+          "x": -29.999755859375,
+          "y": 210.00035095214844,
+          "width": 13.999984741210938,
+          "height": 12.999984741210938
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 416.9997253417969,
+          "y": 821.9996337890625,
+          "width": 4.5,
+          "height": 4.5
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": -5.499783590270045,
+          "y": 333.1095845973949,
+          "width": 400.999536662962,
+          "height": 15.749981544252627
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 39,
+            "y": 340.9845753695213,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          },
+          {
+            "x": 195,
+            "y": 340.9845753695213,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          },
+          {
+            "x": 351,
+            "y": 340.9845753695213,
+            "clear": true,
+            "hit": "IFRAME.progressive-frame"
+          }
+        ]
+      },
+      "trigger": {
+        "rect": {
+          "x": 11,
+          "y": 213,
+          "width": 120,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 71,
+            "y": 229,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 19,
+            "y": 221,
+            "clear": true,
+            "hit": "svg.lucide lucide-app-window"
+          },
+          {
+            "x": 123,
+            "y": 237,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 200,
+          "y": 468.59375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 288,
+            "y": 485.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 208,
+            "y": 476.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 368,
+            "y": 494.59375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 55,
+          "y": 113,
+          "width": 266,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 188,
+            "y": 129,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 63,
+            "y": 121,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 313,
+            "y": 137,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 200,
+          "y": 189.59375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 288,
+            "y": 206.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 208,
+            "y": 197.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 368,
+            "y": 215.59375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 14,
+          "y": 469.09375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 102,
+            "y": 486.09375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 22,
+            "y": 477.09375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 182,
+            "y": 495.09375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 200.78125,
+          "y": 11.5,
+          "width": 30,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 215.78125,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 208.28125,
+            "y": 19.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 223.28125,
+            "y": 35.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "targetZoom": 1,
+      "actualZoom": 0.999999,
+      "explicitSetup": {
+        "fitZoom": 0.296667,
+        "ctrlWheelDeltaY": -151.89312266614834,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 0,
+        "y": 257,
+        "width": 390,
+        "height": 536
+      },
+      "workspace": {
+        "x": 0,
+        "y": 128,
+        "width": 390,
+        "height": 716
+      },
+      "move": {
+        "rect": {
+          "x": -254.99948120117188,
+          "y": -104.99932861328125,
+          "width": 27.999969482421875,
+          "height": 25.999969482421875
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 638.9995727539062,
+          "y": 1118.9993896484375,
+          "width": 9,
+          "height": 9
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": -205.9995317692746,
+          "y": 141.21916608937795,
+          "width": 801.9991550912836,
+          "height": 31.49996710062425
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "selected input outside visible canvas; inspector alternative measured separately"
+      },
+      "trigger": {
+        "rect": {
+          "x": 11,
+          "y": 213,
+          "width": 120,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 71,
+            "y": 229,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 19,
+            "y": 221,
+            "clear": true,
+            "hit": "svg.lucide lucide-app-window"
+          },
+          {
+            "x": 123,
+            "y": 237,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 200,
+          "y": 468.59375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 288,
+            "y": 485.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 208,
+            "y": 476.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 368,
+            "y": 494.59375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 55,
+          "y": 113,
+          "width": 266,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 188,
+            "y": 129,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 63,
+            "y": 121,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 313,
+            "y": 137,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 200,
+          "y": 189.59375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 288,
+            "y": 206.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 208,
+            "y": 197.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 368,
+            "y": 215.59375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 14,
+          "y": 469.09375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 102,
+            "y": 486.09375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 22,
+            "y": 477.09375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 182,
+            "y": 495.09375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 200.78125,
+          "y": 11.5,
+          "width": 30,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 215.78125,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 208.28125,
+            "y": 19.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 223.28125,
+            "y": 35.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "targetZoom": 2,
+      "actualZoom": 2,
+      "explicitSetup": {
+        "fitZoom": 0.296667,
+        "ctrlWheelDeltaY": -238.5365202361415,
+        "anchor": "canvas centre",
+        "automaticPanOrCameraMutation": false
+      },
+      "canvas": {
+        "x": 0,
+        "y": 257,
+        "width": 390,
+        "height": 536
+      },
+      "workspace": {
+        "x": 0,
+        "y": 128,
+        "width": 390,
+        "height": 716
+      },
+      "move": {
+        "rect": {
+          "x": -704.9989013671875,
+          "y": -734.99853515625,
+          "width": 55.99993896484375,
+          "height": 51.9998779296875
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "resize": {
+        "rect": {
+          "x": 1082.9990234375,
+          "y": 1712.9984130859375,
+          "width": 18,
+          "height": 18
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      "selectedInput": {
+        "rect": {
+          "x": -606.9990122907677,
+          "y": -242.56168354015318,
+          "width": 1603.998146651848,
+          "height": 62.999922967315314
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "selected input outside visible canvas; inspector alternative measured separately"
+      },
+      "trigger": {
+        "rect": {
+          "x": 11,
+          "y": 213,
+          "width": 120,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 71,
+            "y": 229,
+            "clear": true,
+            "hit": "SPAN."
+          },
+          {
+            "x": 19,
+            "y": 221,
+            "clear": true,
+            "hit": "svg.lucide lucide-app-window"
+          },
+          {
+            "x": 123,
+            "y": 237,
+            "clear": true,
+            "hit": "BUTTON.design-context-trigger"
+          }
+        ]
+      },
+      "contextRoute": "inspector",
+      "fallbackInput": {
+        "rect": {
+          "x": 200,
+          "y": 468.59375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 288,
+            "y": 485.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 208,
+            "y": 476.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 368,
+            "y": 494.59375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "popoverRect": null,
+      "popupButtons": [],
+      "selectedInputAfterContext": null,
+      "searchInput": {
+        "rect": {
+          "x": 55,
+          "y": 113,
+          "width": 266,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 188,
+            "y": 129,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 63,
+            "y": 121,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 313,
+            "y": 137,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorInput": {
+        "rect": {
+          "x": 200,
+          "y": 189.59375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 288,
+            "y": 206.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 208,
+            "y": 197.59375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 368,
+            "y": 215.59375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "inspectorViewport": {
+        "rect": {
+          "x": 14,
+          "y": 469.09375,
+          "width": 176,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 102,
+            "y": 486.09375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 22,
+            "y": 477.09375,
+            "clear": true,
+            "hit": "INPUT."
+          },
+          {
+            "x": 182,
+            "y": 495.09375,
+            "clear": true,
+            "hit": "INPUT."
+          }
+        ]
+      },
+      "headerCommand": {
+        "rect": {
+          "x": 200.78125,
+          "y": 11.5,
+          "width": 30,
+          "height": 32
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 215.78125,
+            "y": 27.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 208.28125,
+            "y": 19.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          },
+          {
+            "x": 223.28125,
+            "y": 35.5,
+            "clear": true,
+            "hit": "svg.lucide lucide-search"
+          }
+        ]
+      }
+    }
+  ],
+  "nativeMenuSupplement": {
+    "geometrySetup": "240x240 object via ordinary inspector fields after the full large-object matrix",
+    "explicitFitAndCtrlWheel": true,
+    "zoom": 1,
+    "menu": {
+      "x": 870.09375,
+      "y": 140,
+      "width": 260,
+      "height": 252
+    },
+    "object": {
+      "x": 585.5104370117188,
+      "y": 400,
+      "width": 240,
+      "height": 240
+    },
+    "intersectionArea": 0,
+    "initialCommands": [
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 222,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 239,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 230,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 248,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 256,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 273,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 264,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 282,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 290,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 307,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 298,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 316,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 324,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 341,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 332,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 350,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 358,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 375,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 366,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 384,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 392,
+          "width": 226,
+          "height": 34
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 426,
+          "width": 226,
+          "height": 34
+        },
+        "visible": false,
+        "clear": false,
+        "hits": [],
+        "note": "outside visible canvas or viewport"
+      }
+    ],
+    "explicitMenuScroll": "Each command scrollIntoViewIfNeeded; no canvas camera change",
+    "finalScrollTop": 77,
+    "explicitWheelRecovery": [],
+    "commands": [
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 222,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 239,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 230,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 248,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 256,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 273,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 264,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 282,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 290,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 307,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 298,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 316,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 324,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 341,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 332,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 350,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 357,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 374,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 365,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 383,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 315,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 332,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 323,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 341,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      },
+      {
+        "rect": {
+          "x": 879.09375,
+          "y": 349,
+          "width": 226,
+          "height": 34
+        },
+        "visible": true,
+        "clear": true,
+        "hits": [
+          {
+            "x": 992.09375,
+            "y": 366,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 887.09375,
+            "y": 357,
+            "clear": true,
+            "hit": "BUTTON."
+          },
+          {
+            "x": 1097.09375,
+            "y": 375,
+            "clear": true,
+            "hit": "BUTTON."
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [],
+  "dock": {
+    "wideBeforeCompact": {
+      "workanything.docking.v1.personal.personal-1cf8749e-db57-439e-ba0f-587d045df7d4.wide": "{\"version\":1,\"layout\":{\"type\":\"row\",\"id\":\"root\",\"children\":[{\"type\":\"tabset\",\"id\":\"navigation\",\"weight\":18,\"children\":[{\"type\":\"tab\",\"id\":\"explorer\",\"name\":\"탐색\",\"component\":\"explorer\"}]},{\"type\":\"tabset\",\"id\":\"canvases\",\"weight\":62,\"children\":[{\"type\":\"tab\",\"id\":\"canvas:3391b426-6cf4-4280-bc4d-8c6e07040b10\",\"name\":\"새 캔버스 2\",\"component\":\"canvas\",\"config\":{\"canvasId\":\"3391b426-6cf4-4280-bc4d-8c6e07040b10\"}}]},{\"type\":\"tabset\",\"id\":\"properties\",\"weight\":20,\"children\":[{\"type\":\"tab\",\"id\":\"inspector\",\"name\":\"속성\",\"component\":\"inspector\"},{\"type\":\"tab\",\"id\":\"layers\",\"name\":\"레이어\",\"component\":\"layers\"}],\"active\":true}]}}"
+    },
+    "wideAfterCompact": {
+      "workanything.docking.v1.personal.personal-1cf8749e-db57-439e-ba0f-587d045df7d4.wide": "{\"version\":1,\"layout\":{\"type\":\"row\",\"id\":\"root\",\"children\":[{\"type\":\"tabset\",\"id\":\"navigation\",\"weight\":18,\"children\":[{\"type\":\"tab\",\"id\":\"explorer\",\"name\":\"탐색\",\"component\":\"explorer\"}]},{\"type\":\"tabset\",\"id\":\"canvases\",\"weight\":62,\"children\":[{\"type\":\"tab\",\"id\":\"canvas:3391b426-6cf4-4280-bc4d-8c6e07040b10\",\"name\":\"새 캔버스 2\",\"component\":\"canvas\",\"config\":{\"canvasId\":\"3391b426-6cf4-4280-bc4d-8c6e07040b10\"}}]},{\"type\":\"tabset\",\"id\":\"properties\",\"weight\":20,\"children\":[{\"type\":\"tab\",\"id\":\"inspector\",\"name\":\"속성\",\"component\":\"inspector\"},{\"type\":\"tab\",\"id\":\"layers\",\"name\":\"레이어\",\"component\":\"layers\"}],\"active\":true}]}}"
+    },
+    "compactBeforeWide": {
+      "workanything.docking.v1.personal.personal-1cf8749e-db57-439e-ba0f-587d045df7d4.compact": "{\"version\":1,\"layout\":{\"type\":\"row\",\"id\":\"root\",\"children\":[{\"type\":\"tabset\",\"id\":\"canvases\",\"children\":[{\"type\":\"tab\",\"id\":\"canvas:3391b426-6cf4-4280-bc4d-8c6e07040b10\",\"name\":\"새 캔버스 2\",\"component\":\"canvas\",\"config\":{\"canvasId\":\"3391b426-6cf4-4280-bc4d-8c6e07040b10\"}},{\"type\":\"tab\",\"id\":\"explorer\",\"name\":\"탐색\",\"component\":\"explorer\"},{\"type\":\"tab\",\"id\":\"layers\",\"name\":\"레이어\",\"component\":\"layers\"},{\"type\":\"tab\",\"id\":\"inspector\",\"name\":\"속성\",\"component\":\"inspector\"}],\"active\":true}]}}"
+    },
+    "compactAfterWide": {
+      "workanything.docking.v1.personal.personal-1cf8749e-db57-439e-ba0f-587d045df7d4.compact": "{\"version\":1,\"layout\":{\"type\":\"row\",\"id\":\"root\",\"children\":[{\"type\":\"tabset\",\"id\":\"canvases\",\"children\":[{\"type\":\"tab\",\"id\":\"canvas:3391b426-6cf4-4280-bc4d-8c6e07040b10\",\"name\":\"새 캔버스 2\",\"component\":\"canvas\",\"config\":{\"canvasId\":\"3391b426-6cf4-4280-bc4d-8c6e07040b10\"}},{\"type\":\"tab\",\"id\":\"explorer\",\"name\":\"탐색\",\"component\":\"explorer\"},{\"type\":\"tab\",\"id\":\"layers\",\"name\":\"레이어\",\"component\":\"layers\"},{\"type\":\"tab\",\"id\":\"inspector\",\"name\":\"속성\",\"component\":\"inspector\"}],\"active\":true}]}}"
+    },
+    "maximizeRestorePreservedCamera": true
+  },
+  "sourceBefore": {
+    "apps/web/src/App.tsx": "a84d85aabdf11976dcfd16c9365f15d63d257b01964423ffd96e774f414645db",
+    "apps/web/src/CanvasView.tsx": "0dd338ea1314d90576857c7b6bcd481382344bcff9e0bcd6ba6e9b57a1ac5239",
+    "apps/web/src/DockWorkspace.tsx": "fe0838236b5c18809416d1eef9cef09c9d14c6f2dd9103f94a923b9db56c78c6",
+    "apps/web/src/docking.ts": "a568eb0bee12c70a6dbdbed4fd9655c25a3a7cf4e7f062a87287dcf549d857bc",
+    "apps/web/src/DesignCommands.tsx": "aefc0a033794ea52cf9efd4d517de6321756d9c5091564fbf82a7ce543828d76",
+    "apps/web/src/design-commands.css": "41b8a856ebebd34cb9dec87d6f0e74533ea07477e08633876540cb3fe6fadbee",
+    "apps/web/src/canvas-chrome.css": "cfc57d105ea50bcdd813a8266c0917c77da8220f33ceb999638c0c959b9c171e",
+    "apps/web/src/PresentationView.tsx": "3c9d54acec25943b29b359143f5d0dba3d2dd7ae3f139efcf6e173be290292b6",
+    "apps/web/src/ProgressivePanel.tsx": "595c29bd59992993a5637055f123ae78150f6343695d0fcc93c697e7b0b38980",
+    "apps/web/src/progressive-panel.css": "c25a3b9b95582d920cd0785868f46a248207a6c088dfe8d4651b367a23c466f8",
+    "apps/web/src/UiStyleControls.tsx": "be60c7801052f00623f3140ae1d2335d857acef99aad6a604b60cf511290efdb",
+    "apps/web/src/ui-style-controls.css": "5c31e7acb0805c6b22e89f4704740998d4806905bfb522e148696619cbe3dec8",
+    "apps/web/src/style.css": "cdb252018ba0a3ea99b5506d8b3370ee4954dfe8fec1117cc0084fed3b727873",
+    "apps/web/src/progressiveSession.ts": "2ea6f9400ee59bd6321be4b561e208d1def8c6fce055f027a56d5e230de6b3f8",
+    "apps/web/tests/design-prototyping-layout.e2e.ts": "432f058bb992f3efaeb0dba1c9f990b3cc0e371c1ead36010dd1ae03c8ae657b"
+  },
+  "sourceAfter": {
+    "apps/web/src/App.tsx": "a84d85aabdf11976dcfd16c9365f15d63d257b01964423ffd96e774f414645db",
+    "apps/web/src/CanvasView.tsx": "0dd338ea1314d90576857c7b6bcd481382344bcff9e0bcd6ba6e9b57a1ac5239",
+    "apps/web/src/DockWorkspace.tsx": "fe0838236b5c18809416d1eef9cef09c9d14c6f2dd9103f94a923b9db56c78c6",
+    "apps/web/src/docking.ts": "a568eb0bee12c70a6dbdbed4fd9655c25a3a7cf4e7f062a87287dcf549d857bc",
+    "apps/web/src/DesignCommands.tsx": "aefc0a033794ea52cf9efd4d517de6321756d9c5091564fbf82a7ce543828d76",
+    "apps/web/src/design-commands.css": "41b8a856ebebd34cb9dec87d6f0e74533ea07477e08633876540cb3fe6fadbee",
+    "apps/web/src/canvas-chrome.css": "cfc57d105ea50bcdd813a8266c0917c77da8220f33ceb999638c0c959b9c171e",
+    "apps/web/src/PresentationView.tsx": "3c9d54acec25943b29b359143f5d0dba3d2dd7ae3f139efcf6e173be290292b6",
+    "apps/web/src/ProgressivePanel.tsx": "595c29bd59992993a5637055f123ae78150f6343695d0fcc93c697e7b0b38980",
+    "apps/web/src/progressive-panel.css": "c25a3b9b95582d920cd0785868f46a248207a6c088dfe8d4651b367a23c466f8",
+    "apps/web/src/UiStyleControls.tsx": "be60c7801052f00623f3140ae1d2335d857acef99aad6a604b60cf511290efdb",
+    "apps/web/src/ui-style-controls.css": "5c31e7acb0805c6b22e89f4704740998d4806905bfb522e148696619cbe3dec8",
+    "apps/web/src/style.css": "cdb252018ba0a3ea99b5506d8b3370ee4954dfe8fec1117cc0084fed3b727873",
+    "apps/web/src/progressiveSession.ts": "2ea6f9400ee59bd6321be4b561e208d1def8c6fce055f027a56d5e230de6b3f8",
+    "apps/web/tests/design-prototyping-layout.e2e.ts": "432f058bb992f3efaeb0dba1c9f990b3cc0e371c1ead36010dd1ae03c8ae657b"
+  },
+  "sourceUnchanged": true,
+  "limitations": "Offscreen portions of a 900x1200 object at 100/200 percent are recorded as offscreen, not counted as occlusion passes. Inspector alternative is exercised. Browser events and DOM hit tests do not prove OS IME, mobile hardware, user task success or subjective UX."
+}

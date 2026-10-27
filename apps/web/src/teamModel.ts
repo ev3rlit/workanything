@@ -51,7 +51,9 @@ export function slideFrames(objects: CanvasObject[]) {
   return objects
     .filter(
       (o) =>
-        ["frame", "section"].includes(o.kind) &&
+        ["frame", "section", "ui-design", "markdown", "mermaid"].includes(
+          o.kind,
+        ) &&
         !o.parentId &&
         !isLibraryDefinition(o) &&
         !o.data.hidden,
@@ -67,7 +69,13 @@ export function setSlideOrder(session: DocumentSession, ids: string[]) {
   const objects = session.snapshot().objects;
   for (const id of ids) {
     const frame = objects.find((o) => o.id === id);
-    if (!frame || frame.parentId || !["frame", "section"].includes(frame.kind))
+    if (
+      !frame ||
+      frame.parentId ||
+      !["frame", "section", "ui-design", "markdown", "mermaid"].includes(
+        frame.kind,
+      )
+    )
       throw Error("최상위 발표 프레임을 찾을 수 없습니다.");
     if (frame.data.presentation !== undefined && !slideMeta(frame))
       throw Error(

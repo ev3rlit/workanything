@@ -4,6 +4,10 @@
 
 | 기획 | 범위 | 현재 상태 |
 | --- | --- | --- |
+| [UI 시안 오브젝트·전체 페이지·통합 뷰어](ui-design-surface/README.md) | 자유 생성·Tailwind 반응형·전체 길이/상태·선택 요소의 외부 AI/CLI 피드백·질문/디자인 스킬·혼합 발표/모의 테스트. HTML/IDE 보존 | 2026-10-27 [UDS-01~12](ui-design-surface/TODO.md) 완료. 생산 웹·실제 Electron/OS IME·두 사용자·복원 검증과 [실행 한계](ui-design-surface/implementation.md)를 구분 |
+| [디자인 시스템 오브젝트·DESIGN.md](design-prototyping/design-foundation.md) | YAML 토큰·Markdown 프롬프트·시각적 견본·선택 편집·목업 적용 | 새 오브젝트와 웹 경로 구현. [실행 근거와 잔여 인수](../screenshots/design-system-2026-10-25/README.md) 구분 |
+| [패널 간소화](panel-simplification/README.md) | 오브젝트별 선택 도구 막대 중심 편집, 목록·보조 속성 창·배치 도구 정리, 사용 예시와 검증 기준 | 개선 기획 작성. 제품 코드 변경·실제 화면 검증 미실행 |
+| [UX·디자인 프로토타이핑 개선](design-prototyping/README.md) | Stitch 관찰 기반의 단계별 도구 노출·디자인 문맥·생성 초안·대안 비교·부분 수정·연결/시연 | A 기준선·계약 확정, B~E 구현 진행. 최신 [맥락·대안·부분 수정](design-prototyping/cde-implementation.md)은 구현 우선·최소 검증. [실행 기록](design-prototyping/implementation.md)과 잔여 인수를 구분하며 [TODO](design-prototyping/TODO.md)에서 새 인수 추적 |
 | [HTML 화면 오브젝트·Three.js 템플릿](html-object.md) | 기존 IDE와 별도로 단일 HTML 실행 화면·인스펙터 편집·로컬 템플릿 | 구현 추가·템플릿 자산 생성. 사용자 요청으로 새 테스트·lint·종합 검증 미실행 |
 | [도킹 레이아웃 — 탭과 분할 작업 공간](docking-layout/README.md) | 여러 캔버스·탐색·레이어·속성의 탭 이동·분할·개인 배치 복원 | 신규 기획·구현 미착수, IDE보다 우선 |
 | [캔버스 IDE — 프로젝트 코어·런타임](canvas-ide/README.md) | 문서·코드·UI·CSV/JSON·실행 화면의 파일/프로젝트 코어, 코드 기반 런타임과 IDE 확장 | 관리형 파일·정적 웹·게임/일반 웹·두 사용자 [새 검증](canvas-ide/validation.md), 전체 진행 중. [작업 목록](canvas-ide/TODO.md)과 도킹 인수 분리 |

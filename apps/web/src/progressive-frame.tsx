@@ -588,7 +588,11 @@ if (window.__WA_REPLAY__) {
   document.addEventListener(
     "keydown",
     (event) => {
-      if (active?.mode === "play" && event.key === "Escape")
+      if (
+        active?.mode === "play" &&
+        event.key === "Escape" &&
+        !event.isComposing
+      )
         send({ method: "escape" });
       if (active?.mode !== "play" && !["Tab", "Escape"].includes(event.key))
         event.preventDefault();

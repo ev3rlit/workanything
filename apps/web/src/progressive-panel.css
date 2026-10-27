@@ -224,3 +224,46 @@ dialog.pui-player {
     padding: 8px;
   }
 }
+.pui-target {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.dock-inspector-return {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px;
+  padding: 7px 10px;
+}
+.pui-panel:focus,
+.pui-panel details:focus {
+  outline: 2px solid var(--accent, #2559d6);
+  outline-offset: 2px;
+}
+.pui-change-review {
+  min-width: 0;
+  margin-block: 12px;
+}
+.pui-change-review > details {
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.pui-change-review summary {
+  overflow-wrap: anywhere;
+}
+.pui-change-review dl {
+  margin-block: 8px;
+}
+.pui-change-review dt {
+  font-weight: 600;
+}
+.pui-change-review dd {
+  margin: 4px 0 12px;
+}
+.pui-change-review pre {
+  max-height: 240px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}

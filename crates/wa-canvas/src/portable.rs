@@ -122,6 +122,22 @@ fn map_strings(value: &mut Value, replace: &impl Fn(&str) -> Option<String>) {
 }
 pub fn rebind_assets(objects: &mut [Object], mapping: &BTreeMap<String, String>) {
     for object in objects {
+        if object.kind == "ui-design" {
+            wa_core::ui_design::remap_assets(object, |reference| {
+                mapping
+                    .get(reference)
+                    .cloned()
+                    .unwrap_or_else(|| reference.to_owned())
+            });
+            if let Some(data) = object.data.as_object_mut() {
+                for (key, value) in data {
+                    if key != "uiDesign" {
+                        map_strings(value, &|text| mapping.get(text).cloned());
+                    }
+                }
+            }
+            continue;
+        }
         map_strings(&mut object.data, &|text| mapping.get(text).cloned());
         for text in [&mut object.text, &mut object.title] {
             if let Some(next) = mapping.get(text) {
@@ -404,6 +420,17 @@ pub fn asset_references(objects: &[Object]) -> HashSet<String> {
     }
     let mut out = HashSet::new();
     for object in objects {
+        if object.kind == "ui-design" {
+            out.extend(wa_core::ui_design::asset_references(object));
+            if let Some(data) = object.data.as_object() {
+                for (key, value) in data {
+                    if key != "uiDesign" {
+                        collect(value, &mut out);
+                    }
+                }
+            }
+            continue;
+        }
         collect(&object.data, &mut out);
         for text in [&object.text, &object.title] {
             if asset_ref(text) {
@@ -662,6 +689,12 @@ pub fn remap_objects_with_mapping(
             .or_insert_with(|| uuid::Uuid::new_v4().to_string());
     }
     fn rewrite(value: &mut Value, key: &str, ids: &HashMap<String, String>) {
+        if key == "uiDesign" && value["format"] == wa_core::ui_design::FORMAT {
+            wa_core::ui_design::remap_references(value, |id| {
+                ids.get(id).cloned().unwrap_or_else(|| id.to_owned())
+            });
+            return;
+        }
         if matches!(key, "script" | "scriptArchive") {
             return;
         }

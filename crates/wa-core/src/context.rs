@@ -85,6 +85,11 @@ pub fn scoped_context(all: &[Object], selected: &[String]) -> Result<ContextScop
         if !fresh || object.kind.starts_with("plugin:") {
             continue;
         }
+        if object.kind == "ui-design" {
+            for id in crate::ui_design::dependencies(object) {
+                queue.push_back((id, "ui-design-source-or-flow", false, false));
+            }
+        }
         // Views are not source copies. Dependency context does not grant edit
         // scope: callers explicitly select canonical file IDs to propose edits.
         if object.kind == "ide-view"
@@ -352,7 +357,14 @@ pub fn scoped_context(all: &[Object], selected: &[String]) -> Result<ContextScop
         }
     }
     for object in &objects {
-        assets(&object.data, &mut asset_refs);
+        if object.kind == "ui-design" {
+            asset_refs.extend(crate::ui_design::asset_references(object));
+            let mut other = object.data.clone();
+            other.as_object_mut().map(|data| data.remove("uiDesign"));
+            assets(&other, &mut asset_refs);
+        } else {
+            assets(&object.data, &mut asset_refs);
+        }
     }
     let dependencies = included
         .into_values()

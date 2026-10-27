@@ -73,7 +73,11 @@ impl Element {
                     return Err(invalid("자식 순서 값이 유효하지 않습니다"));
                 }
                 let mut children: Vec<_> = order.iter().collect();
-                children.sort_by(|(a, x), (b, y)| x.total_cmp(y).then(a.cmp(b)));
+                children.sort_by(|(a, x), (b, y)| {
+                    x.partial_cmp(y)
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                        .then(a.cmp(b))
+                });
                 Ok(children.into_iter().map(|(key, _)| key.as_str()).collect())
             }
             _ => Err(invalid("children 또는 childOrder 중 하나가 필요합니다")),
@@ -119,12 +123,15 @@ fn color(value: &Value) -> bool {
             })
     })
 }
-fn valid_style(value: &Value) -> bool {
+pub(crate) fn presentation_rulebook() -> &'static Value {
     static RULES: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    let rules = RULES.get_or_init(|| {
+    RULES.get_or_init(|| {
         serde_json::from_str(include_str!("ui-presentation-rules.json"))
             .expect("static presentation rules")
-    });
+    })
+}
+pub(crate) fn valid_style(value: &Value) -> bool {
+    let rules = presentation_rulebook();
     value.as_object().is_some_and(|map| {
         map.iter().all(|(key, value)| {
             let Some(rule) = rules.get(key) else {
@@ -167,7 +174,7 @@ fn valid_style(value: &Value) -> bool {
         })
     })
 }
-fn valid_design(value: &Value) -> bool {
+pub(crate) fn valid_design(value: &Value) -> bool {
     value.as_object().is_some_and(|map| {
         map.iter().all(|(key, value)| match key.as_str() {
             "colors" => value.as_object().is_some_and(|colors| {
@@ -199,9 +206,9 @@ fn valid_image(value: &Value) -> bool {
         if map
             .keys()
             .any(|key| !["src", "alt"].contains(&key.as_str()))
-            || !value["alt"]
+            || value["alt"]
                 .as_str()
-                .is_some_and(|s| s.encode_utf16().count() <= 500)
+                .is_none_or(|s| s.encode_utf16().count() > 500)
         {
             return false;
         }
@@ -358,10 +365,85 @@ fn height<'a>(
     memo.insert(key, depth);
     Ok(depth)
 }
+pub(crate) fn external_screen(object: &Object) -> Result<Value> {
+    validate(object)?;
+    let original = &object.data["progressiveUi"];
+    if original["catalog"]["id"] != CATALOG
+        || !["1.0.0", "1.1.0"].contains(&original["catalog"]["version"].as_str().unwrap_or(""))
+    {
+        return Err(invalid("지원하지 않는 카탈로그 원문은 읽기 전용입니다"));
+    }
+    let mut result = original.clone();
+    for (id, raw) in original["ui"]["elements"]
+        .as_object()
+        .ok_or_else(|| invalid("요소 map 누락"))?
+    {
+        let element: Element =
+            serde_json::from_value(raw.clone()).map_err(|_| invalid("요소 형식 오류"))?;
+        let children = element.children()?;
+        let node = result["ui"]["elements"][id]
+            .as_object_mut()
+            .ok_or_else(|| invalid("요소 형식 오류"))?;
+        node.remove("childOrder");
+        node.insert("children".into(), serde_json::json!(children));
+    }
+    Ok(result)
+}
+pub(crate) fn store_external_screen(screen: &Value, previous: &Value) -> Result<Value> {
+    let mut result = screen.clone();
+    let nodes = screen["ui"]["elements"]
+        .as_object()
+        .ok_or_else(|| invalid("요소 map 누락"))?;
+    for (id, raw) in nodes {
+        if raw.get("childOrder").is_some() {
+            return Err(invalid("변경 path는 외부 children 배열을 사용하세요"));
+        }
+        let children = raw["children"]
+            .as_array()
+            .ok_or_else(|| invalid("children 배열 누락"))?;
+        let old = previous["ui"]["elements"].get(id);
+        let unchanged = old
+            .and_then(|raw| serde_json::from_value::<Element>(raw.clone()).ok())
+            .and_then(|element| {
+                element
+                    .children()
+                    .ok()
+                    .map(|items| items.into_iter().map(str::to_owned).collect::<Vec<_>>())
+            })
+            .is_some_and(|items| serde_json::json!(items) == raw["children"]);
+        let node = result["ui"]["elements"][id]
+            .as_object_mut()
+            .ok_or_else(|| invalid("요소 형식 오류"))?;
+        if unchanged && old.is_some_and(|value| value.get("children").is_some()) {
+            continue;
+        }
+        let order = if unchanged {
+            old.unwrap()["childOrder"].clone()
+        } else {
+            Value::Object(
+                children
+                    .iter()
+                    .enumerate()
+                    .map(|(index, child)| {
+                        child
+                            .as_str()
+                            .map(|id| (id.to_owned(), serde_json::json!(index)))
+                            .ok_or_else(|| invalid("자식 ID 오류"))
+                    })
+                    .collect::<Result<Map<String, Value>>>()?,
+            )
+        };
+        node.remove("children");
+        node.insert("childOrder".into(), order);
+    }
+    Ok(result)
+}
 pub fn validate(object: &Object) -> Result<()> {
     if object.kind != "ui-screen" {
         return Ok(());
     }
+    crate::ui_design_context::validate(object)?;
+    crate::design_foundation::validate(object.data.get("designFoundation"))?;
     let value = &object.data["progressiveUi"];
     if !value.is_object() || serde_json::to_vec(value).map_or(true, |b| b.len() > 900_000) {
         return Err(invalid("화면이 없거나 크기 제한을 초과했습니다"));

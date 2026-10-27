@@ -73,6 +73,8 @@ pub(crate) fn router(app: App, web: &std::path::Path) -> Router {
         .merge(crate::operations::router())
         .merge(crate::personal_copy::router())
         .merge(crate::personal_owner::router())
+        .merge(crate::ui_selection::router())
+        .merge(crate::browser_design::router())
         .route("/health", get(health))
         .route("/ready", get(health))
         .route("/metrics", get(metrics))
@@ -180,8 +182,9 @@ async fn metrics(State(app): State<App>, headers: HeaderMap) -> ApiResult<impl I
 async fn capabilities(State(app): State<App>) -> Json<Value> {
     let mut value = json!({
         "protocolVersion":1,"schemaVersion":1,"transport":"http+websocket","crdt":"yjs-v1",
-        "objects":["sticky","markdown","code","mermaid","shape","emoji","image","video","section","connector","plugin:*"],
-        "commands":["create","patch","delete","textInsert","textDelete"],
+        "objects":["sticky","markdown","code","mermaid","shape","emoji","image","video","section","connector","ui-design","plugin:*"],
+        "uiDesign":{"format":"workanything.ui-design.v1","tailwind":"4.3.3","freePrimitives":true,"selection":"authenticated-principal-ephemeral","selectionTTLSeconds":90,"commands":["wa design create","wa design selection","wa design apply"],"mockState":"private-viewer","authorJavaScript":false},
+        "commands":["create","patch","delete","textInsert","textDelete","uiApply"],
         "features":{"realtime":true,"offlineMerge":true,"serverOwner":true,"plugins":"declarative-schema-v1","mcp":false},
         "limits":{"objectsPerCanvas":5000,"documentBytes":wa_core::MAX_STATE_BYTES,"historyVersions":100},
         "ai":{"required":false,"billingProxy":false,"automaticProviderFallback":false,"serverCallsModels":false,"externalCLI":true,"agentSkills":true,"privateJobs":true,"deviceWorkerRequiredForQueuedJobs":true,"transports":["external","local-http","remote-http","stdio"],"approval":"object-groups+preview-hash+revision","contextDependencies":true,"images":"explicit-PNG-JPEG-WebP-with-declared-vision","processExecution":"device-opt-in-not-OS-sandbox"}
@@ -362,6 +365,9 @@ async fn canvas(
     Path(id): Path<String>,
 ) -> ApiResult<Json<Value>> {
     let s = app.store.lock().unwrap();
+    if let Some(link) = crate::browser_design::session(&s.db, &h)? {
+        return Ok(Json(crate::browser_design::context(&s.db, &link, &id)?));
+    }
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
         return Ok(Json(crate::personal_owner::execute(
             &s.db,
@@ -481,6 +487,15 @@ async fn command(
     Path(id): Path<String>,
     Input(input): Input<wa_core::Command>,
 ) -> ApiResult<Json<Value>> {
+    let browser_link = {
+        let store = app.store.lock().unwrap();
+        crate::browser_design::session(&store.db, &h)?
+    };
+    if let Some(link) = browser_link {
+        return Ok(Json(
+            crate::browser_design::command(&app, &link, &id, &input).await?,
+        ));
+    }
     let mut s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
         return Ok(Json(crate::personal_owner::execute(

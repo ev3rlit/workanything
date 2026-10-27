@@ -2,7 +2,7 @@
 const { spawn } = require("node:child_process");
 const { readFile, writeFile, lstat, rm } = require("node:fs/promises");
 const path = require("node:path");
-const { randomBytes } = require("node:crypto");
+const { randomBytes, createHash } = require("node:crypto");
 
 const idPattern = /^[-a-zA-Z0-9_.:]{1,128}$/;
 const capability = (profile) =>
@@ -10,6 +10,8 @@ const capability = (profile) =>
   (profile.responsePath || profile.args?.some((a) => a.includes("{output}")))
     ? "final-only"
     : "patch-stream";
+const profileVersion = (profile) =>
+  createHash("sha256").update(JSON.stringify(profile)).digest("hex");
 
 function createProgressiveStreams(options) {
   const active = new Map();
@@ -60,6 +62,8 @@ function createProgressiveStreams(options) {
       id: profile.id,
       label: String(profile.label).slice(0, 120),
       model: String(profile.model).slice(0, 200),
+      transport: profile.transport,
+      profileVersion: profileVersion(profile),
       capability: capability(profile),
     }));
   }
@@ -90,7 +94,10 @@ function createProgressiveStreams(options) {
       !idPattern.test(payload.profileId) ||
       typeof payload.prompt !== "string" ||
       !payload.prompt.trim() ||
-      Buffer.byteLength(payload.prompt) > 20000
+      Buffer.byteLength(payload.prompt) > 20000 ||
+      (payload.outputFormat !== undefined && !["ui-spec", "ui-scoped-patches"].includes(payload.outputFormat)) ||
+      (payload.profileVersion !== undefined &&
+        !/^[a-f0-9]{64}$/.test(payload.profileVersion))
     )
       throw new Error("UI 생성 요청과 실행 ID를 확인하세요.");
     if (used.has(payload.runId) || active.size >= 2 || used.size >= 4096)
@@ -103,22 +110,48 @@ function createProgressiveStreams(options) {
     };
     active.set(record.id, record);
     used.add(record.id);
-    let input;
+    let input, frozenConfig;
     try {
       const profile = (await profiles()).find(
         (p) => p.id === payload.profileId,
       );
       if (!profile) throw new Error("연결한 개인 모델 프로필을 선택하세요.");
+      if (
+        payload.profileVersion !== undefined &&
+        payload.profileVersion !== profileVersion(profile)
+      )
+        throw new Error(
+          "검토 후 모델 연결 설정이 변경되었습니다. 모델 목록을 새로고침하고 전송 내용을 다시 검토하세요.",
+        );
       record.capability = capability(profile);
       if (!current(record)) throw new Error("UI 생성이 취소되었습니다.");
       input = path.join(
         options.directory,
         `ui-request-${randomBytes(12).toString("hex")}.json`,
       );
-      await writeFile(input, JSON.stringify({ prompt: payload.prompt }), {
+      await writeFile(input, JSON.stringify({ prompt: payload.prompt, ...(payload.outputFormat ? {outputFormat:payload.outputFormat} : {}) }), {
         mode: 0o600,
         flag: "wx",
       });
+      // The CLI must use the same reviewed profile even if settings change
+      // between this check and process startup. This file remains device-private.
+      frozenConfig = path.join(
+        options.directory,
+        `ui-profile-${randomBytes(12).toString("hex")}.json`,
+      );
+      await writeFile(
+        frozenConfig,
+        JSON.stringify({
+          adapters: {
+            [JSON.stringify([
+              options.authority().replace(/\/$/, ""),
+              "agent",
+              profile.id,
+            ])]: profile,
+          },
+        }),
+        { mode: 0o600, flag: "wx" },
+      );
       if (!current(record)) throw new Error("UI 생성이 취소되었습니다.");
       const env = { ...process.env, WA_WORKER_PARENT_PIPE: "1" };
       delete env.WA_TOKEN;
@@ -130,7 +163,7 @@ function createProgressiveStreams(options) {
           "--server",
           options.authority(),
           "--config",
-          options.config,
+          frozenConfig,
           "agent",
           "ui-stream",
           "--adapter",
@@ -214,6 +247,7 @@ function createProgressiveStreams(options) {
         if (current(record) && !terminal) failed();
         if (active.get(record.id) === record) active.delete(record.id);
         void rm(input, { force: true });
+        void rm(frozenConfig, { force: true });
       });
       await new Promise((resolve, reject) => {
         child.once("spawn", resolve);
@@ -228,6 +262,7 @@ function createProgressiveStreams(options) {
     } catch (error) {
       stop(record.id);
       if (input) await rm(input, { force: true });
+      if (frozenConfig) await rm(frozenConfig, { force: true });
       throw error;
     }
   }

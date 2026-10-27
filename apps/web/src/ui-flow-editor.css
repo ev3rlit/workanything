@@ -1,0 +1,75 @@
+.ui-flow-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ui-flow-editor h4 {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+.ui-flow-editor .field-label {
+  margin: 0;
+}
+.ui-flow-editor input:not([type="checkbox"]),
+.ui-flow-editor select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ui-flow-route,
+.ui-flow-connections p {
+  overflow-wrap: anywhere;
+}
+.ui-flow-edit-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted, #606b7b);
+}
+.ui-flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ui-flow-actions button,
+.ui-flow-edit-state button {
+  font-size: 11px;
+  padding: 6px 8px;
+}
+.ui-flow-start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.ui-flow-connections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-flow-connections > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line, #e1e5eb);
+}
+.ui-flow-connections strong {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.ui-flow-repair {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ui-flow-editor .field-error {
+  white-space: pre-wrap;
+}
+.ui-flow-other-warning {
+  padding: 8px 0;
+  border-top: 1px solid var(--line, #e1e5eb);
+}

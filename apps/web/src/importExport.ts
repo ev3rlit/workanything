@@ -2,12 +2,40 @@ import * as Y from "yjs";
 import { apiUrl } from "./api";
 import { readAsset } from "./assetSource";
 import { putPersonalAsset } from "./personalStore";
+import { designView } from "./uiDesignSession";
 import { cssAssetReferences, replaceCssAssetReferences } from "./cssAssets";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import type { CanvasObject, DocumentSession } from "./document";
 import { insertObject, libraryMemberOf } from "./document";
+import { isDesignSource } from "./designSystem";
 import { imageView, imageViewBox } from "./objectViews";
-import { readScreen } from "./progressiveUi";
+import {
+  readScreen,
+  screenData,
+  supportedUiCatalog,
+  validateScreen,
+} from "./progressiveUi";
+import { remapUiScreenIdentities } from "./uiDraftApplication";
+import {
+  readUiDesign,
+  remapUiDesign,
+  uiDesignAssetReferences,
+  remapUiDesignAssets,
+  uiDesignDependencies,
+  validateUiDesign,
+} from "./uiDesign";
+import {
+  readDesignFoundation,
+  remapDesignFoundation,
+} from "./designFoundationMetadata";
+import {
+  remapUiDesignRuleAssets,
+  uiDesignRuleAssetReferences,
+} from "./uiDesignAssets";
+import {
+  readUiDesignContext,
+  validateObjectUiDesignContext,
+} from "./uiDesignContext";
 import {
   assertIdeObjectSet,
   ideFiles,
@@ -147,6 +175,15 @@ export function validateImport(objects: unknown): CanvasObject[] {
     )
       throw new Error("좌표와 크기가 유효하지 않습니다.");
     ids.add(o.id);
+    if (o.kind === "ui-design") {
+      const design = readUiDesign(o);
+      if (!design)
+        throw Error("지원하지 않는 UI 시안 형식입니다. 원본을 보존하세요.");
+      const errors = validateUiDesign(design);
+      if (errors.length) throw Error(errors.join("\n"));
+    }
+    const contextErrors = validateObjectUiDesignContext(o);
+    if (contextErrors.length) throw Error(contextErrors.join("\n"));
   }
   for (const o of objects as CanvasObject[]) {
     let parent = o.parentId;
@@ -170,11 +207,67 @@ export function remapObjects(
     mapping ?? new Map(objects.map((o) => [o.id, crypto.randomUUID()]));
   for (const object of objects)
     if (!ids.has(object.id)) ids.set(object.id, crypto.randomUUID());
+  const screens = objects.flatMap((object) => {
+    const screen = readScreen(object);
+    return screen &&
+      supportedUiCatalog(screen.catalog) &&
+      !validateScreen(screen).length
+      ? [
+          {
+            object,
+            screen,
+            elements: new Map(
+              Object.keys(screen.ui.elements).map((id) => [
+                id,
+                crypto.randomUUID(),
+              ]),
+            ),
+          },
+        ]
+      : [];
+  });
   const screenIds = new Map(
-    objects.flatMap((object) => {
-      const screen = readScreen(object);
-      return screen ? [[screen.screenId, ids.get(object.id)!] as const] : [];
-    }),
+    screens.map(({ object, screen }) => [screen.screenId, ids.get(object.id)!]),
+  );
+  const inputAliases = new Set(
+    screens.flatMap(({ screen }) =>
+      Object.values(screen.ui.elements)
+        .filter((element) =>
+          ["Input", "Textarea", "Select", "Checkbox"].includes(element.type),
+        )
+        .flatMap((element) =>
+          typeof element.props.name === "string" ? [element.props.name] : [],
+        ),
+    ),
+  );
+  const mockStateIds = new Map<string, string>();
+  const ambiguousIds = new Set<string>();
+  for (const { elements } of screens)
+    for (const [oldId, newId] of elements) {
+      if (mockStateIds.has(oldId)) ambiguousIds.add(oldId);
+      else mockStateIds.set(oldId, newId);
+    }
+  for (const id of ambiguousIds) mockStateIds.delete(id);
+  const remappedScreens = new Map(
+    screens.map((known) => [
+      known.object.id,
+      remapUiScreenIdentities(
+        known.screen,
+        ids.get(known.object.id)!,
+        screenIds,
+        undefined,
+        {
+          elementIds: known.elements,
+          mockStateIds,
+          namedInputAliases: inputAliases,
+        },
+      ),
+    ]),
+  );
+  const foundationSources = new Map(
+    objects
+      .filter(isDesignSource)
+      .map((object) => [object.id, ids.get(object.id)!]),
   );
   for (const object of objects)
     if (object.kind === "library") {
@@ -187,6 +280,59 @@ export function remapObjects(
   return objects.map((o) => {
     const cloned = jsonClone(o);
     const rewrite = (value: unknown, key = ""): unknown => {
+      if (
+        o.kind === "ui-design" &&
+        key === "uiDesign" &&
+        value === cloned.data.uiDesign
+      ) {
+        const design = readUiDesign(cloned);
+        return design ? remapUiDesign(design, ids) : value;
+      }
+      if (
+        o.kind === "ui-screen" &&
+        key === "progressiveUi" &&
+        value === cloned.data.progressiveUi
+      ) {
+        const known = screens.find(({ object }) => object.id === o.id);
+        // Unknown or malformed catalog data remains opaque for explicit recovery.
+        return known
+          ? screenData(remappedScreens.get(o.id)!).progressiveUi
+          : value;
+      }
+      if (
+        o.kind === "ui-screen" &&
+        key === "designFoundation" &&
+        value === cloned.data.designFoundation
+      )
+        return remapDesignFoundation(value, {
+          sourceIds: foundationSources,
+          elementIds: screens.find((known) => known.object.id === o.id)
+            ?.elements,
+          screen: remappedScreens.get(o.id),
+        });
+      if (
+        o.kind === "ui-screen" &&
+        key === "designRuleAssets" &&
+        value === cloned.data.designRuleAssets
+      )
+        return value;
+      if (
+        o.kind === "ui-screen" &&
+        key === "designContext" &&
+        value === cloned.data.designContext
+      ) {
+        const context = readUiDesignContext(value);
+        if (context.status !== "supported") return value;
+        return {
+          ...context.context,
+          rules: Object.fromEntries(
+            Object.entries(context.context.rules).map(([sourceId, rule]) => [
+              ids.get(sourceId) ?? sourceId,
+              rule,
+            ]),
+          ),
+        };
+      }
       // File source bytes and historical run references are never rewritten by
       // incidental property names. Only the explicit IDE wire schema is mapped.
       if (key === "ideResult") return value;
@@ -543,11 +689,26 @@ async function sha(bytes: Uint8Array) {
 function assetReferences(objects: CanvasObject[]) {
   const refs = new Set<string>();
   mapStrings(
-    objects.map((object) =>
-      ["ide-file", "html"].includes(object.kind)
+    objects.map((object) => {
+      const value = ["ide-file", "html"].includes(object.kind)
         ? { ...object, text: "" }
-        : object,
-    ),
+        : object;
+      // UI images are embedded data URLs. UI text, named inputs and opaque future
+      // catalog data are not live attachment bindings; adopted rule bytes are historical.
+      if (value.kind === "ui-design")
+        return { ...value, data: { ...value.data, uiDesign: undefined } };
+      return value.kind === "ui-screen"
+        ? {
+            ...value,
+            data: {
+              ...value.data,
+              designContext: undefined,
+              progressiveUi: undefined,
+              designRuleAssets: undefined,
+            },
+          }
+        : value;
+    }),
     (s) => {
       for (const ref of s.match(/personal-asset:[\da-f-]{36}/gi) ?? [])
         refs.add(ref);
@@ -561,6 +722,11 @@ function assetReferences(objects: CanvasObject[]) {
     },
   );
   for (const object of objects) {
+    const design = readUiDesign(object);
+    if (design)
+      for (const ref of uiDesignAssetReferences(design)) refs.add(ref);
+    if (object.kind === "ui-screen")
+      for (const ref of uiDesignRuleAssetReferences(object.data)) refs.add(ref);
     if (object.kind.startsWith("plugin:")) continue;
     const style = object.data.importStyle;
     if (style && typeof style === "object" && !Array.isArray(style))
@@ -574,14 +740,42 @@ function mapDocumentAssets(
   objects: CanvasObject[],
   lookup: (ref: string) => string,
 ): CanvasObject[] {
-  const copied = mapStrings(objects, (value) =>
-    lookup(value).replace(/personal-asset:[\da-f-]{36}/gi, lookup),
+  const copied = mapStrings(
+    objects.map((object) =>
+      object.kind === "ui-design"
+        ? { ...object, data: { ...object.data, uiDesign: undefined } }
+        : object.kind === "ui-screen"
+          ? {
+              ...object,
+              data: {
+                ...object.data,
+                designContext: undefined,
+                progressiveUi: undefined,
+                designRuleAssets: undefined,
+              },
+            }
+          : object,
+    ),
+    (value) => lookup(value).replace(/personal-asset:[\da-f-]{36}/gi, lookup),
   ) as CanvasObject[];
   // Managed UTF-8 files are source artifacts. Runtime assets are connected by
   // file metadata, while an asset-shaped string in user code remains literal.
   copied.forEach((object, index) => {
+    const design = readUiDesign(objects[index]);
+    if (design) object.data.uiDesign = remapUiDesignAssets(design, lookup);
     if (["ide-file", "html"].includes(object.kind))
       object.text = objects[index].text;
+    if (object.kind === "ui-screen") {
+      for (const key of ["designContext", "progressiveUi"]) {
+        const value = objects[index].data[key];
+        if (value === undefined) delete object.data[key];
+        else object.data[key] = jsonClone(value);
+      }
+      const mapped = remapUiDesignRuleAssets(objects[index].data, lookup);
+      if (mapped.designRuleAssets === undefined)
+        delete object.data.designRuleAssets;
+      else object.data.designRuleAssets = mapped.designRuleAssets;
+    }
   });
   for (const object of copied) {
     if (object.kind.startsWith("plugin:")) continue;
@@ -651,6 +845,29 @@ export function dependencyClosure(
       if (view && view.view !== "runtime" && index.has(view.targetId))
         add(view.targetId);
       const screen = readScreen(o);
+      const freeDesign = readUiDesign(o);
+      if (freeDesign)
+        for (const id of uiDesignDependencies(freeDesign))
+          if (index.has(id)) add(id);
+      const context =
+        o.kind === "ui-screen"
+          ? readUiDesignContext(o.data.designContext)
+          : { status: "absent" as const };
+      if (o.kind === "ui-screen") {
+        const foundation = readDesignFoundation(o.data.designFoundation);
+        if (
+          foundation.status === "supported" &&
+          index.has(foundation.metadata.sourceId) &&
+          isDesignSource(index.get(foundation.metadata.sourceId)!)
+        )
+          add(foundation.metadata.sourceId);
+      }
+      if (context.status === "supported")
+        for (const sourceId of Object.keys(context.context.rules)) {
+          // A deleted or retyped source stays a literal historical link. The adopted snapshot is retained.
+          if (index.has(sourceId) && isDesignSource(index.get(sourceId)!))
+            add(sourceId);
+        }
       if (screen)
         for (const interaction of Object.values(screen.interactions ?? {})) {
           const action = interaction?.action;
@@ -774,7 +991,11 @@ export async function portableBundle(
     assets: { path: string; mime: string; hash: string }[] = [];
   let total = 0;
   for (const ref of assetReferences(objects)) {
-    const blob = await getAsset(ref, context),
+    const blob = await getAsset(ref, context).catch((error) => {
+        throw Error(
+          `첨부를 찾거나 읽지 못했습니다: ${ref}. 원본 첨부를 복원하고 다시 내보내세요. ${error instanceof Error ? error.message : ""}`,
+        );
+      }),
       bytes = new Uint8Array(await blob.arrayBuffer());
     total += bytes.length;
     if (total > TRANSFER_LIMIT)
@@ -868,6 +1089,22 @@ export async function readBundle(
         context,
       ),
     );
+  }
+  for (const object of objects)
+    if (object.kind === "ui-screen")
+      for (const ref of uiDesignRuleAssetReferences(object.data))
+        if (ref.startsWith("bundle:") && !urls.has(ref))
+          throw Error(
+            `규칙 첨부 bytes가 Bundle에 없습니다: ${ref}. 원본 첨부를 복원해 다시 내보내세요.`,
+          );
+  for (const object of objects) {
+    const design = readUiDesign(object);
+    if (design)
+      for (const reference of uiDesignAssetReferences(design))
+        if (reference.startsWith("bundle:") && !urls.has(reference))
+          throw Error(
+            `시안 첨부 bytes가 Bundle에 없습니다: ${reference}. 원본 첨부를 복원하세요.`,
+          );
   }
   return {
     objects: mapDocumentAssets(objects, (s) => urls.get(s) ?? s),
@@ -1404,7 +1641,11 @@ export async function exportHtml(
     objects,
     {
       title: context.title,
-      objects: context.session.snapshot().objects ?? objects,
+      objects: (context.session.snapshot().objects ?? objects).map((object) =>
+        object.kind === "ui-design"
+          ? { ...object, width: designView(context.session, object).width }
+          : object,
+      ),
       loadAsset: (ref) => getAsset(ref, context),
     },
     tailwind,
@@ -1507,10 +1748,7 @@ export async function renderHtml(
     }
   }
   const dependencies = dependencyClosure(all, objects).objects;
-  const b = resolved.length
-      ? bounds(resolved)
-      : { x: 0, y: 0, width: 640, height: 360 },
-    warnings: string[] = scriptWarnings,
+  const warnings: string[] = scriptWarnings,
     assets = new Map<string, string>(),
     blobs = new Map<string, Blob>();
   for (const ref of assetReferences(dependencies)) {
@@ -1518,6 +1756,36 @@ export async function renderHtml(
     blobs.set(ref, blob);
     assets.set(ref, await dataUrl(blob));
   }
+  const designSnapshots = new Map<
+    string,
+    import("./uiDesignSnapshot").UiDesignSnapshot
+  >();
+  const designNodes: CanvasObject[] = [];
+  resolved = jsonClone(resolved);
+  walk(resolved, (node) => {
+    if (node.kind === "ui-design") designNodes.push(node);
+  });
+  if (designNodes.length) {
+    const { snapshotUiDesign } = await import("./uiDesignSnapshot");
+    // Bound concurrent frame/DOM work; each snapshot uses the same frozen source.
+    for (const node of designNodes) {
+      const snapshot = await snapshotUiDesign(
+        node,
+        all,
+        assets,
+        context.signal,
+      );
+      designSnapshots.set(node.id, snapshot);
+      node.width = snapshot.width;
+      node.height = snapshot.height;
+    }
+    warnings.push(
+      "UI 시안은 현재 기기 보기 폭의 초기 상태를 정적으로 출력합니다. 개인 모의 입력과 외부 이미지·서비스 실행은 포함하지 않습니다.",
+    );
+  }
+  const b = resolved.length
+    ? bounds(resolved)
+    : { x: 0, y: 0, width: 640, height: 360 };
   const pdfPreviews = new Map<string, { image: string; pages: number }>();
   let pdfAttempts = 0;
   for (const object of dependencies.filter((object) => object.kind === "pdf")) {
@@ -1712,7 +1980,12 @@ export async function renderHtml(
         : esc(o.text);
     if (frozenEffect)
       body = `<img alt="${esc(o.title)} · 고정 효과${effectFrame?.state === "stale" ? " · 이전 캡처" : ""}" title="${esc(effectFrame?.observedAt)}" src="${esc(frozenEffect)}" style="width:100%;height:100%;object-fit:fill">`;
-    else if (o.kind === "connector") {
+    else if (o.kind === "ui-design") {
+      const snapshot = designSnapshots.get(o.id);
+      body = snapshot
+        ? `<style>${snapshot.fonts.replaceAll("<", "\\3c ")}</style>${snapshot.html}`
+        : "<p>시안 출력 실패 · 원문을 확인하세요.</p>";
+    } else if (o.kind === "connector") {
       const geometry =
         (o.data.__resolvedConnector as
           ReturnType<typeof connectorGeometry> | undefined) ??
@@ -1911,7 +2184,13 @@ export async function exportRaster(
     throw new Error("배율은 0.25~4 사이여야 합니다.");
   // Fix the document before the first asynchronous operation; every separate file
   // shares this same model even when another participant edits during asset loading.
-  const all = jsonClone(context.session.snapshot().objects ?? objects);
+  const all = jsonClone(
+    (context.session.snapshot().objects ?? objects).map((object) =>
+      object.kind === "ui-design"
+        ? { ...object, width: designView(context.session, object).width }
+        : object,
+    ),
+  );
   const { toCanvas } = await import("html-to-image"),
     files: { name: string; bytes: Uint8Array; type: string }[] = [],
     warnings: string[] = [];

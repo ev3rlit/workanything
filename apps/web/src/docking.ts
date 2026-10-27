@@ -239,6 +239,9 @@ export type EditorDockTargets = {
   inspector: HTMLElement;
   canvas: HTMLElement;
   visible: boolean;
+  contextActive: boolean;
   onActivate: () => void;
   toggleTool: (tool: DockTool) => void;
+  openTool: (tool: DockTool) => void;
+  showCanvas: () => void;
 };

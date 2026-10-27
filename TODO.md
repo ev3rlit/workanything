@@ -1,5 +1,15 @@
 # WorkAnything TODO
 
+**2026-10-27 UI 시안 최종 합의:** [독립 피처](docs/features/ui-design-surface/README.md)는 `ui-screen`·카탈로그 재사용에 묶이지 않는 자유 생성, Tailwind CSS 반응형 정본·전체 길이 보기, 요소 선택 후 외부 AI 채팅/CLI 피드백을 우선한다. [design-ui 스킬](skills/design-ui/SKILL.md)을 실제 명령과 연결했다. 앱 내 채팅은 제외하며 상태 변형·일반 자료 혼합 발표/모의 테스트·HTML/IDE 보존을 유지한다. [UDS-01~12](docs/features/ui-design-surface/TODO.md)는 실제 macOS IME까지 구현·인수를 완료했으며 [실행 근거와 플랫폼 한계](docs/features/ui-design-surface/implementation.md)를 구분한다.
+
+- [ ] UDS-01~03 **자유 시안·Tailwind·기기 보기:** 카탈로그에 제한하지 않는 정본·전체 길이/좌표, 같은 Tailwind 반응형 소스의 기기별 보기와 보존 계약을 구현한다.
+- [ ] UDS-04~08 **선택 CLI·디자인 스킬·통합 뷰어:** 요소 선택→외부 채팅/CLI 수정·명확한 피드백 반영/undo, 스킬의 요구 질문·스타일 제안, 공통 상태 변형·혼합 발표/모의 상태 테스트를 연결한다. 스킬 초안을 제품 연동 완료로 표시하지 않는다.
+- [ ] UDS-09~12 **보존·협업·실제 과제:** 저장/공유/이식·두 사용자 복구·기존 실행/발표 회귀와 인디 아케이드 시안 과제의 실제 인수를 기록한다.
+
+**2026-10-25 디자인 시스템 후속:** [독립 디자인 시스템 오브젝트](docs/features/design-prototyping/design-foundation.md)를 추가했다. YAML frontmatter 토큰+Markdown 프롬프트를 원문 하나에 저장하며, 캔버스 견본·선택 도구의 테마/원문/목업 적용을 제공한다. JSON 토큰 블록 파서·생성은 제거하고 기존 문서·기준표는 보존한다. [새 웹 실행](docs/screenshots/design-system-2026-10-25/README.md)과 두 사용자·Electron·전문 정적 출력 등 [잔여 인수](docs/features/design-prototyping/TODO.md)를 구분한다.
+
+**2026-10-25 UX·디자인 프로토타이핑 개선 기획:** [Stitch 실제 화면 조사](docs/analysis/stitch-ux-2026-10-25/README.md)를 바탕으로 단계별 도구 노출, 디자인 맥락과 참조 자료, 생성 초안·대안 비교·부분 수정, 연결·시연을 [신규 피처](docs/features/design-prototyping/README.md)로 정리했다. [DP-01~31 작업 목록](docs/features/design-prototyping/TODO.md)의 A 기준선·계약을 확정했고, B 시작·검색·일반 스타일·도킹을 구현해 새 웹 4개/Electron 1개 회귀를 통과했다. [B 당시 근거](docs/features/design-prototyping/implementation.md)와 [이후 C~E 구현·남은 인수](docs/features/design-prototyping/cde-implementation.md)를 구분한다. 사용자 지시로 구현을 우선하고 검증은 타입·바뀐 핵심 로직으로 제한한다. 기존 Progressive UI·도킹·HTML·IDE와 과거 완료/미완료 상태는 보존하며 이 기획의 인수로 재사용하지 않는다.
+
 **2026-10-25 HTML 템플릿:** 기존 IDE는 유지하며 별도의 [HTML 화면 오브젝트·Three.js 템플릿](docs/features/html-object.md)을 추가했다. 호스트·키 없이 단일 HTML을 실행하고 코드·실행 제어는 인스펙터에 둔다. 새 테스트·lint·종합 검증은 사용자 요청으로 중단했으며 기존 IDE 근거를 새 오브젝트의 완료로 재사용하지 않는다.
 
 **2026-10-24 신규 피처 분리:** [도킹 레이아웃](docs/features/docking-layout/README.md)을 [캔버스 IDE](docs/features/canvas-ide/README.md)보다 우선한다. 개인 도킹·관리형 파일·정적 실행을 구현하고 새 브라우저/두 사용자/Electron 경로를 검증 중이다. 도킹과 IDE의 전체 인수·전문 도구·별도 설치는 각각 미완료로 추적한다.
@@ -29,6 +39,17 @@
 제품의 중심은 **FigJam처럼 다양한 오브젝트를 놓고 팀원과 함께 편집·공유하는 캔버스**다. UI 디자인 편집은 이 캔버스의 한 오브젝트 영역이며, **플러그인·확장 기능도 필수 제품 요구**다. 필수 오브젝트를 단계적으로 구현하되 모든 종류가 첫 실험부터 완성됐다고 간주하지 않는다.
 
 상태: 제품 workspace 구현 중. 체크박스는 실제 동작과 검증 증거가 있을 때만 완료한다. 문서 작성, 라이브러리 선정, 빌드 성공만으로 협업 기능을 완료 처리하지 않는다. 필수 오브젝트와 추가 후보는 [노드·창 카탈로그](docs/design/canvas-node-catalog.md), 기술 후보는 [실시간 협업 조사](docs/design/realtime-collaboration.md)를 참고한다.
+
+## 신규 피처 — UX·디자인 프로토타이핑 개선 (2026-10-25)
+
+상세 명세·의존성과 인수 기준: [기획서](docs/features/design-prototyping/README.md), [피처 TODO](docs/features/design-prototyping/TODO.md), [조사 근거](docs/features/design-prototyping/sources.md). 아래는 단계별 요약이며 기존 도킹 우선순위와 다른 제품 요구를 대체하지 않는다.
+
+- [x] DP-01~04 **기준선·계약:** 실제 작업 흐름·시안·상태/문맥·부분 적용·개인/공유 데이터와 기존 라이브러리 재사용을 확정한다.
+- [ ] DP-05~09 **미니멀 편집기·수동 편집:** 쉬운 시안 시작·선택 도구·패널·일반 스타일 제어·반응형·저장 상태를 개선하고 가림/입력을 평가한다.
+- [ ] DP-10~15 **디자인 맥락·생성:** 디자인 규칙·선택 자료/대상·실제 연결·진행 요약·초안 보존·중단/전환/권한 복구를 구현한다.
+- [ ] DP-16~19 **대안·부분 수정:** 명시적 복수 안 비교와 범위 제한 수정·충돌 검토·undo, 요구 기반의 디자인 품질 점검을 제공한다.
+- [ ] DP-20~24 **연결·시연·이식:** 기존 Play·공통 명령·CLI/skills/plugin을 재사용해 연결 복구·편집 복귀·개인 저장/명시 공유·bundle/버전 호환을 확인한다.
+- [ ] DP-25~31 **독립 평가·인수:** 새 회귀·시각/입력·실제 모델·두 사용자·자체 설치·사용자 과제와 개선 후 재평가 근거를 남긴다. 과거 기능 테스트나 문서 작성만으로 완료하지 않는다.
 
 ## 신규 피처 — 도킹 레이아웃 우선·IDE 후속 (2026-10-24)
 

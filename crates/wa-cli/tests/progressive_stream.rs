@@ -193,6 +193,51 @@ fn stdio_is_received_before_exit_and_parent_pipe_cancels_the_process() {
     }
 }
 
+#[cfg(unix)]
+#[test]
+fn final_only_stdio_receives_complete_spec_instructions_and_preserves_prompt() {
+    let directory = setup("http://127.0.0.1:8089/v1/chat/completions");
+    let file = directory.path().join("config.json");
+    let captured = directory.path().join("actual-provider-request.json");
+    let mut config: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+    let profile = config["adapters"]
+        .as_object_mut()
+        .unwrap()
+        .values_mut()
+        .next()
+        .unwrap();
+    profile["transport"] = json!("stdio");
+    profile["command"] = json!("/bin/sh");
+    profile["allowProcess"] = json!(true);
+    profile["responsePath"] = json!("/answer");
+    profile["args"] = json!(["-c", "cat > \"$1\"; printf '%s' '{\"answer\":\"{\\\"root\\\":\\\"one\\\",\\\"elements\\\":{}}\"}'", "fixture", captured]);
+    profile.as_object_mut().unwrap().remove("endpoint");
+    std::fs::write(&file, config.to_string()).unwrap();
+    let output = cli(&directory).output().unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let received: Value = serde_json::from_slice(&std::fs::read(captured).unwrap()).unwrap();
+    assert_eq!(received["request"]["format"], "ui-spec-json");
+    assert_eq!(received["request"]["prompt"], "한글 UI를 작성하세요");
+    let instructions = received["instructions"].as_str().unwrap();
+    assert!(instructions.contains("one complete WorkAnything UI Spec JSON"));
+    assert!(!instructions.contains("one JSON Patch object per line"));
+    let events: Vec<Value> = String::from_utf8(output.stdout)
+        .unwrap()
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(events.len(), 3);
+    assert!(events
+        .iter()
+        .all(|event| event["capability"] == "final-only"));
+    assert_eq!(events[1]["text"], "{\"root\":\"one\",\"elements\":{}}");
+    assert_eq!(events[2]["done"], true);
+}
+
 #[test]
 fn provider_output_limit_ends_with_safe_error_and_failure_exit() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();

@@ -1,10 +1,18 @@
 # 외부 에이전트에서 WorkAnything 사용하기
 
+## 요구 구체화·디자인 제안
+
+[design-ui](design-ui/SKILL.md)는 요청이 시안인지 실제 실행물인지 문맥으로 구분하고, 모호한 경우 질문하며 필요한 UI 스타일·디자인 방향을 제안하는 스킬 초안이다. 사용자의 외부 AI 도구에서 수행하며 앱 내 채팅은 요구하지 않는다. 명확한 요청에 필수 설문·스타일 승인 절차를 추가하지 않는다.
+
+2026-10-27의 [UI 시안 최종 합의](../docs/features/ui-design-surface/README.md)는 자유 생성·Tailwind CSS 반응형 정본·요소 선택 후 외부 채팅/CLI 피드백을 기준으로 한다. 기존 `ui-screen`·카탈로그 재사용에 묶이지 않는다. 신규 `wa design create/selection/apply`와 `ui-design` 정본을 구현했으며 실제 웹 선택→CLI 수정→undo 인수를 수행했다. 전체 피처 인수는 계속 진행 중이고 [구현 기록](../docs/features/ui-design-surface/implementation.md)에서 범위를 구분한다. 기존 `wa context --ids`는 상위 오브젝트 조회다.
+
 이 폴더는 사용자가 이미 쓰는 에이전트·모델이 실제 `wa` CLI를 호출하는 절차다. WorkAnything 모델 구독이나 AI 크레딧을 구입하지 않는다. 사용하는 외부 도구의 기존 구독·API 한도·요금과 자체 호스팅 비용은 별개다.
 
 먼저 저장소의 `task build`로 CLI와 앱을 빌드한다. 외부 도구가 `wa --help`를 실행할 수 있도록 `target/debug`의 실행 파일을 PATH에 추가하거나 설치한 배포본의 경로를 사용한다. 서버 주소는 `WA_SERVER`로 지정한다.
 
 ## 로그인 없는 개인 문서
+
+브라우저의 개인 캔버스도 **CLI 연결**에서 일회용 연결 파일을 발급해 `wa design connect --input <파일>`로 연결할 수 있다. 이후 `wa design status/selection/create/apply`와 `wa --browser context/apply`를 사용한다. 변경 권한은 UI 시안에 한정되고 정본·undo·저장은 IndexedDB에 유지한다. 현재 서버는 메모리에서만 전달하며 새 팀 계정이나 AI 구독을 만들지 않는다. 키를 프롬프트에 복사하지 않으며, 연결/만료·범위와 실제 명령은 [design-ui](design-ui/SKILL.md)의 절차를 따른다.
 
 Electron의 개인 문서는 실행 중인 앱의 private owner를 사용한다. 협업 계정이나 `wa login`을 만들지 않는다. 앱의 개인 데이터 폴더와 `personal-owner.key` 파일을 사용자가 지정한 뒤, 다음 두 전역 옵션을 기존 조회·명령에 붙인다. 비밀 값은 명령 인자에 넣지 않는다. `WA_SERVER`·`WA_TOKEN`을 동시에 지정하지 않는다.
 
@@ -35,7 +43,33 @@ stdout은 `runId/seq/receivedAt/text/capability/done/error` JSONL envelope다. `
 
 Electron UI는 같은 전송 경로로 받은 값을 개인 초안에 표시한다. 카탈로그/허용 동작 검사 뒤 사용자 검토·명시 적용을 거치며, 이 CLI 명령만으로 정식 문서가 변경되지는 않는다. 외부 CLI를 stdout 스트림으로 연결하려면 해당 도구가 실제로 패치 JSONL을 출력하는지 확인한다. 도구별 JSON 이벤트 envelope를 raw SpecStream으로 오인하거나 final-only 실행을 점진 생성 성공으로 보고하지 않는다. [실제 전송·모델 검증의 한계](../.analysis/progressive-ui/transport/README.md)를 함께 확인한다.
 
+### UI 화면의 범위별 변경안
+
+앱의 **검토한 요청 저장**은 `{format:"workanything.ui-generation-export.v1",prompt,bytes,payload}` 형식의 공개 전송 자료다. 기존 `agent ui-stream --input`은 이 파일의 `prompt`를 사용할 수 있지만 실제 모델 호출은 별도의 명시 실행이다. **초안·요청 원문 저장**과 개인 복구 자료는 제외한 참조 본문·로컬 화면 픽셀·수신 원문까지 보관할 수 있는 개인 백업이다. 이를 모델 입력이나 적용 명령으로 전달하지 않는다. 모델의 UiSpec 출력도 문서 변경 명령이 아니다.
+
+외부 도구용 검토 요청은 이 기기의 별도 보존 목록에 저장된다. 다시 열 때도 원래 기준을 사용하며 결과를 가져오는 순간의 문서로 기준을 바꾸지 않는다. 재열기한 요청의 **전송문 저장**은 정확히 보존한 `prompt`와 `bytes`, `requestId`, `variantIndex`, `outputFormat` 및 시안별 `prompts`를 내보낸다. `payload`는 선택 필드다. 여러 시안은 사용자가 요청한 각 `prompts` 항목을 한 번씩 명시 실행하며 기본 1개 호출을 자동 반복하지 않는다.
+
+외부 결과는 앱에서 해당 검토 요청·시안 순서를 선택해 가져온다. 일반 UI JSON도 받을 수 있지만 연결 확인이 필요하면 `{format:"workanything.ui-generation-result.v1",requestId,variantIndex,output}` 봉투를 사용한다. `output`은 UiSpec·허용 패치 목록 또는 그 JSON 문자열이다. 앱은 다른 요청 ID·순서를 거절한다. 요청 이후의 원본 변경은 적용 단계에서 충돌로 비교하며, 원본이 삭제됐으면 문서별 개인 초안 목록에서 결과를 받아 새 화면으로 복구할 수 있다.
+
+`wa ui propose`는 사용자가 지정한 두 **전체 외부 UiScreen JSON**만 읽는다. 앱의 **Spec 저장** 파일처럼 `format/screenId/catalog/ui/interactions/theme`와 `children` 배열을 포함한 기준·후보를 준비한다. 모델이 UiSpec의 `root/elements`만 반환했다면 기준 메타데이터와 기존 연결을 보존한 후보를 명시적으로 구성한다. CLI가 모델 결과를 실행하거나 전체 checkout·다른 문서를 자동 수집하지 않는다.
+
+```sh
+wa ui propose --base base-screen.json --candidate candidate-screen.json --object <화면-object-id> --scope text --element <제목-element-id> --output ui-proposal.json
+wa ui review --canvas <canvas-id> --input ui-proposal.json --output ui-review.json
+wa ui apply --canvas <canvas-id> --input ui-proposal.json
+```
+
+`propose`는 오프라인이며 인증 설정·owner·모델에 접속하지 않는다. stdout의 `valid/violations`를 확인한다. `--output`은 기존 파일을 덮어쓰지 않는 0600 `uiApply` Operation 파일이며, 위반이 있는 제안도 원문 보존을 위해 저장할 수 있다. `review`는 현재 서버 권한·revision을 조회하되 대상 필드의 before/current/proposed와 충돌만 출력한다. `apply`는 최신 값을 다시 읽고 같은 공통 범위·guard·revision·ACL 검사 후 한 명령으로 제출한다. 상대의 무관한 필드는 보존하고, 바뀐 대상 값·요소 종류·subtree 구조는 충돌로 거부한다. 서버 거부·결과 불명확 시 자동 재시도하거나 다른 서버로 전환하지 않고 현재 상태를 재조회한다.
+
+범위는 `text`, `layout`, `style`, `elements`, `screen`이다. `--element`를 반복하거나 여러 ID를 지정할 수 있다. `elements`는 기준 subtree ID가 필요하고, 생략한 `text/layout/style`은 화면 전체를 뜻한다. 새 화면은 기존 사본 생성 경로를 사용한다. 일반 모델 경로에서 연결·시작 화면·카탈로그 ID를 자동 변경하지 않는다. root 변경안 `workanything.ui-scoped-change.v1`도 `review/apply --input`에 사용할 수 있다. 선택한 규칙 채택은 Operation의 `designContext:{before,after}`에 유효한 v1 또는 부재를 뜻하는 `null`을 명시하며 현재 메타데이터와 CAS로 대조한다.
+
+미적용 초안에서 여러 번 다듬은 결과를 채택할 때는 별도 `--scope accumulated`를 지원한다. 원래 정식 기준 A와 최종 E를 명시해 누적 diff를 만들고 현재 문서와 검토한다. 이 scope는 생성 지시가 아니며 `--element`를 함께 지정하지 않는다. 기존 수동 연결/start도 누적할 수 있지만 화면·카탈로그 ID는 유지해야 한다. 변경 경로와 연결 출발의 guard로 동료의 무관한 후속 변경을 보존하며, `screen`의 전체 기준 비교 계약은 별도로 유지한다. 앱의 원래 새 화면 초안을 이 명령으로 원본 수정으로 바꾸지 않는다.
+
+개인 문서에는 앞 절의 owner·private capability 전역 옵션을 `review/apply`에 붙인다. `propose`에는 연결 옵션이 필요 없다. 이 명령 추가가 생성 문맥 전체의 이식·portable·모델 품질 인수 완료를 뜻하지 않는다.
+
 ## 팀 문서
+
+디자인 기준은 `design-system` 또는 기존 Markdown 오브젝트 본문의 **YAML frontmatter 토큰+Markdown 스타일 프롬프트**를 정본으로 사용한다. JSON 토큰 블록은 지원하지 않는다. [형식과 사용법](../docs/features/design-prototyping/design-foundation.md)에 맞춰 기존 CLI 텍스트 변경으로 원문을 작성/수정할 수 있다. 앱의 **디자인 기준 만들기 / 테마 편집 / DESIGN.md / 목업에 적용**은 같은 출처를 사용한다. 프로그래밍 적용은 기존 `uiApply`에 `sourceGuard:{id,sha256}`와 `foundation:{before,after}`를 붙여 원문·마커 CAS를 함께 확인한다. 임의 문장을 토큰으로 추측하거나 오브젝트 선택만으로 목업 전체를 수정하지 않는다. 외부 에이전트의 자동 생성·GUI 실행까지 검증했다는 뜻은 아니다.
 
 데스크톱 관리 로컬 서버는 장치 설정의 데이터 폴더로 `wa --local-owner <폴더> …`를 사용할 수도 있다. `WA_SERVER`와 함께 지정하지 않는다. CLI는 실제 잠금과 준비된 instance를 확인한 뒤 같은 개인 인증·문서 권한으로 전달하며 DB를 직접 쓰지 않는다. owner가 죽었으면 실패하고 자동 시작·다른 endpoint 전환을 하지 않는다. 이 장치 경로·PID·endpoint 기록은 공유 skill에 넣지 않는다.
 

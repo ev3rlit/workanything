@@ -179,7 +179,7 @@ fn delete(db: &Connection, bucket: &str, id: &str) -> ApiResult<()> {
     )?;
     Ok(())
 }
-fn personal_refs(value: &Value, refs: &mut BTreeSet<String>) {
+fn personal_refs(value: &Value, refs: &mut BTreeSet<String>) -> ApiResult<()> {
     match value {
         Value::String(value) => {
             for part in value.split("personal-asset:").skip(1) {
@@ -193,16 +193,54 @@ fn personal_refs(value: &Value, refs: &mut BTreeSet<String>) {
         }
         Value::Array(values) => {
             for value in values {
-                personal_refs(value, refs);
+                personal_refs(value, refs)?;
             }
         }
         Value::Object(values) => {
-            for value in values.values() {
-                personal_refs(value, refs);
+            if values.get("kind").and_then(Value::as_str) == Some("ui-design") {
+                let object: Object = serde_json::from_value(value.clone()).map_err(|_| {
+                    ApiError::bad("UI_DESIGN_ASSETS", "시안 자산 형식을 확인하세요")
+                })?;
+                for reference in wa_core::ui_design::asset_references(&object) {
+                    personal_refs(&Value::String(reference), refs)?;
+                }
+                for (key, value) in object.data.as_object().into_iter().flatten() {
+                    if key != "uiDesign" {
+                        personal_refs(value, refs)?;
+                    }
+                }
+                return Ok(());
+            }
+            let ui_screen = values.get("kind").and_then(Value::as_str) == Some("ui-screen");
+            if ui_screen {
+                let object: Object = serde_json::from_value(value.clone()).map_err(|_| {
+                    ApiError::bad("UI_DESIGN_ASSETS", "UI 화면의 자산 문서 형식을 확인하세요")
+                })?;
+                for reference in wa_core::ui_design_assets::references(&object)
+                    .map_err(|error| ApiError::bad("UI_DESIGN_ASSETS", &error.to_string()))?
+                {
+                    personal_refs(&Value::String(reference), refs)?;
+                }
+            }
+            for (key, value) in values {
+                if ui_screen && key == "data" {
+                    if let Some(data) = value.as_object() {
+                        for (field, value) in data {
+                            if !["designContext", "progressiveUi", "designRuleAssets"]
+                                .contains(&field.as_str())
+                            {
+                                personal_refs(value, refs)?;
+                            }
+                        }
+                    }
+                    continue;
+                }
+                personal_refs(value, refs)?;
             }
         }
         _ => (),
     }
+    Ok(())
 }
 fn context(db: &Connection, input: &Value) -> ApiResult<Value> {
     let current = canvas(db, text(input, "canvasId", 128)?)?;
@@ -212,7 +250,7 @@ fn context(db: &Connection, input: &Value) -> ApiResult<Value> {
     let mut value = serde_json::to_value(scope).map_err(|_| ApiError::internal())?;
     value["revision"] = current["revision"].clone();
     let mut refs = BTreeSet::new();
-    personal_refs(&value["objects"], &mut refs);
+    personal_refs(&value["objects"], &mut refs)?;
     let mut assets = vec![];
     for reference in refs {
         let id = reference.trim_start_matches("personal-asset:");
@@ -749,6 +787,17 @@ fn execute(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn ui_rule_asset_context_resolves_aliases_without_scanning_opaque_ui_literals() {
+        let original = "personal-asset:11111111-1111-4111-8111-111111111111";
+        let current = "personal-asset:22222222-2222-4222-8222-222222222222";
+        let literal = "personal-asset:33333333-3333-4333-8333-333333333333";
+        let text = format!("![문화센터]({original})\r\n`{literal}`\r\n");
+        let value = json!({"id":"ui","kind":"ui-screen","x":0,"y":0,"width":420,"height":560,"data":{"designContext":{"format":"workanything.ui-design-context.v1","rules":{"rule":{"sourceRevision":null,"text":text,"sha256":store::digest(text.as_bytes())}}},"progressiveUi":{"future":{"text":literal}},"designRuleAssets":{"format":"workanything.ui-design-rule-assets.v1","aliases":{original:current}}}});
+        let mut refs = BTreeSet::new();
+        personal_refs(&value, &mut refs).unwrap();
+        assert_eq!(refs, BTreeSet::from([current.into()]));
+    }
     fn request(db: &Connection, method: &str, path: &str, input: Value) -> ApiResult<Value> {
         let tx = db.unchecked_transaction()?;
         let user = worker(db)?;

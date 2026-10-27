@@ -316,12 +316,14 @@ pub fn run(
                 .get(&config::key(&api.server, "agent", &adapter))
                 .cloned()
                 .ok_or_else(|| Failure::input("이 장치에서 먼저 모델 프로필을 연결하세요"))?;
-            let prompt = json_file(&input)?["prompt"]
+            let request = json_file(&input)?;
+            let output_format = crate::progressive_stream::output_format(&request)?;
+            let prompt = request["prompt"]
                 .as_str()
                 .map(str::to_owned)
                 .filter(|s| !s.trim().is_empty() && s.len() <= 20000)
                 .ok_or_else(|| Failure::input("UI 생성 요청은 1~20000 byte여야 합니다"))?;
-            crate::progressive_stream::run(profile, &run_id, &prompt)
+            crate::progressive_stream::run(profile, &run_id, &prompt, output_format)
         }
         AgentAction::AdapterRegister {
             input,

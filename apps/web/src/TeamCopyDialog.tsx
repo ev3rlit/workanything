@@ -3,6 +3,11 @@ import { Check, Share2 } from "lucide-react";
 import { Dialog } from "./App";
 import { api, authScope, type Auth, type Canvas, type Project } from "./api";
 import type { CanvasObject, DocumentSession } from "./document";
+import { readUiDesign, uiDesignAssetReferences } from "./uiDesign";
+import {
+  remapUiDesignRuleAssets,
+  uiDesignRuleAssetReferences,
+} from "./uiDesignAssets";
 import {
   deletePersonalTransfer,
   getPersonalTransfer,
@@ -25,13 +30,44 @@ export function personalAssetReferences(value: unknown): Set<string> {
     else if (Array.isArray(item)) item.forEach(visit);
     else if (item && typeof item === "object") {
       const object = item as Partial<CanvasObject>;
+      if (object.kind === "ui-design" && object.data) {
+        const design = readUiDesign(object as CanvasObject);
+        if (design)
+          for (const ref of uiDesignAssetReferences(design))
+            if (ref.startsWith("personal-asset:")) refs.add(ref);
+      }
+      if (object.kind === "ui-screen" && object.data) {
+        // Historical rule images are resolved through explicit aliases. Literal
+        // asset-looking UI copy, frozen source text and old alias keys are not
+        // generic attachment references.
+        for (const ref of uiDesignRuleAssetReferences(object.data))
+          refs.add(ref);
+      }
       const sourceFile =
         object.kind === "html" ||
         (object.kind === "ide-file" &&
           (object.data?.ideFile as { namespace?: string } | undefined)
             ?.namespace === "workanything.ide-file.v1");
       for (const [key, value] of Object.entries(item)) {
-        if (!(sourceFile && key === "text")) visit(value);
+        if (sourceFile && key === "text") continue;
+        if (
+          ["ui-screen", "ui-design"].includes(object.kind ?? "") &&
+          key === "data" &&
+          value &&
+          typeof value === "object" &&
+          !Array.isArray(value)
+        ) {
+          for (const [name, field] of Object.entries(value))
+            if (
+              ![
+                "progressiveUi",
+                "designContext",
+                "designRuleAssets",
+                "uiDesign",
+              ].includes(name)
+            )
+              visit(field);
+        } else visit(value);
       }
     }
   }
@@ -121,7 +157,15 @@ export default function TeamCopyDialog({
       } else {
         setProgress("개인 문서와 첨부 준비 중…");
         await session.flushLocal();
-        const objects = structuredClone(session.snapshot().objects);
+        const objects = structuredClone(session.snapshot().objects).map(
+          (object) =>
+            object.kind === "ui-screen"
+              ? {
+                  ...object,
+                  data: remapUiDesignRuleAssets(object.data, (ref) => ref),
+                }
+              : object,
+        );
         const references = personalAssetReferences(objects);
         const storedAssets = await listPersonalAssets(canvas.id);
         const assets: Transfer["assets"] = [];
@@ -156,6 +200,9 @@ export default function TeamCopyDialog({
         await setPersonalTransfer(key, transfer);
       }
       if (!valid()) return;
+      // Validate known historical namespaces before a retry too, but never
+      // rewrite an already frozen payload or reuse its request ID with new data.
+      personalAssetReferences(transfer.objects);
       setProgress("팀 문서와 첨부 저장 중…");
       const response = await api<{ canvas: Canvas; reused: boolean }>(
         `/projects/${projectId}/personal-copies`,

@@ -90,6 +90,75 @@ fn rewrite(
             }
         }
         Value::Object(fields) => {
+            if fields.get("kind").and_then(Value::as_str) == Some("ui-design") {
+                let mut object: wa_core::Object =
+                    serde_json::from_value(Value::Object(fields.clone())).map_err(|_| {
+                        ApiError::bad("UI_DESIGN_ASSETS", "시안 자산 형식을 확인하세요")
+                    })?;
+                for reference in wa_core::ui_design::asset_references(&object) {
+                    if mapping.contains_key(&reference) {
+                        seen.insert(reference);
+                    } else if reference.starts_with("personal-asset:") {
+                        return Err(ApiError::bad(
+                            "ASSET_MISSING",
+                            "개인 시안 첨부가 빠졌습니다",
+                        ));
+                    }
+                }
+                wa_core::ui_design::remap_assets(&mut object, |reference| {
+                    mapping
+                        .get(reference)
+                        .cloned()
+                        .unwrap_or_else(|| reference.to_owned())
+                });
+                let design = object.data["uiDesign"].clone();
+                let data = fields
+                    .get_mut("data")
+                    .and_then(Value::as_object_mut)
+                    .ok_or_else(ApiError::internal)?;
+                for (key, value) in data.iter_mut() {
+                    if key != "uiDesign" {
+                        rewrite(value, mapping, seen)?;
+                    }
+                }
+                data.insert("uiDesign".into(), design);
+                return Ok(());
+            }
+            let ui_screen = fields.get("kind").and_then(Value::as_str) == Some("ui-screen");
+            if ui_screen {
+                let mut object: wa_core::Object =
+                    serde_json::from_value(Value::Object(fields.clone())).map_err(|_| {
+                        ApiError::bad("UI_DESIGN_ASSETS", "UI 화면의 자산 문서 형식을 확인하세요")
+                    })?;
+                let references = wa_core::ui_design_assets::references(&object)
+                    .map_err(|error| ApiError::bad("UI_DESIGN_ASSETS", &error.to_string()))?;
+                for reference in references {
+                    if mapping.contains_key(&reference) {
+                        seen.insert(reference);
+                    } else if reference.starts_with("personal-asset:") {
+                        return Err(ApiError::bad(
+                            "ASSET_MISSING",
+                            "개인 디자인 규칙 첨부가 빠졌습니다. 원본에서 다시 공유하세요",
+                        ));
+                    }
+                }
+                wa_core::ui_design_assets::remap(&mut object, |reference| {
+                    mapping
+                        .get(reference)
+                        .cloned()
+                        .unwrap_or_else(|| reference.to_owned())
+                })
+                .map_err(|error| ApiError::bad("UI_DESIGN_ASSETS", &error.to_string()))?;
+                if let Some(aliases) = object.data.get("designRuleAssets") {
+                    fields
+                        .get_mut("data")
+                        .and_then(Value::as_object_mut)
+                        .ok_or_else(|| {
+                            ApiError::bad("UI_DESIGN_ASSETS", "UI 화면 데이터를 확인하세요")
+                        })?
+                        .insert("designRuleAssets".into(), aliases.clone());
+                }
+            }
             // Managed source is literal bytes; runtime assets belong to file metadata.
             // Rewriting asset-looking strings in code corrupts the shared file.
             let source_file = fields.get("kind").and_then(Value::as_str) == Some("html")
@@ -102,6 +171,18 @@ fn rewrite(
                         == Some(wa_core::canvas_ide::FILE_NAMESPACE));
             for (key, item) in fields.iter_mut() {
                 if source_file && key == "text" {
+                    continue;
+                }
+                if ui_screen && key == "data" {
+                    if let Some(data) = item.as_object_mut() {
+                        for (field, value) in data {
+                            if !["designContext", "progressiveUi", "designRuleAssets"]
+                                .contains(&field.as_str())
+                            {
+                                rewrite(value, mapping, seen)?;
+                            }
+                        }
+                    }
                     continue;
                 }
                 rewrite(item, mapping, seen)?;
@@ -227,6 +308,43 @@ fn commit(s: &store::Store, user: &str, project: &str, input: CopyInput) -> ApiR
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn ui_rule_asset_alias_targets_change_without_rewriting_hashed_source() {
+        let original = "personal-asset:11111111-1111-4111-8111-111111111111";
+        let current = "personal-asset:22222222-2222-4222-8222-222222222222";
+        let text = format!("![문화센터]({original})\r\n");
+        let context = json!({"format":"workanything.ui-design-context.v1","rules":{"rule":{"sourceRevision":null,"text":text,"sha256":store::digest(text.as_bytes())}}});
+        let ui = json!({"catalog":{"version":"future"},"literal":current});
+        let mut value = json!({"id":"ui","kind":"ui-screen","x":0,"y":0,"width":420,"height":560,"data":{"designContext":context,"progressiveUi":ui,"designRuleAssets":{"format":"workanything.ui-design-rule-assets.v1","aliases":{original:current}}}});
+        let mut seen = HashSet::new();
+        rewrite(
+            &mut value,
+            &HashMap::from([(current.into(), "/api/assets/copied-image".into())]),
+            &mut seen,
+        )
+        .unwrap();
+        assert_eq!(value["data"]["designContext"], context);
+        assert_eq!(value["data"]["progressiveUi"], ui);
+        assert_eq!(
+            value["data"]["designRuleAssets"]["aliases"][original],
+            "/api/assets/copied-image"
+        );
+        assert_eq!(seen, HashSet::from([current.into()]));
+        let mut missing = json!({"id":"ui","kind":"ui-screen","x":0,"y":0,"width":420,"height":560,"data":{"designContext":context,"progressiveUi":ui}});
+        assert_eq!(
+            rewrite(&mut missing, &HashMap::new(), &mut HashSet::new())
+                .unwrap_err()
+                .code,
+            "ASSET_MISSING"
+        );
+        missing["data"]["designContext"]["format"] = json!("workanything.ui-design-context.v2");
+        assert_eq!(
+            rewrite(&mut missing, &HashMap::new(), &mut HashSet::new())
+                .unwrap_err()
+                .code,
+            "UI_DESIGN_ASSETS"
+        );
+    }
     fn input() -> CopyInput {
         serde_json::from_value(json!({"requestId":store::id(),"title":"개인 사본","objects":[{"id":"note","kind":"sticky","x":0,"y":0,"width":200,"height":150,"text":"원본 보존"}],"assets":[]})).unwrap()
     }

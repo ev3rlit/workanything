@@ -165,6 +165,11 @@ async function props(
   await page
     .getByLabel("UI 요소 선택", { exact: true })
     .selectOption(elementId);
+  const advanced = page.getByText("고급 요소 JSON", { exact: true });
+  if (
+    !(await page.getByLabel("선택 UI 요소 속성", { exact: true }).isVisible())
+  )
+    await advanced.click();
   await page
     .getByLabel("선택 UI 요소 속성", { exact: true })
     .fill(JSON.stringify(value));

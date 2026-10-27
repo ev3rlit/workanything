@@ -12,6 +12,7 @@ COPY apps/web/ ./apps/web/
 # host module; keep its source/declaration available without starting the host.
 COPY apps/ide-host/ ./apps/ide-host/
 COPY crates/wa-core/src/ui-presentation-rules.json ./crates/wa-core/src/ui-presentation-rules.json
+COPY crates/wa-core/src/ui-scoped-rules.json ./crates/wa-core/src/ui-scoped-rules.json
 COPY docs/features/progressive-ui/third-party-notices.txt ./docs/features/progressive-ui/third-party-notices.txt
 RUN npm run build
 

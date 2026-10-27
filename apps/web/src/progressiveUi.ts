@@ -744,6 +744,40 @@ export function brokenConnections(screens: UiScreen[]): string[] {
     }),
   );
 }
+/** Keep invalid reachable screens and duplicate IDs for createPlayer to reject explicitly. */
+export function prototypeFlowScreens(
+  screens: readonly UiScreen[],
+  startId: string,
+): UiScreen[] {
+  const byId = new Map<string, UiScreen[]>();
+  for (const screen of screens) {
+    if (!record(screen) || typeof screen.screenId !== "string") continue;
+    const matches = byId.get(screen.screenId) ?? [];
+    matches.push(screen);
+    byId.set(screen.screenId, matches);
+  }
+  const reachable = new Set([startId]);
+  const queue = [startId];
+  for (let index = 0; index < queue.length; index++)
+    for (const screen of byId.get(queue[index]) ?? []) {
+      if (!record(screen.interactions)) continue;
+      for (const interaction of Object.values(screen.interactions)) {
+        const action = record(interaction) ? interaction.action : undefined;
+        if (
+          !record(action) ||
+          (action.type !== "navigate" && action.type !== "openOverlay") ||
+          typeof action.screenId !== "string" ||
+          reachable.has(action.screenId)
+        )
+          continue;
+        reachable.add(action.screenId);
+        queue.push(action.screenId);
+      }
+    }
+  return screens.filter(
+    (screen) => record(screen) && reachable.has(screen.screenId),
+  );
+}
 export function createPlayer(screens: UiScreen[], startId?: string): UiPlayer {
   if (!screens.length) throw new Error("재생할 UI 화면이 없습니다");
   for (const screen of screens) {

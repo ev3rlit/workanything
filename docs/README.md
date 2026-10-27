@@ -1,5 +1,15 @@
 # WorkAnything 문서
 
+[UI 시안 오브젝트](features/ui-design-surface/README.md)는 2026-10-27 최종 합의에 따라 자유 생성·Tailwind CSS 반응형 정본·전체 페이지/상태·기기별 보기를 다룬다. 내부 요소를 선택하고 외부 AI 채팅/CLI로 수정하며 앱 내 채팅은 범위에 없다. [design-ui 스킬](../skills/design-ui/SKILL.md)이 요구 질문·디자인 제안과 실제 CLI를 안내한다. 기존 HTML·IDE는 보존하고 일반 자료 혼합 발표/모의 테스트는 통합 뷰어에 연결한다. [UDS 작업 목록](features/ui-design-surface/TODO.md)은 실제 macOS IME까지 구현·인수를 완료했으며 [실행 기록](features/ui-design-surface/implementation.md)에서 검증 환경과 플랫폼 한계를 구분한다.
+
+[디자인 시스템 오브젝트](features/design-prototyping/design-foundation.md)는 YAML frontmatter의 토큰과 Markdown 스타일 프롬프트를 정본으로 삼고 캔버스에는 색·글꼴·아이콘·스타일 견본을 보여준다. 선택 도구에서 테마·원문·목업 적용을 편집하며 [새 화면과 확인 범위](screenshots/design-system-2026-10-25/README.md)를 기존 기준표 근거와 구분한다.
+
+[패널 간소화](features/panel-simplification/README.md)는 오브젝트별 선택 도구 막대를 기본 편집 수단으로 두고 목록·보조 속성 창·배치 도구를 정리하는 기획이다. 쉬운 용어 설명, 항목별 개선안·사용 예시·확인 방법을 담으며 제품 구현과 실제 화면 검증은 아직 진행하지 않았다.
+
+[UX·디자인 프로토타이핑 개선](features/design-prototyping/README.md)은 Stitch 실제 화면 조사에서 도출한 편집기 UX·디자인 맥락 입력·생성/대안 비교·부분 수정·연결/시연의 후속 기획이다. 기존 Progressive UI·도킹·개인 저장을 재사용하며 [단계별 TODO](features/design-prototyping/TODO.md)의 A 기준선·계약을 확정했다. B 시작·검색·일반 스타일·도킹 구현과 첫 실제 웹/Electron 회귀는 [실행 기록](features/design-prototyping/implementation.md)에 남겼으며 이후 [C~E 구현](features/design-prototyping/cde-implementation.md)으로 디자인 문맥·대안 비교·부분 수정·복구를 연결했다. 사용자 지시로 검증은 최소화하며 전체 인수는 미완료다.
+
+[Google Stitch 미니멀 UX 벤치마크](analysis/stitch-ux-2026-10-25/README.md)는 직접 조작·캡처한 실제 화면 10장과 개인 캔버스의 분석·적용안을 정리한다. 관찰과 설계 해석, 저장·첨부 해시 확인, 미실행 사용성 검증을 구분하며 첨부 포함 캔버스 파일을 보존한다.
+
 [도킹 레이아웃](features/docking-layout/README.md)은 여러 캔버스와 탐색·레이어·속성의 탭 이동·합치기·2분할/4분할·개인 배치 복원을 제공한다. **도킹을 우선**하며 실제 파일 편집·언어 지원·디버깅은 별도 [캔버스 IDE](features/canvas-ide/README.md) 피처로 분리한다. 개인 React 도킹과 관리형 IDE 파일·정적 실행을 구현 중이며 새 [도킹 기록](features/docking-layout/implementation.md)·[IDE 검증 기록](features/canvas-ide/validation.md)으로 확인한 범위를 추적한다. 기존 Rust 검증을 새 React 완료 근거로 사용하지 않는다.
 
 캔버스 IDE는 게임·일반 웹 등 프로젝트 유형에 독립적인 파일·보기·실행 코어를 다룬다. [README](features/canvas-ide/README.md)에 코어·런타임 구현 구조, [Three.js 예제](features/canvas-ide/example-threejs.md)에 시각적인 대표 시연, [피처 TODO](features/canvas-ide/TODO.md)에 단계별 작업과 완료 기준을 분리한다.

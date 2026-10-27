@@ -1,0 +1,65 @@
+.ui-draft-recovery {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line, #e1e5eb);
+  font-size: 12px;
+  line-height: 1.55;
+  min-width: 0;
+}
+.ui-draft-recovery summary {
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ui-draft-recovery[open] > * + *,
+.ui-draft-recovery-target[open] > * + * {
+  margin-top: 10px;
+}
+.ui-draft-recovery p {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+.ui-draft-recovery .field-label {
+  font-size: 11px;
+}
+.ui-draft-recovery input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ui-draft-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ui-draft-recovery-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 6px 8px;
+}
+.ui-draft-recovery-actions > span {
+  color: var(--muted, #606b7b);
+  font-size: 11px;
+}
+.ui-draft-recovery-target {
+  padding-top: 10px;
+  border-top: 1px solid var(--line, #e1e5eb);
+}
+.ui-draft-recovery-candidate {
+  padding: 10px 0;
+  border-top: 1px solid var(--line, #e1e5eb);
+  min-width: 0;
+}
+.ui-draft-recovery-candidate > strong {
+  overflow-wrap: anywhere;
+}
+.ui-draft-recovery-candidate > p {
+  margin: 5px 0 8px;
+}
+.ui-draft-recovery .field-error {
+  white-space: pre-wrap;
+  font-size: 11px;
+}

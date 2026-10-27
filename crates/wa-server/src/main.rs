@@ -3,6 +3,7 @@ mod assets;
 #[cfg(test)]
 mod backup_tests;
 mod browser;
+mod browser_design;
 mod code_runner;
 mod content_host;
 mod dashboard;
@@ -31,6 +32,7 @@ mod runtime;
 mod snapshots;
 mod socket;
 mod store;
+mod ui_selection;
 mod workers;
 use axum::{
     http::{HeaderMap, StatusCode},
