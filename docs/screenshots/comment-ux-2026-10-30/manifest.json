@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-30",
+  "timezone": "Asia/Seoul",
+  "baselineHead": "3236a95b9a6ba6566ddabb8855b277c6d3bd7c58",
+  "sourceState": "uncommitted working tree; previous user changes preserved",
+  "runtime": "production web served by debug Rust server",
+  "origin": "http://127.0.0.1:61693",
+  "dataDirectory": ".analysis/comment-ux-preview-2026-10-30",
+  "desktop": {
+    "commentFont": "13px",
+    "commentMargin": "0px",
+    "dpr": 2,
+    "headerLogos": 0,
+    "height": 800,
+    "popupWithinViewport": true,
+    "saveClip": "inset(50%)",
+    "saveQuiet": "true",
+    "shareText": "",
+    "width": 1280
+  },
+  "mobile": {
+    "dpr": 1,
+    "height": 844,
+    "overflow": false,
+    "popup": {
+      "bottom": 366.9453125,
+      "left": 12,
+      "right": 372,
+      "top": 57.5
+    },
+    "width": 390
+  },
+  "verification": {
+    "typescript": "passed",
+    "build": "passed with dependency/sourcemap/chunk warnings",
+    "unit": {
+      "files": 61,
+      "passed": 431
+    },
+    "productionE2e": {
+      "passed": 15,
+      "result": ".analysis/product-tests/runs/2026-10-29T17-24-50-630Z-20360-3ffc9e4a/results.json"
+    },
+    "recentBrowserErrors": []
+  },
+  "scope": {
+    "normalSave": "visually quiet; data-wa-save-state and accessible status retained",
+    "comments": "existing object review.comments and anchors reused",
+    "drafts": "new-comment drafts in current document session memory; not durable across reload/home/app close"
+  },
+  "notRun": [
+    "full localization/language switching",
+    "native Electron",
+    "real OS IME",
+    "two-user network collaboration and revocation",
+    "all browser/Git host combinations",
+    "full historical E2E",
+    "self-hosted backup/restore"
+  ],
+  "screenshots": [
+    {
+      "file": "01-desktop-thread.png",
+      "pixelWidth": 2560,
+      "pixelHeight": 1600
+    },
+    {
+      "file": "02-clean-header.png",
+      "pixelWidth": 2560,
+      "pixelHeight": 1600
+    },
+    {
+      "file": "03-comment-list.png",
+      "pixelWidth": 2560,
+      "pixelHeight": 1600
+    },
+    {
+      "file": "04-mobile-thread.png",
+      "pixelWidth": 390,
+      "pixelHeight": 844
+    }
+  ]
+}

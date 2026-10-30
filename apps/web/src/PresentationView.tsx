@@ -3,8 +3,12 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useId,
+  useLayoutEffect,
   useState,
   type RefObject,
+  type Dispatch,
+  type SetStateAction,
 } from "react";
 import {
   ArrowDown,
@@ -12,12 +16,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
-  Download,
   Maximize,
   Play,
   Presentation,
   X,
+  Plus,
+  MoreHorizontal,
 } from "lucide-react";
+import EditorMenu from "./EditorMenu";
 import type { CanvasObject, DocumentSession, SessionStatus } from "./document";
 import { resolveCanvasObjects } from "./design";
 import {
@@ -26,11 +32,13 @@ import {
   readFrameLink,
   setSlideOrder,
   slideFrames,
+  selectedSlides,
   validCamera,
   type CameraPresence,
 } from "./teamModel";
-import { slideHtml, slidesPdf } from "./presentation";
+import { slideHtml } from "./presentation";
 import "./team.css";
+import "./presentation-controls.css";
 import StaticFrame from "./StaticFrame";
 import { createPortal } from "react-dom";
 import UiDesignViewer from "./UiDesignViewer";
@@ -44,9 +52,13 @@ export default function TeamCanvasTools({
   setCamera,
   surface,
   interactionRoot,
-  projectId,
-  title,
+  presentationSelection: chosen,
+  setPresentationSelection: setChosen,
+  settingsRequest = 0,
+  onAddArea,
   enabled = true,
+  controlsHost,
+  headerActive = true,
 }: {
   session: DocumentSession;
   state: SessionStatus;
@@ -56,13 +68,20 @@ export default function TeamCanvasTools({
   setCamera: (value: Camera) => void;
   surface: RefObject<HTMLDivElement | null>;
   interactionRoot?: RefObject<HTMLDivElement | null>;
-  projectId: string;
-  title: string;
+  presentationSelection: string[] | null;
+  setPresentationSelection: Dispatch<SetStateAction<string[] | null>>;
+  settingsRequest?: number;
+  onAddArea: () => void;
   enabled?: boolean;
+  controlsHost?: HTMLElement | null;
+  headerActive?: boolean;
 }) {
   const frames = useMemo(() => slideFrames(state.objects), [state.objects]);
+  const panelId = useId();
+  const panel = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const handledSettings = useRef(0);
   const [open, setOpen] = useState(false),
-    [chosen, setChosen] = useState<string[] | null>(null),
     [active, setActive] = useState<string[] | null>(null),
     [position, setPosition] = useState(0),
     [follow, setFollow] = useState(""),
@@ -71,22 +90,68 @@ export default function TeamCanvasTools({
     [warnings, setWarnings] = useState<string[]>([]),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
-    [busy, setBusy] = useState(false),
-    [separate, setSeparate] = useState(false),
     [full, setFull] = useState(false);
   const stage = useRef<HTMLDivElement>(null),
     savedCamera = useRef<Camera | null>(null),
     cameraRef = useRef(camera);
   const [testing, setTesting] = useState(false);
+  useEffect(() => {
+    if (!headerActive) setOpen(false);
+  }, [headerActive]);
+  const positionSettings = useCallback(() => {
+    const node = panel.current;
+    const button = trigger.current;
+    if (!node || !button || !node.matches(":popover-open")) return;
+    const anchor = button.getBoundingClientRect();
+    node.style.width = `${Math.min(frames.length ? 400 : 300, window.innerWidth - 24)}px`;
+    node.style.maxHeight = `${Math.max(120, window.innerHeight - 84)}px`;
+    const bounds = node.getBoundingClientRect();
+    node.style.left = `${Math.max(12, Math.min(anchor.right - bounds.width, window.innerWidth - bounds.width - 12))}px`;
+    node.style.top = `${Math.max(12, Math.min(anchor.bottom + 8, window.innerHeight - bounds.height - 12))}px`;
+  }, [frames.length]);
+  useLayoutEffect(() => {
+    if (
+      !settingsRequest ||
+      handledSettings.current === settingsRequest ||
+      !headerActive ||
+      !enabled ||
+      !panel.current
+    )
+      return;
+    handledSettings.current = settingsRequest;
+    if (!panel.current.matches(":popover-open")) panel.current.showPopover();
+    // Native toggle is queued; place synchronously to avoid a frame at the
+    // popover's static position, especially when reopening on narrow screens.
+    positionSettings();
+  }, [settingsRequest, headerActive, enabled, controlsHost, positionSettings]);
+  useLayoutEffect(() => {
+    const node = panel.current;
+    const button = trigger.current;
+    if (!open || !node || !button) return;
+    positionSettings();
+    if (!node.contains(document.activeElement))
+      node
+        .querySelector<HTMLButtonElement>("button")
+        ?.focus({ preventScroll: true });
+    const observer = new ResizeObserver(positionSettings);
+    observer.observe(node);
+    observer.observe(button);
+    window.addEventListener("resize", positionSettings);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", positionSettings);
+    };
+  }, [open, controlsHost, positionSettings]);
   const savedSelection = useRef<string[] | null>(null),
     savedFocus = useRef<HTMLElement | null>(null);
   cameraRef.current = camera;
-  const scopedFrames = frames.filter((f) =>
-      (chosen ?? frames.map((o) => o.id)).includes(f.id),
-    ),
-    current = active
-      ? frames.find((f) => f.id === active[position])
-      : undefined;
+  const scopedFrames = useMemo(
+    () => selectedSlides(state.objects, chosen),
+    [state.objects, chosen],
+  );
+  const current = active
+    ? frames.find((f) => f.id === active[position])
+    : undefined;
   const focus = useCallback(
     (id: string) => {
       const object = resolveCanvasObjects(session.snapshot().objects).find(
@@ -124,11 +189,17 @@ export default function TeamCanvasTools({
     }
     const focusTarget = savedFocus.current;
     savedFocus.current = null;
-    requestAnimationFrame(() =>
-      (focusTarget?.isConnected ? focusTarget : surface.current)?.focus({
-        preventScroll: true,
-      }),
-    );
+    requestAnimationFrame(() => {
+      const target =
+        focusTarget?.isConnected &&
+        !focusTarget.closest("[hidden], [popover]:not(:popover-open)") &&
+        focusTarget.getClientRects().length
+          ? focusTarget
+          : trigger.current?.isConnected && !trigger.current.disabled
+            ? trigger.current
+            : surface.current;
+      target?.focus({ preventScroll: true });
+    });
     session.presence({ presentation: { active: false } }, true);
     if (savedCamera.current) {
       setCamera(savedCamera.current);
@@ -140,7 +211,7 @@ export default function TeamCanvasTools({
   const start = useCallback(
     (ids: string[]) => {
       if (!ids.length) {
-        setError("발표할 최상위 프레임을 선택하세요.");
+        setError("발표할 화면을 선택하세요.");
         return;
       }
       savedCamera.current ??= cameraRef.current;
@@ -153,7 +224,7 @@ export default function TeamCanvasTools({
       setFollow("");
       setActive(ids);
       setPosition(0);
-      setOpen(false);
+      if (panel.current?.matches(":popover-open")) panel.current.hidePopover();
       setError("");
     },
     [selected],
@@ -371,202 +442,232 @@ export default function TeamCanvasTools({
       setError(err instanceof Error ? err.message : "순서 변경 실패");
     }
   };
-  const pdf = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      const result = await slidesPdf(
-          scopedFrames,
-          session,
-          projectId,
-          title,
-          separate,
-          1,
-        ),
-        blob = new Blob([new Uint8Array(result.file.bytes)], {
-          type: result.file.type,
-        }),
-        url = URL.createObjectURL(blob),
-        a = document.createElement("a");
-      a.href = url;
-      a.download = result.file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setWarnings(result.warnings);
-      setNotice(
-        `${scopedFrames.length}개 슬라이드를 ${separate ? "개별 PDF ZIP" : "한 PDF의 페이지"}로 출력했습니다.`,
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "PDF 출력 실패");
-    } finally {
-      setBusy(false);
-    }
+  const closeSettings = () => {
+    if (panel.current?.matches(":popover-open")) panel.current.hidePopover();
+    (trigger.current && !trigger.current.disabled
+      ? trigger.current
+      : surface.current
+    )?.focus({ preventScroll: true });
   };
+  const controls = (
+    <div
+      className="team-canvas-tools"
+      onPointerDown={(e) => e.stopPropagation()}
+    >
+      <button
+        className="icon-button presentation-trigger"
+        ref={trigger}
+        aria-label="발표 시작"
+        aria-description={
+          !frames.length
+            ? "발표할 화면 없음"
+            : !scopedFrames.length
+              ? "발표할 화면을 선택하세요"
+              : undefined
+        }
+        title={
+          !frames.length
+            ? "발표할 화면 없음"
+            : !scopedFrames.length
+              ? "발표할 화면을 선택하세요"
+              : "발표 시작"
+        }
+        disabled={!enabled || !scopedFrames.length}
+        onClick={() => start(scopedFrames.map((frame) => frame.id))}
+      >
+        <Presentation size={18} />
+      </button>
+      {follow ? (
+        <button onClick={() => setFollow("")}>따라가기 종료</button>
+      ) : null}
+      <aside
+        ref={panel}
+        id={panelId}
+        popover="auto"
+        className="presentation-panel presentation-config"
+        aria-label="발표 구성"
+        onToggle={(event) =>
+          setOpen(event.currentTarget.matches(":popover-open"))
+        }
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            closeSettings();
+          }
+          event.stopPropagation();
+        }}
+      >
+        <header>
+          <h2>발표 구성</h2>
+          <button
+            aria-label="발표 구성 닫기"
+            title="닫기"
+            onClick={closeSettings}
+          >
+            <X size={17} />
+          </button>
+        </header>
+        {state.peers.length > 0 || follow ? (
+          <label className="presentation-follow">
+            참여자 따라가기
+            <select
+              aria-label="참여자 따라가기"
+              value={follow}
+              onChange={(e) => {
+                setFollow(e.target.value);
+                if (e.target.value)
+                  setNotice(
+                    "내 화면만 참여자의 카메라를 따라갑니다. 캔버스를 조작하면 종료됩니다.",
+                  );
+              }}
+            >
+              <option value="">내 화면</option>
+              {state.peers.map((peer) => (
+                <option key={peer.clientId} value={peer.clientId}>
+                  {peer.name}
+                  {peer.presentation?.active ? " · 발표 중" : ""} 따라가기
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {frames.length > 1 ? (
+          <div className="presentation-selection-actions">
+            <button onClick={() => setChosen(frames.map((f) => f.id))}>
+              전체 선택
+            </button>
+            <button
+              disabled={!frames.some((frame) => selected.includes(frame.id))}
+              onClick={() =>
+                setChosen(
+                  frames
+                    .filter((f) => selected.includes(f.id))
+                    .map((f) => f.id),
+                )
+              }
+            >
+              캔버스 선택만
+            </button>
+          </div>
+        ) : null}
+        {frames.length ? (
+          <ol className="presentation-order-list">
+            {frames.map((f, i) => (
+              <li key={f.id}>
+                <label>
+                  <input
+                    type="checkbox"
+                    aria-label={`${f.title} 발표 선택`}
+                    checked={(chosen ?? frames.map((o) => o.id)).includes(f.id)}
+                    onChange={(e) =>
+                      setChosen((value) =>
+                        e.target.checked
+                          ? [...(value ?? frames.map((o) => o.id)), f.id]
+                          : (value ?? frames.map((o) => o.id)).filter(
+                              (id) => id !== f.id,
+                            ),
+                      )
+                    }
+                  />
+                  <span className="presentation-order-number">{i + 1}</span>
+                </label>
+                <button
+                  className="presentation-frame-name"
+                  aria-label={`${f.title}로 이동`}
+                  title={f.title}
+                  onClick={() => focus(f.id)}
+                >
+                  {f.title}
+                </button>
+                {session.editable && frames.length > 1 ? (
+                  <>
+                    <button
+                      aria-label={`${f.title} 위로`}
+                      title="위로"
+                      disabled={!session.editable || i === 0}
+                      onClick={() => move(f.id, -1)}
+                    >
+                      <ArrowUp size={14} />
+                    </button>
+                    <button
+                      aria-label={`${f.title} 아래로`}
+                      title="아래로"
+                      disabled={!session.editable || i === frames.length - 1}
+                      onClick={() => move(f.id, 1)}
+                    >
+                      <ArrowDown size={14} />
+                    </button>
+                  </>
+                ) : null}
+                <EditorMenu
+                  label={`${f.title} 작업`}
+                  compact
+                  icon={<MoreHorizontal size={16} />}
+                >
+                  {(close) => (
+                    <>
+                      <button
+                        onClick={() => {
+                          void copy(f.id, false);
+                          close();
+                        }}
+                      >
+                        <Copy size={15} />
+                        링크 복사
+                      </button>
+                      <button
+                        onClick={() => {
+                          void copy(f.id, true);
+                          close();
+                        }}
+                      >
+                        <Copy size={15} />
+                        보기 링크 복사
+                      </button>
+                    </>
+                  )}
+                </EditorMenu>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        {!frames.length ? (
+          <div className="presentation-config-empty">
+            <p>발표할 화면이 없습니다.</p>
+            {session.editable ? (
+              <button
+                onClick={() => {
+                  onAddArea();
+                  closeSettings();
+                }}
+              >
+                <Plus size={16} />
+                발표 영역 추가
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+        {frames.length ? (
+          <div className="presentation-config-footer">
+            <button
+              className="primary"
+              aria-label="선택한 화면 발표"
+              title="선택한 화면 발표"
+              disabled={!scopedFrames.length}
+              onClick={() => start(scopedFrames.map((f) => f.id))}
+            >
+              <Play size={15} />
+            </button>
+          </div>
+        ) : null}
+      </aside>
+    </div>
+  );
   return (
     <>
-      <div
-        className="team-canvas-tools"
-        onPointerDown={(e) => e.stopPropagation()}
-      >
-        <button
-          className="secondary"
-          aria-label="발표·검토 순서"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <Presentation size={16} />
-          발표·검토
-        </button>
-        <label>
-          <span className="sr-only">참여자 따라가기</span>
-          <select
-            aria-label="참여자 따라가기"
-            value={follow}
-            onChange={(e) => {
-              setFollow(e.target.value);
-              if (e.target.value)
-                setNotice(
-                  "내 화면만 참여자의 카메라를 따라갑니다. 캔버스를 조작하면 종료됩니다.",
-                );
-            }}
-          >
-            <option value="">내 화면</option>
-            {state.peers.map((p) => (
-              <option key={p.clientId} value={p.clientId}>
-                {p.name}
-                {p.presentation?.active ? " · 발표 중" : ""} 따라가기
-              </option>
-            ))}
-          </select>
-        </label>
-        {follow ? (
-          <button onClick={() => setFollow("")}>따라가기 종료</button>
-        ) : null}
-        {open ? (
-          <aside className="presentation-panel" aria-label="발표 설정">
-            <header>
-              <h2>프레임 검토 순서</h2>
-              <button
-                aria-label="발표 설정 닫기"
-                onClick={() => setOpen(false)}
-              >
-                <X size={17} />
-              </button>
-            </header>
-            <p>
-              문서·다이어그램·프레임·UI 시안을 함께 발표합니다. 순서는 팀 문서에
-              저장되며 실행 취소할 수 있습니다.
-            </p>
-            <div className="team-actions">
-              <button onClick={() => setChosen(frames.map((f) => f.id))}>
-                전체 선택
-              </button>
-              <button
-                onClick={() =>
-                  setChosen(
-                    frames
-                      .filter((f) => selected.includes(f.id))
-                      .map((f) => f.id),
-                  )
-                }
-              >
-                캔버스 선택만
-              </button>
-            </div>
-            <ol>
-              {frames.map((f, i) => (
-                <li key={f.id}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      aria-label={`${f.title} 발표 선택`}
-                      checked={(chosen ?? frames.map((o) => o.id)).includes(
-                        f.id,
-                      )}
-                      onChange={(e) =>
-                        setChosen((value) =>
-                          e.target.checked
-                            ? [...(value ?? frames.map((o) => o.id)), f.id]
-                            : (value ?? frames.map((o) => o.id)).filter(
-                                (id) => id !== f.id,
-                              ),
-                        )
-                      }
-                    />
-                    <span>
-                      {i + 1}. {f.title}
-                    </span>
-                  </label>
-                  <button
-                    aria-label={`${f.title} 위로`}
-                    disabled={!session.editable || i === 0}
-                    onClick={() => move(f.id, -1)}
-                  >
-                    <ArrowUp size={14} />
-                  </button>
-                  <button
-                    aria-label={`${f.title} 아래로`}
-                    disabled={!session.editable || i === frames.length - 1}
-                    onClick={() => move(f.id, 1)}
-                  >
-                    <ArrowDown size={14} />
-                  </button>
-                  <button
-                    aria-label={`${f.title} 프레임으로 이동`}
-                    onClick={() => focus(f.id)}
-                  >
-                    이동
-                  </button>
-                  <button
-                    aria-label={`${f.title} 링크 복사`}
-                    onClick={() => void copy(f.id, false)}
-                  >
-                    <Copy size={14} />
-                  </button>
-                  <button
-                    aria-label={`${f.title} 보기 링크 복사`}
-                    onClick={() => void copy(f.id, true)}
-                  >
-                    보기 링크
-                  </button>
-                </li>
-              ))}
-            </ol>
-            {!frames.length ? (
-              <p>
-                발표할 최상위 프레임이 없습니다. 캔버스에 디자인 프레임이나
-                섹션을 추가하세요.
-              </p>
-            ) : null}
-            <div className="team-actions">
-              <button
-                className="primary"
-                disabled={!scopedFrames.length}
-                onClick={() => start(scopedFrames.map((f) => f.id))}
-              >
-                <Play size={15} />
-                {scopedFrames.length}개 선택 발표
-              </button>
-              <button
-                className="secondary"
-                disabled={busy || !scopedFrames.length}
-                onClick={() => void pdf()}
-              >
-                <Download size={15} />
-                {busy ? "출력 중…" : "선택 PDF 출력"}
-              </button>
-            </div>
-            <label className="team-check">
-              <input
-                type="checkbox"
-                checked={separate}
-                onChange={(e) => setSeparate(e.target.checked)}
-              />
-              슬라이드별 PDF를 ZIP으로 저장
-            </label>
-          </aside>
-        ) : null}
-      </div>
+      {controlsHost && headerActive
+        ? createPortal(controls, controlsHost)
+        : null}
       {notice && !active ? (
         <div className="team-toast" role="status">
           {notice}
@@ -583,11 +684,6 @@ export default function TeamCanvasTools({
           </button>
         </div>
       ) : null}
-      {warnings.length && !active ? (
-        <div className="presentation-warnings">
-          출력 참고: {warnings.join(" · ")}
-        </div>
-      ) : null}
       {active
         ? createPortal(
             <div
@@ -602,12 +698,13 @@ export default function TeamCanvasTools({
                 <div>
                   <strong>{current?.title ?? "프레임 없음"}</strong>
                   <span>
-                    {position + 1} / {active.length} ·{" "}
-                    {testing ? "시안 테스트" : "발표"}
+                    {position + 1} / {active.length}
+                    {testing ? " · 시안 테스트" : ""}
                   </span>
                 </div>
                 <button
                   aria-label="발표 전체 화면"
+                  title={full ? "화면 복귀" : "전체 화면"}
                   onClick={() =>
                     void (
                       full
@@ -621,11 +718,13 @@ export default function TeamCanvasTools({
                   }
                 >
                   <Maximize size={18} />
-                  {full ? "화면 복귀" : "전체 화면"}
                 </button>
-                <button aria-label="발표 종료" onClick={stop}>
+                <button
+                  aria-label="발표 종료"
+                  title="발표 종료 (Esc)"
+                  onClick={stop}
+                >
                   <X size={19} />
-                  종료
                 </button>
               </header>
               <div className="presentation-slide">
@@ -647,25 +746,26 @@ export default function TeamCanvasTools({
                   <p role="status">슬라이드를 준비하는 중…</p>
                 )}
               </div>
-              <footer>
-                <button
-                  aria-label="이전 슬라이드"
-                  disabled={position === 0}
-                  onClick={() => setPosition((i) => i - 1)}
-                >
-                  <ChevronLeft size={18} />
-                  이전
-                </button>
-                <span>← → 이동 · Home / End · Esc 종료</span>
-                <button
-                  aria-label="다음 슬라이드"
-                  disabled={position === active.length - 1}
-                  onClick={() => setPosition((i) => i + 1)}
-                >
-                  다음
-                  <ChevronRight size={18} />
-                </button>
-              </footer>
+              {active.length > 1 ? (
+                <footer>
+                  <button
+                    aria-label="이전 슬라이드"
+                    title="이전 슬라이드 (←)"
+                    disabled={position === 0}
+                    onClick={() => setPosition((i) => i - 1)}
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    aria-label="다음 슬라이드"
+                    title="다음 슬라이드 (→)"
+                    disabled={position === active.length - 1}
+                    onClick={() => setPosition((i) => i + 1)}
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </footer>
+              ) : null}
               {warnings.length ? (
                 <p className="presentation-warnings">
                   정적 보기 참고: {warnings.join(" · ")}

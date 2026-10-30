@@ -1,5 +1,15 @@
 # WorkAnything TODO
 
+**2026-10-30 오브젝트 직접 조작:** 별도 이동 핸들을 없애고 본문 클릭/드래그·더블 클릭/Enter 조작·Escape 복귀로 통일했다. [직접 조작 구현과 검증](docs/features/panel-simplification/object-direct-interaction-2026-10-30.md)의 웹 범위와 실제 Electron·전문 실행 호스트의 후속 인수를 구분한다.
+
+**2026-10-30 발표·PDF 분리:** 헤더 발표는 바로 시작하며 구성은 보기 메뉴, PDF는 문서 내보내기로 분리했다. 설명·중복 제목·빈 선택 제어를 줄이고 실제 PDF의 발표 순서를 수정했다. [반복 리뷰·검증 범위](docs/features/panel-simplification/presentation-focus-2026-10-30.md)를 따른다. Markdown의 기존 정적 출력 서식과 과거 전체 E2E의 이전 UI 선택자는 후속 정리가 필요하다.
+
+**2026-10-30 헤더·댓글 후속:** 상시 로고/개인 작업/정상 저장 문구와 공유 등의 중복 텍스트를 줄이고 접근성 이름·툴팁을 유지했다. 속성의 의견 입력은 별도 댓글 창·작업물 배지·목록으로 옮겼다. [댓글 UX 구현과 검증 경계](docs/features/panel-simplification/comment-ux-2026-10-30.md)를 전체 다국어 지원이나 실제 다인 협업 인수와 구분한다.
+
+**2026-10-30 후속 UI 결정 반영:** 상시 상·하단 도구 줄을 없애고 왼쪽 플로팅 툴바·작은 줌 컨트롤·헤더 발표 아이콘으로 바꿨다. 속성 패널의 기본/배치/고급 구분, 서식·본문 직접 편집 연결·다중 공통 색상을 구현했다. [후속 구현과 실행 범위](docs/features/panel-simplification/floating-inspector-2026-10-30.md)를 전체 전문 오브젝트 인수와 구분한다.
+
+**2026-10-30 캔버스 내부 간소화:** 새 작업의 패널 기본 접기, 보기·문서 메뉴, 선택 위치의 공통 도구, 검색형 추가 메뉴와 좁은 화면 복귀를 구현했다. [반복 리뷰·실행 기록](docs/features/panel-simplification/implementation-2026-10-30.md)의 프로덕션 웹 회귀 5개·단위 417개를 전체 오브젝트별 UX·Electron·다인 협업 인수와 구분한다. 기존 저장 배치와 기존 미완료 항목은 유지한다.
+
 **2026-10-27 UI 시안 최종 합의:** [독립 피처](docs/features/ui-design-surface/README.md)는 `ui-screen`·카탈로그 재사용에 묶이지 않는 자유 생성, Tailwind CSS 반응형 정본·전체 길이 보기, 요소 선택 후 외부 AI 채팅/CLI 피드백을 우선한다. [design-ui 스킬](skills/design-ui/SKILL.md)을 실제 명령과 연결했다. 앱 내 채팅은 제외하며 상태 변형·일반 자료 혼합 발표/모의 테스트·HTML/IDE 보존을 유지한다. [UDS-01~12](docs/features/ui-design-surface/TODO.md)는 실제 macOS IME까지 구현·인수를 완료했으며 [실행 근거와 플랫폼 한계](docs/features/ui-design-surface/implementation.md)를 구분한다.
 
 - [ ] UDS-01~03 **자유 시안·Tailwind·기기 보기:** 카탈로그에 제한하지 않는 정본·전체 길이/좌표, 같은 Tailwind 반응형 소스의 기기별 보기와 보존 계약을 구현한다.

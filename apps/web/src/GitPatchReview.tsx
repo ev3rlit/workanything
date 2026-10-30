@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import parseDiff from "parse-diff";
 import type { CanvasObject, DocumentSession } from "./document";
 import type { Anchor } from "./dataObjects";
-import { ReviewComments } from "./ReviewObjects";
+import AnchoredComments from "./AnchoredComments";
 import "./review-changes.css";
 
 type Snapshot = {
@@ -165,7 +165,7 @@ export default function GitPatchReview({
           추가·삭제 행을 선택하면 의견 입력이 열립니다.
         </p>
       )}
-      <ReviewComments
+      <AnchoredComments
         object={object}
         session={session}
         anchor={selection?.anchor ?? { kind: "object" }}

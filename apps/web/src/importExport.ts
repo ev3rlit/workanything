@@ -2176,6 +2176,7 @@ export async function exportRaster(
   format: "png" | "jpeg" | "webp" | "pdf",
   scale: number,
   separate: boolean,
+  rootOrder?: readonly string[],
 ): Promise<{
   files: { name: string; bytes: Uint8Array; type: string }[];
   warnings: string[];
@@ -2195,6 +2196,15 @@ export async function exportRaster(
     files: { name: string; bytes: Uint8Array; type: string }[] = [],
     warnings: string[] = [];
   const visualRoots = resolveExportObjects(all, objects);
+  if (rootOrder) {
+    // Page order is an export choice, independent of the document's z-order.
+    const order = new Map(rootOrder.map((id, index) => [id, index]));
+    visualRoots.sort(
+      (a, b) =>
+        (order.get(a.id) ?? rootOrder.length) -
+        (order.get(b.id) ?? rootOrder.length),
+    );
+  }
   if (!visualRoots.length)
     throw new Error(
       "출력할 표시 오브젝트가 없습니다. 변수·테마·폰트는 의존성으로만 포함합니다.",

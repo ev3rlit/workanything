@@ -64,6 +64,16 @@ export function slideFrames(objects: CanvasObject[]) {
         a.id.localeCompare(b.id),
     );
 }
+/** The same private inclusion choices feed viewing and presentation-order PDF export. */
+export function selectedSlides(
+  objects: CanvasObject[],
+  included: readonly string[] | null,
+) {
+  const frames = slideFrames(objects);
+  if (included === null) return frames;
+  const ids = new Set(included);
+  return frames.filter((frame) => ids.has(frame.id));
+}
 export function setSlideOrder(session: DocumentSession, ids: string[]) {
   if (!session.editable) throw Error("편집 권한이 필요합니다.");
   const objects = session.snapshot().objects;

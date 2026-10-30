@@ -1,13 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { api, type Member } from "./api";
 import type { CanvasObject, DocumentSession } from "./document";
 import { CollaborativeText } from "./content";
+import {
+  MoreHorizontal,
+  Send,
+  Check,
+  RotateCcw,
+  Pencil,
+  Trash2,
+  FileText,
+} from "lucide-react";
+import EditorMenu from "./EditorMenu";
 import {
   addComment,
   formatTime,
   orderedData,
   patchData,
   reviewData,
+  reviewComments,
   vote,
   type Anchor,
   type BoardData,
@@ -22,6 +33,10 @@ export function ReviewComments({
   onAnchor,
   readOnly = false,
   composeDisabled = false,
+  compact = false,
+  composeValue,
+  onComposeChange,
+  onPosted,
 }: {
   object: CanvasObject;
   session: DocumentSession;
@@ -29,26 +44,21 @@ export function ReviewComments({
   onAnchor?: (anchor: Anchor) => void;
   readOnly?: boolean;
   composeDisabled?: boolean;
+  compact?: boolean;
+  composeValue?: string;
+  onComposeChange?: (value: string) => void;
+  onPosted?: () => void;
 }) {
   const editable = session.editable && !readOnly;
-  const [text, setText] = useState(""),
+  const [localText, setLocalText] = useState(""),
     [editing, setEditing] = useState(""),
     [draft, setDraft] = useState("");
-  const review = reviewData(object),
-    comments = Object.values(review.comments ?? {})
-      .filter(
-        (item) =>
-          item &&
-          typeof item.id === "string" &&
-          typeof item.createdAt === "string" &&
-          typeof item.text === "string" &&
-          item.anchor &&
-          typeof item.anchor === "object",
-      )
-      .sort(
-        (a, b) =>
-          a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id),
-      );
+  const text = composeValue ?? localText;
+  const setText = onComposeChange ?? setLocalText;
+  const [postError, setPostError] = useState("");
+  const [sourceId, setSourceId] = useState<string | null>(null);
+  const composeInput = useRef<HTMLTextAreaElement>(null);
+  const comments = reviewComments(object);
   const legacy = object.data.comments;
   const legacyReview =
     object.data.review !== undefined &&
@@ -67,16 +77,117 @@ export function ReviewComments({
               ? `${formatTime(item.anchor.start ?? 0)}${item.anchor.end !== undefined ? `–${formatTime(item.anchor.end)}` : ""}`
               : "";
   return (
-    <section className="data-comments" aria-label="검토 의견">
-      <h4>의견 {comments.length}</h4>
+    <section
+      className={`data-comments${compact ? " compact-comments" : ""}`}
+      aria-label={compact ? "댓글 스레드" : "검토 의견"}
+    >
+      {!compact ? <h4>의견 {comments.length}</h4> : null}
       {comments.map((item) => (
-        <article key={item.id}>
+        <article key={item.id} aria-label={`${item.authorName}의 댓글`}>
           <header>
             <strong>{item.authorName}</strong>
             <time dateTime={item.createdAt}>
-              {new Date(item.createdAt).toLocaleString("ko")}
+              {new Date(item.createdAt).toLocaleString()}
             </time>
+            {compact ? (
+              <EditorMenu
+                label="댓글 작업"
+                compact
+                icon={<MoreHorizontal size={16} />}
+              >
+                {(close) => (
+                  <>
+                    <button
+                      onClick={() => {
+                        setSourceId(sourceId === item.id ? null : item.id);
+                        close();
+                      }}
+                    >
+                      <FileText size={15} />
+                      작성 당시 소스
+                    </button>
+                    {editable && item.authorId === session.auth.user.id ? (
+                      <>
+                        <button
+                          onClick={() => {
+                            patchData(session, object.id, {
+                              [`review.comments.${item.id}.status`]:
+                                item.status === "resolved"
+                                  ? "open"
+                                  : "resolved",
+                            });
+                            close();
+                          }}
+                        >
+                          {item.status === "resolved" ? (
+                            <RotateCcw size={15} />
+                          ) : (
+                            <Check size={15} />
+                          )}{" "}
+                          {item.status === "resolved"
+                            ? "다시 열기"
+                            : "해결로 표시"}
+                        </button>
+                        {item.status === "needs-review" ? (
+                          <button
+                            onClick={() => {
+                              patchData(session, object.id, {
+                                [`review.comments.${item.id}.status`]: "open",
+                              });
+                              close();
+                            }}
+                          >
+                            <RotateCcw size={15} />
+                            다시 열기
+                          </button>
+                        ) : null}
+                        {item.status !== "needs-review" ? (
+                          <button
+                            onClick={() => {
+                              patchData(session, object.id, {
+                                [`review.comments.${item.id}.status`]:
+                                  "needs-review",
+                              });
+                              close();
+                            }}
+                          >
+                            <RotateCcw size={15} />
+                            재검토 필요
+                          </button>
+                        ) : null}
+                        <button
+                          onClick={() => {
+                            setEditing(item.id);
+                            setDraft(item.text);
+                            close();
+                          }}
+                        >
+                          <Pencil size={15} />
+                          수정
+                        </button>
+                        <button
+                          onClick={() => {
+                            patchData(session, object.id, {
+                              [`review.comments.${item.id}`]: undefined,
+                            });
+                            close();
+                          }}
+                        >
+                          <Trash2 size={15} />
+                          삭제
+                        </button>
+                      </>
+                    ) : null}
+                  </>
+                )}
+              </EditorMenu>
+            ) : null}
           </header>
+          {compact && item.status && item.status !== "open" ? (
+            <span className="comment-status">
+              {item.status === "resolved" ? "해결됨" : "재검토 필요"}
+            </span>
+          ) : null}
           {label(item) &&
             (onAnchor ? (
               <button
@@ -96,7 +207,10 @@ export function ReviewComments({
             ) : (
               <span className="fine-print">{label(item)}</span>
             ))}
-          <details>
+          <details
+            hidden={compact && sourceId !== item.id}
+            open={compact && sourceId === item.id ? true : undefined}
+          >
             <summary>작성 당시 소스</summary>
             <p>
               {item.anchor.sourceTitle} · 버전{" "}
@@ -141,23 +255,25 @@ export function ReviewComments({
               </>
             )}
           </details>
-          <label>
-            의견 상태{" "}
-            <select
-              aria-label={`의견 상태 ${item.id}`}
-              value={item.status ?? "open"}
-              disabled={!editable || item.authorId !== session.auth.user.id}
-              onChange={(event) =>
-                patchData(session, object.id, {
-                  [`review.comments.${item.id}.status`]: event.target.value,
-                })
-              }
-            >
-              <option value="open">열림</option>
-              <option value="resolved">해결됨</option>
-              <option value="needs-review">재검토 필요</option>
-            </select>
-          </label>
+          {!compact ? (
+            <label>
+              의견 상태{" "}
+              <select
+                aria-label={`의견 상태 ${item.id}`}
+                value={item.status ?? "open"}
+                disabled={!editable || item.authorId !== session.auth.user.id}
+                onChange={(event) =>
+                  patchData(session, object.id, {
+                    [`review.comments.${item.id}.status`]: event.target.value,
+                  })
+                }
+              >
+                <option value="open">열림</option>
+                <option value="resolved">해결됨</option>
+                <option value="needs-review">재검토 필요</option>
+              </select>
+            </label>
+          ) : null}
           {editing === item.id ? (
             <form
               onSubmit={(event) => {
@@ -182,7 +298,7 @@ export function ReviewComments({
           ) : (
             <p>{item.text}</p>
           )}
-          {editable && item.authorId === session.auth.user.id && (
+          {!compact && editable && item.authorId === session.auth.user.id && (
             <div className="data-actions">
               <button
                 onClick={() => {
@@ -236,24 +352,59 @@ export function ReviewComments({
           onSubmit={(event) => {
             event.preventDefault();
             if (!text.trim() || !editable || composeDisabled) return;
-            addComment(session, object, text.trim(), anchor);
-            setText("");
+            try {
+              addComment(session, object, text.trim(), anchor);
+              setText("");
+              setPostError("");
+              if (compact)
+                requestAnimationFrame(() => {
+                  composeInput.current?.focus({ preventScroll: true });
+                  composeInput.current?.scrollIntoView({ block: "nearest" });
+                });
+              onPosted?.();
+            } catch (error) {
+              setPostError(
+                error instanceof Error
+                  ? error.message
+                  : "댓글을 저장하지 못했습니다. 작성 중인 내용은 유지됩니다.",
+              );
+            }
           }}
         >
           <textarea
-            aria-label="의견 내용"
-            placeholder="이 오브젝트에 의견 남기기"
+            ref={composeInput}
+            aria-label={compact ? "댓글 내용" : "의견 내용"}
+            placeholder={compact ? "댓글 남기기…" : "이 오브젝트에 의견 남기기"}
             value={text}
             maxLength={4000}
             disabled={!editable}
             onChange={(e) => setText(e.target.value)}
+            data-menu-autofocus={compact || undefined}
+            autoFocus={compact}
+            onKeyDown={(event) => {
+              if (
+                !event.nativeEvent.isComposing &&
+                event.key === "Enter" &&
+                (event.metaKey || event.ctrlKey)
+              ) {
+                event.preventDefault();
+                event.currentTarget.form?.requestSubmit();
+              }
+            }}
           />
           <button
             className="secondary"
+            aria-label={compact ? "댓글 게시" : undefined}
+            title={compact ? "댓글 게시 (Ctrl/⌘+Enter)" : undefined}
             disabled={!editable || !text.trim() || composeDisabled}
           >
-            의견 남기기
+            {compact ? <Send size={17} /> : "의견 남기기"}
           </button>
+          {postError ? (
+            <p role="alert" className="field-error">
+              {postError}
+            </p>
+          ) : null}
         </form>
       )}
     </section>

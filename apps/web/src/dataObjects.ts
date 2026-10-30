@@ -3,6 +3,7 @@ import Papa from "papaparse";
 import { compare, type Operation } from "fast-json-patch";
 import {
   insertObject,
+  objectFromMap,
   type CanvasObject,
   type DocumentSession,
 } from "./document";
@@ -389,6 +390,23 @@ export function reviewData(object: CanvasObject): ReviewData {
         }
   ) as ReviewData;
 }
+
+export function reviewComments(object: CanvasObject): ReviewComment[] {
+  return Object.values(reviewData(object).comments ?? {})
+    .filter(
+      (item) =>
+        item &&
+        typeof item.id === "string" &&
+        typeof item.createdAt === "string" &&
+        typeof item.text === "string" &&
+        item.anchor &&
+        typeof item.anchor === "object",
+    )
+    .sort(
+      (a, b) =>
+        a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id),
+    );
+}
 export function patchData(
   session: DocumentSession,
   id: string,
@@ -431,6 +449,19 @@ export function addComment(
   text: string,
   anchor: Anchor,
 ): string {
+  if (!session.editable)
+    throw new Error(
+      "댓글을 남길 편집 권한이 없습니다. 작성 중인 내용은 유지됩니다.",
+    );
+  const current = session.objects.get(object.id);
+  if (!current)
+    throw new Error(
+      "댓글을 남길 작업물이 삭제되었습니다. 작성 중인 내용은 유지됩니다.",
+    );
+  object = objectFromMap(current);
+  text = text.trim();
+  if (!text || text.length > 4000)
+    throw new Error("댓글은 1~4,000자로 입력하세요.");
   if (
     object.data.review !== undefined &&
     (object.data.review as Partial<ReviewData> | undefined)?.namespace !==

@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-30",
+  "timezone": "Asia/Seoul",
+  "baselineHead": "3236a95b9a6ba6566ddabb8855b277c6d3bd7c58",
+  "sourceState": "uncommitted working tree; previous user changes preserved",
+  "runtime": "production web with debug Rust server",
+  "origin": "http://127.0.0.1:62693",
+  "dataDirectory": ".analysis/shortcuts-preview-2026-10-30",
+  "desktop": {
+    "bodyPadding": "20px 24px 24px",
+    "dpr": 1,
+    "fields": 0,
+    "headerPadding": "16px 24px",
+    "height": 800,
+    "modal": true,
+    "rect": {
+      "bottom": 783.5,
+      "height": 767,
+      "left": 330,
+      "right": 950,
+      "top": 16.5,
+      "width": 620,
+      "x": 330,
+      "y": 16.5
+    },
+    "width": 1280
+  },
+  "mobile": {
+    "bodyHeight": 537,
+    "bodyPadding": "16px",
+    "bodyScroll": 808,
+    "dpr": 1,
+    "headerPadding": "12px 16px",
+    "height": 640,
+    "modal": true,
+    "rect": {
+      "bottom": 624,
+      "height": 608,
+      "left": 16,
+      "right": 374,
+      "top": 16,
+      "width": 358,
+      "x": 16,
+      "y": 16
+    },
+    "sideways": false,
+    "width": 390
+  },
+  "resizeBeforeFix": {
+    "bodyHeight": 537,
+    "bodyPadding": "16px",
+    "bodyScroll": 808,
+    "dpr": 1,
+    "headerPadding": "12px 16px",
+    "height": 640,
+    "rect": {
+      "bottom": 1200,
+      "height": 608,
+      "left": 205,
+      "right": 563,
+      "top": 592,
+      "width": 358,
+      "x": 205,
+      "y": 592
+    },
+    "sideways": false,
+    "width": 390
+  },
+  "images": [
+    {
+      "file": "00-user-before.png",
+      "width": 845,
+      "height": 1110
+    },
+    {
+      "file": "01-desktop-shortcuts.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "02-mobile-shortcuts.png",
+      "width": 390,
+      "height": 640
+    },
+    {
+      "file": "03-view-options.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "04-final-mobile-shortcuts.png",
+      "width": 390,
+      "height": 640
+    },
+    {
+      "file": "05-final-desktop-shortcuts.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "verification": {
+    "unit": {
+      "files": 61,
+      "passed": 432,
+      "log": ".analysis/shortcuts-unit-2026-10-30.log"
+    },
+    "build": {
+      "passed": true,
+      "log": ".analysis/shortcuts-build-final-2026-10-30.log",
+      "warnings": "existing dependency annotation, sourcemap and large chunks"
+    },
+    "productionE2e": {
+      "passed": 10,
+      "result": ".analysis/product-tests/runs/2026-10-29T19-11-09-185Z-47463-a6ea7bed/results.json"
+    },
+    "resizeFailure": ".analysis/product-tests/runs/2026-10-29T19-08-56-489Z-46874-9e1988ff/results.json"
+  },
+  "scope": {
+    "shortcutDialog": "no number inputs, view toggles, storage prose, reset or done footer",
+    "viewOptions": "View > screen settings; standalone editor uses document menu",
+    "legacyNudge": "stored nudge/largeNudge retained; 3/24px continuity checked",
+    "portal": "body portal remains modal through dock breakpoint changes"
+  },
+  "captureNotes": "00 user original; 01 before portal fix; 02 failed resize preserved; 04 and 05 final. Original pixels unedited.",
+  "limitations": [
+    "Electron and actual OS IME not run",
+    "No live multi-user collaboration run",
+    "Historical full editing.e2e.ts still uses previous settings UI and was not run",
+    "OS-specific modifier labels inferred from browser platform; not a Windows device test"
+  ]
+}

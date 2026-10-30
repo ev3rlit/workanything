@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-30",
+  "timezone": "Asia/Seoul",
+  "baselineHead": "3236a95b9a6ba6566ddabb8855b277c6d3bd7c58",
+  "sourceState": "uncommitted working tree; previous user changes preserved",
+  "runtime": "production web with debug Rust server",
+  "origin": "http://127.0.0.1:62293",
+  "dataDirectory": ".analysis/object-direct-preview-2026-10-30",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "before": {
+    "box": {
+      "bottom": 548,
+      "height": 200,
+      "left": 530,
+      "right": 750,
+      "top": 348,
+      "width": 220,
+      "x": 530,
+      "y": 348
+    },
+    "x": "460px",
+    "y": "192px"
+  },
+  "afterDrag": {
+    "box": {
+      "bottom": 628,
+      "height": 200,
+      "left": 710,
+      "right": 930,
+      "top": 428,
+      "width": 220,
+      "x": 710,
+      "y": 428
+    },
+    "handles": 0,
+    "mode": "canvas-object object-sticky   selected ",
+    "x": "640px",
+    "y": "272px"
+  },
+  "afterDoubleClick": {
+    "editorFocused": true,
+    "mode": "canvas-object object-sticky   selected editing",
+    "x": "640px",
+    "y": "272px"
+  },
+  "afterEscape": {
+    "bodyInactive": true,
+    "mode": "canvas-object object-sticky   selected ",
+    "x": "640px",
+    "y": "272px"
+  },
+  "images": [
+    {
+      "file": "01-body-move.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "02-double-click-edit.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "captureBuild": ".analysis/object-direct-build-2026-10-30.log",
+  "captureNote": "Captured during production review; final build adds HTML locked-double-click capture guard with no change to this visual layout.",
+  "verification": {
+    "unit": {
+      "files": 61,
+      "passed": 432,
+      "log": ".analysis/object-direct-unit-2026-10-30.log"
+    },
+    "build": {
+      "passed": true,
+      "log": ".analysis/object-direct-build-final-2026-10-30.log"
+    },
+    "productionE2e": {
+      "passed": 31,
+      "result": ".analysis/product-tests/runs/2026-10-29T18-42-51-715Z-40926-8cf306e3/results.json"
+    },
+    "initialFailure": ".analysis/product-tests/runs/2026-10-29T18-32-43-653Z-38379-e48563c5/results.json"
+  },
+  "limits": [
+    "No Electron or physical touch-device run",
+    "No live two-user network, remote OS window/browser or exhaustive plugin input run",
+    "Terminal check covers canvas movement/focus, not process execution",
+    "Historical complete E2E suite not run"
+  ]
+}

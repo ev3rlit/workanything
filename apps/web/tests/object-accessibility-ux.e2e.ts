@@ -82,7 +82,7 @@ test("공통 접근성 실제 UX: 고대비·키보드·초점·버튼이름·�
         forcedColors: mode === "forced-colors" ? "active" : "none",
       });
       const control = page.getByRole("button", {
-        name: "편집 설정과 단축키",
+        name: "단축키",
         exact: true,
       });
       await control.focus();

@@ -352,7 +352,6 @@ async function matrix(page: Page, directory: string, runtime: string) {
       await canvasVisible(page);
       const clip = (await surface(page).boundingBox())!,
         workspace = (await page.getByTestId("canvas-workspace").boundingBox())!,
-        move = await probe(page.locator(".object-move-handle"), clip),
         resize = await probe(
           page.locator(".object-ui-screen .resize-handle"),
           clip,
@@ -362,7 +361,7 @@ async function matrix(page: Page, directory: string, runtime: string) {
           page.getByRole("button", { name: "시안 도구 열기", exact: true }),
           workspace,
         );
-      addFinding(`${key}:move-handle`, move);
+      await expect(page.locator(".object-move-handle")).toHaveCount(0);
       addFinding(`${key}:resize-handle`, resize);
       addFinding(`${key}:selected-input-before-popup`, selectedInput);
       addFinding(`${key}:context-trigger`, trigger);
@@ -496,7 +495,7 @@ async function matrix(page: Page, directory: string, runtime: string) {
         },
         canvas: clip,
         workspace,
-        move,
+        moveHandles: 0,
         resize,
         selectedInput,
         trigger,

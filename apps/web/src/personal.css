@@ -18,6 +18,33 @@
   margin: 0;
   padding: 0 12px 12px;
 }
+.personal-storage-details {
+  margin: 10px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.personal-storage-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+  list-style: none;
+}
+.personal-storage-details > summary::-webkit-details-marker {
+  display: none;
+}
+.personal-storage-details > summary > svg:last-child {
+  margin-left: auto;
+}
+.personal-storage-details[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.personal-storage-details .personal-storage-note {
+  padding: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+}
 .personal-navigation .project-picker {
   margin-top: 2px;
 }
@@ -193,8 +220,7 @@
   }
 }
 .mobile-panel-close,
-.mobile-inspector-close,
-.editor-mobile-actions {
+.mobile-inspector-close {
   display: none;
 }
 .workspace-access-restricted {
@@ -278,43 +304,5 @@
   }
   .editor-header .share-button {
     padding-inline: 7px;
-  }
-  .editor-mobile-actions {
-    display: block;
-    position: relative;
-    flex-shrink: 0;
-  }
-  .editor-mobile-actions > summary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    list-style: none;
-    border-radius: var(--radius);
-    cursor: pointer;
-  }
-  .editor-mobile-actions > summary::-webkit-details-marker {
-    display: none;
-  }
-  .editor-mobile-actions[open] > summary {
-    background: #eef1f6;
-  }
-  .editor-mobile-actions > div {
-    position: absolute;
-    top: 39px;
-    right: 0;
-    width: 220px;
-    padding: 6px;
-    border-radius: 9px;
-    background: var(--surface);
-    box-shadow: 0 6px 25px #20263130;
-    z-index: 70;
-  }
-  .editor-mobile-actions button {
-    display: flex;
-    width: 100%;
-    justify-content: flex-start;
-    padding: 10px;
   }
 }

@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-30",
+  "timezone": "Asia/Seoul",
+  "baselineHead": "3236a95b9a6ba6566ddabb8855b277c6d3bd7c58",
+  "sourceState": "uncommitted working tree; previous user changes preserved",
+  "runtime": "production web served by debug Rust server",
+  "origin": "http://127.0.0.1:62093",
+  "dataDirectory": ".analysis/presentation-focus-preview-2026-10-30",
+  "empty": {
+    "disabled": true,
+    "height": 800,
+    "openPanels": 0,
+    "reason": "발표할 화면 없음",
+    "width": 1280
+  },
+  "presentation": {
+    "dpr": 1,
+    "footers": 0,
+    "height": 800,
+    "stageButtons": [
+      "발표 전체 화면",
+      "발표 종료"
+    ],
+    "width": 1280
+  },
+  "configuration": {
+    "box": {
+      "bottom": 215.5,
+      "height": 164,
+      "left": 731,
+      "right": 1131,
+      "top": 51.5,
+      "width": 400,
+      "x": 731,
+      "y": 51.5
+    },
+    "dpr": 1,
+    "height": 800,
+    "text": "발표 구성\n1\n문서",
+    "width": 1280
+  },
+  "export": {
+    "closeButtons": 1,
+    "dpr": 1,
+    "headings": [
+      "문서 입출력"
+    ],
+    "height": 800,
+    "width": 1280,
+    "zipDirection": "row"
+  },
+  "mobile": {
+    "box": {
+      "bottom": 226.5,
+      "height": 175,
+      "left": 12,
+      "right": 378,
+      "top": 51.5,
+      "width": 366,
+      "x": 12,
+      "y": 51.5
+    },
+    "dpr": 1,
+    "height": 844,
+    "overflow": false,
+    "width": 390
+  },
+  "images": [
+    {
+      "file": "00-user-before.png",
+      "pixelWidth": 763,
+      "pixelHeight": 313
+    },
+    {
+      "file": "01-empty-configuration.png",
+      "pixelWidth": 2560,
+      "pixelHeight": 1600
+    },
+    {
+      "file": "02-direct-presentation.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    },
+    {
+      "file": "03-configuration.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    },
+    {
+      "file": "04-pdf-export.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    },
+    {
+      "file": "05-mobile-configuration.png",
+      "pixelWidth": 390,
+      "pixelHeight": 844
+    },
+    {
+      "file": "06-final-configuration.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    },
+    {
+      "file": "07-final-pdf-export.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    }
+  ],
+  "verification": {
+    "build": {
+      "passed": true,
+      "log": ".analysis/presentation-focus-build-final-2026-10-30.log",
+      "warnings": "existing dependency annotation, sourcemap and large chunks"
+    },
+    "unit": {
+      "files": 61,
+      "passed": 432,
+      "log": ".analysis/presentation-focus-final-unit-2026-10-30.log"
+    },
+    "productionRegression": {
+      "passed": 19,
+      "result": ".analysis/product-tests/runs/2026-10-29T18-19-18-878Z-34940-f4d4b604/results.json"
+    },
+    "afterLastCssPolish": {
+      "passed": 4,
+      "result": ".analysis/product-tests/runs/2026-10-29T18-21-17-686Z-35509-c34fca43/results.json"
+    }
+  },
+  "limitations": [
+    "Markdown source formatting in static presentation is an existing unresolved output limitation, visible in 02-direct-presentation.png",
+    "Electron, real multi-user network collaboration and full historical E2E suite were not run in this task",
+    "Some historical E2E scenarios still target the previous presentation UI"
+  ],
+  "captureNotes": "00 is user-supplied; 03 and 04 are preserved intermediate reviews; 06 and 07 are final configuration/export screenshots. Images are unedited."
+}

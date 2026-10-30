@@ -3,29 +3,30 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  color: #2559d6;
-  background: #edf2ff;
+  gap: 5px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
 }
 .personal-template-thumbnail-html strong {
-  font-size: 24px;
-  color: #202631;
+  font-size: 12px;
+  color: var(--text);
 }
 .personal-template-thumbnail-html span {
-  font-size: 12px;
-  color: #606b7b;
+  display: none;
 }
-main.personal-document-list.personal-home {
+.personal-dashboard .workspace-home-body > main.personal-home {
   display: block;
   width: 100%;
   max-width: none;
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding: 36px 36px 64px;
+  padding: 40px 40px 64px;
   overflow-y: auto;
   background: var(--surface);
   container: personal-home / inline-size;
+  scrollbar-color: #c5cbd5 transparent;
+  scrollbar-width: thin;
 }
 
 .personal-home > header,
@@ -42,13 +43,13 @@ main.personal-document-list.personal-home {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: 8px 24px;
-  margin-bottom: 30px;
+  margin-bottom: 36px;
 }
 
 .personal-home h1 {
   margin: 0;
   color: var(--text);
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 650;
   line-height: 1.4;
   letter-spacing: -0.025em;
@@ -93,7 +94,7 @@ main.personal-document-list.personal-home {
 
 .personal-home .personal-home-section-heading {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin: 0 0 16px;
@@ -122,6 +123,11 @@ main.personal-document-list.personal-home {
   border: 0;
 }
 
+.personal-home .personal-create-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
 .personal-home .personal-template-tile,
 .personal-home .personal-recent-grid > button {
   display: block;
@@ -137,6 +143,48 @@ main.personal-document-list.personal-home {
   white-space: normal;
   background: transparent;
   transition: none;
+}
+
+.personal-home .personal-template-tile {
+  display: grid;
+  position: relative;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.personal-home .personal-template-blank {
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: color-mix(in srgb, var(--accent) 3%, var(--surface));
+}
+
+.personal-template-copy {
+  min-width: 0;
+}
+
+.personal-template-arrow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--muted);
+  opacity: 0;
+}
+
+.personal-template-tile:hover .personal-template-arrow,
+.personal-template-tile:focus-visible .personal-template-arrow {
+  opacity: 1;
+}
+
+.personal-home .personal-template-tile:not(:disabled):hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
 }
 
 .personal-home .personal-template-tile:not(:disabled):hover,
@@ -172,6 +220,28 @@ main.personal-document-list.personal-home {
   pointer-events: none;
   user-select: none;
   container-type: inline-size;
+}
+
+.personal-template-tile .personal-template-thumbnail {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 6px;
+}
+
+.personal-template-tile .personal-template-thumbnail-html > svg {
+  width: 27px;
+  height: 27px;
+}
+
+.personal-template-tile .personal-template-thumbnail-blank {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.personal-template-tile .personal-blank-sheet {
+  width: 52%;
+  height: 65%;
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--line));
 }
 
 .personal-home
@@ -316,7 +386,7 @@ main.personal-document-list.personal-home {
 
 .personal-home .personal-template-title {
   display: block;
-  margin-top: 12px;
+  margin-top: 0;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.45;
@@ -334,19 +404,30 @@ main.personal-document-list.personal-home {
   font-weight: 400;
   line-height: 1.55;
   overflow-wrap: anywhere;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
 
 .personal-home .personal-document-name {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   min-width: 0;
   margin-top: 12px;
   font-size: 14px;
   line-height: 1.45;
 }
 
-.personal-home .personal-document-name > strong {
+.personal-document-name > svg {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.personal-document-name > span {
+  min-width: 0;
+}
+
+.personal-home .personal-document-name strong {
   display: -webkit-box;
   overflow: hidden;
   font-weight: 600;
@@ -405,6 +486,10 @@ main.personal-document-list.personal-home {
   line-height: 1.65;
 }
 
+.personal-home .personal-create-status:empty {
+  display: none;
+}
+
 .personal-home .personal-create-status[role="alert"] {
   color: var(--error);
 }
@@ -415,9 +500,182 @@ main.personal-document-list.personal-home {
   min-height: 44px;
   padding: 12px;
   border: 0;
-  border-radius: 0;
+  border-radius: 6px;
   color: var(--text);
   font-weight: 650;
+}
+
+.personal-home-brand,
+.personal-home-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.personal-home-brand {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.personal-home-brand > svg {
+  color: var(--accent);
+}
+
+.personal-home-menu {
+  display: none;
+}
+
+.personal-dashboard dialog:has(.personal-navigation) {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(320px, calc(100vw - 40px));
+  max-height: 100dvh;
+  height: 100dvh;
+  margin: 0;
+  padding: 20px 16px;
+  border-radius: 0 12px 12px 0;
+}
+
+.personal-dashboard dialog .personal-navigation {
+  min-height: 0;
+  padding: 0;
+}
+
+.personal-dashboard dialog .personal-navigation nav {
+  flex: none;
+  max-height: 35dvh;
+}
+
+.personal-home-section-title > span {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.personal-canvas-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.personal-canvas-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.personal-canvas-search > svg {
+  flex-shrink: 0;
+}
+
+.personal-canvas-search input {
+  min-height: 38px;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.personal-canvas-search input:focus-visible {
+  outline: none;
+}
+
+.personal-canvas-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.personal-canvas-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.personal-canvas-search button {
+  width: 30px;
+  min-width: 30px;
+  padding: 4px;
+}
+
+.personal-home-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.personal-home-no-results h3 {
+  margin: 16px 0 0;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.personal-home-no-results p {
+  margin: 8px 0 16px;
+  line-height: 1.6;
+}
+
+.personal-home-no-results button {
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.personal-dashboard > header {
+  flex-shrink: 0;
+  height: 64px;
+}
+
+.personal-dashboard .workspace-home-body > aside {
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: var(--canvas);
+}
+
+.personal-dashboard .personal-navigation {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 8px 10px 16px;
+}
+
+.personal-dashboard .personal-navigation .project-picker {
+  margin-top: 22px;
+}
+
+.personal-dashboard .personal-navigation nav {
+  flex: 1;
+  max-height: none;
+  min-height: 120px;
+}
+
+.personal-dashboard .personal-navigation .project-utilities {
+  padding-inline: 4px;
+}
+
+.personal-dashboard .personal-navigation .project-utilities button {
+  min-height: 36px;
+  font-size: 12px;
+}
+
+.personal-dashboard .personal-navigation .project-management {
+  margin: 10px 4px;
+  font-size: 12px;
+}
+
+.personal-home ::selection {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+}
+
+.personal-home input {
+  caret-color: var(--accent);
 }
 
 .personal-navigation .personal-home-link[aria-current="page"] {
@@ -426,20 +684,35 @@ main.personal-document-list.personal-home {
 }
 
 @container personal-home (min-width: 680px) {
-  .personal-home .personal-create-grid,
   .personal-home .personal-recent-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @container personal-home (min-width: 1000px) {
-  .personal-home .personal-create-grid,
   .personal-home .personal-recent-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @container personal-home (max-width: 600px) {
+  .personal-home .personal-create-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .personal-home .personal-template-tile {
+    grid-template-columns: 64px minmax(0, 1fr);
+    padding: 10px 14px;
+  }
+
+  .personal-home .personal-template-description {
+    -webkit-line-clamp: 2;
+  }
+
+  .personal-template-arrow {
+    display: none;
+  }
+
   .personal-home .personal-home-header {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
@@ -453,12 +726,67 @@ main.personal-document-list.personal-home {
   }
 }
 
+@container personal-home (min-width: 601px) and (max-width: 900px) {
+  .personal-home .personal-template-tile {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .personal-template-tile .personal-template-thumbnail {
+    width: 64px;
+  }
+}
+
+@media (max-width: 960px) {
+  .personal-dashboard .workspace-home-body > aside {
+    display: none;
+  }
+
+  .personal-home-menu {
+    display: inline-flex;
+    width: 40px;
+    min-height: 44px;
+    margin-left: -8px;
+  }
+
+  .personal-dashboard dialog .personal-navigation button,
+  .personal-dashboard dialog .personal-navigation summary {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 700px) {
-  main.personal-document-list.personal-home {
+  .personal-home-brand {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .personal-home-brand > .brand-mark {
+    display: none;
+  }
+
+  .personal-dashboard > header > button {
+    min-height: 44px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+
+  .personal-dashboard .personal-home-project-picker select,
+  .personal-canvas-search input,
+  .personal-canvas-search button,
+  .personal-home-no-results button {
+    min-height: 44px;
+  }
+
+  .personal-canvas-search button {
+    min-width: 44px;
+    width: 44px;
+  }
+
+  .personal-dashboard .workspace-home-body > main.personal-home {
     padding: 26px 20px 48px;
   }
 
-  .personal-home .personal-create-grid,
   .personal-home .personal-recent-grid {
     gap: 24px 14px;
   }
@@ -466,5 +794,21 @@ main.personal-document-list.personal-home {
   .personal-home .personal-template-title,
   .personal-home .personal-document-name {
     font-size: 13px;
+  }
+}
+
+@container personal-home (max-width: 440px) {
+  .personal-home .personal-home-section-heading {
+    flex-wrap: wrap;
+  }
+
+  .personal-canvas-search {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-home .personal-template-tile {
+    transition: none;
   }
 }

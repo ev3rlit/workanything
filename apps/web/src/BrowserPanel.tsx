@@ -18,7 +18,7 @@ import type { CanvasObject, DocumentSession } from "./document";
 import type { IdeSnapshot } from "./canvasIde";
 import { Media } from "./content";
 import { patchData, reviewData } from "./dataObjects";
-import { ReviewComments } from "./ReviewObjects";
+import AnchoredComments from "./AnchoredComments";
 import "./browser.css";
 
 type Source = {
@@ -90,9 +90,7 @@ type RecordValue = {
   refresh: () => Promise<void>;
   choose: (id: string) => void;
   create: (body: unknown) => Promise<void>;
-  act: (
-    operation: Record<string, unknown>,
-  ) => Promise<{
+  act: (operation: Record<string, unknown>) => Promise<{
     state: BrowserSession;
     pick?: Pick;
     capture?: Capture;
@@ -1368,7 +1366,7 @@ export default function BrowserPanel({
         의견에는 작성 당시 공개 주소·소스 버전·선택 요소를 문서에 함께
         기록합니다.
       </p>
-      <ReviewComments
+      <AnchoredComments
         object={object}
         session={session}
         readOnly={readOnly}

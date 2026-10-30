@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   canvasInfo,
   slideFrames,
+  selectedSlides,
   followCamera,
   validCamera,
   CANVAS_INFO_ID,
@@ -33,6 +34,26 @@ const object = (
     contentVersion: 1,
   }) satisfies CanvasObject;
 describe("shared team namespaces", () => {
+  it("발표와 PDF는 같은 순서·포함 선택을 사용하며 사라진 대상은 제외한다", () => {
+    const items = [
+      object("b", "frame", {
+        presentation: { namespace: "workanything.presentation.v1", order: 1 },
+      }),
+      object("a", "markdown", {
+        presentation: { namespace: "workanything.presentation.v1", order: 0 },
+      }),
+      object("note", "sticky"),
+      object("hidden", "section", { hidden: true }),
+    ];
+    expect(selectedSlides(items, null).map((item) => item.id)).toEqual([
+      "a",
+      "b",
+    ]);
+    expect(
+      selectedSlides(items, ["missing", "b", "b"]).map((item) => item.id),
+    ).toEqual(["b"]);
+    expect(selectedSlides(items, [])).toEqual([]);
+  });
   it("restores last canvas unless dashboard was explicit; hash links win and device preferences are server/user scoped", () => {
     expect(prefersDashboard("", null, true)).toBe(false);
     expect(prefersDashboard("", "dashboard", true)).toBe(true);

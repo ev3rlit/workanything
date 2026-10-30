@@ -11,11 +11,9 @@ function subscribe(onChange: () => void) {
 export function useEditorPanels() {
   const compact = useSyncExternalStore(subscribe, isCompact, () => false);
   // Temporary narrow windows must not overwrite the user's desktop choices.
-  const [wideLeft, setWideLeft] = useState(true);
-  const [wideRight, setWideRight] = useState(true);
-  const [compactLeft, setCompactLeft] = useState(
-    () => isCompact() && window.innerWidth > 700,
-  );
+  const [wideLeft, setWideLeft] = useState(false);
+  const [wideRight, setWideRight] = useState(false);
+  const [compactLeft, setCompactLeft] = useState(false);
   const [compactRight, setCompactRight] = useState(false);
   return {
     leftOpen: compact ? compactLeft : wideLeft,

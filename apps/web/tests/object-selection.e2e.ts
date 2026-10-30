@@ -1,7 +1,15 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Locator } from "@playwright/test";
 import { artifactPath } from "./artifacts";
 
-async function add(page: Page, title: string) {
+const surface = (page: Page) => page.getByTestId("canvas-surface");
+async function start(page: Page) {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
+    .click();
+  await expect(surface(page)).toBeVisible();
+}
+async function add(page: Page, title: string, kind: string) {
   const primary = page.getByRole("button", {
     name: `${title} 추가`,
     exact: true,
@@ -12,158 +20,244 @@ async function add(page: Page, title: string) {
       .getByRole("button", { name: "오브젝트 더 보기", exact: true })
       .click();
     await page
-      .locator(".object-menu")
+      .getByRole("textbox", { name: "추가할 오브젝트 검색" })
+      .fill(title);
+    await page
+      .getByRole("region", { name: "오브젝트 더 보기", exact: true })
       .getByRole("button", { name: title, exact: true })
       .click();
   }
-  await page.keyboard.press("Escape");
+  await surface(page).press("Escape");
+  await surface(page).press("Escape");
+  return page.getByTestId(`object-${kind}`).last();
 }
-
-async function deselect(page: Page) {
-  await page
-    .locator(".canvas-surface:visible")
-    .click({ position: { x: 20, y: 300 } });
-  await expect(page.locator(".canvas-object.selected:visible")).toHaveCount(0);
+const position = (object: Locator) =>
+  object.evaluate((element: HTMLElement) => ({
+    x: Number.parseFloat(element.style.left),
+    y: Number.parseFloat(element.style.top),
+  }));
+async function drag(page: Page, object: Locator, dx: number, dy: number) {
+  const box = (await object.boundingBox())!;
+  await page.mouse.move(box.x + 24, box.y + 40);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 24 + dx, box.y + 40 + dy, { steps: 5 });
+  await page.mouse.up();
 }
 
 for (const example of [
-  { title: "포스트잇", kind: "sticky", target: ".text-preview" },
-  { title: "문서", kind: "markdown", target: ".cm-content" },
-  { title: "터미널", kind: "terminal", target: ".live-terminal" },
-  { title: "JSON 트리", kind: "json", target: ".data-object" },
+  { title: "포스트잇", kind: "sticky" },
+  { title: "텍스트", kind: "text" },
+  { title: "사각형", kind: "shape" },
+  { title: "문서", kind: "markdown" },
+  { title: "코드", kind: "code" },
+  { title: "터미널", kind: "terminal" },
+  { title: "JSON 트리", kind: "json" },
 ]) {
-  test(`제목 바 없이 ${example.title} 본문 클릭으로 선택`, async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator(".save-status:visible")).toContainText(
-      "이 기기에 저장됨",
-    );
-    await add(page, example.title);
-    const object = page.getByTestId(`object-${example.kind}`),
-      id = await object.getAttribute("data-object-id");
-    await expect(object.locator(example.target)).toBeVisible();
-    await deselect(page);
-    const geometry = await object.getAttribute("style");
-    await object.locator(example.target).click({ position: { x: 45, y: 45 } });
+  test(`${example.title}: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀`, async ({
+    page,
+  }) => {
+    await start(page);
+    const object = await add(page, example.title, example.kind);
+    const before = await position(object);
+    await object.click({ position: { x: 24, y: 40 } });
     await expect(object).toHaveClass(/selected/);
-    await expect(page.getByLabel("오브젝트 이름", { exact: true })).toHaveValue(
-      example.title,
+    await expect(object.locator(":scope > .object-body")).toHaveAttribute(
+      "inert",
+      "",
     );
-    await expect(page.locator(`[data-move-object-id="${id}"]`)).toBeVisible();
-    expect(await object.getAttribute("style")).toBe(geometry);
-    await expect(object.locator(".object-title")).toHaveCount(0);
-    if (example.kind === "markdown") {
-      await expect(object.locator(".cm-content")).toBeFocused();
-      await page.keyboard.insertText("클릭 선택 뒤에도 문서 입력 유지");
-      await expect(object).toContainText("문서 입력 유지");
+    await expect(page.locator(".object-move-handle")).toHaveCount(0);
+    await drag(page, object, 2, 1);
+    expect(await position(object)).toEqual(before);
+    await drag(page, object, 80, 48);
+    expect((await position(object)).x - before.x).toBeGreaterThan(40);
+    expect((await position(object)).y - before.y).toBeGreaterThan(20);
+    await surface(page).press("ControlOrMeta+z");
+    await expect.poll(() => position(object)).toEqual(before);
+    await object.dblclick({ position: { x: 50, y: 90 } });
+    await expect(object.locator(":scope > .object-body")).not.toHaveAttribute(
+      "inert",
+      "",
+    );
+    if (
+      ["sticky", "text", "shape", "markdown", "code"].includes(example.kind)
+    ) {
+      const editor = object.locator(".cm-content");
+      await expect(editor).toBeFocused();
+      await page.keyboard.insertText("더블 클릭으로 편집");
+      await expect(editor).toContainText("더블 클릭으로 편집");
     }
-    await page.screenshot({
-      path: artifactPath(`selection-${example.kind}.png`),
-    });
+    await page.keyboard.press("Escape");
+    await expect(object.locator(":scope > .object-body")).toHaveAttribute(
+      "inert",
+      "",
+    );
+    expect(await position(object)).toEqual(before);
+    await surface(page).press("Enter");
+    await expect(object.locator(":scope > .object-body")).not.toHaveAttribute(
+      "inert",
+      "",
+    );
+    await page.keyboard.press("Escape");
+    await drag(page, object, 48, 32);
+    expect(await position(object)).not.toEqual(before);
   });
 }
 
-test("Mermaid 확대 읽기에서도 본문 클릭·버튼 조작으로 선택", async ({
+test("다중 이동은 한 번에 undo하고 Escape·pointercancel은 드래그를 버린다", async ({
   page,
 }) => {
-  await page.goto("/");
-  await expect(page.locator(".save-status:visible")).toContainText(
-    "이 기기에 저장됨",
-  );
-  await add(page, "Mermaid");
-  const object = page.getByTestId("object-mermaid"),
-    read = object.getByRole("button", {
-      name: "원래 크기로 읽기",
-      exact: true,
-    });
-  await expect(object.locator(".mermaid-diagram svg")).toBeVisible();
-  await deselect(page);
-  await read.click();
-  await expect(object).toHaveClass(/selected/);
-  await expect(object.locator(".mermaid-reading")).toBeVisible();
-  await deselect(page);
-  await object.locator(".mermaid-view").click({ position: { x: 25, y: 25 } });
-  await expect(object).toHaveClass(/selected/);
-  await page.screenshot({ path: artifactPath("selection-mermaid.png") });
+  await start(page);
+  const a = await add(page, "포스트잇", "sticky");
+  await drag(page, a, -220, -100);
+  const b = await add(page, "사각형", "shape");
+  await a.click({ position: { x: 24, y: 40 } });
+  await b.click({ position: { x: 24, y: 40 }, modifiers: ["Shift"] });
+  await expect(page.locator(".canvas-object.selected")).toHaveCount(2);
+  const before = [await position(a), await position(b)];
+  await drag(page, a, 96, 64);
+  const moved = [await position(a), await position(b)];
+  expect(moved[0].x - before[0].x).toBe(moved[1].x - before[1].x);
+  expect(moved[0].x).not.toBe(before[0].x);
+  await surface(page).press("ControlOrMeta+z");
+  await expect
+    .poll(async () => [await position(a), await position(b)])
+    .toEqual(before);
+  for (const cancel of ["Escape", "pointercancel"]) {
+    const box = (await a.boundingBox())!;
+    await page.mouse.move(box.x + 24, box.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 100, box.y + 100, { steps: 5 });
+    if (cancel === "Escape") await page.keyboard.press("Escape");
+    else await surface(page).dispatchEvent("pointercancel", { pointerId: 1 });
+    await page.mouse.up();
+    await expect.poll(() => position(a)).toEqual(before[0]);
+  }
 });
 
-test("본문 Shift 클릭은 기존 다중 선택·선택 해제를 유지", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator(".save-status:visible")).toContainText(
-    "이 기기에 저장됨",
-  );
-  await add(page, "포스트잇");
-  await page.getByLabel("X", { exact: true }).fill("80");
-  await page.getByLabel("X", { exact: true }).press("Tab");
-  await add(page, "사각형");
-  await page.getByLabel("X", { exact: true }).fill("420");
-  await page.getByLabel("X", { exact: true }).press("Tab");
-  await deselect(page);
-  const sticky = page.getByTestId("object-sticky"),
-    shape = page.getByTestId("object-shape");
-  await sticky.locator(".text-preview").click();
-  await shape.locator(".shape-content").click({ modifiers: ["Shift"] });
-  await expect(sticky).toHaveClass(/selected/);
-  await expect(shape).toHaveClass(/selected/);
-  await sticky.locator(".text-preview").click({ modifiers: ["Shift"] });
-  await expect(sticky).not.toHaveClass(/selected/);
-  await expect(shape).toHaveClass(/selected/);
-});
-
-test("독립 iframe 입력 표면의 클릭도 부모 오브젝트를 선택", async ({
+test("잠근 오브젝트는 본문 드래그·더블 클릭으로 변경하지 않는다", async ({
   page,
 }) => {
-  await page.goto("/");
-  await expect(page.locator(".save-status:visible")).toContainText(
-    "이 기기에 저장됨",
+  await start(page);
+  const object = await add(page, "포스트잇", "sticky");
+  await object.click();
+  await page
+    .getByRole("button", { name: "상세 속성 열기", exact: true })
+    .click();
+  await page.locator(".inspector-placement > summary").click();
+  await page.getByRole("button", { name: "잠그기", exact: true }).click();
+  const before = await position(object);
+  await drag(page, object, 80, 48);
+  await object.dblclick();
+  expect(await position(object)).toEqual(before);
+  await expect(object).not.toHaveClass(/editing/);
+  await expect(object.locator(":scope > .object-body")).toHaveAttribute(
+    "inert",
+    "",
   );
-  await add(page, "포스트잇");
-  const object = page.getByTestId("object-sticky");
-  // Model an isolated renderer's browser focus boundary, without granting it
-  // same-origin access or replacing the React-managed document content.
-  await object.locator(".object-body").evaluate((body) => {
-    const frame = document.createElement("iframe");
-    frame.title = "독립 입력 표면";
-    frame.setAttribute("sandbox", "allow-scripts");
-    frame.onload = () => {
-      frame.dataset.ready = "true";
-    };
-    frame.srcdoc = '<input aria-label="프레임 입력" placeholder="내용 입력">';
-    frame.style.cssText =
-      "position:absolute;inset:0;width:100%;height:100%;border:0";
-    body.append(frame);
+});
+
+test("HTML은 본문으로 이동하고 실행한 화면만 더블 클릭으로 조작한다", async ({
+  page,
+}) => {
+  await start(page);
+  const object = await add(page, "HTML 화면", "html");
+  await object.dblclick({ position: { x: 25, y: 40 } });
+  await expect(object.locator("iframe")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "상세 속성 열기", exact: true })
+    .click();
+  await page
+    .locator(".html-object-inspector")
+    .getByRole("button", { name: "실행", exact: true })
+    .click();
+  const inner = object.frameLocator("iframe");
+  await expect(
+    inner.getByRole("button", { name: "눌러 보세요" }),
+  ).toBeVisible();
+  const before = await position(object);
+  await drag(page, object, 56, 40);
+  expect(await position(object)).not.toEqual(before);
+  await expect(object.locator(".html-object-surface")).toHaveAttribute(
+    "data-html-input",
+    "inactive",
+  );
+  await object.dblclick({ position: { x: 45, y: 80 } });
+  await expect(object.locator(".html-object-surface")).toHaveAttribute(
+    "data-html-input",
+    "active",
+  );
+  const moved = await position(object);
+  await inner.getByRole("button", { name: "눌러 보세요" }).click();
+  await expect(
+    inner.getByRole("button", { name: "클릭했습니다" }),
+  ).toBeVisible();
+  expect(await position(object)).toEqual(moved);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(object.locator(".html-object-surface")).toHaveAttribute(
+    "data-html-input",
+    "inactive",
+  );
+  await drag(page, object, -48, -32);
+  expect(await position(object)).not.toEqual(moved);
+  await expect(
+    inner.getByRole("button", { name: "클릭했습니다" }),
+  ).toBeVisible();
+  await page.screenshot({ path: artifactPath("html-body-drag.png") });
+  await page.locator(".inspector-placement > summary").click();
+  await page.getByRole("button", { name: "잠그기", exact: true }).click();
+  await object.dblclick({ position: { x: 45, y: 80 } });
+  await expect(object.locator(".html-object-surface")).toHaveAttribute(
+    "data-html-input",
+    "inactive",
+  );
+});
+
+test("UI 시안은 프레임 본문으로 이동하고 요소 선택은 별도 진입한다", async ({
+  page,
+}) => {
+  await start(page);
+  const object = await add(page, "UI 시안", "ui-design");
+  await expect(object.locator("iframe")).toBeVisible();
+  const before = await position(object);
+  await drag(page, object, 64, 40);
+  expect(await position(object)).not.toEqual(before);
+  await object.dblclick({ position: { x: 45, y: 80 } });
+  await expect(
+    page.getByRole("button", { name: "요소 선택 중", exact: true }),
+  ).toBeVisible();
+  await expect(object.locator(":scope > .object-body")).not.toHaveAttribute(
+    "inert",
+    "",
+  );
+  await page.getByRole("button", { name: "요소 선택 중", exact: true }).click();
+  await expect(object.locator(":scope > .object-body")).toHaveAttribute(
+    "inert",
+    "",
+  );
+  await page.getByRole("button", { name: "요소 선택", exact: true }).click();
+  await expect(object.locator(":scope > .object-body")).not.toHaveAttribute(
+    "inert",
+    "",
+  );
+});
+
+test("섹션 테두리는 핸들 없이 이동하며 내부 작업물을 가리지 않는다", async ({
+  page,
+}) => {
+  await start(page);
+  const section = await add(page, "섹션", "section");
+  const box = (await section.boundingBox())!;
+  const before = await position(section);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 1);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height + 47, {
+    steps: 5,
   });
-  await expect(object.locator("iframe")).toHaveAttribute("data-ready", "true");
-  await deselect(page);
-  const input = object
-    .frameLocator('iframe[title="독립 입력 표면"]')
-    .getByRole("textbox");
-  await input.click();
-  await expect(object).toHaveClass(/selected/);
-  await expect(input).toBeFocused();
-  await input.fill("프레임 안의 입력 유지");
-  await expect(input).toHaveValue("프레임 안의 입력 유지");
-});
-
-test("섹션 테두리로 선택하고 내부 오브젝트는 가리지 않음", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator(".save-status:visible")).toContainText(
-    "이 기기에 저장됨",
-  );
-  await add(page, "섹션");
-  const section = page.getByTestId("object-section");
-  const clickBorder = async () => {
-    const box = await section.boundingBox();
-    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height - 1);
-  };
-  await deselect(page);
-  await clickBorder();
-  await expect(section).toHaveClass(/selected/, { timeout: 2000 });
-  await page.screenshot({ path: artifactPath("selection-section.png") });
-  await add(page, "포스트잇");
-  await clickBorder();
-  await page.getByRole("button", { name: "맨 앞으로", exact: true }).click();
-  const sticky = page.getByTestId("object-sticky");
-  await sticky.locator(".text-preview").click();
-  await expect(sticky).toHaveClass(/selected/);
+  await page.mouse.up();
+  expect(await position(section)).not.toEqual(before);
+  const note = await add(page, "포스트잇", "sticky");
+  await note.click();
+  await expect(note).toHaveClass(/selected/);
   await expect(section).not.toHaveClass(/selected/);
 });

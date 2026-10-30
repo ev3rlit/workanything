@@ -942,7 +942,7 @@ export default function DesignPanel({
             ))}
           </ul>
           <p>
-            위의 ‘오브젝트 JSON 데이터’에서 해당 값을 고친 뒤 적용하세요.
+            ‘오브젝트 JSON 데이터’에서 해당 값을 고친 뒤 적용하세요.
             위치·본문·다른 오브젝트는 계속 편집할 수 있습니다.
           </p>
         </div>

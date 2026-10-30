@@ -1,0 +1,171 @@
+{
+  "date": "2026-10-29",
+  "environment": "macOS Codex in-app Chromium / Vite development web http://127.0.0.1:5173 / isolated browser personal storage",
+  "baselineHead": "3236a95b9a6ba6566ddabb8855b277c6d3bd7c58",
+  "method": "Three in-session implementation and self-review passes; no scheduled automation",
+  "screenshots": [
+    {
+      "file": "01-before-desktop.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "02-pass-one-desktop.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "03-mobile-navigation.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "04-intermediate-384.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "05-intermediate-468.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "06-intermediate-984.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "07-intermediate-1536.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "08-final-mobile-390.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "09-final-narrow-320.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "10-final-tablet-820.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "11-final-desktop-1280.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    }
+  ],
+  "searchChecks": [
+    {
+      "check": "no-results",
+      "pass": true
+    },
+    {
+      "check": "clear-search",
+      "groupOutline": "solid",
+      "inputOutline": "none",
+      "pass": true
+    },
+    {
+      "check": "project-resets-search",
+      "pass": true
+    }
+  ],
+  "finalLayoutChecks": [
+    {
+      "bodyOverflow": false,
+      "height": 800,
+      "mainOverflow": false,
+      "width": 320
+    },
+    {
+      "bodyOverflow": false,
+      "height": 844,
+      "mainOverflow": false,
+      "width": 390
+    },
+    {
+      "bodyOverflow": false,
+      "height": 1000,
+      "mainOverflow": false,
+      "width": 820
+    },
+    {
+      "bodyOverflow": false,
+      "height": 800,
+      "mainOverflow": false,
+      "recentTop": 399,
+      "width": 1280
+    }
+  ],
+  "intermediateLayoutChecks": [
+    {
+      "bodyOverflow": false,
+      "height": 960,
+      "mainOverflow": false,
+      "recentCount": 3,
+      "recentTop": 642,
+      "templateCount": 3,
+      "width": 384
+    },
+    {
+      "bodyOverflow": false,
+      "height": 1013,
+      "mainOverflow": false,
+      "recentCount": 3,
+      "recentTop": 642,
+      "templateCount": 3,
+      "width": 468
+    },
+    {
+      "bodyOverflow": false,
+      "height": 1200,
+      "mainOverflow": false,
+      "recentCount": 3,
+      "recentTop": 481,
+      "templateCount": 3,
+      "width": 984
+    },
+    {
+      "bodyOverflow": false,
+      "height": 960,
+      "mainOverflow": false,
+      "recentCount": 3,
+      "recentTop": 399,
+      "templateCount": 3,
+      "width": 1536
+    }
+  ],
+  "interactionChecks": {
+    "mobileProjectCreated": true,
+    "escapeRestoresMenuFocus": true,
+    "blankCreatedByKeyboard": true,
+    "longKoreanTitleRenamed": true,
+    "stickyTextSurvivedReloadAndReopen": true,
+    "showcaseCreatedAndSaved": true,
+    "koreanTitleSearch": true
+  },
+  "validation": {
+    "typescript": "passed",
+    "productionBuild": "passed with dependency/sourcemap/chunk warnings",
+    "impeccableDetector": {
+      "target": "apps/web/src/PersonalWorkspace.tsx",
+      "exitCode": 0,
+      "findings": []
+    }
+  },
+  "notRun": [
+    "Electron",
+    "multi-user collaboration",
+    "self-hosting recovery",
+    "offline revisit",
+    "storage fault injection",
+    "Three.js game runtime",
+    "full E2E"
+  ]
+}

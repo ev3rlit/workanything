@@ -11,8 +11,14 @@ import {
   Users,
   Pencil,
   Puzzle,
+  ArrowUpRight,
+  ChevronDown,
+  LayoutGrid,
+  Search,
+  X,
+  Menu,
 } from "lucide-react";
-import { NameDialog, PluginDialog } from "./App";
+import { Brand, Dialog, NameDialog, PluginDialog } from "./App";
 import DockWorkspace from "./DockWorkspace";
 import type { DocumentSession } from "./document";
 import {
@@ -80,6 +86,9 @@ export default function PersonalWorkspace({
   const [projectId, setProjectId] = useState("");
   const [canvas, setCanvas] = useState<Canvas | null>(null);
   const [dashboard, setDashboard] = useState(true);
+  const [canvasQuery, setCanvasQuery] = useState("");
+  const [homeNavigationOpen, setHomeNavigationOpen] = useState(false);
+  const searchInput = useRef<HTMLInputElement | null>(null);
   const [prompt, setPrompt] = useState<NamePrompt | null>(null);
   const [error, setError] = useState("");
   const [share, setShare] = useState(false);
@@ -323,6 +332,12 @@ export default function PersonalWorkspace({
   const currentCanvases = canvases.filter(
     (item) => item.projectId === projectId,
   );
+  const normalizedQuery = canvasQuery.trim().toLocaleLowerCase();
+  const visibleCanvases = currentCanvases.filter((item) =>
+    `${item.title} ${item.description ?? ""}`
+      .toLocaleLowerCase()
+      .includes(normalizedQuery),
+  );
   const openHome = useCallback(async (nextProjectId?: string) => {
     try {
       await Promise.all(sessions.current.map((value) => value.flushLocal()));
@@ -331,6 +346,7 @@ export default function PersonalWorkspace({
       pluginSessionCleanup.current = null;
       pendingCanvasFocus.current = null;
       if (nextProjectId !== undefined) setProjectId(nextProjectId);
+      setCanvasQuery("");
       setCreationError("");
       setDashboard(true);
     } catch (failure) {
@@ -442,7 +458,13 @@ export default function PersonalWorkspace({
     }
   }
   const sidebar = (
-    <div className="project-navigation personal-navigation">
+    <div
+      className="project-navigation personal-navigation"
+      onClick={(event) => {
+        if ((event.target as Element).closest("button"))
+          setHomeNavigationOpen(false);
+      }}
+    >
       <button
         type="button"
         className="personal-navigation-heading personal-home-link"
@@ -450,17 +472,9 @@ export default function PersonalWorkspace({
         aria-current={dashboard ? "page" : undefined}
         disabled={creatingTemplate !== null}
       >
-        <HardDrive size={16} />
+        <LayoutGrid size={17} />
         개인 작업
       </button>
-      <p className="personal-storage-note">{storageNote}</p>
-      {!hasDesktopPersonalStore() ? (
-        <p className="personal-storage-note" role="status">
-          {offlineReady
-            ? "앱의 오프라인 준비가 끝났습니다. 이 브라우저에서 다시 열어 개인 작업을 이어갈 수 있습니다."
-            : "오프라인 재방문을 준비 중입니다. 지금 열린 캔버스의 개인 편집과 기기 저장은 사용할 수 있습니다."}
-        </p>
-      ) : null}
       <div className="project-picker">
         <Folder size={17} />
         <label className="sr-only" htmlFor="personal-project-choice">
@@ -498,7 +512,10 @@ export default function PersonalWorkspace({
         {currentCanvases.map((item) => (
           <button
             key={item.id}
-            className={`canvas-nav-item ${item.id === canvas?.id ? "active" : ""}`}
+            className={`canvas-nav-item ${!dashboard && item.id === canvas?.id ? "active" : ""}`}
+            aria-current={
+              !dashboard && item.id === canvas?.id ? "page" : undefined
+            }
             onClick={() => selectCanvas(item)}
             disabled={creatingTemplate !== null || deleting}
           >
@@ -557,6 +574,21 @@ export default function PersonalWorkspace({
           </button>
         </details>
       ) : null}
+      <details className="personal-storage-details">
+        <summary>
+          <HardDrive size={15} aria-hidden="true" />
+          이 기기에 보관
+          <ChevronDown size={14} aria-hidden="true" />
+        </summary>
+        <p className="personal-storage-note">{storageNote}</p>
+        {!hasDesktopPersonalStore() ? (
+          <p className="personal-storage-note" role="status">
+            {offlineReady
+              ? "앱의 오프라인 준비가 끝났습니다. 이 브라우저에서 다시 열어 개인 작업을 이어갈 수 있습니다."
+              : "오프라인 재방문을 준비 중입니다. 지금 열린 캔버스의 개인 편집과 기기 저장은 사용할 수 있습니다."}
+          </p>
+        ) : null}
+      </details>
     </div>
   );
   return (
@@ -594,16 +626,29 @@ export default function PersonalWorkspace({
           active={active}
         />
       ) : (
-        <div className="workspace-home dashboard-home">
+        <div className="workspace-home dashboard-home personal-dashboard">
           <header>
-            <strong>WorkAnything · 개인 작업</strong>
+            <div className="personal-home-brand">
+              <button
+                type="button"
+                className="personal-home-menu"
+                aria-label="개인 작업 탐색 열기"
+                aria-haspopup="dialog"
+                aria-expanded={homeNavigationOpen}
+                onClick={() => setHomeNavigationOpen(true)}
+              >
+                <Menu size={20} />
+              </button>
+              <Brand />
+              <strong>WorkAnything</strong>
+            </div>
             <button onClick={onAccount}>
               <Settings size={16} />
               계정 및 협업
             </button>
           </header>
           <div className="workspace-home-body">
-            <aside>{sidebar}</aside>
+            <aside>{homeNavigationOpen ? null : sidebar}</aside>
             <main
               className="personal-document-list personal-home"
               aria-label="개인 작업"
@@ -611,7 +656,7 @@ export default function PersonalWorkspace({
               <div className="personal-home-header">
                 <div>
                   <h1>개인 작업</h1>
-                  <p>빈 캔버스에서 시작하거나 템플릿을 골라 바로 작업하세요.</p>
+                  <p>생각을 펼치고, 자료를 모으고, 하던 작업을 이어가세요.</p>
                 </div>
                 <label className="personal-home-project-picker">
                   프로젝트
@@ -638,7 +683,7 @@ export default function PersonalWorkspace({
                     <button
                       type="button"
                       key={item.id}
-                      className="personal-template-tile"
+                      className={`personal-template-tile${item.id === "blank" ? " personal-template-blank" : ""}`}
                       disabled={
                         !auth ||
                         !currentProject ||
@@ -654,16 +699,23 @@ export default function PersonalWorkspace({
                       onClick={() => void createFromTemplate(item.id)}
                     >
                       <CanvasTemplateThumbnail template={item.id} />
-                      <strong className="personal-template-title">
-                        {creatingTemplate === item.id
-                          ? "캔버스 만드는 중…"
-                          : item.id === "blank"
-                            ? "새 캔버스"
-                            : item.title}
-                      </strong>
-                      <span className="personal-template-description">
-                        {item.description}
+                      <span className="personal-template-copy">
+                        <strong className="personal-template-title">
+                          {creatingTemplate === item.id
+                            ? "캔버스 만드는 중…"
+                            : item.id === "blank"
+                              ? "새 캔버스"
+                              : item.title}
+                        </strong>
+                        <span className="personal-template-description">
+                          {item.description}
+                        </span>
                       </span>
+                      <ArrowUpRight
+                        className="personal-template-arrow"
+                        size={17}
+                        aria-hidden="true"
+                      />
                     </button>
                   ))}
                 </div>
@@ -675,16 +727,46 @@ export default function PersonalWorkspace({
                   {creationError ||
                     (creatingTemplate
                       ? "선택한 구성으로 새 캔버스를 만들고 있습니다."
-                      : "선택한 카드로 새 캔버스가 바로 열립니다.")}
+                      : "")}
                 </p>
               </section>
               <section aria-labelledby="personal-recent-heading">
                 <div className="personal-home-section-heading">
-                  <h2 id="personal-recent-heading">내 캔버스</h2>
-                  <span>{currentCanvases.length}개</span>
+                  <div className="personal-home-section-title">
+                    <h2 id="personal-recent-heading">내 캔버스</h2>
+                    <span aria-live="polite">
+                      {normalizedQuery
+                        ? `${visibleCanvases.length} / ${currentCanvases.length}`
+                        : currentCanvases.length}
+                      개
+                    </span>
+                  </div>
+                  <div className="personal-canvas-search">
+                    <Search size={16} aria-hidden="true" />
+                    <input
+                      ref={searchInput}
+                      type="search"
+                      aria-label="내 캔버스 검색"
+                      placeholder="캔버스 검색"
+                      value={canvasQuery}
+                      onChange={(event) => setCanvasQuery(event.target.value)}
+                    />
+                    {canvasQuery ? (
+                      <button
+                        type="button"
+                        aria-label="캔버스 검색 지우기"
+                        onClick={() => {
+                          setCanvasQuery("");
+                          searchInput.current?.focus();
+                        }}
+                      >
+                        <X size={15} aria-hidden="true" />
+                      </button>
+                    ) : null}
+                  </div>
                 </div>
                 <div className="personal-recent-grid">
-                  {currentCanvases.map((item) => (
+                  {visibleCanvases.map((item) => (
                     <button
                       type="button"
                       key={item.id}
@@ -696,12 +778,15 @@ export default function PersonalWorkspace({
                         description={item.description}
                       />
                       <span className="personal-document-name">
-                        <strong>{item.title}</strong>
-                        {item.description ? (
-                          <span className="personal-document-description">
-                            {item.description}
-                          </span>
-                        ) : null}
+                        <FileText size={16} aria-hidden="true" />
+                        <span>
+                          <strong>{item.title}</strong>
+                          {item.description ? (
+                            <span className="personal-document-description">
+                              {item.description}
+                            </span>
+                          ) : null}
+                        </span>
                       </span>
                     </button>
                   ))}
@@ -711,9 +796,33 @@ export default function PersonalWorkspace({
                     아직 캔버스가 없습니다. 위에서 시작할 카드를 선택하세요.
                   </p>
                 ) : null}
+                {currentCanvases.length > 0 && visibleCanvases.length === 0 ? (
+                  <div className="personal-home-no-results" role="status">
+                    <Search size={24} aria-hidden="true" />
+                    <h3>일치하는 캔버스가 없습니다</h3>
+                    <p>다른 이름이나 설명으로 검색해 보세요.</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCanvasQuery("");
+                        searchInput.current?.focus();
+                      }}
+                    >
+                      모든 캔버스 보기
+                    </button>
+                  </div>
+                ) : null}
               </section>
             </main>
           </div>
+          {homeNavigationOpen ? (
+            <Dialog
+              title="개인 작업 탐색"
+              onClose={() => setHomeNavigationOpen(false)}
+            >
+              {sidebar}
+            </Dialog>
+          ) : null}
         </div>
       )}
       {error ? (

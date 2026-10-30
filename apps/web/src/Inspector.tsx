@@ -3,6 +3,9 @@ import UiDraftRecoveryPanel from "./UiDraftRecoveryPanel";
 import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import {
   AlignLeft,
+  AlignCenter,
+  AlignRight,
+  Pencil,
   ArrowDown,
   ArrowUp,
   Check,
@@ -16,13 +19,83 @@ import {
 } from "lucide-react";
 import { CollaborativeText, safeUrl, type PluginType } from "./content";
 import type { CanvasObject, DocumentSession, SessionStatus } from "./document";
-import { setInstanceOverride } from "./design";
-import { ReviewComments } from "./ReviewObjects";
+import {
+  designOf,
+  designProblems,
+  instanceProblems,
+  patchDesign,
+  setInstanceOverride,
+} from "./design";
 import { DATA_KINDS } from "./dataObjects";
+import { canColorSelection, recolorSelection } from "./selectionTools";
+import ColorPalette from "./ColorPalette";
 import { codeReference } from "./objectViews";
 import { readIdeView } from "./canvasIde";
 import { uploadAsset } from "./importExport";
 import "./data-objects.css";
+import "./inspector.css";
+
+const kindNames: Record<string, string> = {
+  sticky: "포스트잇",
+  text: "텍스트",
+  shape: "도형",
+  connector: "연결선",
+  section: "섹션",
+  group: "그룹",
+  markdown: "문서",
+  code: "코드",
+  image: "이미지",
+  video: "동영상",
+  audio: "오디오",
+  pdf: "PDF 문서",
+  mermaid: "Mermaid 도식",
+  html: "HTML 화면",
+  "ui-screen": "UI 화면",
+  "ui-design": "UI 시안",
+  "design-system": "디자인 시스템",
+  frame: "디자인 프레임",
+  "ide-project": "프로젝트 파일",
+  "ide-view": "파일 보기",
+  "ide-file": "파일",
+  terminal: "터미널",
+  database: "데이터베이스",
+  git: "Git 기록",
+  workspace: "작업 공간",
+  browser: "실행 브라우저",
+  preview: "소스 프리뷰",
+  "native-window": "외부 OS 창",
+  script: "스크립트",
+  shader: "셰이더",
+  emoji: "이모지",
+  icon: "아이콘",
+  path: "경로",
+  json: "JSON 트리",
+  jsonschema: "JSON Schema",
+  table: "표",
+  openapi: "API 명세",
+  request: "API 요청",
+  decision: "의사결정",
+  board: "작업 보드",
+  component: "컴포넌트",
+  instance: "인스턴스",
+  slot: "슬롯",
+};
+const quickColorKinds = new Set([
+  "sticky",
+  "shape",
+  "section",
+  "frame",
+  "path",
+  "connector",
+]);
+const inlineTextKinds = new Set([
+  "sticky",
+  "text",
+  "shape",
+  "markdown",
+  "code",
+  "mermaid",
+]);
 const DesignPanel = lazy(() => import("./DesignPanel"));
 const RuntimePanel = lazy(() => import("./RuntimePanel"));
 const GitPatchReview = lazy(() => import("./GitPatchReview"));
@@ -77,6 +150,203 @@ function NumberField({
         }}
       />
     </label>
+  );
+}
+
+function QuickAppearance({
+  object,
+  session,
+  disabled,
+  update,
+  data,
+}: {
+  object: CanvasObject;
+  session: DocumentSession;
+  disabled: boolean;
+  update: (patch: Partial<CanvasObject>) => unknown;
+  data: (patch: Record<string, unknown>) => void;
+}) {
+  const typography = ["sticky", "text"].includes(object.kind);
+  const design = designOf(object);
+  const hasFill = Object.keys(design.fills ?? {}).length > 0;
+  const write = (field: string, value: unknown) => {
+    const current = session
+      .snapshot()
+      .objects.find((item) => item.id === object.id);
+    if (!disabled && session.editable && current && !current.data.locked)
+      patchDesign(session, object.id, { [field]: value });
+  };
+  if (!quickColorKinds.has(object.kind) && !typography) return null;
+  return (
+    <section
+      className="inspector-section inspector-appearance"
+      aria-label="기본 모양"
+    >
+      <fieldset disabled={disabled}>
+        <div className="property-grid">
+          {quickColorKinds.has(object.kind) ? (
+            <label className="field-label">
+              {object.kind === "connector" || object.kind === "path"
+                ? "색상"
+                : "배경색"}
+              <div className="color-control">
+                <input
+                  aria-label="오브젝트 색상"
+                  type="color"
+                  disabled={hasFill}
+                  title={
+                    hasFill
+                      ? "고급 디자인에서 적용된 채우기를 수정하세요"
+                      : undefined
+                  }
+                  value={
+                    /^#[\da-f]{6}$/i.test(object.color)
+                      ? object.color
+                      : "#ffffff"
+                  }
+                  onChange={(event) => update({ color: event.target.value })}
+                />
+                <span>{object.color}</span>
+              </div>
+            </label>
+          ) : null}
+          {typography ? (
+            <label className="field-label">
+              글자 색
+              <div className="color-control">
+                <input
+                  aria-label="글자 색"
+                  type="color"
+                  value={
+                    /^#[\da-f]{6}$/i.test(String(design.foreground))
+                      ? String(design.foreground)
+                      : object.kind === "sticky"
+                        ? "#4b401a"
+                        : "#202631"
+                  }
+                  onChange={(event) => write("foreground", event.target.value)}
+                />
+              </div>
+            </label>
+          ) : null}
+        </div>
+        {hasFill ? (
+          <p className="fine-print">
+            고급 채우기가 적용되어 있습니다. 아래 고급 디자인에서 수정할 수
+            있습니다.
+          </p>
+        ) : null}
+        {typography ? (
+          <>
+            <div className="property-grid inspector-type-size">
+              <NumberField
+                label="글자 크기"
+                min={1}
+                value={
+                  design.typography?.size ??
+                  (object.kind === "sticky" ? 16 : 14)
+                }
+                onChange={(value) => write("typography.size", value)}
+              />
+              <label className="field-label">
+                굵기
+                <select
+                  aria-label="글자 굵기"
+                  value={design.typography?.weight ?? 400}
+                  onChange={(event) =>
+                    write("typography.weight", Number(event.target.value))
+                  }
+                >
+                  {[100, 200, 300, 400, 500, 600, 700, 800, 900].map(
+                    (weight) => (
+                      <option key={weight} value={weight}>
+                        {weight === 400
+                          ? "보통"
+                          : weight === 700
+                            ? "굵게"
+                            : weight}
+                      </option>
+                    ),
+                  )}
+                </select>
+              </label>
+            </div>
+            <div
+              className="inspector-text-align"
+              role="group"
+              aria-label="글자 정렬"
+            >
+              {(
+                [
+                  ["left", "왼쪽", AlignLeft],
+                  ["center", "가운데", AlignCenter],
+                  ["right", "오른쪽", AlignRight],
+                ] as const
+              ).map(([value, label, Icon]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-label={`글자 ${label} 정렬`}
+                  aria-pressed={(design.typography?.align ?? "left") === value}
+                  onClick={() => write("typography.align", value)}
+                >
+                  <Icon size={16} />
+                </button>
+              ))}
+            </div>
+          </>
+        ) : null}
+        {object.kind === "shape" ? (
+          <label className="field-label inspector-shape-kind">
+            도형
+            <select
+              aria-label="기본 도형"
+              value={String(object.data.shape ?? "rectangle")}
+              onChange={(event) => data({ shape: event.target.value })}
+            >
+              <option value="rectangle">사각형</option>
+              <option value="ellipse">타원</option>
+            </select>
+          </label>
+        ) : null}
+      </fieldset>
+    </section>
+  );
+}
+
+export function InspectorDocumentTools({
+  session,
+  state,
+  selected,
+  onSelectObject,
+  readOnly,
+}: {
+  session: DocumentSession;
+  state: SessionStatus;
+  selected: string[];
+  onSelectObject?: (id: string) => void;
+  readOnly: boolean;
+}) {
+  return (
+    <>
+      <UiDraftRecoveryPanel
+        session={session}
+        objects={state.objects}
+        onSelectObject={onSelectObject}
+      />
+      <Suspense fallback={<p>디자인 기준 준비 중…</p>}>
+        <DesignFoundationPanel
+          session={session}
+          state={state}
+          selected={selected}
+          onSelectObject={onSelectObject}
+          readOnly={readOnly}
+        />
+      </Suspense>
+      <Suspense fallback={<p>미디어 작업 준비 중…</p>}>
+        <MediaPanel session={session} readOnly={readOnly} />
+      </Suspense>
+    </>
   );
 }
 
@@ -166,6 +436,9 @@ function DataEditor({
         팀과 공유할 데이터만 입력하세요. 경로·계정·비밀정보는 로컬 연결에서
         관리합니다.
       </p>
+      <div className="object-id">
+        ID <code>{object.id}</code>
+      </div>
     </details>
   );
 }
@@ -178,6 +451,7 @@ export default function Inspector({
   projectId,
   readOnly = false,
   onSelectObject,
+  onEditObject,
 }: {
   session: DocumentSession;
   state: SessionStatus;
@@ -187,6 +461,7 @@ export default function Inspector({
   projectId: string;
   readOnly?: boolean;
   onSelectObject?: (id: string) => void;
+  onEditObject?: (id: string) => void;
 }) {
   const [uploadError, setUploadError] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -209,7 +484,12 @@ export default function Inspector({
     /^https?:/i.test(object.data.url) &&
     ["localhost", "127.0.0.1", "[::1]"].includes(new URL(mediaUrl).hostname);
   const update = (patch: Partial<CanvasObject>) => {
-    if (object) {
+    const current =
+      object &&
+      session.snapshot().objects.find((item) => item.id === object.id);
+    const unlock =
+      patch.data?.locked === false && Object.keys(patch.data).length === 1;
+    if (object && current && editable && (!current.data.locked || unlock)) {
       session.undoManager.stopCapturing();
       if (object.kind === "instance")
         for (const field of ["width", "height", "color"])
@@ -250,39 +530,65 @@ export default function Inspector({
       );
     }
   };
-  const comments = state.objects.filter(
-    (item) => item.kind === "comment" && item.data.objectId === object?.id,
-  );
-  if (
-    selected.length > 1 &&
-    state.objects.some(
-      (item) => selected.includes(item.id) && item.kind === "ui-screen",
-    )
-  )
+  const designIssues = object
+    ? [...designProblems(object), ...instanceProblems(object)]
+    : [];
+  const appliedDesign = object
+    ? Object.entries(designOf(object))
+        .filter(
+          ([key, value]) =>
+            !["typography", "foreground"].includes(key) &&
+            value !== undefined &&
+            value !== null &&
+            (typeof value !== "object" || Object.keys(value).length > 0),
+        )
+        .map(
+          ([key]) =>
+            ({
+              fills: "채우기",
+              stroke: "테두리",
+              shadows: "그림자",
+              shaderEffects: "효과",
+              bindings: "변수",
+              layout: "레이아웃",
+              path: "경로",
+              opacity: "불투명도",
+              radius: "모서리",
+              blur: "흐림",
+              theme: "테마",
+            })[key] ?? "설정",
+        )
+    : [];
+  if (selected.length > 1) {
+    const colors = new Set(
+      state.objects
+        .filter((item) => selected.includes(item.id))
+        .map((item) => item.color),
+    );
     return (
       <aside className="inspector">
         <div className="panel-heading">
           <h2>{selected.length}개 선택</h2>
         </div>
-        <UiDraftRecoveryPanel
-          session={session}
-          objects={state.objects}
-          onSelectObject={onSelectObject}
-        />
         <section className="inspector-section">
-          <Suspense fallback={<p>디자인 기준 준비 중…</p>}>
-            <DesignFoundationPanel
-              session={session}
-              state={state}
-              selected={selected}
-              onSelectObject={onSelectObject}
-              readOnly={!editable}
-            />
-          </Suspense>
-          <p>시안을 수정하거나 시연하려면 화면 하나를 선택하세요.</p>
-          <p className="fine-print">
-            여러 오브젝트의 복제·삭제는 캔버스 도구에서 할 수 있습니다.
-          </p>
+          {canColorSelection(state.objects, selected) ? (
+            <fieldset disabled={!editable}>
+              <ColorPalette
+                key={selected.join("|")}
+                value={colors.size === 1 ? object?.color : undefined}
+                labelPrefix="공통 "
+                onSelect={(color) => {
+                  recolorSelection(session, selected, color);
+                }}
+              />
+            </fieldset>
+          ) : (
+            <p className="fine-print">
+              공통으로 바꿀 수 있는 색상이 없습니다. 잠금 상태와 종류를
+              확인하거나 하나를 선택해 편집하세요.
+            </p>
+          )}
+          <h3>개별 편집</h3>
           {state.objects
             .filter((item) => selected.includes(item.id))
             .map((item) => (
@@ -291,77 +597,53 @@ export default function Inspector({
                 className="secondary"
                 onClick={() => onSelectObject?.(item.id)}
               >
-                {item.title || item.kind} 선택
+                {item.title || kindNames[item.kind] || item.kind} 선택
               </button>
             ))}
         </section>
       </aside>
     );
-  if (!object)
-    return (
-      <aside className="inspector">
-        <div className="panel-heading">
-          <h2>속성</h2>
-          <AlignLeft size={16} />
-        </div>
-        <div className="inspector-empty">
-          <MousePointerSymbol />
-          <h3>오브젝트를 선택하세요</h3>
-          <p>
-            위치, 크기, 색과 콘텐츠를
-            <br />
-            이곳에서 편집합니다.
-          </p>
-          <dl>
-            <dt>N</dt>
-            <dd>포스트잇 추가</dd>
-            <dt>T</dt>
-            <dd>텍스트 추가</dd>
-            <dt>Shift + 클릭</dt>
-            <dd>다중 선택</dd>
-            <dt>⌘ / Ctrl + Z</dt>
-            <dd>내 변경 실행 취소</dd>
-          </dl>
-        </div>
-        <UiDraftRecoveryPanel
-          session={session}
-          objects={state.objects}
-          onSelectObject={onSelectObject}
-        />
-        <Suspense fallback={<p>디자인 기준 준비 중…</p>}>
-          <DesignFoundationPanel
-            session={session}
-            state={state}
-            selected={selected}
-            onSelectObject={onSelectObject}
-            readOnly={!editable}
-          />
-        </Suspense>
-        <div className="local-boundary">
-          <strong>사용 중인 AI 도구와 연결</strong>
-          <p>
-            외부 에이전트가 같은 서버의 CLI로 문서를 읽고 수정할 수 있습니다.
-          </p>
-          <code>wa --help</code>
-          <p>모델 연결 없이도 모든 수동 편집과 협업을 사용할 수 있습니다.</p>
-        </div>
-        <Suspense fallback={<p>미디어 작업 준비 중…</p>}>
-          <MediaPanel session={session} readOnly={!session.editable} />
-        </Suspense>
-      </aside>
-    );
+  }
+  if (!object) return <aside className="inspector" aria-label="속성" />;
   return (
     <aside className="inspector">
       <div className="panel-heading">
-        <h2>
-          {selected.length > 1
-            ? `${selected.length}개 선택 · 첫 오브젝트 속성`
-            : "속성"}
-        </h2>
-        <span className="kind-label">{plugin?.title ?? object.kind}</span>
+        <h2>{plugin?.title ?? kindNames[object.kind] ?? "오브젝트"}</h2>
+        {!editable ? <span className="inspector-state">보기 전용</span> : null}
+        {object.data.locked ? (
+          <button
+            className="inspector-unlock"
+            disabled={!editable}
+            onClick={() => data({ locked: false })}
+          >
+            <Unlock size={14} />
+            잠금 해제
+          </button>
+        ) : null}
       </div>
       <div className="inspector-scroll">
-        {object.kind === "markdown" || object.kind === "ui-screen" ? (
+        <section className="inspector-section inspector-summary">
+          <label className="field-label">
+            이름
+            <input
+              aria-label="오브젝트 이름"
+              disabled={!editable || !!object.data.locked}
+              value={object.title}
+              onChange={(event) => update({ title: event.target.value })}
+            />
+          </label>
+          {inlineTextKinds.has(object.kind) && onEditObject ? (
+            <button
+              className="inspector-edit-content"
+              disabled={!editable || !!object.data.locked}
+              onClick={() => onEditObject(object.id)}
+            >
+              <Pencil size={15} />
+              캔버스에서 편집
+            </button>
+          ) : null}
+        </section>
+        {object.data.designFoundation ? (
           <Suspense fallback={<p>디자인 기준 준비 중…</p>}>
             <DesignFoundationPanel
               session={session}
@@ -378,11 +660,6 @@ export default function Inspector({
             수 있습니다.
           </p>
         ) : null}
-        <UiDraftRecoveryPanel
-          session={session}
-          objects={state.objects}
-          onSelectObject={onSelectObject}
-        />
         {object.kind === "html" ? (
           <Suspense fallback={<p>HTML 편집 준비 중…</p>}>
             <HtmlInspector
@@ -425,154 +702,164 @@ export default function Inspector({
             />
           </Suspense>
         ) : null}
-        <fieldset disabled={!editable}>
-          <section className="inspector-section">
-            <label className="field-label">
-              이름
-              <input
-                aria-label="오브젝트 이름"
-                value={object.title}
-                onChange={(e) => update({ title: e.target.value })}
-              />
-            </label>
-            <div className="property-grid">
-              <NumberField
-                label="X"
-                value={object.x}
-                onChange={(x) => update({ x })}
-              />
-              <NumberField
-                label="Y"
-                value={object.y}
-                onChange={(y) => update({ y })}
-              />
-              {object.kind !== "ui-design" ? (
-                <>
-                  <NumberField
-                    label="너비"
-                    value={object.width}
-                    min={1}
-                    onChange={(width) => update({ width })}
-                  />
-                  <NumberField
-                    label="높이"
-                    value={object.height}
-                    min={1}
-                    onChange={(height) => update({ height })}
-                  />
-                </>
-              ) : null}
-            </div>
-            {object.kind === "ui-design" ? (
-              <p className="fine-print">
-                보기 폭은 시안 선택 도구에서 바꿉니다. 전체 높이는 콘텐츠에 맞춰
-                계산되며 스타일은 반응형 원문에서 수정합니다.
-              </p>
-            ) : null}
-            <div className="property-grid">
-              {object.kind !== "ui-design" ? (
-                <label className="field-label">
-                  색상
-                  <div className="color-control">
-                    <input
-                      aria-label="오브젝트 색상"
-                      type="color"
-                      value={
-                        /^#[\da-f]{6}$/i.test(object.color)
-                          ? object.color
-                          : "#ffffff"
-                      }
-                      onChange={(e) => update({ color: e.target.value })}
-                    />
-                    <span>{object.color}</span>
-                  </div>
-                </label>
-              ) : null}
-              {!["ide-project", "ide-file", "ide-view"].includes(
-                object.kind,
-              ) ? (
+        <fieldset disabled={!editable || !!object.data.locked}>
+          <QuickAppearance
+            object={object}
+            session={session}
+            disabled={
+              !editable || !!object.data.locked || designIssues.length > 0
+            }
+            update={update}
+            data={data}
+          />
+          <details
+            className="inspector-disclosure inspector-placement"
+            key={`${object.id}.placement`}
+          >
+            <summary>
+              배치와 표시
+              <span>
+                {Math.round(object.width)} × {Math.round(object.height)}
+              </span>
+            </summary>
+            <div className="inspector-disclosure-body">
+              <div className="property-grid">
                 <NumberField
-                  label="불투명도"
-                  value={Number(object.data.opacity ?? 1)}
-                  min={0}
-                  onChange={(value) => data({ opacity: Math.min(1, value) })}
+                  label="X"
+                  value={object.x}
+                  onChange={(x) => update({ x })}
                 />
+                <NumberField
+                  label="Y"
+                  value={object.y}
+                  onChange={(y) => update({ y })}
+                />
+                {object.kind !== "ui-design" ? (
+                  <>
+                    <NumberField
+                      label="너비"
+                      value={object.width}
+                      min={1}
+                      onChange={(width) => update({ width })}
+                    />
+                    <NumberField
+                      label="높이"
+                      value={object.height}
+                      min={1}
+                      onChange={(height) => update({ height })}
+                    />
+                  </>
+                ) : null}
+              </div>
+              {object.kind === "ui-design" ? (
+                <p className="fine-print">
+                  보기 폭은 시안 선택 도구에서 바꿉니다. 전체 높이는 콘텐츠에
+                  맞춰 계산되며 스타일은 반응형 원문에서 수정합니다.
+                </p>
               ) : null}
-            </div>
-            <div className="button-row">
-              <button
-                className="secondary"
-                onClick={() => data({ hidden: !object.data.hidden })}
-              >
-                {object.data.hidden ? <EyeOff size={14} /> : <Eye size={14} />}{" "}
-                {object.data.hidden ? "표시" : "숨기기"}
-              </button>
-              <button
-                className="secondary"
-                onClick={() => data({ locked: !object.data.locked })}
-              >
-                {object.data.locked ? <Unlock size={14} /> : <Lock size={14} />}{" "}
-                {object.data.locked ? "잠금 해제" : "잠그기"}
-              </button>
-            </div>
-            <div className="button-row">
-              <button
-                className="secondary"
-                onClick={() =>
-                  update({ z: Math.max(...state.objects.map((o) => o.z)) + 1 })
-                }
-              >
-                <ArrowUp size={14} />맨 앞으로
-              </button>
-              <button
-                className="secondary"
-                onClick={() =>
-                  update({ z: Math.min(...state.objects.map((o) => o.z)) - 1 })
-                }
-              >
-                <ArrowDown size={14} />맨 뒤로
-              </button>
-            </div>
-            <label className="field-label">
-              부모 섹션
-              <select
-                aria-label="부모 섹션"
-                value={object.parentId ?? ""}
-                onChange={(e) =>
-                  update({ parentId: e.target.value || undefined })
-                }
-              >
-                <option value="">캔버스</option>
-                {state.objects
-                  .filter(
-                    (item) =>
-                      ["section", "group"].includes(item.kind) &&
-                      item.id !== object.id &&
-                      item.parentId !== object.id,
-                  )
-                  .map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.title}
-                    </option>
-                  ))}
-              </select>
-            </label>
-          </section>
-          {object.kind === "shape" ? (
-            <section className="inspector-section">
-              <label className="field-label">
-                도형
-                <select
-                  aria-label="기본 도형"
-                  value={String(object.data.shape ?? "rectangle")}
-                  onChange={(e) => data({ shape: e.target.value })}
+              <div className="property-grid">
+                {object.kind !== "ui-design" &&
+                !quickColorKinds.has(object.kind) ? (
+                  <label className="field-label">
+                    색상
+                    <div className="color-control">
+                      <input
+                        aria-label="오브젝트 색상"
+                        type="color"
+                        value={
+                          /^#[\da-f]{6}$/i.test(object.color)
+                            ? object.color
+                            : "#ffffff"
+                        }
+                        onChange={(e) => update({ color: e.target.value })}
+                      />
+                      <span>{object.color}</span>
+                    </div>
+                  </label>
+                ) : null}
+                {!["ide-project", "ide-file", "ide-view"].includes(
+                  object.kind,
+                ) ? (
+                  <NumberField
+                    label="불투명도"
+                    value={Number(object.data.opacity ?? 1)}
+                    min={0}
+                    onChange={(value) => data({ opacity: Math.min(1, value) })}
+                  />
+                ) : null}
+              </div>
+              <div className="button-row">
+                <button
+                  className="secondary"
+                  onClick={() => data({ hidden: !object.data.hidden })}
                 >
-                  <option value="rectangle">사각형</option>
-                  <option value="ellipse">타원</option>
+                  {object.data.hidden ? (
+                    <EyeOff size={14} />
+                  ) : (
+                    <Eye size={14} />
+                  )}{" "}
+                  {object.data.hidden ? "표시" : "숨기기"}
+                </button>
+                <button
+                  className="secondary"
+                  onClick={() => data({ locked: !object.data.locked })}
+                >
+                  {object.data.locked ? (
+                    <Unlock size={14} />
+                  ) : (
+                    <Lock size={14} />
+                  )}{" "}
+                  {object.data.locked ? "잠금 해제" : "잠그기"}
+                </button>
+              </div>
+              <div className="button-row">
+                <button
+                  className="secondary"
+                  onClick={() =>
+                    update({
+                      z: Math.max(...state.objects.map((o) => o.z)) + 1,
+                    })
+                  }
+                >
+                  <ArrowUp size={14} />맨 앞으로
+                </button>
+                <button
+                  className="secondary"
+                  onClick={() =>
+                    update({
+                      z: Math.min(...state.objects.map((o) => o.z)) - 1,
+                    })
+                  }
+                >
+                  <ArrowDown size={14} />맨 뒤로
+                </button>
+              </div>
+              <label className="field-label">
+                부모 섹션
+                <select
+                  aria-label="부모 섹션"
+                  value={object.parentId ?? ""}
+                  onChange={(e) =>
+                    update({ parentId: e.target.value || undefined })
+                  }
+                >
+                  <option value="">캔버스</option>
+                  {state.objects
+                    .filter(
+                      (item) =>
+                        ["section", "group"].includes(item.kind) &&
+                        item.id !== object.id &&
+                        item.parentId !== object.id,
+                    )
+                    .map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.title}
+                      </option>
+                    ))}
                 </select>
               </label>
-            </section>
-          ) : null}
+            </div>
+          </details>
           {["image", "video", "audio", "pdf", "preview"].includes(
             object.kind,
           ) ? (
@@ -746,14 +1033,17 @@ export default function Inspector({
             "shape",
             "connector",
           ].includes(object.kind) ? (
-            <section className="inspector-section">
-              <h3>
+            <details
+              className="inspector-disclosure inspector-body-source"
+              key={`${object.id}.body`}
+            >
+              <summary>
                 {object.kind === "connector"
-                  ? "연결선 레이블 · 실시간 공동 편집"
+                  ? "연결선 레이블"
                   : object.kind === "shape"
-                    ? "도형 레이블 · 실시간 공동 편집"
-                    : "본문 · 실시간 공동 편집"}
-              </h3>
+                    ? "도형 레이블"
+                    : "본문 원문 편집"}
+              </summary>
               <div className="inspector-editor">
                 <CollaborativeText
                   key={object.id}
@@ -763,7 +1053,7 @@ export default function Inspector({
                   label={
                     object.kind === "markdown" ? "문서 본문" : "오브젝트 본문"
                   }
-                  readOnly={!editable}
+                  readOnly={!editable || !!object.data.locked}
                   code={["code", "mermaid", "openapi"].includes(object.kind)}
                   language={
                     object.kind === "code"
@@ -775,20 +1065,13 @@ export default function Inspector({
                   }
                 />
               </div>
-            </section>
+            </details>
           ) : null}
           {pluginError ? (
             <p className="field-error" role="alert">
               {pluginError}
             </p>
           ) : null}
-          <section className="inspector-section">
-            <DataEditor
-              object={object}
-              readOnly={object.kind.startsWith("plugin:") && !plugin}
-              onChange={(next) => session.replaceData(object.id, next)}
-            />
-          </section>
         </fieldset>
         {object.kind === "shader" ? (
           <Suspense fallback={<section>Shader 준비 중…</section>}>
@@ -818,21 +1101,39 @@ export default function Inspector({
             "script",
           ].includes(object.kind) &&
           !object.kind.startsWith("plugin:") && (
-            <Suspense
-              fallback={
-                <section className="inspector-section">
-                  디자인 편집 준비 중…
-                </section>
-              }
+            <details
+              className="inspector-disclosure inspector-advanced"
+              key={`${object.id}.advanced`}
+              open={designIssues.length > 0 ? true : undefined}
             >
-              <DesignPanel
-                object={object}
-                objects={state.objects}
-                selected={selected}
-                session={session}
-                projectId={projectId}
-              />
-            </Suspense>
+              <summary>
+                고급 디자인
+                <span title={appliedDesign.join(" · ")}>
+                  {designIssues.length
+                    ? "확인 필요"
+                    : appliedDesign.length
+                      ? appliedDesign.slice(0, 2).join(" · ")
+                      : ""}
+                </span>
+              </summary>
+              <fieldset disabled={!editable || !!object.data.locked}>
+                <Suspense
+                  fallback={
+                    <section className="inspector-section">
+                      디자인 편집 준비 중…
+                    </section>
+                  }
+                >
+                  <DesignPanel
+                    object={object}
+                    objects={state.objects}
+                    selected={selected}
+                    session={session}
+                    projectId={projectId}
+                  />
+                </Suspense>
+              </fieldset>
+            </details>
           )}
         {object.kind === "native-window" ? (
           <Suspense
@@ -970,48 +1271,16 @@ export default function Inspector({
             </ActiveEditorSurface>
           </Suspense>
         ) : null}
-        <section className="inspector-section">
-          {!["browser", "preview"].includes(object.kind) ? (
-            <ReviewComments
+        <fieldset disabled={!editable || !!object.data.locked}>
+          <section className="inspector-section inspector-original">
+            <DataEditor
               object={object}
-              session={session}
-              readOnly={!editable}
+              readOnly={object.kind.startsWith("plugin:") && !plugin}
+              onChange={(next) => session.replaceData(object.id, next)}
             />
-          ) : null}
-          {comments.length ? (
-            <details>
-              <summary>기존 기록 · 작성자 미검증</summary>
-              {comments.map((item) => (
-                <article className="comment" key={item.id}>
-                  <strong>{String(item.data.authorName ?? "참여자")}</strong>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </details>
-          ) : null}
-        </section>
-        <div className="object-id">
-          ID <code>{object.id}</code>
-        </div>
+          </section>
+        </fieldset>
       </div>
     </aside>
-  );
-}
-
-function MousePointerSymbol() {
-  return (
-    <svg
-      width="36"
-      height="36"
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M9 5v23l7-7 6 11 5-3-6-10 10-2L9 5Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-    </svg>
   );
 }

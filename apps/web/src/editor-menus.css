@@ -1,0 +1,76 @@
+.editor-menu-trigger {
+  flex-shrink: 0;
+  min-height: 34px;
+}
+.editor-menu-trigger[aria-expanded="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.editor-menu-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border: 0;
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 8px 32px #20263130;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.editor-menu-panel button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 36px;
+  white-space: normal;
+  text-align: left;
+}
+.editor-menu-panel button > svg {
+  flex-shrink: 0;
+}
+.editor-menu-panel label {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.editor-menu-panel select {
+  color: var(--text);
+  font-size: 13px;
+}
+.editor-menu-panel hr {
+  margin: 8px 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.editor-menu-panel details > summary {
+  padding: 8px;
+  cursor: pointer;
+}
+.editor-menu-panel p {
+  margin: 8px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.editor-menu-panel .menu-check {
+  margin-left: auto;
+  color: var(--accent);
+}
+.editor-menu-panel .browser-design-link > section {
+  position: static;
+  width: auto;
+  max-width: none;
+  padding: 8px;
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 700px) {
+  .editor-menu-trigger,
+  .editor-menu-panel button,
+  .editor-menu-panel select {
+    min-height: 44px;
+  }
+}

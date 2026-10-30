@@ -187,11 +187,11 @@ test("오브젝트 구조·스타일 실제 UX: 섹션·frame·icon·import·효
         .every((o) => o.parentId === group.id),
     ).toBe(true);
     await select(group.id);
-    const handle = page.locator(`[data-move-object-id="${group.id}"]`),
-      box = await handle.boundingBox();
-    await page.mouse.move(box!.x + 13, box!.y + 11);
+    const sectionObject = page.locator(`[data-object-id="${group.id}"]`),
+      box = await sectionObject.boundingBox();
+    await page.mouse.move(box!.x + 13, box!.y + box!.height - 1);
     await page.mouse.down();
-    await page.mouse.move(box!.x + 55, box!.y + 44, { steps: 7 });
+    await page.mouse.move(box!.x + 55, box!.y + box!.height + 32, { steps: 7 });
     await page.mouse.up();
     await expect
       .poll(

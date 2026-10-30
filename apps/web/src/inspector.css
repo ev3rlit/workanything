@@ -1,0 +1,136 @@
+.inspector > .panel-heading {
+  min-height: 48px;
+  padding: 12px 14px;
+}
+.inspector > .panel-heading h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.inspector-summary {
+  padding-bottom: 12px;
+}
+.inspector-summary .field-label,
+.inspector-appearance .field-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.inspector-summary input {
+  color: var(--text);
+  font-size: 13px;
+}
+.inspector-edit-content {
+  justify-content: flex-start;
+  margin-top: 8px;
+  padding-inline: 0;
+  color: var(--accent);
+}
+.inspector-appearance .property-grid {
+  gap: 12px;
+}
+.inspector-type-size,
+.inspector-shape-kind {
+  margin-top: 14px;
+}
+.inspector-type-size .number-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.inspector-type-size .number-field > span {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.inspector-type-size .number-field > input {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 13px;
+}
+.inspector-text-align {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+.inspector-text-align button {
+  flex: 1;
+  min-height: 34px;
+}
+.inspector-text-align button[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.inspector-disclosure {
+  border-bottom: 1px solid var(--line);
+}
+.inspector-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 550;
+  list-style: none;
+}
+.inspector-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.inspector-disclosure > summary::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 120ms ease-out;
+}
+.inspector-disclosure[open] > summary::before {
+  transform: rotate(45deg);
+}
+.inspector-disclosure > summary > span {
+  margin-left: auto;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.inspector-disclosure-body {
+  padding: 0 14px 16px;
+}
+.inspector-body-source .inspector-editor {
+  height: 220px;
+  margin: 0 14px 16px;
+}
+.inspector-advanced .design-panel > h3 {
+  display: none;
+}
+.inspector-state {
+  color: var(--muted);
+  font-size: 11px;
+}
+.inspector-unlock {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--accent);
+}
+.inspector .color-palette {
+  margin-block: 12px 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .inspector-disclosure > summary::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-30",
+  "timezone": "Asia/Seoul",
+  "runtime": "production web on debug Rust server",
+  "previewOrigin": "http://127.0.0.1:60483",
+  "serverData": ".analysis/floating-inspector-preview-2026-10-30",
+  "sourceState": "uncommitted working tree; existing user changes preserved",
+  "desktopSize": {
+    "dpr": 1,
+    "height": 800,
+    "width": 1280
+  },
+  "metrics": {
+    "canvasHeight": 664,
+    "height": 720,
+    "inspectorWidth": 298.125,
+    "padding": "14px 18px",
+    "railWidth": 44,
+    "width": 1280,
+    "workspaceHeight": 664,
+    "zoomWidth": 173,
+    "bodyEditorNonzeroRectangles": 1
+  },
+  "visibilityNote": "Nonzero rectangles do not establish visibility inside closed details. Playwright assertions separately verify that the body editor and advanced sections are hidden by default.",
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "horizontalOverflow": false,
+    "returnFromInspectorFocusedCanvasEditor": true
+  },
+  "verification": {
+    "typecheck": "passed",
+    "productionBuild": "passed with dependency/sourcemap/chunk warnings",
+    "unit": {
+      "files": 60,
+      "passed": 420
+    },
+    "productionE2e": {
+      "passed": 9,
+      "result": ".analysis/product-tests/runs/2026-10-29T16-23-38-823Z-1757-1c3325ec/results.json"
+    },
+    "documentToolsDialogOpened": true,
+    "stickyPadding": "14px 18px",
+    "recentBrowserErrors": []
+  },
+  "notRun": [
+    "native Electron",
+    "real OS IME",
+    "multi-user network collaboration",
+    "self-hosted backup/restore",
+    "entire historical E2E suite"
+  ],
+  "screenshots": [
+    {
+      "file": "01-desktop-inspector.png",
+      "pixelWidth": 2560,
+      "pixelHeight": 1440
+    },
+    {
+      "file": "02-header-presentation.png",
+      "pixelWidth": 2560,
+      "pixelHeight": 1440
+    },
+    {
+      "file": "03-mobile-canvas.png",
+      "pixelWidth": 390,
+      "pixelHeight": 844
+    },
+    {
+      "file": "04-mobile-inspector.png",
+      "pixelWidth": 390,
+      "pixelHeight": 844
+    },
+    {
+      "file": "05-mobile-canvas-final.png",
+      "pixelWidth": 390,
+      "pixelHeight": 844
+    },
+    {
+      "file": "06-mobile-inspector-final.png",
+      "pixelWidth": 390,
+      "pixelHeight": 844
+    },
+    {
+      "file": "07-final-desktop.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    }
+  ]
+}

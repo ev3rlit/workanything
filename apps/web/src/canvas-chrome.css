@@ -9,22 +9,19 @@
 }
 .canvas-chrome-top,
 .canvas-chrome-bottom {
-  position: relative;
-  display: flex;
-  flex: none;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  padding: 7px 10px;
-  background: var(--surface, #fff);
-  min-width: 0;
+  position: absolute;
+  pointer-events: none;
 }
 .canvas-chrome-top {
-  border-bottom: 1px solid var(--line, #e1e5eb);
+  top: 12px;
+  bottom: 12px;
+  left: 12px;
+  width: 44px;
   z-index: 40;
 }
 .canvas-chrome-bottom {
-  border-top: 1px solid var(--line, #e1e5eb);
+  right: 12px;
+  bottom: 12px;
   z-index: 35;
 }
 .canvas-workspace > .canvas-surface {
@@ -35,48 +32,168 @@
   position: relative;
   inset: auto;
   transform: none;
-  width: auto;
+  width: 44px;
   max-width: 100%;
-  flex: 1 1 450px;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  box-shadow: none;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  overflow-x: hidden;
+  overflow-y: auto;
+  align-items: center;
+  scrollbar-width: none;
+  box-shadow: 0 4px 18px #20263120;
+  border: 0;
+  padding: 4px;
+  gap: 2px;
+  pointer-events: auto;
 }
-.canvas-workspace .canvas-chrome-top .team-canvas-tools {
-  position: relative;
+.canvas-workspace .canvas-toolbar > button {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+.canvas-toolbar > .toolbar-divider {
+  width: 24px;
+  height: 1px;
+  margin: 4px 0;
+}
+.canvas-toolbar .pen-options {
+  flex-direction: column;
+  width: 36px;
+}
+.canvas-toolbar .pen-options input {
+  max-width: 36px;
+}
+.canvas-toolbar > .design-context-trigger > span,
+.canvas-toolbar > .design-context-trigger > svg:last-child:not(:first-child) {
+  display: none;
+}
+.editor-presentation-host {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.editor-presentation-host .team-canvas-tools {
+  position: static;
   inset: auto;
-  flex-wrap: wrap;
-  min-width: 0;
 }
-.canvas-workspace .canvas-chrome-top .object-menu {
-  top: calc(100% + 8px);
+.presentation-panel[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px #20263130;
+}
+.presentation-follow {
+  display: grid;
+  gap: 6px;
+  margin-block: 12px;
+  color: var(--muted);
+}
+.canvas-surface > .presentation-warnings {
+  position: absolute;
+  bottom: 64px;
+  left: 72px;
+  right: 12px;
+  z-index: 30;
+}
+.editor-header .save-detail {
+  display: none;
+}
+.editor-header .save-status.save-quiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.editor-header .share-button {
+  width: 34px;
+  flex-shrink: 0;
+}
+.inspector-document-tools {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.inspector-document-tools > summary {
+  padding: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.canvas-surface .canvas-context-toolbar {
+  bottom: auto;
+  transform: none;
+  flex-wrap: wrap;
+  padding: 5px;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: 0 5px 20px #20263126;
+  z-index: 31;
+}
+.canvas-context-toolbar button {
+  min-height: 34px;
+  min-width: 34px;
+  font-size: 12px;
+}
+.selection-color-preview {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #97a3b5;
+  border-radius: 50%;
+}
+.canvas-offscreen-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  background: var(--surface);
+  box-shadow: 0 4px 18px #2026311c;
+  padding: 10px 14px;
+  color: var(--accent);
 }
 .canvas-workspace .canvas-chrome-bottom .zoom-controls {
   position: relative;
   inset: auto;
+  flex-wrap: nowrap;
+  border: 0;
+  box-shadow: 0 3px 16px #20263120;
+  pointer-events: auto;
+  width: fit-content;
   margin-left: auto;
-  flex-wrap: wrap;
-  box-shadow: none;
 }
-.canvas-workspace .canvas-chrome-bottom .selection-actions {
-  position: relative;
-  inset: auto;
-  transform: none;
-  flex-wrap: wrap;
-  max-width: 100%;
-  box-shadow: none;
+.canvas-chrome-bottom > dialog {
+  pointer-events: auto;
 }
-.canvas-workspace .canvas-chrome-bottom .canvas-help {
-  position: static;
-  margin-right: auto;
-}
-.canvas-workspace .canvas-chrome-top .presentation-warnings {
-  flex-basis: 100%;
+.canvas-chrome-bottom .canvas-font-error {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 60px;
+  pointer-events: auto;
 }
 @media (max-width: 700px) {
+  .editor-header .share-button > span,
+  .editor-header .header-project + svg {
+    display: none;
+  }
+  .editor-header .share-button {
+    min-width: 34px;
+  }
   .canvas-chrome-top,
   .canvas-chrome-bottom {
-    padding: 6px;
-    gap: 6px;
+    margin: 0;
+  }
+  .canvas-context-toolbar button {
+    min-height: 40px;
+    min-width: 40px;
   }
 }

@@ -1,7 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { documentSaveState, NO_CURRENT_DOCUMENT } from "../src/saveState";
+import {
+  documentSaveState,
+  NO_CURRENT_DOCUMENT,
+  quietSaveState,
+} from "../src/saveState";
 
 describe("current document desktop save observation", () => {
+  const healthy = {
+    connection: "online" as const,
+    pending: 0,
+    localReady: true,
+    localStored: true,
+    localError: "",
+    error: "",
+  };
+  it("정상 저장만 조용히 두며 개인 저장은 협업 연결을 요구하지 않는다", () => {
+    expect(quietSaveState(healthy, false)).toBe(true);
+    expect(quietSaveState({ ...healthy, connection: "offline" }, true)).toBe(
+      true,
+    );
+    expect(quietSaveState({ ...healthy, connection: "offline" }, false)).toBe(
+      false,
+    );
+  });
+  it.each([
+    { pending: 1 },
+    { localReady: false },
+    { localStored: false },
+    { localError: "disk full" },
+    { error: "connection failed" },
+  ])("대기·준비·실패 상태는 숨기지 않는다: %j", (patch) => {
+    expect(quietSaveState({ ...healthy, ...patch }, true)).toBe(false);
+    expect(quietSaveState({ ...healthy, ...patch }, false)).toBe(false);
+  });
   it("관찰한 개인 저장 완료를 협업 서버 연결과 분리한다", () => {
     expect(
       JSON.parse(

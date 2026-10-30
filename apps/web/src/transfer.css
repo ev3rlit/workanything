@@ -12,16 +12,6 @@ dialog:has(.transfer-panel) {
   width: min(760px, calc(100vw - 32px));
   max-width: none;
 }
-.transfer-panel header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-.transfer-panel h2 {
-  margin: 0;
-  font-size: 19px;
-}
 .transfer-panel h3 {
   font-size: 15px;
   margin: 0 0 10px;
@@ -69,8 +59,10 @@ dialog:has(.transfer-panel) {
 }
 .transfer-fields .transfer-check {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 8px;
+  font-weight: 400;
 }
 .transfer-fields p,
 .transfer-report {

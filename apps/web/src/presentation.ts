@@ -56,7 +56,14 @@ export async function slidesPdf(
     ordered = frames.flatMap((frame) => selectedObjects(all, [frame.id])),
     context = { session, projectId, title };
   if (!separate) {
-    const result = await exportRaster(ordered, context, "pdf", scale, true);
+    const result = await exportRaster(
+      ordered,
+      context,
+      "pdf",
+      scale,
+      true,
+      frames.map((frame) => frame.id),
+    );
     return { file: result.files[0], warnings: result.warnings };
   }
   const files: { name: string; bytes: Uint8Array }[] = [],

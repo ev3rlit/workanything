@@ -10,6 +10,8 @@ import {
   useState,
   useMemo,
   type PointerEvent as ReactPointerEvent,
+  type Dispatch,
+  type SetStateAction,
 } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -18,7 +20,6 @@ import {
   StickyNote,
   Type,
   Square,
-  Circle,
   GitBranch,
   Smile,
   Image,
@@ -34,10 +35,8 @@ import {
   Undo2,
   Redo2,
   ArrowUpRight,
-  Download,
   Group,
   Link2,
-  Grid2X2,
   ArrowRight,
   Trash2,
   Database,
@@ -49,17 +48,26 @@ import {
   Globe,
   AppWindow,
   Settings2,
-  GripHorizontal,
+  Keyboard,
+  Copy,
+  MessageSquare,
+  MessageSquarePlus,
 } from "lucide-react";
+import { commentThreads } from "./commentThreads";
+import EditorMenu from "./EditorMenu";
+import SelectionToolbar from "./SelectionToolbar";
+import ColorPalette from "./ColorPalette";
+import { canColorSelection, recolorSelection } from "./selectionTools";
 import type { CanvasObject, DocumentSession, SessionStatus } from "./document";
 import { copiedData, insertObject } from "./document";
+import { htmlRunSnapshot, updateHtmlRun } from "./htmlPreview";
 import { remapObjects } from "./importExport";
 import { createUiScreen } from "./progressiveUi";
 import { createUiDesign } from "./uiDesign";
-import BrowserDesignLink from "./BrowserDesignLink";
 import {
   designCanvasObject,
   designView,
+  updateDesignView,
   useDesignViews,
 } from "./uiDesignSession";
 import { requestUiTool, uiLocalKey, updateUiLocal } from "./progressiveSession";
@@ -94,9 +102,9 @@ import {
 import { useDocumentFonts } from "./DesignContent";
 import TeamCanvasTools from "./PresentationView";
 import { DEFAULT_SCRIPT, DEFAULT_SCRIPT_SPEC } from "./scriptEngine";
-import DeviceSettings from "./DeviceSettings";
+import KeyboardShortcuts from "./DeviceSettings";
 import DataObjectBoundary from "./DataObjectBoundary";
-import { updatePreferences, useDevicePreferences } from "./preferences";
+import { useDevicePreferences } from "./preferences";
 import {
   inkObject,
   connectorGeometry,
@@ -122,6 +130,8 @@ type Gesture = {
   camera: Camera;
   values: CanvasObject[];
   baseSelection: string[];
+  pointerId: number;
+  moved: boolean;
 };
 export const kinds = [
   { kind: "sticky", title: "포스트잇", icon: StickyNote },
@@ -317,12 +327,17 @@ export default function CanvasView({
   selected,
   setSelected,
   plugins,
-  onExport,
   projectId,
   title,
   active = true,
   onOpenInspector,
+  onOpenComments,
   commandHost,
+  presentationHost,
+  presentationSelection,
+  setPresentationSelection,
+  presentationRequest,
+  editRequest,
   commandActive,
 }: {
   session: DocumentSession;
@@ -330,15 +345,30 @@ export default function CanvasView({
   selected: string[];
   setSelected: (ids: string[]) => void;
   plugins: PluginType[];
-  onExport: () => void;
   projectId: string;
   title: string;
   active?: boolean;
   onOpenInspector?: () => void;
+  onOpenComments?: (id: string) => void;
   commandHost?: HTMLElement | null;
+  presentationHost?: HTMLElement | null;
+  presentationSelection: string[] | null;
+  setPresentationSelection: Dispatch<SetStateAction<string[] | null>>;
+  presentationRequest?: number;
+  editRequest?: { id: string; version: number } | null;
   commandActive?: boolean;
 }) {
   const designViewVersion = useDesignViews();
+  const commentsByObject = useMemo(
+    () =>
+      new Map(
+        commentThreads(state.objects).map((thread) => [
+          thread.object.id,
+          thread,
+        ]),
+      ),
+    [state.objects],
+  );
   useLayoutEffect(() => {
     setTerminalCanvasActive(session, active);
     return () => setTerminalCanvasActive(session, false);
@@ -441,6 +471,66 @@ export default function CanvasView({
   const [tool, setTool] = useState("select");
   const [editing, setEditing] = useState<string | null>(null);
   const [focusedBody, setFocusedBody] = useState<string | null>(null);
+  const enterObject = useCallback(
+    (object: CanvasObject) => {
+      if (object.data.locked || ["section", "group"].includes(object.kind))
+        return;
+      setSelected([object.id]);
+      setTool("select");
+      if (object.kind === "html") {
+        if (session.editable && htmlRunSnapshot(session, object.id).source)
+          updateHtmlRun(session, object.id, { input: true });
+      } else if (object.kind === "ui-design") {
+        updateDesignView(session, object, { selecting: true });
+      } else setEditing(object.id);
+    },
+    [session, setSelected],
+  );
+  useEffect(() => {
+    if (
+      editing &&
+      (!active ||
+        !selected.includes(editing) ||
+        !state.objects.some(
+          (object) => object.id === editing && !object.data.locked,
+        ))
+    )
+      setEditing(null);
+    for (const object of state.objects) {
+      if (active && selected.includes(object.id) && !object.data.locked)
+        continue;
+      if (object.kind === "html" && htmlRunSnapshot(session, object.id).input)
+        updateHtmlRun(session, object.id, { input: false });
+      if (object.kind === "ui-design" && designView(session, object).selecting)
+        updateDesignView(session, object, { selecting: false });
+    }
+  }, [active, selected, editing, state.objects, session]);
+  useLayoutEffect(() => {
+    if (!editing) return;
+    const frame = requestAnimationFrame(() => {
+      const body = surface.current?.querySelector<HTMLElement>(
+        `[data-object-id="${CSS.escape(editing)}"] > .object-body`,
+      );
+      if (!body || body.contains(document.activeElement)) return;
+      const input = body.querySelector<HTMLElement>(
+        '.cm-content,[contenteditable="true"],textarea,input:not([type="checkbox"]),select',
+      );
+      (input ?? body.querySelector("iframe") ?? body).focus({
+        preventScroll: true,
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [editing]);
+  useEffect(() => {
+    if (!editRequest || !session.editable) return;
+    const object = session
+      .snapshot()
+      .objects.find((item) => item.id === editRequest.id);
+    if (!object || object.data.locked) return;
+    setSelected([object.id]);
+    setTool("select");
+    setEditing(object.id);
+  }, [editRequest, session, setSelected]);
   const [drafts, setDrafts] = useState<Record<string, Partial<CanvasObject>>>(
     {},
   );
@@ -450,7 +540,9 @@ export default function CanvasView({
     width: number;
     height: number;
   } | null>(null);
-  const [menu, setMenu] = useState(false);
+  const [objectQuery, setObjectQuery] = useState("");
+  const matchesObject = (name: string) =>
+    name.toLocaleLowerCase().includes(objectQuery.trim().toLocaleLowerCase());
   const { values: preferences } = useDevicePreferences();
   const { snap, grid } = preferences;
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -511,6 +603,26 @@ export default function CanvasView({
   const selectedObject = state.objects.find((object) =>
     selected.includes(object.id),
   );
+  const contextTargets = state.objects.filter((object) =>
+    selected.includes(object.id),
+  );
+  const contextBounds = contextTargets.map(visualBounds);
+  const contextPosition = {
+    left:
+      Math.min(...contextBounds.map((box) => box.x)) * camera.zoom + camera.x,
+    top:
+      Math.min(...contextBounds.map((box) => box.y)) * camera.zoom + camera.y,
+    right:
+      Math.max(...contextBounds.map((box) => box.x + box.width)) * camera.zoom +
+      camera.x,
+    bottom:
+      Math.max(...contextBounds.map((box) => box.y + box.height)) *
+        camera.zoom +
+      camera.y,
+  };
+  const colorAvailable = canColorSelection(state.objects, selected);
+  const mixedColor =
+    new Set(contextTargets.map((object) => object.color)).size > 1;
   useEffect(() => {
     if (!active) return;
     const reveal = (event: Event) => {
@@ -619,7 +731,6 @@ export default function CanvasView({
           : null,
       );
       setTool("select");
-      setMenu(false);
       surface.current?.focus({ preventScroll: true });
       return object;
     },
@@ -838,12 +949,19 @@ export default function CanvasView({
         event.preventDefault();
       }
       if (event.key === "Escape") {
+        if (gesture.current) {
+          const pointerId = gesture.current.pointerId;
+          if (surface.current?.hasPointerCapture(pointerId))
+            surface.current.releasePointerCapture(pointerId);
+          gesture.current = null;
+          setDrafts({});
+          setMarquee(null);
+        }
         ink.current = null;
         setInkDraft([]);
         setInkLimit(false);
         setEditing(null);
         setSelected([]);
-        setMenu(false);
         setTool("select");
         surface.current?.focus({ preventScroll: true });
       }
@@ -924,8 +1042,10 @@ export default function CanvasView({
         if (key === "t") add("text");
         if (key === "r") add("shape");
         if (key === "f") fit();
-        if (key === "enter" && selectedObject && editable)
-          setEditing(selectedObject.id);
+        if (key === "enter" && selectedObject) {
+          event.preventDefault();
+          enterObject(selectedObject);
+        }
       }
     };
     const keyup = (event: KeyboardEvent) => {
@@ -963,6 +1083,7 @@ export default function CanvasView({
     preferences.nudge,
     preferences.largeNudge,
     editing,
+    enterObject,
   ]);
 
   useEffect(() => {
@@ -1035,6 +1156,8 @@ export default function CanvasView({
       camera,
       values,
       baseSelection: event.shiftKey ? selected : [],
+      pointerId: event.pointerId,
+      moved: false,
     };
     if (type !== "pan") setEditing(null);
   };
@@ -1065,24 +1188,14 @@ export default function CanvasView({
       beginInk(event);
       return;
     }
-    if (
-      (event.target as HTMLElement).closest(".object-body") &&
-      editing === object.id
-    )
-      return;
     if (tool === "hand" || space.current || event.button === 1)
       return startGesture(event, "pan");
+    if (event.button !== 0) return;
     if (
-      event.button === 0 &&
-      !event.shiftKey &&
-      (event.target as HTMLElement).closest(
-        ".text-preview,.markdown-body,.design-text,.shape-content,.object-fallback pre",
-      )
-    ) {
-      event.stopPropagation();
-      setSelected([object.id]);
+      (event.target as HTMLElement).closest(".object-body") &&
+      bodyInteractive(object)
+    )
       return;
-    }
     event.stopPropagation();
     surface.current?.focus({ preventScroll: true });
     if (event.shiftKey) {
@@ -1134,14 +1247,20 @@ export default function CanvasView({
       return;
     }
     const dragGesture = gesture.current;
-    if (!dragGesture) return;
-    if (
-      dragGesture.type === "move" &&
-      Math.hypot(point.x - dragGesture.start.x, point.y - dragGesture.start.y) >
-        3 &&
-      !surface.current?.hasPointerCapture(event.pointerId)
-    )
-      surface.current?.setPointerCapture(event.pointerId);
+    if (!dragGesture || dragGesture.pointerId !== event.pointerId) return;
+    if (dragGesture.type === "move") {
+      if (
+        !dragGesture.moved &&
+        Math.hypot(
+          point.x - dragGesture.start.x,
+          point.y - dragGesture.start.y,
+        ) < 4
+      )
+        return;
+      dragGesture.moved = true;
+      if (!surface.current?.hasPointerCapture(event.pointerId))
+        surface.current?.setPointerCapture(event.pointerId);
+    }
     const dx = (point.x - dragGesture.start.x) / dragGesture.camera.zoom,
       dy = (point.y - dragGesture.start.y) / dragGesture.camera.zoom;
     if (dragGesture.type === "pan")
@@ -1209,6 +1328,12 @@ export default function CanvasView({
     }
   };
   const finishGesture = (event?: ReactPointerEvent) => {
+    if (
+      event &&
+      gesture.current &&
+      event.pointerId !== gesture.current.pointerId
+    )
+      return;
     if (ink.current) {
       if (event && event.pointerId !== ink.current.pointerId) return;
       const current = ink.current;
@@ -1229,14 +1354,21 @@ export default function CanvasView({
       return;
     }
     if (
+      session.editable &&
       gesture.current &&
       (gesture.current.type === "move" || gesture.current.type === "resize")
     ) {
+      const locked = new Set(
+        session
+          .snapshot()
+          .objects.filter((object) => object.data.locked)
+          .map((object) => object.id),
+      );
       session.undoManager.stopCapturing();
       session.transact(() => {
         for (const [id, values] of Object.entries(drafts)) {
           const map = session.objects.get(id);
-          if (map)
+          if (map && !locked.has(id))
             for (const [key, value] of Object.entries(values))
               if (
                 map.get("kind") === "instance" &&
@@ -1252,6 +1384,8 @@ export default function CanvasView({
       });
       session.undoManager.stopCapturing();
     }
+    if (event && surface.current?.hasPointerCapture(event.pointerId))
+      surface.current.releasePointerCapture(event.pointerId);
     gesture.current = null;
     setDrafts({});
     setMarquee(null);
@@ -1325,6 +1459,13 @@ export default function CanvasView({
     [camera, viewportSize],
   );
   const isVisible = (o: CanvasObject) => overlaps(visualBounds(o), view);
+  const bodyInteractive = (object: CanvasObject) =>
+    !object.data.locked &&
+    (editing === object.id ||
+      (object.kind === "ui-design" &&
+        selected.includes(object.id) &&
+        designView(session, object).selecting) ||
+      (object.kind === "html" && htmlRunSnapshot(session, object.id).input));
   // An active editor/IME and selected request's device-only form draft must not
   // be destroyed by camera movement. Derived VM/GPU previews remain suspendable.
   const bodyPinned = (o: CanvasObject) =>
@@ -1427,33 +1568,35 @@ export default function CanvasView({
           setMarquee(null);
         }}
       >
+        <TeamCanvasTools
+          presentationSelection={presentationSelection}
+          setPresentationSelection={setPresentationSelection}
+          settingsRequest={presentationRequest}
+          onAddArea={() => {
+            add("section");
+            setPresentationSelection(null);
+          }}
+          controlsHost={presentationHost}
+          headerActive={commandActive ?? active}
+          enabled={active}
+          session={session}
+          state={state}
+          selected={selected}
+          setSelected={setSelected}
+          camera={camera}
+          setCamera={setCamera}
+          surface={surface}
+          interactionRoot={workspace}
+        />
         {topChrome
           ? createPortal(
               <>
-                <TeamCanvasTools
-                  enabled={active}
-                  session={session}
-                  state={state}
-                  selected={selected}
-                  setSelected={setSelected}
-                  camera={camera}
-                  setCamera={setCamera}
-                  surface={surface}
-                  interactionRoot={workspace}
-                  projectId={projectId}
-                  title={title}
-                />
                 <div
                   className="canvas-toolbar"
                   role="toolbar"
                   aria-label="캔버스 도구"
                   onPointerDown={(e) => e.stopPropagation()}
                 >
-                  <BrowserDesignLink
-                    session={session}
-                    title={title}
-                    active={active && (commandActive ?? true)}
-                  />
                   <button
                     title="선택 (V)"
                     aria-label="선택"
@@ -1511,7 +1654,7 @@ export default function CanvasView({
                       />
                     </div>
                   ) : null}
-                  {kinds.slice(0, 6).map(({ kind, title, icon: Icon }) => (
+                  {kinds.slice(0, 3).map(({ kind, title, icon: Icon }) => (
                     <button
                       key={kind}
                       title={title}
@@ -1522,14 +1665,141 @@ export default function CanvasView({
                       <Icon size={18} />
                     </button>
                   ))}
-                  <button
-                    title="오브젝트 더 보기"
-                    aria-label="오브젝트 더 보기"
-                    className={menu ? "active" : ""}
-                    onClick={() => setMenu(!menu)}
+                  <EditorMenu
+                    label="오브젝트 더 보기"
+                    compact
+                    icon={<Plus size={19} />}
+                    onOpen={() => setObjectQuery("")}
                   >
-                    <Plus size={19} />
-                  </button>
+                    {(close) => (
+                      <>
+                        <label className="object-menu-search">
+                          오브젝트 추가
+                          <input
+                            aria-label="추가할 오브젝트 검색"
+                            placeholder="문서, 이미지, 코드…"
+                            value={objectQuery}
+                            onChange={(event) =>
+                              setObjectQuery(event.target.value)
+                            }
+                            data-menu-autofocus
+                          />
+                        </label>
+                        {(objectQuery.trim() ? kinds : kinds.slice(3))
+                          .filter((item) =>
+                            matchesObject(`${item.title} ${item.kind}`),
+                          )
+                          .map(({ kind, title, icon: Icon }) => (
+                            <button
+                              key={kind}
+                              disabled={!editable}
+                              onClick={() => {
+                                close();
+                                add(kind);
+                              }}
+                            >
+                              <Icon size={17} />
+                              {title}
+                            </button>
+                          ))}
+                        {matchesObject("시안 만들기") ? (
+                          <button
+                            disabled={!editable}
+                            onClick={() => {
+                              close();
+                              createDesign();
+                            }}
+                          >
+                            <AppWindow size={17} />
+                            시안 만들기
+                          </button>
+                        ) : null}
+                        {matchesObject("DB 테이블 탐색") ? (
+                          <button
+                            disabled={!editable}
+                            onClick={() => {
+                              close();
+                              add("database", undefined, "tables");
+                            }}
+                          >
+                            <Database size={17} />
+                            DB 테이블 탐색
+                          </button>
+                        ) : null}
+                        {BOARD_TEMPLATES.filter((item) =>
+                          matchesObject(`${item.title} 템플릿`),
+                        ).map((template) => (
+                          <button
+                            key={template.id}
+                            disabled={!editable}
+                            onClick={() => {
+                              close();
+                              const objects = boardTemplate(
+                                template.id,
+                                world({ x: 160, y: 160 }).x,
+                                world({ x: 160, y: 160 }).y,
+                                Math.max(
+                                  0,
+                                  ...state.objects.map((item) => item.z),
+                                ) + 1,
+                              );
+                              addDataObjects(session, objects);
+                              setSelected([objects[0].id]);
+                            }}
+                          >
+                            <Frame size={17} />
+                            {template.title} 템플릿
+                          </button>
+                        ))}
+                        {palettePlugins
+                          .filter((item) => matchesObject(item.title))
+                          .map((plugin) => (
+                            <button
+                              key={plugin.kind}
+                              disabled={!editable}
+                              onClick={() => {
+                                close();
+                                add(plugin.kind);
+                              }}
+                            >
+                              <Puzzle size={17} />
+                              {plugin.title}
+                            </button>
+                          ))}
+                        {selected.length > 0 &&
+                        matchesObject("선택을 컴포넌트로 만들기") ? (
+                          <>
+                            <hr />
+                            <button
+                              disabled={!editable}
+                              onClick={() => {
+                                close();
+                                const id = makeComponent(session, selected);
+                                if (id) setSelected([id]);
+                              }}
+                            >
+                              <Component size={17} />
+                              선택을 컴포넌트로 만들기
+                            </button>
+                          </>
+                        ) : null}
+                        {![
+                          ...kinds.map((item) => `${item.title} ${item.kind}`),
+                          ...BOARD_TEMPLATES.map(
+                            (item) => `${item.title} 템플릿`,
+                          ),
+                          ...palettePlugins.map((item) => item.title),
+                          "시안 만들기",
+                          "DB 테이블 탐색",
+                          ...(selected.length
+                            ? ["선택을 컴포넌트로 만들기"]
+                            : []),
+                        ].some(matchesObject) ? (
+                          <p role="status">일치하는 오브젝트가 없습니다.</p>
+                        ) : null}
+                      </>
+                    )}
+                  </EditorMenu>
                   <span className="toolbar-divider" />
                   <button
                     title="내 변경 실행 취소 (⌘Z)"
@@ -1546,17 +1816,6 @@ export default function CanvasView({
                     onClick={session.redo}
                   >
                     <Redo2 size={18} />
-                  </button>
-                  <button
-                    aria-label="변수와 테마 관리"
-                    title="변수와 테마 관리"
-                    onClick={() =>
-                      window.dispatchEvent(
-                        new Event("workanything-design-document"),
-                      )
-                    }
-                  >
-                    <Palette size={18} />
                   </button>
                   <DesignCommands
                     session={session}
@@ -1589,93 +1848,18 @@ export default function CanvasView({
                       setSelected([]);
                     }}
                   />
-                  {menu ? (
-                    <div className="object-menu">
-                      <button
-                        disabled={!editable}
-                        onClick={createDesign}
-                        title="모델 연결 없이 UI 화면을 만들고 편집합니다"
-                      >
-                        <AppWindow size={17} />
-                        시안 만들기
-                      </button>
-                      <button
-                        disabled={!editable || !selected.length}
-                        onClick={() => {
-                          const id = makeComponent(session, selected);
-                          if (id) setSelected([id]);
-                          setMenu(false);
-                        }}
-                      >
-                        <Component size={17} />
-                        선택을 컴포넌트로 만들기
-                      </button>
-                      {kinds.slice(6).map(({ kind, title, icon: Icon }) => (
-                        <button
-                          key={kind}
-                          disabled={!editable}
-                          onClick={() => add(kind)}
-                        >
-                          <Icon size={17} />
-                          {title}
-                        </button>
-                      ))}
-                      <button
-                        disabled={!editable}
-                        onClick={() => add("database", undefined, "tables")}
-                      >
-                        <Database size={17} />
-                        DB 테이블 탐색
-                      </button>
-                      {BOARD_TEMPLATES.map((template) => (
-                        <button
-                          key={template.id}
-                          disabled={!editable}
-                          onClick={() => {
-                            const objects = boardTemplate(
-                              template.id,
-                              world({ x: 160, y: 160 }).x,
-                              world({ x: 160, y: 160 }).y,
-                              Math.max(
-                                0,
-                                ...state.objects.map((item) => item.z),
-                              ) + 1,
-                            );
-                            addDataObjects(session, objects);
-                            setSelected([objects[0].id]);
-                            setMenu(false);
-                          }}
-                        >
-                          <Frame size={17} />
-                          {template.title} 템플릿
-                        </button>
-                      ))}
-                      <button
-                        disabled={!editable}
-                        onClick={() => {
-                          add("shape");
-                        }}
-                      >
-                        <Circle size={17} />
-                        도형 추가
-                      </button>
-                      {palettePlugins.map((plugin) => (
-                        <button
-                          key={plugin.kind}
-                          disabled={!editable}
-                          onClick={() => add(plugin.kind)}
-                        >
-                          <Puzzle size={17} />
-                          {plugin.title}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
                 </div>
               </>,
               topChrome,
             )
           : null}
+        {visible.length > 0 &&
+        !visible.some((object) => overlaps(visualBounds(object), view)) ? (
+          <button className="canvas-offscreen-hint" onClick={fit}>
+            <Maximize size={16} />
+            화면 밖 작업물 보기
+          </button>
+        ) : null}
         {selected.length === 1 &&
         selectedObject?.kind === "design-system" &&
         (commandActive ?? active) ? (
@@ -1849,9 +2033,46 @@ export default function CanvasView({
               data-testid={`object-${object.kind}`}
               role="group"
               aria-label={object.title}
+              aria-description={
+                !bodyInteractive(object) &&
+                !object.data.locked &&
+                !["section", "group"].includes(object.kind)
+                  ? "두 번 클릭하거나 Enter 키로 내용 조작"
+                  : undefined
+              }
+              tabIndex={selected.includes(object.id) ? 0 : -1}
+              onKeyDownCapture={(event) => {
+                // Embedded editors may stop all bubbling keys. Escape still
+                // exits this canvas interaction unless a dialog owns it.
+                if (
+                  event.key === "Escape" &&
+                  editing === object.id &&
+                  !event.nativeEvent.isComposing &&
+                  !(event.target as Element).closest(
+                    "dialog,[popover]:popover-open",
+                  )
+                ) {
+                  // Let embedded surfaces release their own input first.
+                  queueMicrotask(() => {
+                    setEditing(null);
+                    setFocusedBody(null);
+                    surface.current?.focus({ preventScroll: true });
+                  });
+                }
+              }}
               onPointerDownCapture={(event) => {
-                // Editors and runtime views stop bubbling to keep their own input.
-                // Select before that without taking focus or cancelling the input.
+                // Inactive HTML has its own input cover. Capture before its
+                // event isolation so pressing the preview also moves the object.
+                if (
+                  (event.target as HTMLElement).closest(".object-body") &&
+                  (!bodyInteractive(object) ||
+                    tool === "hand" ||
+                    space.current ||
+                    event.button === 1)
+                ) {
+                  objectDown(event, object);
+                  return;
+                }
                 if (
                   event.button === 0 &&
                   !event.shiftKey &&
@@ -1911,12 +2132,26 @@ export default function CanvasView({
                   : undefined,
               }}
               onPointerDown={(e) => objectDown(e, object)}
+              onDoubleClickCapture={(event) => {
+                if (
+                  object.data.locked ||
+                  tool !== "select" ||
+                  space.current ||
+                  event.shiftKey
+                ) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }
+              }}
               onDoubleClick={(event) => {
                 event.stopPropagation();
-                if (editable) {
-                  setSelected([object.id]);
-                  setEditing(object.id);
-                }
+                if (
+                  event.button === 0 &&
+                  !event.shiftKey &&
+                  tool === "select" &&
+                  !space.current
+                )
+                  enterObject(object);
               }}
             >
               <div className="object-status">
@@ -1940,7 +2175,11 @@ export default function CanvasView({
                   <span className="object-lock">잠금</span>
                 ) : null}
               </div>
-              <div className="object-body">
+              <div
+                className="object-body"
+                tabIndex={-1}
+                inert={object.kind !== "html" && !bodyInteractive(object)}
+              >
                 {object.kind === "ui-design" ||
                 isVisible(object) ||
                 bodyPinned(object) ? (
@@ -1949,7 +2188,7 @@ export default function CanvasView({
                       object={object}
                       session={session}
                       editing={editing === object.id}
-                      readOnly={!editable}
+                      readOnly={!editable || Boolean(object.data.locked)}
                       viewOnly={session.viewOnly}
                       plugin={plugins.find((p) => p.kind === object.kind)}
                       selectedIds={selected}
@@ -1988,26 +2227,6 @@ export default function CanvasView({
               ) : null}
             </div>
           ))}
-          {editable
-            ? displayObjects
-                .filter(
-                  (object) =>
-                    selected.includes(object.id) && !object.data.locked,
-                )
-                .map((object) => (
-                  <button
-                    key={object.id}
-                    className="object-move-handle"
-                    data-move-object-id={object.id}
-                    style={{ left: object.x, top: object.y }}
-                    title="드래그하여 이동"
-                    aria-label={`${object.title} 이동`}
-                    onPointerDown={(event) => objectDown(event, object)}
-                  >
-                    <GripHorizontal size={16} />
-                  </button>
-                ))
-            : null}
           {marquee ? (
             <div className="selection-marquee" style={marquee} />
           ) : null}
@@ -2029,11 +2248,65 @@ export default function CanvasView({
               </div>
             ))}
         </div>
+        {onOpenComments
+          ? displayObjects
+              .filter(
+                (object) =>
+                  commentsByObject.has(object.id) &&
+                  overlaps(visualBounds(object), view),
+              )
+              .map((object) => {
+                const thread = commentsByObject.get(object.id)!;
+                return (
+                  <button
+                    key={`comment-${object.id}`}
+                    className="canvas-comment-pin"
+                    aria-label={`${object.title} 댓글 ${thread.count || "기록"}`}
+                    title={`${object.title} 댓글`}
+                    data-resolved={thread.open === 0}
+                    style={{
+                      left: Math.max(
+                        8,
+                        Math.min(
+                          viewportSize.width - 38,
+                          (object.x + object.width) * camera.zoom +
+                            camera.x -
+                            12,
+                        ),
+                      ),
+                      top: Math.max(
+                        8,
+                        Math.min(
+                          viewportSize.height - 38,
+                          object.y * camera.zoom + camera.y - 12,
+                        ),
+                      ),
+                    }}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onOpenComments(object.id);
+                    }}
+                  >
+                    <MessageSquare size={16} />
+                    {thread.count > 0 ? (
+                      <span aria-hidden="true">
+                        {thread.count > 99 ? "99+" : thread.count}
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })
+          : null}
         {bottomChrome
           ? createPortal(
               <>
-                {selected.length > 0 &&
+                {surface.current &&
+                contextTargets.length > 0 &&
                 editable &&
+                !editing &&
+                !focusedBody &&
+                !gesture.current &&
                 !(
                   selected.length === 1 && selectedObject?.kind === "ui-screen"
                 ) &&
@@ -2043,112 +2316,184 @@ export default function CanvasView({
                   ["ide-project", "ide-view"].includes(
                     selectedObject?.kind ?? "",
                   )
-                ) ? (
-                  <div
-                    className="selection-actions"
-                    onPointerDown={(e) => e.stopPropagation()}
-                  >
-                    <span>{selected.length}개 선택</span>
-                    <button title="선택 복제 (⌘D)" onClick={duplicate}>
-                      복제
-                    </button>
-                    <button
-                      disabled={selected.length < 2}
-                      title="섹션으로 묶기 (⌘G)"
-                      onClick={group}
-                    >
-                      <Group size={15} />
-                      묶기
-                    </button>
-                    <button disabled={selected.length !== 2} onClick={connect}>
-                      <Link2 size={15} />
-                      연결
-                    </button>
-                    <button
-                      aria-label="선택 삭제"
-                      onClick={() => {
-                        session.remove(
-                          expandSelection(selected, state.objects).map(
-                            (o) => o.id,
-                          ),
-                        );
-                        setSelected([]);
-                      }}
-                    >
-                      <Trash2 size={15} />
-                    </button>
-                    {selectedConnector ? (
-                      <div
-                        className="connector-controls"
-                        aria-label="연결선 끝점과 방향"
+                )
+                  ? createPortal(
+                      <SelectionToolbar
+                        bounds={contextPosition}
+                        width={viewportSize.width}
+                        height={viewportSize.height}
                       >
-                        {(["fromId", "toId"] as const).map((field) => {
-                          const value = String(
-                              selectedConnector.data[field] ?? "",
-                            ),
-                            targets = state.objects.filter(
-                              (item) =>
-                                item.id !== selectedConnector.id &&
-                                ![
-                                  "connector",
-                                  "variable",
-                                  "theme",
-                                  "font",
-                                  "library",
-                                  "canvas-info",
-                                ].includes(item.kind) &&
-                                !item.data.hidden &&
-                                !item.data.libraryMember,
-                            );
-                          return (
-                            <label key={field}>
-                              {field === "fromId" ? "시작 대상" : "끝 대상"}
-                              <select
-                                aria-label={`연결선 ${field === "fromId" ? "시작" : "끝"} 대상`}
-                                value={value}
-                                onChange={(event) =>
-                                  writeConnector(field, event.target.value)
-                                }
-                              >
-                                <option value="">자유 끝점</option>
-                                {value &&
-                                !targets.some((item) => item.id === value) ? (
-                                  <option value={value} disabled>
-                                    누락된 대상 · {value}
-                                  </option>
-                                ) : null}
-                                {targets.map((item) => (
-                                  <option key={item.id} value={item.id}>
-                                    {item.title}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
-                          );
-                        })}
-                        <label>
-                          화살표
-                          <select
-                            aria-label="연결선 화살표 방향"
-                            value={String(
-                              selectedConnector.data.arrow ?? "end",
-                            )}
-                            onChange={(event) =>
-                              writeConnector("arrow", event.target.value)
+                        {selected.length > 1 ? (
+                          <span>{selected.length}개 선택</span>
+                        ) : null}
+                        {colorAvailable ? (
+                          <EditorMenu
+                            label="색상"
+                            compact
+                            width={204}
+                            icon={
+                              <span
+                                className={`selection-color-preview${mixedColor ? " is-mixed" : ""}`}
+                                style={{
+                                  backgroundColor: mixedColor
+                                    ? undefined
+                                    : selectedObject?.color,
+                                }}
+                              />
                             }
                           >
-                            <option value="end">끝 방향</option>
-                            <option value="start">시작 방향</option>
-                            <option value="both">양쪽</option>
-                            <option value="none">화살표 없음</option>
-                          </select>
-                        </label>
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
+                            {(close) => (
+                              <ColorPalette
+                                key={selected.join("|")}
+                                value={
+                                  mixedColor ? undefined : selectedObject?.color
+                                }
+                                onSelect={(color, custom) => {
+                                  recolorSelection(session, selected, color);
+                                  if (!custom) {
+                                    close();
+                                    surface.current?.focus({
+                                      preventScroll: true,
+                                    });
+                                  }
+                                }}
+                              />
+                            )}
+                          </EditorMenu>
+                        ) : null}
+                        <button
+                          title="선택 복제 (⌘D)"
+                          aria-label="복제"
+                          onClick={duplicate}
+                        >
+                          <Copy size={16} />
+                        </button>
+                        {selected.length === 1 && onOpenComments ? (
+                          <button
+                            aria-label="댓글 달기"
+                            title="댓글 달기"
+                            onClick={() => onOpenComments(selected[0])}
+                          >
+                            <MessageSquarePlus size={16} />
+                          </button>
+                        ) : null}
+                        {selected.length >= 2 ? (
+                          <button
+                            aria-label="묶기"
+                            title="섹션으로 묶기 (⌘G)"
+                            onClick={group}
+                          >
+                            <Group size={15} />
+                          </button>
+                        ) : null}
+                        {selected.length === 2 ? (
+                          <button
+                            aria-label="연결"
+                            title="연결"
+                            onClick={connect}
+                          >
+                            <Link2 size={15} />
+                          </button>
+                        ) : null}
+                        <button
+                          aria-label="상세 속성 열기"
+                          title="상세 속성"
+                          onClick={onOpenInspector}
+                        >
+                          <Settings2 size={16} />
+                        </button>
+                        <button
+                          aria-label="선택 삭제"
+                          disabled={contextTargets.some(
+                            (object) => object.data.locked,
+                          )}
+                          onClick={() => {
+                            session.remove(
+                              expandSelection(selected, state.objects).map(
+                                (o) => o.id,
+                              ),
+                            );
+                            setSelected([]);
+                          }}
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                        {selectedConnector ? (
+                          <div
+                            className="connector-controls"
+                            aria-label="연결선 끝점과 방향"
+                          >
+                            {(["fromId", "toId"] as const).map((field) => {
+                              const value = String(
+                                  selectedConnector.data[field] ?? "",
+                                ),
+                                targets = state.objects.filter(
+                                  (item) =>
+                                    item.id !== selectedConnector.id &&
+                                    ![
+                                      "connector",
+                                      "variable",
+                                      "theme",
+                                      "font",
+                                      "library",
+                                      "canvas-info",
+                                    ].includes(item.kind) &&
+                                    !item.data.hidden &&
+                                    !item.data.libraryMember,
+                                );
+                              return (
+                                <label key={field}>
+                                  {field === "fromId" ? "시작 대상" : "끝 대상"}
+                                  <select
+                                    aria-label={`연결선 ${field === "fromId" ? "시작" : "끝"} 대상`}
+                                    value={value}
+                                    onChange={(event) =>
+                                      writeConnector(field, event.target.value)
+                                    }
+                                  >
+                                    <option value="">자유 끝점</option>
+                                    {value &&
+                                    !targets.some(
+                                      (item) => item.id === value,
+                                    ) ? (
+                                      <option value={value} disabled>
+                                        누락된 대상 · {value}
+                                      </option>
+                                    ) : null}
+                                    {targets.map((item) => (
+                                      <option key={item.id} value={item.id}>
+                                        {item.title}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </label>
+                              );
+                            })}
+                            <label>
+                              화살표
+                              <select
+                                aria-label="연결선 화살표 방향"
+                                value={String(
+                                  selectedConnector.data.arrow ?? "end",
+                                )}
+                                onChange={(event) =>
+                                  writeConnector("arrow", event.target.value)
+                                }
+                              >
+                                <option value="end">끝 방향</option>
+                                <option value="start">시작 방향</option>
+                                <option value="both">양쪽</option>
+                                <option value="none">화살표 없음</option>
+                              </select>
+                            </label>
+                          </div>
+                        ) : null}
+                      </SelectionToolbar>,
+                      surface.current,
+                    )
+                  : null}
                 {settingsOpen && (
-                  <DeviceSettings onClose={() => setSettingsOpen(false)} />
+                  <KeyboardShortcuts onClose={() => setSettingsOpen(false)} />
                 )}
                 <p
                   className="canvas-a11y-status"
@@ -2163,7 +2508,7 @@ export default function CanvasView({
                         .join(", ")}${selected.length > 5 ? " 외" : ""}`
                     : "선택한 오브젝트 없음"}
                 </p>
-                <div className="canvas-help" id="canvas-keyboard-help">
+                <div className="sr-only" id="canvas-keyboard-help">
                   Shift 클릭으로 다중 선택 · Alt 드래그로 스냅 해제
                 </div>
                 {fontErrors.length ? (
@@ -2176,24 +2521,11 @@ export default function CanvasView({
                   onPointerDown={(e) => e.stopPropagation()}
                 >
                   <button
-                    aria-label="그리드 표시"
-                    aria-pressed={grid}
-                    onClick={() => updatePreferences({ grid: !grid })}
-                  >
-                    <Grid2X2 size={16} />
-                  </button>
-                  <button
-                    aria-pressed={snap}
-                    onClick={() => updatePreferences({ snap: !snap })}
-                    title="8px 그리드 스냅"
-                  >
-                    스냅
-                  </button>
-                  <button
-                    aria-label="편집 설정과 단축키"
+                    aria-label="단축키"
+                    title="단축키 (?)"
                     onClick={() => setSettingsOpen(true)}
                   >
-                    <Settings2 size={16} />
+                    <Keyboard size={16} />
                   </button>
                   <span className="toolbar-divider" />
                   <button
@@ -2230,10 +2562,6 @@ export default function CanvasView({
                     onClick={fit}
                   >
                     <Maximize size={16} />
-                  </button>
-                  <span className="toolbar-divider" />
-                  <button aria-label="내보내기" onClick={onExport}>
-                    <Download size={16} />
                   </button>
                 </div>
               </>,

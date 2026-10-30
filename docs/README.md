@@ -1,5 +1,17 @@
 # WorkAnything 문서
 
+[본문 직접 이동과 더블 클릭 조작](features/panel-simplification/object-direct-interaction-2026-10-30.md)은 이동 핸들 제거, 편집/실행 입력 분리와 취소·undo·잠금 검증을 기록한다.
+
+[발표·PDF 분리](features/panel-simplification/presentation-focus-2026-10-30.md)는 헤더의 직접 발표, 보기 메뉴의 간결한 구성, 내보내기의 PDF와 실제 파일 순서 검증을 기록한다.
+
+[아이콘 중심 헤더와 별도 댓글 UX](features/panel-simplification/comment-ux-2026-10-30.md)는 반복 문구·정상 저장 표시를 줄이고, 댓글을 속성에서 분리한 후속 구현이다. 대상별 입력 초안·원본 위치·권한·undo·저장 검증 범위를 기록한다.
+
+[플로팅 도구·속성 패널 후속](features/panel-simplification/floating-inspector-2026-10-30.md)은 사용자 요청의 좌측 도구·작은 줌·헤더 발표 아이콘과 간결한 속성 패널을 구현한 기록이다. 실제 서식·잠금·본문 복귀·다중 색상·모바일 가림과 발표 복귀를 확인했다.
+
+[캔버스 내부 간소화](features/panel-simplification/implementation-2026-10-30.md)는 패널 기본 접기, 보기/문서 메뉴, 선택 위치 편집과 검색형 추가 메뉴를 네 차례 리뷰한 구현 기록이다. 프로덕션 웹 회귀 5개와 기존 배치 보존·검증 경계를 포함한다.
+
+[개인 작업 홈 디자인 반복 개선](screenshots/personal-home-2026-10-29/README.md)은 템플릿·문서 목록의 위계, 검색·복구, 모바일 탐색을 실제 화면으로 리뷰하고 수정한 기록이다. 타입·빌드와 브라우저의 생성·저장·재열기 검증을 Electron·협업 검증과 구분한다.
+
 [UI 시안 오브젝트](features/ui-design-surface/README.md)는 2026-10-27 최종 합의에 따라 자유 생성·Tailwind CSS 반응형 정본·전체 페이지/상태·기기별 보기를 다룬다. 내부 요소를 선택하고 외부 AI 채팅/CLI로 수정하며 앱 내 채팅은 범위에 없다. [design-ui 스킬](../skills/design-ui/SKILL.md)이 요구 질문·디자인 제안과 실제 CLI를 안내한다. 기존 HTML·IDE는 보존하고 일반 자료 혼합 발표/모의 테스트는 통합 뷰어에 연결한다. [UDS 작업 목록](features/ui-design-surface/TODO.md)은 실제 macOS IME까지 구현·인수를 완료했으며 [실행 기록](features/ui-design-surface/implementation.md)에서 검증 환경과 플랫폼 한계를 구분한다.
 
 [디자인 시스템 오브젝트](features/design-prototyping/design-foundation.md)는 YAML frontmatter의 토큰과 Markdown 스타일 프롬프트를 정본으로 삼고 캔버스에는 색·글꼴·아이콘·스타일 견본을 보여준다. 선택 도구에서 테마·원문·목업 적용을 편집하며 [새 화면과 확인 범위](screenshots/design-system-2026-10-25/README.md)를 기존 기준표 근거와 구분한다.

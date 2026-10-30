@@ -1,0 +1,121 @@
+{
+  "startedLocalDate": "2026-10-29",
+  "finishedLocalDate": "2026-10-30",
+  "timezone": "Asia/Seoul",
+  "baselineHead": "3236a95b9a6ba6566ddabb8855b277c6d3bd7c58",
+  "sourceState": "uncommitted working tree; existing HTML input and personal home work preserved",
+  "method": "Impeccable distill/polish; four implementation and self-review passes; no scheduled automation",
+  "baseline": {
+    "runtime": "Vite development web http://127.0.0.1:5184",
+    "canvas": {
+      "height": 836.25,
+      "width": 973.8150634765624
+    },
+    "height": 1079,
+    "visibleButtons": 64,
+    "width": 1587
+  },
+  "final": {
+    "runtime": "production web served by debug Rust server http://127.0.0.1:5186; isolated data directory .analysis/canvas-minimal-server-2026-10-30",
+    "canvas": {
+      "height": 921.8880004882812,
+      "width": 1586.6666259765625
+    },
+    "height": 1079,
+    "visibleButtons": 24,
+    "width": 1587
+  },
+  "canvasAreaRatio": 1.796185681615583,
+  "buttonCountingMethod": "button elements with boundingClientRect width > 0 and height > 0; menus closed and empty canvas",
+  "menuGeometry": {
+    "bounds": {
+      "bottom": 459.9088516235352,
+      "height": 407.34375,
+      "left": 602.4739379882812,
+      "right": 902.4739379882812,
+      "top": 52.56510162353515,
+      "width": 300,
+      "x": 602.4739379882812,
+      "y": 52.56510162353515
+    },
+    "height": 667,
+    "width": 1067,
+    "withinViewport": true
+  },
+  "sourceSha256": {
+    "apps/web/src/App.tsx": "d29dba14fe5080ec660d49d987dea278919a817e87c5b9c46a8630892d70a59e",
+    "apps/web/src/CanvasView.tsx": "0d35cc7828413231046e3fd0fbf654a9a8db24107ea1ff1865f08838d2d60873",
+    "apps/web/src/DockWorkspace.tsx": "cd21905e2a6287c1cf0d7c7631f05989bd643437a8925ac3fb6b5c964ee593f6"
+  },
+  "verification": {
+    "typescript": "passed",
+    "productionBuild": "passed with dependency/sourcemap/chunk warnings",
+    "unit": {
+      "files": 59,
+      "passed": 417
+    },
+    "productionE2e": {
+      "passed": 5,
+      "result": ".analysis/product-tests/runs/2026-10-29T15-16-40-893Z-71860-9c78ec68/results.json"
+    },
+    "detector": {
+      "advisories": 1,
+      "reason": "pre-existing remote cursor fallback #a13bc3"
+    },
+    "recentBrowserErrors": []
+  },
+  "notRun": [
+    "Electron native UI",
+    "real OS IME composition",
+    "multi-user network collaboration",
+    "self-hosted backup/restore",
+    "entire historical E2E suite"
+  ],
+  "screenshots": [
+    {
+      "file": "01-before-empty.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "02-pass-one-focus.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "03-mobile-selection.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "04-production-empty.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "05-production-selection.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "06-production-view-menu.png",
+      "pixelWidth": 65536,
+      "pixelHeight": 4292542531
+    },
+    {
+      "file": "08-final-canvas.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    },
+    {
+      "file": "09-final-view-menu.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    },
+    {
+      "file": "10-final-document-menu.png",
+      "pixelWidth": 1280,
+      "pixelHeight": 800
+    }
+  ]
+}

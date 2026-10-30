@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Dialog } from "./App";
 import { Media, safeUrl } from "./content";
 import { isStoredAsset } from "./assetSource";
-import { addComment, type Anchor } from "./dataObjects";
+import { type Anchor } from "./dataObjects";
+import AnchoredComments from "./AnchoredComments";
 import type { CanvasObject, DocumentSession } from "./document";
 import {
   FULL_CROP,
@@ -37,7 +38,6 @@ export default function ImageReviewPanel({
     [coordinateX, setCoordinateX] = useState("50"),
     [coordinateY, setCoordinateY] = useState("50"),
     [point, setPoint] = useState<Point>(),
-    [comment, setComment] = useState(""),
     [large, setLarge] = useState(false),
     [zoom, setZoom] = useState(1),
     [focused, setFocused] = useState<Anchor>();
@@ -342,34 +342,20 @@ export default function ImageReviewPanel({
             {Math.round(point.x * point.sourceWidth)},{" "}
             {Math.round(point.y * point.sourceHeight)}px)
           </p>
-          <label className="field-label">
-            좌표 의견
-            <textarea
-              aria-label="좌표 의견 내용"
-              value={comment}
-              onChange={(event) => setComment(event.target.value)}
-              disabled={!editable}
-            />
-          </label>
           {sourceChanged ? (
             <p role="alert">
               위치 선택 후 원본이 바뀌었습니다. 새 원본에서 다시 선택하세요.
             </p>
           ) : null}
-          <button
-            type="button"
-            disabled={!editable || !comment.trim() || !!sourceChanged}
-            onClick={() => {
-              addComment(session, object, comment.trim(), {
-                kind: "image-point",
-                ...point,
-              });
-              setComment("");
-              setPoint(undefined);
-            }}
-          >
-            선택한 원본 좌표에 의견 남기기
-          </button>
+          <AnchoredComments
+            label="선택한 원본 좌표에 댓글"
+            object={object}
+            session={session}
+            readOnly={!editable}
+            composeDisabled={!!sourceChanged}
+            anchor={{ kind: "image-point", ...point }}
+            onPosted={() => setPoint(undefined)}
+          />
         </>
       ) : null}
       {error ? <p role="alert">{error}</p> : null}

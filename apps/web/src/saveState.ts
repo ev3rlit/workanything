@@ -4,6 +4,29 @@ import type { SessionStatus } from "./document";
 // This is an observation of existing persistence, never a flush or write request.
 export const NO_CURRENT_DOCUMENT = JSON.stringify({ version: 1, kind: "none" });
 
+/** Routine success is quiet; pending writes, connection trouble and errors stay visible. */
+export function quietSaveState(
+  state: Pick<
+    SessionStatus,
+    | "connection"
+    | "pending"
+    | "localReady"
+    | "localStored"
+    | "localError"
+    | "error"
+  >,
+  personal: boolean,
+): boolean {
+  return (
+    state.localReady &&
+    state.localStored &&
+    !state.localError &&
+    !state.error &&
+    state.pending === 0 &&
+    (personal || state.connection === "online")
+  );
+}
+
 export function documentSaveState(
   state: Pick<
     SessionStatus,

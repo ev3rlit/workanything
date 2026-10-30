@@ -47,7 +47,11 @@ import {
   Users,
   Settings,
   X,
+  Palette,
 } from "lucide-react";
+import EditorMenu from "./EditorMenu";
+import { ViewPreferences } from "./DeviceSettings";
+import BrowserDesignLink from "./BrowserDesignLink";
 import {
   api,
   ApiError,
@@ -76,9 +80,14 @@ import {
   type CanvasTemplateId,
 } from "./canvasTemplates";
 import "./canvas-templates.css";
-import { documentSaveState, NO_CURRENT_DOCUMENT } from "./saveState";
+import {
+  documentSaveState,
+  NO_CURRENT_DOCUMENT,
+  quietSaveState,
+} from "./saveState";
+import CanvasComments, { type CommentRequest } from "./CanvasComments";
 import CanvasView from "./CanvasView";
-import Inspector from "./Inspector";
+import Inspector, { InspectorDocumentTools } from "./Inspector";
 import type { Plugin, PluginType } from "./content";
 import { METADATA_KINDS, isLibraryDefinition } from "./design";
 import {
@@ -343,7 +352,7 @@ function Login({ onAuth }: { onAuth: (auth: Auth) => void }) {
   );
 }
 
-function Brand() {
+export function Brand() {
   return (
     <svg
       className="brand-mark"
@@ -805,6 +814,26 @@ export function Editor({
   const leftToggle = useRef<HTMLButtonElement>(null);
   const rightToggle = useRef<HTMLButtonElement>(null);
   const [commandHost, setCommandHost] = useState<HTMLDivElement | null>(null);
+  const [presentationHost, setPresentationHost] =
+    useState<HTMLDivElement | null>(null);
+  const [presentationSelection, setPresentationSelection] = useState<
+    string[] | null
+  >(null);
+  const [presentationRequest, setPresentationRequest] = useState(0);
+  const [commentsHost, setCommentsHost] = useState<HTMLDivElement | null>(null);
+  const [commentRequest, setCommentRequest] = useState<CommentRequest | null>(
+    null,
+  );
+  const openComments = useCallback((objectId: string) => {
+    setCommentRequest((current) => ({
+      objectId,
+      version: (current?.version ?? 0) + 1,
+    }));
+  }, []);
+  const [editRequest, setEditRequest] = useState<{
+    id: string;
+    version: number;
+  } | null>(null);
   const closePanel = useCallback(
     (side: "left" | "right") => {
       if (side === "left") {
@@ -823,7 +852,7 @@ export function Editor({
       if (
         event.key !== "Escape" ||
         event.isComposing ||
-        document.querySelector("dialog[open]")
+        document.querySelector("dialog[open], [popover]:popover-open")
       )
         return;
       if (dock?.contextActive && !dock.visible) {
@@ -846,7 +875,8 @@ export function Editor({
     [historyOpen, setHistoryOpen] = useState(false),
     [agentOpen, setAgentOpen] = useState(false),
     [teamOpen, setTeamOpen] = useState(false),
-    [designDocumentOpen, setDesignDocumentOpen] = useState(false);
+    [designDocumentOpen, setDesignDocumentOpen] = useState(false),
+    [documentToolsOpen, setDocumentToolsOpen] = useState(false);
   useEffect(
     () => () => {
       if (!managedSession) session.destroy();
@@ -907,21 +937,25 @@ export function Editor({
     return () =>
       window.removeEventListener("workanything-design-document", open);
   }, [active]);
-  const statusText = session.personal
-    ? state.localError
-      ? "저장 실패"
-      : state.localStored
+  const statusText = state.localError
+    ? "저장 실패"
+    : session.personal
+      ? state.localStored && state.pending === 0
         ? "이 기기에 저장됨"
         : "저장 중"
-    : state.connection === "denied"
-      ? "접근 권한 변경됨"
-      : state.connection === "offline"
-        ? "오프라인 · 서버 연결 대기"
-        : state.connection === "connecting"
-          ? "연결 중"
-          : state.pending
-            ? `${state.pending}개 변경 저장 중`
-            : "팀 서버에 동기화됨";
+      : state.connection === "denied"
+        ? "접근 권한 변경됨"
+        : state.connection === "offline"
+          ? "오프라인 · 서버 연결 대기"
+          : state.connection === "connecting"
+            ? "연결 중"
+            : state.pending
+              ? `${state.pending}개 변경 저장 중`
+              : !state.localStored
+                ? "기기에 저장 중"
+                : "팀 서버에 동기화됨";
+  const quietSaved = quietSaveState(state, session.personal);
+  const shareLabel = session.personal ? "팀에 공유" : "공유";
   const appliedPeers = state.peers.filter(
     (peer) => peer.appliedRevision === state.revision && !!state.revision,
   ).length;
@@ -999,7 +1033,7 @@ export function Editor({
                 ref={leftToggle}
                 className="icon-button"
                 aria-label="프로젝트 패널 열기/닫기"
-                aria-expanded={leftOpen}
+                aria-expanded={dock ? dock.toolVisible("explorer") : leftOpen}
                 onClick={() => {
                   if (dock) {
                     dock.toggleTool("explorer");
@@ -1011,9 +1045,6 @@ export function Editor({
               >
                 <Menu size={18} />
               </button>
-              <Brand />
-              <span className="header-project">{project.title}</span>
-              <ChevronRight size={14} className="muted" />
               <button
                 className="canvas-title"
                 onClick={() => setRename(true)}
@@ -1024,8 +1055,10 @@ export function Editor({
                 <ChevronDown size={13} />
               </button>
               <span
-                className={`save-status status-${session.personal ? (state.localError ? "denied" : state.localStored ? "personal" : "connecting") : state.connection}`}
+                className={`save-status ${quietSaved ? "save-quiet" : ""} status-${session.personal ? (state.localError ? "denied" : state.localStored ? "personal" : "connecting") : state.connection}`}
                 role="status"
+                aria-live={quietSaved ? "off" : "polite"}
+                data-quiet={quietSaved}
                 data-wa-save-state={documentSaveState(state)}
                 title={`${statusText} · ${storageDetail}`}
               >
@@ -1057,121 +1090,176 @@ export function Editor({
             </div>
             <div className="header-end">
               <div className="editor-command-host" ref={setCommandHost} />
-              <div className="presence-avatars" title="현재 참여자">
-                <span className="avatar">{auth.user.name.slice(0, 1)}</span>
-                {state.peers.map((peer) => (
-                  <span
-                    key={peer.clientId}
-                    className="avatar peer"
-                    title={peer.name}
-                  >
-                    {peer.name?.slice(0, 1)}
-                  </span>
-                ))}
-              </div>
-              <span className="role-pill">
-                {state.role === "admin"
-                  ? "관리자"
-                  : state.role === "editor"
-                    ? "편집 가능"
-                    : "보기 전용"}
-              </span>
+              {dock?.viewMenu}
+              <div
+                className="editor-presentation-host"
+                ref={setPresentationHost}
+              />
+              <div className="editor-comments-host" ref={setCommentsHost} />
+              {!session.personal || state.peers.length > 0 ? (
+                <div className="presence-avatars" title="현재 참여자">
+                  <span className="avatar">{auth.user.name.slice(0, 1)}</span>
+                  {state.peers.map((peer) => (
+                    <span
+                      key={peer.clientId}
+                      className="avatar peer"
+                      title={peer.name}
+                    >
+                      {peer.name?.slice(0, 1)}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+              {state.role === "viewer" ? (
+                <span className="role-pill">보기 전용</span>
+              ) : null}
               <button
-                className="secondary share-button"
+                className="icon-button share-button"
+                aria-label={shareLabel}
+                title={shareLabel}
                 disabled={!allowedView}
                 onClick={onShare}
               >
-                <Share2 size={15} />
-                {session.personal ? "팀에 공유" : "공유"}
+                <Share2 size={17} />
               </button>
-              <button
-                className="icon-button"
-                aria-label="가져오기/내보내기"
-                title="가져오기/내보내기"
-                onClick={() => setTransferOpen(true)}
-                disabled={!allowedView}
+              <EditorMenu
+                label="문서 메뉴"
+                compact
+                icon={<MoreHorizontal size={19} />}
               >
-                <Download size={17} />
-              </button>
-              {!session.personal ? (
-                <button
-                  className="secondary history-button"
-                  aria-label="이력·고정 공유"
-                  title="이력·고정 공유"
-                  onClick={() => setHistoryOpen(true)}
-                  disabled={!allowedView}
-                >
-                  <HistoryIcon size={17} />
-                  <span>이력·고정 공유</span>
-                </button>
-              ) : null}
-              <button
-                className="secondary history-button"
-                aria-label="내 에이전트 작업"
-                onClick={() => setAgentOpen(true)}
-                disabled={!allowedView}
-              >
-                <Code2 size={16} />
-                <span>에이전트</span>
-              </button>
-              <button
-                ref={rightToggle}
-                className="icon-button"
-                aria-label="속성 패널 열기/닫기"
-                aria-expanded={rightOpen}
-                onClick={() => {
-                  if (dock) {
-                    dock.toggleTool("inspector");
-                    return;
-                  }
-                  setRightOpen(!rightOpen);
-                  if (window.innerWidth <= 960) setLeftOpen(false);
-                }}
-              >
-                <Layers size={17} />
-              </button>
-              <button
-                className="secondary history-button"
-                aria-label="실행·검증 비교"
-                onClick={() => setTeamOpen(true)}
-                disabled={!allowedView}
-              >
-                <Check size={16} />
-                <span>실행·검증</span>
-              </button>
-              <details className="editor-mobile-actions">
-                <summary aria-label="문서 작업 더 보기">
-                  <MoreHorizontal size={19} />
-                </summary>
-                <div
-                  onClick={(event) =>
-                    ((
-                      event.currentTarget.parentElement as HTMLDetailsElement
-                    ).open = false)
-                  }
-                >
-                  <button onClick={() => setTransferOpen(true)}>
-                    <Download size={16} />
-                    가져오기/내보내기
-                  </button>
-                  {!session.personal ? (
-                    <button onClick={() => setHistoryOpen(true)}>
-                      <HistoryIcon size={16} />
-                      이력·고정 공유
+                {(close) => (
+                  <>
+                    <p className="document-context">
+                      {project.title}
+                      <br />
+                      {session.personal ? "이 기기의 개인 문서" : "팀 문서"}
+                      <br />
+                      {statusText}
+                    </p>
+                    <button
+                      disabled={!allowedView}
+                      onClick={() => {
+                        close();
+                        setTransferOpen(true);
+                      }}
+                    >
+                      <Download size={16} />
+                      가져오기/내보내기
                     </button>
-                  ) : null}
-                  <button onClick={() => setAgentOpen(true)}>
-                    <Code2 size={16} />내 에이전트 작업
-                  </button>
-                  <button onClick={() => setTeamOpen(true)}>
-                    <Check size={16} />
-                    실행·검증 비교
-                  </button>
-                </div>
-              </details>
+                    <button
+                      disabled={!allowedView}
+                      onClick={() => {
+                        close();
+                        exportDocument();
+                      }}
+                    >
+                      <Download size={16} />
+                      캔버스 JSON 내보내기
+                    </button>
+                    {!session.personal ? (
+                      <button
+                        disabled={!allowedView}
+                        onClick={() => {
+                          close();
+                          setHistoryOpen(true);
+                        }}
+                      >
+                        <HistoryIcon size={16} />
+                        이력·고정 공유
+                      </button>
+                    ) : null}
+                    <hr />
+                    <button
+                      disabled={!allowedView}
+                      onClick={() => {
+                        close();
+                        setAgentOpen(true);
+                      }}
+                    >
+                      <Code2 size={16} />내 에이전트 작업
+                    </button>
+                    <BrowserDesignLink
+                      session={session}
+                      title={canvas.title}
+                      active={
+                        allowedView && (dock ? dock.contextActive : active)
+                      }
+                    />
+                    <button
+                      disabled={!allowedView}
+                      onClick={() => {
+                        close();
+                        setDocumentToolsOpen(true);
+                      }}
+                    >
+                      <Palette size={16} />
+                      디자인 기준·개인 초안
+                    </button>
+                    <button
+                      disabled={!allowedView}
+                      onClick={() => {
+                        close();
+                        setDesignDocumentOpen(true);
+                      }}
+                    >
+                      <Palette size={16} />
+                      변수와 테마 관리
+                    </button>
+                    <button
+                      disabled={!allowedView}
+                      onClick={() => {
+                        close();
+                        setTeamOpen(true);
+                      }}
+                    >
+                      <Check size={16} />
+                      실행·검증 비교
+                    </button>
+                    {!dock ? <ViewPreferences /> : null}
+                    {!dock ? (
+                      <button
+                        disabled={!allowedView}
+                        onClick={() => {
+                          close();
+                          setPresentationRequest((value) => value + 1);
+                        }}
+                      >
+                        발표 구성
+                      </button>
+                    ) : null}
+                    {!dock ? (
+                      <button
+                        ref={rightToggle}
+                        aria-expanded={rightOpen}
+                        onClick={() => {
+                          close();
+                          setRightOpen(!rightOpen);
+                        }}
+                      >
+                        <Layers size={16} />
+                        상세 속성
+                      </button>
+                    ) : null}
+                  </>
+                )}
+              </EditorMenu>
             </div>
           </header>
         </EditorPart>
+        <CanvasComments
+          session={session}
+          objects={state.objects}
+          selected={selected}
+          request={commentRequest}
+          host={commentsHost}
+          active={dock ? dock.contextActive : active}
+          canView={allowedView}
+          onReveal={(id) => {
+            setSelected([id]);
+            dock?.showCanvas();
+            revealObject(id);
+          }}
+        />
         {dock || leftOpen ? (
           <EditorPart
             docked={!!dock}
@@ -1328,13 +1416,15 @@ export function Editor({
                   </div>
                 </div>
               </EditorPart>
-              <div className="sidebar-footer">
-                <span className="avatar small">
-                  {auth.user.name.slice(0, 1)}
-                </span>
-                <span>{auth.user.name}</span>
-                <small>{session.personal ? "개인 작업" : "내 계정"}</small>
-              </div>
+              {!session.personal ? (
+                <div className="sidebar-footer">
+                  <span className="avatar small">
+                    {auth.user.name.slice(0, 1)}
+                  </span>
+                  <span>{auth.user.name}</span>
+                  <small>내 계정</small>
+                </div>
+              ) : null}
             </aside>
           </EditorPart>
         ) : null}
@@ -1393,11 +1483,18 @@ export function Editor({
                 selected={selected}
                 setSelected={setSelected}
                 plugins={plugins}
-                onExport={exportDocument}
                 projectId={project.id}
                 title={canvas.title}
                 active={active}
                 commandHost={commandHost ?? undefined}
+                presentationHost={presentationHost}
+                presentationSelection={presentationSelection}
+                setPresentationSelection={setPresentationSelection}
+                presentationRequest={
+                  dock?.presentationRequest ?? presentationRequest
+                }
+                editRequest={editRequest}
+                onOpenComments={openComments}
                 commandActive={!dock || dock.contextActive}
                 onOpenInspector={() => {
                   if (dock) dock.openTool("inspector");
@@ -1445,6 +1542,14 @@ export function Editor({
               </button>
               <PanelBoundary className="inspector">
                 <Inspector
+                  onEditObject={(id) => {
+                    setSelected([id]);
+                    dock?.showCanvas();
+                    setEditRequest((current) => ({
+                      id,
+                      version: (current?.version ?? 0) + 1,
+                    }));
+                  }}
                   session={session}
                   state={state}
                   selected={selected}
@@ -1486,12 +1591,12 @@ export function Editor({
               }
             >
               <TransferPanel
+                presentationSelection={presentationSelection}
                 session={session}
                 objects={state.objects}
                 selected={selected}
                 projectId={project.id}
                 title={canvas.title}
-                onClose={() => setTransferOpen(false)}
               />
             </Suspense>
           </Dialog>
@@ -1534,6 +1639,25 @@ export function Editor({
               />
             </ActiveEditorSurface>
           </Suspense>
+        ) : null}
+        {documentToolsOpen && allowedView ? (
+          <Dialog
+            title="디자인 기준·개인 초안"
+            onClose={() => setDocumentToolsOpen(false)}
+          >
+            <InspectorDocumentTools
+              session={session}
+              state={state}
+              selected={selected}
+              readOnly={!session.editable}
+              onSelectObject={(id) => {
+                setSelected([id]);
+                setDocumentToolsOpen(false);
+                dock?.showCanvas();
+                revealObject(id);
+              }}
+            />
+          </Dialog>
         ) : null}
         {designDocumentOpen && allowedView ? (
           <Dialog

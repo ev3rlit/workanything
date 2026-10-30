@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-30",
+  "timezone": "Asia/Seoul",
+  "baselineHead": "3236a95b9a6ba6566ddabb8855b277c6d3bd7c58",
+  "sourceState": "uncommitted working tree; previous user changes preserved",
+  "runtime": "production web with debug Rust server",
+  "origin": "http://127.0.0.1:62493",
+  "dataDirectory": ".analysis/color-palette-preview-2026-10-30",
+  "desktop": {
+    "columns": "44px 44px 44px 44px",
+    "customInput": "color",
+    "dpr": 1,
+    "height": 800,
+    "rect": {
+      "bottom": 427,
+      "height": 108,
+      "left": 379,
+      "right": 583,
+      "top": 319,
+      "width": 204,
+      "x": 379,
+      "y": 319
+    },
+    "selected": "보라 색상",
+    "visibleText": "",
+    "width": 1280
+  },
+  "customColor": {
+    "color": "rgb(255, 224, 187)",
+    "customMarked": "true",
+    "inspectorVisible": false
+  },
+  "mobile": {
+    "dpr": 1,
+    "height": 844,
+    "overflow": false,
+    "rect": {
+      "bottom": 400.8125,
+      "height": 108,
+      "left": 12,
+      "right": 216,
+      "top": 292.8125,
+      "width": 204,
+      "x": 12,
+      "y": 292.8125
+    },
+    "text": "",
+    "width": 390
+  },
+  "images": [
+    {
+      "file": "00-user-before.png",
+      "width": 582,
+      "height": 393
+    },
+    {
+      "file": "01-round-palette.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "02-custom-color.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "03-mobile-palette.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "04-palette-detail.png",
+      "width": 411,
+      "height": 310
+    }
+  ],
+  "verification": {
+    "unit": {
+      "files": 61,
+      "passed": 432,
+      "log": ".analysis/color-palette-unit-2026-10-30.log"
+    },
+    "build": {
+      "passed": true,
+      "log": ".analysis/color-palette-build-2026-10-30.log"
+    },
+    "productionE2e": {
+      "passed": 13,
+      "result": ".analysis/product-tests/runs/2026-10-29T18-55-40-971Z-43863-39375f09/results.json"
+    },
+    "nativePicker": "Clicked rainbow in development browser at 5192; native saturation/brightness, hue and value fields appeared in accessibility tree. Set final custom color through production color-well accessibility control."
+  },
+  "priorRuns": {
+    "staleCallbackFixed": ".analysis/product-tests/runs/2026-10-29T18-49-08-637Z-42371-804c0e26/results.json",
+    "serverStartupRace": ".analysis/product-tests/runs/2026-10-29T18-52-31-384Z-43284-2c3cee23/results.json"
+  },
+  "captureNotes": [
+    "00 is supplied by user; original viewport unknown",
+    "Images are unedited native browser captures; CSS viewport and PNG pixel sizes are separate",
+    "04 cropped capture dismissed the transient palette in IAB; use 01 for final palette evidence",
+    "Browser-native color popup is not included in page pixels"
+  ],
+  "limitations": [
+    "Electron, physical touch devices and OS color-picker variants not exhaustively run",
+    "Live multi-user network collaboration not run"
+  ]
+}

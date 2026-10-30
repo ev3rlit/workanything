@@ -82,11 +82,11 @@ test("관계 상세 실제 UX: 중첩섹션·원본전파·중첩컴포넌트·�
       })),
     );
     await select(outer.id);
-    const title = page.locator(`[data-move-object-id="${outer.id}"]`),
-      box = await title.boundingBox();
-    await page.mouse.move(box!.x + 13, box!.y + 11);
+    const sectionObject = page.locator(`[data-object-id="${outer.id}"]`),
+      box = await sectionObject.boundingBox();
+    await page.mouse.move(box!.x + 13, box!.y + box!.height - 1);
     await page.mouse.down();
-    await page.mouse.move(box!.x + 53, box!.y + 51, { steps: 6 });
+    await page.mouse.move(box!.x + 53, box!.y + box!.height + 39, { steps: 6 });
     await page.mouse.up();
     await expect
       .poll(

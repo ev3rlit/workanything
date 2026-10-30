@@ -27,8 +27,14 @@ import {
   ArrowDown,
   ArrowRight,
   X,
+  PanelsTopLeft,
+  Check,
+  Focus,
+  Presentation,
 } from "lucide-react";
 import { Editor } from "./App";
+import EditorMenu from "./EditorMenu";
+import { ViewPreferences } from "./DeviceSettings";
 import { api, authScope, type Canvas, type Project } from "./api";
 import { DocumentSession } from "./document";
 import { readFrameLink } from "./teamModel";
@@ -43,6 +49,8 @@ import {
   DOCK_TOOLS,
   readDock,
   serializeDock,
+  syncDockTabBars,
+  sizeNewDockTool,
   type DockTool,
 } from "./docking";
 import "flexlayout-react/style/light.css";
@@ -160,6 +168,10 @@ export default function DockWorkspace(props: Props) {
   );
   const [activeCanvas, setActiveCanvas] = useState(canvas.id);
   const [moveTarget, setMoveTarget] = useState("");
+  const [presentationRequest, setPresentationRequest] = useState({
+    canvasId: "",
+    version: 0,
+  });
   const [sessions] = useState(() => new Map<string, DocumentSession>());
   const [slots] = useState(() => ({
     header: element("dock-header-slot"),
@@ -305,6 +317,7 @@ export default function DockWorkspace(props: Props) {
   }, [canvas.id, openCanvas]);
   useEffect(() => {
     const changed = (action: Action) => {
+      syncDockTabBars(model);
       setVisited((value) => new Set([...value, ...dockCanvases(model)]));
       setRevision((value) => value + 1);
       try {
@@ -317,12 +330,12 @@ export default function DockWorkspace(props: Props) {
           "개인 배치를 저장하지 못했습니다. 문서 저장 상태는 각 캔버스에서 확인하세요.",
         );
       }
-      if (
-        [Actions.SELECT_TAB, Actions.SET_ACTIVE_TABSET].includes(action.type)
-      ) {
-        const selected = model.getActiveTabset()?.getSelectedNode();
-        if (selected instanceof TabNode && selected.getComponent() === "canvas")
-          activate(String(selected.getConfig()?.canvasId));
+      const selected = model.getActiveTabset()?.getSelectedNode();
+      if (selected instanceof TabNode && selected.getComponent() === "canvas")
+        activate(String(selected.getConfig()?.canvasId));
+      else if (!model.getNodeById(dockCanvasId(activeCanvasRef.current))) {
+        const remaining = dockCanvases(model)[0];
+        if (remaining) activate(remaining);
       }
     };
     model.addChangeListener(changed);
@@ -336,63 +349,69 @@ export default function DockWorkspace(props: Props) {
     }
   }, [canvases, model]);
 
-  const toggleTool = useCallback((tool: DockTool) => {
+  const openTool = useCallback((tool: DockTool) => {
     const current = modelRef.current;
-    if (current.getNodeById(tool)) current.doAction(Actions.deleteTab(tool));
-    else {
-      const target = current.getActiveTabset() ?? current.getFirstTabSet();
-      if (target)
+    const existing = current.getNodeById(tool);
+    if (existing) {
+      // Reveal the tool even when another tabset was maximized.
+      const maximized = current.getMaximizedTabset();
+      if (maximized && existing.getParent()?.getId() !== maximized.getId())
+        current.doAction(Actions.maximizeToggle(maximized.getId()));
+      current.doAction(Actions.selectTab(tool));
+    } else {
+      const remembered =
+        current.getNodeById(
+          tool === "explorer" ? "navigation" : "properties",
+        ) ??
+        (tool !== "explorer"
+          ? current
+              .getNodeById(tool === "layers" ? "inspector" : "layers")
+              ?.getParent()
+          : undefined);
+      const target =
+        remembered instanceof TabSetNode
+          ? remembered
+          : (current
+              .getNodeById(dockCanvasId(activeCanvasRef.current))
+              ?.getParent() ??
+            current.getActiveTabset() ??
+            current.getFirstTabSet());
+      if (target) {
+        const availableWidth =
+          target.getParent()?.getRect().width ||
+          target.getRect().width ||
+          window.innerWidth;
         current.doAction(
           Actions.addTab(
-            { type: "tab", id: tool, name: DOCK_LABELS[tool], component: tool },
+            {
+              type: "tab",
+              id: tool,
+              name: DOCK_LABELS[tool],
+              component: tool,
+            },
             target.getId(),
-            DockLocation.CENTER,
+            remembered || compactRef.current
+              ? DockLocation.CENTER
+              : tool === "explorer"
+                ? DockLocation.LEFT
+                : DockLocation.RIGHT,
             -1,
             true,
           ),
         );
+        if (!remembered && !compactRef.current)
+          sizeNewDockTool(current, tool, availableWidth);
+      }
     }
   }, []);
-  const openTool = useCallback(
+  const toggleTool = useCallback(
     (tool: DockTool) => {
       const current = modelRef.current;
-      const existing = current.getNodeById(tool);
-      if (existing) {
-        // Reveal the tool even when another tabset was maximized.
-        const maximized = current.getMaximizedTabset();
-        if (maximized && existing.getParent()?.getId() !== maximized.getId())
-          current.doAction(Actions.maximizeToggle(maximized.getId()));
-        current.doAction(Actions.selectTab(tool));
-      } else {
-        const remembered = current.getNodeById(
-          tool === "explorer" ? "navigation" : "properties",
-        );
-        const target =
-          remembered instanceof TabSetNode
-            ? remembered
-            : (current.getActiveTabset() ?? current.getFirstTabSet());
-        if (target)
-          current.doAction(
-            Actions.addTab(
-              {
-                type: "tab",
-                id: tool,
-                name: DOCK_LABELS[tool],
-                component: tool,
-              },
-              target.getId(),
-              remembered || compactRef.current
-                ? DockLocation.CENTER
-                : tool === "explorer"
-                  ? DockLocation.LEFT
-                  : DockLocation.RIGHT,
-              -1,
-              true,
-            ),
-          );
-      }
+      if (dockTabVisible(current, tool))
+        current.doAction(Actions.deleteTab(tool));
+      else openTool(tool);
     },
-    [toggleTool],
+    [openTool],
   );
   const split = (count: 1 | 2 | 4) => {
     if (composing) {
@@ -560,6 +579,196 @@ export default function DockWorkspace(props: Props) {
       );
     }
   };
+  const viewMenu = (
+    <EditorMenu label="보기" compact icon={<PanelsTopLeft size={17} />}>
+      {(close) => (
+        <>
+          <button
+            onClick={() => {
+              split(1);
+              close();
+            }}
+            title="캔버스 탭 합치기"
+          >
+            <Square size={15} />
+            <span>한 영역</span>
+          </button>
+          <button
+            disabled={compact}
+            onClick={() => {
+              split(2);
+              close();
+            }}
+          >
+            <Columns2 size={15} />
+            <span>2분할</span>
+          </button>
+          <button
+            disabled={compact}
+            onClick={() => {
+              split(4);
+              close();
+            }}
+          >
+            <Grid2X2 size={15} />
+            <span>4분할</span>
+          </button>
+          <label>
+            <span>다른 캔버스 열기</span>
+            <select
+              aria-label="캔버스 열기"
+              value=""
+              onChange={(event) => {
+                const item = availableCanvases.find(
+                  (value) => value.id === event.target.value,
+                );
+                if (item) {
+                  openCanvas(item);
+                  close();
+                }
+              }}
+            >
+              <option value="">캔버스 열기…</option>
+              {availableCanvases.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <hr />
+          <button
+            onClick={() => {
+              for (const tool of DOCK_TOOLS)
+                if (model.getNodeById(tool))
+                  model.doAction(Actions.deleteTab(tool));
+              const item = catalog.get(activeCanvas);
+              if (item) openCanvas(item);
+              close();
+            }}
+          >
+            <Focus size={16} />
+            캔버스에 집중
+          </button>
+          {DOCK_TOOLS.map((tool) => (
+            <button
+              key={tool}
+              aria-pressed={dockTabVisible(model, tool)}
+              onClick={() => {
+                toggleTool(tool);
+                close();
+              }}
+            >
+              {DOCK_LABELS[tool]} 패널
+              {dockTabVisible(model, tool) ? (
+                <Check className="menu-check" size={15} />
+              ) : null}
+            </button>
+          ))}
+          <hr />
+          <button
+            onClick={() => {
+              const id = activeCanvasRef.current;
+              const item = catalog.get(id);
+              if (item) openCanvas(item);
+              setPresentationRequest((current) => ({
+                canvasId: id,
+                version: current.version + 1,
+              }));
+              close();
+            }}
+          >
+            <Presentation size={16} />
+            발표 구성
+          </button>
+          <details className="dock-layout-menu">
+            <summary>탭·패널 배치</summary>
+            <div>
+              <p>
+                활성 탭:{" "}
+                {selectedTab instanceof TabNode
+                  ? selectedTab.getName()
+                  : "선택 없음"}
+              </p>
+              <label>
+                대상 그룹
+                <select
+                  aria-label="이동할 대상 그룹"
+                  value={moveTarget}
+                  onChange={(event) => setMoveTarget(event.target.value)}
+                >
+                  <option value="">다른 그룹 자동 선택</option>
+                  {groups.map((group, index) => (
+                    <option key={group.getId()} value={group.getId()}>
+                      그룹 {index + 1}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button onClick={() => move(DockLocation.CENTER)}>
+                대상 그룹에 합치기
+              </button>
+              <button onClick={() => move(DockLocation.LEFT)}>
+                <ArrowLeft size={15} />
+                왼쪽 분할
+              </button>
+              <button onClick={() => move(DockLocation.RIGHT)}>
+                <ArrowRight size={15} />
+                오른쪽 분할
+              </button>
+              <button onClick={() => move(DockLocation.BOTTOM)}>
+                <ArrowDown size={15} />
+                아래쪽 분할
+              </button>
+              <button
+                onClick={() => {
+                  const group = model.getActiveTabset();
+                  if (group)
+                    model.doAction(Actions.maximizeToggle(group.getId()));
+                }}
+              >
+                <Maximize2 size={15} />
+                영역 최대화·복귀
+              </button>
+              <button
+                onClick={() => {
+                  if (!composing && selectedTab instanceof TabNode)
+                    model.doAction(Actions.deleteTab(selectedTab.getId()));
+                }}
+              >
+                <X size={15} />
+                활성 탭 닫기
+              </button>
+              <button
+                onClick={() => {
+                  const opened = dockCanvases(model)
+                    .map((id) => catalog.get(id))
+                    .filter((item): item is Canvas => !!item);
+                  const next = Model.fromJson(
+                    defaultDock(opened, compact),
+                    model,
+                  );
+                  setModel(next);
+                  try {
+                    localStorage.setItem(
+                      dockStorageKey(scope, compact),
+                      serializeDock(next),
+                    );
+                  } catch {
+                    setNotice("기본 배치를 저장하지 못했습니다.");
+                  }
+                }}
+              >
+                <RotateCcw size={15} />
+                기본 배치 복원
+              </button>
+            </div>
+          </details>
+          <ViewPreferences />
+        </>
+      )}
+    </EditorMenu>
+  );
   return (
     <div
       className={`dock-workspace ${compact ? "dock-compact" : ""}`}
@@ -567,136 +776,18 @@ export default function DockWorkspace(props: Props) {
       onCompositionStartCapture={() => setComposing(true)}
       onCompositionEndCapture={() => setComposing(false)}
     >
-      <Slot node={slots.header} />
-      <div className="dock-layout-toolbar" aria-label="작업 공간 배치">
-        <button onClick={() => split(1)} title="캔버스 탭 합치기">
-          <Square size={15} />
-          <span>한 영역</span>
-        </button>
-        <button onClick={() => split(2)}>
-          <Columns2 size={15} />
-          <span>2분할</span>
-        </button>
-        <button onClick={() => split(4)}>
-          <Grid2X2 size={15} />
-          <span>4분할</span>
-        </button>
-        <label>
-          <span className="sr-only">캔버스 열기</span>
-          <select
-            aria-label="캔버스 열기"
-            value=""
-            onChange={(event) => {
-              const item = availableCanvases.find(
-                (value) => value.id === event.target.value,
-              );
-              if (item) openCanvas(item);
-            }}
-          >
-            <option value="">캔버스 열기…</option>
-            {availableCanvases.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <details className="dock-layout-menu">
-          <summary>탭·패널 배치</summary>
-          <div>
-            <p>
-              활성 탭:{" "}
-              {selectedTab instanceof TabNode
-                ? selectedTab.getName()
-                : "선택 없음"}
-            </p>
-            <label>
-              대상 그룹
-              <select
-                aria-label="이동할 대상 그룹"
-                value={moveTarget}
-                onChange={(event) => setMoveTarget(event.target.value)}
-              >
-                <option value="">다른 그룹 자동 선택</option>
-                {groups.map((group, index) => (
-                  <option key={group.getId()} value={group.getId()}>
-                    그룹 {index + 1}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button onClick={() => move(DockLocation.CENTER)}>
-              대상 그룹에 합치기
-            </button>
-            <button onClick={() => move(DockLocation.LEFT)}>
-              <ArrowLeft size={15} />
-              왼쪽 분할
-            </button>
-            <button onClick={() => move(DockLocation.RIGHT)}>
-              <ArrowRight size={15} />
-              오른쪽 분할
-            </button>
-            <button onClick={() => move(DockLocation.BOTTOM)}>
-              <ArrowDown size={15} />
-              아래쪽 분할
-            </button>
-            <button
-              onClick={() => {
-                const group = model.getActiveTabset();
-                if (group)
-                  model.doAction(Actions.maximizeToggle(group.getId()));
-              }}
-            >
-              <Maximize2 size={15} />
-              영역 최대화·복귀
-            </button>
-            <button
-              onClick={() => {
-                if (!composing && selectedTab instanceof TabNode)
-                  model.doAction(Actions.deleteTab(selectedTab.getId()));
-              }}
-            >
-              <X size={15} />
-              활성 탭 닫기
-            </button>
-            {DOCK_TOOLS.map((tool) => (
-              <button key={tool} onClick={() => toggleTool(tool)}>
-                {DOCK_LABELS[tool]}{" "}
-                {model.getNodeById(tool) ? "숨기기" : "다시 열기"}
-              </button>
-            ))}
-            <button
-              onClick={() => {
-                const opened = dockCanvases(model)
-                  .map((id) => catalog.get(id))
-                  .filter((item): item is Canvas => !!item);
-                const next = Model.fromJson(
-                  defaultDock(opened, compact),
-                  model,
-                );
-                setModel(next);
-                try {
-                  localStorage.setItem(
-                    dockStorageKey(scope, compact),
-                    serializeDock(next),
-                  );
-                } catch {
-                  setNotice("기본 배치를 저장하지 못했습니다.");
-                }
-              }}
-            >
-              <RotateCcw size={15} />
-              기본 배치 복원
-            </button>
-          </div>
-        </details>
-        <span className="dock-active-name">
-          {catalog.get(activeCanvas)?.title}
-        </span>
-        <button className="dock-home-button" onClick={() => void home()}>
-          문서함
-        </button>
-      </div>
+      {model.getNodeById(dockCanvasId(activeCanvas)) ? (
+        <Slot node={slots.header} />
+      ) : (
+        <header className="dock-empty-header">
+          <button onClick={() => void home()}>
+            <ArrowLeft size={17} />
+            문서함
+          </button>
+          <span>열린 캔버스가 없습니다</span>
+          {viewMenu}
+        </header>
+      )}
       {notice ? (
         <div className="dock-notice" role="status">
           {notice}
@@ -720,7 +811,7 @@ export default function DockWorkspace(props: Props) {
           }}
           onTabSetPlaceHolder={() => (
             <div className="dock-empty">
-              열린 캔버스가 없습니다. 위의 ‘캔버스 열기’에서 다시 여세요.
+              열린 캔버스가 없습니다. ‘보기 → 다른 캔버스 열기’에서 다시 여세요.
             </div>
           )}
           i18nTranslator={(key) =>
@@ -780,6 +871,12 @@ export default function DockWorkspace(props: Props) {
             onDashboard={() => void home()}
             onSession={activeCanvas === id ? props.onSession : undefined}
             dock={{
+              viewMenu,
+              presentationRequest:
+                presentationRequest.canvasId === id
+                  ? presentationRequest.version
+                  : 0,
+              toolVisible: (tool) => dockTabVisible(model, tool),
               header: slots.header,
               explorer: slots.explorer,
               layers: slots.layers,

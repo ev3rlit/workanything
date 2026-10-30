@@ -2,10 +2,13 @@ import {
   Model,
   TabNode,
   TabSetNode,
+  Actions,
+  RowNode,
   type IJsonModel,
   type IJsonTabNode,
 } from "flexlayout-react";
 import type { Canvas } from "./api";
+import type { ReactNode } from "react";
 
 export const DOCK_TOOLS = ["explorer", "layers", "inspector"] as const;
 export type DockTool = (typeof DOCK_TOOLS)[number];
@@ -27,12 +30,6 @@ export function canvasTab(canvas: Canvas): IJsonTabNode {
     config: { canvasId: canvas.id },
   };
 }
-const toolTab = (tool: DockTool): IJsonTabNode => ({
-  type: "tab",
-  id: tool,
-  component: tool,
-  name: DOCK_LABELS[tool],
-});
 export function defaultDock(canvases: Canvas[], compact = false): IJsonModel {
   const tabs = canvases.map(canvasTab);
   return {
@@ -50,36 +47,15 @@ export function defaultDock(canvases: Canvas[], compact = false): IJsonModel {
     layout: {
       type: "row",
       id: "root",
-      children: compact
-        ? [
-            {
-              type: "tabset",
-              id: "canvases",
-              active: true,
-              children: [...tabs, ...DOCK_TOOLS.map(toolTab)],
-            },
-          ]
-        : [
-            {
-              type: "tabset",
-              id: "navigation",
-              weight: 18,
-              children: [toolTab("explorer")],
-            },
-            {
-              type: "tabset",
-              id: "canvases",
-              weight: 62,
-              active: true,
-              children: tabs,
-            },
-            {
-              type: "tabset",
-              id: "properties",
-              weight: 20,
-              children: [toolTab("inspector"), toolTab("layers")],
-            },
-          ],
+      children: [
+        {
+          type: "tabset",
+          id: "canvases",
+          active: true,
+          enableTabStrip: tabs.length > 1,
+          children: tabs,
+        },
+      ],
     },
   };
 }
@@ -199,6 +175,7 @@ export function readDock(
     const defaults = defaultDock([], compact);
     // Keep only supported UI attributes; deserialized config cannot create a process or a new provider.
     const model = Model.fromJson({ global: defaults.global, layout });
+    syncDockTabBars(model);
     return { model, recovered: false };
   } catch {
     return {
@@ -217,6 +194,59 @@ export function dockCanvases(model: Model): string[] {
   return ids;
 }
 
+/** A lone canvas already has a document title; keep tab controls for real switching. */
+export function syncDockTabBars(model: Model): void {
+  const singleCanvas = dockCanvases(model).length === 1;
+  const updates: { id: string; enabled: boolean }[] = [];
+  model.visitNodes((node) => {
+    if (!(node instanceof TabSetNode)) return;
+    const children = node.getChildren();
+    const child = children[0];
+    const enabled = !(
+      singleCanvas &&
+      children.length === 1 &&
+      child instanceof TabNode &&
+      child.getComponent() === "canvas"
+    );
+    if (node.isEnableTabStrip() !== enabled)
+      updates.push({ id: node.getId(), enabled });
+  });
+  for (const { id, enabled } of updates)
+    model.doAction(
+      Actions.updateNodeAttributes(id, { enableTabStrip: enabled }),
+    );
+}
+
+/** Only newly opened tool groups get a modest initial size; saved sizes stay intact. */
+export function sizeNewDockTool(
+  model: Model,
+  tool: DockTool,
+  availableWidth: number,
+): void {
+  const group = model.getNodeById(tool)?.getParent();
+  const row = group?.getParent();
+  if (!(group instanceof TabSetNode) || !(row instanceof RowNode)) return;
+  const siblings = row.getChildren();
+  if (siblings.length < 2) return;
+  const widths = siblings.map((node) =>
+    node instanceof TabSetNode || node instanceof RowNode
+      ? node.getWeight()
+      : 0,
+  );
+  const index = siblings.indexOf(group);
+  const otherWeight = widths.reduce(
+    (sum, weight, current) => (current === index ? sum : sum + weight),
+    0,
+  );
+  const fraction = Math.min(
+    0.32,
+    (tool === "explorer" ? 240 : 300) / Math.max(1, availableWidth),
+  );
+  if (!otherWeight || index < 0) return;
+  widths[index] = (otherWeight * fraction) / (1 - fraction);
+  model.doAction(Actions.adjustWeights(row.getId(), widths));
+}
+
 /** Model selection is synchronous; TabNode.isVisible is updated later by Layout. */
 export function dockTabVisible(model: Model, id: string): boolean {
   const tab = model.getNodeById(id);
@@ -233,6 +263,9 @@ export function serializeDock(model: Model): string {
 }
 
 export type EditorDockTargets = {
+  presentationRequest: number;
+  viewMenu: ReactNode;
+  toolVisible: (tool: DockTool) => boolean;
   header: HTMLElement;
   explorer: HTMLElement;
   layers: HTMLElement;

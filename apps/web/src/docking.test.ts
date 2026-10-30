@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Actions, DockLocation, Model } from "flexlayout-react";
+import { Actions, DockLocation, Model, TabSetNode } from "flexlayout-react";
 import { authScope } from "./api";
 import {
   defaultDock,
@@ -8,6 +8,8 @@ import {
   dockTabVisible,
   readDock,
   serializeDock,
+  syncDockTabBars,
+  sizeNewDockTool,
 } from "./docking";
 
 const canvases = [
@@ -15,6 +17,91 @@ const canvases = [
   { id: "canvas-b", projectId: "project", title: "원본 B" },
 ];
 describe("개인 도킹 배치 계약", () => {
+  it("새 속성 패널은 전체 폭의 절반 대신 약 300px 비율로 시작한다", () => {
+    const model = readDock(null, canvases).model;
+    model.doAction(
+      Actions.addTab(
+        { type: "tab", id: "inspector", component: "inspector", name: "속성" },
+        "canvases",
+        DockLocation.RIGHT,
+        -1,
+      ),
+    );
+    sizeNewDockTool(model, "inspector", 1200);
+    const group = model.getNodeById("inspector")!.getParent() as TabSetNode;
+    const weights = group
+      .getParent()!
+      .getChildren()
+      .map((node) => (node as TabSetNode).getWeight());
+    expect(group.getWeight() / weights.reduce((a, b) => a + b, 0)).toBeCloseTo(
+      0.25,
+    );
+    expect(dockCanvases(model)).toEqual(["canvas-a"]);
+  });
+  it.each([false, true])(
+    "새 배치는 캔버스만 열고 단일 탭 줄을 생략한다 (compact=%s)",
+    (compact) => {
+      const model = readDock(null, canvases, compact).model;
+      expect(dockCanvases(model)).toEqual(["canvas-a"]);
+      for (const tool of ["explorer", "layers", "inspector"])
+        expect(model.getNodeById(tool)).toBeUndefined();
+      expect(
+        (model.getNodeById("canvases") as TabSetNode).isEnableTabStrip(),
+      ).toBe(false);
+    },
+  );
+  it("이전 사용자가 저장한 패널과 분할 비율은 새 기본값으로 덮어쓰지 않는다", () => {
+    const legacy = defaultDock(canvases);
+    legacy.layout.children!.unshift({
+      type: "tabset",
+      id: "navigation",
+      weight: 18,
+      children: [
+        { type: "tab", id: "explorer", component: "explorer", name: "탐색" },
+      ],
+    });
+    legacy.layout.children!.push({
+      type: "tabset",
+      id: "properties",
+      weight: 20,
+      children: [
+        { type: "tab", id: "inspector", component: "inspector", name: "속성" },
+      ],
+    });
+    const raw = JSON.stringify({ version: 1, layout: legacy.layout });
+    const restored = readDock(raw, canvases);
+    expect(restored.recovered).toBe(false);
+    expect(dockTabVisible(restored.model, "explorer")).toBe(true);
+    expect(dockTabVisible(restored.model, "inspector")).toBe(true);
+    expect(restored.model.toJson().layout.children![0].weight).toBe(18);
+    expect(dockCanvases(restored.model)).toEqual(["canvas-a", "canvas-b"]);
+  });
+  it("두 번째 캔버스를 열면 탭 줄을 복원하고 닫으면 다시 생략한다", () => {
+    const model = readDock(null, canvases).model;
+    model.doAction(
+      Actions.addTab(
+        {
+          type: "tab",
+          id: "canvas:canvas-b",
+          component: "canvas",
+          name: "원본 B",
+          config: { canvasId: "canvas-b" },
+        },
+        "canvases",
+        DockLocation.CENTER,
+        -1,
+      ),
+    );
+    syncDockTabBars(model);
+    expect(
+      (model.getNodeById("canvases") as TabSetNode).isEnableTabStrip(),
+    ).toBe(true);
+    model.doAction(Actions.deleteTab("canvas:canvas-b"));
+    syncDockTabBars(model);
+    expect(
+      (model.getNodeById("canvases") as TabSetNode).isEnableTabStrip(),
+    ).toBe(false);
+  });
   it("새 탭 선택·따뜻한 전환은 Layout의 늦은 visibility 캐시에 의존하지 않는다", () => {
     const model = Model.fromJson(defaultDock(canvases));
     expect(dockTabVisible(model, "canvas:canvas-a")).toBe(true);
@@ -78,7 +165,7 @@ describe("개인 도킹 배치 계약", () => {
   });
   it("깊이 제한·중복 ID·0 비율을 거부한다", () => {
     const model = defaultDock(canvases);
-    model.layout.children![1].weight = 0;
+    model.layout.children![0].weight = 0;
     expect(
       readDock(JSON.stringify({ version: 1, layout: model.layout }), canvases)
         .recovered,
@@ -93,7 +180,7 @@ describe("개인 도킹 배치 계약", () => {
   });
   it("접근 불가 캔버스 참조는 내용 없이 남기고 비밀·popup 설정은 읽지 않는다", () => {
     const saved = defaultDock(canvases);
-    const tab = saved.layout.children![1].children![0];
+    const tab = saved.layout.children![0].children![0];
     Object.assign(tab, {
       enablePopout: true,
       config: { canvasId: "canvas-a", token: "never-transfer" },

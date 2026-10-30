@@ -1,160 +1,166 @@
-import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
-import {
-  DEFAULT_PREFERENCES,
-  updatePreferences,
-  useDevicePreferences,
-} from "./preferences";
+import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
+import { Check, X } from "lucide-react";
+import { updatePreferences, useDevicePreferences } from "./preferences";
 import "./preferences.css";
 
-export default function DeviceSettings({ onClose }: { onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
+const viewOptions = [
+  ["grid", "그리드 표시"],
+  ["snap", "그리드 스냅"],
+  ["highContrast", "고대비"],
+  ["reduceMotion", "동작 줄이기"],
+] as const;
+
+export function ViewPreferences() {
   const { values, error } = useDevicePreferences();
+  return (
+    <details className="view-preferences">
+      <summary>화면 설정</summary>
+      <div role="group" aria-label="화면 설정">
+        {viewOptions.map(([key, label]) => (
+          <button
+            key={key}
+            aria-pressed={values[key]}
+            onClick={() => updatePreferences({ [key]: !values[key] })}
+          >
+            {label}
+            {values[key] ? <Check className="menu-check" size={15} /> : null}
+          </button>
+        ))}
+        {error ? <p role="alert">{error}</p> : null}
+      </div>
+    </details>
+  );
+}
+
+type Shortcut = { action: string; keys: string[][] };
+function ShortcutList({ items }: { items: Shortcut[] }) {
+  return (
+    <dl className="shortcut-list">
+      {items.map(({ action, keys }) => (
+        <div className="shortcut-row" key={action}>
+          <dt>{action}</dt>
+          <dd>
+            {keys.map((chord, index) => (
+              <span className="shortcut-alternative" key={index}>
+                {index > 0 ? (
+                  <span className="shortcut-separator">/</span>
+                ) : null}
+                <span className="shortcut-chord">
+                  {chord.map((key) => (
+                    <kbd key={key}>{key}</kbd>
+                  ))}
+                </span>
+              </span>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export default function KeyboardShortcuts({
+  onClose,
+}: {
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const mac =
+    typeof navigator !== "undefined" &&
+    /Mac|iPhone|iPad/.test(navigator.platform);
+  const mod = mac ? "⌘" : "Ctrl";
+  const alt = mac ? "⌥" : "Alt";
   useEffect(() => {
     const dialog = ref.current;
+    const previous =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     dialog?.showModal();
-    return () => dialog?.close();
+    return () => {
+      dialog?.close();
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+    };
   }, []);
-  return (
+  return createPortal(
     <dialog
       ref={ref}
       className="device-settings"
-      aria-labelledby="device-settings-title"
+      aria-labelledby={titleId}
       onCancel={onClose}
       onClose={onClose}
     >
       <header>
-        <h2 id="device-settings-title">편집 설정과 단축키</h2>
-        <button aria-label="편집 설정 닫기" onClick={onClose} autoFocus>
+        <h2 id={titleId}>단축키</h2>
+        <button
+          aria-label="단축키 닫기"
+          title="닫기 (Esc)"
+          onClick={onClose}
+          autoFocus
+        >
           <X size={18} />
         </button>
       </header>
-      <p>
-        이 브라우저·앱에 저장됩니다. 공유 문서와 다른 참여자의 설정은 바뀌지
-        않습니다.
-      </p>
-      {error && <p role="alert">{error}</p>}
-      <fieldset>
-        <legend>이동과 화면</legend>
-        <label>
-          방향키 이동량 (px)
-          <input
-            type="number"
-            min="0.1"
-            max="1000"
-            step="0.1"
-            key={`n-${values.nudge}`}
-            defaultValue={values.nudge}
-            onBlur={(e) => {
-              if (e.currentTarget.validity.valid && e.currentTarget.value)
-                updatePreferences({ nudge: e.currentTarget.valueAsNumber });
-              else e.currentTarget.value = String(values.nudge);
-            }}
+      <div className="shortcut-content">
+        <section aria-label="캔버스 단축키">
+          <h3>캔버스</h3>
+          <ShortcutList
+            items={[
+              { action: "선택 / 이동 도구", keys: [["V"], ["H"]] },
+              {
+                action: "포스트잇 / 텍스트 / 사각형",
+                keys: [["N"], ["T"], ["R"]],
+              },
+              { action: "펜", keys: [["P"]] },
+              { action: "캔버스 이동", keys: [["Space", "드래그"]] },
+              { action: "전체 보기", keys: [["F"]] },
+              { action: "명령 검색", keys: [[mod, "K"]] },
+              {
+                action: "선택 이동 / 크게 이동",
+                keys: [["방향키"], ["Shift", "방향키"]],
+              },
+              { action: "선택 추가·제외", keys: [["Shift", "클릭"]] },
+              { action: "스냅 해제", keys: [[alt, "드래그"]] },
+              { action: "내용 조작 / 종료", keys: [["Enter"], ["Esc"]] },
+              {
+                action: "모두 선택 / 복제 / 묶기",
+                keys: [
+                  [mod, "A"],
+                  [mod, "D"],
+                  [mod, "G"],
+                ],
+              },
+              {
+                action: "실행 취소 / 다시 실행",
+                keys: [
+                  [mod, "Z"],
+                  [mod, "Shift", "Z"],
+                ],
+              },
+              { action: "삭제", keys: [["Delete"], ["Backspace"]] },
+              { action: "단축키 열기", keys: [["?"]] },
+            ]}
           />
-        </label>
-        <label>
-          Shift 방향키 이동량 (px)
-          <input
-            type="number"
-            min="0.1"
-            max="1000"
-            step="0.1"
-            key={`l-${values.largeNudge}`}
-            defaultValue={values.largeNudge}
-            onBlur={(e) => {
-              if (e.currentTarget.validity.valid && e.currentTarget.value)
-                updatePreferences({
-                  largeNudge: e.currentTarget.valueAsNumber,
-                });
-              else e.currentTarget.value = String(values.largeNudge);
-            }}
+        </section>
+        <section aria-label="레이어 단축키">
+          <h3>레이어</h3>
+          <ShortcutList
+            items={[
+              { action: "초점 이동", keys: [["↑", "↓"], ["Home"], ["End"]] },
+              { action: "선택 / 캔버스로 복귀", keys: [["Space"], ["Enter"]] },
+            ]}
           />
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={values.grid}
-            onChange={(e) => updatePreferences({ grid: e.target.checked })}
+        </section>
+        <section aria-label="HTML 단축키">
+          <h3>HTML</h3>
+          <ShortcutList
+            items={[{ action: "내부 조작 종료", keys: [["Esc × 2"]] }]}
           />
-          그리드 표시
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={values.snap}
-            onChange={(e) => updatePreferences({ snap: e.target.checked })}
-          />
-          8px 그리드에 스냅
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={values.highContrast}
-            onChange={(e) =>
-              updatePreferences({ highContrast: e.target.checked })
-            }
-          />
-          편집 도구 고대비
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={values.reduceMotion}
-            onChange={(e) =>
-              updatePreferences({ reduceMotion: e.target.checked })
-            }
-          />
-          화면 전환 효과 줄이기
-        </label>
-      </fieldset>
-      <section aria-labelledby="shortcut-heading">
-        <h3 id="shortcut-heading">키보드로 편집하기</h3>
-        <p>
-          아래 단축키는 캔버스에 초점이 있을 때 사용합니다. 본문·입력창에서는
-          해당 편집기의 키가 우선합니다. ⌘ 대신 Windows·Linux에서는 Ctrl을
-          사용합니다.
-        </p>
-        <dl>
-          <dt>V / H</dt>
-          <dd>선택 도구 / 손 도구</dd>
-          <dt>P</dt>
-          <dd>펜 자유그리기 · Escape로 미확정 획 취소</dd>
-          <dt>Space + 드래그</dt>
-          <dd>캔버스 이동</dd>
-          <dt>N / T / R</dt>
-          <dd>포스트잇 / 텍스트 / 사각형 추가</dd>
-          <dt>F</dt>
-          <dd>전체 오브젝트에 맞추기</dd>
-          <dt>방향키 / Shift 방향키</dt>
-          <dd>설정한 거리만큼 선택 이동</dd>
-          <dt>Shift 클릭</dt>
-          <dd>선택에 추가하거나 제외</dd>
-          <dt>Alt 드래그</dt>
-          <dd>스냅을 잠시 해제</dd>
-          <dt>Enter / Escape</dt>
-          <dd>선택 본문 편집 / 편집 종료·선택 해제</dd>
-          <dt>⌘ A / D / G</dt>
-          <dd>모두 선택 / 복제 / 섹션으로 묶기</dd>
-          <dt>⌘ Z / ⌘ Shift Z</dt>
-          <dd>내 변경 취소 / 다시 실행</dd>
-          <dt>Delete / Backspace</dt>
-          <dd>선택 삭제</dd>
-          <dt>?</dt>
-          <dd>이 도움말 열기</dd>
-          <dt>레이어 목록 방향키 / Home / End</dt>
-          <dd>오브젝트 간 초점 이동</dd>
-          <dt>레이어 목록 Space / Enter</dt>
-          <dd>선택 전환 / 캔버스로 초점 이동</dd>
-        </dl>
-      </section>
-      <footer>
-        <button onClick={() => updatePreferences(DEFAULT_PREFERENCES)}>
-          장치 설정 초기화
-        </button>
-        <button className="primary-button" onClick={onClose}>
-          완료
-        </button>
-      </footer>
-    </dialog>
+        </section>
+      </div>
+    </dialog>,
+    document.body,
   );
 }

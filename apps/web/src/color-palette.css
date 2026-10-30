@@ -1,0 +1,74 @@
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 4px;
+}
+.color-palette .color-palette-option,
+.color-palette .color-palette-custom {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.color-palette .color-palette-option:hover,
+.color-palette .color-palette-custom:hover {
+  background: var(--canvas);
+}
+.color-palette-swatch {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #b2bbc8;
+  border-radius: 50%;
+  color: #202631;
+}
+.color-palette-option[aria-pressed="true"] .color-palette-swatch,
+.color-palette-custom[data-selected="true"] .color-palette-swatch {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.color-palette-rainbow {
+  background: conic-gradient(
+    #ef4444,
+    #f59e0b,
+    #84cc16,
+    #06b6d4,
+    #6366f1,
+    #d946ef,
+    #ef4444
+  );
+}
+.color-palette-rainbow > svg {
+  border-radius: 50%;
+  background: white;
+}
+.color-palette-custom input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.color-palette-custom:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.color-palette-custom:has(input:disabled) {
+  opacity: 0.45;
+  cursor: default;
+}
+.selection-color-preview.is-mixed {
+  background: conic-gradient(#d6dbe4 0 50%, #fff 50% 100%);
+}

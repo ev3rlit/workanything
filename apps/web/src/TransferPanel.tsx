@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import { Download, Upload, X, AlertCircle } from "lucide-react";
+import { Download, Upload, AlertCircle } from "lucide-react";
 import type { CanvasObject, DocumentSession } from "./document";
 import { api } from "./api";
 import { cssAssetReferences } from "./cssAssets";
+import { selectedSlides } from "./teamModel";
+import { slidesPdf } from "./presentation";
 import {
   applyImported,
   bounds,
@@ -28,14 +30,14 @@ export default function TransferPanel({
   selected,
   projectId,
   title,
-  onClose,
+  presentationSelection = null,
 }: {
   session: DocumentSession;
   objects: CanvasObject[];
   selected: string[];
   projectId: string;
   title: string;
-  onClose: () => void;
+  presentationSelection?: string[] | null;
 }) {
   const [tab, setTab] = useState<"import" | "export">("export"),
     [format, setFormat] = useState("bundle"),
@@ -89,6 +91,7 @@ export default function TransferPanel({
     link.click();
   };
   const context = { session, projectId, title };
+  const presentationFrames = selectedSlides(objects, presentationSelection);
   async function action(fn: () => Promise<void>) {
     setError("");
     setBusy(true);
@@ -101,6 +104,23 @@ export default function TransferPanel({
     }
   }
   async function doExport() {
+    if (format === "pdf" && scope === "presentation") {
+      const result = await slidesPdf(
+        presentationFrames,
+        session,
+        projectId,
+        title,
+        separate,
+        scale,
+      );
+      downloadFile(
+        result.file.bytes as Uint8Array<ArrayBuffer>,
+        result.file.name,
+        result.file.type,
+      );
+      setMessages(result.warnings);
+      return;
+    }
     const chosen = selectedObjects(
       objects,
       scope === "selected" ? selected : [],
@@ -283,16 +303,6 @@ export default function TransferPanel({
   }
   return (
     <section className="transfer-panel" aria-label="가져오기와 내보내기">
-      <header>
-        <h2>가져오기와 내보내기</h2>
-        <button
-          className="icon-button"
-          aria-label="입출력 닫기"
-          onClick={onClose}
-        >
-          <X size={18} />
-        </button>
-      </header>
       <nav aria-label="입출력 모드">
         <button
           aria-pressed={tab === "import"}
@@ -316,7 +326,11 @@ export default function TransferPanel({
             <select
               aria-label="출력 형식"
               value={format}
-              onChange={(e) => setFormat(e.target.value)}
+              onChange={(e) => {
+                setFormat(e.target.value);
+                if (e.target.value !== "pdf" && scope === "presentation")
+                  setScope(selected.length ? "selected" : "all");
+              }}
             >
               <option value="bundle">WorkAnything Bundle · 자산 포함</option>
               <option value="json">문서 JSON</option>
@@ -325,7 +339,7 @@ export default function TransferPanel({
               <option value="png">PNG</option>
               <option value="jpeg">JPEG</option>
               <option value="webp">WebP</option>
-              <option value="pdf">PDF · 프레임별 페이지</option>
+              <option value="pdf">PDF</option>
             </select>
           </label>
           <label>
@@ -339,6 +353,14 @@ export default function TransferPanel({
               <option value="selected" disabled={!selected.length}>
                 선택 영역 ({selected.length})
               </option>
+              {format === "pdf" ? (
+                <option
+                  value="presentation"
+                  disabled={!presentationFrames.length}
+                >
+                  발표 화면 ({presentationFrames.length})
+                </option>
+              ) : null}
             </select>
           </label>
           {["png", "jpeg", "webp", "pdf"].includes(format) && (
@@ -360,12 +382,16 @@ export default function TransferPanel({
                   checked={separate}
                   onChange={(e) => setSeparate(e.target.checked)}
                 />
-                최상위 프레임을 개별 파일·페이지로 출력
+                {format === "pdf" && scope === "presentation"
+                  ? "화면별 PDF를 ZIP으로 저장"
+                  : "최상위 프레임을 개별 파일·페이지로 출력"}
               </label>
-              <p>
-                PDF는 렌더링한 이미지 페이지입니다. 텍스트 검색·벡터 편집은 HTML
-                출력을 이용하세요.
-              </p>
+              {format === "pdf" ? (
+                <p>
+                  PDF는 렌더링한 이미지 페이지입니다. 텍스트 검색·벡터 편집은
+                  HTML 출력을 이용하세요.
+                </p>
+              ) : null}
             </>
           )}
           <button

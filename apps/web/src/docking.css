@@ -16,38 +16,18 @@
 .dock-header-slot > .editor-header {
   height: 100%;
 }
-.dock-layout-toolbar {
+.dock-empty-header {
   display: flex;
+  flex: 0 0 56px;
   align-items: center;
-  gap: 5px;
-  min-height: 38px;
-  padding: 3px 8px;
-  background: var(--surface, #fff);
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
-  z-index: 45;
 }
-.dock-layout-toolbar button,
-.dock-layout-toolbar select,
-.dock-layout-toolbar summary {
-  font-size: 13px;
-  min-height: 28px;
-}
-.dock-layout-toolbar button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 7px;
-}
-.dock-layout-toolbar select {
-  max-width: 200px;
-}
-.dock-active-name {
+.dock-empty-header > span {
+  flex: 1;
   color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
-  margin-left: auto;
 }
 .dock-layout-menu {
   position: relative;
@@ -62,18 +42,8 @@
   color: #2559d6;
 }
 .dock-layout-menu > div {
-  position: absolute;
-  top: 33px;
-  left: 0;
   display: grid;
-  width: 240px;
-  max-height: min(680px, 75dvh);
-  overflow: auto;
-  padding: 10px;
-  background: #fff;
-  box-shadow: 0 6px 20px #20263126;
-  border-radius: 6px;
-  z-index: 60;
+  padding: 4px;
   gap: 4px;
 }
 .dock-layout-menu p {
@@ -186,12 +156,6 @@
   outline-offset: -2px;
 }
 @media (max-width: 959px) {
-  .dock-layout-toolbar {
-    flex-wrap: wrap;
-  }
-  .dock-layout-toolbar .dock-active-name {
-    display: none;
-  }
   .dock-header-slot > .editor-header {
     display: flex;
     min-width: 0;
@@ -226,9 +190,6 @@
   }
   .dock-tool-root .inspector {
     display: block;
-  }
-  .dock-layout-toolbar > button > span {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
