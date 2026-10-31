@@ -10,7 +10,7 @@ UI 시안은 앱 테마와 독립된 [사용자 스타일·이미지·반응형 
 
 개인 작업 홈의 썸네일 그리드에서 **새 캔버스 / shadcn/ui 쇼케이스** 카드를 누르면 이름 다이얼로그 없이 바로 문서를 만든다. 쇼케이스에는 16종 컴포넌트와 폼·모달·화면 이동 예제가 담긴 json-render 화면이 배치된다. 이 후속 홈·템플릿의 기능 테스트는 사용자에게 맡기며 컴파일/빌드 결과와 구분한다.
 
-[Git 제외 목록](docs/development/source-control.md)과 [태그 기반 멀티 플랫폼 릴리즈](docs/development/releases.md)를 제공한다. `v*` 태그 push 시 Taskfile을 통해 Electron 앱을 빌드하고 완성된 산출물을 GitHub Release로 게시한다. 이번 `v0.1.0-rc.2`은 macOS ARM64만 배포한다.
+[Git 제외 목록](docs/development/source-control.md)과 [검사·빌드·게시를 분리한 데스크톱 릴리즈](docs/development/releases.md)를 제공한다. `v*` 태그 push 시 Taskfile을 통해 Electron 앱을 빌드하고 완성된 산출물을 GitHub Release로 게시한다. 이번 `v0.1.0-rc.2`은 macOS ARM64만 배포한다.
 
 **2026-10-23 개발 방향:** React/TypeScript 웹 앱과 Electron 데스크톱 앱을 주 클라이언트로 계속 발전시킨다. [로그인 없는 개인 작업과 설정 로그인](docs/design/react-personal-workspace.md)을 구현하고, [전체 오브젝트 UX 명세](docs/design/object-ux-review.md)의 요청 범위를 격리 캔버스에서 평가·개선·재검증했다. 구현 선택과 새 실행 근거는 [개인 작업 기록](docs/design/react-personal-implementation.md), 오브젝트별 확인 범위와 후속 플랫폼은 [UX 실행 기록](docs/design/object-ux-2026-10-23.md)에서 확인한다. 제품 전체의 과거 TODO나 V2 전체 완료를 뜻하지 않는다.
 

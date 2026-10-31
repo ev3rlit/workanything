@@ -2,8 +2,7 @@ name: Tagged desktop release
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -14,20 +13,75 @@ concurrency:
 
 env:
   WA_RELEASE_TAG: ${{ github.ref_name }}
+  CARGO_HOME: ${{ github.workspace }}/.cache/cargo
+  npm_config_cache: ${{ github.workspace }}/.cache/npm
+  PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/playwright
 
 jobs:
+  checks:
+    name: Require checks for tagged commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run-id: ${{ steps.checks.outputs.run-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.16.0'
+          package-manager-cache: false
+      - id: checks
+        run: node scripts/release/ci-gate.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
-    name: Build ${{ matrix.target }}
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-15
-            target: darwin-arm64
+    name: Package macOS ARM64
+    needs: checks
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
     env:
-      WA_RELEASE_TARGET: ${{ matrix.target }}
+      WA_RELEASE_TARGET: darwin-arm64
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          rust: native
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: product-web
+          path: .analysis/ci-artifacts
+          run-id: ${{ needs.checks.outputs.run-id }}
+          github-token: ${{ github.token }}
+      - run: task ci:artifact -- unpack web
+      - run: task release:prepare
+      - run: task build:services:release
+      - run: task browser:install
+      - run: task release:package
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-darwin-arm64
+          path: dist/releases/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+  publish:
+    needs: [checks, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -43,38 +97,11 @@ jobs:
       - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2
         with:
           version: '3.51.1'
-      - run: task release:setup
-      - run: task release:build
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: release-${{ matrix.target }}
-          path: dist/releases/*
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-
-  publish:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
-      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2
-        with:
-          version: '3.51.1'
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
-          pattern: release-*
+          name: release-darwin-arm64
           path: dist/releases
-          merge-multiple: true
       - run: task release:publish
         env:
           GH_TOKEN: ${{ github.token }}
+          WA_RELEASE_CHECK_RUN_ID: ${{ needs.checks.outputs.run-id }}

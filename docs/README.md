@@ -44,7 +44,7 @@
 
 [디스플레이 이동 패널 복원](screenshots/panel-resize-2026-10-23/README.md)은 반응형 상태 덮어쓰기 수정과 새 Electron 패키지의 실제 두 디스플레이 왕복 검증을 기록한다.
 
-[Git 추적·제외 경계](development/source-control.md)와 [태그 기반 멀티 플랫폼 릴리즈](development/releases.md)는 source checkout과 Taskfile/GitHub Actions 배포 절차를 설명한다.
+[Git 추적·제외 경계](development/source-control.md)와 [검사·빌드·게시를 분리한 데스크톱 릴리즈](development/releases.md)는 source checkout과 Taskfile/GitHub Actions 배포 절차를 설명한다.
 
 [React 개인 작업 구현·새 검증 기록](design/react-personal-implementation.md)은 개인 owner/IndexedDB·설정 로그인·팀 사본·기기 실행의 구현 선택과 이번 요청 범위의 실제 실행 근거를 추적한다. 전체 과거 제품 TODO의 완료 기록과 구분한다.
 

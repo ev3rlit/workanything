@@ -1,50 +1,62 @@
 # 태그 기반 데스크톱 릴리즈
 
-React/Electron 앱과 공통 Rust 서버·CLI를 같은 커밋에서 빌드한다. 기존 egui 앱의 소스·패키징·데이터·명령은 유지한다. [소스 관리와 제외 목록](source-control.md)을 함께 참고한다.
+React/Electron 앱과 공통 Rust 서버·CLI를 같은 커밋에서 배포한다. 현재 대상은 macOS Apple Silicon (ARM64)이다. 기존 Intel·Linux·Windows 지원 코드와 egui 앱은 보존하며 이번 배포 대상에는 포함하지 않는다. [소스 관리와 제외 목록](source-control.md)을 함께 참고한다.
 
-## 이번 릴리즈 범위
+## 검사와 릴리즈의 분리
 
-2026-10-31 결정: `v0.1.0-rc.1`과 수정판 `v0.1.0-rc.2`는 macOS Apple Silicon (ARM64)만 빌드·게시한다. workflow matrix와 릴리즈 도구의 필수 대상은 `darwin-arm64` 하나다. 아래 네 플랫폼 표와 설명은 기존 멀티 플랫폼 설계이며, Intel·Linux·Windows 배포는 이번 판에서 실행하지 않는다. 다시 확대할 때 matrix와 필수 대상을 함께 변경한다.
+2026-10-31부터 [Product checks](../../.github/workflows/check.yml)는 브랜치 push·PR·수동 실행에서 동작한다. 태그 push에서는 실행하지 않는다. `main`과 태그를 함께 push해도 태그 때문에 제품 CI가 한 번 더 실행되지 않는다. 열린 PR의 브랜치 push와 PR 이벤트에 따른 실행은 별도이며 이 변경에서 제거하지 않는다.
 
-## 배포 순서
+| job | Taskfile 진입점 | 책임 |
+| --- | --- | --- |
+| quality | `task ci:quality` | 전체 포맷, workflow·CI helper·릴리즈 계약, Electron·host 정책, 문서 검사 |
+| rust | `task ci:rust` | 전체 Rust workspace clippy·단위 테스트·debug 빌드 |
+| web | `task ci:web` | React 타입·단위 테스트·production 웹 빌드 |
+| integration | `task ci:integration` | 앞선 Rust·웹 산출물로 HTTP·WebSocket·CLI 협업 E2E, Compose·TLS 설정 검사와 완료 marker |
+| product | `task ci:results` | 네 필수 job 모두 success인지 확인. 실패·취소·skip은 성공으로 집계하지 않음 |
 
-배포할 변경을 커밋하고 원격 저장소에 push한 다음 그 커밋에 태그를 붙여 push한다. 아래 버전과 커밋은 실제 배포 대상으로 바꾼다.
+quality·rust·web은 병렬 실행한다. integration은 rust·web 성공 후 같은 실행의 artifact를 사용한다. 이 통합 경로는 기존 `task e2e`의 두 Yjs client·CLI·서버 검사다. 실제 브라우저 DOM·GUI·물리 장치·외부 자체 설치를 통과했다는 의미는 아니다. `task check`는 기존 로컬 전체 검사 명령으로 유지한다.
+
+[공통 setup action](../../.github/actions/setup/action.yml)은 도구 설치와 캐시만 담당한다. Rust 1.88.0·Node 22.16.0·Task 3.51.1을 사용하고 OS·아키텍처·lock을 기준으로 의존성 캐시를 나눈다. Cargo target은 소스 SHA도 키에 포함하며 같은 lock의 이전 cache를 증분 빌드에 사용할 수 있다. 캐시는 배포할 산출물의 출처 증거가 아니다.
+
+`task ci:artifact -- pack web`과 `pack rust`는 깨끗한 소스의 HEAD를 기록해 tar로 보관한다. tar는 웹의 숨김 완료 marker와 Unix 실행 권한을 보존한다. `unpack`은 현재 HEAD와 기록된 commit이 다르면 추출 전에 거부한다. 웹은 전달 전후 전체 파일 목록·크기·SHA256을 기존 production manifest로 검사한다. GitHub artifact는 30일 보관한다.
+
+## 태그에서 게시까지
+
+배포할 커밋을 먼저 `main`에 push하고 해당 커밋의 Product checks를 통과시킨다. CI가 진행 중인 상태에서 태그를 push해도 릴리즈가 최대 90분 기다린다. 예시 버전과 SHA는 실제 배포 대상으로 바꾼다.
 
 ```sh
 git push origin main
-git tag -a v0.1.0 -m "WorkAnything 0.1.0" <배포할-커밋-SHA>
-git push origin v0.1.0
+git tag -a v0.1.0-rc.3 -m "WorkAnything 0.1.0-rc.3" <배포할-커밋-SHA>
+git push origin v0.1.0-rc.3
 ```
 
-[release workflow](../../.github/workflows/release.yml)는 `v*` 태그 push에서 시작한다. 공통 도구가 `v1.2.3` 또는 `v1.2.3-rc.1` 형식을 확인하며, 잘못된 태그·dirty checkout·다른 HEAD는 실패한다. 태그의 버전은 staging package와 앱 버전에 적용하고 원본 package.json/Cargo.toml의 개발 버전은 바꾸지 않는다. 릴리즈 manifest에 tag·commit·Electron·Rust profile·소스와 웹 해시를 기록한다. Rust CLI의 버전은 Cargo의 개발 버전이며, 배포 식별자는 manifest의 tag/commit이다.
+[release workflow](../../.github/workflows/release.yml)는 `v*` 태그 push에서 다음 순서로 실행한다.
 
-| runner | 배포 파일 |
-| --- | --- |
-| macos-15 / ARM64 | `workanything-<version>-darwin-arm64.tar.gz` |
-| macos-15-intel / x64 | `workanything-<version>-darwin-x64.tar.gz` |
-| ubuntu-24.04 / x64 | `workanything-<version>-linux-x64.tar.gz` |
-| windows-2025 / x64 MSVC | `workanything-<version>-win32-x64.zip` |
+1. `checks`: 태그 checkout의 실제 commit SHA와 일치하는 같은 저장소·main 브랜치 push의 Product checks를 확인한다. 같은 커밋의 최신 실행이 성공해야 한다. 다른 SHA·PR·fork·실패·취소·누락은 게시를 허용하지 않는다. 태그가 main에 없는 커밋이면 먼저 main에 올려야 한다.
+2. `build`: 위에서 확인한 CI 실행 ID의 `product-web` artifact를 가져온다. 웹을 다시 빌드하지 않는다. macos-15 ARM64에서 Rust 서버·CLI release를 빌드하고, Chromium 아이콘 생성·Electron 패키징·ad-hoc 서명과 패키지 기본 실행/hash 검사를 수행한다.
+3. `publish`: 완성된 `release-darwin-arm64` artifact를 받는다. 선택한 CI 실행이 여전히 같은 커밋의 성공 상태인지 재확인하고, 원격 태그·manifest·파일 크기·SHA256을 검사한 뒤 게시한다. 이 job은 컴파일·단위 테스트를 실행하지 않는다.
 
-각 OS에서 Rust release와 React production 웹을 빌드하고 Electron에 포함한다. macOS tar는 framework symlink·실행 권한을 보존한다. Windows zip과 Linux tar는 앱 디렉터리를 포함한다. 압축을 풀고 `WorkAnything.app`, `WorkAnything`, `WorkAnything.exe`를 실행한다. 설치 프로그램과 자동 업데이트는 제공하지 않는다.
+결과는 `workanything-<version>-darwin-arm64.tar.gz`, 파일별 manifest, `SHA256SUMS`다. 압축을 풀고 `WorkAnything.app`을 실행한다. 설치 프로그램·자동 업데이트·Developer ID 공증은 제공하지 않는다. prerelease 태그는 GitHub prerelease로 게시하며 latest로 승격하지 않는다. 기존 Release·태그·파일은 덮어쓰지 않는다.
 
-네 작업이 모두 성공한 경우에만 publish job이 같은 태그·커밋·모든 플랫폼·파일 크기·SHA256을 확인한다. 파일별 manifest와 `SHA256SUMS`도 첨부한다. 게시 직전 GitHub API로 원격 태그가 여전히 같은 커밋인지 확인한다. `gh release create --verify-tag`는 draft에 파일을 올린 후 게시한다. prerelease 태그는 GitHub prerelease로 표시하고 latest로 승격하지 않는다. 기존 Release·태그·파일은 덮어쓰지 않는다. 실패로 draft가 남은 경우 운영자가 확인·정리한 뒤 다시 실행한다.
+게시 직전에 실패했다면 GitHub Actions의 **Re-run failed jobs**로 실패한 게시 job을 재시도한다. 성공한 빌드와 같은 workflow 실행의 artifact를 재사용한다. 단, draft가 일부 생성되었으면 기존 게시 도구는 덮어쓰지 않으므로 draft 상태를 확인·정리해야 한다. 30일 보관 기한을 넘긴 artifact는 다시 빌드해야 한다. 기존 태그의 재실행은 그 태그에 기록된 workflow를 사용하므로 이 구조는 변경 이후의 태그부터 적용된다.
 
-2026-10-31 CI 수정: Electron 파일 5개의 포맷 불일치를 정리하고 `release:check`에도 전체 포맷 검사를 포함했다. ARM64 runner의 웹 빌드는 기본 약 2GiB V8 힙 한도로 중단되어 `build:web`에 4096MiB 한도를 명시했다. 기존 실패 태그는 보존하고 수정판은 `v0.1.0-rc.2`로 배포한다.
+## 로컬 실행
 
-## 로컬에서 같은 명령 실행
-
-Rustup, Node 22.16, Python 3.11+, Task 3.51.1과 OS의 C/C++ toolchain이 필요하다. Linux runner는 build-essential, macOS는 Xcode Command Line Tools, Windows는 Visual Studio C++/Windows SDK를 사용한다. `release:setup`은 Rust 1.88.0·npm lock과 Chromium을 설치하고 Linux에서는 Chromium의 OS 의존성도 설치한다. 서버/CLI 빌드는 GTK/WebKit 및 별도 egui 앱 빌드를 요구하지 않는다.
+테스트와 빌드를 각각 실행한다. `release:build`에 테스트를 숨겨 넣지 않는다.
 
 ```sh
 task release:setup
-WA_RELEASE_TAG=v0.1.0 task release:build
+task release:check
+WA_RELEASE_TAG=v0.1.0-rc.3 task release:build
 ```
 
-PowerShell에서는 `$env:WA_RELEASE_TAG = 'v0.1.0'`을 설정한 뒤 같은 task를 실행한다. 현재 checkout은 해당 태그의 깨끗한 커밋이어야 한다. `dist/releases/`가 이미 채워졌으면 이전 파일을 다른 위치에 보관하고 비운 뒤 실행한다. 기존 산출물을 자동 삭제하지 않는다. `CARGO_TARGET_DIR`/cross target은 지원하지 않으며 호스트 OS/아키텍처에서 빌드한다. Windows ARM64는 현재 고정 QuickJS binding에 없으므로 배포 대상에 넣지 않는다.
+로컬 `release:build`는 `release:prepare` → `build:services:release` → `build:web` → `release:package`다. CI는 공통 웹 artifact를 받으므로 웹 빌드 단계를 생략하고 같은 나머지 task를 명시적으로 호출한다. `release:check`는 로컬 선택 검사 명령이며 게시 전의 전체 Product checks 성공 조건을 대신하지 않는다. `release:prepare`는 깨끗한 태그 커밋·host·빈 출력 경로를 요구한다. 산출물은 `dist/releases/`에 생기며 기존 파일을 자동 삭제하지 않는다.
 
-`release:build`는 준비 확인 → `release:check` → `build:services:release` → `build:web` → 패키징 순서다. `release:check`는 전체 포맷 검사와 릴리즈 계약·CI helper 테스트, 서버/CLI clippy, React 타입·단위 검사와 Electron 정책 단위 검사를 실행한다. 이 단위 검사와 실제 GUI·실시간 협업의 실행 근거는 구분한다. GitHub Actions에는 runner·도구 설치 action·artifact 전달·권한과 task 호출만 둔다. 2026-10-24 사용자 요청으로 전용 `verify` 계열 태스크와 그 실행 자동화를 제거했다.
+`task release:ci`는 네트워크와 GitHub 읽기 권한이 있는 `GH_TOKEN`, `GITHUB_REPOSITORY=owner/repo`로 현재 HEAD의 Product checks를 기다린다. `task release:ci -- <run-id>`는 특정 실행을 즉시 재확인한다. `task release:collect`는 설정된 플랫폼의 산출물을 검사하고, `task release:publish`는 같은 커밋의 CI 성공 gate를 강제한 뒤 원격 태그·산출물을 검사하고 실제 게시한다. workflow는 `WA_RELEASE_CHECK_RUN_ID`로 확인한 실행을 지정하며, 수동 실행은 같은 커밋의 최신 main CI를 확인한다.
 
-네 플랫폼 파일을 같은 `dist/releases/`에 모아 `task release:collect`로 확인한다. `GITHUB_REPOSITORY=owner/repo`, 쓰기 권한이 있는 `GH_TOKEN`, 같은 원격 태그를 준비한 `task release:publish`는 실제 GitHub Release를 게시한다. 보통은 workflow의 `contents: write` 토큰으로 실행한다. 일반 build job은 읽기 권한만 가진다.
+2026-10-31의 `v0.1.0-rc.1`은 Electron 포맷 불일치와 ARM64 웹 빌드의 약 2GiB V8 힙 한도 문제로 실패했다. 수정판 `v0.1.0-rc.2`는 게시되었다. `build:web`의 4096MiB 힙 한도와 이전 실패 태그·증거는 유지한다. 이번 CI 구조 변경을 rc.2 실행의 검증 결과로 소급하지 않는다.
+
+분리 근거: GitHub 공식 문서의 [job 간 artifact 전달](https://docs.github.com/en/actions/tutorials/store-and-share-data), [같은 SHA의 workflow 실행 조회](https://docs.github.com/en/rest/actions/workflow-runs), [실패 job 재실행](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)을 따른다.
 
 ## 검증과 지원 경계
 

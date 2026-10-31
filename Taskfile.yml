@@ -69,6 +69,57 @@ tasks:
     cmds:
       - python3 -m unittest discover -s scripts/ci -p 'test_*.py' -v
       - python3 -m unittest discover -s scripts/dev -p 'test_*.py' -v
+      - node --test scripts/release/ci-gate.test.mjs scripts/ci/artifact.test.mjs
+
+  ci:toolchain:
+    desc: 포맷 검사에 필요한 고정 Rust 도구만 설치
+    cmds:
+      - rustup toolchain install 1.88.0 --profile minimal --component clippy,rustfmt
+      - rustup default 1.88.0
+
+  ci:quality:
+    desc: 포맷·CI 도구·릴리즈 계약·Electron 정책·문서 검사
+    cmds:
+      - task: fmt
+      - task: ci:workflow:lint
+      - task: ci:test
+      - task: release:test
+      - task: desktop:test
+      - task: test:native-host
+      - task: test:ide-host
+      - task: docs:check
+
+  ci:rust:
+    desc: Rust workspace lint·단위 테스트·빌드 (웹 빌드 제외)
+    cmds:
+      - cargo clippy --locked --workspace --all-targets -- -D warnings
+      - cargo test --locked --workspace
+      - cargo build --locked --workspace
+
+  ci:web:
+    desc: React 타입·단위 테스트·production 빌드
+    cmds:
+      - task: lint:web
+      - task: test:web
+      - task: build:web
+
+  ci:artifact:
+    desc: 현재 커밋의 웹·Rust 산출물 pack/unpack 및 출처 검사
+    cmds:
+      - node scripts/ci/artifact.mjs {{.CLI_ARGS}}
+
+  ci:integration:
+    desc: 준비된 산출물의 HTTP·WebSocket·CLI 통합과 Compose 설정 검사
+    cmds:
+      - task: e2e
+      - task: deploy:check
+      - task: ci:complete:product
+
+  ci:results:
+    desc: 분리된 필수 CI job의 성공 여부 집계
+    cmds:
+      - >-
+        node -e 'const jobs=JSON.parse(process.env.RESULTS); for(const name of ["quality","rust","web","integration"]) { if(jobs[name]?.result!=="success") throw Error(`${name}: ${jobs[name]?.result}`); }'
 
   release:setup:
     desc: 릴리즈용 고정 Rust·npm 의존성·Chromium 설치 (네트워크)
@@ -102,13 +153,27 @@ tasks:
       - cargo build --locked --release -p wa-server -p wa-cli
 
   release:build:
-    desc: WA_RELEASE_TAG의 현재 커밋 검증→네이티브 빌드→휴대용 릴리즈 압축
+    desc: 테스트 없이 태그 준비→네이티브·웹 빌드→패키지 검사·압축
     cmds:
-      - python3 scripts/release/release.py prepare
-      - task: release:check
+      - task: release:prepare
       - task: build:services:release
       - task: build:web
+      - task: release:package
+
+  release:prepare:
+    desc: 깨끗한 태그 커밋·호스트와 출력 경로 확인
+    cmds:
+      - python3 scripts/release/release.py prepare
+
+  release:package:
+    desc: 준비된 Rust·웹의 Electron 패키징·기본 실행·해시 검사와 압축
+    cmds:
       - python3 scripts/release/release.py package
+
+  release:ci:
+    desc: 동일 커밋의 main Product checks 성공 확인 (선택 run ID 재확인)
+    cmds:
+      - node scripts/release/ci-gate.mjs {{.CLI_ARGS}}
 
   release:collect:
     desc: 설정된 플랫폼의 동일 태그·커밋·SHA256 검사와 릴리즈 목록 생성
@@ -116,8 +181,9 @@ tasks:
       - python3 scripts/release/release.py collect
 
   release:publish:
-    desc: 완성된 플랫폼을 원격 태그 확인 후 GitHub Release로 게시
+    desc: 동일 커밋 CI 성공·원격 태그 확인 후 완성된 파일 게시
     cmds:
+      - task: release:ci
       - python3 scripts/release/release.py publish
 
   build:services:

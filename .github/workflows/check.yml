@@ -1,52 +1,100 @@
 name: Product checks
 on:
   push:
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  CARGO_HOME: ${{ github.workspace }}/.cache/cargo
+  npm_config_cache: ${{ github.workspace }}/.cache/npm
+  PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/playwright
+
 jobs:
-  product:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup
+        with:
+          rust: format
+      - run: task ci:quality
+
+  rust:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    env:
-      CARGO_HOME: ${{ github.workspace }}/.cache/cargo
-      npm_config_cache: ${{ github.workspace }}/.cache/npm
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup
         with:
-          node-version: '22'
-      - uses: actions/setup-python@v5
+          rust: native
+          npm: 'false'
+      - run: task ci:rust
+      - run: task ci:artifact -- pack rust
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          python-version: '3.12'
-      # Official Task action: https://github.com/go-task/setup-task
-      - uses: go-task/setup-task@v2
+          name: product-rust
+          path: .analysis/ci-artifacts/rust.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup
+      - run: task ci:web
+      - run: task ci:artifact -- pack web
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          version: '3.x'
-      - run: task ci:setup
-      - uses: actions/cache@v4
-        if: env.ACT != 'true'
+          name: product-web
+          path: .analysis/ci-artifacts/web.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+  integration:
+    needs: [rust, web]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup
         with:
-          path: |
-            .cache/cargo
-            .cache/npm
-            target
-          key: ${{ runner.os }}-rust188-node22-${{ hashFiles('Cargo.lock', 'package-lock.json') }}
-      - run: task doctor
-      - run: task deps
-      - run: task ci:workflow:lint
-      - run: task ci:test
-      - run: task release:test
-      - run: task check
-      - run: task e2e
-      - run: task deploy:check
-      - run: task ci:complete:product
-      - uses: actions/upload-artifact@v4
-        if: always() && env.ACT != 'true'
+          rust: native
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: product-*
+          path: .analysis/ci-artifacts
+          merge-multiple: true
+      - run: task ci:artifact -- unpack rust
+      - run: task ci:artifact -- unpack web
+      - run: task ci:integration
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
         with:
           name: product-evidence
           path: .analysis/product-runs/
           if-no-files-found: ignore
+          retention-days: 30
+
+  product:
+    needs: [quality, rust, web, integration]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/setup
+        with:
+          npm: 'false'
+      - name: Require every check to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: task ci:results
