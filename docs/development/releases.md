@@ -33,7 +33,7 @@ git push origin v0.1.0-rc.3
 [release workflow](../../.github/workflows/release.yml)는 `v*` 태그 push에서 다음 순서로 실행한다.
 
 1. `checks`: 태그 checkout의 실제 commit SHA와 일치하는 같은 저장소·main push의 Product checks 성공을 확인한다. 다른 SHA·PR·fork·실패·취소·누락은 게시를 허용하지 않는다.
-2. `services`: 네 native runner에서 서버/CLI를 빌드한다. macOS ARM64만 앱에 필요한 서버와 CLI를 함께 빌드하고, 다른 세 runner는 CLI만 빌드한다. 각각 CLI 실행·버전·의존성 라이선스 고지와 tar.gz/ZIP을 만든다. 각 Unix runner는 실제 빌드한 CLI로 설치·PATH·손상 거부 검사를 실행한다. Windows는 실제 wa.exe로 PowerShell 설치·체크섬 손상 거부 테스트를 실행한다. ARM64 서버/CLI는 같은 커밋의 native artifact로 전달한다.
+2. `services`: 네 native runner에서 서버/CLI를 빌드한다. macOS ARM64만 앱에 필요한 서버와 CLI를 함께 빌드하고, 다른 세 runner는 CLI만 빌드한다. Windows는 명시적인 native MSVC target에 C runtime을 정적으로 링크하고 패키징 경로로 복사한다. 각각 CLI 실행·버전·의존성 라이선스 고지와 tar.gz/ZIP을 만든다. 각 Unix runner는 실제 빌드한 CLI로 설치·PATH·손상 거부 검사를 실행한다. Windows는 실제 wa.exe로 PowerShell 설치·체크섬 손상 거부 테스트를 실행하고 MSVC dumpbin으로 별도 Visual C++ runtime DLL 의존성이 없는지 확인한다. ARM64 서버/CLI는 같은 커밋의 native artifact로 전달한다.
 3. `desktop`: 확인된 CI 실행의 `product-web`과 ARM64 `native-darwin-arm64`를 받는다. 웹·Rust를 다시 빌드하지 않는다. Chromium 아이콘 생성·Electron 패키징·ad-hoc 서명 후 DMG를 만든다. read-only로 마운트해 Applications 링크·앱 서명·포함된 서버/CLI 실행을 확인하고 분리한다.
 4. `publish`: CLI 네 종류와 DMG의 `release-*` artifact만 모은다. 선택한 CI 실행의 동일 커밋·성공 상태와 원격 태그를 재확인하고 다섯 필수 패키지의 manifest·크기·SHA256을 검사한 뒤 게시한다. 태그의 install.sh·install.ps1도 출처를 확인해 체크섬과 함께 첨부한다. 이 job은 컴파일·단위 테스트를 실행하지 않는다.
 
@@ -69,7 +69,7 @@ WA_RELEASE_TAG=v0.1.0-rc.3 task release:build
 
 이번 변경의 로컬 검사: 설치·CLI 패키징 fixture는 서로 다른 OS/아키텍처 선택·PATH·해시 손상·기존 파일 보존을 확인한다. 보존된 기존 .app으로 실제 DMG 생성·read-only 마운트·서명·Applications 링크·내장 서버/CLI 실행과 detach를 확인했다. 이는 새 태그의 앱 소스·Windows·Linux native 배포 검증이 아니다. 로컬 macOS ARM64의 서버/CLI release 빌드, 실제 CLI·의존성 고지 패키징, 실제 CLI로 외부 설치 테스트 6개도 통과했다. PowerShell 7.6.9의 공식 ARM64 runtime(hash 확인)으로 두 스크립트 구문과 비 Windows host의 설치 로직 fixture를 확인했다. 이는 Windows PE 실행 검증이 아니며 Windows native 설치와 다른 세 CLI 빌드는 새 릴리즈 runner의 실행 결과로 별도 판정한다.
 
-CI 디스크 설정은 [Cargo profile](https://doc.rust-lang.org/cargo/reference/profiles.html)과 [환경변수](https://doc.rust-lang.org/cargo/reference/environment-variables.html), DMG 명령은 macOS에 설치된 `hdiutil(1)`·`ditto(1)` 원문을 기준으로 했다.
+Windows 정적 runtime은 [Rust linkage](https://doc.rust-lang.org/reference/linkage.html#static-and-dynamic-c-runtimes)를 따른다. CI 디스크 설정은 [Cargo profile](https://doc.rust-lang.org/cargo/reference/profiles.html)과 [환경변수](https://doc.rust-lang.org/cargo/reference/environment-variables.html), DMG 명령은 macOS에 설치된 `hdiutil(1)`·`ditto(1)` 원문을 기준으로 했다.
 
 분리 근거: GitHub 공식 문서의 [job 간 artifact 전달](https://docs.github.com/en/actions/tutorials/store-and-share-data), [같은 SHA의 workflow 실행 조회](https://docs.github.com/en/rest/actions/workflow-runs), [실패 job 재실행](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)을 따른다.
 

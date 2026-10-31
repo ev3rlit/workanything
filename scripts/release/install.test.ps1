@@ -26,6 +26,14 @@ try {
     $before = (Get-FileHash -LiteralPath $binary).Hash
     & $binary --help | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Installed CLI help failed' }
+    if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
+        $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+        $dumpbin = @(& $vswhere -latest -products '*' -find 'VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe')[0]
+        if (-not $dumpbin) { throw 'MSVC dependency inspection tool was not found' }
+        $dependencies = (& $dumpbin /dependents $binary | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw 'Windows dependency inspection failed' }
+        if ($dependencies -match '(?i)(VCRUNTIME|MSVCP|MSVCR)[0-9_]*\.dll') { throw 'CLI unexpectedly requires a separate Visual C++ runtime installation' }
+    }
     [IO.File]::WriteAllText((Join-Path $script:assets 'SHA256SUMS'), (('0' * 64) + "  $archive`n"))
     $rejected = $false
     try { & (Join-Path $root 'install.ps1') -InstallDir $directory -NoModifyPath } catch { $rejected = $_.Exception.Message -match 'checksum mismatch' }

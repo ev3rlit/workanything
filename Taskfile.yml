@@ -172,7 +172,21 @@ tasks:
     env:
       RUSTUP_TOOLCHAIN: '1.88.0'
     cmds:
-      - cargo build --locked --release -p wa-cli
+      - cmd: cargo build --locked --release -p wa-cli
+        platforms: [darwin, linux]
+      - task: build:cli:release:windows
+        platforms: [windows]
+
+  build:cli:release:windows:
+    desc: Windows CLI의 C runtime을 정적으로 링크하고 native 패키징 경로에 복사
+    platforms: [windows]
+    env:
+      RUSTUP_TOOLCHAIN: '1.88.0'
+      RUSTFLAGS: '-C target-feature=+crt-static'
+    cmds:
+      - cargo build --locked --release -p wa-cli --target x86_64-pc-windows-msvc
+      - >-
+        node -e "const fs=require('node:fs'); fs.mkdirSync('target/release',{recursive:true}); fs.copyFileSync('target/x86_64-pc-windows-msvc/release/wa.exe','target/release/wa.exe');"
 
   release:build:
     desc: 테스트 없이 태그 준비→네이티브·웹 빌드→패키지 검사·압축
