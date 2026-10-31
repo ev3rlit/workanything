@@ -45,7 +45,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_all_platforms_required(self):
         self.artifacts()
-        self.assertEqual(len(release.validate_artifacts(self.root, self.expected)), 8)
+        self.assertEqual(len(release.validate_artifacts(self.root, self.expected)), 2 * len(release.TARGETS))
         next(self.root.glob("*.json")).unlink()
         with self.assertRaises(ValueError):
             release.validate_artifacts(self.root, self.expected)
@@ -109,7 +109,7 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(release, "OUTPUT", self.root), patch.object(release, "identity", return_value=self.expected):
             expected, files = release.collect()
         self.assertEqual(expected, self.expected)
-        self.assertEqual(len(files), 9)
+        self.assertEqual(len(files), 2 * len(release.TARGETS) + 1)
         for line in (self.root / "SHA256SUMS").read_text().splitlines():
             checksum, name = line.split("  ")
             self.assertEqual(release.digest(self.root / name), checksum)

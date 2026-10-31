@@ -110,12 +110,12 @@ tasks:
       - python3 scripts/release/release.py package
 
   release:collect:
-    desc: 네 플랫폼의 동일 태그·커밋·SHA256 검사와 릴리즈 목록 생성
+    desc: 설정된 플랫폼의 동일 태그·커밋·SHA256 검사와 릴리즈 목록 생성
     cmds:
       - python3 scripts/release/release.py collect
 
   release:publish:
-    desc: 완성된 네 플랫폼을 원격 태그 확인 후 GitHub Release로 게시
+    desc: 완성된 플랫폼을 원격 태그 확인 후 GitHub Release로 게시
     cmds:
       - python3 scripts/release/release.py publish
 

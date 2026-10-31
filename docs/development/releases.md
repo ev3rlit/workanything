@@ -2,6 +2,10 @@
 
 React/Electron 앱과 공통 Rust 서버·CLI를 같은 커밋에서 빌드한다. 기존 egui 앱의 소스·패키징·데이터·명령은 유지한다. [소스 관리와 제외 목록](source-control.md)을 함께 참고한다.
 
+## 이번 릴리즈 범위
+
+2026-10-31 결정: `v0.1.0-rc.1`은 macOS Apple Silicon (ARM64)만 빌드·게시한다. workflow matrix와 릴리즈 도구의 필수 대상은 `darwin-arm64` 하나다. 아래 네 플랫폼 표와 설명은 기존 멀티 플랫폼 설계이며, Intel·Linux·Windows 배포는 이번 판에서 실행하지 않는다. 다시 확대할 때 matrix와 필수 대상을 함께 변경한다.
+
 ## 배포 순서
 
 배포할 변경을 커밋하고 원격 저장소에 push한 다음 그 커밋에 태그를 붙여 push한다. 아래 버전과 커밋은 실제 배포 대상으로 바꾼다.

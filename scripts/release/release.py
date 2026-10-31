@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / ".analysis/release/state.json"
 OUTPUT = ROOT / "dist/releases"
-TARGETS = {"darwin-arm64", "darwin-x64", "linux-x64", "win32-x64"}
+TARGETS = {"darwin-arm64"}
 RUST = "1.88.0"
 
 
@@ -213,10 +213,10 @@ def collect():
     checksums.write_text("".join(f"{digest(file)}  {file.name}\n" for file in files), encoding="utf-8")
     (OUTPUT / "RELEASE_NOTES.md").write_text(
         f"WorkAnything {expected['tag']}\n\n소스 커밋: `{expected['commit']}`\n\n"
-        "macOS Apple Silicon/Intel, Linux x64, Windows x64용 Electron 앱입니다.\n"
-        "macOS/Linux는 tar.gz, Windows는 zip을 풀어 실행하세요. SHA256SUMS로 다운로드를 확인할 수 있습니다.\n\n"
-        "macOS는 ad-hoc 서명이며 Developer ID 공증을 하지 않았습니다. Windows는 서명하지 않았습니다. "
-        "OS의 신뢰 확인이 필요할 수 있습니다. Windows 실기·전체 GUI 검증은 이 빌드에 포함되지 않습니다.\n",
+        "이번 릴리즈는 macOS Apple Silicon (ARM64)용 Electron 앱입니다.\n"
+        "tar.gz를 풀어 WorkAnything.app을 실행하세요. SHA256SUMS로 다운로드를 확인할 수 있습니다.\n\n"
+        "macOS는 ad-hoc 서명이며 Developer ID 공증을 하지 않았습니다. "
+        "OS의 신뢰 확인이 필요할 수 있습니다. 전체 GUI 검증은 이 빌드에 포함되지 않습니다.\n",
         encoding="utf-8")
     print(f"OK: {len(TARGETS)} platforms, {len(files)} files, SHA256SUMS")
     return expected, [*files, checksums]
