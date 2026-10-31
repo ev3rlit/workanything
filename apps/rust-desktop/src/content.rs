@@ -1931,10 +1931,24 @@ mod tests {
         text.height = 100.;
         text.text = "Wide words wrap 한글🙂".into();
         text.color = "#000000".into();
-        text.data = json!({"design":{"typography":{"size":16,"lineHeight":1.5}}});
+        text.data = json!({"design":{"typography":{"family":"WA Text Fixture","size":16,"lineHeight":1.5}}});
         let mut raw = [parent, text];
         let original = serde_json::to_vec(&raw).unwrap();
         let mut content = Content::default();
+        // Keep wrapping/clipping independent of fonts installed on a headless CI host.
+        let mut font = raw[1].clone();
+        font.kind = "font".into();
+        font.data = json!({"font":{"family":"WA Text Fixture","url":"/api/assets/text-fixture"}});
+        content
+            .fonts(
+                &[wa_canvas::Asset {
+                    reference: "/api/assets/text-fixture".into(),
+                    mime: "font/ttf".into(),
+                    bytes: include_bytes!("../../../crates/wa-webview/third_party/pdfjs/standard_fonts/LiberationSans-Regular.ttf").to_vec(),
+                }],
+                &[font],
+            )
+            .unwrap();
         let scene = content.render_plan(&raw, &[]).unwrap();
         assert!(content.text_layouts["wrapped"].1.lines.len() > 1);
         assert!(scene.layers[0].svg.contains("-text-clip"));

@@ -40,7 +40,6 @@ jobs:
 
   services:
     name: Build CLI ${{ matrix.target }}
-    needs: checks
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:

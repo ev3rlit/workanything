@@ -34,9 +34,9 @@ runs:
         path: |
           .cache/cargo
           target
-        key: ${{ runner.os }}-${{ runner.arch }}-rust188-compact-v1-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+        key: ${{ runner.os }}-${{ runner.arch }}-rust188-compact-v1-${{ inputs.rust }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
         restore-keys: |
-          ${{ runner.os }}-${{ runner.arch }}-rust188-compact-v1-${{ hashFiles('Cargo.lock') }}-
+          ${{ runner.os }}-${{ runner.arch }}-rust188-compact-v1-${{ inputs.rust }}-${{ hashFiles('Cargo.lock') }}-
     - if: inputs.rust == 'native'
       shell: bash
       run: task ci:setup

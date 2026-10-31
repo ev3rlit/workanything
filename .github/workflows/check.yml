@@ -47,6 +47,14 @@ jobs:
           retention-days: 30
           compression-level: 0
 
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: failure()
+        with:
+          path: |
+            .cache/cargo
+            target
+          key: ${{ runner.os }}-${{ runner.arch }}-rust188-compact-v1-native-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+
   web:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
