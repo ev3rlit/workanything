@@ -2,7 +2,7 @@ name: Workspace tools and caches
 description: Install pinned tools and restore dependency caches without running tests or builds
 inputs:
   rust:
-    description: none, format, or native
+    description: none, format, cli (toolchain only), or native (Linux GUI dependencies)
     default: none
   npm:
     description: Install locked npm dependencies
@@ -29,18 +29,18 @@ runs:
           .cache/playwright
         key: ${{ runner.os }}-${{ runner.arch }}-npm-${{ hashFiles('package-lock.json') }}
     - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-      if: inputs.rust == 'native' && env.ACT != 'true'
+      if: (inputs.rust == 'native' || inputs.rust == 'cli') && env.ACT != 'true'
       with:
         path: |
           .cache/cargo
           target
-        key: ${{ runner.os }}-${{ runner.arch }}-rust188-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+        key: ${{ runner.os }}-${{ runner.arch }}-rust188-compact-v1-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
         restore-keys: |
-          ${{ runner.os }}-${{ runner.arch }}-rust188-${{ hashFiles('Cargo.lock') }}-
+          ${{ runner.os }}-${{ runner.arch }}-rust188-compact-v1-${{ hashFiles('Cargo.lock') }}-
     - if: inputs.rust == 'native'
       shell: bash
       run: task ci:setup
-    - if: inputs.rust == 'format'
+    - if: inputs.rust == 'format' || inputs.rust == 'cli'
       shell: bash
       run: task ci:toolchain
     - if: inputs.npm == 'true'

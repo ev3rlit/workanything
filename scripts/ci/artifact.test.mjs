@@ -60,15 +60,17 @@ test('uncommitted source cannot be labeled as a clean commit artifact', async t 
 });
 test('Rust artifact preserves executable permissions between jobs', async t => {
   const { cwd, run } = await fixture(t);
-  const dir = path.join(cwd, 'target/debug');
-  await mkdir(dir, { recursive: true });
-  for (const name of ['wa-server', 'wa']) {
-    await writeFile(path.join(dir, name), 'fixture');
-    await chmod(path.join(dir, name), 0o755);
+  for (const kind of ['rust', 'services']) {
+    const dir = path.join(cwd, kind === 'services' ? 'target/release' : 'target/debug');
+    await mkdir(dir, { recursive: true });
+    for (const name of ['wa-server', 'wa']) {
+      await writeFile(path.join(dir, name), 'fixture');
+      await chmod(path.join(dir, name), 0o755);
+    }
+    assert.equal(run('pack', kind).status, 0);
+    await rm(dir, { recursive: true });
+    const unpacked = run('unpack', kind);
+    assert.equal(unpacked.status, 0, unpacked.stderr);
+    assert.equal((await stat(path.join(dir, 'wa'))).mode & 0o777, 0o755);
   }
-  assert.equal(run('pack', 'rust').status, 0);
-  await rm(dir, { recursive: true });
-  const unpacked = run('unpack', 'rust');
-  assert.equal(unpacked.status, 0, unpacked.stderr);
-  assert.equal((await stat(path.join(dir, 'wa'))).mode & 0o777, 0o755);
 });

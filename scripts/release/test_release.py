@@ -19,13 +19,14 @@ class ReleaseTests(unittest.TestCase):
         self.expected = {"tag": "v1.2.3-rc.1", "version": "1.2.3-rc.1", "commit": "a" * 40}
 
     def artifacts(self):
-        for target in release.TARGETS:
-            suffix = ".zip" if target == "win32-x64" else ".tar.gz"
-            stem = f"workanything-{self.expected['version']}-{target}"
-            archive = self.root / (stem + suffix)
+        for kind, target in release.REQUIRED:
+            filename = release.artifact_filename(kind, target, self.expected['version'])
+            suffix = ".dmg" if kind == "desktop" else (".zip" if target == "win32-x64" else ".tar.gz")
+            stem = filename.removesuffix(suffix)
+            archive = self.root / filename
             archive.write_bytes(target.encode())
             release.write_json(self.root / (stem + ".json"), {
-                **self.expected, "target": target, "archive": archive.name,
+                **self.expected, "kind": kind, "target": target, "archive": archive.name,
                 "bytes": archive.stat().st_size, "sha256": release.digest(archive),
             })
 
@@ -45,7 +46,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_all_platforms_required(self):
         self.artifacts()
-        self.assertEqual(len(release.validate_artifacts(self.root, self.expected)), 2 * len(release.TARGETS))
+        self.assertEqual(len(release.validate_artifacts(self.root, self.expected)), 2 * len(release.REQUIRED))
         next(self.root.glob("*.json")).unlink()
         with self.assertRaises(ValueError):
             release.validate_artifacts(self.root, self.expected)
@@ -55,6 +56,19 @@ class ReleaseTests(unittest.TestCase):
         next(self.root.glob("*.tar.gz")).write_bytes(b"corrupt")
         with self.assertRaises(ValueError):
             release.validate_artifacts(self.root, self.expected)
+
+    def test_desktop_cannot_substitute_for_standalone_cli(self):
+        self.artifacts()
+        (self.root / "workanything-cli-darwin-arm64.json").unlink()
+        with self.assertRaises(ValueError):
+            release.validate_artifacts(self.root, self.expected)
+
+    def test_installer_must_match_the_tagged_source(self):
+        self.artifacts()
+        (self.root / "install.sh").write_text("unexpected installer")
+        with patch.object(release, "OUTPUT", self.root), patch.object(release, "identity", return_value=self.expected):
+            with self.assertRaises(ValueError):
+                release.collect()
 
     def test_mixed_commits_rejected(self):
         self.artifacts()
@@ -109,7 +123,7 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(release, "OUTPUT", self.root), patch.object(release, "identity", return_value=self.expected):
             expected, files = release.collect()
         self.assertEqual(expected, self.expected)
-        self.assertEqual(len(files), 2 * len(release.TARGETS) + 1)
+        self.assertEqual(len(files), 2 * len(release.REQUIRED) + 3)
         for line in (self.root / "SHA256SUMS").read_text().splitlines():
             checksum, name = line.split("  ")
             self.assertEqual(release.digest(self.root / name), checksum)

@@ -18,7 +18,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / ".analysis/release/state.json"
 OUTPUT = ROOT / "dist/releases"
-TARGETS = {"darwin-arm64"}
+TARGETS = {"darwin-arm64", "darwin-x64", "linux-x64", "win32-x64"}
+DESKTOP_TARGETS = {"darwin-arm64"}
+REQUIRED = {("desktop", target) for target in DESKTOP_TARGETS} | {("cli", target) for target in TARGETS}
 RUST = "1.88.0"
 
 
@@ -149,6 +151,8 @@ def package():
     state = read_json(STATE)
     current = identity()
     os_name, arch, target = native_target()
+    if target not in DESKTOP_TARGETS:
+        raise ValueError("이번 데스크톱 배포 대상은 macOS ARM64입니다.")
     if state != {**current, "target": target}:
         raise ValueError("빌드 시작 후 태그·커밋·플랫폼이 변경되었습니다.")
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -163,20 +167,27 @@ def package():
         bundle = verify_bundle(manifest)
         if identity() != current:
             raise ValueError("패키징 도중 소스가 변경되었습니다.")
-        basename = f"workanything-{state['version']}-{target}"
-        filename = basename + (".zip" if os_name == "win32" else ".tar.gz")
-        archive_bundle(bundle, OUTPUT / filename, os_name)
+        basename = f"workanything-desktop-{state['version']}-{target}"
+        filename = basename + ".dmg"
+        run(["node", "scripts/release/dmg.mjs", bundle, OUTPUT / filename])
         # Build provenance contains no machine-local absolute paths.
         public_manifest = {key: value for key, value in manifest.items() if key not in {"appPath", "executable"}}
         public_manifest.update(state)
+        public_manifest["kind"] = "desktop"
         public_manifest.update({"archive": filename, "sha256": digest(OUTPUT / filename),
                                 "bytes": (OUTPUT / filename).stat().st_size,
-                                "validation": ["production web manifest hashes", "bundled Rust hashes", "bundled wa-server/wa --help"],
+                                "validation": ["production web manifest hashes", "bundled Rust hashes", "mounted DMG signature and Applications link", "mounted wa-server/wa --help"],
                                 "limits": ["GUI/OS integration is not tested by this packaging job.",
                                            "macOS uses ad-hoc signing; no Developer ID or notarization.",
-                                           "Windows is unsigned; archives are portable, not installers."]})
+                                           "DMG installs by dragging WorkAnything.app into Applications."]})
         write_json(OUTPUT / f"{basename}.json", public_manifest)
         print(f"Release artifact: {OUTPUT / filename}")
+
+
+def artifact_filename(kind, target, version):
+    if kind == "desktop":
+        return f"workanything-desktop-{version}-{target}.dmg"
+    return f"workanything-cli-{target}" + (".zip" if target == "win32-x64" else ".tar.gz")
 
 
 def validate_artifacts(directory, expected):
@@ -185,22 +196,24 @@ def validate_artifacts(directory, expected):
     for path in manifests:
         value = read_json(path)
         target = value.get("target")
-        if target not in TARGETS or target in seen:
-            raise ValueError("릴리즈 플랫폼이 중복되었거나 지원 대상이 아닙니다.")
+        kind = value.get("kind")
+        key = (kind, target)
+        if key not in REQUIRED or key in seen:
+            raise ValueError("릴리즈 제품·플랫폼이 중복되었거나 지원 대상이 아닙니다.")
         if any(value.get(key) != item for key, item in expected.items()):
             raise ValueError("서로 다른 태그·커밋의 산출물이 섞였습니다.")
-        suffix = ".zip" if target == "win32-x64" else ".tar.gz"
-        filename = f"workanything-{expected['version']}-{target}{suffix}"
+        filename = artifact_filename(kind, target, expected["version"])
+        suffix = ".dmg" if kind == "desktop" else (".zip" if target == "win32-x64" else ".tar.gz")
         if value.get("archive") != filename or path.name != filename.removesuffix(suffix) + ".json":
             raise ValueError("예상하지 않은 산출물 이름입니다.")
         archive = directory / filename
         if archive.is_symlink() or not archive.is_file() or archive.stat().st_size != value.get("bytes") or digest(archive) != value.get("sha256"):
             raise ValueError(f"산출물 크기·SHA256 불일치: {filename}")
-        seen.add(target)
+        seen.add(key)
         files.extend([archive, path])
-    if seen != TARGETS:
-        raise ValueError(f"모든 플랫폼이 완료되어야 합니다. 누락: {sorted(TARGETS - seen)}")
-    unexpected = set(directory.iterdir()) - set(files) - {directory / "SHA256SUMS", directory / "RELEASE_NOTES.md"}
+    if seen != REQUIRED:
+        raise ValueError(f"모든 제품·플랫폼이 완료되어야 합니다. 누락: {sorted(REQUIRED - seen)}")
+    unexpected = set(directory.iterdir()) - set(files) - {directory / name for name in ["SHA256SUMS", "RELEASE_NOTES.md", "install.sh", "install.ps1"]}
     if unexpected:
         raise ValueError("릴리즈 디렉터리에 예상하지 않은 파일이 있습니다.")
     return sorted(files)
@@ -209,16 +222,30 @@ def validate_artifacts(directory, expected):
 def collect():
     expected = identity()
     files = validate_artifacts(OUTPUT, expected)
+    for name in ["install.sh", "install.ps1"]:
+        source, destination = ROOT / name, OUTPUT / name
+        if destination.exists() or destination.is_symlink():
+            if destination.is_symlink() or not destination.is_file() or destination.read_bytes() != source.read_bytes():
+                raise ValueError("설치 스크립트가 현재 태그의 소스와 다릅니다.")
+        else:
+            shutil.copyfile(source, destination)
+        files.append(destination)
     checksums = OUTPUT / "SHA256SUMS"
     checksums.write_text("".join(f"{digest(file)}  {file.name}\n" for file in files), encoding="utf-8")
     (OUTPUT / "RELEASE_NOTES.md").write_text(
         f"WorkAnything {expected['tag']}\n\n소스 커밋: `{expected['commit']}`\n\n"
-        "이번 릴리즈는 macOS Apple Silicon (ARM64)용 Electron 앱입니다.\n"
-        "tar.gz를 풀어 WorkAnything.app을 실행하세요. SHA256SUMS로 다운로드를 확인할 수 있습니다.\n\n"
+        "데스크톱: macOS Apple Silicon (ARM64) DMG를 열어 WorkAnything.app을 Applications로 옮기세요.\n"
+        "CLI: macOS ARM64/Intel, Linux x64, Windows x64용 독립 압축 파일을 제공합니다.\n"
+        "SHA256SUMS로 다운로드를 확인할 수 있습니다. 데스크톱에는 서버·CLI가 계속 포함됩니다.\n\n"
+        "외부 CLI 설치 (공개 배포용 명령; 현재 저장소는 비공개이므로 익명 다운로드 불가):\n\n"
+        "macOS / Linux:\n```sh\n"
+        f"curl -fsSL https://raw.githubusercontent.com/ev3rlit/workanything/{expected['tag']}/install.sh | sh -s -- --version {expected['tag']}\n```\n\n"
+        "Windows PowerShell:\n```powershell\n"
+        f"& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/ev3rlit/workanything/{expected['tag']}/install.ps1'))) -Version '{expected['tag']}'\n```\n\n"
         "macOS는 ad-hoc 서명이며 Developer ID 공증을 하지 않았습니다. "
         "OS의 신뢰 확인이 필요할 수 있습니다. 전체 GUI 검증은 이 빌드에 포함되지 않습니다.\n",
         encoding="utf-8")
-    print(f"OK: {len(TARGETS)} platforms, {len(files)} files, SHA256SUMS")
+    print(f"OK: {len(REQUIRED)} product/target packages, {len(files)} files, SHA256SUMS")
     return expected, [*files, checksums]
 
 

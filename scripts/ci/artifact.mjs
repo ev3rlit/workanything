@@ -5,11 +5,11 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { validateWebBuild } from '../../apps/web/build-ready.mjs';
 
 const [action, kind] = process.argv.slice(2);
-assert(['pack', 'unpack'].includes(action) && ['web', 'rust'].includes(kind), 'Expected pack|unpack web|rust');
+assert(['pack', 'unpack'].includes(action) && ['web', 'rust', 'services'].includes(kind), 'Expected pack|unpack web|rust|services');
 const directory = '.analysis/ci-artifacts';
 const provenance = `${directory}/${kind}-source.txt`;
 const archive = `${directory}/${kind}.tar.gz`;
-const roots = kind === 'web' ? ['apps/web/dist'] : ['target/debug/wa-server', 'target/debug/wa'];
+const roots = kind === 'web' ? ['apps/web/dist'] : kind === 'services' ? ['target/release/wa-server', 'target/release/wa'] : ['target/debug/wa-server', 'target/debug/wa'];
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 await mkdir(directory, { recursive: true });
 if (action === 'pack') {

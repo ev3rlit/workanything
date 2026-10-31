@@ -1,5 +1,7 @@
 # WorkAnything 문서
 
+[앱·CLI 설치](development/install-cli.md)는 DMG와 독립 CLI, macOS/Linux·Windows 한 줄 설치 명령과 현재 비공개 배포의 접근 제한을 설명한다.
+
 [본문 직접 이동과 더블 클릭 조작](features/panel-simplification/object-direct-interaction-2026-10-30.md)은 이동 핸들 제거, 편집/실행 입력 분리와 취소·undo·잠금 검증을 기록한다.
 
 [발표·PDF 분리](features/panel-simplification/presentation-focus-2026-10-30.md)는 헤더의 직접 발표, 보기 메뉴의 간결한 구성, 내보내기의 PDF와 실제 파일 순서 검증을 기록한다.

@@ -1,4 +1,4 @@
-name: Tagged desktop release
+name: Tagged app and CLI release
 
 on:
   push:
@@ -38,11 +38,66 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  build:
-    name: Package macOS ARM64
+  services:
+    name: Build CLI ${{ matrix.target }}
     needs: checks
-    runs-on: macos-15
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: darwin-arm64
+          - runner: macos-15-intel
+            target: darwin-x64
+          - runner: ubuntu-24.04
+            target: linux-x64
+          - runner: windows-2025
+            target: win32-x64
+    env:
+      WA_RELEASE_TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          rust: cli
+          npm: 'false'
+      - run: task release:prepare
+      - if: matrix.target == 'darwin-arm64'
+        run: task build:services:release
+      - if: matrix.target != 'darwin-arm64'
+        run: task build:cli:release
+      - run: task release:package:cli
+      - if: runner.os != 'Windows'
+        run: task release:install:test:native
+      - if: runner.os == 'Windows'
+        run: task release:install:test:windows
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-cli-${{ matrix.target }}
+          path: dist/releases/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - if: matrix.target == 'darwin-arm64'
+        run: task ci:artifact -- pack services
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: matrix.target == 'darwin-arm64'
+        with:
+          name: native-darwin-arm64
+          path: .analysis/ci-artifacts/services.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
+  desktop:
+    name: Package desktop DMG
+    needs: [checks, services]
+    runs-on: macos-15
+    timeout-minutes: 30
     permissions:
       contents: read
       actions: read
@@ -54,29 +109,31 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
-          rust: native
+          name: native-darwin-arm64
+          path: .analysis/ci-artifacts
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: product-web
           path: .analysis/ci-artifacts
           run-id: ${{ needs.checks.outputs.run-id }}
           github-token: ${{ github.token }}
+      - run: task ci:artifact -- unpack services
       - run: task ci:artifact -- unpack web
       - run: task release:prepare
-      - run: task build:services:release
       - run: task browser:install
       - run: task release:package
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: release-darwin-arm64
+          name: release-desktop-darwin-arm64
           path: dist/releases/*
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
 
   publish:
-    needs: [checks, build]
+    needs: [checks, services, desktop]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -99,8 +156,9 @@ jobs:
           version: '3.51.1'
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
-          name: release-darwin-arm64
+          pattern: release-*
           path: dist/releases
+          merge-multiple: true
       - run: task release:publish
         env:
           GH_TOKEN: ${{ github.token }}

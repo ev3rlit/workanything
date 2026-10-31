@@ -131,6 +131,21 @@ tasks:
     cmds:
       - python3 -m unittest discover -s scripts/release -p 'test_*.py' -v
       - node --test scripts/tests/desktop-package-config.test.mjs
+      - node --test scripts/release/install.test.mjs scripts/release/cli-package.test.mjs
+
+  release:install:test:windows:
+    desc: Windows의 실제 CLI ZIP으로 PowerShell 설치·손상 거부 검사
+    platforms: [windows]
+    cmds:
+      - pwsh -NoProfile -File scripts/release/install.test.ps1
+
+  release:install:test:native:
+    desc: 현재 Unix host의 실제 CLI로 외부 설치·PATH·손상 거부 검사
+    platforms: [darwin, linux]
+    env:
+      WA_INSTALL_TEST_BINARY: '{{.ROOT_DIR}}/target/release/wa'
+    cmds:
+      - node --test scripts/release/install.test.mjs
 
   release:check:
     desc: 릴리즈 도구·공통 서버/CLI lint·React/데스크톱 단위 검사
@@ -152,6 +167,13 @@ tasks:
     cmds:
       - cargo build --locked --release -p wa-server -p wa-cli
 
+  build:cli:release:
+    desc: 서버·Electron 없이 배포용 CLI만 lock 기반 빌드
+    env:
+      RUSTUP_TOOLCHAIN: '1.88.0'
+    cmds:
+      - cargo build --locked --release -p wa-cli
+
   release:build:
     desc: 테스트 없이 태그 준비→네이티브·웹 빌드→패키지 검사·압축
     cmds:
@@ -159,6 +181,7 @@ tasks:
       - task: build:services:release
       - task: build:web
       - task: release:package
+      - task: release:package:cli
 
   release:prepare:
     desc: 깨끗한 태그 커밋·호스트와 출력 경로 확인
@@ -166,9 +189,14 @@ tasks:
       - python3 scripts/release/release.py prepare
 
   release:package:
-    desc: 준비된 Rust·웹의 Electron 패키징·기본 실행·해시 검사와 압축
+    desc: 준비된 Rust·웹의 Electron·DMG 패키징과 마운트·실행 검사
     cmds:
       - python3 scripts/release/release.py package
+
+  release:package:cli:
+    desc: 현재 호스트의 CLI·버전·의존성 고지를 독립 tar.gz/ZIP으로 패키징
+    cmds:
+      - node scripts/release/cli-package.mjs
 
   release:ci:
     desc: 동일 커밋의 main Product checks 성공 확인 (선택 run ID 재확인)
