@@ -95,7 +95,8 @@ function createProgressiveStreams(options) {
       typeof payload.prompt !== "string" ||
       !payload.prompt.trim() ||
       Buffer.byteLength(payload.prompt) > 20000 ||
-      (payload.outputFormat !== undefined && !["ui-spec", "ui-scoped-patches"].includes(payload.outputFormat)) ||
+      (payload.outputFormat !== undefined &&
+        !["ui-spec", "ui-scoped-patches"].includes(payload.outputFormat)) ||
       (payload.profileVersion !== undefined &&
         !/^[a-f0-9]{64}$/.test(payload.profileVersion))
     )
@@ -129,10 +130,19 @@ function createProgressiveStreams(options) {
         options.directory,
         `ui-request-${randomBytes(12).toString("hex")}.json`,
       );
-      await writeFile(input, JSON.stringify({ prompt: payload.prompt, ...(payload.outputFormat ? {outputFormat:payload.outputFormat} : {}) }), {
-        mode: 0o600,
-        flag: "wx",
-      });
+      await writeFile(
+        input,
+        JSON.stringify({
+          prompt: payload.prompt,
+          ...(payload.outputFormat
+            ? { outputFormat: payload.outputFormat }
+            : {}),
+        }),
+        {
+          mode: 0o600,
+          flag: "wx",
+        },
+      );
       // The CLI must use the same reviewed profile even if settings change
       // between this check and process startup. This file remains device-private.
       frozenConfig = path.join(

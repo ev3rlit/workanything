@@ -220,10 +220,14 @@ function info() {
     versions: process.versions,
   };
 }
-const htmlInput = require("./html-input.cjs").createHtmlInputGate({ window: () => mainWindow, origin: () => uiOrigin });
+const htmlInput = require("./html-input.cjs").createHtmlInputGate({
+  window: () => mainWindow,
+  origin: () => uiOrigin,
+});
 function safeSession(target) {
-  target.setPermissionRequestHandler((contents, permission, callback, details) =>
-    callback(htmlInput.allows(contents, permission, details)),
+  target.setPermissionRequestHandler(
+    (contents, permission, callback, details) =>
+      callback(htmlInput.allows(contents, permission, details)),
   );
   target.setPermissionCheckHandler((contents, permission, _origin, details) =>
     htmlInput.allows(contents, permission, details),
@@ -781,7 +785,9 @@ const personalActions = new Set([
   "deletePersonalTransfer",
   "savePersonalRecovery",
 ]);
-ipcMain.handle("desktop:html-input", (event, nonce, active) => htmlInput.set(event, nonce, active));
+ipcMain.handle("desktop:html-input", (event, nonce, active) =>
+  htmlInput.set(event, nonce, active),
+);
 ipcMain.handle("desktop:window-visibility-state", async (event) => {
   if (
     !mainWindow ||

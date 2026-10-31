@@ -3,14 +3,19 @@ const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("workanythingPersonal", {
   setHtmlInput: async (nonce, active) => {
     let result;
-    try { result = await ipcRenderer.invoke("desktop:html-input", nonce, active); }
-    catch (error) {
+    try {
+      result = await ipcRenderer.invoke("desktop:html-input", nonce, active);
+    } catch (error) {
       if (/No handler registered/.test(error.message ?? ""))
-        throw Error("데스크톱 실행 프로세스가 이전 버전입니다. 앱을 완전히 종료한 뒤 다시 실행해 주세요.");
+        throw Error(
+          "데스크톱 실행 프로세스가 이전 버전입니다. 앱을 완전히 종료한 뒤 다시 실행해 주세요.",
+        );
       throw error;
     }
     if (result?.contract !== "workanything.html-input.v1")
-      throw Error("HTML 입력과 데스크톱 실행 버전이 다릅니다. 앱을 완전히 종료한 뒤 다시 실행해 주세요.");
+      throw Error(
+        "HTML 입력과 데스크톱 실행 버전이 다릅니다. 앱을 완전히 종료한 뒤 다시 실행해 주세요.",
+      );
   },
   onWindowVisibility: (callback) => {
     if (typeof callback !== "function") return () => {};

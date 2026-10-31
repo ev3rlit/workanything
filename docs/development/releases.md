@@ -4,7 +4,7 @@ React/Electron 앱과 공통 Rust 서버·CLI를 같은 커밋에서 빌드한�
 
 ## 이번 릴리즈 범위
 
-2026-10-31 결정: `v0.1.0-rc.1`은 macOS Apple Silicon (ARM64)만 빌드·게시한다. workflow matrix와 릴리즈 도구의 필수 대상은 `darwin-arm64` 하나다. 아래 네 플랫폼 표와 설명은 기존 멀티 플랫폼 설계이며, Intel·Linux·Windows 배포는 이번 판에서 실행하지 않는다. 다시 확대할 때 matrix와 필수 대상을 함께 변경한다.
+2026-10-31 결정: `v0.1.0-rc.1`과 수정판 `v0.1.0-rc.2`는 macOS Apple Silicon (ARM64)만 빌드·게시한다. workflow matrix와 릴리즈 도구의 필수 대상은 `darwin-arm64` 하나다. 아래 네 플랫폼 표와 설명은 기존 멀티 플랫폼 설계이며, Intel·Linux·Windows 배포는 이번 판에서 실행하지 않는다. 다시 확대할 때 matrix와 필수 대상을 함께 변경한다.
 
 ## 배포 순서
 
@@ -29,6 +29,8 @@ git push origin v0.1.0
 
 네 작업이 모두 성공한 경우에만 publish job이 같은 태그·커밋·모든 플랫폼·파일 크기·SHA256을 확인한다. 파일별 manifest와 `SHA256SUMS`도 첨부한다. 게시 직전 GitHub API로 원격 태그가 여전히 같은 커밋인지 확인한다. `gh release create --verify-tag`는 draft에 파일을 올린 후 게시한다. prerelease 태그는 GitHub prerelease로 표시하고 latest로 승격하지 않는다. 기존 Release·태그·파일은 덮어쓰지 않는다. 실패로 draft가 남은 경우 운영자가 확인·정리한 뒤 다시 실행한다.
 
+2026-10-31 CI 수정: Electron 파일 5개의 포맷 불일치를 정리하고 `release:check`에도 전체 포맷 검사를 포함했다. ARM64 runner의 웹 빌드는 기본 약 2GiB V8 힙 한도로 중단되어 `build:web`에 4096MiB 한도를 명시했다. 기존 실패 태그는 보존하고 수정판은 `v0.1.0-rc.2`로 배포한다.
+
 ## 로컬에서 같은 명령 실행
 
 Rustup, Node 22.16, Python 3.11+, Task 3.51.1과 OS의 C/C++ toolchain이 필요하다. Linux runner는 build-essential, macOS는 Xcode Command Line Tools, Windows는 Visual Studio C++/Windows SDK를 사용한다. `release:setup`은 Rust 1.88.0·npm lock과 Chromium을 설치하고 Linux에서는 Chromium의 OS 의존성도 설치한다. 서버/CLI 빌드는 GTK/WebKit 및 별도 egui 앱 빌드를 요구하지 않는다.
@@ -40,7 +42,7 @@ WA_RELEASE_TAG=v0.1.0 task release:build
 
 PowerShell에서는 `$env:WA_RELEASE_TAG = 'v0.1.0'`을 설정한 뒤 같은 task를 실행한다. 현재 checkout은 해당 태그의 깨끗한 커밋이어야 한다. `dist/releases/`가 이미 채워졌으면 이전 파일을 다른 위치에 보관하고 비운 뒤 실행한다. 기존 산출물을 자동 삭제하지 않는다. `CARGO_TARGET_DIR`/cross target은 지원하지 않으며 호스트 OS/아키텍처에서 빌드한다. Windows ARM64는 현재 고정 QuickJS binding에 없으므로 배포 대상에 넣지 않는다.
 
-`release:build`는 준비 확인 → `release:check` → `build:services:release` → `build:web` → 패키징 순서다. `release:check`는 릴리즈 계약·CI helper 테스트, 서버/CLI clippy, React 타입·단위 검사와 Electron 정책 단위 검사를 실행한다. 이 단위 검사와 실제 GUI·실시간 협업의 실행 근거는 구분한다. GitHub Actions에는 runner·도구 설치 action·artifact 전달·권한과 task 호출만 둔다. 2026-10-24 사용자 요청으로 전용 `verify` 계열 태스크와 그 실행 자동화를 제거했다.
+`release:build`는 준비 확인 → `release:check` → `build:services:release` → `build:web` → 패키징 순서다. `release:check`는 전체 포맷 검사와 릴리즈 계약·CI helper 테스트, 서버/CLI clippy, React 타입·단위 검사와 Electron 정책 단위 검사를 실행한다. 이 단위 검사와 실제 GUI·실시간 협업의 실행 근거는 구분한다. GitHub Actions에는 runner·도구 설치 action·artifact 전달·권한과 task 호출만 둔다. 2026-10-24 사용자 요청으로 전용 `verify` 계열 태스크와 그 실행 자동화를 제거했다.
 
 네 플랫폼 파일을 같은 `dist/releases/`에 모아 `task release:collect`로 확인한다. `GITHUB_REPOSITORY=owner/repo`, 쓰기 권한이 있는 `GH_TOKEN`, 같은 원격 태그를 준비한 `task release:publish`는 실제 GitHub Release를 게시한다. 보통은 workflow의 `contents: write` 토큰으로 실행한다. 일반 build job은 읽기 권한만 가진다.
 

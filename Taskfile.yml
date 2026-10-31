@@ -86,6 +86,7 @@ tasks:
     env:
       RUSTUP_TOOLCHAIN: '1.88.0'
     cmds:
+      - task: fmt
       - task: release:test
       - task: ci:test
       - cargo clippy --locked -p wa-server -p wa-cli --bins -- -D warnings
@@ -376,6 +377,8 @@ tasks:
 
   build:web:
     desc: 웹 앱만 타입 검사·production 빌드
+    env:
+      NODE_OPTIONS: '--max-old-space-size=4096'
     cmds:
       - python3 scripts/dev/product.py web-build
 
