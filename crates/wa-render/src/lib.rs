@@ -111,6 +111,93 @@ fn font_assets(assets: &[Asset], objects: &[Object]) -> Vec<Asset> {
 }
 
 mod text_layout;
+/// Generic platform names (e.g. Arial/Times New Roman) may be absent on Linux.
+/// Resolve only missing aliases, using the same database for shaping and SVG ink.
+fn configure_generic_fonts(fonts: &mut resvg::usvg::fontdb::Database) {
+    use resvg::usvg::fontdb::{Family, Query};
+    if [Family::SansSerif, Family::Serif, Family::Monospace]
+        .iter()
+        .all(|family| {
+            fonts
+                .query(&Query {
+                    families: &[*family],
+                    ..Default::default()
+                })
+                .is_some()
+        })
+    {
+        return;
+    }
+    let fallback = fonts
+        .faces()
+        .flat_map(|face| face.families.iter().map(|(name, _)| name.clone()))
+        .min();
+    for (family, candidates) in [
+        (
+            Family::SansSerif,
+            &[
+                "Liberation Sans",
+                "DejaVu Sans",
+                "Noto Sans",
+                "Arial",
+                "Helvetica",
+            ][..],
+        ),
+        (
+            Family::Serif,
+            &[
+                "Liberation Serif",
+                "DejaVu Serif",
+                "Noto Serif",
+                "Times New Roman",
+                "Times",
+                "Georgia",
+            ][..],
+        ),
+        (
+            Family::Monospace,
+            &[
+                "Liberation Mono",
+                "DejaVu Sans Mono",
+                "Noto Sans Mono",
+                "Courier New",
+                "Menlo",
+                "Monaco",
+                "Consolas",
+            ][..],
+        ),
+    ] {
+        if fonts
+            .query(&Query {
+                families: &[family],
+                ..Default::default()
+            })
+            .is_some()
+        {
+            continue;
+        }
+        let resolved = candidates
+            .iter()
+            .copied()
+            .find(|name| {
+                fonts
+                    .query(&Query {
+                        families: &[Family::Name(name)],
+                        ..Default::default()
+                    })
+                    .is_some()
+            })
+            .or(fallback.as_deref());
+        if let Some(name) = resolved {
+            match family {
+                Family::SansSerif => fonts.set_sans_serif_family(name),
+                Family::Serif => fonts.set_serif_family(name),
+                Family::Monospace => fonts.set_monospace_family(name),
+                _ => {}
+            }
+        }
+    }
+}
 pub struct Rasterizer {
     options: resvg::usvg::Options<'static>,
     font_aliases: std::collections::HashMap<String, Vec<resvg::usvg::fontdb::ID>>,
@@ -125,6 +212,7 @@ impl Default for Rasterizer {
                 .get_or_init(|| {
                     let mut fonts = resvg::usvg::fontdb::Database::new();
                     fonts.load_system_fonts();
+                    configure_generic_fonts(&mut fonts);
                     std::sync::Arc::new(fonts)
                 })
                 .clone(),
@@ -320,6 +408,9 @@ impl Rasterizer {
                         .extend(ids.iter().copied());
                 }
             }
+        }
+        if !assets.is_empty() {
+            configure_generic_fonts(self.options.fontdb_mut());
         }
         self.font_aliases = aliases.clone();
         let default = resvg::usvg::FontResolver::default_font_selector();
@@ -872,6 +963,67 @@ pub fn slides_pdf_visual(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn generic_font_fallback_renders_ink_without_platform_default_families() {
+        use resvg::usvg::fontdb::{Database, Family, Query};
+        let mut fonts = Database::new();
+        fonts.load_font_data(
+            include_bytes!(
+                "../../wa-webview/third_party/pdfjs/standard_fonts/LiberationSans-Regular.ttf"
+            )
+            .to_vec(),
+        );
+        assert!(fonts
+            .query(&Query {
+                families: &[Family::SansSerif],
+                ..Default::default()
+            })
+            .is_none());
+        configure_generic_fonts(&mut fonts);
+        let mut renderer = Rasterizer::default();
+        renderer.options.fontdb = std::sync::Arc::new(fonts);
+        let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><g id="own"><text x="0" y="80" font-size="80">WWWW</text></g></svg>"#;
+        let ids = HashSet::from(["own".into()]);
+        let bounds = renderer.text_ink_bounds(svg, &ids).unwrap();
+        assert!(
+            bounds.contains_key("own"),
+            "Loaded font has no usable generic alias"
+        );
+        let pixels = image::load_from_memory(&renderer.svg(svg, 1.).unwrap())
+            .unwrap()
+            .to_rgba8();
+        assert!(pixels.pixels().filter(|pixel| pixel[3] > 20).count() > 100);
+    }
+    #[test]
+    fn generic_font_fallback_preserves_a_resolvable_caller_family() {
+        use resvg::usvg::fontdb::{Database, Family, Language, Query};
+        let mut fonts = Database::new();
+        fonts.load_font_data(
+            include_bytes!(
+                "../../wa-webview/third_party/pdfjs/standard_fonts/LiberationSans-Regular.ttf"
+            )
+            .to_vec(),
+        );
+        let mut face = fonts.faces().next().unwrap().clone();
+        face.families = vec![("Caller Typeface".into(), Language::English_UnitedStates)];
+        let caller = fonts.push_face_info(face);
+        fonts.set_sans_serif_family("Caller Typeface");
+        configure_generic_fonts(&mut fonts);
+        assert_eq!(fonts.family_name(&Family::SansSerif), "Caller Typeface");
+        assert_eq!(
+            fonts.query(&Query {
+                families: &[Family::SansSerif],
+                ..Default::default()
+            }),
+            Some(caller)
+        );
+        assert!(fonts
+            .query(&Query {
+                families: &[Family::Serif],
+                ..Default::default()
+            })
+            .is_some());
+    }
     #[test]
     fn raw_extension_fields_named_like_visuals_stay_literal_in_every_portable_metadata() {
         let object: Object=serde_json::from_value(serde_json::json!({"id":"custom","kind":"plugin:opaque","x":0,"y":0,"width":120,"height":60,"data":{"__materializedEffect":"vendor-value-not-a-PNG","__nativeTextSpec":{"unknown":[1,2,3]},"__nativeTextLayout":{"vendor":true}}})).unwrap();

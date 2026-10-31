@@ -26,8 +26,8 @@ quality·rust·web은 병렬 실행한다. integration은 rust·web 성공 후 �
 
 ```sh
 git push origin main
-git tag -a v0.1.0-rc.3 -m "WorkAnything 0.1.0-rc.3" <배포할-커밋-SHA>
-git push origin v0.1.0-rc.3
+git tag -a v0.1.0-rc.4 -m "WorkAnything 0.1.0-rc.3" <배포할-커밋-SHA>
+git push origin v0.1.0-rc.4
 ```
 
 [release workflow](../../.github/workflows/release.yml)는 `v*` 태그 push에서 다음 순서로 실행한다.
@@ -58,7 +58,7 @@ DMG를 열어 앱을 Applications로 옮긴다. 자동 업데이트·Developer I
 ```sh
 task release:setup
 task release:check
-WA_RELEASE_TAG=v0.1.0-rc.3 task release:build
+WA_RELEASE_TAG=v0.1.0-rc.4 task release:build
 ```
 
 로컬 macOS ARM64 `release:build`는 `release:prepare` → `build:services:release` → `build:web` → `release:package` → `release:package:cli`다. 이는 현재 host의 패키징이며 네 CLI를 모두 만들었다는 뜻이 아니다. 다른 host의 CLI는 `release:prepare` → `build:cli:release` → `release:package:cli`로 만든다. CI는 공통 웹과 ARM64 native artifact를 받으므로 데스크톱 job에서 소스 빌드를 반복하지 않는다. `release:check`는 로컬 선택 검사 명령이며 게시 전의 전체 Product checks 성공 조건을 대신하지 않는다. `release:prepare`는 깨끗한 태그 커밋·host·빈 출력 경로를 요구한다. 산출물은 `dist/releases/`에 생기며 기존 파일을 자동 삭제하지 않는다.
@@ -67,7 +67,7 @@ WA_RELEASE_TAG=v0.1.0-rc.3 task release:build
 
 2026-10-31의 `v0.1.0-rc.1`은 Electron 포맷 불일치와 ARM64 웹 빌드의 약 2GiB V8 힙 한도 문제로 실패했다. 수정판 `v0.1.0-rc.2`는 게시되었다. `build:web`의 4096MiB 힙 한도와 이전 실패 태그·증거는 유지한다. 이번 CI 구조 변경을 rc.2 실행의 검증 결과로 소급하지 않는다.
 
-Linux CI에서 보존 Rust 클라이언트의 텍스트 pixel 검사가 host 기본 폰트에 의존해 실패한 항목은 기존 LiberationSans fixture를 명시 등록하도록 바꿨다. 실제 줄바꿈·클리핑·픽셀 수·원본 문서 불변 검사는 유지한다. 해당 폰트의 LICENSE_LIBERATION을 확인했고 사용 범위는 테스트 binary다.
+Linux CI에서 보존 Rust 클라이언트의 텍스트 pixel 검사가 host 기본 폰트에 의존해 실패한 항목은 기존 LiberationSans fixture를 명시 등록하도록 바꿨다. 실제 줄바꿈·클리핑·픽셀 수·원본 문서 불변 검사는 유지한다. 후속 wa-render 검사에서는 설치되지 않은 기본 Times New Roman/Arial 별칭 때문에 실제 글자 경계가 사라지는 문제도 재현했다. 로드된 폰트 중에서 누락된 generic family만 연결하도록 고쳤고, 사용자 지정 family 보존과 실제 ink/pixel 회귀 검사를 추가했다. rc.3은 이 CI 실패로 게시가 차단되었으며 기존 태그는 보존한다. 해당 폰트의 LICENSE_LIBERATION을 확인했고 사용 범위는 테스트 binary다.
 
 이번 변경의 로컬 검사: 설치·CLI 패키징 fixture는 서로 다른 OS/아키텍처 선택·PATH·해시 손상·기존 파일 보존을 확인한다. 보존된 기존 .app으로 실제 DMG 생성·read-only 마운트·서명·Applications 링크·내장 서버/CLI 실행과 detach를 확인했다. 이는 새 태그의 앱 소스·Windows·Linux native 배포 검증이 아니다. 로컬 macOS ARM64의 서버/CLI release 빌드, 실제 CLI·의존성 고지 패키징, 실제 CLI로 외부 설치 테스트 6개도 통과했다. PowerShell 7.6.9의 공식 ARM64 runtime(hash 확인)으로 두 스크립트 구문과 비 Windows host의 설치 로직 fixture를 확인했다. 이는 Windows PE 실행 검증이 아니며 Windows native 설치와 다른 세 CLI 빌드는 새 릴리즈 runner의 실행 결과로 별도 판정한다.
 

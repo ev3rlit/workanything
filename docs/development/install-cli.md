@@ -41,11 +41,11 @@ macOS/Linux에서는 현재 셸에 맞는 설정 파일에 PATH를 한 번 추�
 시험판은 명시적으로 버전을 지정한다. 아래 태그는 실제 게시된 버전으로 바꾼다. 스크립트 자체도 같은 태그로 고정할 수 있다.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ev3rlit/workanything/main/install.sh | sh -s -- --version v0.1.0-rc.3
+curl -fsSL https://raw.githubusercontent.com/ev3rlit/workanything/main/install.sh | sh -s -- --version v0.1.0-rc.4
 ```
 
 ```powershell
-& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/ev3rlit/workanything/main/install.ps1'))) -Version 'v0.1.0-rc.3'
+& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/ev3rlit/workanything/main/install.ps1'))) -Version 'v0.1.0-rc.4'
 ```
 
 POSIX 설치기는 `--bin-dir /absolute/path`, `--no-modify-path`, `--force`를 지원한다. PowerShell은 `-InstallDir 'C:\absolute\path'`, `-NoModifyPath`, `-Force`를 지원한다. `force`는 기존 다른 실행 파일 교체를 명시적으로 허용하는 옵션이다. 업데이트도 같은 설치기를 다시 실행한다. 새 CLI는 같은 사용자 폴더의 이전 CLI를 교체하며 데스크톱 앱·개인 문서·계정·서버 설정을 변경하지 않는다.
