@@ -1,5 +1,13 @@
 # 외부 에이전트에서 WorkAnything 사용하기
 
+## 앱 사용자용 대표 스킬
+
+```sh
+npx skills add https://github.com/ev3rlit/workanything --skill workanything -g
+```
+
+[workanything](workanything/SKILL.md)은 연결과 주요 작업 안내를 폴더 안에 함께 제공하는 설치용 스킬이다. 저장소 checkout 없이 사용할 수 있고 별도 팩 등록은 필요하지 않다. 현재 비공개 GitHub 접근, 프로젝트/에이전트별 설치와 검사 범위는 [스킬 설치 안내](../docs/development/install-skills.md)를 따른다. 아래 여섯 기능별 스킬과 상세 문서는 기존 저장소 연동 절차로 보존한다.
+
 ## 요구 구체화·디자인 제안
 
 [design-ui](design-ui/SKILL.md)는 요청이 시안인지 실제 실행물인지 문맥으로 구분하고, 모호한 경우 질문하며 필요한 UI 스타일·디자인 방향을 제안하는 스킬 초안이다. 사용자의 외부 AI 도구에서 수행하며 앱 내 채팅은 요구하지 않는다. 명확한 요청에 필수 설문·스타일 승인 절차를 추가하지 않는다.
@@ -8,7 +16,7 @@
 
 이 폴더는 사용자가 이미 쓰는 에이전트·모델이 실제 `wa` CLI를 호출하는 절차다. WorkAnything 모델 구독이나 AI 크레딧을 구입하지 않는다. 사용하는 외부 도구의 기존 구독·API 한도·요금과 자체 호스팅 비용은 별개다.
 
-먼저 저장소의 `task build`로 CLI와 앱을 빌드한다. 외부 도구가 `wa --help`를 실행할 수 있도록 `target/debug`의 실행 파일을 PATH에 추가하거나 설치한 배포본의 경로를 사용한다. 서버 주소는 `WA_SERVER`로 지정한다.
+앱 사용자는 배포된 앱의 내장 CLI 명령을 복사하거나 독립 CLI 설치본을 사용한다. 개발 checkout에서 빌드할 때는 `task build`와 `target/debug`를 사용할 수 있지만 사용자 스킬 설치의 필수 절차는 아니다. 데스크톱 개인 owner 옵션과 팀 서버의 `WA_SERVER` 연결을 구분한다.
 
 ## 로그인 없는 개인 문서
 

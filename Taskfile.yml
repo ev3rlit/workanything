@@ -11,6 +11,11 @@ env:
   WA_TASK_ARGS: '{{.CLI_ARGS}}'
 
 tasks:
+  skills:check:
+    desc: 실제 skills CLI 1.7.4로 대표 스킬 탐색·격리 설치·참조 검사 (Node 22.20+, 최초 네트워크)
+    cmds:
+      - npm exec --yes --package=skills@1.7.4 -- node scripts/skills/check.mjs
+
   templates:html:build:
     desc: 고정 Three.js vendor와 작은 블록 게임에서 단일 HTML 템플릿 생성
     cmds:

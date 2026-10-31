@@ -1,5 +1,7 @@
 # WorkAnything 문서
 
+[외부 에이전트 스킬 설치](development/install-skills.md)는 `npx skills` GitHub 설치, 대표 workanything 스킬, 비공개 접근과 선택적인 Pack 배포의 차이를 설명한다.
+
 [앱·CLI 설치](development/install-cli.md)는 DMG와 독립 CLI, macOS/Linux·Windows 한 줄 설치 명령과 현재 비공개 배포의 접근 제한을 설명한다.
 
 [본문 직접 이동과 더블 클릭 조작](features/panel-simplification/object-direct-interaction-2026-10-30.md)은 이동 핸들 제거, 편집/실행 입력 분리와 취소·undo·잠금 검증을 기록한다.

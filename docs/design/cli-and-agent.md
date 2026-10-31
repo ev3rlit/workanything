@@ -145,6 +145,8 @@ ID는 생성·목록 응답에서 얻는다. 제목·배열 순서와 구분한�
 
 ## 장치 작업 공간과 skill
 
+외부 에이전트용 배포 진입점은 [workanything](../../skills/workanything/SKILL.md)이며 `npx skills add https://github.com/ev3rlit/workanything --skill workanything -g`로 설치한다. 상대 참조를 자체 폴더에 보관한다. [설치·Pack 범위](../development/install-skills.md)와 아래 장치 원문 등록을 구분한다.
+
 `workspace attach --canvas <id> --workspace <논리-id> --path <경로>`는 서버의 캔버스 접근을 확인하고 경로를 canonicalize해 장치 설정에만 저장한다. 일반 checkout과 기존 Git worktree를 연결한다. 프로세스 실행·저장소 변경·worktree 생성·서버 공개는 수행하지 않는다.
 
 `workspace status`는 실제 경로 존재와 읽기 전용 `git rev-parse`로 source revision·repository root·common git dir을 확인한다. Git 저장소가 아니면 null이다. `detach`는 binding만 제거한다. 공유할 정보는 논리 workspace ID·저장소 식별자·상대 파일 경로·선택 revision이며 절대 경로·포트·PID·환경변수·token은 공유 문서에 저장하지 않는다. workspace 명령은 공유 mutation을 보내지 않는다. 실행 preview의 freshness·실행 권한·원격 접속은 이 binding으로 검증되지 않는다.

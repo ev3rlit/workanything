@@ -20,6 +20,14 @@ irm https://raw.githubusercontent.com/ev3rlit/workanything/main/install.ps1 | ie
 
 설치 위치·지원 아키텍처·시험판 버전 지정은 [CLI 설치 안내](docs/development/install-cli.md)를 따른다.
 
+## 외부 에이전트용 스킬 설치
+
+```sh
+npx skills add https://github.com/ev3rlit/workanything --skill workanything -g
+```
+
+데스크톱 연결·캔버스 편집·UI 시안 선택 피드백·관리형 IDE 절차를 에이전트에 설치한다. 현재 비공개 저장소이므로 기존 Git 접근 권한이 있는 환경에서 설치한다. 별도 스킬 팩 등록은 필요하지 않으며, [설치 범위·팩과의 차이](docs/development/install-skills.md)를 따른다.
+
 **2026-10-27 UI 시안:** [별도 UI 시안 오브젝트](docs/features/ui-design-surface/README.md)를 구현했다. Tailwind CSS 반응형 정본의 전체 페이지·화면/상태·개인 기기 보기를 제공하고, 내부 요소를 선택한 뒤 외부 AI와 실제 CLI로 현재 시안을 수정한다. 브라우저 개인 작업은 일회용 CLI 연결 파일, Electron 개인 작업은 기존 owner, 팀 문서는 계정 권한을 사용한다. [design-ui 스킬](skills/design-ui/SKILL.md), 혼합 발표·모의 테스트와 기존 HTML·IDE를 함께 유지한다. [실행 근거와 제한](docs/features/ui-design-surface/implementation.md)·[UDS 완료 상태](docs/features/ui-design-surface/TODO.md)를 기록했다. 실제 macOS IME까지 확인했으며 미실행 플랫폼·기존 포맷 실패와 다른 피처 인수는 별도로 유지한다.
 
 **캔버스 IDE 구현 진행:** 개인 도킹·관리형 파일·같은 파일의 코드/CSV/JSON 보기와 정적 HTML/CSS/JS 실행을 제공한다. Three.js 게임·독립 HUD와 일반 웹 예제는 동일 코어를 사용한다. [새 검증 기록](docs/features/canvas-ide/validation.md)은 실제 두 사용자·CLI·복원·Electron 범위를 구분하며, 완전한 네트워크 차단·전문 IDE 도구·별도 설치는 [후속 TODO](docs/features/canvas-ide/TODO.md)에 남긴다. 실행 호스트는 `task ide:host`로 명시적으로 연결한다.
