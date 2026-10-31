@@ -73,6 +73,16 @@ Windows 정적 runtime은 [Rust linkage](https://doc.rust-lang.org/reference/lin
 
 분리 근거: GitHub 공식 문서의 [job 간 artifact 전달](https://docs.github.com/en/actions/tutorials/store-and-share-data), [같은 SHA의 workflow 실행 조회](https://docs.github.com/en/rest/actions/workflow-runs), [실패 job 재실행](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)을 따른다.
 
+## 레퍼런스 소스 비교
+
+2026-10-31에 고정 checkout을 읽기 전용으로 비교했다. 외부 설치기·workflow 자체는 실행하지 않았고 코드를 복사하지 않았다.
+
+| 프로젝트·commit | 확인 파일 | WorkAnything에 적용한 판단 |
+| --- | --- | --- |
+| OpenPencil `d155cd08c09cdb79f4c0a2c733dc5f9376765abd` | [install-op.sh](../../reference/openpencil/scripts/install-op.sh), [install-op.ps1](../../reference/openpencil/scripts/install-op.ps1) | OS별 독립 CLI와 고정 파일명, 설치·해시 검사 분리를 확인했다. 우리 설치기는 사용자 폴더와 필수 SHA256SUMS를 사용한다. Windows runtime 설치 대신 정적 CRT 링크와 DLL 검사를 선택했다. |
+| Desigma `db4a3cdcac0a2445d2d5ee06c79ef5451c2405ab` | [release.yml](../../reference/desigma/.github/workflows/release.yml) | OS별 native 빌드와 사람용 DMG·스크립트용 압축 파일 구분을 확인했다. 우리 데스크톱 범위는 ARM64만 유지하고 CLI는 네 native target으로 나눈다. |
+| FigCraft `594dc8c6cf50a03b6d88abce877794f286f759b9` | [release.yml](../../reference/figcraft/.github/workflows/release.yml) | org 공통 workflow·서명 비밀정보·버전 전달 경계를 확인했다. 우리 작업 순서는 루트 Taskfile에 유지하고 외부 action을 SHA에 고정한다. |
+
 ## 검증과 지원 경계
 
 아래는 2026-10-23의 로컬 변경 검증 기록이다. `release:verify:bundle`, `refs:verify`는 2026-10-24에 제거된 당시 명령이며 현재 실행 안내가 아니다. 결과·manifest·원본은 보존한다.
