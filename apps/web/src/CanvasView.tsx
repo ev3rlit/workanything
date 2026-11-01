@@ -2228,7 +2228,15 @@ export default function CanvasView({
             </div>
           ))}
           {marquee ? (
-            <div className="selection-marquee" style={marquee} />
+            <div
+              className="selection-marquee"
+              style={{
+                left: marquee.x,
+                top: marquee.y,
+                width: marquee.width,
+                height: marquee.height,
+              }}
+            />
           ) : null}
           {state.peers
             .filter((peer) => peer.cursor)
