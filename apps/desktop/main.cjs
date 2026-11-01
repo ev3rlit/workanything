@@ -2,6 +2,7 @@ const {
   app,
   BrowserWindow,
   Menu,
+  Notification,
   dialog,
   ipcMain,
   session,
@@ -38,6 +39,41 @@ const {
 const { createDeviceProcess } = require("./device-relay.cjs");
 const { desktopDevelopment } = require("./development.cjs");
 const { createProgressiveStreams } = require("./progressive-stream.cjs");
+const { checkForUpdate } = require("./updates.cjs");
+let availableUpdate = null;
+let updateCheck = null;
+let updateMessage = "";
+let updateNotice;
+
+async function refreshUpdate() {
+  if (updateCheck) return updateCheck;
+  updateCheck = (async () => {
+    updateMessage = "업데이트 확인 중…";
+    update({});
+    try {
+      const found = await checkForUpdate(app.getVersion());
+      const changed = found && found.version !== availableUpdate?.version;
+      availableUpdate = found;
+      updateMessage = found ? "" : "새 정식 버전이 없습니다.";
+      menu();
+      if (changed && Notification.isSupported()) {
+        updateNotice = new Notification({
+          title: "WorkAnything 업데이트",
+          body: `${found.version} 다운로드`,
+        });
+        updateNotice.on("click", () => void shell.openExternal(found.url));
+        updateNotice.show();
+      }
+    } catch {
+      updateMessage =
+        "업데이트를 확인하지 못했습니다. 잠시 후 다시 시도하세요.";
+    } finally {
+      updateCheck = null;
+      update({});
+    }
+  })();
+  return updateCheck;
+}
 
 const development = desktopDevelopment(app.isPackaged, process.env, __dirname);
 app.setName(development ? "WorkAnything Dev" : "WorkAnything");
@@ -218,6 +254,9 @@ function info() {
     personalAgentConfig: agentConfigPath,
     runtimeError: state.runtimeError ?? "",
     versions: process.versions,
+    appVersion: app.getVersion(),
+    availableUpdate,
+    updateMessage,
   };
 }
 const htmlInput = require("./html-input.cjs").createHtmlInputGate({
@@ -707,8 +746,20 @@ async function unloadMain() {
 function menu() {
   const template = [
     {
-      label: "WorkAnything",
+      label: availableUpdate ? "WorkAnything · 새 버전" : "WorkAnything",
       submenu: [
+        {
+          label: availableUpdate
+            ? `${availableUpdate.version} 다운로드…`
+            : "업데이트 확인…",
+          click: () => {
+            if (availableUpdate) void shell.openExternal(availableUpdate.url);
+            else {
+              openSettings();
+              void refreshUpdate();
+            }
+          },
+        },
         {
           label: "연결 설정…",
           accelerator: "CmdOrCtrl+,",
@@ -1141,6 +1192,14 @@ ipcMain.handle("desktop:settings", async (event, action, value) => {
   )
     throw new Error("설정 화면에서만 사용할 수 있습니다.");
   if (action === "get") return info();
+  if (action === "check-update") {
+    await refreshUpdate();
+    return info();
+  }
+  if (action === "download-update") {
+    if (availableUpdate) await shell.openExternal(availableUpdate.url);
+    return info();
+  }
   if (action === "save") {
     if (!value || !["local", "remote"].includes(value.mode))
       throw new Error("연결 모드를 확인하세요.");
@@ -1262,5 +1321,10 @@ app
     runtimeApproved = config.runtimeEnabled !== false;
     menu();
     await connect();
+    if (app.isPackaged && !testMode) {
+      void refreshUpdate();
+      const timer = setInterval(() => void refreshUpdate(), 6 * 60 * 60 * 1000);
+      timer.unref();
+    }
   })
   .catch(showFailure);

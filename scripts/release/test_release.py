@@ -128,18 +128,28 @@ class ReleaseTests(unittest.TestCase):
             checksum, name = line.split("  ")
             self.assertEqual(release.digest(self.root / name), checksum)
 
+    def test_missing_public_token_stops_before_collecting_or_publishing(self):
+        with patch.dict(os.environ, {"WA_RELEASE_TOKEN": ""}), patch.object(release, "collect") as collect, patch.object(release, "run") as command:
+            with self.assertRaises(ValueError):
+                release.publish()
+            collect.assert_not_called()
+            command.assert_not_called()
+
     def test_remote_tag_moved_stops_publish(self):
-        with patch.object(release, "collect", return_value=(self.expected, [])), patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"}), patch.object(release, "run", return_value="b" * 40) as command:
+        with patch.object(release, "collect", return_value=(self.expected, [])), patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo", "WA_RELEASE_TOKEN": "test-public-token"}), patch.object(release, "run", return_value="b" * 40) as command:
             with self.assertRaises(ValueError):
                 release.publish()
             self.assertEqual(command.call_count, 1)
             self.assertEqual(command.call_args.args[0][:2], ["gh", "api"])
 
-    def test_publish_prerelease_does_not_replace_or_create_tag(self):
-        with patch.object(release, "collect", return_value=(self.expected, [])), patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo"}), patch.object(release, "run", side_effect=[self.expected["commit"], None]) as command:
+    def test_publish_prerelease_uses_public_repo_without_source_history(self):
+        with patch.object(release, "collect", return_value=(self.expected, [])), patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo", "WA_RELEASE_TOKEN": "test-public-token"}), patch.object(release, "run", side_effect=[self.expected["commit"], None]) as command:
             release.publish()
         args = command.call_args.args[0]
-        self.assertIn("--verify-tag", args)
+        self.assertNotIn("--verify-tag", args)
+        self.assertIn("ev3rlit/workanything-releases", args)
+        self.assertEqual(args[args.index("--target") + 1], "main")
+        self.assertEqual(command.call_args.kwargs["env"]["GH_TOKEN"], "test-public-token")
         self.assertIn("--prerelease", args)
         self.assertIn("--latest=false", args)
         self.assertNotIn("--clobber", args)
