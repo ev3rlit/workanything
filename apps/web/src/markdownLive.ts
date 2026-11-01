@@ -17,6 +17,7 @@ import {
 } from "@codemirror/view";
 import { syntaxTree } from "@codemirror/language";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
+import { fencedCodeLanguages } from "./codeHighlight";
 import { decodeString } from "micromark-util-decode-string";
 import { normalizeIdentifier } from "micromark-util-normalize-identifier";
 
@@ -1031,6 +1032,10 @@ const theme = EditorView.baseTheme({
 
 /** Source-preserving live Markdown. Pass the existing yCollab/UndoManager separately. */
 export function markdownLive(options: MarkdownLiveOptions = {}): Extension {
+  const fencedParser = markdown({
+    base: markdownLanguage,
+    codeLanguages: fencedCodeLanguages,
+  }).language.parser;
   let openedAnchor: Element | null = null;
   const linkGesture = (
     event: MouseEvent,
@@ -1151,6 +1156,7 @@ export function markdownLive(options: MarkdownLiveOptions = {}): Extension {
     EditorState.lineSeparator.of("\n"),
     markdown({
       base: markdownLanguage,
+      codeLanguages: fencedCodeLanguages,
       completeHTMLTags: false,
       pasteURLAsLink: false,
       extensions: {
@@ -1176,7 +1182,7 @@ export function markdownLive(options: MarkdownLiveOptions = {}): Extension {
             if (from < range.to) parseRanges.push({ from, to: range.to });
           }
           return changed
-            ? markdownLanguage.parser.startParse(input, [], parseRanges)
+            ? fencedParser.startParse(input, [], parseRanges)
             : inner;
         },
       },

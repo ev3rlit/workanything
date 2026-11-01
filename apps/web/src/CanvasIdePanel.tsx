@@ -65,11 +65,7 @@ const message = (failure: unknown) =>
     ? failure.message
     : "작업을 완료하지 못했습니다. 다시 시도하세요.";
 function languageFor(path: string) {
-  return /\.[cm]?js$/.test(path)
-    ? "javascript"
-    : /\.tsx?$/.test(path)
-      ? "typescript"
-      : "plain";
+  return path;
 }
 function FileRevision({ file }: { file: CanvasObject }) {
   const [revision, setRevision] = useState<{

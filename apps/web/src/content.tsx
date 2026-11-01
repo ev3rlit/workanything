@@ -11,7 +11,11 @@ import {
 import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers, placeholder } from "@codemirror/view";
 import { defaultKeymap } from "@codemirror/commands";
-import { javascript } from "@codemirror/lang-javascript";
+import {
+  codeHighlight,
+  codeHighlightStyle,
+  embeddedCodeHighlightStyle,
+} from "./codeHighlight";
 import { markdownLive } from "./markdownLive";
 import {
   applyMarkdownAction,
@@ -126,9 +130,7 @@ export function CollaborativeText({
     syntax = useRef(new Compartment());
   const syntaxExtensions = () => [
     lineNumbers({ formatNumber: (number) => String(number + startLine - 1) }),
-    ...(["javascript", "typescript"].includes(language ?? "javascript")
-      ? [javascript({ typescript: language === "typescript" })]
-      : []),
+    codeHighlight(language ?? "javascript"),
   ];
   useEffect(() => {
     const text = session.objects.get(objectId)?.get("text") as
@@ -142,6 +144,7 @@ export function CollaborativeText({
       state: EditorState.create({
         doc: text.toString(),
         extensions: [
+          markdown ? embeddedCodeHighlightStyle : codeHighlightStyle,
           ...(managedFile && code && ideViewId
             ? [ideLanguageExtension(session, objectId, ideViewId)]
             : []),

@@ -78,10 +78,6 @@ export default function CodeReferencePanel({
               ))}
             </select>
           </label>
-          <p className="fine-print">
-            JavaScript·TypeScript 구문 강조를 제공합니다. 다른 언어는 선택한
-            언어를 표시하고 원문과 행 번호를 보존합니다.
-          </p>
           <label className="field-label">
             저장소 식별자
             <input
