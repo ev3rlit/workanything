@@ -1,5 +1,7 @@
 # WorkAnything 문서
 
+[프로젝트 폴더·파일 연결](features/project-folders/README.md)은 여러 로컬 폴더의 파일을 캔버스에 연결하고 같은 원본을 편집한다. 툴바의 내부 오브젝트와 폴더의 실제 파일 생성을 구분하며 외부 변경·충돌·공유 경계를 유지한다. [Electron 구현·새 검증](features/project-folders/implementation.md)과 [PF-01~12 잔여 인수](features/project-folders/TODO.md)를 구분한다.
+
 [외부 에이전트 스킬 설치](development/install-skills.md)는 `npx skills` GitHub 설치, 대표 workanything 스킬, 비공개 접근과 선택적인 Pack 배포의 차이를 설명한다.
 
 [앱·CLI 설치](development/install-cli.md)는 DMG와 독립 CLI, macOS/Linux·Windows 한 줄 설치 명령과 현재 비공개 배포의 접근 제한을 설명한다.

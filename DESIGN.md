@@ -78,6 +78,8 @@ components:
 
 오브젝트는 한 번 클릭해 선택하고 본문 드래그로 이동한다. 별도 이동 핸들은 두지 않는다. 더블 클릭 또는 Enter로 편집/내부 조작에 진입하고 Escape로 돌아온다. HTML은 기존 두 번 Escape와 명시적 실행 계약을 유지한다. 섹션·그룹은 내부 작업물을 가리지 않는 테두리로 이동한다. [직접 조작 계약과 실행 근거](docs/features/panel-simplification/object-direct-interaction-2026-10-30.md)를 따른다.
 
+프로젝트 폴더의 탐색·배치와 연결 파일의 편집은 [파일 연결 계약](docs/features/project-folders/README.md)을 따른다. 폴더 위치는 툴팁으로 확인하고 파일 연결 표시는 내용과 구분한다. 기존 툴바 생성은 내부 저장을 유지한다. 연결 HTML도 더블 클릭/Enter로 입력하고 Escape로 캔버스에 복귀한다.
+
 ## Elevation & Depth
 
 패널은 1px 경계선으로 구분한다. 도구 모음·선택 작업·대화상자에는 약한 아래 방향 그림자를 사용한다. 일반 도형과 텍스트는 평면이고 포스트잇에는 가벼운 그림자를 둔다.

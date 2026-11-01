@@ -1,5 +1,21 @@
 # WorkAnything TODO
 
+## 신규 피처 — 프로젝트 폴더·파일 연결 (2026-11-01)
+
+- [x] 자동 저장 후속 구현: 입력 후 750ms, 충돌/IME/저장 중 추가 입력 보존. 타입·핵심 단위 테스트만 실행했으며 사용자 요청으로 E2E는 생략했다.
+
+- [x] 구문 강조: 코드 오브젝트·연결 파일·IDE·Markdown 위지윅/Raw에 공통 언어 감지와 지연 파서 로딩 적용. [단위·Electron 검증](docs/features/project-folders/implementation.md)의 실제 언어/화면 범위를 구분한다.
+
+- [x] Markdown 후속 통합: 기존 내부 문서와 파일 문서가 같은 편집기·서식 도구·위지윅/Raw 토글을 사용한다. 모드 전환·undo/redo·파일 저장의 [새 인수 기록](docs/features/project-folders/implementation.md)을 남겼다.
+
+프로젝트에 여러 로컬 폴더를 연결하고 파일을 드래그해 캔버스에 배치한다. 툴바 생성은 기존 내부 저장을 유지하며, 폴더에서 파일을 생성해도 자동 배치하지 않는다. 연결 오브젝트 편집은 실제 원본에 저장하고 외부 변경도 반영한다. [기능 문서](docs/features/project-folders/README.md)·[상세 TODO](docs/features/project-folders/TODO.md). Electron 개인 경로를 구현하고 실제 파일 저장·외부 변경·충돌 복구를 확인했다. [새 구현·실행 기록](docs/features/project-folders/implementation.md)의 범위를 전체 PF·플랫폼·협업 인수와 구분한다.
+
+- [ ] PF-01~04: 다중 폴더·장치별 연결/저장 계약, 폴더 탐색·파일 생성·드래그 배치·원본 보존.
+- [ ] PF-05~08: Markdown·텍스트·코드·Mermaid 원본 편집·외부 변경/충돌, 이미지 연결과 HTML 상대 자원·격리 실행.
+- [ ] PF-09~12: 삭제/이동·권한·재시작 복구, 명시 공유·이식 경계, 실제 Electron 왕복·플랫폼·기존 기능 회귀 인수.
+
+## 기존 진행 기록
+
 **2026-10-30 오브젝트 직접 조작:** 별도 이동 핸들을 없애고 본문 클릭/드래그·더블 클릭/Enter 조작·Escape 복귀로 통일했다. [직접 조작 구현과 검증](docs/features/panel-simplification/object-direct-interaction-2026-10-30.md)의 웹 범위와 실제 Electron·전문 실행 호스트의 후속 인수를 구분한다.
 
 **2026-10-30 발표·PDF 분리:** 헤더 발표는 바로 시작하며 구성은 보기 메뉴, PDF는 문서 내보내기로 분리했다. 설명·중복 제목·빈 선택 제어를 줄이고 실제 PDF의 발표 순서를 수정했다. [반복 리뷰·검증 범위](docs/features/panel-simplification/presentation-focus-2026-10-30.md)를 따른다. Markdown의 기존 정적 출력 서식과 과거 전체 E2E의 이전 UI 선택자는 후속 정리가 필요하다.

@@ -1,5 +1,9 @@
 # 문서 오브젝트의 즉시 Markdown 편집
 
+**2026-11-01 구문 강조:** 코드 오브젝트·연결 파일·IDE와 공통으로 [CodeMirror 언어 목록](https://github.com/codemirror/language-data)의 `@codemirror/language-data` 6.5.2(MIT)를 사용한다. 파서는 필요한 언어만 로컬 번들에서 지연 로딩한다. Markdown은 코드 펜스의 언어명/별칭(예: `python`, `py`, `ts`, `csharp`)을 사용하며 위지윅에서는 코드 영역만 색칠하고 Raw에서는 Markdown 문법도 강조한다. 파일은 확장자를 사용하고 알 수 없는 언어/일반 텍스트에는 임의 언어를 추측하지 않는다. 새 문서·색상 토큰·정규식 파서를 만들지 않으며 기존 LF/CRLF 위치 보존 처리를 유지한다. [공식 언어 지원 API](https://codemirror.net/docs/ref/#language.LanguageDescription)와 [Markdown의 codeLanguages](https://codemirror.net/docs/ref/#lang-markdown.markdown)를 따른다.
+
+**2026-11-01 후속:** 서식 도구 오른쪽의 Raw/위지윅 전환을 추가했다. 아래의 초기 모드 버튼 생략 방향을 이 결정으로 대체한다. 내부 문서와 [로컬 연결 Markdown](../features/project-folders/README.md)은 같은 편집기·서식 도구·기본 크기를 사용하며, 정본 저장만 기존 Y.Text 또는 실제 파일로 구분한다. 모드 전환은 표시 확장만 교체하고 본문·커서·undo를 유지한다. 연결 파일은 같은 도구 줄에 원본 위치 아이콘과 저장 버튼을 표시하고 별도 Markdown 편집기를 두지 않는다.
+
 기준일: 2026-10-24. React/Electron의 `markdown` 오브젝트에 대한 후속 변경이다. 기존 Rust 문서 편집기와 검증 기록은 유지한다.
 
 ## 동작과 선택
