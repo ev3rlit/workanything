@@ -600,7 +600,7 @@ class MarkdownTable extends WidgetType {
     );
   }
   get estimatedHeight() {
-    return Math.min(360, this.rows.length * 36 + 12);
+    return this.rows.length * 36 + 12;
   }
   toDOM(view: EditorView) {
     const document = view.dom.ownerDocument;
@@ -1002,8 +1002,6 @@ const theme = EditorView.baseTheme({
   },
   ".wa-md-image-status": { fontSize: ".85em", color: "var(--muted)" },
   ".wa-md-table-wrap": {
-    overflow: "auto",
-    maxHeight: "360px",
     maxWidth: "100%",
     margin: "6px 0",
     border: "1px solid var(--line)",
