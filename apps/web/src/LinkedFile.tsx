@@ -5,143 +5,12 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { codeHighlight, codeHighlightStyle } from "./codeHighlight";
 import { CollaborativeText, Mermaid } from "./content";
 import type { DocumentSession } from "./document";
-import { fileCall, type FileSnapshot } from "./projectFiles";
+import { fileCall } from "./projectFiles";
+import { controller } from "./projectFileController";
 import { linkedHtml, resourcePath } from "./linkedFilePreview";
 import { Save, Code, Play, Square, Link, Download } from "lucide-react";
 import "./project-files.css";
 
-type FileState = {
-  file?: FileSnapshot;
-  draft?: string;
-  version?: string;
-  error: string;
-  busy: boolean;
-  generation: number;
-};
-class FileController {
-  state: FileState = { error: "", busy: false, generation: 0 };
-  listeners = new Set<() => void>();
-  timer?: ReturnType<typeof setInterval>;
-  reading = false;
-  constructor(
-    readonly project: string,
-    readonly id: string,
-  ) {}
-  snapshot = () => this.state;
-  update(next: Partial<FileState>) {
-    this.state = { ...this.state, ...next };
-    this.listeners.forEach((l) => l());
-  }
-  subscribe = (listener: () => void) => {
-    this.listeners.add(listener);
-    if (!this.timer) {
-      void this.read();
-      this.timer = setInterval(() => void this.read(), 1500);
-    }
-    return () => {
-      this.listeners.delete(listener);
-      if (!this.listeners.size) {
-        clearInterval(this.timer);
-        this.timer = undefined;
-      }
-    };
-  };
-  async read() {
-    if (this.reading || this.state.busy) return;
-    this.reading = true;
-    try {
-      const file = await fileCall<FileSnapshot>("read", {
-        project: this.project,
-        id: this.id,
-      });
-      const old = this.state;
-      const initial = !old.file;
-      this.update({
-        file,
-        ...(initial
-          ? { draft: file.draft?.text, version: file.draft?.version }
-          : {}),
-        generation:
-          old.generation +
-          (old.file?.version !== file.version && old.draft === undefined
-            ? 1
-            : 0),
-        error: "",
-      });
-    } catch (e) {
-      if (!this.state.file) {
-        try {
-          const recovery = await fileCall<{
-            draft?: { text: string; version: string };
-            name: string;
-            kind: string;
-          }>("recovery", { project: this.project, id: this.id });
-          if (recovery.draft)
-            this.update({
-              file: {
-                name: recovery.name,
-                relative: "",
-                kind: recovery.kind,
-                version: "missing",
-                text: "",
-              },
-              draft: recovery.draft.text,
-              version: recovery.draft.version,
-            });
-        } catch {
-          /* Retain the original read failure. */
-        }
-      }
-      this.update({ error: String(e) });
-    } finally {
-      this.reading = false;
-    }
-  }
-  edit(text: string) {
-    const version = this.state.version ?? this.state.file?.version;
-    this.update({ draft: text, version });
-    void fileCall("draft", {
-      project: this.project,
-      id: this.id,
-      text,
-      version,
-    }).catch((e) => this.update({ error: `초안 보관 실패: ${String(e)}` }));
-  }
-  async save() {
-    if (this.state.draft === undefined || this.state.busy) return;
-    const text = this.state.draft;
-    this.update({ busy: true });
-    try {
-      await fileCall("save", {
-        project: this.project,
-        id: this.id,
-        text,
-        version: this.state.version,
-      });
-      this.update({
-        draft: undefined,
-        version: undefined,
-        error: "",
-        generation: this.state.generation + 1,
-      });
-    } catch (e) {
-      this.update({ error: String(e) });
-    } finally {
-      this.update({ busy: false });
-      await this.read();
-    }
-  }
-}
-const controllers = new Map<string, FileController>();
-function controller(project: string, id: string) {
-  const key = JSON.stringify([project, id]);
-  let result = controllers.get(key);
-  if (!result) {
-    result = new FileController(project, id);
-    controllers.set(key, result);
-  }
-  return result;
-}
 function FileEditor({
   value,
   kind,
@@ -275,6 +144,11 @@ function ConnectedFile({
   }, [onExit]);
   const store = controller(project, id),
     state = useSyncExternalStore(store.subscribe, store.snapshot);
+  const compositionOwner = useRef(Symbol("linked-file-ime"));
+  useEffect(
+    () => () => store.setComposing(compositionOwner.current, false),
+    [store],
+  );
   const [source, setSource] = useState(false),
     [running, setRunning] = useState(false);
   const [html, setHtml] = useState(""),
@@ -325,6 +199,12 @@ function ConnectedFile({
   return (
     <div
       className="linked-file"
+      onCompositionStartCapture={() =>
+        store.setComposing(compositionOwner.current, true)
+      }
+      onCompositionEndCapture={() =>
+        store.setComposing(compositionOwner.current, false)
+      }
       onKeyDown={(e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
           e.preventDefault();
@@ -406,7 +286,7 @@ function ConnectedFile({
           objectId={objectId}
           markdown
           label="문서 본문"
-          readOnly={readOnly || state.busy}
+          readOnly={readOnly}
           localSource={{
             value: text,
             generation: state.generation,
@@ -484,7 +364,7 @@ function ConnectedFile({
           key={`${id}:${state.generation}`}
           value={text}
           kind={file.kind}
-          readOnly={readOnly || state.busy}
+          readOnly={readOnly}
           onChange={(text) => store.edit(text)}
         />
       ) : (

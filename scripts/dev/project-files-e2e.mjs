@@ -155,9 +155,6 @@ try {
   await editor.press("ControlOrMeta+Shift+z");
   await expect(editor).toContainText("한글 저장");
   await page.screenshot({ path: path.join(output, "markdown-raw.png") });
-  await object
-    .getByRole("button", { name: "원본 파일 저장", exact: true })
-    .click();
   await expect
     .poll(() => readFile(path.join(files, "기획.md"), "utf8"))
     .toBe("# 캔버스 편집\n\n한글 저장");
@@ -267,9 +264,6 @@ try {
   await codeEditor.click();
   await codeEditor.press("ControlOrMeta+End");
   await page.keyboard.insertText("// 끝");
-  await code
-    .getByRole("button", { name: "원본 파일 저장", exact: true })
-    .click();
   await expect
     .poll(() => readFile(path.join(files, "code.ts"), "utf8"))
     .toContain("// 끝");
