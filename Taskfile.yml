@@ -505,6 +505,16 @@ tasks:
     cmds:
       - python3 scripts/dev/product.py web-lint
 
+  test:project-files:
+    desc: 프로젝트 폴더 연결·원본 저장·충돌·경로 경계 회귀
+    cmds:
+      - node --test apps/desktop/tests/project-files.test.cjs
+
+  test:project-files:e2e:
+    desc: 격리 Electron 프로젝트 폴더·편집 왕복·충돌 복구 인수
+    cmds:
+      - node scripts/dev/project-files-e2e.mjs
+
   test:web:
     desc: 웹 문서·입출력·디자인 단위 회귀 (실제 브라우저 별도)
     cmds:

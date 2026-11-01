@@ -836,6 +836,57 @@ const personalActions = new Set([
   "deletePersonalTransfer",
   "savePersonalRecovery",
 ]);
+const projectFiles = new (require("./project-files.cjs").ProjectFiles)(
+  userData,
+);
+ipcMain.handle("desktop:project-files", async (event, action, payload) => {
+  if (
+    !mainWindow ||
+    event.sender.id !== mainWindow.webContents.id ||
+    event.senderFrame !== mainWindow.webContents.mainFrame ||
+    new URL(event.senderFrame.url).origin !== uiOrigin
+  )
+    throw Error("파일 연결은 앱의 기본 편집 화면에서만 사용할 수 있습니다.");
+  if (action === "attach" || action === "reconnect") {
+    const selected = await dialog.showOpenDialog(mainWindow, {
+      properties: ["openDirectory"],
+    });
+    if (selected.canceled) return null;
+    if (action === "reconnect") {
+      const answer = await dialog.showMessageBox(mainWindow, {
+        type: "question",
+        message: "선택한 폴더로 원본 연결을 바꿀까요?",
+        detail:
+          "같은 상대 경로의 파일을 새 원본으로 읽습니다. 기존 파일을 수정하거나 옮기지 않습니다.",
+        buttons: ["취소", "다시 연결"],
+        defaultId: 0,
+        cancelId: 0,
+      });
+      if (answer.response !== 1) return null;
+    }
+    return projectFiles.run(action, {
+      project: payload.project,
+      folderId: payload.folderId,
+      path: selected.filePaths[0],
+    });
+  }
+  if (
+    ![
+      "folders",
+      "detach",
+      "list",
+      "create",
+      "bind",
+      "read",
+      "recovery",
+      "resource",
+      "draft",
+      "save",
+    ].includes(action)
+  )
+    throw Error("지원하지 않는 파일 연결 동작입니다.");
+  return projectFiles.run(action, payload);
+});
 ipcMain.handle("desktop:html-input", (event, nonce, active) =>
   htmlInput.set(event, nonce, active),
 );

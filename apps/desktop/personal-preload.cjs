@@ -1,6 +1,9 @@
 const { contextBridge, ipcRenderer } = require("electron");
-// No paths, secrets, raw IPC, arbitrary HTTP or execution capabilities cross this bridge.
+// Only explicitly selected project-folder locations cross the file bridge.
+// No secrets, raw IPC, arbitrary HTTP or execution capabilities are exposed.
 contextBridge.exposeInMainWorld("workanythingPersonal", {
+  projectFiles: (action, payload) =>
+    ipcRenderer.invoke("desktop:project-files", action, payload),
   setHtmlInput: async (nonce, active) => {
     let result;
     try {

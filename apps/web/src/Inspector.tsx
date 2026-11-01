@@ -632,7 +632,8 @@ export default function Inspector({
               onChange={(event) => update({ title: event.target.value })}
             />
           </label>
-          {inlineTextKinds.has(object.kind) && onEditObject ? (
+          {(inlineTextKinds.has(object.kind) || object.data.localFileId) &&
+          onEditObject ? (
             <button
               className="inspector-edit-content"
               disabled={!editable || !!object.data.locked}
@@ -660,7 +661,7 @@ export default function Inspector({
             수 있습니다.
           </p>
         ) : null}
-        {object.kind === "html" ? (
+        {object.kind === "html" && !object.data.localFileId ? (
           <Suspense fallback={<p>HTML 편집 준비 중…</p>}>
             <HtmlInspector
               key={object.id}
@@ -860,7 +861,8 @@ export default function Inspector({
               </label>
             </div>
           </details>
-          {["image", "video", "audio", "pdf", "preview"].includes(
+          {!object.data.localFileId &&
+          ["image", "video", "audio", "pdf", "preview"].includes(
             object.kind,
           ) ? (
             <section className="inspector-section">
@@ -1020,7 +1022,8 @@ export default function Inspector({
               </p>
             </section>
           ) : null}
-          {[
+          {!object.data.localFileId &&
+          [
             "text",
             "sticky",
             "markdown",
@@ -1171,7 +1174,7 @@ export default function Inspector({
             </ActiveEditorSurface>
           </Suspense>
         ) : null}
-        {object.kind === "image" ? (
+        {object.kind === "image" && !object.data.localFileId ? (
           <Suspense
             fallback={
               <section className="inspector-section">
@@ -1186,7 +1189,7 @@ export default function Inspector({
             />
           </Suspense>
         ) : null}
-        {object.kind === "image" ? (
+        {object.kind === "image" && !object.data.localFileId ? (
           <Suspense
             fallback={
               <section className="inspector-section">

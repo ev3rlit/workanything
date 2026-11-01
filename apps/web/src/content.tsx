@@ -7,16 +7,20 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
 } from "react";
 import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers, placeholder } from "@codemirror/view";
-import { defaultKeymap } from "@codemirror/commands";
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import {
   codeHighlight,
   codeHighlightStyle,
+  fencedCodeLanguages,
   embeddedCodeHighlightStyle,
 } from "./codeHighlight";
 import { markdownLive } from "./markdownLive";
+import { markdown as markdownLanguage } from "@codemirror/lang-markdown";
+import type { MarkdownLiveOptions } from "./markdownLive";
 import {
   applyMarkdownAction,
   markdownFormattingKeymap,
@@ -107,6 +111,8 @@ export function CollaborativeText({
   label = "오브젝트 본문",
   reveal,
   ideViewId,
+  localSource,
+  markdownAccessory,
 }: {
   session: DocumentSession;
   objectId: string;
@@ -120,7 +126,45 @@ export function CollaborativeText({
   label?: string;
   reveal?: { line: number; column: number; requestId: number };
   ideViewId?: string;
+  localSource?: {
+    value: string;
+    generation: number;
+    onChange: (value: string) => void;
+    resolveImage?: MarkdownLiveOptions["resolveImage"];
+  };
+  markdownAccessory?: ReactNode;
 }) {
+  const [raw, setRaw] = useState(false);
+  const markdownMode = useRef(new Compartment());
+  const local = useRef(localSource);
+  local.current = localSource;
+  const localSync = useRef(false);
+  const localBacked = Boolean(localSource);
+  const markdownExtensions = () =>
+    raw
+      ? [
+          codeHighlightStyle,
+          markdownLanguage({ codeLanguages: fencedCodeLanguages }),
+          lineNumbers(),
+        ]
+      : [
+          embeddedCodeHighlightStyle,
+          markdownLive({
+            isolateEdit: () => {
+              if (!localBacked) session.undoManager.stopCapturing();
+            },
+            resolveImage: async (source, signal) => {
+              if (local.current?.resolveImage)
+                return local.current.resolveImage(source, signal);
+              if (!isStoredAsset(source)) return safeUrl(source);
+              const blob = await readAsset(source, session.auth.token, signal);
+              return signal.aborted ? null : URL.createObjectURL(blob);
+            },
+            releaseImage: (url) => {
+              if (url.startsWith("blob:")) URL.revokeObjectURL(url);
+            },
+          }),
+        ];
   const ref = useRef<HTMLDivElement>(null);
   const [editError, setEditError] = useState("");
   const [eol, setEol] = useState<IdeTextEol>("none");
@@ -135,16 +179,16 @@ export function CollaborativeText({
   useEffect(() => {
     const text = session.objects.get(objectId)?.get("text") as
       Y.Text | undefined;
-    if (!text || !ref.current) return;
+    if ((!text && !localBacked) || !ref.current) return;
     setEditError("");
-    if (managedFile) setEol(ideTextEol(text.toString()));
+    if (managedFile && text) setEol(ideTextEol(text.toString()));
     const compositionOwner = Symbol("native-ime-editor");
     const editor = new EditorView({
       parent: ref.current,
       state: EditorState.create({
-        doc: text.toString(),
+        doc: local.current?.value ?? text!.toString(),
         extensions: [
-          markdown ? embeddedCodeHighlightStyle : codeHighlightStyle,
+          ...(markdown ? [] : [codeHighlightStyle]),
           ...(managedFile && code && ideViewId
             ? [ideLanguageExtension(session, objectId, ideViewId)]
             : []),
@@ -188,35 +232,22 @@ export function CollaborativeText({
             ? [
                 // Keep CRLF bytes as CR + LF so CM and canonical Y.Text share
                 // UTF-16 offsets, including documents imported by the CLI.
-                EditorState.lineSeparator.of("\n"),
+                EditorState.lineSeparator.of(
+                  local.current?.value.includes("\r\n") ? "\r\n" : "\n",
+                ),
                 keymap.of(
                   markdownFormattingKeymap.map((binding) => ({
                     ...binding,
                     run: (view: EditorView) => {
                       if (!session.editable) return false;
-                      session.undoManager.stopCapturing();
+                      if (!localBacked) session.undoManager.stopCapturing();
                       const applied = binding.run?.(view) ?? false;
-                      session.undoManager.stopCapturing();
+                      if (!localBacked) session.undoManager.stopCapturing();
                       return applied;
                     },
                   })),
                 ),
-                markdownLive({
-                  isolateEdit: () => session.undoManager.stopCapturing(),
-                  resolveImage: async (source, signal) => {
-                    if (!isStoredAsset(source)) return safeUrl(source);
-                    const blob = await readAsset(
-                      source,
-                      session.auth.token,
-                      signal,
-                    );
-                    if (signal.aborted) return null;
-                    return URL.createObjectURL(blob);
-                  },
-                  releaseImage: (url) => {
-                    if (url.startsWith("blob:")) URL.revokeObjectURL(url);
-                  },
-                }),
+                markdownMode.current.of(markdownExtensions()),
               ]
             : []),
           ...(managedFile
@@ -227,10 +258,23 @@ export function CollaborativeText({
                 }),
               ]
             : []),
-          keymap.of([...yUndoManagerKeymap, ...defaultKeymap]),
-          yCollab(text, session.awareness, {
-            undoManager: session.undoManager,
-          }),
+          keymap.of([
+            ...(localBacked ? historyKeymap : yUndoManagerKeymap),
+            ...defaultKeymap,
+          ]),
+          ...(localBacked
+            ? [
+                history(),
+                EditorView.updateListener.of((update) => {
+                  if (update.docChanged && !localSync.current)
+                    local.current?.onChange(update.state.sliceDoc());
+                }),
+              ]
+            : [
+                yCollab(text!, session.awareness, {
+                  undoManager: session.undoManager,
+                }),
+              ]),
           EditorView.lineWrapping,
           EditorView.editable.of(!readOnly),
           EditorState.readOnly.of(readOnly),
@@ -311,7 +355,37 @@ export function CollaborativeText({
     label,
     ideViewId,
     managedFile,
+    localBacked,
+    localSource?.generation,
   ]);
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (markdown && editor)
+      editor.dispatch({
+        effects: markdownMode.current.reconfigure(markdownExtensions()),
+      });
+  }, [raw, markdown]);
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (
+      !editor ||
+      !localSource ||
+      editor.state.sliceDoc() === localSource.value
+    )
+      return;
+    localSync.current = true;
+    try {
+      editor.dispatch({
+        changes: {
+          from: 0,
+          to: editor.state.doc.length,
+          insert: localSource.value,
+        },
+      });
+    } finally {
+      localSync.current = false;
+    }
+  }, [localSource?.value]);
   useEffect(() => {
     editorRef.current?.dispatch({
       effects: syntax.current.reconfigure(code ? syntaxExtensions() : []),
@@ -363,11 +437,18 @@ export function CollaborativeText({
   return markdown ? (
     <div
       className="markdown-editor"
+      data-markdown-mode={raw ? "raw" : "wysiwyg"}
       onPointerDown={(e) => e.stopPropagation()}
       onDoubleClick={(e) => e.stopPropagation()}
     >
-      {!readOnly && (
+      {
         <MarkdownToolbar
+          raw={raw}
+          readOnly={readOnly}
+          accessory={markdownAccessory}
+          onToggleRaw={() => {
+            if (!editorRef.current?.composing) setRaw((value) => !value);
+          }}
           onAction={(action) => {
             const view = editorRef.current;
             if (
@@ -378,13 +459,13 @@ export function CollaborativeText({
               )
             )
               return;
-            session.undoManager.stopCapturing();
+            if (!localBacked) session.undoManager.stopCapturing();
             applyMarkdownAction(view, action);
-            session.undoManager.stopCapturing();
+            if (!localBacked) session.undoManager.stopCapturing();
             view.focus();
           }}
         />
-      )}
+      }
       {errorNotice}
       {eolNotice}
       {editor}
@@ -409,7 +490,7 @@ export function safeUrl(value: unknown): string | null {
   }
 }
 
-function Mermaid({ text }: { text: string }) {
+export function Mermaid({ text }: { text: string }) {
   const [svg, setSvg] = useState("");
   const [error, setError] = useState("");
   const [reading, setReading] = useState(false);
@@ -709,6 +790,12 @@ export const ObjectContent = memo(function ObjectContent({
   onSelectObject?: () => void;
   interactionActive?: boolean;
 }) {
+  if (object.data.localFileId)
+    return (
+      <div className="object-error">
+        로컬 연결 파일은 원본 프로젝트의 캔버스에서 확인하세요.
+      </div>
+    );
   if (object.kind === "design-system")
     return (
       <Suspense

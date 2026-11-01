@@ -13,11 +13,18 @@
 }
 .markdown-toolbar {
   display: flex;
+  align-items: center;
   flex: none;
   flex-wrap: wrap;
   gap: 2px;
   padding: 5px 8px;
   border-bottom: 1px solid var(--line);
+}
+.markdown-toolbar-spacer {
+  flex: 1;
+}
+.markdown-editor[data-markdown-mode="raw"] .cm-content {
+  font-family: ui-monospace, monospace;
 }
 .markdown-toolbar button {
   display: inline-flex;
@@ -33,6 +40,10 @@
   cursor: pointer;
 }
 .markdown-toolbar button:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.markdown-toolbar button[aria-pressed="true"] {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }

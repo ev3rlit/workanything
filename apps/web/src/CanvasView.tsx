@@ -91,6 +91,9 @@ import {
   createDataObject,
 } from "./dataObjects";
 import { ObjectContent, type PluginType } from "./content";
+import ProjectFolders from "./ProjectFolders";
+import LinkedFile from "./LinkedFile";
+import { FILE_DRAG, fileCall, hasProjectFiles } from "./projectFiles";
 import { startCanvasTerminal, setTerminalCanvasActive } from "./terminalLaunch";
 import {
   addDesignObject,
@@ -477,7 +480,7 @@ export default function CanvasView({
         return;
       setSelected([object.id]);
       setTool("select");
-      if (object.kind === "html") {
+      if (object.kind === "html" && !object.data.localFileId) {
         if (session.editable && htmlRunSnapshot(session, object.id).source)
           updateHtmlRun(session, object.id, { input: true });
       } else if (object.kind === "ui-design") {
@@ -736,6 +739,29 @@ export default function CanvasView({
     },
     [session, state.objects, camera, palettePlugins, setSelected],
   );
+  const placeFile = (id: string, kind: string, position?: Point) => {
+    if (!session.personal || !session.editable) return;
+    const bounds = surface.current?.getBoundingClientRect();
+    const object = createObject(
+      kind,
+      position?.x ?? ((bounds?.width ?? 1000) / 2 - camera.x) / camera.zoom,
+      position?.y ?? ((bounds?.height ?? 700) / 2 - camera.y) / camera.zoom,
+      Math.max(0, ...state.objects.map((o) => o.z)) + 1,
+    );
+    object.text = "";
+    object.title = "";
+    object.data = { localFileId: id };
+    if (kind !== "markdown") {
+      object.width = 520;
+      object.height = 380;
+    }
+    if (!position) {
+      object.x -= object.width / 2;
+      object.y -= object.height / 2;
+    }
+    session.add(object);
+    setSelected([object.id]);
+  };
   const createDesign = useCallback(() => {
     const object = add("ui-screen");
     if (!object) return;
@@ -1515,6 +1541,13 @@ export default function CanvasView({
       ref={workspace}
       data-testid="canvas-workspace"
     >
+      {session.personal && active && (
+        <ProjectFolders
+          key={projectId}
+          project={projectId}
+          onPlace={placeFile}
+        />
+      )}
       <div
         className="canvas-chrome-top"
         ref={setTopChrome}
@@ -1523,6 +1556,34 @@ export default function CanvasView({
       <div
         className={`canvas-surface ${tool === "hand" ? "hand-tool" : tool === "pen" ? "pen-tool" : ""} ${grid ? "show-grid" : ""}`}
         ref={surface}
+        onDragOver={(event) => {
+          if (
+            session.personal &&
+            event.dataTransfer.types.includes(FILE_DRAG)
+          ) {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "link";
+          }
+        }}
+        onDrop={(event) => {
+          const payload = event.dataTransfer.getData(FILE_DRAG);
+          if (!payload || !session.personal || !session.editable) return;
+          event.preventDefault();
+          const rect = surface.current!.getBoundingClientRect();
+          const position = world({
+            x: event.clientX - rect.left,
+            y: event.clientY - rect.top,
+          });
+          try {
+            const input = JSON.parse(payload);
+            if (input.project !== projectId) return;
+            void fileCall<{ id: string; kind: string }>("bind", input)
+              .then((file) => placeFile(file.id, file.kind, position))
+              .catch(reportViewFailure);
+          } catch (error) {
+            reportViewFailure(error);
+          }
+        }}
         tabIndex={0}
         role="region"
         aria-label="편집 캔버스"
@@ -2184,21 +2245,37 @@ export default function CanvasView({
                 isVisible(object) ||
                 bodyPinned(object) ? (
                   <DataObjectBoundary object={object}>
-                    <ObjectContent
-                      object={object}
-                      session={session}
-                      editing={editing === object.id}
-                      readOnly={!editable || Boolean(object.data.locked)}
-                      viewOnly={session.viewOnly}
-                      plugin={plugins.find((p) => p.kind === object.kind)}
-                      selectedIds={selected}
-                      interactionActive={active && (commandActive ?? true)}
-                      onSelectObject={() => {
-                        if (object.kind === "ui-design")
-                          surface.current?.focus({ preventScroll: true });
-                        setSelected([object.id]);
-                      }}
-                    />
+                    {typeof object.data.localFileId === "string" ? (
+                      <LinkedFile
+                        session={session}
+                        objectId={object.id}
+                        interactionActive={editing === object.id && active}
+                        onExit={() => {
+                          setEditing(null);
+                          surface.current?.focus();
+                        }}
+                        project={projectId}
+                        id={object.data.localFileId}
+                        enabled={Boolean(session.personal && hasProjectFiles())}
+                        readOnly={!editable || Boolean(object.data.locked)}
+                      />
+                    ) : (
+                      <ObjectContent
+                        object={object}
+                        session={session}
+                        editing={editing === object.id}
+                        readOnly={!editable || Boolean(object.data.locked)}
+                        viewOnly={session.viewOnly}
+                        plugin={plugins.find((p) => p.kind === object.kind)}
+                        selectedIds={selected}
+                        interactionActive={active && (commandActive ?? true)}
+                        onSelectObject={() => {
+                          if (object.kind === "ui-design")
+                            surface.current?.focus({ preventScroll: true });
+                          setSelected([object.id]);
+                        }}
+                      />
+                    )}
                   </DataObjectBoundary>
                 ) : (
                   <div
