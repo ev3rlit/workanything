@@ -38,6 +38,7 @@ async function fixture(t, saved, environment = {}) {
     commandLine: { getSwitchValue: () => "", appendSwitch() {} },
     requestSingleInstanceLock: () => true,
     getPath: () => profile,
+    getVersion: () => "0.1.0",
     whenReady: () => ({
       then(callback) {
         bootstrap = callback;

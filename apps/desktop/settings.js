@@ -18,7 +18,13 @@ function render(info) {
   element("data-path").textContent = info.dataDir;
   element("cli-path").textContent = info.cliPath;
   element("version").textContent =
-    `Electron ${info.versions.electron} · Chromium ${info.versions.chrome}`;
+    `WorkAnything ${info.appVersion} · Electron ${info.versions.electron} · Chromium ${info.versions.chrome}`;
+  element("download-update").hidden = !info.availableUpdate;
+  element("download-update").textContent = info.availableUpdate
+    ? `${info.availableUpdate.version} 다운로드`
+    : "";
+  element("update-status").textContent = info.updateMessage || "";
+  element("update-status").hidden = !info.updateMessage;
   element("runtime-root").textContent =
     info.runtimeRoot || "작업 폴더 미선택 · 원격 DB 연결은 폴더 없이 가능";
   element("runtime-state").textContent =
@@ -65,6 +71,8 @@ element("connection").addEventListener("submit", (event) => {
 });
 for (const [id, action] of [
   ["restart", "restart"],
+  ["check-update", "check-update"],
+  ["download-update", "download-update"],
   ["copy-cli", "copy-cli"],
   ["skills", "open-skills"],
   ["data", "open-data"],

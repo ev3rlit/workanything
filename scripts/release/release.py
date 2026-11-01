@@ -237,11 +237,11 @@ def collect():
         "데스크톱: macOS Apple Silicon (ARM64) DMG를 열어 WorkAnything.app을 Applications로 옮기세요.\n"
         "CLI: macOS ARM64/Intel, Linux x64, Windows x64용 독립 압축 파일을 제공합니다.\n"
         "SHA256SUMS로 다운로드를 확인할 수 있습니다. 데스크톱에는 서버·CLI가 계속 포함됩니다.\n\n"
-        "외부 CLI 설치 (공개 배포용 명령; 현재 저장소는 비공개이므로 익명 다운로드 불가):\n\n"
+        "외부 CLI 설치:\n\n"
         "macOS / Linux:\n```sh\n"
-        f"curl -fsSL https://raw.githubusercontent.com/ev3rlit/workanything/{expected['tag']}/install.sh | sh -s -- --version {expected['tag']}\n```\n\n"
+        f"curl -fsSL https://github.com/ev3rlit/workanything-releases/releases/download/{expected['tag']}/install.sh | sh -s -- --version {expected['tag']}\n```\n\n"
         "Windows PowerShell:\n```powershell\n"
-        f"& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/ev3rlit/workanything/{expected['tag']}/install.ps1'))) -Version '{expected['tag']}'\n```\n\n"
+        f"& ([scriptblock]::Create((irm 'https://github.com/ev3rlit/workanything-releases/releases/download/{expected['tag']}/install.ps1'))) -Version '{expected['tag']}'\n```\n\n"
         "macOS는 ad-hoc 서명이며 Developer ID 공증을 하지 않았습니다. "
         "OS의 신뢰 확인이 필요할 수 있습니다. 전체 GUI 검증은 이 빌드에 포함되지 않습니다.\n",
         encoding="utf-8")
@@ -250,6 +250,9 @@ def collect():
 
 
 def publish():
+    token = os.environ.get("WA_RELEASE_TOKEN", "")
+    if not token:
+        raise ValueError("WORKANYTHING_RELEASES_TOKEN secret (WA_RELEASE_TOKEN)이 필요합니다.")
     expected, files = collect()
     repository = os.environ.get("GITHUB_REPOSITORY", "")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
@@ -259,12 +262,12 @@ def publish():
     if remote_commit != expected["commit"]:
         raise ValueError("원격 태그가 빌드한 커밋과 다릅니다.")
     # gh creates a draft, uploads all assets, then publishes; failures do not expose a partial release.
-    # No --clobber, tag push, existing-release edit or replacement is performed.
-    args = ["gh", "release", "create", expected["tag"], *files, "--repo", repository,
-            "--verify-tag", "--title", f"WorkAnything {expected['tag']}", "--notes-file", OUTPUT / "RELEASE_NOTES.md"]
+    # Public tags point to the distribution README, never the private source history.
+    args = ["gh", "release", "create", expected["tag"], *files, "--repo", "ev3rlit/workanything-releases",
+            "--target", "main", "--title", f"WorkAnything {expected['tag']}", "--notes-file", OUTPUT / "RELEASE_NOTES.md"]
     if "-" in expected["version"]:
         args.extend(["--prerelease", "--latest=false"])
-    run(args)
+    run(args, env={**os.environ, "GH_TOKEN": token})
 
 
 if __name__ == "__main__":

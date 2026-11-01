@@ -1,12 +1,12 @@
 # 데스크톱 앱과 CLI 설치
 
-**현재 저장소와 GitHub Release는 비공개다. 아래 한 줄 명령은 공개 배포를 위한 진입점으로 남겨두며, 지금 외부 사용자가 인증 없이 실행하면 다운로드에 실패한다.** 저장소 공개 전환·배포 전용 공개 저장소·GitHub 인증 설치 흐름은 이번 작업에 포함하지 않는다. 로컬 fixture로 설치 절차를 검사하는 것과 실제 익명 다운로드 성공을 구분한다.
+소스는 비공개로 유지하고 앱·CLI는 [공개 배포 저장소](https://github.com/ev3rlit/workanything-releases/releases)에서 배포한다. 첫 공개 릴리즈 게시 전에는 다운로드할 파일이 없으며 latest 명령은 정식 릴리즈 게시 후 사용할 수 있다.
 
 ## 데스크톱 앱
 
 macOS Apple Silicon (ARM64)은 Release의 `workanything-desktop-<version>-darwin-arm64.dmg`를 연 뒤 `WorkAnything.app`을 `Applications`로 옮긴다. 별도 CLI·Rust·Node·Task 설치는 필요하지 않다. 앱에는 로컬 서버와 CLI가 계속 포함된다.
 
-기존 `v0.1.0-rc.2`는 tar.gz로 게시된 과거 릴리즈이며 DMG나 독립 CLI가 소급 추가되지는 않는다. 새 파일은 새 태그의 릴리즈에서 생성한다. 앱은 현재 ad-hoc 서명이며 Developer ID·공증과 자동 업데이트는 별도 후속 범위다.
+기존 `v0.1.0-rc.2`는 tar.gz로 게시된 과거 릴리즈이며 DMG나 독립 CLI가 소급 추가되지는 않는다. 새 파일은 새 태그의 릴리즈에서 생성한다. 앱은 현재 ad-hoc 서명이며 Developer ID·공증은 별도 후속 범위다. 앱은 새 정식 버전을 알리고 다운로드 페이지를 연다. 설치·재시작은 사용자가 직접 수행한다.
 
 ## CLI 한 줄 설치
 
@@ -15,13 +15,13 @@ macOS Apple Silicon (ARM64)은 Release의 `workanything-desktop-<version>-darwin
 macOS / Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ev3rlit/workanything/main/install.sh | sh
+curl -fsSL https://github.com/ev3rlit/workanything-releases/releases/latest/download/install.sh | sh
 ```
 
 Windows PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/ev3rlit/workanything/main/install.ps1 | iex
+irm https://github.com/ev3rlit/workanything-releases/releases/latest/download/install.ps1 | iex
 ```
 
 | OS | 배포 대상 | 기본 설치 위치 |
@@ -41,11 +41,11 @@ macOS/Linux에서는 현재 셸에 맞는 설정 파일에 PATH를 한 번 추�
 시험판은 명시적으로 버전을 지정한다. 아래 태그는 실제 게시된 버전으로 바꾼다. 스크립트 자체도 같은 태그로 고정할 수 있다.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ev3rlit/workanything/main/install.sh | sh -s -- --version v0.1.0-rc.4
+curl -fsSL https://github.com/ev3rlit/workanything-releases/releases/download/v0.1.0-rc.4/install.sh | sh -s -- --version v0.1.0-rc.4
 ```
 
 ```powershell
-& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/ev3rlit/workanything/main/install.ps1'))) -Version 'v0.1.0-rc.4'
+& ([scriptblock]::Create((irm 'https://github.com/ev3rlit/workanything-releases/releases/download/v0.1.0-rc.4/install.ps1'))) -Version 'v0.1.0-rc.4'
 ```
 
 POSIX 설치기는 `--bin-dir /absolute/path`, `--no-modify-path`, `--force`를 지원한다. PowerShell은 `-InstallDir 'C:\absolute\path'`, `-NoModifyPath`, `-Force`를 지원한다. `force`는 기존 다른 실행 파일 교체를 명시적으로 허용하는 옵션이다. 업데이트도 같은 설치기를 다시 실행한다. 새 CLI는 같은 사용자 폴더의 이전 CLI를 교체하며 데스크톱 앱·개인 문서·계정·서버 설정을 변경하지 않는다.

@@ -136,7 +136,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
-      contents: write
+      contents: read
       actions: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -161,4 +161,5 @@ jobs:
       - run: task release:publish
         env:
           GH_TOKEN: ${{ github.token }}
+          WA_RELEASE_TOKEN: ${{ secrets.WORKANYTHING_RELEASES_TOKEN }}
           WA_RELEASE_CHECK_RUN_ID: ${{ needs.checks.outputs.run-id }}

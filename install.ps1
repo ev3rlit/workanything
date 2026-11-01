@@ -13,7 +13,7 @@ $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { 
 if ($arch -ne 'AMD64') { throw 'The Windows CLI currently supports x64 only. Windows ARM64 is not a published target.' }
 if (-not [IO.Path]::IsPathRooted($InstallDir)) { throw 'InstallDir must be an absolute path' }
 $archive = 'workanything-cli-win32-x64.zip'
-$base = 'https://github.com/ev3rlit/workanything/releases'
+$base = 'https://github.com/ev3rlit/workanything-releases/releases'
 $base += if ($Version) { "/download/$Version" } else { '/latest/download' }
 $temporary = Join-Path ([IO.Path]::GetTempPath()) ('workanything-install-' + [guid]::NewGuid())
 $staged = $null
@@ -23,7 +23,7 @@ try {
         Invoke-WebRequest -UseBasicParsing -Uri "$base/$archive" -OutFile (Join-Path $temporary $archive)
         Invoke-WebRequest -UseBasicParsing -Uri "$base/SHA256SUMS" -OutFile (Join-Path $temporary 'SHA256SUMS')
     } catch {
-        throw "Download failed: $($_.Exception.Message). The repository is currently private; anonymous installation requires public release assets. This installer does not request GitHub credentials."
+        throw "Download failed: $($_.Exception.Message). Check the release version and network connection. This installer does not request GitHub credentials."
     }
     $entries = @(Get-Content -LiteralPath (Join-Path $temporary 'SHA256SUMS') | Where-Object { $_ -cmatch ('^[0-9a-f]{64}  ' + [regex]::Escape($archive) + '$') })
     if ($entries.Count -ne 1) { throw 'Missing or ambiguous SHA256SUMS entry' }
