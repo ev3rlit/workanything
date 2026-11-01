@@ -4,18 +4,18 @@
 
 데스크톱 앱은 macOS ARM64 **DMG**, CLI는 macOS ARM64·Intel / Linux x64 / Windows x64용 독립 파일로 배포한다. 앱에는 로컬 서버·CLI가 포함되어 별도 설치 없이 개인 작업을 할 수 있다. 기존 rc.2는 tar.gz이며 새 형식은 다음 릴리즈부터 적용한다.
 
-**현재 비공개 저장소다. 아래 명령은 공개 배포용으로 남겨둔 것이며, 지금 외부에서 인증 없이 다운로드할 수는 없다.** GitHub 인증 설치 흐름은 추가하지 않는다.
+소스 저장소는 비공개로 유지하며 설치 파일은 [공개 배포 저장소](https://github.com/ev3rlit/workanything-releases/releases)에 게시한다. 아래 latest 명령은 첫 정식 릴리즈 게시 후 사용할 수 있다. GitHub 로그인은 필요하지 않다.
 
 macOS / Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ev3rlit/workanything/main/install.sh | sh
+curl -fsSL https://github.com/ev3rlit/workanything-releases/releases/latest/download/install.sh | sh
 ```
 
 Windows PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/ev3rlit/workanything/main/install.ps1 | iex
+irm https://github.com/ev3rlit/workanything-releases/releases/latest/download/install.ps1 | iex
 ```
 
 설치 위치·지원 아키텍처·시험판 버전 지정은 [CLI 설치 안내](docs/development/install-cli.md)를 따른다.

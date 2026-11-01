@@ -32,14 +32,14 @@ main() (
   elif command -v shasum >/dev/null 2>&1; then checksum_tool=shasum
   else echo 'Required tool: sha256sum or shasum' >&2; exit 1; fi
   archive="workanything-cli-$target.tar.gz"
-  base='https://github.com/ev3rlit/workanything/releases'
+  base='https://github.com/ev3rlit/workanything-releases/releases'
   if [ -n "$version" ]; then base="$base/download/$version"; else base="$base/latest/download"; fi
   temporary=$(mktemp -d)
   staged=''
   trap 'rm -rf "$temporary"; if [ -n "$staged" ]; then rm -rf "$staged"; fi' EXIT HUP INT TERM
   download() { curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL --retry 3 "$base/$1" -o "$temporary/$1"; }
   if ! download "$archive" || ! download SHA256SUMS; then
-    echo 'Download failed. The current repository is private; anonymous installation requires public release assets. This installer does not request GitHub credentials.' >&2
+    echo 'Download failed. Check the release version and network connection. This installer does not request GitHub credentials.' >&2
     exit 1
   fi
   expected=$(awk -v name="$archive" '$2 == name {print $1}' "$temporary/SHA256SUMS")

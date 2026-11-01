@@ -4,6 +4,20 @@ React/Electron 앱과 공통 Rust 서버·CLI를 같은 커밋에서 배포한�
 
 ## 검사와 릴리즈의 분리
 
+### 공개 배포 저장소 (2026-11-01)
+
+새 태그의 설치 파일·manifest·SHA256SUMS·설치 스크립트는 [workanything-releases](https://github.com/ev3rlit/workanything-releases/releases)에 게시한다. 비공개 소스의 태그·CI·커밋 검사는 그대로 수행한다. 공개 저장소의 동명 태그는 배포 저장소의 `main`을 가리키고, 실제 제품 소스 SHA는 패키지 manifest와 릴리즈 노트로 확인한다. 소스 Git 이력을 공개 저장소에 push하지 않는다.
+
+비공개 소스 저장소의 Actions secret `WORKANYTHING_RELEASES_TOKEN`에는 공개 배포 저장소 하나만 선택한 fine-grained PAT의 **Contents: Read and write** 권한을 설정한다. 기본 `GH_TOKEN`은 비공개 소스의 CI·태그 조회에만 사용하고, 공개 게시 명령에서만 별도 토큰을 사용한다. 토큰이 없으면 게시 전에 실패한다. 토큰 값은 앱·저장소 파일·로그에 넣지 않는다. GitHub 기본 workflow 토큰은 다른 저장소에 게시할 권한이 없으므로 이 설정이 필요하다.
+
+패키지 앱은 시작 및 6시간 간격으로 공개 GitHub API의 최신 정식 릴리즈를 확인한다. 새 버전이면 앱 메뉴·연결 설정의 다운로드 버튼과 지원되는 OS 알림으로 표시한다. 클릭하면 고정된 공개 저장소의 해당 버전 페이지를 기본 브라우저에서 연다. 설치 파일 다운로드·교체·종료는 자동 수행하지 않는다. 개발 실행은 자동 조회하지 않으며 메뉴에서 수동 확인할 수 있다. 시험판은 알림 대상이 아니고, 정식판 미게시(404)는 알림 없이 처리한다. 네트워크·API 제한 오류는 최신 버전으로 오인하지 않으며 설정에서 재시도할 수 있다. 업데이트 정보와 확인 결과는 공유 문서에 기록하지 않는다.
+
+참고: 고정 Desigma `db4a3cdcac0a2445d2d5ee06c79ef5451c2405ab`의 `.github/workflows/release.yml`에서 플랫폼 파일 취합·체크섬·시험판 구분을 읽기 전용으로 비교했다. WorkAnything은 같은 방식의 파일 배포에 소스/배포 저장소 권한 분리와 수동 다운로드 알림을 추가한다. 외부 소스는 복사하거나 실행하지 않았다.
+
+로컬 검증: `task desktop:test` 61개, `task release:test`의 릴리즈 17개·패키징 설정 5개·CLI/설치 7개, `task ci:test`, `task ci:workflow:lint`, `task docs:check`를 통과했다. Chromium에서 실제 settings.html을 렌더링해 업데이트 표시·다운로드 요청·오류 후 재확인을 확인했다(IPC는 fixture). 실제 OS 알림·패키지 재설치·새 공개 릴리즈 게시 및 익명 다운로드는 아직 검증하지 않았다.
+
+공식 근거: [GitHub 인증 범위](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github), [release create의 대상 태그](https://cli.github.com/manual/gh_release_create).
+
 2026-10-31부터 [Product checks](../../.github/workflows/check.yml)는 브랜치 push·PR·수동 실행에서 동작한다. 태그 push에서는 실행하지 않는다. `main`과 태그를 함께 push해도 태그 때문에 제품 CI가 한 번 더 실행되지 않는다. 열린 PR의 브랜치 push와 PR 이벤트에 따른 실행은 별도이며 이 변경에서 제거하지 않는다.
 
 | job | Taskfile 진입점 | 책임 |
@@ -47,7 +61,7 @@ git push origin v0.1.0-rc.4
 
 각 패키지의 JSON manifest·`SHA256SUMS`·외부 설치 스크립트도 첨부한다. CLI 파일명은 버전별 Release URL 안에서 고정해 설치기가 JSON API나 jq 없이 다운로드하도록 한다. CLI 압축에는 wa·VERSION·의존성 고지만 넣고 서버·Electron은 포함하지 않는다. 라이선스는 잠긴 native CLI 의존성 그래프의 LICENSE/NOTICE/COPYING과 metadata를 보관하고 MPL 의존성은 해당 source도 포함한다. CLI의 `--version`은 아직 Cargo 개발 버전이며 배포 식별자는 VERSION과 manifest다.
 
-DMG를 열어 앱을 Applications로 옮긴다. 자동 업데이트·Developer ID 공증·Windows Authenticode 서명은 제공하지 않는다. prerelease 태그는 GitHub prerelease로 게시하며 latest로 승격하지 않는다. 외부 설치의 기본 latest는 정식 릴리즈를 뜻하므로 시험판은 버전을 명시한다. 저장소와 릴리즈는 현재 비공개라 공개 URL의 익명 설치 성공을 주장하지 않는다. 기존 Release·태그·파일은 덮어쓰지 않는다.
+DMG를 열어 앱을 Applications로 옮긴다. 자동 업데이트·Developer ID 공증·Windows Authenticode 서명은 제공하지 않는다. prerelease 태그는 GitHub prerelease로 게시하며 latest로 승격하지 않는다. 외부 설치의 기본 latest는 정식 릴리즈를 뜻하므로 시험판은 버전을 명시한다. 소스 저장소는 비공개로 유지하며 새 릴리즈는 공개 배포 저장소에 게시한다. 기존 비공개 릴리즈는 자동 복제하지 않는다. 기존 Release·태그·파일은 덮어쓰지 않는다.
 
 게시 직전에 실패했다면 GitHub Actions의 **Re-run failed jobs**로 실패한 게시 job을 재시도한다. 성공한 빌드와 같은 workflow 실행의 artifact를 재사용한다. 단, draft가 일부 생성되었으면 기존 게시 도구는 덮어쓰지 않으므로 draft 상태를 확인·정리해야 한다. 30일 보관 기한을 넘긴 artifact는 다시 빌드해야 한다. 기존 태그의 재실행은 그 태그에 기록된 workflow를 사용하므로 이 구조는 변경 이후의 태그부터 적용된다.
 
@@ -63,7 +77,7 @@ WA_RELEASE_TAG=v0.1.0-rc.4 task release:build
 
 로컬 macOS ARM64 `release:build`는 `release:prepare` → `build:services:release` → `build:web` → `release:package` → `release:package:cli`다. 이는 현재 host의 패키징이며 네 CLI를 모두 만들었다는 뜻이 아니다. 다른 host의 CLI는 `release:prepare` → `build:cli:release` → `release:package:cli`로 만든다. CI는 공통 웹과 ARM64 native artifact를 받으므로 데스크톱 job에서 소스 빌드를 반복하지 않는다. `release:check`는 로컬 선택 검사 명령이며 게시 전의 전체 Product checks 성공 조건을 대신하지 않는다. `release:prepare`는 깨끗한 태그 커밋·host·빈 출력 경로를 요구한다. 산출물은 `dist/releases/`에 생기며 기존 파일을 자동 삭제하지 않는다.
 
-`task release:ci`는 네트워크와 GitHub 읽기 권한이 있는 `GH_TOKEN`, `GITHUB_REPOSITORY=owner/repo`로 현재 HEAD의 Product checks를 기다린다. `task release:ci -- <run-id>`는 특정 실행을 즉시 재확인한다. `task release:collect`는 설정된 플랫폼의 산출물을 검사하고, `task release:publish`는 같은 커밋의 CI 성공 gate를 강제한 뒤 원격 태그·산출물을 검사하고 실제 게시한다. workflow는 `WA_RELEASE_CHECK_RUN_ID`로 확인한 실행을 지정하며, 수동 실행은 같은 커밋의 최신 main CI를 확인한다.
+`task release:ci`는 네트워크와 GitHub 읽기 권한이 있는 `GH_TOKEN`, `GITHUB_REPOSITORY=owner/repo`로 현재 HEAD의 Product checks를 기다린다. `task release:ci -- <run-id>`는 특정 실행을 즉시 재확인한다. `task release:collect`는 설정된 플랫폼의 산출물을 검사하고, `task release:publish`는 같은 커밋의 CI 성공 gate를 강제한 뒤 원격 태그·산출물을 검사하고 공개 배포 저장소에 실제 게시한다. 게시 단계에는 별도의 `WA_RELEASE_TOKEN`이 필요하다. workflow는 `WA_RELEASE_CHECK_RUN_ID`로 확인한 실행을 지정하며, 수동 실행은 같은 커밋의 최신 main CI를 확인한다.
 
 2026-10-31의 `v0.1.0-rc.1`은 Electron 포맷 불일치와 ARM64 웹 빌드의 약 2GiB V8 힙 한도 문제로 실패했다. 수정판 `v0.1.0-rc.2`는 게시되었다. `build:web`의 4096MiB 힙 한도와 이전 실패 태그·증거는 유지한다. 이번 CI 구조 변경을 rc.2 실행의 검증 결과로 소급하지 않는다.
 
