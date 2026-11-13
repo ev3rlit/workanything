@@ -4,6 +4,8 @@
 
 [프로젝트 폴더·파일 연결](features/project-folders/README.md)은 여러 로컬 폴더의 파일을 캔버스에 연결하고 같은 원본을 편집한다. 툴바의 내부 오브젝트와 폴더의 실제 파일 생성을 구분하며 외부 변경·충돌·공유 경계를 유지한다. [Electron 구현·새 검증](features/project-folders/implementation.md)과 [PF-01~12 잔여 인수](features/project-folders/TODO.md)를 구분한다.
 
+[Unity UI Toolkit 프리뷰](features/unity-ui-preview/README.md)는 실제 Unity Editor와 연결하는 별도 오브젝트 기획이다. 개인 기기 연결·원본 파일 정본·프레임 공유·복구를 정의하며 [TODO](features/unity-ui-preview/TODO.md)와 [조사 근거](features/unity-ui-preview/sources.md)를 분리한다. 제품 구현·Unity 실행 검증은 미착수다.
+
 [외부 에이전트 스킬 설치](development/install-skills.md)는 `npx skills` GitHub 설치, 대표 workanything 스킬, 비공개 접근과 선택적인 Pack 배포의 차이를 설명한다.
 
 [앱·CLI 설치](development/install-cli.md)는 DMG와 독립 CLI, macOS/Linux·Windows 한 줄 설치 명령과 현재 비공개 배포의 접근 제한을 설명한다.

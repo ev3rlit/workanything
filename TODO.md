@@ -27,6 +27,15 @@
 - [ ] PF-05~08: Markdown·텍스트·코드·Mermaid 원본 편집·외부 변경/충돌, 이미지 연결과 HTML 상대 자원·격리 실행.
 - [ ] PF-09~12: 삭제/이동·권한·재시작 복구, 명시 공유·이식 경계, 실제 Electron 왕복·플랫폼·기존 기능 회귀 인수.
 
+## 신규 피처 — Unity UI Toolkit 프리뷰 (2026-11-01)
+
+실제 Unity Editor와 연결하는 별도 `unity-ui` 오브젝트를 기획한다. [기능 문서](docs/features/unity-ui-preview/README.md)·[상세 TODO](docs/features/unity-ui-preview/TODO.md)·[조사 근거](docs/features/unity-ui-preview/sources.md). 기존 HTML·IDE·UI 시안과 다른 제품 우선순위는 유지한다. 현재 기획만 작성했으며 구현·실행 인수는 미착수다.
+
+- [ ] UP-01~03: 실제 Editor 렌더 성립·버전/프로토콜·공통 오브젝트/개인 연결 계약 확정.
+- [ ] UP-04~08: Editor 패키지·기기 어댑터·React UX·외부 AI/CLI 갱신·무로그인 Electron 개인 흐름 구현/인수.
+- [ ] UP-09~11: 명시 스냅샷·라이브 공유·두 사용자 협업·셀프호스팅/복원·성능과 macOS/Linux 검증.
+- [ ] UP-12~13: 요소 검사·Play Mode/원격 입력 및 Windows·추가 Unity 버전의 후속 구현/실기.
+
 ## 기존 진행 기록
 
 **2026-10-30 오브젝트 직접 조작:** 별도 이동 핸들을 없애고 본문 클릭/드래그·더블 클릭/Enter 조작·Escape 복귀로 통일했다. [직접 조작 구현과 검증](docs/features/panel-simplification/object-direct-interaction-2026-10-30.md)의 웹 범위와 실제 Electron·전문 실행 호스트의 후속 인수를 구분한다.
