@@ -1,11 +1,103 @@
 .project-folders {
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  color: var(--text);
+  background: var(--surface);
 }
-.project-folders > button,
-.project-folder-panel,
+.project-file-tree {
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 12px;
+}
+.project-tree-branch {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.project-file-row {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  position: relative;
+}
+.project-file-row[data-selected="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+.project-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 5px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--text);
+  text-align: left;
+}
+.project-tree-item > span:not(.project-tree-indent) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.project-tree-item svg {
+  flex: none;
+  color: var(--muted);
+}
+.project-root-row > .project-tree-item {
+  font-weight: 600;
+}
+.project-tree-indent {
+  width: 14px;
+  flex: none;
+}
+.project-place-file {
+  opacity: 0;
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  color: var(--muted);
+}
+.project-file-row:hover .project-place-file,
+.project-file-row:focus-within .project-place-file {
+  opacity: 1;
+}
+.project-file-create {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 10px;
+}
+.project-file-create input {
+  flex: 1;
+  min-width: 0;
+}
+.project-file-create small {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.project-file-create button {
+  border: 0;
+  padding: 4px;
+  background: transparent;
+}
+.project-root-menu {
+  position: relative;
+  margin-right: 6px;
+}
+.linked-file header,
+.linked-file button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .linked-file {
   background: var(--surface, #fff);
   color: var(--text, #202631);

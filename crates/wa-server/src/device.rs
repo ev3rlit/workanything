@@ -208,6 +208,9 @@ impl Authority {
             .client
             .request(method, url)
             .bearer_auth(bearer(headers)?);
+        if let Some(session) = headers.get("x-wa-project-session") {
+            request = request.header("X-WA-Project-Session", session);
+        }
         if let Some(body) = body {
             request = request.json(body);
         }
@@ -278,6 +281,15 @@ impl Authority {
         if !local_owner && !relay {
             return Err(ApiError::forbidden());
         }
+        let user = if value["scope"] == "personal" {
+            headers
+                .get("x-wa-project-session")
+                .and_then(|v| v.to_str().ok())
+                .map(|session| format!("{user}:{session}"))
+                .unwrap_or(user)
+        } else {
+            user
+        };
         Ok((user, name, local_owner))
     }
     pub async fn bind_owner(&self, token: &str) -> ApiResult<String> {

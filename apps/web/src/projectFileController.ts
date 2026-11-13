@@ -1,4 +1,5 @@
 import { fileCall, type FileSnapshot } from "./projectFiles";
+import { currentProjectSession } from "./personalStore";
 
 export const FILE_AUTOSAVE_DELAY = 750;
 type FileState = {
@@ -21,6 +22,7 @@ export class FileController {
   constructor(
     readonly project: string,
     readonly id: string,
+    readonly session = currentProjectSession(),
   ) {}
   snapshot = () => this.state;
   update(next: Partial<FileState>) {
@@ -63,10 +65,14 @@ export class FileController {
     this.reading = true;
     const epoch = this.writeEpoch;
     try {
-      const file = await fileCall<FileSnapshot>("read", {
-        project: this.project,
-        id: this.id,
-      });
+      const file = await fileCall<FileSnapshot>(
+        "read",
+        {
+          project: this.project,
+          id: this.id,
+        },
+        this.session,
+      );
       if (epoch !== this.writeEpoch) return;
       const old = this.state,
         initial = !old.file;
@@ -91,7 +97,7 @@ export class FileController {
             draft?: { text: string; version: string };
             name: string;
             kind: string;
-          }>("recovery", { project: this.project, id: this.id });
+          }>("recovery", { project: this.project, id: this.id }, this.session);
           if (epoch !== this.writeEpoch) return;
           if (recovery.draft)
             this.update({
@@ -115,12 +121,16 @@ export class FileController {
     }
   }
   persistDraft(text: string, version?: string) {
-    return fileCall("draft", {
-      project: this.project,
-      id: this.id,
-      text,
-      version,
-    }).catch((e) => this.update({ error: `초안 보관 실패: ${String(e)}` }));
+    return fileCall(
+      "draft",
+      {
+        project: this.project,
+        id: this.id,
+        text,
+        version,
+      },
+      this.session,
+    ).catch((e) => this.update({ error: `초안 보관 실패: ${String(e)}` }));
   }
   edit(text: string) {
     const version = this.state.version ?? this.state.file?.version;
@@ -144,12 +154,16 @@ export class FileController {
     this.update({ busy: true });
     let saved = false;
     try {
-      const result = await fileCall<{ version: string }>("save", {
-        project: this.project,
-        id: this.id,
-        text,
-        version: this.state.version,
-      });
+      const result = await fileCall<{ version: string }>(
+        "save",
+        {
+          project: this.project,
+          id: this.id,
+          text,
+          version: this.state.version,
+        },
+        this.session,
+      );
       saved = true;
       const newer = revision !== this.revision;
       this.update({
@@ -177,11 +191,27 @@ export class FileController {
 }
 const controllers = new Map<string, FileController>();
 export function controller(project: string, id: string) {
-  const key = JSON.stringify([project, id]);
+  const key = JSON.stringify([currentProjectSession(), project, id]);
   let result = controllers.get(key);
   if (!result) {
     result = new FileController(project, id);
     controllers.set(key, result);
   }
   return result;
+}
+export async function flushLinkedFiles() {
+  for (const value of controllers.values()) {
+    if (value.session !== currentProjectSession()) continue;
+    if (value.composing.size)
+      throw Error("입력 중인 내용을 확정한 뒤 프로젝트를 전환하세요.");
+    for (let attempt = 0; value.state.busy && attempt < 300; attempt++)
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    if (value.state.busy)
+      throw Error("파일 저장이 진행 중입니다. 잠시 후 다시 시도하세요.");
+    await value.save();
+    if (value.state.draft !== undefined)
+      throw Error(
+        value.state.error || "연결 파일의 미저장 편집을 먼저 저장하세요.",
+      );
+  }
 }

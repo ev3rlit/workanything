@@ -127,6 +127,11 @@ pub async fn dispatch(State(app): State<App>, request: Request, next: Next) -> R
     let mut path = path.unwrap();
     let method = request.method().clone();
     let query = request.uri().query().unwrap_or("").to_owned();
+    let project_session = request
+        .headers()
+        .get("x-wa-project-session")
+        .and_then(|v| v.to_str().ok())
+        .map(str::to_owned);
     let (mut parts, body) = request.into_parts();
     if let Ok(Path(parameters)) =
         Path::<std::collections::HashMap<String, String>>::from_request_parts(&mut parts, &app)
@@ -157,10 +162,15 @@ pub async fn dispatch(State(app): State<App>, request: Request, next: Next) -> R
     };
     let result = (|| {
         let s = app.store.lock().unwrap();
-        let tx = s.db.unchecked_transaction()?;
-        let user = worker(&s.db)?;
-        let result = execute(&s.db, &user, &method, &path, &query, &input)?;
+        let db = s
+            .project_files
+            .connection(project_session.as_deref())?
+            .unwrap_or(&s.db);
+        let tx = db.unchecked_transaction()?;
+        let user = worker(db)?;
+        let result = execute(db, &user, &method, &path, &query, &input)?;
         tx.commit()?;
+        s.project_files.committed(project_session.as_deref());
         Ok::<_, ApiError>(Json(result))
     })();
     result.into_response()
@@ -173,8 +183,9 @@ fn query(query: &str, name: &str) -> Option<String> {
         .map(|(_, value)| value.into_owned())
 }
 fn delete(db: &Connection, bucket: &str, id: &str) -> ApiResult<()> {
+    let (table, bucket) = crate::project_files::record_location(db, bucket, id);
     db.execute(
-        "DELETE FROM personal_records WHERE bucket=? AND id=?",
+        &format!("DELETE FROM {table} WHERE bucket=? AND id=?"),
         params![bucket, id],
     )?;
     Ok(())

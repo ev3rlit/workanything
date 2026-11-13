@@ -4,6 +4,7 @@
 
 | 기획 | 범위 | 현재 상태 |
 | --- | --- | --- |
+| [로컬 프로젝트 파일](local-project-files/README.md) | 프로젝트 1파일/다중 캔버스·기존 폴더/새 파일 생성·공통 owner·저장/이행/복구·CLI | 2026-11-14 [구현·macOS 부분 인수](local-project-files/implementation.md). [LPF TODO](local-project-files/TODO.md)의 플랫폼·확장 인수 유지 |
 | [프로젝트 폴더·파일 연결](project-folders/README.md) | 다중 로컬 폴더·파일 생성·드래그 배치·원본 편집/외부 변경·내부 오브젝트 보존 | Electron 개인 경로 [구현·부분 인수](project-folders/implementation.md). [PF-01~12](project-folders/TODO.md)의 플랫폼·협업 등 잔여 인수 유지 |
 | [UI 시안 오브젝트·전체 페이지·통합 뷰어](ui-design-surface/README.md) | 자유 생성·Tailwind 반응형·전체 길이/상태·선택 요소의 외부 AI/CLI 피드백·질문/디자인 스킬·혼합 발표/모의 테스트. HTML/IDE 보존 | 2026-10-27 [UDS-01~12](ui-design-surface/TODO.md) 완료. 생산 웹·실제 Electron/OS IME·두 사용자·복원 검증과 [실행 한계](ui-design-surface/implementation.md)를 구분 |
 | [디자인 시스템 오브젝트·DESIGN.md](design-prototyping/design-foundation.md) | YAML 토큰·Markdown 프롬프트·시각적 견본·선택 편집·목업 적용 | 새 오브젝트와 웹 경로 구현. [실행 근거와 잔여 인수](../screenshots/design-system-2026-10-25/README.md) 구분 |

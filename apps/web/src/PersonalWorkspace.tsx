@@ -17,10 +17,23 @@ import {
   Search,
   X,
   Menu,
+  Layers,
+  PanelLeftClose,
 } from "lucide-react";
+import ProjectFolders from "./ProjectFolders";
+import LocalProjectHome, {
+  ProjectAdd,
+  ProjectMenu,
+  ProjectBack,
+  type LocalProject,
+  type ProjectAction,
+} from "./LocalProjectHome";
+import { flushLinkedFiles } from "./projectFileController";
+import "./canvas-navigator.css";
 import { Brand, Dialog, NameDialog, PluginDialog } from "./App";
 import DockWorkspace from "./DockWorkspace";
-import type { DocumentSession } from "./document";
+import { encode, type DocumentSession } from "./document";
+import * as Y from "yjs";
 import {
   CANVAS_TEMPLATES,
   loadCanvasTemplateObjects,
@@ -48,6 +61,9 @@ import {
   setPersonalLastCanvas,
   savePersonalRecovery,
   hasDesktopPersonalStore,
+  desktopPersonalCall,
+  selectProjectSession,
+  currentProjectSession,
 } from "./personalStore";
 import TeamCopyDialog from "./TeamCopyDialog";
 import "./personal.css";
@@ -82,12 +98,21 @@ export default function PersonalWorkspace({
 }) {
   const [auth, setAuth] = useState<Auth | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [legacyProjects, setLegacyProjects] = useState<Project[]>([]);
+  const [projectFiles, setProjectFiles] = useState<LocalProject[]>([]);
+  const [activeFile, setActiveFile] = useState<LocalProject | null>(null);
+  const [projectsHome, setProjectsHome] = useState(true);
+  const [projectBusy, setProjectBusy] = useState(false);
+  const [templatesOpen, setTemplatesOpen] = useState(false);
   const [canvases, setCanvases] = useState<Canvas[]>([]);
   const [projectId, setProjectId] = useState("");
   const [canvas, setCanvas] = useState<Canvas | null>(null);
   const [dashboard, setDashboard] = useState(true);
   const [canvasQuery, setCanvasQuery] = useState("");
   const [homeNavigationOpen, setHomeNavigationOpen] = useState(false);
+  const [homePane, setHomePane] = useState<"files" | "hierarchy" | null>(() =>
+    window.innerWidth < 700 ? null : "files",
+  );
   const searchInput = useRef<HTMLInputElement | null>(null);
   const [prompt, setPrompt] = useState<NamePrompt | null>(null);
   const [error, setError] = useState("");
@@ -171,7 +196,13 @@ export default function PersonalWorkspace({
     try {
       const [workerResult, workspaceResult] = await Promise.allSettled([
         personalAuth(),
-        ensurePersonalWorkspace(),
+        hasDesktopPersonalStore()
+          ? desktopPersonalCall<{
+              projects: Project[];
+              canvases: Canvas[];
+              lastCanvasId: string;
+            }>("readPersonalWorkspace")
+          : ensurePersonalWorkspace(),
       ]);
       if (workerResult.status === "fulfilled")
         initializedWorker = workerResult.value;
@@ -181,6 +212,15 @@ export default function PersonalWorkspace({
         workspace = workspaceResult.value;
       setAuth(worker);
       setProjects(workspace.projects);
+      if (!currentProjectSession()) setLegacyProjects(workspace.projects);
+      if (hasDesktopPersonalStore())
+        setProjectFiles(
+          await desktopPersonalCall<LocalProject[]>(
+            "listProjectFiles",
+            {},
+            null,
+          ),
+        );
       setCanvases(workspace.canvases);
       const last =
         workspace.canvases.find((item) => item.id === workspace.lastCanvasId) ??
@@ -298,6 +338,7 @@ export default function PersonalWorkspace({
     };
   }, [initialize]);
   const selectCanvas = useCallback((value: Canvas) => {
+    const selectedSession = currentProjectSession();
     setCanvas((current) =>
       current?.id === value.id
         ? {
@@ -320,9 +361,9 @@ export default function PersonalWorkspace({
           : item,
       ),
     );
-    void setPersonalLastCanvas(value.id).catch((failure) => {
+    void setPersonalLastCanvas(value.id, selectedSession).catch((failure) => {
       metadataRetries.current.set("lastCanvas", () =>
-        setPersonalLastCanvas(value.id),
+        setPersonalLastCanvas(value.id, selectedSession),
       );
       session.current?.reportStorageFailure(failure);
       setError(failure.message);
@@ -340,6 +381,7 @@ export default function PersonalWorkspace({
   );
   const openHome = useCallback(async (nextProjectId?: string) => {
     try {
+      await flushLinkedFiles();
       await Promise.all(sessions.current.map((value) => value.flushLocal()));
       session.current = null;
       pluginSessionCleanup.current?.();
@@ -357,6 +399,218 @@ export default function PersonalWorkspace({
       );
     }
   }, []);
+  async function flushProject() {
+    await flushLinkedFiles();
+    await Promise.all(sessions.current.map((value) => value.flushLocal()));
+  }
+  const flushHandler = useRef(flushProject);
+  flushHandler.current = flushProject;
+  useEffect(() => {
+    if (!active) return;
+    const save = (event: KeyboardEvent) => {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === "s" &&
+        !event.shiftKey
+      ) {
+        event.preventDefault();
+        if (event.isComposing) return;
+        void flushHandler
+          .current()
+          .catch((failure) => setError(failure.message));
+      }
+    };
+    window.addEventListener("keydown", save, true);
+    return () => window.removeEventListener("keydown", save, true);
+  }, [active]);
+  async function openProjectList() {
+    try {
+      await flushProject();
+      if (hasDesktopPersonalStore())
+        setProjectFiles(
+          await desktopPersonalCall<LocalProject[]>(
+            "listProjectFiles",
+            {},
+            null,
+          ),
+        );
+      setDashboard(true);
+      setProjectsHome(true);
+      setError("");
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : String(failure));
+    }
+  }
+  async function enterFile(file: LocalProject, recovered = false) {
+    if (!recovered) await flushProject();
+    const previous = currentProjectSession();
+    session.current = null;
+    pluginSessionCleanup.current?.();
+    pluginSessionCleanup.current = null;
+    setDashboard(true);
+    setCanvas(null);
+    sessions.current = [];
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+    if (previous && previous !== file.session)
+      await desktopPersonalCall(
+        "closeProjectFile",
+        { session: previous },
+        null,
+      );
+    await selectProjectSession(file.session, Boolean(file.readOnly));
+    if (file.folderConnected) {
+      try {
+        const key = `workanything.navigator.v1.${file.session}.${file.projectId}`;
+        if (!localStorage.getItem(key))
+          localStorage.setItem(
+            key,
+            JSON.stringify({ mode: "files", width: 260 }),
+          );
+      } catch {
+        /* Optional view state. */
+      }
+    }
+    setActiveFile(file);
+    setTemplatesOpen(false);
+    await initialize();
+    setProjectsHome(false);
+    setHomePane(file.folderConnected ? "files" : null);
+    setDashboard(!file.created);
+    setError(
+      file.folderError
+        ? `프로젝트는 저장했습니다. 폴더 연결을 다시 시도하세요. ${file.folderError}`
+        : recovered
+          ? "원본 저장에 실패해 현재 캔버스를 새 사본에 보존했습니다. 연결 파일의 초안은 원래 프로젝트에 남아 있습니다."
+          : "",
+    );
+  }
+  const projectOpenHandler = useRef<() => Promise<void>>(async () => {});
+  projectOpenHandler.current = async () => {
+    if (projectBusy) return;
+    try {
+      await flushProject();
+      const file = await desktopPersonalCall<LocalProject | null>(
+        "takeProjectOpen",
+        {},
+        null,
+      );
+      if (file) await enterFile(file);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : String(failure));
+    }
+  };
+  useEffect(() => {
+    if (loading || !hasDesktopPersonalStore()) return;
+    const bridge = (
+      window as typeof window & {
+        workanythingPersonal?: {
+          onProjectOpen?: (callback: () => void) => () => void;
+        };
+      }
+    ).workanythingPersonal;
+    const check = () => void projectOpenHandler.current();
+    const cleanup = bridge?.onProjectOpen?.(check);
+    check();
+    return cleanup;
+  }, [loading]);
+  async function projectAction(
+    action:
+      | ProjectAction
+      | "openRecentProject"
+      | "saveProjectAs"
+      | "exportPersonalProject",
+    file?: LocalProject,
+  ) {
+    if (projectBusy) return;
+    setProjectBusy(true);
+    setError("");
+    try {
+      let recovering = false;
+      try {
+        await flushProject();
+      } catch (failure) {
+        if (action !== "saveProjectAs") throw failure;
+        recovering = true;
+      }
+      const result = await desktopPersonalCall<LocalProject | null>(
+        action,
+        {
+          session: file?.session ?? activeFile?.session,
+          projectId,
+          recover: recovering,
+          snapshots:
+            action === "saveProjectAs"
+              ? sessions.current.map((value) => ({
+                  id: value.canvasId,
+                  state: encode(Y.encodeStateAsUpdate(value.doc)),
+                }))
+              : [],
+        },
+        null,
+      );
+      if (result) await enterFile(result, recovering);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : String(failure));
+    } finally {
+      setProjectBusy(false);
+    }
+  }
+  async function enterLegacy(project: Project) {
+    if (projectBusy) return;
+    setProjectBusy(true);
+    try {
+      await flushProject();
+      setDashboard(true);
+      setCanvas(null);
+      sessions.current = [];
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      const previous = currentProjectSession();
+      if (previous)
+        await desktopPersonalCall(
+          "closeProjectFile",
+          { session: previous },
+          null,
+        );
+      await selectProjectSession(null);
+      setActiveFile(null);
+      setTemplatesOpen(false);
+      await initialize();
+      setProjectId(project.id);
+      setProjectsHome(false);
+      setError("");
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : String(failure));
+    } finally {
+      setProjectBusy(false);
+    }
+  }
+  async function closeFile() {
+    try {
+      await flushProject();
+      setDashboard(true);
+      setCanvas(null);
+      sessions.current = [];
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      if (activeFile)
+        await desktopPersonalCall(
+          "closeProjectFile",
+          { session: activeFile.session },
+          null,
+        );
+      await selectProjectSession(null);
+      setActiveFile(null);
+      await initialize();
+      setProjectsHome(true);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : String(failure));
+    }
+  }
   const previouslyActive = useRef(active);
   useEffect(() => {
     const returning = active && !previouslyActive.current;
@@ -376,7 +630,14 @@ export default function PersonalWorkspace({
     return () => cancelAnimationFrame(frame);
   }, [active, dashboard, canvas?.id]);
   async function createFromTemplate(template: CanvasTemplateId) {
-    if (creating.current || deleting || !auth || !currentProject) return;
+    if (
+      creating.current ||
+      deleting ||
+      !auth ||
+      auth.readOnly ||
+      !currentProject
+    )
+      return;
     creating.current = true;
     setCreatingTemplate(template);
     setCreationError("");
@@ -494,17 +755,29 @@ export default function PersonalWorkspace({
             </option>
           ))}
         </select>
-        <button
-          className="icon-button"
-          aria-label="새 개인 프로젝트"
-          disabled={creatingTemplate !== null || deleting}
-          onClick={() =>
-            setPrompt({ type: "project", title: "새 개인 프로젝트", value: "" })
-          }
-        >
-          <Plus size={16} />
-        </button>
+        {hasDesktopPersonalStore() ? (
+          <ProjectAdd
+            busy={projectBusy}
+            onAction={(action) => void projectAction(action)}
+          />
+        ) : (
+          <button
+            className="icon-button"
+            aria-label="새 개인 프로젝트"
+            disabled={creatingTemplate !== null || deleting}
+            onClick={() =>
+              setPrompt({
+                type: "project",
+                title: "새 개인 프로젝트",
+                value: "",
+              })
+            }
+          >
+            <Plus size={16} />
+          </button>
+        )}
       </div>
+      <button onClick={() => void openProjectList()}>프로젝트 목록</button>
       <div className="canvas-list-heading">
         <span>캔버스</span>
       </div>
@@ -565,13 +838,30 @@ export default function PersonalWorkspace({
             <Trash2 size={14} />
             현재 캔버스 삭제
           </button>
-          <button
-            onClick={() => void remove("project")}
-            disabled={deleting || creatingTemplate !== null}
-          >
-            <Trash2 size={14} />
-            프로젝트 삭제
-          </button>
+          {activeFile ? (
+            <button
+              disabled={projectBusy}
+              onClick={() => void projectAction("saveProjectAs")}
+            >
+              다른 이름으로 저장…
+            </button>
+          ) : hasDesktopPersonalStore() ? (
+            <button
+              disabled={projectBusy}
+              onClick={() => void projectAction("exportPersonalProject")}
+            >
+              프로젝트 파일로 저장…
+            </button>
+          ) : null}
+          {!activeFile ? (
+            <button
+              onClick={() => void remove("project")}
+              disabled={deleting || creatingTemplate !== null}
+            >
+              <Trash2 size={14} />
+              프로젝트 삭제
+            </button>
+          ) : null}
         </details>
       ) : null}
       <details className="personal-storage-details">
@@ -606,6 +896,54 @@ export default function PersonalWorkspace({
         <main className="workspace-home">
           <p role="status">이 기기의 개인 작업을 여는 중…</p>
         </main>
+      ) : projectsHome ? (
+        <LocalProjectHome
+          files={projectFiles}
+          projects={legacyProjects}
+          busy={projectBusy}
+          error={error}
+          onAction={(action) => void projectAction(action)}
+          onFile={(file) =>
+            void projectAction(
+              file.missing ? "chooseProjectFile" : "openRecentProject",
+              file,
+            )
+          }
+          onProject={(project) => void enterLegacy(project)}
+          onAccount={onAccount}
+          onWebCreate={() =>
+            setPrompt({ type: "project", title: "새 프로젝트", value: "" })
+          }
+          onReveal={(file) => {
+            void desktopPersonalCall(
+              "showProjectFile",
+              { session: file.session },
+              null,
+            ).catch((failure) => setError(failure.message));
+          }}
+          onRemove={(file) => {
+            void desktopPersonalCall(
+              "forgetProjectFile",
+              { session: file.session },
+              null,
+            )
+              .then(async () => {
+                setProjectFiles(
+                  await desktopPersonalCall<LocalProject[]>(
+                    "listProjectFiles",
+                    {},
+                    null,
+                  ),
+                );
+                if (activeFile?.session === file.session) {
+                  await selectProjectSession(null);
+                  setActiveFile(null);
+                  await initialize();
+                }
+              })
+              .catch((failure) => setError(failure.message));
+          }}
+        />
       ) : auth && canvas && currentProject && !dashboard ? (
         <DockWorkspace
           key={authScope(auth)}
@@ -620,13 +958,81 @@ export default function PersonalWorkspace({
           onShare={() => (teamAuth ? setShare(true) : onAccount())}
           onExport={download}
           onDashboard={() => void openHome()}
+          projectMenu={
+            hasDesktopPersonalStore()
+              ? (close) => (
+                  <details className="editor-project-menu">
+                    <summary>프로젝트</summary>
+                    <button
+                      onClick={() => {
+                        close();
+                        void openProjectList();
+                      }}
+                    >
+                      프로젝트 목록
+                    </button>
+                    <button
+                      onClick={() => {
+                        close();
+                        void projectAction(
+                          activeFile
+                            ? "saveProjectAs"
+                            : "exportPersonalProject",
+                        );
+                      }}
+                    >
+                      {activeFile
+                        ? "다른 이름으로 저장…"
+                        : "프로젝트 파일로 저장…"}
+                    </button>
+                    <button
+                      onClick={() => {
+                        close();
+                        void projectAction("newProjectFile");
+                      }}
+                    >
+                      새 프로젝트 파일…
+                    </button>
+                    <button
+                      onClick={() => {
+                        close();
+                        void projectAction("chooseProjectFolder");
+                      }}
+                    >
+                      기존 폴더에서 시작…
+                    </button>
+                    <button
+                      onClick={() => {
+                        close();
+                        void projectAction("chooseProjectFile");
+                      }}
+                    >
+                      프로젝트 파일 열기…
+                    </button>
+                    {activeFile ? (
+                      <button
+                        onClick={() => {
+                          close();
+                          void closeFile();
+                        }}
+                      >
+                        프로젝트 닫기
+                      </button>
+                    ) : null}
+                  </details>
+                )
+              : undefined
+          }
           onRoleChange={noop}
           onSession={receiveSession}
           onSessions={receiveSessions}
           active={active}
         />
       ) : (
-        <div className="workspace-home dashboard-home personal-dashboard">
+        <div
+          className="workspace-home dashboard-home personal-dashboard"
+          data-wa-save-state={JSON.stringify({ version: 1, kind: "none" })}
+        >
           <header>
             <div className="personal-home-brand">
               <button
@@ -648,76 +1054,196 @@ export default function PersonalWorkspace({
             </button>
           </header>
           <div className="workspace-home-body">
-            <aside>{homeNavigationOpen ? null : sidebar}</aside>
+            <aside
+              className="canvas-navigator home-project-navigator"
+              data-open={homePane !== null}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && !e.nativeEvent.isComposing) {
+                  e.stopPropagation();
+                  setHomePane(null);
+                }
+              }}
+            >
+              <nav className="canvas-activity-bar" aria-label="개인 작업 탐색">
+                <button
+                  title="프로젝트 폴더"
+                  aria-label="프로젝트 폴더"
+                  aria-expanded={homePane === "files"}
+                  aria-pressed={homePane === "files"}
+                  onClick={() =>
+                    setHomePane((value) => (value === "files" ? null : "files"))
+                  }
+                >
+                  <Folder size={21} />
+                </button>
+                <button
+                  title="캔버스 검색"
+                  aria-label="캔버스 검색"
+                  onClick={() => {
+                    if (window.innerWidth < 700) setHomePane(null);
+                    searchInput.current?.focus();
+                  }}
+                >
+                  <Search size={21} />
+                </button>
+                <button
+                  title="프로젝트·캔버스"
+                  aria-label="프로젝트·캔버스"
+                  aria-expanded={homePane === "hierarchy"}
+                  aria-pressed={homePane === "hierarchy"}
+                  onClick={() =>
+                    setHomePane((value) =>
+                      value === "hierarchy" ? null : "hierarchy",
+                    )
+                  }
+                >
+                  <Layers size={21} />
+                </button>
+              </nav>
+              <div
+                className="canvas-navigator-panel"
+                hidden={homePane === null}
+              >
+                <div className="navigator-view" hidden={homePane !== "files"}>
+                  {currentProject && (
+                    <ProjectFolders
+                      key={currentProject.id}
+                      project={currentProject.id}
+                    />
+                  )}
+                </div>
+                <div
+                  className="navigator-view"
+                  hidden={homePane !== "hierarchy"}
+                >
+                  {homeNavigationOpen ? null : sidebar}
+                </div>
+                <button
+                  className="navigator-collapse"
+                  title="사이드바 접기"
+                  aria-label="사이드바 접기"
+                  onClick={() => setHomePane(null)}
+                >
+                  <PanelLeftClose size={16} />
+                </button>
+              </div>
+            </aside>
             <main
               className="personal-document-list personal-home"
               aria-label="개인 작업"
             >
+              <ProjectBack onClick={() => void openProjectList()} />
               <div className="personal-home-header">
                 <div>
-                  <h1>개인 작업</h1>
-                  <p>생각을 펼치고, 자료를 모으고, 하던 작업을 이어가세요.</p>
+                  <h1>{currentProject?.title ?? "캔버스"}</h1>
+                  {activeFile?.readOnly ? <p>읽기 전용</p> : null}
                 </div>
-                <label className="personal-home-project-picker">
-                  프로젝트
-                  <select
-                    aria-label="작업할 개인 프로젝트"
-                    value={projectId}
-                    disabled={creatingTemplate !== null || deleting}
-                    onChange={(event) => void openHome(event.target.value)}
-                  >
-                    {projects.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <div className="project-home-actions">
+                  {hasDesktopPersonalStore() ? (
+                    <ProjectAdd
+                      busy={projectBusy}
+                      onAction={(action) => void projectAction(action)}
+                    />
+                  ) : null}
+                  {hasDesktopPersonalStore() ? (
+                    <ProjectMenu>
+                      {activeFile ? (
+                        <button
+                          disabled={projectBusy}
+                          onClick={() => void closeFile()}
+                        >
+                          프로젝트 닫기
+                        </button>
+                      ) : null}
+                      {hasDesktopPersonalStore() ? (
+                        <button
+                          disabled={projectBusy}
+                          onClick={() =>
+                            void projectAction(
+                              activeFile
+                                ? "saveProjectAs"
+                                : "exportPersonalProject",
+                            )
+                          }
+                        >
+                          {activeFile
+                            ? "다른 이름으로 저장…"
+                            : "프로젝트 파일로 저장…"}
+                        </button>
+                      ) : null}
+                    </ProjectMenu>
+                  ) : null}
+                </div>
               </div>
               <section aria-labelledby="personal-create-heading">
                 <div className="personal-home-section-heading">
-                  <h2 id="personal-create-heading">새로 만들기</h2>
-                </div>
-                <div className="personal-create-grid">
-                  {CANVAS_TEMPLATES.map((item) => (
+                  <h2 id="personal-create-heading" className="sr-only">
+                    새 캔버스
+                  </h2>
+                  <div className="project-home-actions">
                     <button
-                      type="button"
-                      key={item.id}
-                      className={`personal-template-tile${item.id === "blank" ? " personal-template-blank" : ""}`}
                       disabled={
                         !auth ||
                         !currentProject ||
-                        deleting ||
+                        auth.readOnly ||
                         creatingTemplate !== null
                       }
-                      aria-busy={creatingTemplate === item.id}
-                      aria-label={
-                        item.id === "blank"
-                          ? "빈 캔버스로 시작"
-                          : `${item.title}로 시작`
-                      }
-                      onClick={() => void createFromTemplate(item.id)}
+                      onClick={() => void createFromTemplate("blank")}
                     >
-                      <CanvasTemplateThumbnail template={item.id} />
-                      <span className="personal-template-copy">
-                        <strong className="personal-template-title">
-                          {creatingTemplate === item.id
-                            ? "캔버스 만드는 중…"
-                            : item.id === "blank"
-                              ? "새 캔버스"
-                              : item.title}
-                        </strong>
-                        <span className="personal-template-description">
-                          {item.description}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        className="personal-template-arrow"
-                        size={17}
-                        aria-hidden="true"
-                      />
+                      <Plus size={16} />새 캔버스
                     </button>
-                  ))}
+                    <button
+                      disabled={auth?.readOnly}
+                      aria-expanded={templatesOpen}
+                      onClick={() => setTemplatesOpen((value) => !value)}
+                    >
+                      템플릿…
+                    </button>
+                  </div>
+                </div>
+                <div className="personal-create-grid" hidden={!templatesOpen}>
+                  {CANVAS_TEMPLATES.filter((item) => item.id !== "blank").map(
+                    (item) => (
+                      <button
+                        type="button"
+                        key={item.id}
+                        className={`personal-template-tile${item.id === "blank" ? " personal-template-blank" : ""}`}
+                        disabled={
+                          !auth ||
+                          !currentProject ||
+                          Boolean(auth?.readOnly) ||
+                          deleting ||
+                          creatingTemplate !== null
+                        }
+                        aria-busy={creatingTemplate === item.id}
+                        aria-label={
+                          item.id === "blank"
+                            ? "빈 캔버스로 시작"
+                            : `${item.title}로 시작`
+                        }
+                        onClick={() => void createFromTemplate(item.id)}
+                      >
+                        <CanvasTemplateThumbnail template={item.id} />
+                        <span className="personal-template-copy">
+                          <strong className="personal-template-title">
+                            {creatingTemplate === item.id
+                              ? "캔버스 만드는 중…"
+                              : item.id === "blank"
+                                ? "새 캔버스"
+                                : item.title}
+                          </strong>
+                          <span className="personal-template-description">
+                            {item.description}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          className="personal-template-arrow"
+                          size={17}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    ),
+                  )}
                 </div>
                 <p
                   className="personal-create-status"
@@ -791,11 +1317,6 @@ export default function PersonalWorkspace({
                     </button>
                   ))}
                 </div>
-                {!currentCanvases.length ? (
-                  <p className="personal-home-empty">
-                    아직 캔버스가 없습니다. 위에서 시작할 카드를 선택하세요.
-                  </p>
-                ) : null}
                 {currentCanvases.length > 0 && visibleCanvases.length === 0 ? (
                   <div className="personal-home-no-results" role="status">
                     <Search size={24} aria-hidden="true" />
@@ -825,7 +1346,7 @@ export default function PersonalWorkspace({
           ) : null}
         </div>
       )}
-      {error ? (
+      {error && !projectsHome ? (
         <div className="personal-error" role="alert">
           <CircleAlert size={18} />
           <span>{error}</span>
@@ -867,7 +1388,9 @@ export default function PersonalWorkspace({
                 "새 캔버스",
               );
               setProjects((current) => [...current, project]);
+              setLegacyProjects((current) => [...current, project]);
               setCanvases((current) => [...current, created]);
+              setProjectsHome(false);
               selectCanvas(created);
             } else {
               await renamePersonalProject(projectId, title);

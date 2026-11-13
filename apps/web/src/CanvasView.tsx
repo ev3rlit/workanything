@@ -91,7 +91,8 @@ import {
   createDataObject,
 } from "./dataObjects";
 import { ObjectContent, type PluginType } from "./content";
-import ProjectFolders from "./ProjectFolders";
+import CanvasNavigator from "./CanvasNavigator";
+import { revealObject } from "./objectSearch";
 import LinkedFile from "./LinkedFile";
 import { FILE_DRAG, fileCall, hasProjectFiles } from "./projectFiles";
 import { startCanvasTerminal, setTerminalCanvasActive } from "./terminalLaunch";
@@ -418,7 +419,11 @@ export default function CanvasView({
             key: `view:${session.canvasId}`,
             message,
             retry: () =>
-              setPersonalView(session.canvasId, cameraLatest.current),
+              setPersonalView(
+                session.canvasId,
+                cameraLatest.current,
+                session.auth.projectSession ?? null,
+              ),
           },
         }),
       );
@@ -429,7 +434,7 @@ export default function CanvasView({
   useEffect(() => {
     if (!session.personal) return;
     let active = true;
-    void getPersonalView(session.canvasId)
+    void getPersonalView(session.canvasId, session.auth.projectSession ?? null)
       .then((view) => {
         if (active && view) setCamera(view);
       })
@@ -446,7 +451,11 @@ export default function CanvasView({
   useEffect(() => {
     if (!session.personal || !cameraReady) return;
     const timer = setTimeout(() => {
-      void setPersonalView(session.canvasId, camera).catch(reportViewFailure);
+      void setPersonalView(
+        session.canvasId,
+        camera,
+        session.auth.projectSession ?? null,
+      ).catch(reportViewFailure);
     }, 120);
     return () => clearTimeout(timer);
   }, [camera, cameraReady, session, reportViewFailure]);
@@ -1535,19 +1544,12 @@ export default function CanvasView({
     [visible, view, selected, editing, focusedBody, measuringDesignIds],
   );
 
-  return (
+  const canvasContent = (
     <div
       className="canvas-workspace"
       ref={workspace}
       data-testid="canvas-workspace"
     >
-      {session.personal && active && (
-        <ProjectFolders
-          key={projectId}
-          project={projectId}
-          onPlace={placeFile}
-        />
-      )}
       <div
         className="canvas-chrome-top"
         ref={setTopChrome}
@@ -2659,6 +2661,25 @@ export default function CanvasView({
         ref={setBottomChrome}
         data-testid="canvas-chrome-bottom"
       />
+    </div>
+  );
+  return (
+    <div className="canvas-navigation-layout">
+      {active && (
+        <CanvasNavigator
+          key={projectId}
+          project={projectId}
+          personal={session.personal}
+          objects={state.objects}
+          selected={selected}
+          onPlace={placeFile}
+          onReveal={(id) => {
+            setSelected([id]);
+            revealObject(id);
+          }}
+        />
+      )}
+      {canvasContent}
     </div>
   );
 }

@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "native cancel: no file/recent created",
+    "native new file → real sticky input → save; 3 canvases and attachment",
+    "save as: independent copy with preserved internal IDs",
+    "real CLI resolves the same owner/project file",
+    "folder start: create once, next selection opens existing project",
+    "app closed: real CLI starts sibling owner, reads project, closes owned process",
+    "closed single file → new directory/fresh profile: 3 canvases, CRDT, attachment, disconnected logical links survive",
+    "root/overview menu Escape restores focus; an empty project keeps direct canvas creation without obsolete instructions",
+    "switching from expanded templates to a read-only file resets the expansion and disables creation",
+    "legacy project → file: both canvases, CRDT and attachment migrate; original and unrelated project remain intact"
+  ],
+  "errors": [],
+  "output": "/Users/danghamo/Documents/gituhb/workanything/.analysis/local-project-files/1794593062525",
+  "mode": "production web in development Electron host",
+  "platform": "darwin",
+  "sourceRun": ".analysis/local-project-files/1794593062525",
+  "sameProductBuildAs": "result.json; only test coverage expanded with legacy migration"
+}

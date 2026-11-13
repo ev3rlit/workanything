@@ -77,14 +77,42 @@ async fn call(
     if store::digest(crate::bearer(&headers)?.as_bytes()) != capability.0 {
         return Err(ApiError::unauthorized());
     }
-    let s = app.store.lock().unwrap();
-    if request.action == "uiDesignSelection" {
-        return Ok(Json(crate::ui_selection::personal_publish(
-            &s.db,
+    let mut s = app.store.lock().unwrap();
+    if matches!(
+        request.action.as_str(),
+        "listProjectFiles"
+            | "openProjectFile"
+            | "createProjectFile"
+            | "closeProjectFile"
+            | "forgetProjectFile"
+            | "saveProjectCopy"
+            | "exportPersonalProject"
+    ) {
+        let crate::store::Store { db, project_files } = &mut *s;
+        return Ok(Json(project_files.manage(
+            db,
+            &request.action,
             &request.payload,
         )?));
     }
-    Ok(Json(execute(&s.db, &request.action, &request.payload)?))
+    {
+        let crate::store::Store { db, project_files } = &mut *s;
+        project_files.restore(db, request.payload["projectSession"].as_str())?;
+    }
+    let db = s
+        .project_files
+        .connection(request.payload["projectSession"].as_str())?
+        .unwrap_or(&s.db);
+    if request.action == "uiDesignSelection" {
+        let result = crate::ui_selection::personal_publish(db, &request.payload);
+        s.project_files
+            .committed(request.payload["projectSession"].as_str());
+        return Ok(Json(result?));
+    }
+    let result = execute(db, &request.action, &request.payload);
+    s.project_files
+        .committed(request.payload["projectSession"].as_str());
+    Ok(Json(result?))
 }
 fn field<'a>(value: &'a Value, name: &str) -> ApiResult<&'a str> {
     value[name]
@@ -93,9 +121,10 @@ fn field<'a>(value: &'a Value, name: &str) -> ApiResult<&'a str> {
         .ok_or_else(|| ApiError::bad("VALIDATION_FAILED", "필수 입력을 확인하세요"))
 }
 pub(crate) fn get(db: &Connection, bucket: &str, id: &str) -> ApiResult<Option<Value>> {
+    let (table, bucket) = crate::project_files::record_location(db, bucket, id);
     let value: Option<String> = db
         .query_row(
-            "SELECT value FROM personal_records WHERE bucket=? AND id=?",
+            &format!("SELECT value FROM {table} WHERE bucket=? AND id=?"),
             params![bucket, id],
             |r| r.get(0),
         )
@@ -105,12 +134,15 @@ pub(crate) fn get(db: &Connection, bucket: &str, id: &str) -> ApiResult<Option<V
         .transpose()
 }
 pub(crate) fn put(db: &Connection, bucket: &str, id: &str, value: &Value) -> ApiResult<()> {
-    db.execute("INSERT INTO personal_records VALUES(?,?,?) ON CONFLICT(bucket,id) DO UPDATE SET value=excluded.value",params![bucket,id,value.to_string()])?;
+    let (table, bucket) = crate::project_files::record_location(db, bucket, id);
+    db.execute(&format!("INSERT INTO {table} VALUES(?,?,?) ON CONFLICT(bucket,id) DO UPDATE SET value=excluded.value"),params![bucket,id,value.to_string()])?;
     Ok(())
 }
 pub(crate) fn all(db: &Connection, bucket: &str) -> ApiResult<Vec<Value>> {
-    let mut query =
-        db.prepare("SELECT value FROM personal_records WHERE bucket=? ORDER BY rowid")?;
+    let (table, bucket) = crate::project_files::record_location(db, bucket, "");
+    let mut query = db.prepare(&format!(
+        "SELECT value FROM {table} WHERE bucket=? ORDER BY rowid"
+    ))?;
     let rows = query
         .query_map([bucket], |r| r.get::<_, String>(0))?
         .collect::<Result<Vec<_>, _>>()?;
@@ -139,7 +171,15 @@ fn delete_canvas(db: &Connection, id: &str) -> ApiResult<()> {
         [id],
     )?;
     db.execute("DELETE FROM personal_documents WHERE id=?", [id])?;
-    db.execute("DELETE FROM personal_assets WHERE canvas_id=?", [id])?;
+    // Project attachments may be referenced by other canvases in the same file.
+    // Retain them until an explicit reachability-based compaction is performed.
+    if !db.query_row(
+        "SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE name='project_asset_hashes')",
+        [],
+        |r| r.get::<_, bool>(0),
+    )? {
+        db.execute("DELETE FROM personal_assets WHERE canvas_id=?", [id])?;
+    }
     db.execute("DELETE FROM personal_commands WHERE canvas_id=?", [id])?;
     db.execute("DELETE FROM personal_events WHERE canvas_id=?", [id])?;
     db.execute(
@@ -157,13 +197,82 @@ fn asset_id(value: &Value) -> ApiResult<&str> {
         .ok_or_else(|| ApiError::bad("ASSET_REFERENCE", "개인 첨부 주소를 확인하세요"))
 }
 pub(crate) fn execute(db: &Connection, action: &str, p: &Value) -> ApiResult<Value> {
+    let project = db
+        .query_row("SELECT session FROM temp.wa_project_context", [], |r| {
+            r.get::<_, String>(0)
+        })
+        .is_ok();
+    if project
+        && matches!(
+            action,
+            "createPersonalProject" | "deletePersonalProject" | "savePersonalRecovery"
+        )
+    {
+        return Err(ApiError::bad(
+            "PROJECT_FILE",
+            "프로젝트 파일은 열기·닫기 메뉴에서 관리하세요",
+        ));
+    }
+    if project && action == "ensurePersonalWorkspace" {
+        return Ok(
+            json!({"projects":all(db,"projects")?,"canvases":all(db,"canvases")?,"lastCanvasId":get(db,"meta","lastCanvasId")?}),
+        );
+    }
+    if db.is_readonly(rusqlite::DatabaseName::Main)? {
+        if !matches!(
+            action,
+            "readDocument"
+                | "readPersonalWorkspace"
+                | "getProjectBindings"
+                | "pluginRequest"
+                | "documentContext"
+                | "listPersonalCanvases"
+                | "listPersonalProjects"
+                | "listPersonalAssets"
+                | "readPersonalAsset"
+                | "personalAuth"
+                | "getPersonalView"
+                | "getPersonalLastCanvas"
+                | "getPersonalTransfer"
+        ) {
+            return Err(ApiError::bad(
+                "PROJECT_READ_ONLY",
+                "읽기 전용 프로젝트입니다. 새 파일로 사본을 저장하세요",
+            ));
+        }
+        return execute_uncommitted(db, action, p);
+    }
     let tx = rusqlite::Transaction::new_unchecked(db, rusqlite::TransactionBehavior::Immediate)?;
     let result = execute_uncommitted(db, action, p)?;
     tx.commit()?;
     Ok(result)
 }
+pub(crate) fn execute_scoped(
+    s: &crate::store::Store,
+    headers: &HeaderMap,
+    action: &str,
+    p: &Value,
+) -> ApiResult<Value> {
+    let session = headers
+        .get("x-wa-project-session")
+        .and_then(|v| v.to_str().ok());
+    let db = s.project_files.connection(session)?.unwrap_or(&s.db);
+    let result = execute(db, action, p);
+    s.project_files.committed(session);
+    result
+}
 pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> ApiResult<Value> {
     let result = match action {
+        "readPersonalWorkspace" => {
+            json!({"projects":all(db,"projects")?,"canvases":all(db,"canvases")?,"lastCanvasId":get(db,"meta","lastCanvasId")?})
+        }
+        "getProjectBindings" => {
+            get(db, "projectBindings", "roots")?.unwrap_or(json!({"folders":{},"bindings":{}}))
+        }
+        "setProjectBindings" => {
+            put(db, "projectBindings", "roots", &p["value"])?;
+            Value::Null
+        }
         "pluginRequest" => crate::plugins::personal::request(db, p)?,
         "personalAuth" => {
             let worker = match get(db, "meta", "workerId")? {
@@ -313,9 +422,11 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
             Value::Null
         }
         "deletePersonalTransfer" => {
+            let (table, bucket) =
+                crate::project_files::record_location(db, "transfers", field(p, "key")?);
             db.execute(
-                "DELETE FROM personal_records WHERE bucket='transfers' AND id=?",
-                [field(p, "key")?],
+                &format!("DELETE FROM {table} WHERE bucket=? AND id=?"),
+                params![bucket, field(p, "key")?],
             )?;
             Value::Null
         }
@@ -325,7 +436,17 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
             put(db, "meta", "lastCanvasId", &json!(id))?;
             Value::Null
         }
-        "getPersonalView" => require_canvas(db, field(p, "id")?)?["view"].clone(),
+        "getPersonalView" => {
+            let id = field(p, "id")?;
+            let canvas = require_canvas(db, id)?;
+            if crate::project_files::record_location(db, "projectViews", id).0
+                == "wa_private.personal_records"
+            {
+                get(db, "projectViews", id)?.unwrap_or(Value::Null)
+            } else {
+                canvas["view"].clone()
+            }
+        }
         "setPersonalView" => {
             let id = field(p, "id")?;
             let mut canvas = require_canvas(db, id)?;
@@ -338,8 +459,14 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
                     return Err(ApiError::bad("VIEW", "배율을 확인하세요"));
                 }
             }
-            canvas["view"] = p["view"].clone();
-            put(db, "canvases", id, &canvas)?;
+            if crate::project_files::record_location(db, "projectViews", id).0
+                == "wa_private.personal_records"
+            {
+                put(db, "projectViews", id, &p["view"])?;
+            } else {
+                canvas["view"] = p["view"].clone();
+                put(db, "canvases", id, &canvas)?;
+            }
             Value::Null
         }
         "putPersonalAsset" => {
@@ -361,6 +488,12 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
                 "INSERT INTO personal_assets VALUES(?,?,?,?,?)",
                 params![id, canvas, name, mime, bytes],
             )?;
+            if db.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='project_asset_hashes')",[],|r|r.get::<_,bool>(0))? {
+                db.execute(
+                    "INSERT INTO project_asset_hashes VALUES(?,?)",
+                    params![id, store::digest(&bytes)],
+                )?;
+            }
             json!({"id":id,"url":format!("personal-asset:{id}"),"canvasId":canvas,"name":name,"mime":mime,"size":bytes.len()})
         }
         "readPersonalAsset" => {

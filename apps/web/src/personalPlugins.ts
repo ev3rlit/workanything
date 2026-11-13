@@ -617,10 +617,14 @@ async function personalPluginCommand(session: DocumentSession, input: unknown) {
   if (hasDesktopPersonalStore()) {
     if (!session.snapshot().localStored)
       throw Error("PERSONAL_SAVE_PENDING · 기기 저장 후 다시 적용하세요");
-    const result = await desktopPersonalCall("command", {
-      id: session.canvasId,
-      command: input,
-    });
+    const result = await desktopPersonalCall(
+      "command",
+      {
+        id: session.canvasId,
+        command: input,
+      },
+      session.auth.projectSession ?? null,
+    );
     await session.refreshPersonal();
     return result;
   }

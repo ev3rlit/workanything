@@ -25,6 +25,7 @@ mod personal_agents;
 mod personal_copy;
 mod personal_owner;
 mod plugins;
+mod project_files;
 mod remote_db;
 mod review;
 mod routes;

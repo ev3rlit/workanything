@@ -38,6 +38,7 @@ pub struct Api {
     token: Option<String>,
     client: Client,
     device: Option<Device>,
+    project_session: Option<String>,
 }
 
 #[derive(Clone, serde::Deserialize)]
@@ -55,6 +56,27 @@ fn device_route(segments: &[&str]) -> bool {
 }
 
 impl Api {
+    pub fn with_project_file(mut self, path: &std::path::Path) -> Result<Self> {
+        let path = path
+            .canonicalize()
+            .map_err(|_| Failure::local("프로젝트 파일의 위치를 확인하세요"))?;
+        let opened = self.request(
+            Method::POST,
+            &["api", "personal"],
+            Some(&serde_json::json!({"action":"openProjectFile","payload":{"path":path}})),
+            true,
+        )?;
+        self.project_session = Some(
+            opened["session"]
+                .as_str()
+                .ok_or_else(|| Failure::local("프로젝트 세션을 읽지 못했습니다"))?
+                .to_owned(),
+        );
+        Ok(self)
+    }
+    pub fn project_session(&self) -> Option<&str> {
+        self.project_session.as_deref()
+    }
     /// A local capability is read only from an explicitly selected private descriptor.
     pub fn with_device(mut self, path: Option<&std::path::Path>) -> Result<Self> {
         let Some(path) = path else {
@@ -135,6 +157,9 @@ impl Api {
                 details: None,
             })?;
         let mut request = self.client.get(url).bearer_auth(token);
+        if let Some(session) = &self.project_session {
+            request = request.header("X-WA-Project-Session", session);
+        }
         if let Some(key) = device_key {
             request = request.header("X-WA-Device-Key", key);
         }
@@ -201,6 +226,7 @@ impl Api {
             token,
             client,
             device: None,
+            project_session: None,
         })
     }
 
@@ -248,6 +274,9 @@ impl Api {
             }
         }
         let mut req = self.client.request(method, url).query(query);
+        if let Some(session) = &self.project_session {
+            req = req.header("X-WA-Project-Session", session);
+        }
         if let Some(key) = device_key {
             req = req.header("X-WA-Device-Key", key);
         }

@@ -148,7 +148,11 @@ async fn write(
 ) -> ApiResult<Json<Value>> {
     let store = app.store.lock().unwrap();
     if personal_owner::authorized(capability.as_ref().map(|value| value.0.as_ref()), &headers) {
-        return Ok(Json(personal_publish(&store.db, &input)?));
+        let db = store
+            .project_files
+            .header_connection(&headers)?
+            .unwrap_or(&store.db);
+        return Ok(Json(personal_publish(db, &input)?));
     }
     let user = auth(&store, &headers)?;
     let document = store.canvas(&user, text(&input, "canvasId")?)?;
@@ -171,14 +175,18 @@ async fn read(
         auth(&store, &headers)?
     };
     let mut selections = Vec::new();
-    for entry in entries(&store.db, &user)? {
+    let db = if personal {
+        store
+            .project_files
+            .header_connection(&headers)?
+            .unwrap_or(&store.db)
+    } else {
+        &store.db
+    };
+    for entry in entries(db, &user)? {
         // Recheck current permissions on every read, including revocation after selection.
         let document = if personal {
-            personal_owner::execute(
-                &store.db,
-                "documentContext",
-                &json!({"id":entry["canvasId"]}),
-            )
+            personal_owner::execute(db, "documentContext", &json!({"id":entry["canvasId"]}))
         } else {
             store.canvas(&user, text(&entry, "canvasId")?)
         };

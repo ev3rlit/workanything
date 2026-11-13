@@ -44,6 +44,15 @@ let availableUpdate = null;
 let updateCheck = null;
 let updateMessage = "";
 let updateNotice;
+let pendingProjectPath =
+  process.argv.find(
+    (value) => /\.wa$/i.test(value) && path.isAbsolute(value),
+  ) ?? null;
+app.on("open-file", (event, file) => {
+  event.preventDefault();
+  pendingProjectPath = file;
+  mainWindow?.webContents.send("desktop:project-open");
+});
 
 async function refreshUpdate() {
   if (updateCheck) return updateCheck;
@@ -809,6 +818,7 @@ function menu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
 const personalActions = new Set([
+  "readPersonalWorkspace",
   "uiDesignSelection",
   "personalAuth",
   "ensurePersonalWorkspace",
@@ -836,9 +846,29 @@ const personalActions = new Set([
   "deletePersonalTransfer",
   "savePersonalRecovery",
 ]);
-const projectFiles = new (require("./project-files.cjs").ProjectFiles)(
-  userData,
-);
+async function personalOwnerRequest(action, payload = {}) {
+  const response = await fetch(state.endpoint + "/api/personal", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${personalSecret}`,
+    },
+    body: JSON.stringify({ action, payload }),
+    signal: AbortSignal.timeout(30000),
+  });
+  const result = await response.json();
+  if (!response.ok)
+    throw Error(result.message || "프로젝트 저장에 실패했습니다.");
+  return result;
+}
+const { LocalProjects, projectActions } = require("./local-projects.cjs");
+const localProjects = new LocalProjects({
+  directory: userData,
+  request: personalOwnerRequest,
+  dialog,
+  window: () => mainWindow,
+  shell,
+});
 ipcMain.handle("desktop:project-files", async (event, action, payload) => {
   if (
     !mainWindow ||
@@ -864,8 +894,9 @@ ipcMain.handle("desktop:project-files", async (event, action, payload) => {
       });
       if (answer.response !== 1) return null;
     }
-    return projectFiles.run(action, {
+    return localProjects.fileAction(action, {
       project: payload.project,
+      projectSession: payload.projectSession,
       folderId: payload.folderId,
       path: selected.filePaths[0],
     });
@@ -885,7 +916,7 @@ ipcMain.handle("desktop:project-files", async (event, action, payload) => {
     ].includes(action)
   )
     throw Error("지원하지 않는 파일 연결 동작입니다.");
-  return projectFiles.run(action, payload);
+  return localProjects.fileAction(action, payload);
 });
 ipcMain.handle("desktop:html-input", (event, nonce, active) =>
   htmlInput.set(event, nonce, active),
@@ -913,6 +944,8 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
     );
   if (
     (!personalActions.has(action) &&
+      !projectActions.has(action) &&
+      !["getProjectBindings", "setProjectBindings"].includes(action) &&
       ![
         "deviceRequest",
         "pluginRequest",
@@ -932,6 +965,14 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
     openSettings();
     return { opened: true };
   }
+  if (action === "takeProjectOpen" && pendingProjectPath) {
+    const selected = pendingProjectPath;
+    pendingProjectPath = null;
+    return localProjects.prepare(
+      await personalOwnerRequest("openProjectFile", { path: selected }),
+    );
+  }
+  if (projectActions.has(action)) return localProjects.run(action, payload);
   if (action === "collaborationChanged") {
     teamApprovalRequired = true;
     const personal = deviceProcess.isBoundTo(
@@ -1084,10 +1125,20 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
       return { stopped: true };
     }
     if (previous) return { started: true };
+    const projectSession =
+      payload.projectSession === undefined
+        ? localProjects.selected
+        : payload.projectSession;
+    const projectArgs = projectSession
+      ? ["--project-file", (await localProjects.record(projectSession)).path]
+      : [];
     const response = await fetch(
       state.endpoint + "/api/agents/runs/" + encodeURIComponent(payload.runId),
       {
-        headers: { Authorization: `Bearer ${personalSecret}` },
+        headers: {
+          Authorization: `Bearer ${personalSecret}`,
+          ...(projectSession ? { "X-WA-Project-Session": projectSession } : {}),
+        },
         signal: AbortSignal.timeout(5000),
       },
     );
@@ -1109,6 +1160,7 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
         dataDir,
         "--personal-secret-file",
         personalSecretPath,
+        ...projectArgs,
         "--config",
         agentConfigPath,
         "agent",
@@ -1186,6 +1238,18 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
         method: payload.method,
         headers: {
           Authorization: `Bearer ${personalSecret}`,
+          ...((
+            payload.projectSession === undefined
+              ? localProjects.selected
+              : payload.projectSession
+          )
+            ? {
+                "X-WA-Project-Session":
+                  payload.projectSession === undefined
+                    ? localProjects.selected
+                    : payload.projectSession,
+              }
+            : {}),
           ...(device ? { "X-WA-Device-Key": device.key } : {}),
           ...(body ? { "Content-Type": "application/json" } : {}),
         },
@@ -1312,7 +1376,14 @@ ipcMain.handle("desktop:settings", async (event, action, value) => {
   }
   throw new Error("지원하지 않는 설정 동작입니다.");
 });
-app.on("second-instance", () => {
+app.on("second-instance", (_event, argv) => {
+  const file = argv.find(
+    (value) => /\.wa$/i.test(value) && path.isAbsolute(value),
+  );
+  if (file) {
+    pendingProjectPath = file;
+    mainWindow?.webContents.send("desktop:project-open");
+  }
   const window = mainWindow ?? settingsWindow;
   if (window) {
     if (window.isMinimized()) window.restore();

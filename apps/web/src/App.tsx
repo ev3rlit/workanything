@@ -770,6 +770,7 @@ export function Editor({
   dock,
   managedSession,
   accessAvailable = true,
+  projectMenu,
 }: {
   canvas: Canvas;
   project: Project;
@@ -786,6 +787,7 @@ export function Editor({
   dock?: EditorDockTargets;
   managedSession?: DocumentSession;
   accessAvailable?: boolean;
+  projectMenu?: (close: () => void) => ReactNode;
 }) {
   const [session] = useState(() => {
     if (managedSession) return managedSession;
@@ -1136,6 +1138,7 @@ export function Editor({
                       <br />
                       {statusText}
                     </p>
+                    {projectMenu?.(close)}
                     <button
                       disabled={!allowedView}
                       onClick={() => {

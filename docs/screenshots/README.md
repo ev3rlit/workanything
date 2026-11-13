@@ -213,3 +213,7 @@ WorkAnything의 실제 [2026-10-21 제품 브라우저 실행 캡처](product-20
 [실제 두 사용자의 팀 도킹·권한·복구](docking-collaboration-2026-10-24/README.md)는 사용자별 배치 독립·동시 편집·undo·프로젝트 전환/재열기·오프라인/재접속·권한 회수와 서버 재시작을 확인한다. 팀 Electron·OS IME·성능 비교·별도 설치는 남아 있다.
 
 [별도 Linux 캔버스 IDE 설치·복원](canvas-ide-selfhost-2026-10-25/README.md)은 새 source image·두 named volume·외부 route 없는 namespace의 실제 production Three.js/HUD·일반 웹·파일/CSV/CSS와 source ZIP/WAzip 복원 화면이다. 같은 Mac Linux VM·software WebGL·단일 운영자의 검사이며 다른 물리 서버·전체 UX·성능 완료와 구분한다.
+
+## 2026-11-14 로컬 프로젝트 파일
+
+[실제 Electron 프로젝트 홈·생성·파일 복원](local-project-files-2026-11-14/README.md)은 프로젝트 목록/추가 메뉴/캔버스 목록/읽기 전용 화면과 단일 파일 이동·새 프로필 복원·기존 자료 이행의 10개 실행 경로를 기록한다. production 웹을 개발 host에서 사용했으며 native picker 결과 stub·패키지/플랫폼 검증 경계를 구분한다.

@@ -81,6 +81,7 @@ async function fixture(t, saved, environment = {}) {
     `(function(require, module, exports, __filename, __dirname) { ${source}\n})`,
     {
       process: {
+        argv: ["electron", "main.cjs"],
         env: environment,
         platform: process.platform,
         versions: process.versions,

@@ -28,6 +28,7 @@ pub fn digest(bytes: &[u8]) -> String {
 }
 pub struct Store {
     pub db: Connection,
+    pub project_files: crate::project_files::Registry,
 }
 pub struct ApplyRequest<'a> {
     pub key: &'a str,
@@ -98,7 +99,10 @@ impl Store {
         }
         db.execute_batch("COMMIT;")?;
         crate::operations::private_permissions(path, false)?;
-        Ok(Self { db })
+        Ok(Self {
+            db,
+            project_files: crate::project_files::Registry::new(path),
+        })
     }
     pub fn register(&self, email: &str, name: &str, password: &str) -> ApiResult<Value> {
         let email = email.trim().to_lowercase();

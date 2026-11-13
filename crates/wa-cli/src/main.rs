@@ -56,6 +56,9 @@ struct Cli {
         conflicts_with = "token"
     )]
     personal_secret_file: Option<PathBuf>,
+    /// 로컬 owner가 열어 편집할 .wa 프로젝트 파일. CLI는 DB를 직접 열지 않습니다.
+    #[arg(long, global = true)]
+    project_file: Option<PathBuf>,
     /// design connect로 허용한 브라우저 개인 캔버스에 공통 조회/명령을 전달합니다. 팀 인증을 덮어쓰지 않습니다.
     #[arg(long,global=true,conflicts_with_all=["local_owner","personal_secret_file","token","server"])]
     browser: bool,
@@ -403,7 +406,7 @@ fn run(cli: Cli) -> Result<Value> {
         }
     }
     if let Action::Personal(options) = &cli.command {
-        return personal::run(options, cli.timeout);
+        return personal::run(options, cli.timeout, cli.project_file.as_deref());
     }
     if let Action::Device(action) = &cli.command {
         return device_session::run(&cli.server, action);
@@ -428,6 +431,7 @@ fn run(cli: Cli) -> Result<Value> {
             None
         };
     let local_only = matches!(&cli.command,Action::Capabilities(options) if options.local_only);
+    let mut _project_owner = None;
     let (server, delivery) = if let Some(root) = &cli.local_owner {
         if local_only {
             (
@@ -437,6 +441,13 @@ fn run(cli: Cli) -> Result<Value> {
                 ),
             )
         } else {
+            if cli.project_file.is_some() {
+                let secret = cli.personal_secret_file.as_deref().ok_or_else(|| {
+                    Failure::input("프로젝트 파일에는 --personal-secret-file이 필요합니다")
+                })?;
+                let (_, guard) = personal::ensure_file_owner(root, secret)?;
+                _project_owner = guard;
+            }
             let (endpoint, details) = owner::resolve(root)?;
             (endpoint, Some(details))
         }
@@ -456,8 +467,16 @@ fn run(cli: Cli) -> Result<Value> {
             .or_else(|| browser_link.map(|link| link.token.clone()))
             .or_else(|| config.credentials.get(&normalized).cloned())
     };
-    let api =
+    let mut api =
         Api::new(&normalized, token, cli.timeout)?.with_device(cli.device_descriptor.as_deref())?;
+    if let Some(file) = cli.project_file.as_deref() {
+        if cli.personal_secret_file.is_none() {
+            return Err(Failure::input(
+                "--project-file에는 --local-owner와 --personal-secret-file이 필요합니다",
+            ));
+        }
+        api = api.with_project_file(file)?;
+    }
     match cli.command {
         Action::Design(action) => design::run(&api, action, &path, &mut config, cli.timeout),
         Action::Ui(action) => ui::run(&api, action),

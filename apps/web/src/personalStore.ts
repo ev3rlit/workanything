@@ -7,6 +7,18 @@ export const PERSONAL_ASSET_PREFIX = "personal-asset:";
 type PersonalBridge = {
   call(action: string, payload: unknown): Promise<unknown>;
 };
+let projectSession: string | null = null;
+let projectReadOnly = false;
+export const currentProjectSession = () => projectSession;
+export async function selectProjectSession(
+  session: string | null,
+  readOnly = false,
+) {
+  if (hasDesktopPersonalStore())
+    await desktopPersonalCall("selectProjectSession", { session }, null);
+  projectSession = session;
+  projectReadOnly = readOnly;
+}
 export function hasDesktopPersonalStore(): boolean {
   return Boolean(
     (
@@ -19,6 +31,7 @@ export function hasDesktopPersonalStore(): boolean {
 export function desktopPersonalCall<T>(
   action: string,
   payload: unknown = {},
+  session: string | null = projectSession,
 ): Promise<T> {
   const bridge = (
     globalThis as typeof globalThis & { workanythingPersonal?: PersonalBridge }
@@ -27,8 +40,11 @@ export function desktopPersonalCall<T>(
     return Promise.reject(
       new Error("데스크톱 개인 저장 owner가 연결되지 않았습니다."),
     );
+  const scoped = session
+    ? { ...(payload as Record<string, unknown>), projectSession: session }
+    : payload;
   return Promise.resolve()
-    .then(() => bridge.call(action, payload) as Promise<T>)
+    .then(() => bridge.call(action, scoped) as Promise<T>)
     .catch((error) => {
       throw personalError(error);
     });
@@ -115,7 +131,12 @@ const now = () => new Date().toISOString();
 const titleOf = (title: string) => title.trim().slice(0, 200) || "제목 없음";
 
 export async function personalAuth(): Promise<Auth> {
-  if (hasDesktopPersonalStore()) return desktopPersonalCall("personalAuth");
+  if (hasDesktopPersonalStore()) {
+    const auth = await desktopPersonalCall<Auth>("personalAuth");
+    return projectSession
+      ? { ...auth, projectSession, readOnly: projectReadOnly }
+      : auth;
+  }
   const id = await transaction(["meta"], "readwrite", async (tx) => {
     const store = tx.objectStore("meta");
     const previous = await request(store.get("workerId"));
@@ -399,18 +420,29 @@ export function getPersonalLastCanvas(): Promise<string | null> {
       (await request(tx.objectStore("meta").get("lastCanvasId"))) ?? null,
   );
 }
-export async function setPersonalLastCanvas(id: string): Promise<void> {
+export async function setPersonalLastCanvas(
+  id: string,
+  selectedSession = projectSession,
+): Promise<void> {
+  if (projectReadOnly) return;
   if (hasDesktopPersonalStore())
-    return desktopPersonalCall("setPersonalLastCanvas", { id });
+    return desktopPersonalCall(
+      "setPersonalLastCanvas",
+      { id },
+      selectedSession,
+    );
   await transaction(["canvases", "meta"], "readwrite", async (tx) => {
     if (!(await request(tx.objectStore("canvases").get(id))))
       throw new Error("개인 캔버스를 찾을 수 없습니다.");
     await request(tx.objectStore("meta").put(id, "lastCanvasId"));
   });
 }
-export function getPersonalView(id: string): Promise<PersonalView | null> {
+export function getPersonalView(
+  id: string,
+  selectedSession = projectSession,
+): Promise<PersonalView | null> {
   if (hasDesktopPersonalStore())
-    return desktopPersonalCall("getPersonalView", { id });
+    return desktopPersonalCall("getPersonalView", { id }, selectedSession);
   return transaction(["canvases"], "readonly", async (tx) => {
     const canvas: PersonalCanvas | undefined = await request(
       tx.objectStore("canvases").get(id),
@@ -421,9 +453,15 @@ export function getPersonalView(id: string): Promise<PersonalView | null> {
 export async function setPersonalView(
   id: string,
   view: PersonalView,
+  selectedSession = projectSession,
 ): Promise<void> {
+  if (projectReadOnly) return;
   if (hasDesktopPersonalStore())
-    return desktopPersonalCall("setPersonalView", { id, view });
+    return desktopPersonalCall(
+      "setPersonalView",
+      { id, view },
+      selectedSession,
+    );
   if (![view.x, view.y, view.zoom].every(Number.isFinite) || view.zoom <= 0)
     throw new Error("보기 위치가 유효하지 않습니다.");
   await transaction(["canvases"], "readwrite", async (tx) => {
@@ -437,18 +475,24 @@ export async function putPersonalAsset(
   blob: Blob,
   canvasId: string,
   name = "첨부",
+  selectedSession = projectSession,
 ): Promise<Omit<PersonalAsset, "blob">> {
+  const session = selectedSession;
   if (hasDesktopPersonalStore()) {
     const bytes = new Uint8Array(await blob.arrayBuffer());
     let binary = "";
     for (let offset = 0; offset < bytes.length; offset += 8192)
       binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
-    return desktopPersonalCall("putPersonalAsset", {
-      canvasId,
-      name,
-      mime: blob.type || "application/octet-stream",
-      base64: btoa(binary),
-    });
+    return desktopPersonalCall(
+      "putPersonalAsset",
+      {
+        canvasId,
+        name,
+        mime: blob.type || "application/octet-stream",
+        base64: btoa(binary),
+      },
+      session,
+    );
   }
   const id = crypto.randomUUID(),
     asset: PersonalAsset = {
@@ -476,11 +520,15 @@ function personalAssetId(url: string): string {
     throw new Error("개인 첨부 주소가 유효하지 않습니다.");
   return url.slice(PERSONAL_ASSET_PREFIX.length);
 }
-export async function readPersonalAsset(url: string): Promise<Blob> {
+export async function readPersonalAsset(
+  url: string,
+  session = projectSession,
+): Promise<Blob> {
   if (hasDesktopPersonalStore()) {
     const value = await desktopPersonalCall<{ base64: string; mime: string }>(
       "readPersonalAsset",
       { url },
+      session,
     );
     return new Blob(
       [
@@ -515,15 +563,17 @@ export async function deletePersonalAsset(url: string): Promise<void> {
   );
 }
 export function listPersonalAssets(canvasId: string): Promise<PersonalAsset[]> {
+  const session = projectSession;
   if (hasDesktopPersonalStore())
     return desktopPersonalCall<Omit<PersonalAsset, "blob">[]>(
       "listPersonalAssets",
       { canvasId },
+      session,
     ).then((assets) =>
       Promise.all(
         assets.map(async (asset) => ({
           ...asset,
-          blob: await readPersonalAsset(asset.url),
+          blob: await readPersonalAsset(asset.url, session),
         })),
       ),
     );

@@ -60,7 +60,11 @@ function fixture(options = {}) {
   vm.runInNewContext(
     `(function(require, module, exports, __filename, __dirname) { ${source}\n})`,
     {
-      process: { env: {}, platform: options.platform ?? process.platform },
+      process: {
+        env: {},
+        argv: ["electron", "main.cjs"],
+        platform: options.platform ?? process.platform,
+      },
       console,
       setTimeout: (callback) => {
         timers.push(callback);

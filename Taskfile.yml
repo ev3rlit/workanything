@@ -510,6 +510,24 @@ tasks:
     cmds:
       - node --test apps/desktop/tests/project-files.test.cjs
 
+  test:local-projects:
+    desc: 로컬 프로젝트 파일 저장·사본 격리·잠금·폴더 권한 회귀
+    cmds:
+      - cargo test --locked -p wa-server project_files::tests
+      - node --test apps/desktop/tests/local-projects.test.cjs
+
+  test:local-projects:e2e:
+    desc: 격리 Electron에서 프로젝트 파일 생성·편집·이동·CLI 왕복
+    cmds:
+      - cargo build --locked -p wa-server -p wa-cli
+      - task: build:web
+      - task: test:local-projects:ui
+
+  test:local-projects:ui:
+    desc: 준비된 production 웹·debug Rust로 격리 Electron 프로젝트 파일 UI 인수
+    cmds:
+      - node scripts/dev/local-projects-e2e.mjs
+
   test:project-files:e2e:
     desc: 격리 Electron 프로젝트 폴더·편집 왕복·충돌 복구 인수
     cmds:

@@ -324,6 +324,8 @@ class DesktopPersonalPersistence {
     readonly revision: (revision: string, description?: string) => void,
     readonly integrate: (apply: () => void, bytes: number) => void,
     readonly command: (update: Uint8Array, actor: string) => void,
+    readonly projectSession: string | null,
+    readonly readOnly: boolean,
   ) {
     this.whenSynced = this.read().then(() => {
       this.polling = setInterval(() => {
@@ -350,6 +352,7 @@ class DesktopPersonalPersistence {
     await this.read();
   }
   flush() {
+    if (this.readOnly) return Promise.resolve();
     const next = this.flushing
       .catch(() => {})
       .then(async () => {
@@ -371,10 +374,14 @@ class DesktopPersonalPersistence {
     payload: Record<string, unknown>,
   ) {
     let after = this.commandCursor;
-    let saved = await desktopPersonalCall<PersonalOwnerSnapshot>(action, {
-      ...payload,
-      ...(after !== undefined ? { afterCommand: after } : {}),
-    });
+    let saved = await desktopPersonalCall<PersonalOwnerSnapshot>(
+      action,
+      {
+        ...payload,
+        ...(after !== undefined ? { afterCommand: after } : {}),
+      },
+      this.projectSession,
+    );
     while (!this.closed) {
       this.apply(saved);
       if (!saved.moreCommands) return;
@@ -384,10 +391,14 @@ class DesktopPersonalPersistence {
       )
         throw new Error("개인 명령 이력을 이어서 읽을 수 없습니다.");
       after = saved.commandCursor;
-      saved = await desktopPersonalCall<PersonalOwnerSnapshot>("readDocument", {
-        id: this.canvasId,
-        afterCommand: after,
-      });
+      saved = await desktopPersonalCall<PersonalOwnerSnapshot>(
+        "readDocument",
+        {
+          id: this.canvasId,
+          afterCommand: after,
+        },
+        this.projectSession,
+      );
     }
   }
   private apply(saved: PersonalOwnerSnapshot) {
@@ -654,6 +665,8 @@ export class DocumentSession {
       });
     },
     () => {
+      if (this.personal && !this.disposed && !this.state.localStored)
+        this.queueLocalSaveCheck();
       if (this.imeNeedsResync && !this.disposed) {
         this.imeNeedsResync = false;
         this.retryConnection();
@@ -690,7 +703,7 @@ export class DocumentSession {
       this.state = {
         ...this.state,
         mode: "personal",
-        role: "admin",
+        role: auth.readOnly ? "viewer" : "admin",
         connection: "offline",
       };
     else this.state = { ...this.state, mode: "team" };
@@ -717,6 +730,8 @@ export class DocumentSession {
               );
               this.undoManager.stopCapturing();
             },
+            auth.projectSession ?? null,
+            Boolean(auth.readOnly),
           )
         : new PersonalPersistence(
             this.storageName,
@@ -731,9 +746,10 @@ export class DocumentSession {
       /* Role cache is optional. */
     }
     if (
-      savedRole === "admin" ||
-      savedRole === "editor" ||
-      savedRole === "viewer"
+      !auth.readOnly &&
+      (savedRole === "admin" ||
+        savedRole === "editor" ||
+        savedRole === "viewer")
     )
       this.state = { ...this.state, role: savedRole };
     this.doc.on("update", this.onUpdate);
@@ -1073,6 +1089,8 @@ export class DocumentSession {
     }
   };
   flushLocal = async () => {
+    if (this.imeInbox.held)
+      throw Error("입력 중인 내용을 확정한 뒤 저장하세요.");
     clearTimeout(this.localSaveTimer);
     await this.retryStorage();
   };
@@ -1085,6 +1103,7 @@ export class DocumentSession {
     this.patch({ localStored: false });
     clearTimeout(this.localSaveTimer);
     this.localSaveTimer = setTimeout(() => {
+      if (this.personal && this.imeInbox.held) return;
       if (this.storage instanceof PersonalPersistence) {
         void this.retryStorage().catch(this.storageFailure);
         return;

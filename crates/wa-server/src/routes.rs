@@ -288,8 +288,9 @@ async fn me(
 ) -> ApiResult<Json<Value>> {
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
-        return Ok(Json(crate::personal_owner::execute(
-            &s.db,
+        return Ok(Json(crate::personal_owner::execute_scoped(
+            &s,
+            &h,
             "personalAuth",
             &Value::Null,
         )?));
@@ -304,7 +305,7 @@ async fn projects(
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
         return Ok(Json(
-            json!({"projects":crate::personal_owner::execute(&s.db,"listPersonalProjects",&Value::Null)?}),
+            json!({"projects":crate::personal_owner::execute_scoped(&s,&h,"listPersonalProjects",&Value::Null)?}),
         ));
     }
     Ok(Json(s.projects(&auth(&s, &h)?)?))
@@ -318,7 +319,7 @@ async fn create_project(
     let mut s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
         return Ok(Json(
-            json!({"project":crate::personal_owner::execute(&s.db,"createPersonalProject",&json!({"title":input.title}))?}),
+            json!({"project":crate::personal_owner::execute_scoped(&s,&h,"createPersonalProject",&json!({"title":input.title}))?}),
         ));
     }
     let user = auth(&s, &h)?;
@@ -333,7 +334,7 @@ async fn canvases(
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
         return Ok(Json(
-            json!({"canvases":crate::personal_owner::execute(&s.db,"listPersonalCanvases",&json!({"projectId":id}))?}),
+            json!({"canvases":crate::personal_owner::execute_scoped(&s,&h,"listPersonalCanvases",&json!({"projectId":id}))?}),
         ));
     }
     Ok(Json(s.canvases(&auth(&s, &h)?, &id)?))
@@ -348,7 +349,7 @@ async fn create_canvas(
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
         return Ok(Json(
-            json!({"canvas":crate::personal_owner::execute(&s.db,"createPersonalCanvas",&json!({"projectId":id,"title":input.title,"initialObjects":input.initial_objects}))?}),
+            json!({"canvas":crate::personal_owner::execute_scoped(&s,&h,"createPersonalCanvas",&json!({"projectId":id,"title":input.title,"initialObjects":input.initial_objects}))?}),
         ));
     }
     let user = auth(&s, &h)?;
@@ -369,8 +370,9 @@ async fn canvas(
         return Ok(Json(crate::browser_design::context(&s.db, &link, &id)?));
     }
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
-        return Ok(Json(crate::personal_owner::execute(
-            &s.db,
+        return Ok(Json(crate::personal_owner::execute_scoped(
+            &s,
+            &h,
             "documentContext",
             &json!({"id":id}),
         )?));
@@ -407,8 +409,9 @@ async fn rename_project(
 ) -> ApiResult<Json<Value>> {
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
-        crate::personal_owner::execute(
-            &s.db,
+        crate::personal_owner::execute_scoped(
+            &s,
+            &h,
             "renamePersonalProject",
             &json!({"id":id,"title":input.title}),
         )?;
@@ -430,8 +433,9 @@ async fn rename_canvas(
 ) -> ApiResult<Json<Value>> {
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
-        crate::personal_owner::execute(
-            &s.db,
+        crate::personal_owner::execute_scoped(
+            &s,
+            &h,
             "renamePersonalCanvas",
             &json!({"id":id,"title":input.title}),
         )?;
@@ -452,7 +456,7 @@ async fn delete_project(
 ) -> ApiResult<Json<Value>> {
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
-        crate::personal_owner::execute(&s.db, "deletePersonalProject", &json!({"id":id}))?;
+        crate::personal_owner::execute_scoped(&s, &h, "deletePersonalProject", &json!({"id":id}))?;
         return Ok(Json(json!({"ok":true})));
     }
     let result = s.delete(&auth(&s, &h)?, "project", &id)?;
@@ -471,7 +475,7 @@ async fn delete_canvas(
 ) -> ApiResult<Json<Value>> {
     let s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
-        crate::personal_owner::execute(&s.db, "deletePersonalCanvas", &json!({"id":id}))?;
+        crate::personal_owner::execute_scoped(&s, &h, "deletePersonalCanvas", &json!({"id":id}))?;
         return Ok(Json(json!({"ok":true})));
     }
     let result = s.delete(&auth(&s, &h)?, "canvas", &id)?;
@@ -498,8 +502,9 @@ async fn command(
     }
     let mut s = app.store.lock().unwrap();
     if crate::personal_owner::authorized(capability.as_ref().map(|v| v.0.as_ref()), &h) {
-        return Ok(Json(crate::personal_owner::execute(
-            &s.db,
+        return Ok(Json(crate::personal_owner::execute_scoped(
+            &s,
+            &h,
             "command",
             &json!({"id":id,"command":input}),
         )?));

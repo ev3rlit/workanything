@@ -2,6 +2,11 @@ const { contextBridge, ipcRenderer } = require("electron");
 // Only explicitly selected project-folder locations cross the file bridge.
 // No secrets, raw IPC, arbitrary HTTP or execution capabilities are exposed.
 contextBridge.exposeInMainWorld("workanythingPersonal", {
+  onProjectOpen: (callback) => {
+    const listener = () => callback();
+    ipcRenderer.on("desktop:project-open", listener);
+    return () => ipcRenderer.removeListener("desktop:project-open", listener);
+  },
   projectFiles: (action, payload) =>
     ipcRenderer.invoke("desktop:project-files", action, payload),
   setHtmlInput: async (nonce, active) => {

@@ -1,0 +1,71 @@
+{
+  "checks": [
+    "native cancel: no file/recent created",
+    "native new file → real sticky input → save; 3 canvases and attachment",
+    "save as: independent copy with preserved internal IDs",
+    "real CLI resolves the same owner/project file",
+    "folder start: create once, next selection opens existing project",
+    "app closed: real CLI starts sibling owner, reads project, closes owned process",
+    "closed single file → new directory/fresh profile: 3 canvases, CRDT, attachment, disconnected logical links survive",
+    "root/overview menu Escape restores focus; an empty project keeps direct canvas creation without obsolete instructions",
+    "switching from expanded templates to a read-only file resets the expansion and disables creation"
+  ],
+  "errors": [],
+  "output": "/Users/danghamo/Documents/gituhb/workanything/.analysis/local-project-files/1794592810660",
+  "mode": "production web in development Electron host",
+  "platform": "darwin",
+  "sourceRun": ".analysis/local-project-files/1794592810660",
+  "baseCommit": "162e0ec340b9c596a2842d03053931ba1bfdf92a",
+  "workingTree": "dirty; includes preserved pre-existing user changes",
+  "artifacts": {
+    "target/debug/wa-server": {
+      "sha256": "a78b7be4affd92dfca340f84b11bbb065cfb30312d90b822e2489678bab763d8",
+      "bytes": 105683400
+    },
+    "target/debug/wa": {
+      "sha256": "f21ddebf4ec4329ebe2263a829516b3909afe1b53a8ffa21b9e0326458b41036",
+      "bytes": 31955024
+    },
+    "apps/web/dist/.workanything-build.json": {
+      "sha256": "9965d0be8230bab015d07b5507d9aeeb098856fdf7b92052cea0d6a920a35514",
+      "bytes": 92904
+    }
+  },
+  "screenshots": {
+    "projects-desktop.png": {
+      "sha256": "7288fb94a31a7141b323b311123b00179ebf09aa06c90b0b1e58b60bd0d5b238",
+      "bytes": 21644,
+      "width": 1440,
+      "height": 968
+    },
+    "project-add.png": {
+      "sha256": "8c69b852ee1cff4839f88d191d7d2363389b3809103d80082336b3648dca9a5f",
+      "bytes": 32979,
+      "width": 1440,
+      "height": 968
+    },
+    "projects-narrow.png": {
+      "sha256": "a9f7745330cb2ff8b8982798a82a9d0efb43f56c132a175a242c36096213073b",
+      "bytes": 15362,
+      "width": 390,
+      "height": 844
+    },
+    "canvases-desktop.png": {
+      "sha256": "daa052610ad74421129090b7cdc1666fbd77ba3dc67f39c27ac680f94889ad55",
+      "bytes": 30837,
+      "width": 1280,
+      "height": 800
+    },
+    "readonly-project.png": {
+      "sha256": "eaa25b44e63c61dd211559c47fa1f11d98ec597193a2d421adffaae09aeba7dd",
+      "bytes": 31763,
+      "width": 1440,
+      "height": 968
+    }
+  },
+  "nativeDialogs": "selection results stubbed; actual picker interaction not tested",
+  "limits": [
+    "macOS arm64 source Electron host with production web",
+    "No packaged installation, Linux/Windows GUI, separate self-host deployment, power-loss durability or large-scale performance acceptance"
+  ]
+}

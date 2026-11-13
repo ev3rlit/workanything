@@ -1,3 +1,4 @@
+import { currentProjectSession } from "./personalStore";
 export type User = {
   id: string;
   name: string;
@@ -18,6 +19,8 @@ export type Auth = {
   user: User;
   scope?: "personal" | "team";
   serverUrl?: string;
+  projectSession?: string;
+  readOnly?: boolean;
 };
 
 const tokenServers = new Map<string, string>();
@@ -70,7 +73,7 @@ export function serverUrlForToken(token: string | null): string {
 }
 export function authScope(auth: Auth): string {
   return auth.scope === "personal"
-    ? `personal.${encodeURIComponent(auth.user.id)}`
+    ? `personal.${encodeURIComponent(auth.user.id)}${auth.projectSession ? `.${auth.projectSession}` : ""}`
     : `team.${encodeURIComponent(normalizeServerUrl(auth.serverUrl))}.${encodeURIComponent(auth.user.id)}`;
 }
 export function apiUrl(
@@ -132,6 +135,7 @@ async function personalDeviceRequest<T>(
   body?: unknown,
   responseType = "json",
 ): Promise<T> {
+  const projectSession = currentProjectSession();
   if (!personalDevicePath(path))
     throw new ApiError(
       "TEAM_LOGIN_REQUIRED",
@@ -157,6 +161,7 @@ async function personalDeviceRequest<T>(
       method,
       body,
       responseType,
+      ...(projectSession ? { projectSession } : {}),
     })) as T;
   } catch (error) {
     throw personalError(error);
@@ -231,6 +236,7 @@ export async function uploadSessionAsset(
       file,
       session.canvasId,
       name,
+      session.auth.projectSession ?? null,
     );
   const form = new FormData();
   form.append("file", file, name);
