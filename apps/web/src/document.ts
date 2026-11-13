@@ -114,6 +114,7 @@ export type Peer = {
   presentation?: { active: boolean; frameId?: string };
 };
 export const LOCAL_ORIGIN = { source: "workanything-ui" };
+const HTML_PREVIEW_ORIGIN = { source: "workanything-html-preview" };
 export const REMOTE_ORIGIN = { source: "workanything-server" };
 export const COMMAND_ORIGIN = { source: "workanything-own-command" };
 function validateUiObject(value: Pick<CanvasObject, "kind" | "data">) {
@@ -974,6 +975,7 @@ export class DocumentSession {
     // CodeMirror's binding uses its own origin, which is tracked by the shared UndoManager.
     if (
       origin !== LOCAL_ORIGIN &&
+      origin !== HTML_PREVIEW_ORIGIN &&
       origin !== this.undoManager &&
       !this.undoManager.trackedOrigins.has(origin)
     )
@@ -1541,6 +1543,38 @@ export class DocumentSession {
                 : map.set(key, sharedJson(value));
           }
     });
+  }
+  /** Generated HTML covers sync and persist without adding a user undo step. */
+  updateGeneratedHtmlPreview(
+    id: string,
+    source: string,
+    preview: { version: 1; url: string; sourceHash: string },
+  ) {
+    const object = this.objects.get(id);
+    if (
+      this.disposed ||
+      !this.editable ||
+      this.viewOnly ||
+      !object ||
+      object.get("kind") !== "html" ||
+      String(object.get("text")) !== source ||
+      preview.version !== 1 ||
+      !/^[a-f0-9]{64}$/.test(preview.sourceHash) ||
+      !/^(?:personal-asset:[a-f0-9-]{36}|\/api\/assets\/[a-zA-Z0-9-]+)$/.test(
+        preview.url,
+      )
+    )
+      throw Error("HTML 프리뷰를 저장할 수 없는 문서 상태입니다.");
+    this.doc.transact(() => {
+      const data = object.get("data");
+      if (data instanceof Y.Map)
+        reconcileShared(data, { htmlPreview: preview });
+      else
+        object.set(
+          "data",
+          sharedJson({ ...(data as ObjectData), htmlPreview: preview }),
+        );
+    }, HTML_PREVIEW_ORIGIN);
   }
   replaceData(id: string, data: ObjectData): void | Promise<void> {
     const map = this.objects.get(id);

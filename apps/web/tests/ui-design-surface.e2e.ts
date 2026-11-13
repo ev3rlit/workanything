@@ -3,6 +3,9 @@ import {
   expect,
   type Browser,
   type APIRequestContext,
+  type Page,
+  _electron,
+  type ElectronApplication,
 } from "@playwright/test";
 import { createServer as tcpServer } from "node:net";
 import {
@@ -48,6 +51,10 @@ const evidenceFiles = [
   "apps/web/src/Inspector.tsx",
   "apps/web/src/CanvasView.tsx",
   "apps/web/src/PresentationView.tsx",
+  "apps/web/src/HtmlObject.tsx",
+  "apps/web/src/htmlPreview.ts",
+  "apps/web/src/htmlAutoPreview.ts",
+  "apps/web/src/html-object.css",
   "apps/web/src/importExport.ts",
   "crates/wa-core/src/ui_design.rs",
   "crates/wa-cli/src/design.rs",
@@ -78,6 +85,20 @@ async function port() {
   const value = (server.address() as { port: number }).port;
   await new Promise<void>((done) => server.close(() => done()));
   return value;
+}
+async function personalOverview(page: Page) {
+  await expect(
+    page.getByRole("heading", { name: "프로젝트", exact: true }),
+  ).toBeVisible();
+  await page.locator(".local-project-home .project-file-open").first().click();
+  await expect(page.locator(".personal-home")).toBeVisible();
+}
+async function createPersonalCanvasFromHome(page: Page) {
+  await personalOverview(page);
+  await page
+    .locator(".personal-home-section-heading")
+    .getByRole("button", { name: "새 캔버스", exact: true })
+    .click();
 }
 test.beforeAll(async () => {
   beforeHashes = await hashes();
@@ -926,9 +947,7 @@ test("인디 아케이드 실제 CLI 생성·혼합 발표·검색/목록/메뉴
     restoredPage = await fresh.newPage();
   try {
     await restoredPage.goto(origin);
-    await restoredPage
-      .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
-      .click();
+    await createPersonalCanvasFromHome(restoredPage);
     await restoredPage
       .getByRole("button", { name: "가져오기/내보내기", exact: true })
       .click();
@@ -955,15 +974,11 @@ test("인디 아케이드 실제 CLI 생성·혼합 발표·검색/목록/메뉴
       .locator(".canvas-title:visible")
       .innerText();
     await restoredPage.reload();
-    if (
-      await restoredPage
-        .getByRole("heading", { name: "개인 작업", exact: true })
-        .isVisible()
-    )
-      await restoredPage
-        .locator(".personal-recent-grid")
-        .getByRole("button", { name: restoredTitle.trim(), exact: true })
-        .click();
+    await personalOverview(restoredPage);
+    await restoredPage
+      .locator(".personal-recent-grid")
+      .getByRole("button", { name: restoredTitle.trim(), exact: true })
+      .click();
     await restoredPage
       .getByRole("button", { name: "발표·검토 순서", exact: true })
       .click();
@@ -1121,9 +1136,7 @@ test("자산과 폰트: portable 개인 복원·명시 팀 사본·실제 backup
     copiedFont = "";
   try {
     await page.goto(origin);
-    await page
-      .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
-      .click();
+    await createPersonalCanvasFromHome(page);
     await page
       .getByRole("button", { name: "가져오기/내보내기", exact: true })
       .click();
@@ -1746,9 +1759,7 @@ test("브라우저 개인 원본: 일회용 CLI 연결·생성·선택·즉시 �
     );
   try {
     await page.goto(origin);
-    await page
-      .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
-      .click();
+    await createPersonalCanvasFromHome(page);
     await expect(page.locator(".save-status:visible")).toContainText(
       "이 기기에 저장됨",
     );
@@ -1910,9 +1921,7 @@ test("브라우저 개인 원본: 일회용 CLI 연결·생성·선택·즉시 �
     const disconnected = await run(["design", "disconnect"]);
     expect(disconnected.result.documentDeleted).toBe(false);
     await page.reload();
-    await expect(
-      page.getByRole("heading", { name: "개인 작업", exact: true }),
-    ).toBeVisible();
+    await personalOverview(page);
     await page
       .locator(".personal-recent-grid")
       .getByRole("button", { name: title.trim(), exact: true })
@@ -1985,10 +1994,16 @@ test("기존 HTML 회귀: 실행·입력·원문 편집·재실행·중지가 �
     const object = page.getByTestId("object-html");
     await object.click({ position: { x: 20, y: 20 } });
     await page
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "전체 화면으로 플레이" }),
+    ).toBeDisabled();
+    await page
       .locator(".html-object-inspector")
       .getByRole("button", { name: "실행", exact: true })
       .click();
-    const frame = object.frameLocator("iframe");
+    const frame = object.frameLocator("iframe:not(.html-object-auto-preview)");
     await expect(
       frame.getByRole("heading", { name: "HTML 미리보기" }),
     ).toBeVisible();
@@ -1997,7 +2012,61 @@ test("기존 HTML 회귀: 실행·입력·원문 편집·재실행·중지가 �
     await expect(
       frame.getByRole("button", { name: "클릭했습니다" }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "입력 종료", exact: true }).click();
+    await page.getByRole("button", { name: "전체 화면으로 플레이" }).click();
+    await expect
+      .poll(() => page.evaluate(() => !!document.fullscreenElement))
+      .toBe(true);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await expect
+      .poll(() => page.evaluate(() => document.fullscreenElement === null))
+      .toBe(true);
+    await expect(
+      page.getByRole("button", { name: "입력 시작", exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "전체 화면으로 플레이" }).click();
+    await expect
+      .poll(() => page.evaluate(() => document.fullscreenElement?.className))
+      .toContain("html-object-surface");
+    await expect(
+      frame.getByRole("button", { name: "클릭했습니다" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "전체 화면 종료" }).click();
+    await expect
+      .poll(() => page.evaluate(() => document.fullscreenElement === null))
+      .toBe(true);
+    await expect(
+      page.getByRole("button", { name: "입력 시작", exact: true }),
+    ).toBeVisible();
+    await expect(
+      frame.getByRole("button", { name: "클릭했습니다" }),
+    ).toBeVisible();
+    // Camera culling must preserve the live browsing context, even deselected.
+    const liveFrame = await object
+      .locator("iframe:not(.html-object-auto-preview)")
+      .elementHandle();
+    const canvas = page.getByTestId("canvas-surface");
+    await canvas.dispatchEvent("wheel", { deltaX: 5000, deltaY: 5000 });
+    await expect(object).not.toBeInViewport();
+    await expect(
+      object.locator("iframe:not(.html-object-auto-preview)"),
+    ).toHaveCount(1);
+    await canvas.click({ position: { x: 400, y: 400 } });
+    await expect(
+      object.locator("iframe:not(.html-object-auto-preview)"),
+    ).toHaveCount(1);
+    expect(await liveFrame!.evaluate((element) => element.isConnected)).toBe(
+      true,
+    );
+    await expect(
+      frame.getByRole("button", { name: "클릭했습니다" }),
+    ).toHaveCount(1);
+    await canvas.dispatchEvent("wheel", { deltaX: -5000, deltaY: -5000 });
+    await expect(object).toBeInViewport();
+    await object.click({ position: { x: 20, y: 20 } });
+    await expect(
+      frame.getByRole("button", { name: "클릭했습니다" }),
+    ).toBeVisible();
     await page.getByText("HTML 코드 · 공동 편집", { exact: true }).click();
     const source =
       '<!doctype html><html lang="ko"><meta charset="utf-8"><h1>기존 HTML 편집 경로</h1><button>HTML 입력</button></html>';
@@ -2033,6 +2102,573 @@ test("기존 HTML 회귀: 실행·입력·원문 편집·재실행·중지가 �
     ).toEqual(f.object.data.uiDesign);
   } finally {
     await context.close();
+  }
+});
+
+test("HTML 저장 프리뷰: 정적 WebGL 픽셀·재열기·갱신·오류 시 보존", async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(90000);
+  const f = await fixture(request);
+  const source = `<!doctype html><style>body{margin:0;background:#fff}canvas{display:block;width:100vw;height:100vh}h1{position:fixed;top:20px;left:24px;color:white;font:32px system-ui}</style><canvas id="scene"></canvas><h1>WebGL 프리뷰</h1><script>
+const canvas=document.querySelector('canvas');canvas.width=innerWidth;canvas.height=innerHeight;
+const gl=canvas.getContext('webgl');if(!gl)throw Error('WebGL unavailable');gl.clearColor(0.2,0.7,0.3,1);gl.clear(gl.COLOR_BUFFER_BIT);
+window.drawScene=()=>{gl.clearColor(0.8,0.2,0.1,1);gl.clear(gl.COLOR_BUFFER_BIT)};
+</script>`;
+  const html = {
+    ...createHtmlObject(source, "WebGL 화면"),
+    x: 20,
+    y: 100,
+    z: 10,
+    width: 800,
+    height: 600,
+  };
+  const added = await request.post(
+    `${apiOrigin}/api/canvases/${f.canvas.id}/commands`,
+    {
+      headers: f.headers,
+      data: {
+        protocolVersion: 1,
+        schemaVersion: 1,
+        idempotencyKey: randomUUID(),
+        operations: [{ type: "create", object: html }],
+      },
+    },
+  );
+  expect(added.ok(), await added.text()).toBe(true);
+  const { page, context } = await open(browser, f.auth, f.canvas.id);
+  const object = page.getByTestId("object-html");
+  const image = object.locator(".html-object-preview");
+  const pixel = () =>
+    image.evaluate((element: HTMLImageElement) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = element.naturalWidth;
+      canvas.height = element.naturalHeight;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(element, 0, 0);
+      return [...ctx.getImageData(200, 200, 1, 1).data];
+    });
+  try {
+    await expect(object.locator("iframe")).toHaveCount(0);
+    await expect(image).toBeVisible();
+    await expect(object.locator("iframe")).toHaveCount(0);
+    await expect.poll(pixel).toEqual([51, 179, 77, 255]);
+    await page
+      .locator(".save-status:visible")
+      .filter({ hasText: "팀 서버에 동기화됨" })
+      .waitFor();
+    await object.screenshot({
+      path: artifactPath("html-webgl-stopped-preview.png"),
+    });
+    await page.reload();
+    await expect(image).toBeVisible();
+    await expect(object.locator("iframe")).toHaveCount(0);
+    await expect.poll(pixel).toEqual([51, 179, 77, 255]);
+    await object.click({ position: { x: 20, y: 20 } });
+    await page
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click();
+    const inspector = page.locator(".html-object-inspector");
+    await inspector.getByRole("button", { name: "실행", exact: true }).click();
+    const frame = object.frameLocator("iframe:not(.html-object-auto-preview)");
+    await expect(
+      frame.getByRole("heading", { name: "WebGL 프리뷰" }),
+    ).toBeVisible();
+    await frame
+      .locator("body")
+      .evaluate(() =>
+        (window as unknown as { drawScene: () => void }).drawScene(),
+      );
+    await inspector
+      .getByRole("button", { name: "프리뷰 갱신", exact: true })
+      .click();
+    await expect(
+      inspector.getByRole("button", { name: "프리뷰 갱신", exact: true }),
+    ).toBeEnabled();
+    await expect(object.locator("iframe")).toHaveCount(1);
+    await inspector.getByRole("button", { name: "중지", exact: true }).click();
+    await expect(image).toBeVisible();
+    await expect.poll(pixel).toEqual([204, 51, 26, 255]);
+    await page.getByText("HTML 코드 · 공동 편집", { exact: true }).click();
+    await page
+      .getByRole("textbox", { name: "HTML 코드", exact: true })
+      .fill("<script>throw Error('preview failed')</script>");
+    await expect(
+      object.getByRole("status", { name: "이전 코드의 프리뷰" }),
+    ).toBeVisible();
+    await expect(inspector.getByRole("alert")).toContainText("preview failed");
+    await expect(object.locator("iframe")).toHaveCount(0);
+    await expect.poll(pixel).toEqual([204, 51, 26, 255]);
+    const stored = await (
+      await request.get(`${apiOrigin}/api/canvases/${f.canvas.id}`, {
+        headers: f.headers,
+      })
+    ).json();
+    const preview = stored.objects.find(
+      (item: { id: string }) => item.id === html.id,
+    ).data.htmlPreview;
+    expect(preview.url).toMatch(/^\/api\/assets\//);
+    expect(preview.sourceHash).toBe(
+      createHash("sha256").update(source).digest("hex"),
+    );
+  } finally {
+    await context.close();
+  }
+});
+
+test("HTML 저장 프리뷰: 실제 Three.js 템플릿의 장면을 PNG로 저장한다", async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(90000);
+  const f = await fixture(request);
+  const html = {
+    ...createHtmlObject(
+      await readFile(
+        join(root, "apps/web/public/html-templates/threejs.html"),
+        "utf8",
+      ),
+      "작은 블록 월드",
+    ),
+    x: 20,
+    y: 100,
+    z: 10,
+    width: 960,
+    height: 800,
+  };
+  const added = await request.post(
+    `${apiOrigin}/api/canvases/${f.canvas.id}/commands`,
+    {
+      headers: f.headers,
+      data: {
+        protocolVersion: 1,
+        schemaVersion: 1,
+        idempotencyKey: randomUUID(),
+        operations: [{ type: "create", object: html }],
+      },
+    },
+  );
+  expect(added.ok(), await added.text()).toBe(true);
+  const { page, context } = await open(browser, f.auth, f.canvas.id);
+  try {
+    const object = page.getByTestId("object-html");
+    const image = object.locator(".html-object-preview");
+    await expect(image).toBeVisible();
+    await expect(object.locator("iframe")).toHaveCount(0);
+    const scene = await image.evaluate((image: HTMLImageElement) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(image, 0, 0);
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const colors = new Set<string>();
+      for (let i = 0; i < data.length; i += 4 * 503)
+        colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+      return {
+        colors: colors.size,
+        sky: [...ctx.getImageData(600, 180, 1, 1).data],
+        ground: [...ctx.getImageData(200, 700, 1, 1).data],
+      };
+    });
+    expect(scene.colors).toBeGreaterThan(5);
+    expect(scene.sky[2]).toBeGreaterThan(scene.sky[0]);
+    expect(scene.ground[1]).toBeGreaterThan(scene.ground[0]);
+    expect(scene.ground[1]).toBeGreaterThan(scene.ground[2]);
+    await object.screenshot({
+      path: artifactPath("html-threejs-stopped-preview.png"),
+    });
+  } finally {
+    await context.close();
+  }
+});
+
+test("HTML 자동 프리뷰: 최신 수정 debounce·CLI 변경·게임 실행 상태 보존", async ({
+  browser,
+  request,
+}) => {
+  test.setTimeout(90000);
+  const f = await fixture(request);
+  const htmlSource = (revision: string, color: string) =>
+    `<!doctype html><style>body{margin:0;background:${color};font:28px system-ui}</style><h1>${revision}</h1><button onclick="this.textContent='카운터 '+(++window.counter)">카운터 0</button><script>window.counter=0;window.liveToken=Math.random();</script>`;
+  const a = htmlSource("A", "#33aa55"),
+    b = htmlSource("B", "#cc6633"),
+    c = htmlSource("C", "#3366cc"),
+    d = htmlSource("CLI D", "#aa33cc");
+  const html = {
+    ...createHtmlObject(a, "자동 프리뷰"),
+    x: 20,
+    y: 100,
+    z: 10,
+    width: 800,
+    height: 600,
+  };
+  const response = await request.post(
+    `${apiOrigin}/api/canvases/${f.canvas.id}/commands`,
+    {
+      headers: f.headers,
+      data: {
+        protocolVersion: 1,
+        schemaVersion: 1,
+        idempotencyKey: randomUUID(),
+        operations: [{ type: "create", object: html }],
+      },
+    },
+  );
+  expect(response.ok(), await response.text()).toBe(true);
+  const { page, context } = await open(browser, f.auth, f.canvas.id);
+  const storedHash = async () => {
+    const doc = await (
+      await request.get(`${apiOrigin}/api/canvases/${f.canvas.id}`, {
+        headers: f.headers,
+      })
+    ).json();
+    return (
+      doc.objects.find((item: { id: string }) => item.id === html.id).data
+        .htmlPreview?.sourceHash ?? ""
+    );
+  };
+  try {
+    const object = page.getByTestId("object-html"),
+      image = object.locator(".html-object-preview");
+    await page.evaluate(() => {
+      const state = window as unknown as { autoStarts: number };
+      state.autoStarts = document.querySelectorAll(
+        ".html-object-auto-preview",
+      ).length;
+      new MutationObserver((records) => {
+        for (const record of records)
+          for (const node of record.addedNodes)
+            if (node instanceof Element)
+              state.autoStarts +=
+                (node.matches(".html-object-auto-preview") ? 1 : 0) +
+                node.querySelectorAll(".html-object-auto-preview").length;
+      }).observe(document, { subtree: true, childList: true });
+    });
+    await expect(image).toBeVisible();
+    await expect(object.locator(".object-fallback")).toHaveCount(0);
+    await expect
+      .poll(storedHash)
+      .toBe(createHash("sha256").update(a).digest("hex"));
+    await expect(object.locator("iframe")).toHaveCount(0);
+    const starts = await page.evaluate(
+      () => (window as unknown as { autoStarts: number }).autoStarts,
+    );
+    await object.click({ position: { x: 20, y: 20 } });
+    await page
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click();
+    const inspector = page.locator(".html-object-inspector");
+    await inspector.getByRole("button", { name: "실행", exact: true }).click();
+    const frame = object.frameLocator("iframe:not(.html-object-auto-preview)");
+    await inspector
+      .getByRole("button", { name: "입력 시작", exact: true })
+      .click();
+    await frame.getByRole("button", { name: "카운터 0", exact: true }).click();
+    const token = await frame
+      .locator("body")
+      .evaluate(() => (window as unknown as { liveToken: number }).liveToken);
+    await page.getByText("HTML 코드 · 공동 편집", { exact: true }).click();
+    const editor = page.getByRole("textbox", {
+      name: "HTML 코드",
+      exact: true,
+    });
+    await editor.fill(b);
+    await editor.fill(c);
+    await expect
+      .poll(storedHash)
+      .toBe(createHash("sha256").update(c).digest("hex"));
+    await expect(object.locator(".html-object-auto-preview")).toHaveCount(0);
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { autoStarts: number }).autoStarts,
+      ),
+    ).toBe(starts + 1);
+    await expect(
+      frame.getByRole("heading", { name: "A", exact: true }),
+    ).toBeVisible();
+    await expect(
+      frame.getByRole("button", { name: "카운터 1", exact: true }),
+    ).toBeVisible();
+    expect(
+      await frame
+        .locator("body")
+        .evaluate(() => (window as unknown as { liveToken: number }).liveToken),
+    ).toBe(token);
+    const command = artifactPath("html-auto-cli-source.json");
+    await writeFile(
+      command,
+      JSON.stringify({
+        protocolVersion: 1,
+        schemaVersion: 1,
+        idempotencyKey: randomUUID(),
+        operations: [
+          { type: "textDelete", id: html.id, index: 0, length: c.length },
+          { type: "textInsert", id: html.id, index: 0, text: d },
+        ],
+      }),
+    );
+    cli(f.auth, ["apply", "--canvas", f.canvas.id, "--input", command]);
+    await expect
+      .poll(storedHash)
+      .toBe(createHash("sha256").update(d).digest("hex"));
+    await expect(
+      frame.getByRole("button", { name: "카운터 1", exact: true }),
+    ).toBeVisible();
+    await expect(
+      inspector.getByRole("button", { name: "입력 종료", exact: true }),
+    ).toBeVisible();
+    await inspector.getByRole("button", { name: "중지", exact: true }).click();
+    await expect(image).toBeVisible();
+    await expect(object.locator("iframe")).toHaveCount(0);
+    const viewportPixels = await image.evaluate((image: HTMLImageElement) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      return {
+        top: [...context.getImageData(canvas.width - 20, 20, 1, 1).data],
+        bottom: [...context.getImageData(200, canvas.height - 20, 1, 1).data],
+      };
+    });
+    expect(viewportPixels.top).toEqual([170, 51, 204, 255]);
+    expect(viewportPixels.bottom).toEqual([170, 51, 204, 255]);
+    await object.screenshot({
+      path: artifactPath("html-auto-latest-preview.png"),
+    });
+    await page.addInitScript(() => {
+      if (window !== window.top) return;
+      const state = window as unknown as { autoReopenStarts: number };
+      state.autoReopenStarts = 0;
+      new MutationObserver((records) => {
+        for (const record of records)
+          for (const node of record.addedNodes)
+            if (node instanceof Element)
+              state.autoReopenStarts +=
+                (node.matches(".html-object-auto-preview") ? 1 : 0) +
+                node.querySelectorAll(".html-object-auto-preview").length;
+      }).observe(document, { subtree: true, childList: true });
+    });
+    await page.reload();
+    await expect(image).toBeVisible();
+    // Observe more than one debounce + capture interval: a current cover must not start a frame.
+    await page.waitForTimeout(1600);
+    await expect(object.locator("iframe")).toHaveCount(0);
+    expect(
+      await page.evaluate(
+        () =>
+          (window as unknown as { autoReopenStarts: number }).autoReopenStarts,
+      ),
+    ).toBe(0);
+  } finally {
+    await context.close();
+  }
+});
+
+test("HTML 저장 프리뷰: 무로그인 개인 첨부·undo·재열기", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+  });
+  const page = await context.newPage();
+  let teamUploads = 0;
+  page.on("request", (request) => {
+    if (/\/api\/projects\/[^/]+\/assets/.test(request.url())) teamUploads++;
+  });
+  try {
+    await page.goto(origin);
+    await createPersonalCanvasFromHome(page);
+    await page
+      .getByRole("button", { name: "오브젝트 더 보기", exact: true })
+      .click();
+    await page
+      .getByRole("textbox", { name: "추가할 오브젝트 검색" })
+      .fill("HTML 화면");
+    await page
+      .getByRole("region", { name: "오브젝트 더 보기", exact: true })
+      .getByRole("button", { name: "HTML 화면", exact: true })
+      .click();
+    const object = page.getByTestId("object-html"),
+      image = object.locator(".html-object-preview");
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() =>
+        image.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(100);
+    await expect(object.locator("iframe")).toHaveCount(0);
+    await expect(page.locator(".save-status:visible")).toContainText(
+      "이 기기에 저장됨",
+    );
+    const surface = page.getByTestId("canvas-surface");
+    await surface.focus();
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect(object).toHaveCount(0);
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await expect(image).toBeVisible();
+    await object.click({ position: { x: 20, y: 20 } });
+    await page
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click();
+    await page.getByText("HTML 코드 · 공동 편집", { exact: true }).click();
+    const editor = page.getByRole("textbox", {
+      name: "HTML 코드",
+      exact: true,
+    });
+    const previousImage = await image.getAttribute("src");
+    await editor.fill(
+      "<!doctype html><style>body{margin:0;background:#3366cc}</style><h1>자동 수정 B</h1>",
+    );
+    await expect(image).not.toHaveAttribute("src", previousImage!);
+    await expect(object.locator(".html-object-auto-preview")).toHaveCount(0);
+    const editedImage = await image.getAttribute("src");
+    await surface.focus();
+    await page.keyboard.press("ControlOrMeta+z");
+    await expect.poll(() => editor.innerText()).toContain("HTML 미리보기");
+    await expect(image).not.toHaveAttribute("src", editedImage!);
+    await expect(object.locator(".html-object-auto-preview")).toHaveCount(0);
+    await expect(
+      object.locator("iframe:not(.html-object-auto-preview)"),
+    ).toHaveCount(0);
+    await expect(page.locator(".save-status:visible")).toContainText(
+      "이 기기에 저장됨",
+    );
+    const canvasTitle = await page.locator(".canvas-title:visible").innerText();
+    await page.reload();
+    await personalOverview(page);
+    await page
+      .locator(".personal-recent-grid")
+      .getByRole("button", { name: canvasTitle, exact: true })
+      .click();
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() =>
+        image.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(100);
+    await expect(object.locator("iframe")).toHaveCount(0);
+    expect(teamUploads).toBe(0);
+    await object.screenshot({
+      path: artifactPath("html-personal-reopened-preview.png"),
+    });
+  } finally {
+    await context.close();
+  }
+});
+
+test("HTML 저장 프리뷰: 실제 Electron 개인 owner·Three.js·재시작", async () => {
+  test.skip(
+    process.env.WA_ELECTRON_E2E !== "1",
+    "격리 Electron 명시 실행 검사",
+  );
+  test.setTimeout(120000);
+  const profile = join(directory, "html-electron-profile");
+  const hook = join(directory, "html-electron-window.cjs");
+  await writeFile(
+    hook,
+    `const {BrowserWindow,app}=require('electron');
+BrowserWindow.prototype.show=function(){this.webContents.setBackgroundThrottling(false)};
+app.on('browser-window-created',(_,window)=>window.webContents.setBackgroundThrottling(false));\n`,
+    { flag: "wx" },
+  );
+  let application: ElectronApplication | undefined;
+  const launch = async () => {
+    const env: Record<string, string> = Object.fromEntries(
+      Object.entries({
+        ...process.env,
+        WA_DESKTOP_DEV_URL: origin,
+        WA_DESKTOP_DEV_PROFILE: profile,
+        WA_DESKTOP_TEST_MODE: "1",
+      }).filter(
+        (entry): entry is [string, string] => typeof entry[1] === "string",
+      ),
+    );
+    delete env.ELECTRON_RUN_AS_NODE;
+    application = await _electron.launch({
+      args: ["-r", hook, join(root, "apps/desktop")],
+      cwd: root,
+      env,
+      timeout: 30000,
+    });
+    const page = await application.firstWindow();
+    await expect(
+      page.getByRole("heading", { name: "프로젝트", exact: true }),
+    ).toBeVisible({ timeout: 30000 });
+    return page;
+  };
+  try {
+    let page = await launch();
+    await application!.evaluate(
+      ({ dialog }, file) => {
+        dialog.showSaveDialog = async () => ({
+          canceled: false,
+          filePath: file,
+        });
+      },
+      join(profile, "html-preview.wa"),
+    );
+    await page.locator('summary[aria-label="프로젝트 추가"]').click();
+    await page
+      .getByRole("button", { name: "새 프로젝트 파일…", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "문서함으로", exact: true })
+      .first()
+      .click();
+    await page.getByRole("button", { name: "템플릿…", exact: true }).click();
+    await page
+      .getByRole("button", {
+        name: "Three.js · 작은 블록 월드로 시작",
+        exact: true,
+      })
+      .click();
+    let object = page.getByTestId("object-html");
+    await expect(object.locator("iframe")).toHaveCount(1);
+    await object.click({ position: { x: 20, y: 20 } });
+    await page
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click();
+    await page
+      .locator(".html-object-inspector")
+      .getByRole("button", { name: "프리뷰 갱신", exact: true })
+      .waitFor();
+    await expect(
+      page
+        .locator(".html-object-inspector")
+        .getByRole("button", { name: "프리뷰 갱신", exact: true }),
+    ).toBeEnabled();
+    await page.getByRole("button", { name: "중지", exact: true }).click();
+    await expect(object.locator(".html-object-preview")).toBeVisible();
+    await expect(object.locator("iframe")).toHaveCount(0);
+    await expect(page.locator(".save-status:visible")).toContainText(
+      "이 기기에 저장됨",
+    );
+    const title = await page.locator(".canvas-title:visible").innerText();
+    await application!.close();
+    application = undefined;
+    page = await launch();
+    await personalOverview(page);
+    await page
+      .locator(".personal-recent-grid")
+      .getByRole("button", { name: title, exact: true })
+      .click();
+    object = page.getByTestId("object-html");
+    const image = object.locator(".html-object-preview");
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() =>
+        image.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(100);
+    await expect(object.locator("iframe")).toHaveCount(0);
+    await object.screenshot({
+      path: artifactPath("html-electron-reopened-preview.png"),
+    });
+  } finally {
+    await application?.close();
   }
 });
 

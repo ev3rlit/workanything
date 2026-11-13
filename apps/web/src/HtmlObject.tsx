@@ -10,10 +10,28 @@ import {
 import type { CanvasObject, DocumentSession } from "./document";
 import { EditorActivity } from "./EditorActivity";
 import { CollaborativeText } from "./content";
+import { Camera, RefreshCw } from "lucide-react";
+import captureLibrary from "html-to-image/dist/html-to-image.js?raw";
+import captureLicense from "html-to-image/LICENSE?raw";
+import { useAssetSource } from "./useAssetSource";
+import {
+  automaticHtmlPreview,
+  subscribeAutomaticHtmlPreview,
+  queueAutomaticHtmlPreview,
+  cancelAutomaticHtmlPreview,
+  finishAutomaticHtmlPreview,
+  saveAutomaticHtmlPreview,
+  type AutomaticHtmlPreview,
+} from "./htmlAutoPreview";
 import {
   consumeHtmlTemplateStart,
+  finishHtmlPreview,
   htmlPreviewDocument,
   htmlRunSnapshot,
+  htmlSourceHash,
+  readHtmlPreview,
+  requestHtmlPreview,
+  saveHtmlPreview,
   startHtmlRun,
   stopHtmlRun,
   subscribeHtmlRun,
@@ -21,10 +39,117 @@ import {
 } from "./htmlPreview";
 import "./html-object.css";
 
+const htmlSurfaces = new WeakMap<DocumentSession, Map<string, HTMLElement>>();
+const captureScript = `/* ${captureLicense.replaceAll("*/", "* /")} */\n${captureLibrary}`;
+
 function useHtmlRun(session: DocumentSession, id: string) {
   return useSyncExternalStore(
     (listener) => subscribeHtmlRun(session, id, listener),
     () => htmlRunSnapshot(session, id),
+  );
+}
+
+function useAutomaticPreview(session: DocumentSession, id: string) {
+  return useSyncExternalStore(
+    (listener) => subscribeAutomaticHtmlPreview(session, id, listener),
+    () => automaticHtmlPreview(session, id),
+  );
+}
+
+/** A disposable renderer never takes input or replaces the user's live game. */
+function AutomaticPreviewFrame({
+  session,
+  id,
+  job,
+}: {
+  session: DocumentSession;
+  id: string;
+  job: AutomaticHtmlPreview;
+}) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const captureTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  const source = useMemo(
+    () => htmlPreviewDocument(job.source, job.nonce, captureScript),
+    [job],
+  );
+  useEffect(() => {
+    let received = false;
+    const finish = (error = "") =>
+      finishAutomaticHtmlPreview(session, id, job, error);
+    const timer = setTimeout(
+      () =>
+        finish(
+          "프리뷰 생성 시간이 초과되었습니다. 화면을 확인하고 다시 갱신하세요.",
+        ),
+      15000,
+    );
+    const receive = (event: MessageEvent) => {
+      const value = event.data;
+      if (
+        event.source !== frame.current?.contentWindow ||
+        event.origin !== "null" ||
+        value?.channel !== "workanything.html.v1" ||
+        value.nonce !== job.nonce
+      )
+        return;
+      if (value.type === "error") {
+        finish(`프리뷰 생성 실패: ${String(value.message).slice(0, 2000)}`);
+        return;
+      }
+      if (received || value.request !== job.request) return;
+      if (value.type === "preview-error") {
+        received = true;
+        finish(
+          "프리뷰를 만들지 못했습니다. 실행 화면을 확인하고 다시 갱신하세요.",
+        );
+      } else if (value.type === "preview" && typeof value.png === "string") {
+        received = true;
+        void saveAutomaticHtmlPreview(session, id, job, value.png)
+          .then(() => finish())
+          .catch((error: unknown) =>
+            finish(error instanceof Error ? error.message : "프리뷰 저장 실패"),
+          );
+      }
+    };
+    window.addEventListener("message", receive);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(captureTimer.current);
+      window.removeEventListener("message", receive);
+    };
+  }, [session, id, job]);
+  return (
+    <iframe
+      ref={frame}
+      className="html-object-auto-preview"
+      title="HTML 자동 프리뷰 생성"
+      aria-hidden="true"
+      inert
+      tabIndex={-1}
+      style={{ width: job.width, height: job.height, pointerEvents: "none" }}
+      srcDoc={source}
+      sandbox="allow-scripts"
+      referrerPolicy="no-referrer"
+      allow="camera 'none'; microphone 'none'; geolocation 'none'; fullscreen 'none'; autoplay 'none'; clipboard-read 'none'; clipboard-write 'none'"
+      onLoad={() => {
+        clearTimeout(captureTimer.current);
+        captureTimer.current = setTimeout(
+          () =>
+            frame.current?.contentWindow?.postMessage(
+              {
+                channel: "workanything.html.v1",
+                nonce: job.nonce,
+                type: "preview",
+                request: job.request,
+              },
+              "*",
+            ),
+          500,
+        );
+      }}
+    />
   );
 }
 
@@ -37,9 +162,110 @@ export function HtmlSurface({
 }) {
   const run = useHtmlRun(session, object.id),
     active = useContext(EditorActivity);
+  const automatic = useAutomaticPreview(session, object.id);
+  const owner = useRef(crypto.randomUUID()).current;
+  const [visibility, setVisibility] = useState(0);
+  useEffect(() => {
+    const changed = () => setVisibility((value) => value + 1);
+    document.addEventListener("visibilitychange", changed);
+    return () => document.removeEventListener("visibilitychange", changed);
+  }, []);
   const frame = useRef<HTMLIFrameElement>(null),
     surface = useRef<HTMLDivElement>(null),
-    previousInput = useRef(false);
+    previousInput = useRef(false),
+    receivedPreview = useRef("");
+  const [fullscreen, setFullscreen] = useState(false);
+  const preview = readHtmlPreview(object);
+  const { source: previewSource, error: previewLoadError } = useAssetSource(
+    preview?.url ?? null,
+    session.auth.token,
+  );
+  const [sourceHash, setSourceHash] = useState("");
+  useEffect(() => {
+    let current = true;
+    setSourceHash("");
+    if (preview)
+      void htmlSourceHash(object.text)
+        .then((value) => {
+          if (current) setSourceHash(value);
+        })
+        .catch(() => {
+          if (current) setSourceHash("");
+        });
+    return () => {
+      current = false;
+    };
+  }, [object.text, preview?.sourceHash]);
+  const previewStale =
+    !!preview && !!sourceHash && preview.sourceHash !== sourceHash;
+  useEffect(() => {
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (
+      active &&
+      session.editable &&
+      !session.viewOnly &&
+      !document.hidden &&
+      !run.previewRequest
+    ) {
+      timer = setTimeout(() => {
+        void htmlSourceHash(object.text)
+          .then((hash) => {
+            if (cancelled || preview?.sourceHash === hash) return;
+            queueAutomaticHtmlPreview(session, object, hash, owner);
+          })
+          .catch((error: unknown) => {
+            if (!cancelled)
+              updateHtmlRun(session, object.id, {
+                previewError:
+                  error instanceof Error ? error.message : "프리뷰 준비 실패",
+              });
+          });
+      }, 700);
+    }
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      cancelAutomaticHtmlPreview(session, object.id, owner);
+    };
+  }, [
+    session,
+    object.id,
+    object.text,
+    preview?.sourceHash,
+    active,
+    session.editable,
+    session.viewOnly,
+    run.previewRequest,
+    visibility,
+    owner,
+  ]);
+  useEffect(() => {
+    const element = surface.current;
+    if (!element) return;
+    let surfaces = htmlSurfaces.get(session);
+    if (!surfaces) {
+      surfaces = new Map();
+      htmlSurfaces.set(session, surfaces);
+    }
+    surfaces.set(object.id, element);
+    const onFullscreenChange = () => {
+      const isFullscreen = document.fullscreenElement === element;
+      setFullscreen(isFullscreen);
+      if (!isFullscreen && previousFullscreen) {
+        updateHtmlRun(session, object.id, { input: false, escapeArmed: false });
+      }
+      previousFullscreen = isFullscreen;
+    };
+    let previousFullscreen = false;
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      if (surfaces.get(object.id) === element) surfaces.delete(object.id);
+      if (document.fullscreenElement === element)
+        void document.exitFullscreen();
+    };
+  }, [session, object.id]);
   const focusCanvas = () => {
     surface.current
       ?.closest<HTMLElement>('[data-testid="canvas-surface"]')
@@ -60,7 +286,7 @@ export function HtmlSurface({
     () =>
       run.source === null
         ? undefined
-        : htmlPreviewDocument(run.source, run.nonce),
+        : htmlPreviewDocument(run.source, run.nonce, captureScript),
     [run.source, run.nonce],
   );
   useEffect(() => {
@@ -75,6 +301,53 @@ export function HtmlSurface({
       stopHtmlRun(session, object.id, "비활성 · 중지됨");
   }, [active, session, session.editable, session.viewOnly, object.id]);
   useEffect(() => {
+    if (run.source === null && document.fullscreenElement === surface.current)
+      void document.exitFullscreen();
+  }, [run.source]);
+  useEffect(() => {
+    if (!run.previewRequest) return;
+    const request = run.previewRequest;
+    const timeout = setTimeout(
+      () =>
+        finishHtmlPreview(
+          session,
+          object.id,
+          request,
+          "화면을 가져오지 못했습니다. 실행 화면을 확인하고 프리뷰를 다시 갱신하세요.",
+        ),
+      15000,
+    );
+    return () => clearTimeout(timeout);
+  }, [session, object.id, run.previewRequest]);
+  useEffect(() => {
+    if (run.previewRequest && run.source !== object.text)
+      finishHtmlPreview(
+        session,
+        object.id,
+        run.previewRequest,
+        "코드가 바뀌었습니다. 프리뷰를 다시 만드세요.",
+      );
+  }, [session, object.id, object.text, run.source, run.previewRequest]);
+  useEffect(() => {
+    if (!run.previewRequest || run.status !== "실행 중") return;
+    // A short settling time is a convenience, not an app-ready guarantee.
+    // Running content can be captured again at the scene the user chooses.
+    const timer = setTimeout(
+      () =>
+        frame.current?.contentWindow?.postMessage(
+          {
+            channel: "workanything.html.v1",
+            nonce: run.nonce,
+            type: "preview",
+            request: run.previewRequest,
+          },
+          "*",
+        ),
+      run.previewOnly ? 500 : 0,
+    );
+    return () => clearTimeout(timer);
+  }, [run.previewRequest, run.status, run.nonce, run.previewOnly]);
+  useEffect(() => {
     const receive = (event: MessageEvent) => {
       const value = event.data;
       if (
@@ -84,6 +357,43 @@ export function HtmlSurface({
         value.nonce !== run.nonce
       )
         return;
+      if (value.type === "preview" || value.type === "preview-error") {
+        const current = htmlRunSnapshot(session, object.id);
+        if (
+          !current.previewRequest ||
+          current.previewRequest !== value.request ||
+          receivedPreview.current === value.request
+        )
+          return;
+        receivedPreview.current = value.request;
+        if (value.type === "preview-error" || typeof value.png !== "string") {
+          finishHtmlPreview(
+            session,
+            object.id,
+            current.previewRequest,
+            "프리뷰를 만들지 못했습니다. 실행 화면을 확인하고 다시 갱신하세요.",
+          );
+        } else {
+          void saveHtmlPreview(
+            session,
+            object.id,
+            current.previewRequest,
+            value.png,
+          )
+            .then(() =>
+              finishHtmlPreview(session, object.id, current.previewRequest),
+            )
+            .catch((error: unknown) =>
+              finishHtmlPreview(
+                session,
+                object.id,
+                current.previewRequest,
+                error instanceof Error ? error.message : "프리뷰 저장 실패",
+              ),
+            );
+        }
+        return;
+      }
       if (value.type === "ready") {
         if (!htmlRunSnapshot(session, object.id).error)
           updateHtmlRun(session, object.id, { status: "실행 중" });
@@ -96,14 +406,25 @@ export function HtmlSurface({
           },
           "*",
         );
-      } else if (value.type === "error" && typeof value.message === "string")
-        updateHtmlRun(session, object.id, {
-          error: value.message.slice(0, 2000),
-          status: "실행 오류",
-        });
-      else if (value.type === "escape") {
+      } else if (value.type === "error" && typeof value.message === "string") {
+        const current = htmlRunSnapshot(session, object.id);
+        if (current.previewOnly)
+          finishHtmlPreview(
+            session,
+            object.id,
+            current.previewRequest,
+            `프리뷰 생성 실패: ${value.message.slice(0, 2000)}`,
+          );
+        else
+          updateHtmlRun(session, object.id, {
+            error: value.message.slice(0, 2000),
+            status: "실행 오류",
+          });
+      } else if (value.type === "escape") {
         if (!htmlRunSnapshot(session, object.id).input) return;
         updateHtmlRun(session, object.id, { input: false });
+        if (document.fullscreenElement === surface.current)
+          void document.exitFullscreen();
         focusCanvas();
       } else if (
         value.type === "escape-armed" ||
@@ -200,6 +521,8 @@ export function HtmlSurface({
         if (run.escapeArmed) {
           event.preventDefault();
           updateHtmlRun(session, object.id, { input: false });
+          if (document.fullscreenElement === surface.current)
+            void document.exitFullscreen();
           focusCanvas();
         } else updateHtmlRun(session, object.id, { escapeArmed: true });
       }}
@@ -217,9 +540,69 @@ export function HtmlSurface({
           tabIndex={run.input ? 0 : -1}
           allow="camera 'none'; microphone 'none'; geolocation 'none'; fullscreen 'none'; autoplay 'none'; clipboard-read 'none'; clipboard-write 'none'"
         />
-      ) : (
-        <div className="html-object-empty">인스펙터에서 HTML을 실행하세요</div>
-      )}
+      ) : previewSource ? (
+        <img
+          className="html-object-preview"
+          src={previewSource}
+          alt={`${object.title} 저장된 프리뷰`}
+          draggable={false}
+        />
+      ) : null}
+      {automatic?.owner === owner ? (
+        <AutomaticPreviewFrame
+          key={automatic.nonce}
+          session={session}
+          id={object.id}
+          job={automatic}
+        />
+      ) : null}
+      {!source && (previewLoadError || run.previewError) ? (
+        <p className="html-object-preview-error" role="alert">
+          {previewLoadError || run.previewError}
+        </p>
+      ) : null}
+      {!source && session.editable && !session.viewOnly && active ? (
+        <button
+          className={`html-object-preview-button${previewSource ? " html-object-preview-corner" : ""}`}
+          aria-label={
+            previewSource
+              ? "프리뷰 갱신 · HTML 실행 후 저장"
+              : "프리뷰 만들기 · HTML 실행 후 저장"
+          }
+          title={
+            previewStale
+              ? "코드가 바뀌었습니다. HTML을 실행해 프리뷰 갱신"
+              : "HTML을 잠깐 실행해 프리뷰 저장"
+          }
+          disabled={!!run.previewRequest || !!automatic || !object.text.trim()}
+          onClick={() => {
+            try {
+              requestHtmlPreview(session, object.id);
+            } catch (error) {
+              updateHtmlRun(session, object.id, {
+                previewError:
+                  error instanceof Error ? error.message : "프리뷰 생성 실패",
+              });
+            }
+          }}
+        >
+          {previewSource ? (
+            <RefreshCw size={18} aria-hidden="true" />
+          ) : (
+            <Camera size={24} aria-hidden="true" />
+          )}
+        </button>
+      ) : null}
+      {!source && previewStale ? (
+        <span
+          className="html-object-preview-stale"
+          role="status"
+          title="코드가 바뀌었습니다. 프리뷰를 갱신하세요."
+          aria-label="이전 코드의 프리뷰"
+        >
+          <RefreshCw size={14} aria-hidden="true" />
+        </span>
+      ) : null}
       {source && !run.input ? (
         <div
           className="html-object-input-cover"
@@ -227,10 +610,24 @@ export function HtmlSurface({
           onDoubleClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
-            if (!active || !session.editable || session.viewOnly) return;
+            if (
+              !active ||
+              !session.editable ||
+              session.viewOnly ||
+              run.previewOnly
+            )
+              return;
             updateHtmlRun(session, object.id, { input: true });
           }}
         />
+      ) : null}
+      {fullscreen ? (
+        <button
+          className="html-object-fullscreen-exit"
+          onClick={() => void document.exitFullscreen()}
+        >
+          전체 화면 종료
+        </button>
       ) : null}
     </div>
   );
@@ -248,13 +645,44 @@ export default function HtmlInspector({
   const run = useHtmlRun(session, object.id),
     [error, setError] = useState(""),
     [codeOpen, setCodeOpen] = useState(false);
+  const automatic = useAutomaticPreview(session, object.id);
   const editable = session.editable && !session.viewOnly && !readOnly;
   return (
     <section className="inspector-section html-object-inspector">
       <h3>HTML 실행</h3>
       <div className="html-object-actions">
         <button
-          disabled={!editable || !object.text.trim()}
+          className="secondary"
+          disabled={
+            !editable ||
+            !!run.previewRequest ||
+            !!automatic ||
+            !object.text.trim()
+          }
+          title={
+            run.source === null
+              ? "HTML을 잠깐 실행해 프리뷰 저장"
+              : "현재 실행 화면을 프리뷰로 저장"
+          }
+          onClick={() => {
+            try {
+              requestHtmlPreview(session, object.id);
+              setError("");
+            } catch (failure) {
+              setError(
+                failure instanceof Error ? failure.message : "프리뷰 생성 실패",
+              );
+            }
+          }}
+        >
+          {run.previewRequest || automatic
+            ? "프리뷰 만드는 중…"
+            : readHtmlPreview(object)
+              ? "프리뷰 갱신"
+              : "프리뷰 만들기"}
+        </button>
+        <button
+          disabled={!editable || !object.text.trim() || run.previewOnly}
           onClick={() => {
             try {
               startHtmlRun(session, object.id);
@@ -278,12 +706,33 @@ export default function HtmlInspector({
         <button
           className="secondary"
           aria-pressed={run.input}
-          disabled={run.source === null || !editable}
+          disabled={run.source === null || !editable || run.previewOnly}
           onClick={() =>
             updateHtmlRun(session, object.id, { input: !run.input })
           }
         >
           {run.input ? "입력 종료" : "입력 시작"}
+        </button>
+        <button
+          className="secondary"
+          disabled={run.source === null || !editable || run.previewOnly}
+          onClick={() => {
+            const element = htmlSurfaces.get(session)?.get(object.id);
+            if (!element?.requestFullscreen) {
+              setError("이 환경에서는 전체 화면을 사용할 수 없습니다.");
+              return;
+            }
+            void element
+              .requestFullscreen()
+              .then(() => {
+                setError("");
+                updateHtmlRun(session, object.id, { input: true });
+                if (run.input) element.querySelector("iframe")?.focus();
+              })
+              .catch(() => setError("전체 화면을 열지 못했습니다."));
+          }}
+        >
+          전체 화면으로 플레이
         </button>
       </div>
       <p role="status">
@@ -297,9 +746,9 @@ export default function HtmlInspector({
           ? " · 코드를 수정했습니다. 다시 실행하면 반영됩니다."
           : ""}
       </p>
-      {error || run.error ? (
+      {error || run.error || run.previewError ? (
         <p role="alert" className="field-error">
-          {error || run.error}
+          {error || run.error || run.previewError}
         </p>
       ) : null}
       <details onToggle={(event) => setCodeOpen(event.currentTarget.open)}>

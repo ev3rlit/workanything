@@ -1502,10 +1502,12 @@ export default function CanvasView({
         designView(session, object).selecting) ||
       (object.kind === "html" && htmlRunSnapshot(session, object.id).input));
   // An active editor/IME and selected request's device-only form draft must not
-  // be destroyed by camera movement. Derived VM/GPU previews remain suspendable.
+  // be destroyed by camera movement. HTML browsing contexts also retain live
+  // execution state. Derived VM/GPU previews remain suspendable.
   const bodyPinned = (o: CanvasObject) =>
     o.kind === "database" ||
     o.kind === "terminal" ||
+    o.kind === "html" ||
     (editing === o.id && !["script", "shader"].includes(o.kind)) ||
     focusedBody === o.id ||
     (o.kind === "request" && selected.includes(o.id));
@@ -1532,6 +1534,7 @@ export default function CanvasView({
               measuringDesignIds.has(o.id) ||
               o.kind === "database" ||
               o.kind === "terminal" ||
+              o.kind === "html" ||
               editing === o.id ||
               focusedBody === o.id ||
               overlaps(visualBounds(o), view)),

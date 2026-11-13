@@ -97,6 +97,25 @@ test("HTML input rejects other senders, origins, frames and cleared or stale lea
   t.gate.clear();
   assert.equal(t.gate.allows(t.contents, "pointerLock", t.details), false);
 });
+test("fullscreen is limited to the focused trusted main editor frame", () => {
+  const t = fixture();
+  const main = { isMainFrame: true, requestingUrl: "http://127.0.0.1:57391/" };
+  assert.equal(t.gate.allows(t.contents, "fullscreen", main), true);
+  assert.equal(t.gate.allows(t.contents, "fullscreen", t.details), false);
+  assert.equal(
+    t.gate.allows(t.contents, "fullscreen", {
+      ...main,
+      requestingUrl: "https://elsewhere.invalid/",
+    }),
+    false,
+  );
+  assert.equal(
+    t.gate.allows({ ...t.contents, id: 8 }, "fullscreen", main),
+    false,
+  );
+  t.window.isFocused = () => false;
+  assert.equal(t.gate.allows(t.contents, "fullscreen", main), false);
+});
 function preload(invoke) {
   let bridge;
   vm.runInNewContext(

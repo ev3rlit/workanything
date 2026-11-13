@@ -2,6 +2,10 @@
 
 [프로젝트 폴더·연결 파일](project-folders-2026-11-01/README.md)은 격리된 실제 Electron의 폴더 탐색·HTML 상대 자원 표시와 충돌 초안 복구 화면이다.
 
+[HTML 자동 프리뷰](html-auto-preview-2026-11-01/README.md)는 생성·코드/CLI 수정 자동 갱신, 게임 상태 보존, 개인 undo와 실제 Electron 재시작의 최신 기록이다.
+
+[HTML 저장 프리뷰](html-preview-2026-11-01/README.md)는 정적 WebGL·Three.js 장면, 무로그인 개인 undo·재열기와 실제 Electron owner 재시작을 기록한다.
+
 [단축키 창의 여백과 정보 정리](shortcuts-2026-10-30/README.md)는 설정 입력을 제거한 데스크톱·모바일 목록과 보기 메뉴의 화면 옵션을 기록한다.
 
 [원형 색상 팔레트](color-palette-2026-10-30/README.md)는 색 이름·반복 설명을 제거하고 무지개 원형에서 직접 지정하는 흐름과 모바일 입력 영역을 기록한다.

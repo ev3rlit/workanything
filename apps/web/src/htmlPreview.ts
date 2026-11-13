@@ -1,4 +1,30 @@
 import type { CanvasObject, DocumentSession } from "./document";
+import { isStoredAsset } from "./assetSource";
+import { api } from "./api";
+
+export type HtmlPreview = {
+  version: 1;
+  url: string;
+  sourceHash: string;
+};
+export function readHtmlPreview(object: CanvasObject): HtmlPreview | null {
+  const value = object.data.htmlPreview as Partial<HtmlPreview> | undefined;
+  return value?.version === 1 &&
+    typeof value.url === "string" &&
+    isStoredAsset(value.url) &&
+    typeof value.sourceHash === "string" &&
+    /^[a-f0-9]{64}$/.test(value.sourceHash)
+    ? (value as HtmlPreview)
+    : null;
+}
+export async function htmlSourceHash(source: string) {
+  return Array.from(
+    new Uint8Array(
+      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source)),
+    ),
+    (byte) => byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
 
 export const DEFAULT_HTML = `<!doctype html>
 <html lang="ko"><meta charset="utf-8">
@@ -33,6 +59,9 @@ type HtmlRun = {
   escapeArmed: boolean;
   status: string;
   error: string;
+  previewRequest: string;
+  previewOnly: boolean;
+  previewError: string;
 };
 type Record = { value: HtmlRun; listeners: Set<() => void> };
 const stores = new WeakMap<DocumentSession, Map<string, Record>>();
@@ -54,6 +83,9 @@ function record(session: DocumentSession, id: string) {
         escapeArmed: false,
         status: "중지됨",
         error: "",
+        previewRequest: "",
+        previewOnly: false,
+        previewError: "",
       },
       listeners: new Set(),
     };
@@ -105,6 +137,9 @@ export function startHtmlRun(session: DocumentSession, id: string) {
     input: false,
     status: "화면 여는 중…",
     error: "",
+    previewRequest: "",
+    previewOnly: false,
+    previewError: "",
   });
 }
 export function stopHtmlRun(
@@ -112,7 +147,122 @@ export function stopHtmlRun(
   id: string,
   status = "중지됨",
 ) {
-  updateHtmlRun(session, id, { source: null, input: false, status, error: "" });
+  updateHtmlRun(session, id, {
+    source: null,
+    input: false,
+    status,
+    error: "",
+    previewRequest: "",
+    previewOnly: false,
+  });
+}
+/** An explicit preview gesture may briefly run HTML, then stop its own run. */
+export function requestHtmlPreview(session: DocumentSession, id: string) {
+  if (!session.editable || session.viewOnly)
+    throw Error("편집 가능한 HTML 오브젝트에서 프리뷰를 만드세요.");
+  const previous = htmlRunSnapshot(session, id);
+  if (previous.previewRequest) return;
+  const previewOnly = previous.source === null;
+  if (previewOnly) startHtmlRun(session, id);
+  updateHtmlRun(session, id, {
+    previewRequest: crypto.randomUUID(),
+    previewOnly,
+    previewError: "",
+  });
+}
+
+export function finishHtmlPreview(
+  session: DocumentSession,
+  id: string,
+  request: string,
+  error = "",
+) {
+  const current = htmlRunSnapshot(session, id);
+  if (current.previewRequest !== request) return;
+  if (current.previewOnly) stopHtmlRun(session, id);
+  updateHtmlRun(session, id, { previewRequest: "", previewError: error });
+}
+
+/** Never attach a late result to a changed source, deleted object or new run. */
+export async function saveHtmlPreview(
+  session: DocumentSession,
+  id: string,
+  request: string,
+  png: string,
+) {
+  const captured = htmlRunSnapshot(session, id);
+  const assertCurrent = () => {
+    const current = htmlRunSnapshot(session, id);
+    const object = session.snapshot().objects.find((item) => item.id === id);
+    if (
+      !session.editable ||
+      session.viewOnly ||
+      !captured.source ||
+      current.nonce !== captured.nonce ||
+      current.previewRequest !== request ||
+      object?.kind !== "html" ||
+      object.text !== captured.source
+    )
+      throw Error(
+        "HTML이 바뀌거나 실행이 종료되어 프리뷰를 저장하지 않았습니다. 다시 만드세요.",
+      );
+  };
+  assertCurrent();
+  await saveHtmlPreviewImage(session, id, captured.source!, png, assertCurrent);
+}
+
+/** Shared attachment writer; the caller owns live/automatic capture validity. */
+export async function saveHtmlPreviewImage(
+  session: DocumentSession,
+  id: string,
+  source: string,
+  png: string,
+  assertCurrent: () => void,
+  automatic = false,
+) {
+  assertCurrent();
+  if (
+    !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(png) ||
+    png.length > 2_800_000
+  )
+    throw Error("프리뷰 이미지가 없거나 크기 제한을 초과했습니다.");
+  const [{ uploadAsset }, sourceHash] = await Promise.all([
+    import("./importExport"),
+    htmlSourceHash(source),
+  ]);
+  assertCurrent();
+  const projectId = session.personal
+    ? ""
+    : (
+        await api<{ projectId: string }>(
+          `/canvases/${session.canvasId}`,
+          session.auth.token,
+        )
+      ).projectId;
+  assertCurrent();
+  const bytes = Uint8Array.from(atob(png.slice(png.indexOf(",") + 1)), (char) =>
+    char.charCodeAt(0),
+  );
+  const url = await uploadAsset(
+    new Blob([bytes], { type: "image/png" }),
+    "html-preview.png",
+    {
+      session,
+      projectId,
+      title: "HTML 프리뷰",
+    },
+  );
+  assertCurrent();
+  if (automatic)
+    session.updateGeneratedHtmlPreview(id, source, {
+      version: 1,
+      url,
+      sourceHash,
+    });
+  else
+    await session.update(id, {
+      data: { htmlPreview: { version: 1, url, sourceHash } },
+    });
 }
 /** Only the local, explicit creation gesture may start a fresh template once. */
 export function allowHtmlTemplateStart(object: CanvasObject) {
@@ -132,6 +282,101 @@ export function consumeHtmlTemplateStart(
 
 /** Derived execution only. The shared HTML stays byte-for-byte in Object.text. */
 function htmlFrameBridge(nonce: string) {
+  // A preserved framebuffer also captures WebGL scenes that render only once.
+  const prototype = HTMLCanvasElement.prototype as unknown as {
+    getContext: (type: string, options?: object) => RenderingContext | null;
+  };
+  const getContext = prototype.getContext;
+  prototype.getContext = function (type, options) {
+    return getContext.call(
+      this,
+      type,
+      ["webgl", "webgl2", "experimental-webgl"].includes(type)
+        ? { ...options, preserveDrawingBuffer: true }
+        : options,
+    );
+  };
+  const capture = (
+    window as Window & {
+      htmlToImage?: {
+        toPng: (node: HTMLElement, options: object) => Promise<string>;
+      };
+    }
+  ).htmlToImage?.toPng;
+  let capturing = false;
+  const capturePreview = (request: string) => {
+    if (capturing || !capture) return;
+    capturing = true;
+    requestAnimationFrame(async () => {
+      const restores: (() => void)[] = [];
+      try {
+        // html-to-image visits canvases asynchronously. Freeze their pixels now,
+        // in this frame, so DOM cloning cannot lose or mix animation frames.
+        for (const canvas of document.querySelectorAll("canvas")) {
+          const png = canvas.toDataURL();
+          const descriptor = Object.getOwnPropertyDescriptor(
+            canvas,
+            "toDataURL",
+          );
+          Object.defineProperty(canvas, "toDataURL", {
+            configurable: true,
+            value: () => png,
+          });
+          restores.push(() => {
+            if (descriptor)
+              Object.defineProperty(canvas, "toDataURL", descriptor);
+            else delete (canvas as Partial<HTMLCanvasElement>).toDataURL;
+          });
+        }
+        const ratio = Math.min(1, 960 / Math.max(innerWidth, innerHeight));
+        const rootStyle = getComputedStyle(document.documentElement);
+        const transparent = (color: string) =>
+          color === "transparent" ||
+          color.replaceAll(" ", "") === "rgba(0,0,0,0)";
+        // CSS propagates body background to the document canvas. A foreignObject
+        // clone loses that propagation, so paint the same viewport base color.
+        const canvasColor =
+          transparent(rootStyle.backgroundColor) &&
+          rootStyle.backgroundImage === "none"
+            ? getComputedStyle(document.body).backgroundColor
+            : rootStyle.backgroundColor;
+        const png = await capture(document.documentElement, {
+          width: innerWidth,
+          height: innerHeight,
+          canvasWidth: Math.round(innerWidth * ratio),
+          canvasHeight: Math.round(innerHeight * ratio),
+          pixelRatio: 1,
+          skipAutoScale: true,
+          backgroundColor: transparent(canvasColor) ? "#ffffff" : canvasColor,
+          filter: (node: Node) => !(node instanceof HTMLScriptElement),
+        });
+        parent.postMessage(
+          {
+            channel: "workanything.html.v1",
+            nonce,
+            type: "preview",
+            request,
+            png,
+          },
+          "*",
+        );
+      } catch (error) {
+        parent.postMessage(
+          {
+            channel: "workanything.html.v1",
+            nonce,
+            type: "preview-error",
+            request,
+            message: String(error).slice(0, 2000),
+          },
+          "*",
+        );
+      } finally {
+        restores.reverse().forEach((restore) => restore());
+        capturing = false;
+      }
+    });
+  };
   let input = false,
     armed = false,
     escapeDown = false;
@@ -156,11 +401,14 @@ function htmlFrameBridge(nonce: string) {
     if (
       event.source !== parent ||
       value?.channel !== "workanything.html.v1" ||
-      value.nonce !== nonce ||
-      value.type !== "input" ||
-      typeof value.active !== "boolean"
+      value.nonce !== nonce
     )
       return;
+    if (value.type === "preview" && typeof value.request === "string") {
+      capturePreview(value.request);
+      return;
+    }
+    if (value.type !== "input" || typeof value.active !== "boolean") return;
     input = value.active;
     escapeDown = false;
     arm(false);
@@ -220,11 +468,15 @@ function htmlFrameBridge(nonce: string) {
   });
 }
 
-export function htmlPreviewDocument(source: string, nonce: string) {
+export function htmlPreviewDocument(
+  source: string,
+  nonce: string,
+  captureLibrary = "",
+) {
   const policy =
     "default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
   const script =
-    `<script>(${htmlFrameBridge.toString()})(${JSON.stringify(nonce)})` +
+    `<script>${captureLibrary.replace(/<\/script/gi, "<\\/script")}\n;(${htmlFrameBridge.toString()})(${JSON.stringify(nonce)})` +
     "</" +
     "script>";
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="${policy}">${script}</head><body>${source}</body></html>`;

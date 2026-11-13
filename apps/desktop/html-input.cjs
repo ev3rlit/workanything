@@ -29,6 +29,17 @@ function createHtmlInputGate({ window: getWindow, origin: getOrigin }) {
     allows(contents, permission, details) {
       try {
         const window = getWindow();
+        if (permission === "fullscreen") {
+          return (
+            !!window &&
+            !window.isDestroyed() &&
+            window.isFocused() &&
+            !!contents &&
+            contents.id === window.webContents.id &&
+            details?.isMainFrame === true &&
+            new URL(details.requestingUrl).origin === getOrigin()
+          );
+        }
         if (
           permission !== "pointerLock" ||
           !nonce ||

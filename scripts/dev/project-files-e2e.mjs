@@ -49,12 +49,19 @@ const launch = () =>
 let app;
 try {
   app = await launch();
-  await app.evaluate(({ dialog }, files) => {
-    dialog.showOpenDialog = async () => ({
-      canceled: false,
-      filePaths: [files],
-    });
-  }, files);
+  await app.evaluate(
+    ({ dialog }, { files, project }) => {
+      dialog.showOpenDialog = async () => ({
+        canceled: false,
+        filePaths: [files],
+      });
+      dialog.showSaveDialog = async () => ({
+        canceled: false,
+        filePath: project,
+      });
+    },
+    { files, project: path.join(output, "folder-project.wa") },
+  );
   const page = await app.firstWindow();
   await app.evaluate(({ BrowserWindow }) => {
     for (const window of BrowserWindow.getAllWindows()) {
@@ -63,15 +70,25 @@ try {
     }
   });
   page.setDefaultTimeout(20000);
+  const openExplorer = async () => {
+    const button = page.getByRole("button", {
+      name: "프로젝트 폴더",
+      exact: true,
+    });
+    if ((await button.getAttribute("aria-expanded")) !== "true")
+      await button.click();
+  };
   page.on("pageerror", (e) => console.error("PAGE", e.message));
   await page.waitForLoadState("domcontentloaded");
   console.log("URL", page.url());
   await page.screenshot({ path: path.join(output, "startup.png") });
-  const create = page.getByRole("button", {
-    name: "빈 캔버스로 시작",
-    exact: true,
-  });
-  await create.click({ timeout: 60000 });
+  await page
+    .locator('summary[aria-label="프로젝트 추가"]')
+    .click({ timeout: 60000 });
+  await page
+    .getByRole("button", { name: "새 프로젝트 파일…", exact: true })
+    .click();
+  const canvasTitle = await page.locator(".canvas-title:visible").innerText();
   await page
     .getByRole("button", { name: "오브젝트 더 보기", exact: true })
     .click();
@@ -116,12 +133,10 @@ try {
   await internalEditor.press("Escape");
   await page.getByTestId("canvas-surface").press("Delete");
   await expect(internal).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "프로젝트 폴더", exact: true })
-    .click();
+  await openExplorer();
   await page.getByRole("button", { name: "폴더 추가", exact: true }).click();
-  await page.getByRole("button", { name: "files", exact: true }).click();
   const count = await page.locator(".canvas-object").count();
+  await page.getByRole("button", { name: "새 파일", exact: true }).click();
   await page.getByRole("textbox", { name: "새 파일 이름" }).fill("새문서.txt");
   await page.getByRole("button", { name: "파일 생성", exact: true }).click();
   await expect(
@@ -166,24 +181,24 @@ try {
   await editor.press("ControlOrMeta+a");
   await page.keyboard.insertText("# 보존할 초안");
   await writeFile(path.join(files, "기획.md"), "# 충돌 원본");
-  await expect(object.getByRole("alert")).toContainText("외부에서 원본이 변경");
+  await expect(
+    object.getByRole("alert").filter({ hasText: "외부에서 원본이 변경" }),
+  ).toBeVisible();
   await expect(
     object.getByRole("button", { name: "원본 파일 저장", exact: true }),
   ).toBeDisabled();
   await page.screenshot({ path: path.join(output, "conflict.png") });
   await page.reload();
+  await page.locator(".local-project-home .project-file-open").first().click();
   await page
     .locator(".personal-recent-grid")
-    .getByRole("button", { name: "새 캔버스 2", exact: true })
+    .getByRole("button", { name: canvasTitle, exact: true })
     .click();
   await expect(page.locator(".linked-file")).toContainText(
     "외부에서 원본이 변경",
   );
   await page.screenshot({ path: path.join(output, "restored.png") });
-  await page
-    .getByRole("button", { name: "프로젝트 폴더", exact: true })
-    .click();
-  await page.getByRole("button", { name: "files", exact: true }).click();
+  await openExplorer();
   await page
     .getByRole("button", { name: "page.html", exact: true })
     .dragTo(page.getByTestId("canvas-surface"), {
@@ -306,8 +321,12 @@ try {
   const reopened = await app.firstWindow();
   reopened.setDefaultTimeout(20000);
   await reopened
+    .locator(".local-project-home .project-file-open")
+    .first()
+    .click();
+  await reopened
     .locator(".personal-recent-grid")
-    .getByRole("button", { name: "새 캔버스 2", exact: true })
+    .getByRole("button", { name: canvasTitle, exact: true })
     .click();
   await expect(reopened.getByTestId("object-markdown")).toHaveCount(2);
   await expect(reopened.getByTestId("object-markdown").last()).toContainText(
