@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-15",
+  "head": "0e854c56603ae3898f43e82c417443e2aa9fca0c",
+  "checkout": "dirty; source hashes identify tested scope",
+  "platform": "darwin",
+  "arch": "arm64",
+  "frontend": "Vite development server http://127.0.0.1:5192",
+  "storage": "isolated Playwright browser contexts; personal IndexedDB; no team server",
+  "playwright": "1.64.1",
+  "browserRun": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005",
+  "assertions": {
+    "browserScenarios": 3,
+    "webUnitTests": 490
+  },
+  "sourceHashes": {
+    "apps/web/src/content.tsx": "f5183094527ecc8acacb9b08539ac9d32c43a380bc0da0abbfd1e710d0a5ec42",
+    "apps/web/src/MarkdownToolbar.tsx": "f30375018c3bc8571289080f252b650e7faf8112011c0efe9bd8919c659151b4",
+    "apps/web/src/markdownSlash.ts": "f6a91c656f8ca9a8aebe4ecc853ec4fbe4ea75952604521ff027797166515422",
+    "apps/web/src/markdown-editor.css": "aeb3059d60d727ef0b8b84a29eacc4b2fb5cc6f5fc7d5d8eb8c077473860c982",
+    "apps/web/src/CanvasView.tsx": "b263827d595bcfe89c8499aee0c6cb79b4d42139d186cba78d2a47bbd4dc26aa",
+    "apps/web/tests/markdown-minimal.e2e.ts": "94317ad15ba2a416dfe6f9381d6b26d3b6af2653ac91563b1c6e04787b90966c",
+    "apps/web/tests/markdownSlash.test.ts": "72bf0100e01a0de23f0411d71b6d15fcfe81ef48d88d459f7daa18e65db2edcb"
+  },
+  "screenshots": [
+    {
+      "name": "slash-menu.png",
+      "source": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/browser/markdown-minimal.e2e.ts-본문-aa71b-래시-검색·키보드·선택-서식·undo·저장-재열기/slash-menu.png",
+      "sha256": "6d9e1cd5798fad3971ae6d38034e534505c89b07af1307a96b691a3ea9db45e1"
+    },
+    {
+      "name": "selection-tools.png",
+      "source": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/browser/markdown-minimal.e2e.ts-본문-aa71b-래시-검색·키보드·선택-서식·undo·저장-재열기/selection-tools.png",
+      "sha256": "4a5ba99db118f9575cca6a522083980f2c67eace42268a299e8c4ebae664ab02"
+    },
+    {
+      "name": "idle-document.png",
+      "source": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/browser/markdown-minimal.e2e.ts-본문-aa71b-래시-검색·키보드·선택-서식·undo·저장-재열기/idle-document.png",
+      "sha256": "e044b6eeadda0b1d0bbbfa58b69190375d00ec3cdc66d6ab7cc04f8b5f29164c"
+    },
+    {
+      "name": "idle-object.png",
+      "source": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/browser/markdown-minimal.e2e.ts-본문-aa71b-래시-검색·키보드·선택-서식·undo·저장-재열기/idle-object.png",
+      "sha256": "1bf7c32d1bcea57d4b2cc700d5094cbd6b107e30c62e89ef42169a0214c1674c"
+    },
+    {
+      "name": "narrow-slash-menu.png",
+      "source": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/browser/markdown-minimal.e2e.ts-URL·코드의-슬래시는-일반-입력-작은-화면에서도-메뉴-사용/narrow-slash-menu.png",
+      "sha256": "51c11af0a844d7116db5b052e842e7832bc434a8c8f7e20da32deee7adc5abbd"
+    }
+  ],
+  "notRun": [
+    "Electron",
+    "native Korean IME",
+    "two-user collaboration",
+    "linked Markdown filesystem save",
+    "production browser"
+  ],
+  "productionBuild": {
+    "status": "passed",
+    "builtAt": "2026-11-15T12:06:26.633Z",
+    "manifestSha256": "fe2526e2ca0987149a89b2f2f1164485a00982b9396bc0dd49c16780fe088701",
+    "indexHtml": {
+      "bytes": 478,
+      "sha256": "b1d73ba2dd468cb9cb31b8cd635c717188663c70543d90f932a332b236497b15"
+    },
+    "browserRun": false,
+    "log": "web-build.log",
+    "logExport": {
+      "file": "web-build.log",
+      "source": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-build-2026-11-15.log",
+      "originalSha256": "dfc371a344da2ac4386feb771b97442d797c78ca38b4dea30fd68c004350b53f",
+      "exportedSha256": "bedba0c2682ba1b7bf41f0e3955a4dc3cb7378de36cd4ac85c69554fe99dc970",
+      "transformation": "removed trailing spaces and tabs only; original preserved"
+    }
+  },
+  "before": {
+    "source": "user attachment",
+    "file": "before-user.png",
+    "sha256": "472ce723177ae04d6637ca4bbcabd4885e3cc1b0f563d4d793f9cfcd098c6155"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "config": {
+    "argv": [
+      "/Users/danghamo/.nvm/versions/node/v22.16.0/bin/node",
+      "/Users/danghamo/Documents/gituhb/workanything/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "apps/web/playwright.config.ts",
+      "markdown-minimal-electron.e2e.ts"
+    ],
+    "configFile": "/Users/danghamo/Documents/gituhb/workanything/apps/web/playwright.config.ts",
+    "rootDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/playwright-native/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.e2e.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/playwright-native/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "snapshotDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.e2e.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4780",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/playwright-native/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "markdown-minimal-electron.e2e.ts",
+      "file": "markdown-minimal-electron.e2e.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "설치된 Electron: Markdown 슬래시·선택 서식·undo·실제 종료/재실행·좁은 창",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7282,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T12:44:10.819Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "305232c16d453cf0d56c-25b37519e44c0c0984bf",
+          "file": "markdown-minimal-electron.e2e.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-15T12:44:10.322Z",
+    "duration": 7822.856,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

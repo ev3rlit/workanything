@@ -458,15 +458,10 @@ test("개인 Markdown inline: 직접입력·실제서식·toolbar/undo·원문�
         };
       },
     );
-    await step("toolbar9종은선택wrap·한번undo·Y.Text원문보존", async () => {
+    await step("선택서식4종은선택wrap·한번undo·Y.Text원문보존", async () => {
       const formats: [string, string][] = [
-        ["제목", "## 선택 문장"],
         ["굵게", "**선택 문장**"],
         ["기울임", "*선택 문장*"],
-        ["글머리 목록", "- 선택 문장"],
-        ["번호 목록", "1. 선택 문장"],
-        ["체크 목록", "- [ ] 선택 문장"],
-        ["인용", "> 선택 문장"],
         ["코드", "`선택 문장`"],
         ["링크", "[선택 문장](https://example.com)"],
       ];
@@ -474,7 +469,7 @@ test("개인 Markdown inline: 직접입력·실제서식·toolbar/undo·원문�
         await writeText(page, id, "선택 문장");
         await expect.poll(() => rawText(page, id)).toBe("선택 문장");
         await editor(page, id).press("ControlOrMeta+a");
-        await card(page, id)
+        await page
           .getByRole("toolbar", { name: "문서 서식", exact: true })
           .getByRole("button", { name, exact: true })
           .click();

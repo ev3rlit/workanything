@@ -11,17 +11,21 @@
   flex: 1;
   min-height: 0;
 }
+.markdown-floating-tools {
+  position: fixed;
+  z-index: 1000;
+  max-width: calc(100vw - 16px);
+}
 .markdown-toolbar {
   display: flex;
   align-items: center;
-  flex: none;
   flex-wrap: wrap;
   gap: 2px;
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--line);
-}
-.markdown-toolbar-spacer {
-  flex: 1;
+  padding: 4px;
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 3px 14px #20263126;
 }
 .markdown-editor[data-markdown-mode="raw"] .cm-content {
   font-family: ui-monospace, monospace;
@@ -53,4 +57,39 @@
 }
 .markdown-editor .cm-content {
   line-height: 1.7;
+}
+.markdown-editor:not(:focus-within) .cm-placeholder {
+  display: none;
+}
+.cm-tooltip.cm-tooltip-autocomplete.wa-markdown-slash {
+  z-index: 1000;
+  width: 220px;
+  max-width: calc(100vw - 16px);
+  border: 0;
+  border-radius: 9px;
+  padding: 4px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 4px 20px #20263126;
+  font: 13px/1.5 var(--font, Inter, sans-serif);
+}
+body .cm-tooltip.cm-tooltip-autocomplete.wa-markdown-slash > ul {
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(320px, 45vh);
+  font: inherit;
+  overscroll-behavior: contain;
+}
+body .cm-tooltip.cm-tooltip-autocomplete.wa-markdown-slash > ul > li {
+  padding: 7px 10px;
+  line-height: 1.5;
+  border-radius: 6px;
+  white-space: normal;
+}
+body
+  .cm-tooltip.cm-tooltip-autocomplete.wa-markdown-slash
+  > ul
+  > li[aria-selected] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
 }

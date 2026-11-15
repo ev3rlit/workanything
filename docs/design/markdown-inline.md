@@ -1,5 +1,9 @@
 # 문서 오브젝트의 즉시 Markdown 편집
 
+**2026-11-15 미니멀 편집 후속:** 상시 서식 줄을 제거했다. 평소에는 본문만 표시하고, 빈 줄에서 `/`를 입력하면 제목 1~3·글머리/번호/체크 목록·인용·코드 블록·구분선·표·이미지·링크·강조·원문 보기를 검색한다. 한글/영문 검색과 방향키·Enter·포인터 선택을 지원한다. Escape는 열린 메뉴를 먼저 닫고 다음 Escape가 캔버스 편집을 종료한다. URL·경로·코드 안의 슬래시는 그대로 입력한다.
+
+텍스트를 선택했을 때만 굵게·기울임·인라인 코드·링크·Raw 전환을 선택 근처에 띄운다. Raw에서는 편집 중 돌아가기 버튼을 제공하고, 연결 Markdown의 원본 저장 도구도 편집 중 유지한다. 빈 문서의 `/ 로 추가` 안내는 본문에 초점이 있을 때만 보인다. 이 변경은 아래 2026-11-01의 상시 도구 줄 설명을 대체한다. 기존 Markdown 문법 입력과 단축키·Y.Text/파일 저장 정본은 유지하며, 슬래시 삽입은 트리거 교체와 본문 삽입을 한 트랜잭션으로 적용한다. CodeMirror의 기존 autocomplete·tooltip·history 기능을 재사용하고 새 편집기나 의존성을 추가하지 않았다. [후속 화면·검증 범위](../screenshots/markdown-minimal-2026-11-15/README.md)를 따른다.
+
 **2026-11-01 구문 강조:** 코드 오브젝트·연결 파일·IDE와 공통으로 [CodeMirror 언어 목록](https://github.com/codemirror/language-data)의 `@codemirror/language-data` 6.5.2(MIT)를 사용한다. 파서는 필요한 언어만 로컬 번들에서 지연 로딩한다. Markdown은 코드 펜스의 언어명/별칭(예: `python`, `py`, `ts`, `csharp`)을 사용하며 위지윅에서는 코드 영역만 색칠하고 Raw에서는 Markdown 문법도 강조한다. 파일은 확장자를 사용하고 알 수 없는 언어/일반 텍스트에는 임의 언어를 추측하지 않는다. 새 문서·색상 토큰·정규식 파서를 만들지 않으며 기존 LF/CRLF 위치 보존 처리를 유지한다. [공식 언어 지원 API](https://codemirror.net/docs/ref/#language.LanguageDescription)와 [Markdown의 codeLanguages](https://codemirror.net/docs/ref/#lang-markdown.markdown)를 따른다.
 
 **2026-11-01 후속:** 서식 도구 오른쪽의 Raw/위지윅 전환을 추가했다. 아래의 초기 모드 버튼 생략 방향을 이 결정으로 대체한다. 내부 문서와 [로컬 연결 Markdown](../features/project-folders/README.md)은 같은 편집기·서식 도구·기본 크기를 사용하며, 정본 저장만 기존 Y.Text 또는 실제 파일로 구분한다. 모드 전환은 표시 확장만 교체하고 본문·커서·undo를 유지한다. 연결 파일은 같은 도구 줄에 원본 위치 아이콘과 저장 버튼을 표시하고 별도 Markdown 편집기를 두지 않는다.

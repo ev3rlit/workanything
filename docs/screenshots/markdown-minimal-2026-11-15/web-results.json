@@ -1,0 +1,222 @@
+{
+  "config": {
+    "argv": [
+      "/Users/danghamo/.nvm/versions/node/v22.16.0/bin/node",
+      "/Users/danghamo/Documents/gituhb/workanything/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "apps/web/playwright.config.ts",
+      "markdown-minimal.e2e.ts",
+      "--max-failures=1"
+    ],
+    "configFile": "/Users/danghamo/Documents/gituhb/workanything/apps/web/playwright.config.ts",
+    "rootDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.e2e.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "snapshotDir": "/Users/danghamo/Documents/gituhb/workanything/apps/web/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.e2e.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5192",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/product-tests/runs/2026-11-15T12-05-20-701Z-27683-7dcbe005/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "markdown-minimal.e2e.ts",
+      "file": "markdown-minimal.e2e.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "본문 중심 문서: 슬래시 검색·키보드·선택 서식·undo·저장 재열기",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3184,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T12:05:21.152Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a6873a03d1a7571a2ba6-6b7ba4d6c287b856be58",
+          "file": "markdown-minimal.e2e.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "슬래시 삽입은 한 번에 undo, 원문 전환은 본문 보존",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T12:05:24.619Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a6873a03d1a7571a2ba6-8cd86ccb6a207f7eb13b",
+          "file": "markdown-minimal.e2e.ts",
+          "line": 103,
+          "column": 1
+        },
+        {
+          "title": "URL·코드의 슬래시는 일반 입력, 작은 화면에서도 메뉴 사용",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1243,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T12:05:26.434Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a6873a03d1a7571a2ba6-5659f2a9039c10892296",
+          "file": "markdown-minimal.e2e.ts",
+          "line": 133,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-15T12:05:20.705Z",
+    "duration": 7017.313,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

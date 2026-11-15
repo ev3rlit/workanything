@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-15",
+  "install": {
+    "destination": "/Applications/WorkAnything.app",
+    "version": "0.1.0",
+    "replaced": false,
+    "manifestPath": "/Users/danghamo/Documents/gituhb/workanything/.analysis/desktop-install/1794746398306-da2b51d4/desktop-build.json"
+  },
+  "build": {
+    "builtAt": "2026-11-15T12:40:44.133Z",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "44.9.2",
+    "rustProfile": "release",
+    "localSignature": "adhoc",
+    "manifestSha256": "b981b0276e5aa8d76c71a494634c44e9a94ef54a08d9cd9ebbc41b3f25c26180",
+    "installedWebSha256": "7906edf900eb397a5b688e64bca67c2b2c795281d52f37cac1210c067076c471",
+    "logExport": {
+      "file": "native-install.log",
+      "source": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/install.log",
+      "originalSha256": "7e00907fad242e481ad69b0a15e4b6aca051a6a3f820f7adbe409191fba50087",
+      "exportedSha256": "0c07c41c65fd0fd7f1927bf871d1c5a7f92525a03ca9fcd32687a1c404c5ef80",
+      "transformation": "removed trailing spaces and tabs only; original preserved"
+    }
+  },
+  "test": {
+    "path": "apps/web/tests/markdown-minimal-electron.e2e.ts",
+    "sha256": "43b71f953cd2500ae44f7d00ff9db25e20fd3c936ec6db885a97c48ef0eab8ff",
+    "run": "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/playwright-native",
+    "checks": [
+      "packaged installed app; no idle toolbar; slash search and keyboard insertion; canonical native storage",
+      "selection-only floating formatting; real pointer bold; one undo preserves prose",
+      "pointer slash task insertion; one undo restores trigger; redo restores block",
+      "Escape closes only slash menu first; raw roundtrip preserves Markdown; idle hides tools",
+      "native save acknowledgement; complete Electron process close/relaunch; exact Markdown readback",
+      "actual BrowserWindow minimum 900px resize; unclipped menu; pointer code block insertion and caret"
+    ],
+    "pageErrors": [],
+    "storage": "actual isolated .wa SQLite project and local Rust owner",
+    "dialogFixture": "only native save-dialog target path was selected by fixture; no storage or editor mock",
+    "sizes": [
+      "1440x968 renderer",
+      "900x760 actual BrowserWindow minimum size"
+    ]
+  },
+  "captures": [
+    {
+      "name": "native-slash-menu.png",
+      "sha256": "0eaae29ccf57f59b2af018eff5ddf8b9848a338e54e4bea13a50b4aabd4f57cf"
+    },
+    {
+      "name": "native-selection-tools.png",
+      "sha256": "d4c45a94905a05ce934c71bda8c8c63272c0f8cba488e0cc9de9cef41d36337a"
+    },
+    {
+      "name": "native-idle-document.png",
+      "sha256": "7560e5dad54c562b0b9bcdc09c26c2132ebe5e3128f0ea416229e111c5cc6e91"
+    },
+    {
+      "name": "native-reopened-document.png",
+      "sha256": "3c216857f89a1117a9151ea17ac3fe72ce5b6a606faad0da236c0eb62f66172d"
+    },
+    {
+      "name": "native-narrow-menu.png",
+      "sha256": "f4f6dfe35141c10429d97b2c3b58d7d180e5193fe301ac458b1a59f7cbaa2669"
+    },
+    {
+      "name": "native-results.json",
+      "sha256": "444e65ae4dcf26cc3fdbb4f6081a602e32e259d382e1e4742546d9cb4306f0f3"
+    }
+  ],
+  "boundaries": [
+    "macOS ARM64 only",
+    "No team collaboration revalidation",
+    "No native Korean IME composition test"
+  ],
+  "priorRuns": [
+    "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/playwright",
+    "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/playwright-final",
+    "/Users/danghamo/Documents/gituhb/workanything/.analysis/markdown-minimal-electron/1794746397637/playwright-accepted"
+  ]
+}

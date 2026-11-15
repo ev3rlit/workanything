@@ -950,6 +950,7 @@ export default function CanvasView({
     const keydown = (event: KeyboardEvent) => {
       if (
         event.key === "Escape" &&
+        !event.defaultPrevented &&
         editing &&
         !event.isComposing &&
         surface.current?.contains(event.target as Node) &&
@@ -2112,6 +2113,9 @@ export default function CanvasView({
                 // exits this canvas interaction unless a dialog owns it.
                 if (
                   event.key === "Escape" &&
+                  !(event.target as Element).closest(
+                    '[data-editor-escape="menu"]',
+                  ) &&
                   editing === object.id &&
                   !event.nativeEvent.isComposing &&
                   !(event.target as Element).closest(

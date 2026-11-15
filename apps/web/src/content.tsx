@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { Compartment, EditorState } from "@codemirror/state";
+import { createPortal } from "react-dom";
 import { EditorView, keymap, lineNumbers, placeholder } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import {
@@ -26,6 +27,7 @@ import {
   markdownFormattingKeymap,
 } from "./markdownCommands";
 import { MarkdownToolbar } from "./MarkdownToolbar";
+import { markdownSlash } from "./markdownSlash";
 import "./markdown-editor.css";
 import {
   yCollab,
@@ -135,6 +137,14 @@ export function CollaborativeText({
   markdownAccessory?: ReactNode;
 }) {
   const [raw, setRaw] = useState(false);
+  const rawMode = useRef(raw);
+  rawMode.current = raw;
+  const [markdownTools, setMarkdownTools] = useState<{
+    x: number;
+    y: number;
+    selection: boolean;
+  } | null>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const markdownMode = useRef(new Compartment());
   const local = useRef(localSource);
   local.current = localSource;
@@ -149,6 +159,13 @@ export function CollaborativeText({
         ]
       : [
           embeddedCodeHighlightStyle,
+          markdownSlash({
+            editable: () => !readOnly && session.editable,
+            isolate: () => {
+              if (!localBacked) session.undoManager.stopCapturing();
+            },
+            onRaw: () => setRaw(true),
+          }),
           markdownLive({
             isolateEdit: () => {
               if (!localBacked) session.undoManager.stopCapturing();
@@ -183,6 +200,43 @@ export function CollaborativeText({
     setEditError("");
     if (managedFile && text) setEol(ideTextEol(text.toString()));
     const compositionOwner = Symbol("native-ime-editor");
+    const measureTools = (view: EditorView) => {
+      view.requestMeasure({
+        key: toolbarRef,
+        read: (current) => {
+          if (
+            !markdown ||
+            (!current.hasFocus &&
+              !toolbarRef.current?.contains(document.activeElement))
+          )
+            return null;
+          const selection = !current.state.selection.main.empty;
+          if (!selection && !rawMode.current && !markdownAccessory) return null;
+          const bounds = current.dom.getBoundingClientRect();
+          const cursor = selection
+            ? current.coordsAtPos(current.state.selection.main.from)
+            : null;
+          return {
+            x: Math.max(
+              8,
+              Math.min(
+                cursor?.left ?? bounds.right - 80,
+                window.innerWidth - 190,
+              ),
+            ),
+            y: Math.max(
+              8,
+              Math.min(
+                (cursor?.top ?? bounds.top + 44) - 40,
+                window.innerHeight - 40,
+              ),
+            ),
+            selection,
+          };
+        },
+        write: (value) => setMarkdownTools(value),
+      });
+    };
     const editor = new EditorView({
       parent: ref.current,
       state: EditorState.create({
@@ -248,6 +302,15 @@ export function CollaborativeText({
                   })),
                 ),
                 markdownMode.current.of(markdownExtensions()),
+                EditorView.updateListener.of((update) => {
+                  if (
+                    update.docChanged ||
+                    update.selectionSet ||
+                    update.focusChanged ||
+                    update.geometryChanged
+                  )
+                    measureTools(update.view);
+                }),
               ]
             : []),
           ...(managedFile
@@ -279,6 +342,9 @@ export function CollaborativeText({
           EditorView.editable.of(!readOnly),
           EditorState.readOnly.of(readOnly),
           EditorView.domEventHandlers({
+            scroll: (_event, view) => {
+              if (markdown) measureTools(view);
+            },
             focus: () => {
               if (!readOnly) session.presence({ editing: objectId }, true);
             },
@@ -304,11 +370,7 @@ export function CollaborativeText({
                 session.endComposition(compositionOwner);
             },
           }),
-          placeholder(
-            markdown
-              ? "문서 작성 시작 · # 제목, **굵게**, - 목록"
-              : "내용을 입력하세요",
-          ),
+          placeholder(markdown ? "/ 로 추가" : "내용을 입력하세요"),
           syntax.current.of(code ? syntaxExtensions() : []),
           EditorView.theme({
             "&": {
@@ -344,6 +406,7 @@ export function CollaborativeText({
       editor.destroy();
       session.endComposition(compositionOwner, true);
       editorRef.current = null;
+      setMarkdownTools(null);
     };
   }, [
     session,
@@ -441,31 +504,48 @@ export function CollaborativeText({
       onPointerDown={(e) => e.stopPropagation()}
       onDoubleClick={(e) => e.stopPropagation()}
     >
-      {
-        <MarkdownToolbar
-          raw={raw}
-          readOnly={readOnly}
-          accessory={markdownAccessory}
-          onToggleRaw={() => {
-            if (!editorRef.current?.composing) setRaw((value) => !value);
-          }}
-          onAction={(action) => {
-            const view = editorRef.current;
-            if (
-              !view ||
-              !session.editable ||
-              !["markdown", "ide-file"].includes(
-                String(session.objects.get(objectId)?.get("kind")),
+      {markdownTools &&
+        createPortal(
+          <div
+            ref={toolbarRef}
+            className="markdown-floating-tools"
+            style={{ left: markdownTools.x, top: markdownTools.y }}
+            onPointerDown={(event) => event.stopPropagation()}
+            onBlur={(event) => {
+              if (
+                !event.currentTarget.contains(event.relatedTarget) &&
+                !editorRef.current?.hasFocus
               )
-            )
-              return;
-            if (!localBacked) session.undoManager.stopCapturing();
-            applyMarkdownAction(view, action);
-            if (!localBacked) session.undoManager.stopCapturing();
-            view.focus();
-          }}
-        />
-      }
+                setMarkdownTools(null);
+            }}
+          >
+            <MarkdownToolbar
+              raw={raw}
+              readOnly={readOnly}
+              formatting={markdownTools.selection}
+              accessory={markdownAccessory}
+              onToggleRaw={() => {
+                if (!editorRef.current?.composing) setRaw((value) => !value);
+              }}
+              onAction={(action) => {
+                const view = editorRef.current;
+                if (
+                  !view ||
+                  !session.editable ||
+                  !["markdown", "ide-file"].includes(
+                    String(session.objects.get(objectId)?.get("kind")),
+                  )
+                )
+                  return;
+                if (!localBacked) session.undoManager.stopCapturing();
+                applyMarkdownAction(view, action);
+                if (!localBacked) session.undoManager.stopCapturing();
+                view.focus();
+              }}
+            />
+          </div>,
+          document.body,
+        )}
       {errorNotice}
       {eolNotice}
       {editor}

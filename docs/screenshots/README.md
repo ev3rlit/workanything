@@ -54,7 +54,7 @@
 
 [오브젝트 제목 바 제거](object-chrome-2026-10-24/README.md)는 본문 중심 배치·선택 이동 손잡이·잠금·두 참여자 표시와 작은 창의 새 production 웹 화면이다.
 
-[문서의 즉시 Markdown 입력](markdown-inline-2026-10-24/README.md)은 새 웹·Electron에서 제목·강조·목록·표를 직접 편집하고 원문·개인 저장·공동 편집을 검증한 화면과 결과다.
+[문서의 즉시 Markdown 입력](markdown-inline-2026-10-24/README.md)은 새 웹·Electron에서 제목·강조·목록·표를 직접 편집하고 원문·개인 저장·공동 편집을 검증한 화면과 결과다. [2026-11-15 미니멀 편집 후속](markdown-minimal-2026-11-15/README.md)은 상시 도구 줄 제거·슬래시 메뉴·선택 서식의 새 웹 실행과 `/Applications`에 설치한 macOS ARM64 Electron의 `.wa` 저장·실제 종료/재실행 근거이며 이전 협업 검증과 구분한다.
 
 [시작 버튼 없는 개인 터미널](../design/terminal-inline.md#시작-버튼-제거-후-검증)은 후속 사용자 결정에 따른 자동 연결과 새 10단계 실기 검증을 기록한다.
 

@@ -1,27 +1,10 @@
-import {
-  Bold,
-  Code,
-  Heading2,
-  Italic,
-  Link2,
-  List,
-  ListChecks,
-  ListOrdered,
-  Quote,
-  FileText,
-  Braces,
-} from "lucide-react";
+import { Bold, Code, Italic, Link2, FileText, Braces } from "lucide-react";
 import type { ReactNode } from "react";
 import type { MarkdownAction } from "./markdownCommands";
 
 const actions = [
-  ["heading", "제목", Heading2],
   ["bold", "굵게", Bold],
   ["italic", "기울임", Italic],
-  ["bullet", "글머리 목록", List],
-  ["ordered", "번호 목록", ListOrdered],
-  ["task", "체크 목록", ListChecks],
-  ["quote", "인용", Quote],
   ["code", "코드", Code],
   ["link", "링크", Link2],
 ] as const;
@@ -32,17 +15,20 @@ export function MarkdownToolbar({
   onToggleRaw,
   readOnly = false,
   accessory,
+  formatting = true,
 }: {
   onAction: (action: MarkdownAction) => void;
   raw?: boolean;
   onToggleRaw?: () => void;
   readOnly?: boolean;
   accessory?: ReactNode;
+  formatting?: boolean;
 }) {
   return (
     <div className="markdown-toolbar" role="toolbar" aria-label="문서 서식">
       {!raw &&
         !readOnly &&
+        formatting &&
         actions.map(([action, label, Icon]) => (
           <button
             type="button"
@@ -55,7 +41,6 @@ export function MarkdownToolbar({
             <Icon size={16} aria-hidden="true" />
           </button>
         ))}
-      <span className="markdown-toolbar-spacer" />
       {accessory}
       {onToggleRaw && (
         <button
