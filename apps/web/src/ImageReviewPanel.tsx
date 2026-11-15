@@ -5,13 +5,8 @@ import { isStoredAsset } from "./assetSource";
 import { type Anchor } from "./dataObjects";
 import AnchoredComments from "./AnchoredComments";
 import type { CanvasObject, DocumentSession } from "./document";
-import {
-  FULL_CROP,
-  IMAGE_VIEW,
-  imageView,
-  validCrop,
-  type Crop,
-} from "./objectViews";
+import { FULL_CROP, IMAGE_VIEW, imageView } from "./objectViews";
+import { croppedGeometry, requestImageCrop } from "./imageCrop";
 
 type Point = {
   x: number;
@@ -29,10 +24,7 @@ export default function ImageReviewPanel({
   session: DocumentSession;
   readOnly?: boolean;
 }) {
-  const current = imageView(object),
-    [draft, setDraft] = useState<Crop>(current?.crop ?? FULL_CROP),
-    [baseline, setBaseline] = useState(JSON.stringify(current)),
-    [dimensions, setDimensions] = useState({ width: 0, height: 0 }),
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 }),
     [error, setError] = useState(""),
     [picking, setPicking] = useState(false),
     [coordinateX, setCoordinateX] = useState("50"),
@@ -97,17 +89,7 @@ export default function ImageReviewPanel({
       );
     };
   }, [object.id, object.data.url]);
-  const stale = baseline !== JSON.stringify(current),
-    sourceChanged = point && point.sourceRef !== object.data.url;
-  const currentKey = JSON.stringify(current);
-  useEffect(() => {
-    const previous = JSON.parse(baseline) as { crop?: Crop } | null;
-    if (JSON.stringify(draft) === JSON.stringify(previous?.crop ?? FULL_CROP)) {
-      setDraft(current?.crop ?? FULL_CROP);
-      setBaseline(currentKey);
-    }
-    // Do not overwrite a locally edited crop when a peer changes its current value.
-  }, [currentKey]);
+  const sourceChanged = point && point.sourceRef !== object.data.url;
   const enlargeObject: CanvasObject = {
     ...object,
     data: {
@@ -122,7 +104,7 @@ export default function ImageReviewPanel({
       className="inspector-section image-review-panel"
       aria-label="이미지 crop와 좌표 의견"
     >
-      <h3>이미지 보기·원본 좌표</h3>
+      <h3>가상 자르기</h3>
       {safeUrl(object.data.url) && isStoredAsset(String(object.data.url)) ? (
         <button
           type="button"
@@ -156,91 +138,29 @@ export default function ImageReviewPanel({
         <p>기존 확장 보기 데이터는 원형을 보존합니다.</p>
       ) : (
         <>
-          <p>
-            원본 첨부를 유지하고 보이는 범위만 자릅니다. 값은 원본 전체의
-            백분율입니다.
-          </p>
-          <div className="crop-grid">
-            {(
-              [
-                ["x", "Crop 왼쪽"],
-                ["y", "Crop 위쪽"],
-                ["width", "Crop 너비"],
-                ["height", "Crop 높이"],
-              ] as const
-            ).map(([key, label]) => (
-              <label className="field-label" key={key}>
-                {label}
-                <input
-                  aria-label={label}
-                  type="number"
-                  min={key === "width" || key === "height" ? 0.1 : 0}
-                  max={100}
-                  step={0.1}
-                  disabled={!editable}
-                  value={Math.round(draft[key] * 1000) / 10}
-                  onChange={(event) =>
-                    setDraft((previous) => ({
-                      ...previous,
-                      [key]: Number(event.target.value) / 100,
-                    }))
-                  }
-                />
-              </label>
-            ))}
-          </div>
-          {stale ? (
-            <p role="status">
-              다른 참여자가 crop을 바꿨습니다. 현재 값을 다시 읽어 주세요.
-            </p>
-          ) : null}
-          <div className="button-row">
-            <button
-              type="button"
-              disabled={!editable || stale || !dimensions.width}
-              onClick={() => {
-                if (!validCrop(draft)) {
-                  setError(
-                    "Crop의 위치와 크기를 원본 0–100% 범위 안으로 설정하세요.",
-                  );
-                  return;
-                }
-                session.undoManager.stopCapturing();
-                const value = {
-                  namespace: IMAGE_VIEW,
-                  sourceUrl: String(object.data.url ?? ""),
-                  sourceWidth: dimensions.width,
-                  sourceHeight: dimensions.height,
-                  crop: draft,
-                };
-                session.update(object.id, { data: { imageView: value } });
-                session.undoManager.stopCapturing();
-                setBaseline(JSON.stringify(value));
-                setError("");
-              }}
-            >
-              검토한 crop 적용
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setDraft(current?.crop ?? FULL_CROP);
-                setBaseline(JSON.stringify(current));
-                setError("");
-              }}
-            >
-              현재 crop 다시 읽기
-            </button>
-          </div>
+          <button
+            type="button"
+            disabled={!editable || !dimensions.width}
+            onClick={() => requestImageCrop(object.id)}
+          >
+            이미지에서 자르기
+          </button>
           <button
             type="button"
             disabled={!editable}
             onClick={() => {
               session.undoManager.stopCapturing();
-              session.update(object.id, { data: { imageView: undefined } });
+              const view = imageView(object);
+              session.update(object.id, {
+                ...(view
+                  ? croppedGeometry(object, view.crop, FULL_CROP, {
+                      width: view.sourceWidth,
+                      height: view.sourceHeight,
+                    })
+                  : {}),
+                data: { imageView: undefined },
+              });
               session.undoManager.stopCapturing();
-              setDraft(FULL_CROP);
-              setBaseline("null");
             }}
           >
             원본 전체 보기로 복원

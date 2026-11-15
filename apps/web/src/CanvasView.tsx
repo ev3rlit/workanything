@@ -52,10 +52,13 @@ import {
   Copy,
   MessageSquare,
   MessageSquarePlus,
+  Crop,
 } from "lucide-react";
 import { commentThreads } from "./commentThreads";
 import EditorMenu from "./EditorMenu";
 import SelectionToolbar from "./SelectionToolbar";
+import { imageResize } from "./objectViews";
+import { requestImageCrop } from "./imageCrop";
 import ColorPalette from "./ColorPalette";
 import { canColorSelection, recolorSelection } from "./selectionTools";
 import type { CanvasObject, DocumentSession, SessionStatus } from "./document";
@@ -83,6 +86,7 @@ const DesignSystemTools = lazy(() =>
     default: module.DesignSystemTools,
   })),
 );
+const ImageCropEditor = lazy(() => import("./ImageCropEditor"));
 import {
   BOARD_TEMPLATES,
   DATA_KINDS,
@@ -363,6 +367,32 @@ export default function CanvasView({
   commandActive?: boolean;
 }) {
   const designViewVersion = useDesignViews();
+  const [cropId, setCropId] = useState<string | null>(null);
+  const cropObject = state.objects.find((object) => object.id === cropId);
+  useEffect(() => {
+    const open = (event: Event) => {
+      const id = (event as CustomEvent<{ id: string }>).detail?.id;
+      const target = session
+        .snapshot()
+        .objects.find((object) => object.id === id);
+      if (
+        active &&
+        target?.kind === "image" &&
+        !target.data.localFileId &&
+        session.editable &&
+        !target.data.locked
+      ) {
+        setSelected([id]);
+        setCropId(id);
+      }
+    };
+    window.addEventListener("workanything-image-crop", open);
+    return () => window.removeEventListener("workanything-image-crop", open);
+  }, [active, session, setSelected]);
+  useEffect(() => {
+    if (!active || !cropObject || !selected.includes(cropObject.id))
+      setCropId(null);
+  }, [active, cropObject, selected]);
   const commentsByObject = useMemo(
     () =>
       new Map(
@@ -1325,6 +1355,10 @@ export default function CanvasView({
       );
     } else if (dragGesture.type === "resize") {
       const object = dragGesture.values[0];
+      if (object.kind === "image") {
+        setDrafts({ [object.id]: imageResize(object, dx, dy) });
+        return;
+      }
       let width = Math.max(48, object.width + dx),
         height = Math.max(40, object.height + dy);
       if (event.shiftKey) height = width / (object.width / object.height);
@@ -2097,6 +2131,7 @@ export default function CanvasView({
               key={object.id}
               className={`canvas-object object-${object.kind} ${object.kind === "path" && (object.data.freehand as { namespace?: string })?.namespace === "workanything.freehand.v1" ? "freehand-object" : ""} ${isDesignObject(object) || object.kind === "script" ? "design-object" : ""} ${selected.includes(object.id) ? "selected" : ""} ${editing === object.id ? "editing" : ""}`}
               data-object-id={object.id}
+              data-cropping={active && cropId === object.id}
               data-testid={`object-${object.kind}`}
               role="group"
               aria-label={object.title}
@@ -2185,7 +2220,7 @@ export default function CanvasView({
                 top: object.y,
                 width: object.width,
                 height: object.height,
-                zIndex: object.z + 10,
+                zIndex: cropId === object.id ? 99999 : object.z + 10,
                 backgroundColor: isDesignObject(object)
                   ? "transparent"
                   : object.color,
@@ -2295,18 +2330,40 @@ export default function CanvasView({
                   </div>
                 )}
               </div>
+              {active && cropId === object.id && cropObject ? (
+                <Suspense fallback={null}>
+                  <ImageCropEditor
+                    key={object.id}
+                    object={cropObject}
+                    session={session}
+                    zoom={camera.zoom}
+                    toolBounds={contextPosition}
+                    viewportSize={viewportSize}
+                    toolbarHost={surface.current}
+                    onClose={() => {
+                      setCropId(null);
+                      surface.current?.focus({ preventScroll: true });
+                    }}
+                  />
+                </Suspense>
+              ) : null}
               {selected.includes(object.id) &&
+              cropId !== object.id &&
               editable &&
               object.kind !== "ui-design" &&
               !object.data.locked ? (
                 <button
                   className="resize-handle"
-                  title="크기 변경 · Shift 비율 유지"
+                  title={
+                    object.kind === "image"
+                      ? "크기 변경 · 이미지 비율 유지"
+                      : "크기 변경 · Shift 비율 유지"
+                  }
                   aria-label={`${object.title} 크기 변경`}
                   onPointerDown={(e) => startGesture(e, "resize", [object])}
                 />
               ) : null}
-              {selected.includes(object.id) ? (
+              {selected.includes(object.id) && cropId !== object.id ? (
                 <div className="object-dimensions">
                   {Math.round(object.width)} × {Math.round(object.height)}
                 </div>
@@ -2397,6 +2454,7 @@ export default function CanvasView({
               <>
                 {surface.current &&
                 contextTargets.length > 0 &&
+                !cropId &&
                 editable &&
                 !editing &&
                 !focusedBody &&
@@ -2454,6 +2512,18 @@ export default function CanvasView({
                               />
                             )}
                           </EditorMenu>
+                        ) : null}
+                        {selected.length === 1 &&
+                        selectedObject?.kind === "image" &&
+                        !selectedObject.data.localFileId ? (
+                          <button
+                            aria-label="이미지에서 자르기"
+                            title="가상 자르기"
+                            disabled={!editable || !!selectedObject.data.locked}
+                            onClick={() => requestImageCrop(selectedObject.id)}
+                          >
+                            <Crop size={16} />
+                          </button>
                         ) : null}
                         <button
                           title="선택 복제 (⌘D)"

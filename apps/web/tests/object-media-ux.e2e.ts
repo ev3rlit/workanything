@@ -1,4 +1,10 @@
 import {
+  cropTools,
+  openImageCrop,
+  dragCropArea,
+  dragCropHandle,
+} from "./imageCropControls";
+import {
   expect,
   test,
   type APIRequestContext,
@@ -466,35 +472,35 @@ test("OBJ-07 이미지: crop·원본 좌표 의견·키보드 좌표·확대", a
       )
       .toBeGreaterThan(0);
     await t.capture("before");
-    t.result.stage = "crop validation and commit";
-    await t.page.getByLabel("Crop 왼쪽", { exact: true }).fill("80");
-    await t.page.getByLabel("Crop 너비", { exact: true }).fill("80");
-    await t.page
-      .getByRole("button", { name: "검토한 crop 적용", exact: true })
+    t.result.stage = "direct crop boundary and commit";
+    await openImageCrop(t.page);
+    await dragCropHandle(t.page, "e", { x: 2, y: 0.5 });
+    await cropTools(t.page)
+      .getByRole("button", { name: "전체 선택", exact: true })
       .click();
-    await expect(
-      t.page
-        .getByRole("region", { name: "이미지 crop와 좌표 의견" })
-        .getByRole("alert"),
-    ).toContainText("0–100%");
-    for (const [label, value] of [
-      ["Crop 왼쪽", "20"],
-      ["Crop 위쪽", "10"],
-      ["Crop 너비", "60"],
-      ["Crop 높이", "70"],
-    ])
-      await t.page.getByLabel(label, { exact: true }).fill(value);
-    await t.page
-      .getByRole("button", { name: "검토한 crop 적용", exact: true })
+    await dragCropArea(t.page, { x: 0.2, y: 0.1 }, { x: 0.8, y: 0.8 });
+    await cropTools(t.page)
+      .getByRole("button", { name: "적용", exact: true })
       .click();
     await expect
-      .poll(
-        async () =>
+      .poll(async () =>
+        Boolean(
           (await t.read()).objects.find(
             (object: CanvasObject) => object.id === t.object.id,
-          ).data.imageView.crop,
+          ).data.imageView,
+        ),
       )
-      .toEqual({ x: 0.2, y: 0.1, width: 0.6, height: 0.7 });
+      .toBe(true);
+    const committedCrop = (await t.read()).objects.find(
+      (object: CanvasObject) => object.id === t.object.id,
+    ).data.imageView.crop;
+    for (const [key, expected] of Object.entries({
+      x: 0.2,
+      y: 0.1,
+      width: 0.6,
+      height: 0.7,
+    }))
+      expect(committedCrop[key]).toBeCloseTo(expected, 2);
     expect(
       (await t.read()).objects.find(
         (object: CanvasObject) => object.id === t.object.id,
@@ -590,9 +596,15 @@ test("OBJ-07 이미지: crop·원본 좌표 의견·키보드 좌표·확대", a
     t.record("키보드 원본 좌표 입력·의견·200% 원본 확대");
     await t.page.reload();
     await t.reveal();
-    await expect(t.page.getByLabel("Crop 왼쪽", { exact: true })).toHaveValue(
-      "20",
-    );
+    const reopenedCrop = await openImageCrop(t.page);
+    expect(
+      await reopenedCrop
+        .getByRole("group", { name: "자르기 영역", exact: true })
+        .evaluate((node) => Number.parseFloat(node.style.left)),
+    ).toBeCloseTo(20, 0);
+    await cropTools(t.page)
+      .getByRole("button", { name: "취소", exact: true })
+      .click();
     await t.collaborate();
     await t.finish();
   } catch (failure) {

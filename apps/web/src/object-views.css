@@ -44,6 +44,14 @@
   height: 100%;
   overflow: hidden;
 }
+.canvas-object.object-image {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.image-viewport > img {
+  display: block;
+}
 .image-viewport > svg {
   position: absolute;
   inset: 0;
@@ -103,4 +111,135 @@ dialog:has(.image-zoom-dialog) {
   stroke: #6a3600;
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
+}
+.canvas-object.selected[data-cropping="true"] {
+  outline: none;
+}
+.canvas-object[data-cropping="true"] > .object-body {
+  visibility: hidden;
+}
+.image-crop-editor {
+  position: absolute;
+  z-index: 3;
+  outline: none;
+}
+.image-crop-workspace {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.image-crop-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.image-crop-stage > img,
+.image-crop-mask,
+.image-crop-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.image-crop-mask path {
+  fill: var(--text);
+  fill-opacity: 0.55;
+}
+.image-crop-selection {
+  position: absolute;
+  border: 0;
+  outline: calc(1px / var(--crop-zoom)) solid var(--surface);
+  box-sizing: border-box;
+  cursor: move;
+}
+.image-crop-selection::before {
+  content: "";
+  position: absolute;
+  inset: calc(-2px / var(--crop-zoom));
+  border: calc(1px / var(--crop-zoom)) solid var(--text);
+  pointer-events: none;
+}
+.image-crop-selection:focus-visible {
+  outline: calc(2px / var(--crop-zoom)) solid var(--accent);
+  outline-offset: calc(2px / var(--crop-zoom));
+}
+.image-crop-grid path {
+  fill: none;
+  stroke: var(--surface);
+  stroke-opacity: 0.5;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.image-crop-selection > .image-crop-handle {
+  position: absolute;
+  width: calc(28px / var(--crop-zoom));
+  height: calc(28px / var(--crop-zoom));
+  min-width: calc(28px / var(--crop-zoom));
+  min-height: calc(28px / var(--crop-zoom));
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  z-index: 1;
+}
+.image-crop-handle::after {
+  content: "";
+  display: block;
+  width: calc(8px / var(--crop-zoom));
+  height: calc(8px / var(--crop-zoom));
+  margin: auto;
+  background: var(--surface);
+  border: calc(1px / var(--crop-zoom)) solid var(--text);
+}
+.image-crop-handle:hover::after,
+.image-crop-handle:focus-visible::after {
+  background: var(--accent);
+}
+.crop-nw,
+.crop-se {
+  cursor: nwse-resize;
+}
+.crop-ne,
+.crop-sw {
+  cursor: nesw-resize;
+}
+.crop-n,
+.crop-s {
+  cursor: ns-resize;
+}
+.crop-e,
+.crop-w {
+  cursor: ew-resize;
+}
+.image-crop-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+}
+.image-crop-controls {
+  display: grid;
+  gap: 6px;
+  max-width: min(320px, calc(100vw - 48px));
+}
+.image-crop-controls p {
+  margin: 0;
+}
+.image-crop-actions > span {
+  flex: 1;
+}
+.image-crop-actions button {
+  min-height: 36px;
+}
+@media (max-width: 600px) {
+  .image-crop-actions button {
+    min-height: 44px;
+  }
 }

@@ -45,6 +45,53 @@ export function imageViewBox(view: ImageView) {
     view.crop.height * view.sourceHeight,
   ].join(" ");
 }
+export type ImageDimensions = { width: number; height: number };
+export function imageSourceRef(object: CanvasObject) {
+  return String(
+    object.data.url ??
+      (object.data.localFileId ? `local-file:${object.data.localFileId}` : ""),
+  );
+}
+export function imageAspectRatio(
+  object: CanvasObject,
+  natural?: ImageDimensions,
+) {
+  if (object.kind !== "image") return null;
+  const view = imageView(object);
+  const stored = object.data.imageSize as
+    (ImageDimensions & { sourceUrl: string }) | undefined;
+  const size =
+    natural ??
+    (view
+      ? { width: view.sourceWidth, height: view.sourceHeight }
+      : stored?.sourceUrl === imageSourceRef(object)
+        ? stored
+        : undefined);
+  if (
+    !size ||
+    !Number.isFinite(size.width) ||
+    !Number.isFinite(size.height) ||
+    size.width <= 0 ||
+    size.height <= 0
+  )
+    return null;
+  const crop = view?.crop ?? FULL_CROP;
+  return (size.width * crop.width) / (size.height * crop.height);
+}
+/** Width is the stable size; the visible original/crop determines the height. */
+export function fitImageObject(
+  object: CanvasObject,
+  natural?: ImageDimensions,
+): CanvasObject {
+  const ratio = imageAspectRatio(object, natural);
+  return ratio ? { ...object, height: object.width / ratio } : object;
+}
+export function imageResize(object: CanvasObject, dx: number, dy: number) {
+  const ratio = imageAspectRatio(object) ?? object.width / object.height;
+  const delta = Math.abs(dx) >= Math.abs(dy * ratio) ? dx : dy * ratio;
+  const width = Math.max(48, 40 * ratio, object.width + delta);
+  return { width, height: width / ratio };
+}
 export function pointInImage(
   client: { x: number; y: number },
   rect: { left: number; top: number; width: number; height: number },

@@ -110,6 +110,11 @@ export default function ImageViewport({
             height: image.naturalHeight,
           };
           setNatural(dimensions);
+          session.observeImageDimensions(
+            object.id,
+            String(object.data.url ?? ""),
+            dimensions,
+          );
           window.dispatchEvent(
             new CustomEvent("workanything-image-ready", {
               detail: {

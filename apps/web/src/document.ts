@@ -20,6 +20,12 @@ import {
   updatePersonalCanvasDescription,
 } from "./personalStore";
 import { ImeInbox } from "./imeInbox";
+import {
+  fitImageObject,
+  imageAspectRatio,
+  imageSourceRef,
+  type ImageDimensions,
+} from "./objectViews";
 import { validateObjectUiDesignContext } from "./uiDesignContext";
 import { readUiDesign, validateUiDesign } from "./uiDesign";
 import {
@@ -115,6 +121,7 @@ export type Peer = {
 };
 export const LOCAL_ORIGIN = { source: "workanything-ui" };
 const HTML_PREVIEW_ORIGIN = { source: "workanything-html-preview" };
+const IMAGE_SIZE_ORIGIN = { source: "workanything-image-size" };
 export const REMOTE_ORIGIN = { source: "workanything-server" };
 export const COMMAND_ORIGIN = { source: "workanything-own-command" };
 function validateUiObject(value: Pick<CanvasObject, "kind" | "data">) {
@@ -459,7 +466,7 @@ export function decode(value: string): Uint8Array {
 }
 
 export function objectFromMap(map: Y.Map<unknown>): CanvasObject {
-  return map.toJSON() as CanvasObject;
+  return fitImageObject(map.toJSON() as CanvasObject);
 }
 
 export function sharedJson(value: unknown): unknown {
@@ -634,6 +641,7 @@ export class DocumentSession {
   private listeners = new Set<() => void>();
   private waiting = new Map<string, string>();
   private peers = new Map<string, Peer & { seen: number }>();
+  private imageDimensions = new Map<string, ImageDimensions>();
   private serverClientId = "";
   private ready = false;
   private localViewOnly = false;
@@ -957,7 +965,13 @@ export class DocumentSession {
   private refreshObjects = () =>
     this.patch({
       objects: [...this.objects.values()]
-        .map(objectFromMap)
+        .map((map) => {
+          const object = objectFromMap(map);
+          return fitImageObject(
+            object,
+            this.imageDimensions.get(imageSourceRef(object)),
+          );
+        })
         .sort((a, b) => a.z - b.z || a.id.localeCompare(b.id)),
       undo: this.undoManager.canUndo(),
       redo: this.undoManager.canRedo(),
@@ -976,6 +990,7 @@ export class DocumentSession {
     if (
       origin !== LOCAL_ORIGIN &&
       origin !== HTML_PREVIEW_ORIGIN &&
+      origin !== IMAGE_SIZE_ORIGIN &&
       origin !== this.undoManager &&
       !this.undoManager.trackedOrigins.has(origin)
     )
@@ -1518,6 +1533,26 @@ export class DocumentSession {
     this.applyObjectPatch(id, patch);
   }
   private applyObjectPatch(id: string, patch: Partial<CanvasObject>) {
+    const current = this.objects.get(id);
+    if (current && (patch.kind ?? current.get("kind")) === "image") {
+      const old = objectFromMap(current);
+      const next = {
+        ...old,
+        ...patch,
+        data: patch.data ? patchedData(old.data, patch.data, false) : old.data,
+      };
+      const ratio = imageAspectRatio(
+        next,
+        this.imageDimensions.get(imageSourceRef(next)),
+      );
+      if (ratio) {
+        const width =
+          patch.height !== undefined && patch.width === undefined
+            ? patch.height * ratio
+            : next.width;
+        patch = { ...patch, width, height: width / ratio };
+      }
+    }
     this.transact(() => {
       const map = this.objects.get(id);
       if (map)
@@ -1543,6 +1578,46 @@ export class DocumentSession {
                 : map.set(key, sharedJson(value));
           }
     });
+  }
+  /** Intrinsic image size is display metadata, never a user undo step. */
+  observeImageDimensions(id: string, sourceUrl: string, size: ImageDimensions) {
+    const map = this.objects.get(id);
+    if (
+      this.disposed ||
+      !map ||
+      map.get("kind") !== "image" ||
+      !Number.isFinite(size.width) ||
+      !Number.isFinite(size.height) ||
+      size.width <= 0 ||
+      size.height <= 0
+    )
+      return;
+    const object = objectFromMap(map);
+    if (imageSourceRef(object) !== sourceUrl) return;
+    const previous = this.imageDimensions.get(sourceUrl);
+    this.imageDimensions.set(sourceUrl, size);
+    const stored = object.data.imageSize as
+      (ImageDimensions & { sourceUrl: string }) | undefined;
+    if (
+      this.editable &&
+      !this.viewOnly &&
+      !object.data.locked &&
+      (stored?.sourceUrl !== sourceUrl ||
+        stored.width !== size.width ||
+        stored.height !== size.height)
+    ) {
+      this.doc.transact(() => {
+        const data = map.get("data");
+        const imageSize = { sourceUrl, ...size };
+        if (data instanceof Y.Map) reconcileShared(data, { imageSize });
+        else map.set("data", sharedJson({ ...object.data, imageSize }));
+        map.set("height", fitImageObject(object, size).height);
+      }, IMAGE_SIZE_ORIGIN);
+    } else if (
+      previous?.width !== size.width ||
+      previous?.height !== size.height
+    )
+      this.refreshObjects();
   }
   /** Generated HTML covers sync and persist without adding a user undo step. */
   updateGeneratedHtmlPreview(
@@ -1600,6 +1675,16 @@ export class DocumentSession {
         const target = current.get("data");
         if (target instanceof Y.Map) reconcileShared(target, next, true);
         else current.set("data", sharedJson(next));
+        if (current.get("kind") === "image") {
+          const object = objectFromMap(current);
+          current.set(
+            "height",
+            fitImageObject(
+              object,
+              this.imageDimensions.get(imageSourceRef(object)),
+            ).height,
+          );
+        }
       });
     if (
       this.personal &&

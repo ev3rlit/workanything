@@ -8,7 +8,7 @@ import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import type { CanvasObject, DocumentSession } from "./document";
 import { insertObject, libraryMemberOf } from "./document";
 import { isDesignSource } from "./designSystem";
-import { imageView, imageViewBox } from "./objectViews";
+import { fitImageObject, imageView, imageViewBox } from "./objectViews";
 import {
   readScreen,
   screenData,
@@ -1763,6 +1763,7 @@ export async function renderHtml(
   const designNodes: CanvasObject[] = [];
   resolved = jsonClone(resolved);
   walk(resolved, (node) => {
+    if (node.kind === "image") node.height = fitImageObject(node).height;
     if (node.kind === "ui-design") designNodes.push(node);
   });
   if (designNodes.length) {

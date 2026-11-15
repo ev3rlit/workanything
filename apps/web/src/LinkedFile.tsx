@@ -336,7 +336,17 @@ function ConnectedFile({
           }
         />
       ) : file?.url ? (
-        <img src={file.url} alt={file.name} />
+        <img
+          src={file.url}
+          alt={file.name}
+          onLoad={(event) => {
+            const image = event.currentTarget;
+            session.observeImageDimensions(objectId, `local-file:${id}`, {
+              width: image.naturalWidth,
+              height: image.naturalHeight,
+            });
+          }}
+        />
       ) : file?.kind === "mermaid" && !source ? (
         <Mermaid text={text} />
       ) : file?.kind === "html" && !source && running ? (

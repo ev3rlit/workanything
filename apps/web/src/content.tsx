@@ -746,7 +746,7 @@ export function Media({
     />
   ) : (
     <ImageViewport
-      key={attempt}
+      key={`${url}:${attempt}`}
       object={object}
       session={session}
       source={source}

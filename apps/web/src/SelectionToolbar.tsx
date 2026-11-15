@@ -7,11 +7,13 @@ export default function SelectionToolbar({
   width,
   height,
   children,
+  label = "선택 오브젝트 도구",
 }: {
   bounds: Bounds;
   width: number;
   height: number;
   children: ReactNode;
+  label?: string;
 }) {
   const toolbar = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 320, height: 44 });
@@ -66,7 +68,7 @@ export default function SelectionToolbar({
       ref={toolbar}
       className="selection-actions canvas-context-toolbar"
       role="toolbar"
-      aria-label="선택 오브젝트 도구"
+      aria-label={label}
       style={{ left, top, maxWidth: Math.max(0, width - 16) }}
       onPointerDown={(event) => event.stopPropagation()}
     >

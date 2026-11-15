@@ -11,6 +11,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { artifactPath } from "./artifacts";
+import { cropTools, openImageCrop, dragCropHandle } from "./imageCropControls";
 
 const execute = promisify(execFile),
   password = "Object-reference-fixture-2026!";
@@ -176,13 +177,10 @@ test("실제 두 사용자 이미지crop·픽셀·원본좌표의견·확대·�
       name: "이미지 crop와 좌표 의견",
       exact: true,
     });
-    await expect(
-      panel.getByRole("button", { name: "검토한 crop 적용", exact: true }),
-    ).toBeEnabled();
-    await panel.getByLabel("Crop 왼쪽", { exact: true }).fill("50");
-    await panel.getByLabel("Crop 너비", { exact: true }).fill("50");
-    await panel
-      .getByRole("button", { name: "검토한 crop 적용", exact: true })
+    await openImageCrop(page);
+    await dragCropHandle(page, "w", { x: 0.5, y: 0.5 });
+    await cropTools(page)
+      .getByRole("button", { name: "적용", exact: true })
       .click();
     const view = peer.locator(`[data-object-id="${image.id}"] .object-body`);
     await expect(view.locator("svg[role=img]")).toHaveAttribute(

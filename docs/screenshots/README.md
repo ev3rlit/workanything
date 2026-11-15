@@ -1,6 +1,12 @@
 # 화면 참고 자료
 
+[캔버스 이미지 위 직접 자르기](image-inline-crop-2026-11-15/README.md)는 별도 창을 제거한 최신 동작, 배율·선택 위치 보존·터치·Esc·원격 위치 변경 보호와 실제 설치 파일 검증을 기록한다.
+
 [GPT Intelligence UI](gpt-intelligence-ui-2026-11-15/README.md)는 외부 에이전트 생성 요금 비교·작업 탐색의 생산 웹·Electron 실제 화면과 입력·저장·협업 근거를 연결한다.
+
+[이미지 직접 드래그 자르기](image-crop-drag-2026-11-15/README.md)는 영역·핸들·터치·취소/undo와 원격 변경 보호, 실제 설치 파일을 사용한 후속 검증을 기록한다.
+
+[이미지 원본 비율·가상 자르기](image-sizing-2026-11-15/README.md)는 여백 없는 가로/세로 이미지, 비율 유지 리사이즈·crop undo/redo·원본 교체·개인 저장 재열기의 production 웹 기록이다.
 
 [프로젝트 폴더·연결 파일](project-folders-2026-11-01/README.md)은 격리된 실제 Electron의 폴더 탐색·HTML 상대 자원 표시와 충돌 초안 복구 화면이다.
 
