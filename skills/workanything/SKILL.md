@@ -1,6 +1,6 @@
 ---
 name: workanything
-description: Use WorkAnything desktop or web canvases through the wa CLI from an external agent. Use when the user asks to inspect or edit WorkAnything objects, plan on a canvas, review a frame, change selected UI design elements, or work with managed IDE files. Connect to the existing personal workspace or team server, preserve shared editing and undo, and verify requested changes.
+description: Use WorkAnything desktop or web canvases through the wa CLI from an external agent. Use when the user asks to inspect or edit WorkAnything objects, create or revise interactive HTML tools with GPT Intelligence UI, plan on a canvas, review a frame, change selected UI design elements, or work with managed IDE files. Connect to the existing personal workspace or team server, preserve shared editing and undo, and verify requested changes.
 compatibility: A running WorkAnything app or reachable WorkAnything server and its wa CLI. The desktop bundles a CLI; a separate CLI installation is optional. No source checkout or Task installation is needed.
 ---
 
@@ -18,6 +18,7 @@ compatibility: A running WorkAnything app or reachable WorkAnything server and i
 
 | 요청 | 읽을 자료 |
 | --- | --- |
+| 작동하는 비교 도구·계산기·필터·시뮬레이션·인터랙티브 설명 생성/수정 | 내부 스킬 [wa-gpt-intelligence-ui](references/wa-gpt-intelligence-ui/SKILL.md) |
 | 캔버스에 기획·메모·오브젝트 추가, 본문 수정, 프레임 검토·댓글 | [캔버스 읽기·변경](references/canvas.md) |
 | UI 시안 생성, 현재 선택한 내부 요소의 문구·스타일·반응형 수정 | [UI 시안](references/ui-design.md) |
 | 관리형 IDE 파일 조회·편집, 로컬 checkout 연결, 터미널·DB·실행 | [파일과 실행](references/files-and-runtime.md) |

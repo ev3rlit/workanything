@@ -1,0 +1,64 @@
+{
+  "createdAt": "2026-11-15T13:20:29.833Z",
+  "agent": {
+    "product": "Codex external agent",
+    "model": "gpt-6.1-sol",
+    "task": "/root/giu_skill_eval",
+    "mode": "actual with-skill generation from user-like requests; no fixture generator or predefined UI library"
+  },
+  "skill": {
+    "path": "skills/workanything/references/wa-gpt-intelligence-ui/SKILL.md",
+    "sha256": "67ece94163d41ac1a605b78232264aecaecd857eda10a52e072d2df7f01efdba",
+    "read": true,
+    "additionalRead": [
+      "skills/workanything/references/connection.md",
+      "skills/workanything/references/canvas.md"
+    ]
+  },
+  "requests": [
+    {
+      "id": "pricing",
+      "text": "가상 세 요금제 기본료 0/9000/20000원, 건당 120/60/20원으로 월 사용량을 바꿔 비교하며 가장 저렴한 요금제를 표시하는 도구.",
+      "output": "pricing.html"
+    },
+    {
+      "id": "tasks",
+      "text": "가상 작업 6개의 한국어 검색·상태 필터와 완료 토글, 결과 개수 표시 도구.",
+      "output": "tasks.html"
+    },
+    {
+      "id": "annual-followup",
+      "text": "요금 비교 도구에 연간 비용 표시도 추가해 줘.",
+      "basedOn": "pricing.html",
+      "output": "pricing-annual.html"
+    }
+  ],
+  "choices": {
+    "runtime": "standard HTML/CSS/DOM JavaScript",
+    "dependencies": [],
+    "externalRequests": [],
+    "data": "fictional plan/task examples visibly labelled",
+    "state": "per-frame memory; no persistence or shared input"
+  },
+  "files": [
+    {
+      "file": "pricing.html",
+      "sha256": "759eccce6b08775f0c4793a707f07f8a61695fcc2900912cca347e424946f60d",
+      "bytes": 5667
+    },
+    {
+      "file": "tasks.html",
+      "sha256": "4992b2e03256c24ad904d7f7e41614624af5dd2c55b17c654ce64e56f0964f2f",
+      "bytes": 5355
+    },
+    {
+      "file": "pricing-annual.html",
+      "sha256": "f6aa49f2e80d11212e91cfeb30aeaa0dbe1cc61721726ccd728f7fb99b41da65",
+      "bytes": 6097
+    }
+  ],
+  "application": {
+    "status": "not applied by generation agent",
+    "scope": "parent agent owns actual CLI and WorkAnything acceptance"
+  }
+}

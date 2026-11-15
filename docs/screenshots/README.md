@@ -1,5 +1,7 @@
 # 화면 참고 자료
 
+[GPT Intelligence UI](gpt-intelligence-ui-2026-11-15/README.md)는 외부 에이전트 생성 요금 비교·작업 탐색의 생산 웹·Electron 실제 화면과 입력·저장·협업 근거를 연결한다.
+
 [프로젝트 폴더·연결 파일](project-folders-2026-11-01/README.md)은 격리된 실제 Electron의 폴더 탐색·HTML 상대 자원 표시와 충돌 초안 복구 화면이다.
 
 [HTML 자동 프리뷰](html-auto-preview-2026-11-01/README.md)는 생성·코드/CLI 수정 자동 갱신, 게임 상태 보존, 개인 undo와 실제 Electron 재시작의 최신 기록이다.

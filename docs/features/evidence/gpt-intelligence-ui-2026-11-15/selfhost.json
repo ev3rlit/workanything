@@ -1,0 +1,25 @@
+{
+  "run": ".analysis/gpt-intelligence-ui/selfhost/wa-giu-1794750184875",
+  "rawSha256": "7887de2586e2af0804462db024342017795c91e850cecc9168567eea9fcabf89",
+  "image": "workanything:giu-20261115",
+  "harnessSha256": "f0ee2bd6c48f5396d593c944b26117318a04367c7e8975f961e6b5b94d6cd3ca",
+  "sourceSha256": "759eccce6b08775f0c4793a707f07f8a61695fcc2900912cca347e424946f60d",
+  "checks": [
+    "source-built Linux ARM64, internal network, actual CLI creation/edit/save and production UI input",
+    "stopped Linux owner backup and fresh-volume restore, exact saved code, fresh browser explicit run, offline calculation"
+  ],
+  "limitations": [
+    "Linux ARM64 container on this macOS host; no public TLS domain, WAN or Windows installation test"
+  ],
+  "imageInspect": [
+    {
+      "id": "sha256:eb68590c769f5a16b0ede195e1e0288bd53ea3e908f13cd63b68cbfc712be104",
+      "architecture": "arm64",
+      "os": "linux"
+    }
+  ],
+  "internalNetwork": true,
+  "runtimeHashes": "a4ed27b19f3ba71ceebceb5a19d8d584bd1b0d806e235182d64d180bcc9a555f  /usr/local/bin/wa-server\n7ef1ee00225396ea89869c3d0fac734c8da6648adeb7bf9a8cfb4d63ae736bf9  /usr/local/bin/wa\n434d729c7d413a69444b295cad4be4056f4d4e8ed62c546b6e5f32d2678b1746  /app/web/index.html",
+  "backupSha256": "490f0e520eb99eb5d0a082fce5e9af269677d9e757d659d4e569a0375614f321",
+  "result": "pass"
+}

@@ -21,6 +21,22 @@ tasks:
     cmds:
       - node scripts/dev/html-threejs-template.mjs
 
+  test:gpt-intelligence-ui:
+    desc: 외부 에이전트 생성 HTML의 생산 웹·Electron·CLI·저장·협업 인수 (WA_GIU_GENERATED)
+    cmds:
+      - node scripts/dev/gpt-intelligence-ui-e2e.mjs
+
+  test:gpt-intelligence-ui:build:
+    desc: GPT Intelligence UI 인수용 Rust owner·CLI와 생산 웹 빌드
+    cmds:
+      - cargo build --locked -p wa-server -p wa-cli
+      - task: build:web
+
+  test:gpt-intelligence-ui:selfhost:
+    desc: 빌드된 WA_GIU_IMAGE의 격리 Linux·외부 연결 차단·생성 UI·백업 복원 인수
+    cmds:
+      - node scripts/dev/gpt-intelligence-ui-selfhost.mjs
+
   ide:host:
     desc: 별도 loopback origin에서 명시 업로드한 웹 IDE snapshot만 제공 (연결 키 필요)
     cmds:

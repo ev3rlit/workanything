@@ -2,6 +2,8 @@
 
 ## 앱 사용자용 대표 스킬
 
+작동하는 계산·비교·필터·시뮬레이션 요청은 대표 패키지에 포함된 내부 스킬 [wa-gpt-intelligence-ui](workanything/references/wa-gpt-intelligence-ui/SKILL.md)로 연결한다. 외부 에이전트가 단일 HTML을 생성하고 기존 `html` 오브젝트·CLI 계약으로 저장한다. UI 시안의 design-ui 경로와 구분하며, 별도 AI 구독이나 앱 내 채팅을 요구하지 않는다.
+
 ```sh
 npx skills add https://github.com/ev3rlit/workanything --skill workanything -g
 ```

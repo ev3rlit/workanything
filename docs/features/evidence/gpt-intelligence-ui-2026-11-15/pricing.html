@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월 사용량으로 요금 비교</title>
+<style>
+:root{color-scheme:light;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#233528;background:#f6f7f2}*{box-sizing:border-box}body{margin:0}main{max-width:920px;margin:auto;padding:clamp(20px,5vw,44px)}header{display:flex;justify-content:space-between;gap:16px;align-items:baseline}h1{font-size:clamp(23px,4vw,32px);line-height:1.25;letter-spacing:-.05em;margin:0 0 28px}small{font-size:12px;color:#667461;white-space:nowrap}.control{background:white;border:1px solid #dce3d7;border-radius:18px;padding:24px;margin-bottom:24px}label{font-weight:650;display:block;margin-bottom:12px}.number{display:flex;align-items:center;gap:10px}input[type=number]{border:1px solid #a8b69f;border-radius:8px;font:700 24px system-ui;color:inherit;padding:8px 12px;min-width:0;width:180px}input[type=range]{display:block;width:100%;accent-color:#3c603c;margin:22px 0 5px}.limits{display:flex;justify-content:space-between;font-size:12px;color:#667461}input:focus-visible{outline:3px solid #b7d4a7;outline-offset:3px}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.plan{min-width:0;background:#fff;border:1px solid #dce3d7;border-radius:16px;padding:22px;position:relative}.plan[data-best=true]{border:2px solid #3c603c;padding:21px;background:#f0f5eb}.plan h2{font-size:17px;margin:0 0 4px}.formula{font-size:12px;color:#667461;margin:0 0 26px}.cost{font-size:clamp(24px,4vw,34px);font-weight:750;letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1.2}.unit{font-size:12px;color:#667461;margin-top:4px}.best{display:inline-block;color:#35532d;background:#e1ecd8;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:20px}.best[hidden]{display:none}#result{margin:22px 0 0;font-size:15px;font-weight:650}#error{margin:12px 0 0;color:#a42f26;font-size:13px}#error:empty{display:none}@media(max-width:560px){main{padding:20px}.plans{grid-template-columns:1fr}.plan{padding:18px;display:grid;grid-template-columns:1fr auto;column-gap:12px}.plan[data-best=true]{padding:17px}.plan h2,.formula{grid-column:1}.formula{margin:0}.cost,.unit{grid-column:2;grid-row:1;text-align:right}.unit{grid-row:2}.best{grid-column:1/-1;justify-self:start;margin-top:12px}.cost{font-size:28px}.control{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>사용량에 맞는 요금</h1><small>가상 요금제</small></header>
+<section class="control" aria-label="사용량 설정">
+<label for="usage">월 사용량</label>
+<div class="number"><input id="usage" type="number" min="0" max="10000" step="1" value="100" inputmode="numeric" aria-describedby="error"><span>건</span></div>
+<input id="usage-range" type="range" min="0" max="10000" step="1" value="100" aria-label="월 사용량 슬라이더">
+<div class="limits" aria-hidden="true"><span>0건</span><span>10,000건</span></div>
+<p id="error" role="alert"></p>
+</section>
+<section class="plans" aria-label="월 요금 비교">
+<article class="plan" data-plan="light"><h2>라이트</h2><p class="formula">기본료 0원 + 건당 120원</p><output class="cost" aria-label="라이트 월 비용"></output><div class="unit">원 / 월</div><span class="best" hidden>최저 요금</span></article>
+<article class="plan" data-plan="standard"><h2>스탠다드</h2><p class="formula">기본료 9,000원 + 건당 60원</p><output class="cost" aria-label="스탠다드 월 비용"></output><div class="unit">원 / 월</div><span class="best" hidden>최저 요금</span></article>
+<article class="plan" data-plan="pro"><h2>프로</h2><p class="formula">기본료 20,000원 + 건당 20원</p><output class="cost" aria-label="프로 월 비용"></output><div class="unit">원 / 월</div><span class="best" hidden>최저 요금</span></article>
+</section>
+<p id="result" role="status" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+'use strict';
+const plans=[{id:'light',name:'라이트',base:0,rate:120},{id:'standard',name:'스탠다드',base:9000,rate:60},{id:'pro',name:'프로',base:20000,rate:20}];
+const usage=document.getElementById('usage'),range=document.getElementById('usage-range'),error=document.getElementById('error'),result=document.getElementById('result');
+const format=new Intl.NumberFormat('ko-KR');
+function render(value){
+ const amount=Number(value),valid=value!==''&&Number.isInteger(amount)&&amount>=0&&amount<=10000;
+ usage.setAttribute('aria-invalid',String(!valid));
+ error.textContent=valid?'':'0부터 10,000까지 정수로 입력하세요.';
+ if(!valid){result.textContent='사용량을 확인하세요.';for(const card of document.querySelectorAll('.plan')){card.dataset.best='false';card.querySelector('.cost').textContent='—';card.querySelector('.best').hidden=true;}return;}
+ range.value=String(amount);
+ const costs=plans.map(plan=>plan.base+plan.rate*amount),lowest=Math.min(...costs),best=[];
+ plans.forEach((plan,index)=>{const card=document.querySelector('[data-plan="'+plan.id+'"]'),isBest=costs[index]===lowest;card.dataset.best=String(isBest);card.querySelector('.cost').textContent=format.format(costs[index]);card.querySelector('.best').hidden=!isBest;if(isBest)best.push(plan.name);});
+ result.textContent=format.format(amount)+'건 기준, '+best.join(' · ')+(best.length>1?' 공동 최저':' 최저')+' · 월 '+format.format(lowest)+'원';
+}
+usage.addEventListener('input',()=>render(usage.value));
+range.addEventListener('input',()=>{usage.value=range.value;render(range.value);});
+render(usage.value);
+</script>
+</body>
+</html>

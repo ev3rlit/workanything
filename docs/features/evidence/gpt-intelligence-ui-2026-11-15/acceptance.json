@@ -1,0 +1,61 @@
+{
+  "result": "pass",
+  "run": ".analysis/gpt-intelligence-ui/runs/1794750046258",
+  "rawSha256": "b89fb9bd048b323b719ec342744df0e59ad78afad84f5801ca910028ab11b2b2",
+  "started": "2026-11-15T13:40:46.260Z",
+  "platform": "darwin",
+  "chromium": "156.0.8078.4",
+  "nativeOnly": false,
+  "sourceHashes": {
+    "pricing": "759eccce6b08775f0c4793a707f07f8a61695fcc2900912cca347e424946f60d",
+    "pricing-annual": "f6aa49f2e80d11212e91cfeb30aeaa0dbe1cc61721726ccd728f7fb99b41da65",
+    "tasks": "4992b2e03256c24ad904d7f7e41614624af5dd2c55b17c654ce64e56f0964f2f",
+    "apps/web/src/HtmlObject.tsx": "af8f5994f14eefc792801ab55919f2e3e1e9f0fa2e522c6c4d2c20086fe23cbe",
+    "apps/web/src/htmlPreview.ts": "5cb1909f9b92b87dbb367be299ad18cebfc0ee7bc5a2845e7ebdf3601f30a9c2",
+    "apps/web/src/document.ts": "5767aa7016fb317396484fd894847e0b1fab2fe8b1c193121ef2eaa0ebacadee",
+    "apps/desktop/main.cjs": "7f22fb8606810083d48c319dbc98852ba740c3f078993b8bfb1ad4d8b1f27907",
+    "skills/workanything/references/wa-gpt-intelligence-ui/SKILL.md": "67ece94163d41ac1a605b78232264aecaecd857eda10a52e072d2df7f01efdba",
+    "target/debug/wa": "8faaaa2257f90986b39af3460c2f80a3923e88f7933949e5028472bb3014a372",
+    "target/debug/wa-server": "95a85bed91b4bf524cebf67b31d09cab6e82d61ca5898a1b25b441d26a32c611",
+    "scripts/dev/gpt-intelligence-ui-e2e.mjs": "f8b29b6d901ace8e2a76e0de47d108d7ab1ffed96db34f8688f7019e28b74bc9"
+  },
+  "webBuild": {
+    "builtAt": "2026-11-15T13:23:24.724Z",
+    "index": {
+      "bytes": 478,
+      "sha256": "434d729c7d413a69444b295cad4be4056f4d4e8ed62c546b6e5f32d2678b1746"
+    }
+  },
+  "checks": [
+    "internal skill registered and read through actual CLI in isolated config",
+    "agent HTML → actual CLI create → two production web users, exact source persisted",
+    "real pricing inputs: 300 standard=27000/pro=26000 minimum, offline 1000→40000 minimum; peer input independent",
+    "production web fullscreen preserves inputs; double Escape exits fullscreen and returns to canvas",
+    "same ID update preserves geometry/data/live inputs; stale revision rejected; GUI undo/redo and explicit restart",
+    "two real users offline code edits converge; each undo preserves the other user",
+    "viewer transition stops peer playback and rejects CLI writes; membership revoked",
+    "server restart and backup→separate store restore preserve generated code; reopen does not auto-play",
+    "restored server plus fresh browser profile executes annual results with non-loopback requests blocked, then offline",
+    "Electron trusted Chromium IME composition/commit yields Korean search result (OS candidate window excluded)",
+    "Electron Korean search, status filter, keyboard toggle, empty/reset; synthetic IME Escape guard; opaque parent/storage/network isolation",
+    "actual object resize, no horizontal overflow, scroll and double Escape return",
+    "agent tasks HTML → CLI selected .wa owner → actual Electron render",
+    ".wa close/relaunch exact HTML source and explicit initial playback",
+    "Electron fullscreen and double Escape return preserve generated UI",
+    "controlled missing RAF preview response times out, releases frame and preserves source; undo restores generated original",
+    "injected runtime error reported; stop/undo/restart recovers original UI and canvas remains usable",
+    "ordinary personal owner CLI supports HTML without project-file; selected .wa stays separate (storage check, not a second rendering claim)"
+  ],
+  "isolation": {
+    "parentBlocked": true,
+    "storageBlocked": true,
+    "networkBlocked": true,
+    "nodeAbsent": true,
+    "preloadAbsent": true
+  },
+  "limitations": [
+    "Same-host loopback, no WAN latency measurement",
+    "OS Korean IME candidate UI requires manual acceptance; composition events are a separate automated check",
+    "Windows/Linux Electron and installed DMG not exercised"
+  ]
+}

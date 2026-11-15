@@ -34,6 +34,7 @@ try {
   };
   await visit(installed);
   assert(files.includes('SKILL.md'));
+  assert(files.includes('references/wa-gpt-intelligence-ui/SKILL.md'), 'Interactive HTML guidance must ship inside the representative package');
   for (const file of files) {
     const contents = await readFile(path.join(installed, file));
     assert.deepEqual(contents, await readFile(path.join(source, file)), `Incomplete installed resource: ${file}`);
@@ -47,7 +48,9 @@ try {
     }
   }
   const expected = [];
-  for (const entry of await readdir(path.join(source, 'references'))) expected.push(path.join('references', entry));
+  for (const entry of await readdir(path.join(source, 'references'), { withFileTypes: true })) {
+    if (entry.isFile()) expected.push(path.join('references', entry.name));
+  }
   assert(expected.every(file => files.includes(file)), 'Bundled references were omitted');
   console.log(`PASS: skills 1.7.4 discovery, isolated Codex copy installation, ${files.length} files and package-local references`);
 } finally { await rm(temporary, { recursive: true, force: true }); }

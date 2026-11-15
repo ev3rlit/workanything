@@ -4,6 +4,7 @@
 
 | 기획 | 범위 | 현재 상태 |
 | --- | --- | --- |
+| [GPT Intelligence UI 도입](gpt-intelligence-ui.md) | 외부 에이전트 생성 UI 코드를 기존 HTML 오브젝트로 렌더·조작·저장. 내부 스킬 `wa-gpt-intelligence-ui`의 생성 지침·출력 계약 | 2026-11-15 GIU-01~05 구현·새 생성물 인수. 생산 웹/macOS Electron·협업·격리 Linux ARM64 셀프호스팅, 미실행 플랫폼은 본문 참조 |
 | [로컬 프로젝트 파일](local-project-files/README.md) | 프로젝트 1파일/다중 캔버스·기존 폴더/새 파일 생성·공통 owner·저장/이행/복구·CLI | 2026-11-14 [구현·macOS 부분 인수](local-project-files/implementation.md). [LPF TODO](local-project-files/TODO.md)의 플랫폼·확장 인수 유지 |
 | [프로젝트 폴더·파일 연결](project-folders/README.md) | 다중 로컬 폴더·파일 생성·드래그 배치·원본 편집/외부 변경·내부 오브젝트 보존 | Electron 개인 경로 [구현·부분 인수](project-folders/implementation.md). [PF-01~12](project-folders/TODO.md)의 플랫폼·협업 등 잔여 인수 유지 |
 | [Unity UI Toolkit 프리뷰](unity-ui-preview/README.md) | 실제 Unity Editor 렌더·개인 기기 연결·해상도 비교·명시 스냅샷/라이브 공유 | 2026-11-01 기획·정적 조사. [UP-01~13](unity-ui-preview/TODO.md) 구현·실행 인수 미착수 |

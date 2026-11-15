@@ -1,0 +1,53 @@
+{
+  "environment": "headless Chromium, independent generated HTML via setContent; external requests aborted",
+  "browser": "156.0.8078.4",
+  "at": "2026-11-15T13:21:24.314Z",
+  "checks": [
+    {
+      "file": "pricing.html",
+      "passed": [
+        "initial 100: 12000/15000/22000, light",
+        "300: 36000/27000/26000, pro",
+        "150: light/standard tied 18000",
+        "empty input error, 0 valid",
+        "slider keyboard ArrowRight updates number",
+        "360px no horizontal overflow"
+      ]
+    },
+    {
+      "file": "pricing-annual.html",
+      "passed": [
+        "initial 100: 12000/15000/22000, light",
+        "300: 36000/27000/26000, pro",
+        "150: light/standard tied 18000",
+        "empty input error, 0 valid",
+        "slider keyboard ArrowRight updates number",
+        "360px no horizontal overflow",
+        "300 pro annual 312000"
+      ]
+    },
+    {
+      "file": "tasks.html",
+      "passed": [
+        "initial 6",
+        "Korean search 검색 returns 한국어 검색 개선",
+        "Space toggles done",
+        "done filter 3 after toggle",
+        "uncheck restores progress, done filter 2",
+        "unknown search empty result",
+        "reset restores initial six",
+        "360px no horizontal overflow"
+      ]
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "harnessCorrection": "First evaluation reused setContent in one document; global lexical declarations collided. Reproduced Identifier plans already declared and corrected harness with fresh document navigation; HTML sources unchanged. A later label locator included select option text; ariaSnapshot confirmed combobox accessible name 상태 and the harness now uses its role/name. The uncheck action waited for an unchecked element after the active done filter removed that row; click plus result-count assertion matches this UI behavior.",
+  "notChecked": [
+    "WorkAnything rendering and input bridge",
+    "native Korean IME",
+    "CLI storage and undo",
+    "wa file reopen",
+    "collaboration and server recovery"
+  ]
+}
