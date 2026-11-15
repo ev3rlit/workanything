@@ -38,7 +38,8 @@
 
 | 책임 | 구현 |
 | --- | --- |
-| 파일 registry·스키마·lease·snapshot·복구 | [project_files.rs](../../../crates/wa-server/src/project_files.rs) |
+| 파일 registry·snapshot·복구 | [project_files.rs](../../../crates/wa-server/src/project_files.rs) |
+| 공통 SQLite 스키마·lease·문서 read/write | [wa-project-store](../../../crates/wa-project-store/src/lib.rs), [모바일 추출 범위](../mobile-app/implementation.md) |
 | 공통 개인 명령과 private/document 라우팅 | [personal_owner.rs](../../../crates/wa-server/src/personal_owner.rs), [routes.rs](../../../crates/wa-server/src/routes.rs) |
 | 에이전트·선택·기기 문맥 | [personal_agents.rs](../../../crates/wa-server/src/personal_agents.rs), [ui_selection.rs](../../../crates/wa-server/src/ui_selection.rs), [device.rs](../../../crates/wa-server/src/device.rs) |
 | 제한된 native 대화상자와 논리 폴더 연결 | [local-projects.cjs](../../../apps/desktop/local-projects.cjs), [main.cjs](../../../apps/desktop/main.cjs), [personal-preload.cjs](../../../apps/desktop/personal-preload.cjs) |

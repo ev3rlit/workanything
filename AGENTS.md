@@ -53,6 +53,7 @@ workanything/
 ├── package.json / package-lock.json # 웹·데스크톱·선택 BrowserHost workspace와 의존성 고정
 ├── crates/                   # 공통 모델·명령, 서버, CLI
 │   ├── wa-core/              # 문서·오브젝트·변경 검증
+│   ├── wa-project-store/     # 공통 .wa SQLite 형식·lease·문서 저장
 │   ├── wa-server/            # 개인 저장 owner·자체 계정·권한·동기화·SQLite 저장
 │   ├── wa-cli/               # 같은 서버·문서 계약의 CLI
 │   ├── wa-client/            # Rust 협업 클라이언트·개인 문서 저장
@@ -68,8 +69,10 @@ workanything/
 │   ├── web/                  # 주 React·TypeScript 개인 작업·협업 앱
 │   ├── ide-host/             # opt-in 별도 origin의 정적 웹 snapshot 읽기 호스트
 │   ├── desktop/              # Electron 셸·서버 수명·장치별 endpoint 설정
+│   ├── mobile/               # iPad 우선 Tauri 최소 실험 (채택·실기 인수 별도)
 │   ├── browser-host/         # opt-in 격리 Chromium 세션·화면·입력 host
 │   └── native-host/          # opt-in Linux X11 창 등록·캡처·단일 입력 담당 host
+├── packages/personal-bridge/ # 앱 독립 TS 개인 저장 bridge 계약
 ├── skills/                   # 설치형 workanything 대표 스킬과 기존 기능별 에이전트 절차
 ├── deploy/                   # 소스 빌드 Docker·Compose·TLS·운영 절차
 ├── docs/                     # 제품 설계, 기능 분석, 근거와 화면 자료

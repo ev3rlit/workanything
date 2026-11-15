@@ -6,6 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+wa-project-store = { path = "../wa-project-store" }
 wa-import = { path = "../wa-import" }
 wa-core = { path = "../wa-core" }
 wa-db = { path = "../wa-db" }

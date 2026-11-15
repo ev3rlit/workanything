@@ -1,12 +1,10 @@
+import { personalBridge } from "@workanything/personal-bridge";
 import { personalError, type Auth, type Canvas, type Project } from "./api";
 import type { CanvasObject } from "./document";
 
 /** Personal metadata and attachment bytes are kept apart from authenticated team caches. */
 export const PERSONAL_DATABASE = "workanything.personal.v1";
 export const PERSONAL_ASSET_PREFIX = "personal-asset:";
-type PersonalBridge = {
-  call(action: string, payload: unknown): Promise<unknown>;
-};
 let projectSession: string | null = null;
 let projectReadOnly = false;
 export const currentProjectSession = () => projectSession;
@@ -20,22 +18,14 @@ export async function selectProjectSession(
   projectReadOnly = readOnly;
 }
 export function hasDesktopPersonalStore(): boolean {
-  return Boolean(
-    (
-      globalThis as typeof globalThis & {
-        workanythingPersonal?: PersonalBridge;
-      }
-    ).workanythingPersonal,
-  );
+  return Boolean(personalBridge());
 }
 export function desktopPersonalCall<T>(
   action: string,
   payload: unknown = {},
   session: string | null = projectSession,
 ): Promise<T> {
-  const bridge = (
-    globalThis as typeof globalThis & { workanythingPersonal?: PersonalBridge }
-  ).workanythingPersonal;
+  const bridge = personalBridge();
   if (!bridge)
     return Promise.reject(
       new Error("데스크톱 개인 저장 owner가 연결되지 않았습니다."),

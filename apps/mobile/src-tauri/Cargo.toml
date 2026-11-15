@@ -1,0 +1,31 @@
+[package]
+name = "wa-mobile-experiment"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+
+[lib]
+name = "wa_mobile_experiment"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.6.3", features = [] }
+
+[features]
+default = ["native-host"]
+native-host = ["dep:tauri"]
+
+[dependencies]
+tauri = { version = "=2.11.1", features = [], optional = true }
+wa-project-store = { path = "../../../crates/wa-project-store" }
+wa-core = { path = "../../../crates/wa-core" }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde_json = "1"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[workspace]

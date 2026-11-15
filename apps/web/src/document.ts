@@ -1,3 +1,4 @@
+import { personalBridge } from "@workanything/personal-bridge";
 import * as Y from "yjs";
 import {
   isImageDataUrl,
@@ -343,9 +344,10 @@ class DesktopPersonalPersistence {
     readonly readOnly: boolean,
   ) {
     this.whenSynced = this.read().then(() => {
-      this.polling = setInterval(() => {
-        void this.read().catch(failure);
-      }, 1500);
+      if (personalBridge()?.pollChanges !== false)
+        this.polling = setInterval(() => {
+          void this.read().catch(failure);
+        }, 1500);
       return this;
     });
     void this.whenSynced.catch(failure);

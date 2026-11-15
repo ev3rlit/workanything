@@ -8387,6 +8387,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "wa-project-store"
+version = "0.1.0"
+dependencies = [
+ "fs2",
+ "rusqlite",
+ "same-file",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "uuid",
+ "wa-core",
+]
+
+[[package]]
 name = "wa-render"
 version = "0.1.0"
 dependencies = [
@@ -8452,6 +8467,7 @@ dependencies = [
  "wa-core",
  "wa-db",
  "wa-import",
+ "wa-project-store",
  "x11rb",
  "yrs",
 ]

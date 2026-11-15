@@ -1,0 +1,24 @@
+name: MobileExperimentTests
+options:
+  deploymentTarget:
+    iOS: "18.5"
+targets:
+  MobileExperimentTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - MobileExperimentTests.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.workanything.mobile.experiment.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        SWIFT_VERSION: "5.0"
+schemes:
+  MobileExperimentTests:
+    build:
+      targets:
+        MobileExperimentTests: all
+    test:
+      targets:
+        - MobileExperimentTests

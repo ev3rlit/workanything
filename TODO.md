@@ -10,7 +10,7 @@
 
 ## 신규 피처 — 모바일 앱 (2026-11-15, 11-16 범위 분리)
 
-[앱 기획](docs/features/mobile-app/README.md)·[MA TODO](docs/features/mobile-app/TODO.md)는 모바일 자체 프로젝트·캔버스 UX·영속 저장·파일 교환·앱 수명·출시를 담당한다. 연결 기능은 위 모바일 커넥션에 의존하며 모바일 자체 작업은 PC 연결 없이 사용한다. 기존 MA 번호의 이전 관계는 상세 TODO에 보존했다. **구현 미착수.**
+[앱 기획](docs/features/mobile-app/README.md)·[MA TODO](docs/features/mobile-app/TODO.md)는 모바일 자체 프로젝트·캔버스 UX·영속 저장·파일 교환·앱 수명·출시를 담당한다. 연결 기능은 위 모바일 커넥션에 의존하며 모바일 자체 작업은 PC 연결 없이 사용한다. 기존 MA 번호의 이전 관계는 상세 TODO에 보존했다. **[MA-01a/01c 공통 경계와 최소 기술 실험](docs/features/mobile-app/implementation.md)을 진행했으며 실기·채택·출시는 미완료다.**
 
 - [ ] MA-01~02·06 플랫폼·로컬 저장/파일 교환·무로그인 모바일 자체 프로젝트·오프라인 편집.
 - [ ] MA-08~11 연결 프로젝트/동기화/원격 작업 UI·백그라운드 복귀·선택 푸시·버전 호환.

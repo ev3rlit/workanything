@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/wa-core", "crates/wa-server", "crates/wa-cli", "crates/wa-client", "crates/wa-db", "crates/wa-device", "crates/wa-canvas", "crates/wa-webview", "crates/wa-render", "crates/wa-import", "crates/wa-material", "apps/rust-desktop"]
+members = ["crates/wa-project-store", "crates/wa-core", "crates/wa-server", "crates/wa-cli", "crates/wa-client", "crates/wa-db", "crates/wa-device", "crates/wa-canvas", "crates/wa-webview", "crates/wa-render", "crates/wa-import", "crates/wa-material", "apps/rust-desktop"]
 resolver = "2"
 exclude = ["crates/wa-webview/third_party/accesskit_atspi_common"]
 

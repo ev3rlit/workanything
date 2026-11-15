@@ -1,0 +1,101 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #263247;
+  background: #eef1f5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: white;
+  border-bottom: 1px solid #ced4de;
+}
+nav strong {
+  margin-right: auto;
+}
+button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9edf4;
+  color: inherit;
+  font-size: 20px;
+}
+button:focus-visible {
+  outline: 3px solid #2861bd;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.45;
+}
+.viewport {
+  flex: 1;
+  overflow: auto;
+}
+.board {
+  width: 1100px;
+  height: 900px;
+  position: relative;
+  transform-origin: top left;
+}
+section {
+  position: absolute;
+  border: 1px solid #b6b6a5;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.handle {
+  flex-shrink: 0;
+  border-radius: 0;
+  text-align: left;
+  padding: 0 12px;
+  font-size: 14px;
+  touch-action: none;
+  background: #ffffff55;
+}
+.collaborative-text,
+.cm-editor {
+  flex: 1;
+  min-height: 0;
+  font-size: 18px;
+}
+.cm-scroller {
+  overflow: auto;
+}
+.cm-content {
+  padding: 12px;
+}
+section img {
+  width: 100%;
+  height: calc(100% - 44px);
+  object-fit: contain;
+  background: #fff;
+}
+.unsupported {
+  padding: 16px;
+}
+small {
+  display: block;
+  margin-top: 12px;
+}
+[role="alert"] {
+  padding: 12px;
+  color: #9a281c;
+  background: #fff0ed;
+}

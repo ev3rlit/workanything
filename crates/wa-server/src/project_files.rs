@@ -12,8 +12,6 @@ use std::{
     time::Duration,
 };
 
-const APPLICATION: i32 = 0x57415046; // WAPF
-const VERSION: i32 = 1;
 const RECENTS: &str = "projectFiles";
 
 fn bad(message: &str) -> ApiError {
@@ -28,22 +26,7 @@ fn field<'a>(p: &'a Value, key: &str) -> ApiResult<&'a str> {
         .filter(|s| !s.is_empty())
         .ok_or_else(|| bad("프로젝트 파일 대상을 확인하세요"))
 }
-fn identity(meta: &std::fs::Metadata, _path: &Path) -> ApiResult<String> {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::MetadataExt;
-        Ok(format!("{}:{}", meta.dev(), meta.ino()))
-    }
-    #[cfg(windows)]
-    {
-        use std::hash::{Hash, Hasher};
-        let mut hash = std::collections::hash_map::DefaultHasher::new();
-        same_file::Handle::from_path(_path)
-            .map_err(io)?
-            .hash(&mut hash);
-        Ok(format!("windows:{:016x}", hash.finish()))
-    }
-}
+use wa_project_store::identity;
 
 struct Mount {
     db: Connection,
@@ -260,44 +243,7 @@ impl Registry {
         // A lease on the DB inode conflicts with SQLite on macOS; SQLite's
         // exclusive locking mode in turn retains a journal after a crash.
         // Keep the process lease outside the document, keyed by stable file ID.
-        let home = std::env::var_os("HOME")
-            .or_else(|| std::env::var_os("USERPROFILE"))
-            .unwrap_or_default();
-        let namespace = store::digest(home.to_string_lossy().as_bytes());
-        let directory =
-            std::env::temp_dir().join(format!("workanything-project-locks-{}", &namespace[..16]));
-        if std::fs::symlink_metadata(&directory)
-            .is_ok_and(|m| m.file_type().is_symlink() || !m.is_dir())
-        {
-            return Err(bad("기기 프로젝트 잠금 위치를 확인하세요"));
-        }
-        std::fs::create_dir_all(&directory).map_err(io)?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700))
-                .map_err(io)?;
-        }
-        let lock_path = directory.join(store::digest(id.as_bytes()));
-        if std::fs::symlink_metadata(&lock_path)
-            .is_ok_and(|m| m.file_type().is_symlink() || !m.is_file())
-        {
-            return Err(bad("기기 프로젝트 잠금 파일을 확인하세요"));
-        }
-        let mut options = OpenOptions::new();
-        options.create(true).truncate(false).read(true).write(true);
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::OpenOptionsExt;
-            options.mode(0o600);
-        }
-        let lease = options.open(lock_path).map_err(io)?;
-        if read_only {
-            FileExt::try_lock_shared(&lease)
-        } else {
-            FileExt::try_lock_exclusive(&lease)
-        }
-        .map_err(|_| bad("다른 앱이 이 프로젝트를 사용 중입니다. 해당 앱에서 닫고 다시 여세요"))?;
+        let lease = wa_project_store::lease(&path, read_only)?;
         db.busy_timeout(Duration::from_secs(5))?;
         validate(&db)?;
         db.execute_batch("PRAGMA trusted_schema=OFF; PRAGMA foreign_keys=ON;")?;
@@ -345,16 +291,7 @@ fn descriptor(db: &Connection, session: &str, path: &Path, read_only: bool) -> A
     )
 }
 fn initialize(db: &Connection) -> ApiResult<()> {
-    db.execute_batch(
-        "PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL; PRAGMA trusted_schema=OFF;",
-    )?;
-    owner::initialize(db)?;
-    db.execute_batch(
-        "CREATE TABLE project_asset_hashes(id TEXT PRIMARY KEY,sha256 TEXT NOT NULL);",
-    )?;
-    db.pragma_update(None, "application_id", APPLICATION)?;
-    db.pragma_update(None, "user_version", VERSION)?;
-    Ok(())
+    Ok(wa_project_store::initialize(db)?)
 }
 fn create_document(path: &Path, title: &str) -> ApiResult<()> {
     let db = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
@@ -368,54 +305,7 @@ fn create_document(path: &Path, title: &str) -> ApiResult<()> {
     Ok(())
 }
 fn validate(db: &Connection) -> ApiResult<()> {
-    let app: i32 = db.pragma_query_value(None, "application_id", |r| r.get(0))?;
-    let version: i32 = db.pragma_query_value(None, "user_version", |r| r.get(0))?;
-    if app != APPLICATION || version != VERSION {
-        return Err(bad(
-            "지원하지 않는 프로젝트 형식/버전입니다. 원본을 보존하고 호환되는 앱에서 여세요",
-        ));
-    }
-    let invalid:i64 = db.query_row("SELECT count(*) FROM sqlite_master WHERE type IN ('view','trigger') OR (type='table' AND name NOT IN ('personal_records','personal_documents','personal_assets','personal_commands','personal_events','project_asset_hashes','sqlite_sequence'))",[],|r|r.get(0))?;
-    if invalid != 0 {
-        return Err(bad(
-            "프로젝트에 지원하지 않는 저장 구조가 있습니다. 원본을 보존했습니다",
-        ));
-    }
-    let integrity: String = db.query_row("PRAGMA quick_check", [], |r| r.get(0))?;
-    if integrity != "ok" {
-        return Err(bad("프로젝트 파일이 손상되었습니다. 원본을 보존했습니다"));
-    }
-    let projects = owner::all(db, "projects")?;
-    if projects.len() != 1 {
-        return Err(bad("프로젝트 파일에는 프로젝트 하나가 있어야 합니다"));
-    }
-    let allowed:i64 = db.query_row("SELECT count(*) FROM personal_records WHERE bucket NOT IN ('projects','canvases','meta','pluginHistory','projectBindings','projectDefinitions') OR (bucket='meta' AND id NOT IN ('lastCanvasId'))",[],|r|r.get(0))?;
-    if allowed != 0 {
-        return Err(bad(
-            "프로젝트 파일에 기기 전용 정보가 포함되어 있습니다. 원본을 보존했습니다",
-        ));
-    }
-    for canvas in owner::all(db, "canvases")? {
-        if canvas["projectId"] != projects[0]["id"] {
-            return Err(bad("캔버스의 프로젝트 참조가 올바르지 않습니다"));
-        }
-    }
-    let mut q = db.prepare("SELECT state FROM personal_documents")?;
-    for bytes in q.query_map([], |r| r.get::<_, Vec<u8>>(0))? {
-        crate::integrity::persisted_objects(&bytes?)?;
-    }
-    let mut assets=db.prepare("SELECT a.bytes,h.sha256 FROM personal_assets a LEFT JOIN project_asset_hashes h ON h.id=a.id")?;
-    for entry in assets.query_map([], |r| {
-        Ok((r.get::<_, Vec<u8>>(0)?, r.get::<_, Option<String>>(1)?))
-    })? {
-        let (bytes, hash) = entry?;
-        if hash.as_deref() != Some(store::digest(&bytes).as_str()) {
-            return Err(bad(
-                "프로젝트 첨부의 무결성 검사가 실패했습니다. 원본을 보존했습니다",
-            ));
-        }
-    }
-    Ok(())
+    Ok(wa_project_store::validate(db)?)
 }
 fn export_project(source: &Connection, target: &Path, project: &str) -> ApiResult<()> {
     let output = Connection::open(target)?;
@@ -524,6 +414,47 @@ pub(crate) fn record_location(db: &Connection, bucket: &str, id: &str) -> (Strin
 #[cfg(test)]
 mod tests {
     use super::*;
+    use wa_project_store::VERSION;
+    #[test]
+    fn native_store_and_desktop_owner_exchange_the_same_project() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("mobile.wa");
+        let native = wa_project_store::Project::create(&path, "모바일 원본", "iPad 실험").unwrap();
+        let workspace = native.workspace().unwrap();
+        let canvas = workspace["canvases"][0]["id"].as_str().unwrap().to_owned();
+        let asset = native
+            .put_asset(&canvas, "첨부.txt", "text/plain", "첨부 원문".as_bytes())
+            .unwrap();
+        let command = serde_json::from_value(json!({"protocolVersion":1,"schemaVersion":1,"idempotencyKey":"native","operations":[{"type":"create","object":{"id":"note","kind":"sticky","title":"메모","text":"iPad 한글","x":10,"y":20,"width":200,"height":100,"z":0,"color":"#fff3a3","data":{"opaque":{"keep":true}},"contentVersion":1}}]})).unwrap();
+        let state = wa_core::command(&native.read(&canvas).unwrap().0, &command)
+            .unwrap()
+            .0;
+        native.save(&canvas, &state, |_, _| Ok(())).unwrap();
+        let s = crate::Store::open(&dir.path().join("private.db")).unwrap();
+        let mut files = Registry::new(&dir.path().join("private.db"));
+        assert!(files
+            .manage(&s.db, "openProjectFile", &json!({"path":path}))
+            .is_err());
+        drop(native);
+        let opened = files
+            .manage(&s.db, "openProjectFile", &json!({"path":path}))
+            .unwrap();
+        let session = opened["session"].as_str().unwrap();
+        let db = files.connection(Some(session)).unwrap().unwrap();
+        let read = owner::execute(db, "readDocument", &json!({"id":canvas})).unwrap();
+        assert_eq!(read["objects"][0]["text"], "iPad 한글");
+        let command = json!({"protocolVersion":1,"schemaVersion":1,"idempotencyKey":"desktop","operations":[{"type":"textDelete","id":"note","index":0,"length":7},{"type":"textInsert","id":"note","index":0,"text":"데스크톱 왕복"}]});
+        owner::execute(db, "command", &json!({"id":canvas,"command":command})).unwrap();
+        files
+            .manage(&s.db, "closeProjectFile", &json!({"session":session}))
+            .unwrap();
+        let native = wa_project_store::Project::open(&path).unwrap();
+        let objects =
+            wa_project_store::persisted_objects(&native.read(&canvas).unwrap().0).unwrap();
+        assert_eq!(objects[0].text, "데스크톱 왕복");
+        assert_eq!(objects[0].data["opaque"]["keep"], true);
+        assert_eq!(native.asset(&asset).unwrap().1, "첨부 원문".as_bytes());
+    }
     #[test]
     fn file_roundtrip_copies_isolation_and_private_records() {
         let dir = tempfile::tempdir().unwrap();

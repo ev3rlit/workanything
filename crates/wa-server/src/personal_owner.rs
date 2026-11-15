@@ -48,9 +48,7 @@ impl Capability {
     }
 }
 pub fn initialize(db: &Connection) -> ApiResult<()> {
-    db.execute_batch("CREATE TABLE IF NOT EXISTS personal_records(bucket TEXT NOT NULL,id TEXT NOT NULL,value TEXT NOT NULL,PRIMARY KEY(bucket,id)); CREATE TABLE IF NOT EXISTS personal_documents(id TEXT PRIMARY KEY,state BLOB NOT NULL,revision TEXT NOT NULL); CREATE TABLE IF NOT EXISTS personal_assets(id TEXT PRIMARY KEY,canvas_id TEXT NOT NULL,name TEXT NOT NULL,mime TEXT NOT NULL,bytes BLOB NOT NULL); CREATE TABLE IF NOT EXISTS personal_commands(canvas_id TEXT NOT NULL,key TEXT NOT NULL,digest TEXT NOT NULL,result TEXT NOT NULL,PRIMARY KEY(canvas_id,key));")?;
-    db.execute_batch("CREATE TABLE IF NOT EXISTS personal_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,canvas_id TEXT NOT NULL,delta BLOB NOT NULL,actor TEXT NOT NULL);CREATE INDEX IF NOT EXISTS personal_events_canvas ON personal_events(canvas_id,seq);")?;
-    Ok(())
+    Ok(wa_project_store::initialize_personal(db)?)
 }
 pub fn router() -> Router<App> {
     Router::new().route(
@@ -527,29 +525,13 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
         "documentContext" => {
             let id = field(p, "id")?;
             let canvas = require_canvas(db, id)?;
-            let saved: Option<(Vec<u8>, String)> = db
-                .query_row(
-                    "SELECT state,revision FROM personal_documents WHERE id=?",
-                    [id],
-                    |r| Ok((r.get(0)?, r.get(1)?)),
-                )
-                .optional()?;
-            let (bytes, revision) =
-                saved.unwrap_or_else(|| (wa_core::state(&wa_core::new_doc()), String::new()));
+            let (bytes, revision) = wa_project_store::read_document(db, id)?;
             json!({"id":id,"projectId":canvas["projectId"],"title":canvas["title"],"role":"admin","revision":revision,"state":STANDARD.encode(&bytes),"objects":wa_core::objects(&wa_core::load(&bytes)?)?,"schemaVersion":1})
         }
         "readDocument" | "saveDocument" | "command" => {
             let id = field(p, "id")?;
             require_canvas(db, id)?;
-            let saved: Option<(Vec<u8>, String)> = db
-                .query_row(
-                    "SELECT state,revision FROM personal_documents WHERE id=?",
-                    [id],
-                    |r| Ok((r.get(0)?, r.get(1)?)),
-                )
-                .optional()?;
-            let (mut bytes, mut revision) =
-                saved.unwrap_or_else(|| (wa_core::state(&wa_core::new_doc()), String::new()));
+            let (mut bytes, mut revision) = wa_project_store::read_document(db, id)?;
             let mut command_receipt = None;
             if action == "saveDocument" {
                 let update = STANDARD
@@ -640,7 +622,7 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
             let mut result =
                 json!({"state":STANDARD.encode(&bytes),"revision":revision,"objects":objects});
             if action != "readDocument" {
-                db.execute("INSERT INTO personal_documents VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET state=excluded.state,revision=excluded.revision",params![id,bytes,revision])?;
+                wa_project_store::write_document(db, id, &bytes, &revision)?;
                 let mut canvas = require_canvas(db, id)?;
                 canvas["description"] = crate::dashboard::summary(&objects)["description"].clone();
                 put(db, "canvases", id, &canvas)?;

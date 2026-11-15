@@ -227,6 +227,15 @@ impl From<wa_core::Error> for ApiError {
         Self::bad("VALIDATION_FAILED", &e.to_string())
     }
 }
+impl From<wa_project_store::Error> for ApiError {
+    fn from(error: wa_project_store::Error) -> Self {
+        match error {
+            wa_project_store::Error::Sqlite(error) => error.into(),
+            wa_project_store::Error::Core(error) => error.into(),
+            error => Self::bad("PROJECT_FILE", &error.to_string()),
+        }
+    }
+}
 impl From<std::io::Error> for ApiError {
     fn from(e: std::io::Error) -> Self {
         metrics::get().storage_errors.inc();

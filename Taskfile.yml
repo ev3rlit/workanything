@@ -11,6 +11,58 @@ env:
   WA_TASK_ARGS: '{{.CLI_ARGS}}'
 
 tasks:
+  mobile:setup:
+    desc: iPad 실험 의존성·Rust iOS target 준비 (네트워크, 출시 서명 없음)
+    cmds:
+      - npm install --ignore-scripts
+      - rustup target add aarch64-apple-ios-sim aarch64-apple-ios
+      - cargo fetch --manifest-path apps/mobile/src-tauri/Cargo.toml
+
+  mobile:build:
+    desc: 공통 React 편집기를 사용하는 모바일 실험 웹 빌드
+    cmds:
+      - npm run build --workspace @workanything/mobile
+
+  mobile:icons:
+    desc: 기존 Electron SVG로 실험용 Tauri PNG 생성
+    dir: '{{.ROOT_DIR}}/apps/mobile'
+    cmds:
+      - npx tauri icon ../desktop/icon.svg --png 32 --output src-tauri/icons
+
+  mobile:ios:
+    desc: 격리 Tauri iOS 실험 명령 (예시 task mobile:ios -- init)
+    dir: '{{.ROOT_DIR}}/apps/mobile'
+    cmds:
+      - npx tauri ios {{.CLI_ARGS}}
+
+  mobile:rust:
+    desc: 모바일 Rust host를 iOS Simulator target으로 컴파일 (실행 별도)
+    cmds:
+      - cargo build --manifest-path apps/mobile/src-tauri/Cargo.toml --lib --target aarch64-apple-ios-sim --features tauri/custom-protocol
+
+  test:mobile:
+    desc: 공통 프로젝트 저장과 모바일 capability 회귀
+    cmds:
+      - cargo test -p wa-project-store
+      - cargo test --manifest-path apps/mobile/src-tauri/Cargo.toml --no-default-features
+
+  test:mobile:ui:
+    desc: Chromium 터치 에뮬레이션과 실제 Rust 저장 adapter 왕복 (iPad 인수 아님)
+    cmds:
+      - cargo build --manifest-path apps/mobile/src-tauri/Cargo.toml --no-default-features --bin storage-probe
+      - node scripts/dev/mobile-experiment-e2e.mjs
+
+  test:mobile:simulator:
+    desc: 빌드한 앱을 격리 iPad Simulator에서 XCTest로 실행 (실기/한글 IME 별도)
+    cmds:
+      - node scripts/dev/mobile-simulator.mjs
+
+  mobile:fmt:
+    desc: 모바일 실험과 공통 bridge 파일만 포맷
+    cmds:
+      - npx prettier --write apps/mobile/src apps/mobile/*.json apps/mobile/*.ts apps/mobile/index.html packages/personal-bridge scripts/dev/mobile-experiment-e2e.mjs scripts/dev/mobile-simulator.mjs
+      - cargo fmt --manifest-path apps/mobile/src-tauri/Cargo.toml
+
   skills:check:
     desc: 실제 skills CLI 1.7.4로 대표 스킬 탐색·격리 설치·참조 검사 (Node 22.20+, 최초 네트워크)
     cmds:

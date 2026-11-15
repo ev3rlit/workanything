@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-16",
+  "gitHead": "51318523d5321dc79924097439f89afddbe2cee5",
+  "dirtyWorktree": true,
+  "committed": false,
+  "scope": "MA-01a / minimal MA-01c implemented; MA-01 and MA-01b remain pending physical iPad acceptance",
+  "sources": {
+    "Cargo.lock": "5db19747a2025c6c632ca287804a4d77b91c4a1f8595ecadd32c82f7c8de7a53",
+    "apps/web/package.json": "552a583eff4a6588ec0b56d1ab2973bb3ccda2eaad05871a0a41a4b7c9db3f0b",
+    "apps/web/src/content.tsx": "ddd57aa852ff3d9b420c4b34f262c9614c1e6aff5d76320654dab3df065dbc96",
+    "apps/web/src/document.ts": "18f6bfbe079cc7e1ce0657fb93924ad71602cd071ca3d55a118b54d875bf1ca8",
+    "apps/web/src/personalStore.ts": "24f2b652731fc28fc006df14475abb4333586d2a04812a8ad0e5fa0e67de6d9f",
+    "crates/wa-server/Cargo.toml": "be26aea5fe31ba8e82eb18294fbcf774d0c51aaf11162e7c0efffe29e6747133",
+    "crates/wa-server/src/main.rs": "db4b5beed81f80b8f9babba316b069639d2b5e11ba8e7262afaf81afe22ef14b",
+    "crates/wa-server/src/personal_owner.rs": "f712c1d6f5834bbfa0427077ff4c123c3826cdb4971ae0b337e9efbc8ebfb682",
+    "crates/wa-server/src/project_files.rs": "7146f70d53b24cea0daf408855a66c760471350680c52e796c03ed686baa942a",
+    "package-lock.json": "6ae7e421d1812dedeba9b27304c40e5a79536e7e25f1f63a574f55881498e54b",
+    "apps/mobile/index.html": "13475d7fa41f61ff5f3f9d688b1e7574bfafbe679994281666961796d160232c",
+    "apps/mobile/package.json": "9ef786ba9a19c25a7744c045a2598c4808905f62e6a5f261bc8d3aa230a9acdf",
+    "apps/mobile/src-tauri/Cargo.lock": "1c0ff3cb25ba71a15a0da4ea63b127c03bc2d8b7f6e107f07d0732ce2cae32cb",
+    "apps/mobile/src-tauri/Cargo.toml": "d7244d5ab3047a5c47b5124a3822cd08d716b16d078f70f41c8bf1a8a49315e7",
+    "apps/mobile/src-tauri/build.rs": "ef391e313593f64a45e8540d48de12211f3afdc528bf2db6ad4911de77dddaef",
+    "apps/mobile/src-tauri/icons/32x32.png": "d0e07ecaea2511832f716cf8530c907b30625fde2c82d8e0200f812481218076",
+    "apps/mobile/src-tauri/src/app.rs": "d6f2f8fe67b8e98129175233c3add6680e2215124e2f0d15170dd96b949bb8da",
+    "apps/mobile/src-tauri/src/bin/storage-probe.rs": "e6ac2ac8e8082e623841c8601f0b200b4b1b8e64b26e7d8648bc92c5a14b6abd",
+    "apps/mobile/src-tauri/src/lib.rs": "ce4461c5aa77532a7291da86d2e644ae3e726103bb153be1fddb2f86056f78ea",
+    "apps/mobile/src-tauri/src/storage.rs": "80f3defd6eed1b50f42915721c4b618dfc900022163fe2d1bb50037d3d76bc6f",
+    "apps/mobile/src-tauri/tauri.conf.json": "009af839d7b2abe3df33d7fcd0ab293f14a0f75f91aa16e734b406d307ec14f7",
+    "apps/mobile/src/main.tsx": "8fc353a91059b32ad38273caed5c93b0543b42ec626360b5b70ab537a662e03f",
+    "apps/mobile/src/style.css": "ea602f856c3926bd921e5cb3b4d4a4a5c7c4ba9086ebe9160724913732c49b25",
+    "apps/mobile/tests/MobileExperimentTests.swift": "f918dcd398e7cb40dc635f07b215c2b83ce6c4c7c9d205d8b08f8bc397fe4067",
+    "apps/mobile/tests/project.yml": "c37b1f2851849254c23f0e68983fe41e6269ed07d65394b96328bbb52b286661",
+    "apps/mobile/tsconfig.json": "a96130b45c1c4f77c9ab39004e4b2c280513fd8d1156e8b1c0596d3f8b49ec4a",
+    "apps/mobile/vite.config.ts": "7caf911f123ed643ab3f1d9d6405a5268faa5a3ba31d373942a7ead2a3661566",
+    "apps/web/src/CollaborativeText.tsx": "c2834e8affdcb2f7208865999047315f71e0157389522a48c04721e017a3d8be",
+    "apps/web/src/safeUrl.ts": "0e09a640b09083854b59961ca2764b00e4d4a72e19083bb6cdbde5823d97a99b",
+    "crates/wa-project-store/Cargo.toml": "fdd00836055eb26e5629734a64d763d2b7213c22dc72786cdd45a6e77dd0cbaa",
+    "crates/wa-project-store/src/lease.rs": "a092ea4d1ce6224e569fe7234e7e1ec0bcdf51a6e07a89999741457c5840c0a0",
+    "crates/wa-project-store/src/lib.rs": "68f5f08624381a08d803ab7dd5b1fcfc88dc20c36f577362c952244e1b096552",
+    "crates/wa-project-store/src/project.rs": "2c8306da447abb602e49043d809bd4b6886f82472b4f6c28fd9689ca30b7d6a7",
+    "crates/wa-project-store/tests/roundtrip.rs": "a46b4291c870c5910ae6f3cab2e38e0a448ae45a1943df851eb254349e7fca0b",
+    "packages/personal-bridge/package.json": "e07e7fa8367e76af5368d7406bdad68467bcc01b6d1c7c0df92d1f4e8dc1f970",
+    "packages/personal-bridge/src/index.ts": "2ea72f9b6ae392097cf993158a3875ebd482a051d4f9ec215a5b583f7dcbb162",
+    "scripts/dev/mobile-experiment-e2e.mjs": "01178aa995701509a3c05a649593a3ee38406e6e27bf6e6014c3f1f08984b7ce",
+    "scripts/dev/mobile-simulator.mjs": "8f5122895c389b44cc6770fcf9a39c1587dac2074a6294fde198496c8db44778",
+    "Cargo.toml": "f5de24fe3f131f72f2b004a7e398af74b72bb3e8544cbc1502c54fc2e2783b3b",
+    "package.json": "87bf92f79b4bbc41efa4cbbd87fb1bc2cfc4d2bd1b5b40fa6bf4310420ab731b",
+    "Taskfile.yml": "a226ca708c6f9b6b1d5d4ea0a4fc444e51c7345add25d5deb68854b281a93b9b"
+  },
+  "browserNativeElectron": {
+    "ok": true,
+    "environment": "Chromium emulation + macOS Rust adapter + Electron; NOT iPad",
+    "sourceProject": ".analysis/mobile-app/simulator-1794766263510/simulator.wa",
+    "checks": [
+      "Chromium touch focus + Korean Unicode input -> real native Rust/SQLite commit (not native IME)",
+      "touch emulation move + shared Yjs undo/redo",
+      "network disabled editing; portrait/landscape/narrow screenshots (browser viewport only)",
+      "SIGKILL native owner after commit -> reopen same .wa; document/image bytes/opaque payload retained",
+      "new Electron profile opens copied .wa; real editor changes -> native mobile adapter reopens; image and opaque payload preserved"
+    ],
+    "errors": []
+  },
+  "simulator": {
+    "ok": true,
+    "device": "B34174D6-A8CA-49F3-9FDE-A0F4D64B8942",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+    "app": "/Users/danghamo/Documents/gituhb/workanything/apps/mobile/src-tauri/gen/apple/build/arm64-sim/WorkAnything Mobile Experiment.app",
+    "container": "/Users/danghamo/Library/Developer/CoreSimulator/Devices/B34174D6-A8CA-49F3-9FDE-A0F4D64B8942/data/Containers/Data/Application/29E5BD4E-252E-42E2-9B60-48B5A4742550",
+    "projectFile": "/Users/danghamo/Documents/gituhb/workanything/.analysis/mobile-app/simulator-1794766701357/simulator.wa",
+    "importedFrom": "/Users/danghamo/Documents/gituhb/workanything/.analysis/mobile-app/1794766561387/mobile.wa",
+    "finalStop": "SIGKILL of the exact experiment app PID from this simulator launchctl",
+    "scope": "iPad Simulator only; XCTest text insertion is not Korean IME; real iPad untested",
+    "exitCode": 0
+  },
+  "returnedContent": {
+    "projectBytes": 57344,
+    "note": {
+      "color": "#fff3a3",
+      "contentVersion": 1,
+      "data": {
+        "review": {
+          "comments": {},
+          "namespace": "workanything.review.v1",
+          "votes": {}
+        }
+      },
+      "height": 200,
+      "id": "note",
+      "kind": "sticky",
+      "parentId": null,
+      "text": " simulator-inputElectron에서 수정한 한글",
+      "title": "note",
+      "width": 320,
+      "x": 220,
+      "y": 220,
+      "z": 0
+    },
+    "opaque": {
+      "color": "#fff3a3",
+      "contentVersion": 1,
+      "data": {
+        "future": {
+          "value": [
+            1,
+            2,
+            3
+          ]
+        },
+        "review": {
+          "comments": {},
+          "namespace": "workanything.review.v1",
+          "votes": {}
+        }
+      },
+      "height": 200,
+      "id": "opaque",
+      "kind": "plugin:future.card",
+      "parentId": null,
+      "text": "원본 보존",
+      "title": "opaque",
+      "width": 320,
+      "x": 40,
+      "y": 300,
+      "z": 0
+    },
+    "assetSha256": "d0e07ecaea2511832f716cf8530c907b30625fde2c82d8e0200f812481218076",
+    "assetBytes": 762
+  },
+  "desktopRegression": {
+    "checks": [
+      "native cancel: no file/recent created",
+      "native new file → real sticky input → save; 3 canvases and attachment",
+      "save as: independent copy with preserved internal IDs",
+      "real CLI reads and edits the selected project file; same-ID copy stays unchanged",
+      "folder start: create once, next selection opens existing project",
+      "app closed: real CLI starts sibling owner, reads project, closes owned process",
+      "closed single file → new directory/fresh profile: 3 canvases, CRDT, attachment, disconnected logical links survive",
+      "root/overview menu Escape restores focus; an empty project keeps direct canvas creation without obsolete instructions",
+      "switching from expanded templates to a read-only file resets the expansion and disables creation",
+      "legacy project → file: both canvases, CRDT and attachment migrate; original and unrelated project remain intact"
+    ],
+    "errors": [],
+    "output": "/Users/danghamo/Documents/gituhb/workanything/.analysis/local-project-files/1794765673670",
+    "mode": "production web in development Electron host",
+    "platform": "darwin"
+  },
+  "notRun": [
+    "physical iPad",
+    "native Korean IME composition",
+    "external keyboard/pointer/Pencil",
+    "VoiceOver",
+    "OS Files import/export UI",
+    "Android",
+    "full task check",
+    "full collaboration acceptance",
+    "performance/memory/battery"
+  ],
+  "postSigkillRelaunch": {
+    "observed": true,
+    "pid": 89808,
+    "screenshot": "docs/screenshots/mobile-app-2026-11-16/simulator-after-sigkill.png",
+    "scope": "same iPad Simulator; bundled assets; no frontend server"
+  }
+}
