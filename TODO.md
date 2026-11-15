@@ -1,5 +1,21 @@
 # WorkAnything TODO
 
+## 신규 피처 — 모바일 커넥션 (2026-11-16)
+
+[연결 기획](docs/features/mobile-connection/README.md)·[MC TODO](docs/features/mobile-connection/TODO.md)·[Orca/Codex 조사](docs/features/mobile-connection/research.md). 모바일 앱에서 연결 계층을 분리했다. 초기 방식은 PC가 먼저 연결하는 리버스 터널+릴레이이며 사용자에게는 **내 머신 연결** 하나로 제공한다. 실행·저장은 지정한 사용자 머신이 담당한다. **기획만 작성, 구현 미착수.**
+
+- [ ] MC-01~04 공통 계약·여러 머신 식별·페어링/권한·리버스 터널/릴레이·재접속.
+- [ ] MC-05~06 문서/첨부 동기화·오프라인 복구·외부 에이전트 원격 작업·중복 실행 방지.
+- [ ] MC-07~11 외부망/보안·협업/장애·자체 호스팅·실제 앱 공동 인수·운영/성능.
+
+## 신규 피처 — 모바일 앱 (2026-11-15, 11-16 범위 분리)
+
+[앱 기획](docs/features/mobile-app/README.md)·[MA TODO](docs/features/mobile-app/TODO.md)는 모바일 자체 프로젝트·캔버스 UX·영속 저장·파일 교환·앱 수명·출시를 담당한다. 연결 기능은 위 모바일 커넥션에 의존하며 모바일 자체 작업은 PC 연결 없이 사용한다. 기존 MA 번호의 이전 관계는 상세 TODO에 보존했다. **구현 미착수.**
+
+- [ ] MA-01~02·06 플랫폼·로컬 저장/파일 교환·무로그인 모바일 자체 프로젝트·오프라인 편집.
+- [ ] MA-08~11 연결 프로젝트/동기화/원격 작업 UI·백그라운드 복귀·선택 푸시·버전 호환.
+- [ ] MA-12·16 실제 파일 왕복·iOS/Android·기존 기능 회귀·앱 출시 인수. 연결 통합은 MC 공동 인수 필요.
+
 ## 신규 피처 — 로컬 프로젝트 파일 (2026-11-14)
 
 사용자가 선택한 `프로젝트 목록 → 프로젝트 안의 캔버스 목록`과 추가/생성·편집기 복귀를 구현했다. [UX](docs/features/local-project-files/ux.md)·[구현·실행 경계](docs/features/local-project-files/implementation.md)를 따른다. macOS source Electron의 실제 파일·CLI·복원과 단위/협업 회귀를 확인했으며 전체 플랫폼 인수는 미완료다.
