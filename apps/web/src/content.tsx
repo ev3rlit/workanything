@@ -56,6 +56,7 @@ import { codeReference } from "./objectViews";
 import "./object-views.css";
 import ImageViewport from "./ImageViewport";
 import { useAssetSource } from "./useAssetSource";
+import { isImageDataUrl } from "./imageInput";
 const DataObjects = lazy(() => import("./DataObjectView"));
 const DesignSystemObject = lazy(() => import("./DesignSystemObject"));
 const UiDesignObject = lazy(() => import("./UiDesignObject"));
@@ -704,10 +705,15 @@ export function Media({
   session: DocumentSession;
 }) {
   const [failed, setFailed] = useState(false);
-  const url = safeUrl(object.data.url);
+  const url =
+    object.kind === "image" && isImageDataUrl(object.data.url)
+      ? object.data.url
+      : safeUrl(object.data.url);
   const { source, error, loading, retry, attempt } = useAssetSource(
     url,
     session.auth.token,
+    session.auth.projectSession ?? null,
+    object.kind === "image",
   );
   useEffect(() => setFailed(false), [url, attempt]);
   if (!url || failed || error)

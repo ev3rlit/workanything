@@ -230,6 +230,7 @@ export async function uploadSessionAsset(
   name: string,
   session: { personal: boolean; canvasId: string; auth: Auth },
   projectId: string,
+  imageInput = false,
 ): Promise<{ id: string; url: string; mime?: string }> {
   if (session.personal)
     return (await import("./personalStore")).putPersonalAsset(
@@ -237,9 +238,10 @@ export async function uploadSessionAsset(
       session.canvasId,
       name,
       session.auth.projectSession ?? null,
+      imageInput,
     );
   const form = new FormData();
-  form.append("file", file, name);
+  form.append(imageInput ? "imageInput" : "file", file, name);
   const response = await fetchApi(
     `/projects/${projectId}/assets`,
     session.auth.token,

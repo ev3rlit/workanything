@@ -421,7 +421,9 @@ impl Resolver<'_> {
                 .map_err(|_| bad("상대 자산 기준 경로를 확인하세요"))?
                 .to_string()
         };
-        let (bytes, mime) = if url.starts_with("data:") {
+        let (bytes, mime) = if url.to_ascii_lowercase().starts_with("data:image/") {
+            crate::image_input::decode(&url)?
+        } else if url.starts_with("data:") {
             let data = data_url::DataUrl::process(&url).map_err(|_| bad("data URL 형식 오류"))?;
             let mime = data.mime_type().to_string();
             let (bytes, _) = data

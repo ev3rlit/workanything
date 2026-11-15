@@ -254,8 +254,11 @@ export default function TransferPanel({
   }
   async function apply() {
     if (!report) return;
+    const prepared = await Promise.all(
+      report.objects.map((object) => session.prepareImage(object)),
+    );
     const replacements = new Map<string, string>();
-    mapStrings(report.objects, (s) => {
+    mapStrings(prepared, (s) => {
       if (s.startsWith("data:image/")) replacements.set(s, "");
       for (const resource of report.resources ?? [])
         if (s.includes(resource.url)) replacements.set(resource.url, "");
@@ -273,7 +276,7 @@ export default function TransferPanel({
         ),
       );
     }
-    const values = mapStrings(report.objects, (s) => {
+    const values = mapStrings(prepared, (s) => {
       for (const [source, target] of replacements)
         s = s.replaceAll(source, target);
       return s;
@@ -295,7 +298,7 @@ export default function TransferPanel({
           refs: [...refs],
         };
     }
-    applyImported(session, values);
+    await applyImported(session, values);
     setMessages([
       `${values.length}개 오브젝트를 캔버스에 추가했습니다. 서버 저장 상태를 확인하세요.`,
     ]);

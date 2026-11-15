@@ -1,5 +1,7 @@
 # 화면 참고 자료
 
+[Base64 이미지 입력](base64-images-2026-11-16/README.md)은 PNG·JPEG·WebP의 CLI/GUI 입력, 기존 이미지 읽기 전용 표시, 단일 `.wa` 이동과 팀 두 사용자 화면 검증을 기록한다.
+
 [캔버스 이미지 위 직접 자르기](image-inline-crop-2026-11-15/README.md)는 별도 창을 제거한 최신 동작, 배율·선택 위치 보존·터치·Esc·원격 위치 변경 보호와 실제 설치 파일 검증을 기록한다.
 
 [GPT Intelligence UI](gpt-intelligence-ui-2026-11-15/README.md)는 외부 에이전트 생성 요금 비교·작업 탐색의 생산 웹·Electron 실제 화면과 입력·저장·협업 근거를 연결한다.

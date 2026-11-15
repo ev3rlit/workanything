@@ -12,6 +12,7 @@ mod device;
 mod device_relay;
 mod extension_device;
 mod identity;
+mod image_input;
 mod imports;
 mod integrity;
 mod live_browser;

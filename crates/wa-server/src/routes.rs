@@ -617,6 +617,7 @@ async fn upload_asset(
         .map_err(|_| ApiError::bad("VALIDATION_FAILED", "multipart 형식 오류"))?
         .ok_or_else(|| ApiError::bad("VALIDATION_FAILED", "파일 누락"))?;
     let name = field.file_name().unwrap_or("attachment").to_owned();
+    let image_input = field.name() == Some("imageInput");
     let mime = field
         .content_type()
         .unwrap_or("application/octet-stream")
@@ -630,6 +631,9 @@ async fn upload_asset(
             "ASSET_TOO_LARGE",
             "첨부파일은 최대 16MiB입니다",
         ));
+    }
+    if image_input {
+        crate::image_input::inspect(&bytes, &mime)?;
     }
     let id = store::id();
     app.assets.put(&project, &id, &bytes).await?;

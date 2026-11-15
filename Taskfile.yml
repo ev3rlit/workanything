@@ -544,6 +544,11 @@ tasks:
     cmds:
       - node scripts/dev/local-projects-e2e.mjs
 
+  test:base64-images:ui:
+    desc: 준비된 웹·debug Rust로 격리 Electron Base64 입력·CLI·첨부 이동 인수
+    cmds:
+      - node scripts/dev/base64-images-e2e.mjs
+
   test:project-files:e2e:
     desc: 격리 Electron 프로젝트 폴더·편집 왕복·충돌 복구 인수
     cmds:

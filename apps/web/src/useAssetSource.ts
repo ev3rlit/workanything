@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { isStoredAsset, readAsset } from "./assetSource";
+import { decodeImageInput, isImageDataUrl } from "./imageInput";
 
 /** Resolve private attachments without exposing a credential-bearing URL. */
-export function useAssetSource(url: string | null, token: string) {
+export function useAssetSource(
+  url: string | null,
+  token: string,
+  projectSession?: string | null,
+  image = false,
+) {
   const [source, setSource] = useState(""),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(false),
@@ -13,7 +19,8 @@ export function useAssetSource(url: string | null, token: string) {
     setError("");
     setLoading(false);
     if (!url) return;
-    if (!isStoredAsset(url)) {
+    const inlineImage = image && isImageDataUrl(url);
+    if (!inlineImage && !isStoredAsset(url)) {
       setSource(url);
       return;
     }
@@ -21,7 +28,11 @@ export function useAssetSource(url: string | null, token: string) {
     let active = true,
       blobUrl = "";
     setLoading(true);
-    void readAsset(url, token, controller.signal)
+    void (
+      inlineImage
+        ? decodeImageInput(url)
+        : readAsset(url, token, controller.signal, projectSession)
+    )
       .then((blob) => {
         blobUrl = URL.createObjectURL(blob);
         if (active) setSource(blobUrl);
@@ -46,6 +57,6 @@ export function useAssetSource(url: string | null, token: string) {
       controller.abort();
       if (blobUrl) URL.revokeObjectURL(blobUrl);
     };
-  }, [url, token, attempt]);
+  }, [url, token, attempt, projectSession, image]);
   return { source, error, loading, retry, attempt };
 }

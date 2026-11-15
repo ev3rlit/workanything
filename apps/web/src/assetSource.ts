@@ -16,8 +16,10 @@ export async function readAsset(
   value: string,
   token: string,
   signal?: AbortSignal,
+  projectSession?: string | null,
 ): Promise<Blob> {
-  if (value.startsWith(PERSONAL_ASSET_PREFIX)) return readPersonalAsset(value);
+  if (value.startsWith(PERSONAL_ASSET_PREFIX))
+    return readPersonalAsset(value, projectSession);
   const url = new URL(value, location.origin);
   const stored = isStoredAsset(value);
   if (!token && url.pathname.startsWith("/api/assets/"))

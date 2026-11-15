@@ -260,6 +260,10 @@ impl Store {
         let canvas = id();
         let revision = id();
         let empty = wa_core::state(&wa_core::new_doc());
+        let tx = rusqlite::Transaction::new_unchecked(
+            &self.db,
+            rusqlite::TransactionBehavior::Immediate,
+        )?;
         let state = if initial_objects.is_empty() {
             empty
         } else {
@@ -273,6 +277,9 @@ impl Store {
                     .map(|object| wa_core::Operation::Create { object })
                     .collect(),
             };
+            let command = crate::image_input::normalize(&command, &[], |bytes, mime| {
+                crate::image_input::team(&self.db, project, bytes, mime)
+            })?;
             let (state, _, objects) = wa_core::command(&empty, &command)?;
             // Templates are untrusted input and use the same extension boundary
             // as an ordinary command. No package is installed or run here.
@@ -286,6 +293,7 @@ impl Store {
             "INSERT INTO canvases VALUES(?,?,?,?,?,?)",
             params![canvas, project, title.trim(), state, revision, now()],
         )?;
+        tx.commit()?;
         Ok(
             json!({"canvas":{"id":canvas,"title":title.trim(),"projectId":project,"revision":revision}}),
         )
@@ -531,6 +539,14 @@ impl Store {
             .map(|cmd| crate::snapshots::restore_target(self, user, canvas, cmd))
             .transpose()?
             .flatten();
+        let normalized = command
+            .map(|cmd| {
+                crate::image_input::normalize(cmd, &before_objects, |bytes, mime| {
+                    crate::image_input::team(&self.db, &project, bytes, mime)
+                })
+            })
+            .transpose()?;
+        let command = normalized.as_ref();
         let (new, delta, objects) = if let Some((target, _)) = &restoration {
             wa_core::restore(&bytes, target)?
         } else if let Some(command) = command {
@@ -540,6 +556,14 @@ impl Store {
             let (new, objects) = wa_core::merge(&bytes, update)?;
             (new, update.to_vec(), objects)
         };
+        crate::image_input::check_change(
+            &self.db,
+            "team",
+            canvas,
+            &before_objects,
+            &objects,
+            restoration.is_some(),
+        )?;
         if initialization && delta.len() <= 2 {
             return Err(ApiError::bad(
                 "ALREADY_INITIALIZED",

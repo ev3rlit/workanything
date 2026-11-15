@@ -1,4 +1,9 @@
 import * as Y from "yjs";
+import {
+  isImageDataUrl,
+  needsImageInput,
+  prepareImageInput,
+} from "./imageInput";
 import { IndexeddbPersistence } from "y-indexeddb";
 import {
   Awareness,
@@ -7,6 +12,8 @@ import {
 } from "y-protocols/awareness";
 import {
   authScope,
+  api,
+  uploadSessionAsset,
   normalizeServerUrl,
   registerAuth,
   type Auth,
@@ -1475,6 +1482,35 @@ export class DocumentSession {
     const current = this.objects.get(id);
     if (
       current &&
+      (patch.kind ?? current.get("kind")) === "image" &&
+      (patch.data !== undefined || patch.kind !== undefined)
+    ) {
+      const old = objectFromMap(current);
+      const next = {
+        ...old,
+        ...patch,
+        data: patch.data ? patchedData(old.data, patch.data, false) : old.data,
+      };
+      if (needsImageInput(next, old))
+        return this.prepareImage(next, old).then(async (prepared) => {
+          if (
+            !this.objects.has(id) ||
+            !sameJson(objectFromMap(this.objects.get(id)!), old)
+          )
+            throw Error(
+              "이미지 저장 중 오브젝트가 변경되었습니다. 현재 값을 확인하고 다시 시도하세요.",
+            );
+          this.undoManager.stopCapturing();
+          try {
+            // Re-enter the normal UI/extension validation with stored refs.
+            await this.update(id, { ...patch, data: prepared.data });
+          } finally {
+            this.undoManager.stopCapturing();
+          }
+        });
+    }
+    if (
+      current &&
       (["ui-screen", "ui-design"].includes(String(current.get("kind"))) ||
         ["ui-screen", "ui-design"].includes(patch.kind ?? ""))
     ) {
@@ -1601,6 +1637,7 @@ export class DocumentSession {
     if (
       this.editable &&
       !this.viewOnly &&
+      !isImageDataUrl(sourceUrl) &&
       !object.data.locked &&
       (stored?.sourceUrl !== sourceUrl ||
         stored.width !== size.width ||
@@ -1654,6 +1691,20 @@ export class DocumentSession {
   replaceData(id: string, data: ObjectData): void | Promise<void> {
     const map = this.objects.get(id);
     if (!map) return;
+    const oldImage = objectFromMap(map);
+    if (needsImageInput({ ...oldImage, data }, oldImage))
+      return this.prepareImage({ ...oldImage, data }, oldImage).then(
+        (prepared) => {
+          if (
+            !this.objects.has(id) ||
+            !sameJson(objectFromMap(this.objects.get(id)!), oldImage)
+          )
+            throw Error(
+              "이미지 저장 중 오브젝트가 변경되었습니다. 다시 확인하세요.",
+            );
+          return this.replaceData(id, prepared.data);
+        },
+      );
     const previous = map.get("data"),
       previousJson =
         previous instanceof Y.Map
@@ -1703,7 +1754,53 @@ export class DocumentSession {
     }
     apply();
   }
-  add(value: CanvasObject) {
+  async prepareImage(
+    value: CanvasObject,
+    before?: CanvasObject,
+  ): Promise<CanvasObject> {
+    if (!needsImageInput(value, before)) return value;
+    if (this.disposed || !this.editable || this.viewOnly)
+      throw Error("이미지를 저장할 편집 권한이 필요합니다.");
+    const permission = this.permissionVersion;
+    const project = this.personal
+      ? ""
+      : (
+          await api<{ projectId: string }>(
+            `/canvases/${this.canvasId}`,
+            this.auth.token,
+          )
+        ).projectId;
+    const prepared = await prepareImageInput(
+      value,
+      async (blob) => {
+        if (
+          this.disposed ||
+          !this.editable ||
+          this.viewOnly ||
+          permission !== this.permissionVersion
+        )
+          throw Error("문서 상태가 변경되어 이미지 저장을 취소했습니다.");
+        return (await uploadSessionAsset(blob, "image", this, project, true))
+          .url;
+      },
+      before,
+    );
+    if (
+      this.disposed ||
+      !this.editable ||
+      this.viewOnly ||
+      permission !== this.permissionVersion
+    )
+      throw Error("문서 상태가 변경되어 이미지 적용을 취소했습니다.");
+    return prepared;
+  }
+  add(value: CanvasObject): void | Promise<void> {
+    if (needsImageInput(value))
+      return this.prepareImage(value).then((prepared) => {
+        if (this.objects.has(value.id))
+          throw Error("이미 존재하는 오브젝트 ID입니다.");
+        this.add(prepared);
+      });
     this.undoManager.stopCapturing();
     this.transact(() => insertObject(this.doc, value));
     this.undoManager.stopCapturing();

@@ -44,6 +44,16 @@ wa context --canvas <canvas-id> --ids <생성한-id>
 
 ## 기존 오브젝트 수정
 
+### Base64 이미지 입력
+
+지원 버전에서는 `kind: "image"`의 `data.url`에 `data:image/png;base64,...`, `data:image/jpeg;base64,...`, `data:image/webp;base64,...`를 넣어 위 `apply` 또는 `object create`·`object patch`를 사용할 수 있다. 큰 문자열은 셸 인자가 아닌 UTF-8 JSON 입력 파일에 둔다. PNG·JPEG·WebP만 지원하며 SVG는 제외한다. 디코딩 후 최대 8MiB, 가로/세로 최대 8,192, 전체 최대 1,600만 픽셀이다. MIME과 실제 파일 형식·손상 여부도 검사한다.
+
+저장 owner가 입력을 디코딩하고 현재 개인/팀/열린 `.wa`의 첨부 저장소에 넣는다. 결과의 `data.url`은 `personal-asset:...` 또는 `/api/assets/...`이고, 같은 원본의 `imageSize.sourceUrl`·`imageView.sourceUrl`도 첨부 참조가 된다. `.wa`에서는 바이트가 파일 내부에 포함된다. 새 Base64를 CRDT에 직접 넣거나 SQLite에 쓰지 않는다. 별도 팀 업로드를 개인 파일 입력의 대안으로 시도하지 않는다.
+
+성공 후 같은 연결로 `context`를 읽어 첨부 참조를 확인한다. 같은 명령의 재시도는 원래 payload·idempotency key를 그대로 사용한다. 응답의 정규화된 참조를 같은 키의 새 payload로 바꾸지 않는다. 기존 Base64는 표시할 수 있지만 읽기만으로 일괄 변환하지 않는다. 설치본이 이 입력을 지원하지 않으면 필요한 업데이트를 알리고 사용자 승인 없이 앱을 설치·교체하지 않는다.
+
+### 필드 수정
+
 위치·크기·스타일은 `wa object patch --help`에서 허용 필드와 revision 옵션을 확인하고 필요한 값만 바꾼다. 본문은 `text-insert`·`text-delete`의 UTF-16 code unit 위치를 사용한다. 이모지 내부 경계를 자르거나 `patch`로 공동 본문을 통째로 교체하지 않는다. 구조·여러 필드 변경은 같은 공통 Command에 묶어 의도와 undo 단위를 유지한다.
 
 전체 `data` 필드를 갱신할 경우 현재 anchor·연결·다른 사람의 값을 보존한다. revision이 달라졌으면 현재 값과 요청 의도를 다시 비교한다. 다른 사람의 변경을 원래 snapshot으로 덮어쓰지 않는다.

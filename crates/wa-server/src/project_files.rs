@@ -509,7 +509,7 @@ pub(crate) fn record_location(db: &Connection, bucket: &str, id: &str) -> (Strin
     }
     let scoped = matches!(
         bucket,
-        "transfers" | "agents.runs" | "agents.receipts" | "projectViews"
+        "transfers" | "agents.runs" | "agents.receipts" | "projectViews" | "image-input-history"
     );
     (
         "wa_private.personal_records".into(),

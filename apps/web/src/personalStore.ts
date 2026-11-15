@@ -256,16 +256,38 @@ export async function createPersonalCanvas(
   };
   // Prepare the new, still-unpublished document before publishing its metadata.
   // A failed creation can remove only this freshly allocated database, never an opened canvas.
+  const assets: PersonalAsset[] = [];
+  const { prepareImageInput } = await import("./imageInput");
+  const prepared = await Promise.all(
+    initialObjects.map((object) =>
+      prepareImageInput(object, async (blob) => {
+        const id = crypto.randomUUID(),
+          url = `${PERSONAL_ASSET_PREFIX}${id}`;
+        assets.push({
+          id,
+          url,
+          canvasId: canvas.id,
+          name: "image",
+          mime: blob.type,
+          size: blob.size,
+          blob,
+        });
+        return url;
+      }),
+    ),
+  );
   if (initialObjects.length)
-    await initializePersonalCanvasDocument(canvas.id, initialObjects);
+    await initializePersonalCanvasDocument(canvas.id, prepared);
   try {
     await transaction(
-      ["projects", "canvases", "meta"],
+      ["projects", "canvases", "meta", "assets"],
       "readwrite",
       async (tx) => {
         if (!(await request(tx.objectStore("projects").get(projectId))))
           throw new Error("개인 프로젝트를 찾을 수 없습니다.");
         await request(tx.objectStore("canvases").put(canvas, canvas.id));
+        for (const asset of assets)
+          await request(tx.objectStore("assets").put(asset, asset.id));
         await request(tx.objectStore("meta").put(canvas.id, "lastCanvasId"));
       },
     );
@@ -476,6 +498,7 @@ export async function putPersonalAsset(
   canvasId: string,
   name = "첨부",
   selectedSession = projectSession,
+  imageInput = false,
 ): Promise<Omit<PersonalAsset, "blob">> {
   const session = selectedSession;
   if (hasDesktopPersonalStore()) {
@@ -490,6 +513,7 @@ export async function putPersonalAsset(
         name,
         mime: blob.type || "application/octet-stream",
         base64: btoa(binary),
+        imageInput,
       },
       session,
     );

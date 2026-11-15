@@ -513,18 +513,24 @@ export function remapObjects(
     };
   });
 }
-export function applyImported(
+export async function applyImported(
   session: DocumentSession,
   objects: CanvasObject[],
   preserveIds = false,
 ) {
   if (!session.editable) throw new Error("편집 권한이 필요합니다.");
   const safe = normalizeImportedReviews(objects);
-  const values = preserveIds ? safe : remapObjects(safe);
+  const values = await Promise.all(
+    (preserveIds ? safe : remapObjects(safe)).map((object) =>
+      session.prepareImage(object),
+    ),
+  );
   validateImport(values);
   assertIdeObjectSet(values);
   if (values.some((o) => session.objects.has(o.id)))
     throw new Error("이미 존재하는 오브젝트 ID가 있습니다.");
+  if (!session.editable || session.viewOnly)
+    throw Error("편집 권한이 필요합니다.");
   session.undoManager.stopCapturing();
   session.transact(() => values.forEach((o) => insertObject(session.doc, o)));
   session.undoManager.stopCapturing();

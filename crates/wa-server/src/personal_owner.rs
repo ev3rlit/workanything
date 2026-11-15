@@ -389,6 +389,9 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
                         .map(|object| wa_core::Operation::Create { object })
                         .collect(),
                 };
+                let command = crate::image_input::normalize(&command, &[], |bytes, mime| {
+                    crate::image_input::personal(db, id, bytes, mime)
+                })?;
                 let (state, _, objects) = wa_core::command(&empty, &command)?;
                 crate::plugins::validate_personal_change(db, id, &empty, &objects, Some(&command))?;
                 // execute owns the surrounding transaction, including the new
@@ -483,6 +486,9 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
                     "첨부파일은 최대 16MiB입니다",
                 ));
             }
+            if p["imageInput"].as_bool() == Some(true) {
+                crate::image_input::inspect(&bytes, mime)?;
+            }
             let id = store::id();
             db.execute(
                 "INSERT INTO personal_assets VALUES(?,?,?,?,?)",
@@ -550,6 +556,14 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
                     .decode(p["state"].as_str().unwrap_or(""))
                     .map_err(|_| ApiError::bad("DOCUMENT_BYTES", "문서 형식 오류"))?;
                 let (merged, objects) = wa_core::merge(&bytes, &update)?;
+                crate::image_input::check_change(
+                    db,
+                    "personal",
+                    id,
+                    &wa_core::objects(&wa_core::load(&bytes)?)?,
+                    &objects,
+                    false,
+                )?;
                 crate::plugins::validate_personal_change(db, id, &bytes, &objects, None)?;
                 if merged != bytes {
                     bytes = merged;
@@ -587,7 +601,20 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
                         "문서를 다시 읽고 변경 의도를 확인하세요",
                     ));
                 }
+                let cmd = crate::image_input::normalize(
+                    &cmd,
+                    &wa_core::objects(&wa_core::load(&bytes)?)?,
+                    |bytes, mime| crate::image_input::personal(db, id, bytes, mime),
+                )?;
                 let applied = wa_core::command(&bytes, &cmd)?;
+                crate::image_input::check_change(
+                    db,
+                    "personal",
+                    id,
+                    &wa_core::objects(&wa_core::load(&bytes)?)?,
+                    &applied.2,
+                    false,
+                )?;
                 crate::plugins::validate_personal_change(db, id, &bytes, &applied.2, Some(&cmd))?;
                 bytes = applied.0;
                 let actor = match get(db, "meta", "workerId")? {
@@ -668,6 +695,34 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn base64_image_command_stores_attachment_not_document_string() {
+        let directory = tempfile::tempdir().unwrap();
+        let s = store::Store::open(&directory.path().join("personal.db")).unwrap();
+        let space = execute(&s.db, "ensurePersonalWorkspace", &Value::Null).unwrap();
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::DynamicImage::new_rgb8(2, 3)
+            .write_to(&mut png, image::ImageFormat::Png)
+            .unwrap();
+        let url = format!(
+            "data:image/png;base64,{}",
+            STANDARD.encode(png.into_inner())
+        );
+        let cmd = json!({"id":space["lastCanvasId"],"command":{"protocolVersion":1,"schemaVersion":1,"idempotencyKey":"base64","operations":[{"type":"create","object":{"id":"image","kind":"image","x":0,"y":0,"width":100,"height":150,"data":{"url":url,"imageSize":{"sourceUrl":url,"width":2,"height":3}}}}]}});
+        let changed = execute(&s.db, "command", &cmd).unwrap();
+        assert!(changed["objects"][0]["data"]["url"]
+            .as_str()
+            .unwrap()
+            .starts_with("personal-asset:"));
+        assert!(!changed["objects"].to_string().contains("data:image"));
+        assert_eq!(changed, execute(&s.db, "command", &cmd).unwrap());
+        assert_eq!(
+            s.db.query_row("SELECT count(*) FROM personal_assets", [], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            1
+        );
+    }
     #[test]
     fn personal_unknown_extension_preserves_payload_and_allows_geometry() {
         let directory = tempfile::tempdir().unwrap();

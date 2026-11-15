@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "checks": [
+    "실제 CLI apply PNG/JPEG/WebP → .wa 첨부·크롭/치수 참조 정규화 → Electron 표시; 동일 명령 재시도 중복 없음",
+    "실제 Electron 속성 입력 → 첨부 저장 후 적용; 손상 Base64 거부와 이전 참조 보존",
+    "같은 프로젝트/캔버스 ID 사본의 명령·첨부 세션 격리",
+    "앱 종료 → .wa 하나를 새 디렉터리로 복사 → 새 프로필에서 이미지 3개 표시·내장 첨부 4개 보존",
+    "기존 Base64 6개 실제 디코딩·읽기 전용 표시; 문서 state·사본·사용자 원본 SHA-256 불변; 쓰기 거부",
+    "실제 Chromium 개인 IndexedDB: Base64 입력·첨부 참조·undo/redo·reload 표시",
+    "실제 Rust 서버·Chromium 두 사용자: 공통 명령 Base64 첨부 표시·GUI 변경 수렴·HTTPS 이미지 회귀/인증 미전달",
+    "실제 HTTP 권한 변경 후 viewer Base64 명령 거절"
+  ],
+  "errors": [],
+  "build": {
+    "target/debug/wa-server": "c27b357e16bcc4581860da72b9e74e74079b5ba8802aa95d72b62ab6abd34430",
+    "target/debug/wa": "74b2657eb57c0e4a9d5c7873bfce95187539b312546b21ef19c7d974af044152",
+    "apps/web/dist/.workanything-build.json": "172fd4176859b0f2c67e0145f3545d84479ff92ad2989fd85de74b10be516f95",
+    "crates/wa-server/src/image_input.rs": "4225a8569e37e6c75f53232bba22468ae7925da748676ac8b117e4926e56e369",
+    "crates/wa-server/src/personal_owner.rs": "e0f7bf74edf975055b4e24cd2ba5098a17bb4c20aff7534a6f1be7fd068f6c71",
+    "crates/wa-server/src/project_files.rs": "581972ab981eba20419c14bacbbf2d51b9e080596b4eb8ce737508556709680c",
+    "crates/wa-server/src/store.rs": "b447b0a343ae8bca328f4c56db691cb4e66dc81c9b76594e78554f7b33ad9f35",
+    "apps/web/src/imageInput.ts": "26e848c361bb1adf6b89d4ec841cb3fd472e18a0c8f5fafd3ba1bc848f9b1f1c",
+    "apps/web/src/document.ts": "8500e64f146b0109b10388eb7057ace58a247dc32b52176067b1f45a9ff962e9",
+    "apps/web/src/content.tsx": "0a8ff119ca26352e20d45ffaa615e6109faad3a5352e07a48c008632a747f716"
+  },
+  "web": "http://127.0.0.1:65443/",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0"
+}

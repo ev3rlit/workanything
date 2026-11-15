@@ -898,12 +898,18 @@ export default function CanvasView({
       y: source[index].y + 24,
       z: source[index].z + state.objects.length,
     }));
-    session.undoManager.stopCapturing();
-    session.transact(() =>
-      copies.forEach((object) => insertObject(session.doc, object)),
-    );
-    session.undoManager.stopCapturing();
-    setSelected(copies.map((object) => object.id));
+    void Promise.all(copies.map((object) => session.prepareImage(object)))
+      .then((prepared) => {
+        if (!session.editable || session.viewOnly)
+          throw Error("편집 권한이 필요합니다.");
+        session.undoManager.stopCapturing();
+        session.transact(() =>
+          prepared.forEach((object) => insertObject(session.doc, object)),
+        );
+        session.undoManager.stopCapturing();
+        setSelected(prepared.map((object) => object.id));
+      })
+      .catch(reportViewFailure);
   }, [session, selected, state.objects, setSelected]);
   const group = useCallback(() => {
     if (!session.editable || selected.length < 2) return;
