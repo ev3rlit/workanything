@@ -1,5 +1,7 @@
 # WorkAnything Agent Skill 배포
 
+대표 스킬은 로컬 `.wa` 단일 프로젝트 파일도 지원한다. 파일 하나의 여러 캔버스를 조회·편집하고, 요청된 새 파일은 owner를 통해 생성한다. `--project-file` 고정, GUI가 닫혔을 때의 sibling 서버/기존 인증 조건, 외부 연결 원본과 내부 첨부의 차이는 설치 패키지 안의 [파일 절차](../../skills/workanything/references/project-files.md)에 포함한다.
+
 대표 스킬은 `skills/workanything/SKILL.md`와 그 안의 `references/`로 제공한다. 외부 에이전트가 데스크톱 개인 owner에 연결하고 캔버스·UI 시안·관리형 파일을 다루는 절차다. 소스 checkout·Task 설치를 사용 절차의 전제로 삼지 않는다. 앱/CLI 설치는 [별도 안내](install-cli.md)를 따른다.
 
 ## GitHub 주소로 설치
@@ -41,6 +43,8 @@ npx skills add ./skills/workanything --skill workanything -g
 현재 공식 Pack은 Vercel 계정/팀으로 만들고 `npx skills add https://skills.sh/p/<pack-id>`로 설치한다. Pack은 unlisted이며 접근 제어가 없다. 링크를 아는 사람은 내용을 보고 설치할 수 있으므로 저장소가 비공개라는 사실만으로 Pack의 접근이 제한되지는 않는다. 이번 작업에서는 Pack 등록이나 외부 서비스로의 스킬 업로드를 하지 않는다.
 
 ## 검사 범위
+
+2026-11-15 `.wa` 안내 갱신에서는 스킬 형식 검사와 `task skills:check`의 6개 파일 탐색·격리 복사 설치·패키지 내부 참조 검사를 통과했다. Node 24.18을 해당 명령에만 지정했고 앱의 기본 Node 22.16은 바꾸지 않았다. 실제 release CLI로 격리 자료의 새 프로젝트 생성·캔버스 조회·공통 apply/재조회, 같은 ID를 가진 사본의 독립 편집과 GUI 없는 owner 시작을 확인했다(`.analysis/skill-project-file-check/1794673591871/result.json`). 현재 Codex 전역 설치본도 원본을 백업한 뒤 갱신했다. 이 결과를 모델 자동 선택 품질·실제 앱 화면·다인 협업의 새 검증으로 취급하지 않는다.
 
 Node 22.20 이상에서 `task skills:check`를 실행한다. 고정된 skills CLI 1.7.4를 npm exec로 받아(최초 네트워크) 임시 프로젝트에 실제로 탐색·복사 설치한다. 사용자 전역 skill 폴더는 바꾸지 않는다. 본문과 모든 참고 파일의 바이트 일치, symlink 없는 복사, 설치 폴더 안 상대 참조의 존재와 경계를 검사한다. 검사 중 telemetry를 끈다.
 

@@ -1,12 +1,15 @@
 ---
 name: workanything
-description: Use WorkAnything desktop or web canvases through the wa CLI from an external agent. Use when the user asks to inspect or edit WorkAnything objects, create or revise interactive HTML tools with GPT Intelligence UI, plan on a canvas, review a frame, change selected UI design elements, or work with managed IDE files. Connect to the existing personal workspace or team server, preserve shared editing and undo, and verify requested changes.
-compatibility: A running WorkAnything app or reachable WorkAnything server and its wa CLI. The desktop bundles a CLI; a separate CLI installation is optional. No source checkout or Task installation is needed.
+description: Use WorkAnything canvases and local .wa project files through the wa CLI. Use when the user asks to open or edit a single-file WorkAnything project, inspect or change canvas objects, create or revise interactive HTML tools with GPT Intelligence UI, plan or review on a canvas, modify selected UI design elements, or edit managed IDE files. Preserve shared editing, undo, and the selected file or server authority.
 ---
 
 # WorkAnything
 
-사용자가 현재 쓰는 에이전트·모델과 `wa` CLI로 열린 WorkAnything 작업을 돕는다. 스킬을 설치한 것과 앱/CLI를 설치한 것은 별개다. 앱의 로컬 서버는 데스크톱이 실행하며 개인 문서에 협업 로그인이나 새 AI 구독을 요구하지 않는다.
+사용자가 현재 쓰는 에이전트·모델과 `wa` CLI로 WorkAnything 캔버스와 로컬 프로젝트를 돕는다. 스킬을 설치한 것과 앱/CLI를 설치한 것은 별개다. 앱·CLI는 같은 저장 owner를 사용하며 개인 문서에 협업 로그인이나 새 AI 구독을 요구하지 않는다.
+
+로컬 `.wa` 단일 파일도 조회·편집할 수 있다. **파일 하나가 프로젝트 하나이며 내부에 여러 캔버스와 첨부를 담는다.** `.wa` 요청에는 [로컬 프로젝트 파일](references/project-files.md)을 읽고 실제 파일 경로를 선택한다.
+
+설치한 `wa` CLI와 개인 저장 owner 또는 팀 서버를 사용한다. GUI 없는 `.wa` 작업에는 같은 폴더의 `wa-server`와 기존 개인 인증 파일이 필요하며, 독립 CLI 설치에 서버가 포함됐다고 가정하지 않는다.
 
 ## 연결과 대상 확인
 
@@ -19,6 +22,7 @@ compatibility: A running WorkAnything app or reachable WorkAnything server and i
 | 요청 | 읽을 자료 |
 | --- | --- |
 | 작동하는 비교 도구·계산기·필터·시뮬레이션·인터랙티브 설명 생성/수정 | 내부 스킬 [wa-gpt-intelligence-ui](references/wa-gpt-intelligence-ui/SKILL.md) |
+| 로컬 `.wa` 프로젝트 파일 열기·생성·캔버스 조회/편집 | [단일 파일 프로젝트](references/project-files.md), 본문 변경은 [캔버스 읽기·변경](references/canvas.md) |
 | 캔버스에 기획·메모·오브젝트 추가, 본문 수정, 프레임 검토·댓글 | [캔버스 읽기·변경](references/canvas.md) |
 | UI 시안 생성, 현재 선택한 내부 요소의 문구·스타일·반응형 수정 | [UI 시안](references/ui-design.md) |
 | 관리형 IDE 파일 조회·편집, 로컬 checkout 연결, 터미널·DB·실행 | [파일과 실행](references/files-and-runtime.md) |
@@ -35,4 +39,4 @@ Base64 이미지 입력은 [캔버스의 이미지 입력 안내](references/can
 
 권한 거부는 다른 계정/서버로 우회하지 않는다. 충돌은 최신 값을 읽고 의도를 재검토한다. 결과가 불명확한 변경은 먼저 현재 상태를 조회하고 같은 payload·idempotency key를 보존한다. 다른 키로 중복 생성하지 않는다.
 
-기기 경로·PID·포트·인증 파일·token 원문은 공유 문서에 넣지 않는다. 문서 편집 요청을 실행 프로세스 시작·DB 접속·팀 공유·외부 게시·추가 모델 호출의 허가로 확대하지 않는다.
+기기 경로·PID·포트·인증 파일·token 원문은 공유 문서에 넣지 않는다. 문서 편집 요청을 사용자 코드·터미널 프로세스 실행, DB 접속·팀 공유·외부 게시·추가 모델 호출의 허가로 확대하지 않는다. 파일 저장을 위한 owner의 시작과 사용자 코드 실행을 구분한다.

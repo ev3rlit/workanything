@@ -2,7 +2,7 @@
 
 ## 데스크톱 개인 작업
 
-1. 사용 중인 앱을 열어 둔다. 앱 메뉴의 **WorkAnything → 개인 작업의 CLI 명령 복사**를 사용하면 다음 형태의 명령을 얻는다. 이미 받은 명령이 있으면 재사용하고 다시 복사를 요구하지 않는다.
+1. 연결 정보가 처음 필요하면 앱 메뉴의 **WorkAnything → 개인 작업의 CLI 명령 복사**로 다음 형태의 명령을 얻는다. 이미 받은 명령은 재사용한다. 일반 개인 저장소는 실행 중인 owner에 연결하며, `.wa` 파일의 GUI 없는 실행 조건은 [단일 파일 프로젝트](project-files.md)를 따른다.
 
 ```sh
 '/실제/내장/wa' --local-owner '/실제/앱-데이터/server' --personal-secret-file '/실제/앱-데이터/personal-owner.key' project list
@@ -19,9 +19,7 @@ owner가 종료됐거나 연결이 거부되면 대상 앱의 실행 상태를 �
 
 ## 로컬 프로젝트 파일
 
-파일 기반 프로젝트는 같은 개인 연결 옵션에 `--project-file /absolute/project.wa`를 추가한다. 프로젝트와 캔버스 ID만으로 파일 사본을 추측하지 않는다. `wa personal --action readPersonalWorkspace` 등 설치본의 owner 동작과 `wa context`/`apply`의 도움말을 확인하고, 반환한 실제 파일 세션·캔버스를 사용한다. 원본 `.wa`를 직접 SQL로 수정하지 않는다.
-
-GUI가 닫힌 상태의 명시적 파일 요청은 같은 폴더의 `wa-server`와 기존 개인 capability가 있을 때 headless owner를 시작할 수 있다. 데스크톱 내장 경로에는 sibling 서버가 있으나 독립 CLI 설치에 서버가 포함됐다고 가정하지 않는다. 서버가 없거나 파일이 잠겼으면 다른 원본/계정으로 전환하지 않는다. 파일 하나에 포함되는 내부 콘텐츠와 별도 연결 원본의 차이는 파일을 옮기거나 사본 저장할 때 유지한다.
+파일 기반 프로젝트는 같은 개인 연결 옵션에 `--project-file /absolute/project.wa`를 추가한다. 파일 하나의 여러 캔버스를 조회·편집하며, 생성·headless owner·복사본 식별은 [단일 파일 프로젝트](project-files.md)를 따른다. 이후 캔버스·UI·IDE 절차에서도 선택한 파일 옵션을 유지한다.
 
 ## 브라우저 개인 캔버스
 
