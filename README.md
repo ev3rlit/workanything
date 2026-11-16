@@ -202,6 +202,8 @@ WA_BIND=127.0.0.1:4781 WA_DEV_PORT=5174 WA_DATA_DIR=/absolute/path/dev-data task
 task desktop:dev
 ```
 
+macOS에서 빌드부터 응용 프로그램 폴더 설치까지 한 번에 하려면 `task desktop:install`을 사용한다. Rust 서버/CLI release·웹 빌드·패키징 후 `/Applications/WorkAnything.app`에 설치하며 실행 중인 앱은 강제 종료하지 않는다. 설치 위치 변경·실패 복원·검사 범위는 [로컬 앱 설치](docs/development/desktop-install.md)를 따른다.
+
 데스크톱은 의존성 준비 뒤 `task browser:install` → `task build:release` → `task desktop:package` → `task desktop:run`으로 현재 OS의 앱을 만든다. 패키징 중 앱 아이콘을 생성하는 데 Playwright Chromium이 필요하므로 최초 설치 단계에 포함한다. 얇은 Electron 셸이 같은 Rust 서버·CLI·협업 UI를 사용하며 기본 로컬 데이터는 해당 앱의 private userData에 저장한다. 별도 운영 서버 URL도 앱 설정에서 연결한다. [실제 Linux 제품 실행](docs/design/linux-desktop-verification.md)은 source main.cjs·현재 생산 웹·Linux Rust/CLI의 BrowserPanel 확대·clip·OS 입력·snapshot을 검증했다. `.app`의 ad-hoc 서명·배포용 notarization·Windows native 실행·Linux installer 검증은 각각 구분한다.
 
 실행 브라우저·소스 프리뷰는 기본 서버 밖의 [선택 BrowserHost](deploy/browser-host/README.md)를 명시적으로 켠다. 개인 격리 세션과 공개 동의 후의 실제 팀 세션, 단일 입력 담당자, 장치 크기·zoom·scroll·요소 선택·PNG 고정 캡처를 지원한다. 실행 페이지의 쿠키·장치 경로·host 비밀은 문서에 복사하지 않는다. 프리뷰의 반영 소스가 증명되지 않으면 확인 불가로 표시한다. 일반 편집·협업은 BrowserHost 없이 사용할 수 있다.
@@ -220,6 +222,7 @@ task desktop:dev
 | `task check` | fmt·lint·단위 테스트·빌드·문서 검사 |
 | `task e2e` | 실제 자체 서버와 협업 클라이언트·복구 실행 검증 |
 | `task desktop:dev` | 패키징 없는 Electron 개발 실행·Rust 증분 빌드·React 즉시 반영 |
+| `task desktop:install` | macOS Rust/웹 release 빌드·패키징·응용 프로그램 폴더 설치 |
 | `task desktop:test` | 데스크톱 정책·완전한 웹 빌드 검사 |
 | `task browser:host` / `task test:browser-host` | 선택 Chromium host / 실제 sandbox 세션 검사 |
 | `task test:identity` | 계정·관리자·서명 경계 회귀 검사 |

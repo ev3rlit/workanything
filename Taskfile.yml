@@ -626,6 +626,16 @@ tasks:
     cmds:
       - node scripts/dev/desktop.mjs package
 
+  desktop:install:
+    desc: macOS release 빌드·패키징 후 응용 프로그램 폴더에 설치
+    cmds:
+      - node scripts/dev/desktop-install.mjs
+
+  test:desktop-install:
+    desc: 앱 설치·교체·실패 복원·빌드 순서 회귀 (격리 폴더)
+    cmds:
+      - node --test scripts/tests/desktop-install.test.mjs
+
   browser:host:
     desc: 별도 opt-in sandbox Chromium 실행 host (private 환경 token 필요)
     cmds:
@@ -672,6 +682,7 @@ tasks:
     desc: 데스크톱 endpoint·권한·프로세스 정책 검사
     cmds:
       - node scripts/dev/desktop.mjs test
+      - task: test:desktop-install
 
   libraries:fetch:
     desc: 검토한 shadcn 고정 commit 소스·MIT 고지 수집 (네트워크, 실행 없음)

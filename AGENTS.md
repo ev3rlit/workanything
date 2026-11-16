@@ -112,6 +112,7 @@ workanything/
 - `task deps`는 Rust·npm 의존성을 설치하며 최초 다운로드에는 네트워크를 사용한다. 캐시는 `.cache/cargo`·`.cache/npm`에 둔다. `fmt`, `lint`, `test`, `build`는 실제 Rust·웹 workspace를 검사한다. 웹의 해당 script가 없는 경우 SKIP을 성공 검증으로 표현하지 않는다.
 - 개발은 `task dev`, 빌드된 앱 실행은 `task build` 후 `task run`, CLI는 `task cli -- <인자>`를 사용한다. 기본 bind는 `127.0.0.1:4780`, 데이터는 `var/`다. `WA_BIND`, `WA_DATA_DIR`, `WA_WEB_DIR`로 설정한다. 서버가 저장 owner이며 앱·CLI는 SQLite 원본을 직접 덮어쓰지 않는다.
 - 데스크톱 개발은 `task desktop:dev`로 현재 Electron 소스와 Vite 화면을 실행한다. Rust 서버·CLI만 debug로 증분 빌드하며 패키징하지 않는다. React·CSS는 즉시 반영하고 Rust·Electron 변경은 다시 실행한다. 기본 개발 프로필은 `.analysis/desktop-dev/profile/`이며 기존 패키지의 문서·설정과 분리한다. `WA_DEV_PORT`·`WA_DESKTOP_DEV_PROFILE`은 [개발 실행 절차](docs/development/desktop-dev.md)를 따른다.
+- macOS 로컬 앱 설치는 `task desktop:install`로 Rust 서버/CLI release·웹 빌드·패키징·응용 프로그램 폴더 설치를 연속 수행한다. 이번 실행의 manifest만 사용하며 실행 중인 앱은 강제 종료하지 않는다. 기본 `/Applications/WorkAnything.app`, 위치 변경·교체/복원·검사는 [설치 절차](docs/development/desktop-install.md)를 따른다.
 - 백업·복원은 서버를 정지한 뒤 `task backup -- --output PATH`, `task restore -- --input PATH`로 수행한다. 실행·배포·TLS·복구 범위는 [운영 절차](deploy/README.md)를 따른다.
 - 선택 OS 창 연동은 [전용 Linux X11 호스트 절차](deploy/native-host/README.md)의 `task native:host`·`native:register`를 따른다. 운영자가 등록한 정확한 창만 다루며 일반 데스크톱 앱의 캡처 권한을 넓히지 않는다. OS 식별자·실행 세션·입력 소유권은 공유 문서와 백업에 넣지 않는다. `test:native-host`의 정책 검사와 실제 제품 실행 근거를 구분한다.
 

@@ -2,6 +2,8 @@
 
 [GPT Intelligence UI 도입](features/gpt-intelligence-ui.md)은 외부 에이전트가 생성한 인터랙티브 UI 코드를 기존 HTML 오브젝트에서 표시·조작·저장한다. 내부 스킬 `wa-gpt-intelligence-ui`·대표 스킬 라우팅을 구현하고 GIU-01~05의 생산 웹/macOS Electron·CLI·협업·격리 Linux ARM64 셀프호스팅 인수 근거와 플랫폼 제한을 기록했다.
 
+[macOS 로컬 앱 빌드·설치](development/desktop-install.md)는 `task desktop:install`의 한 번 실행, 정확한 새 manifest·서명 검사, 실행 중 앱 보호·교체/복원과 설치 위치 변경을 설명한다.
+
 [로컬 프로젝트 파일](features/local-project-files/README.md)은 프로젝트 하나/파일 하나/다중 캔버스와 기존 폴더·새 파일의 생성 선택을 다룬다. SQLite 정본·파일별 세션·사본/복구·CLI와 프로젝트 홈을 [구현·macOS 부분 인수](features/local-project-files/implementation.md)했으며 [LPF TODO](features/local-project-files/TODO.md)에서 플랫폼·확장 인수를 구분한다.
 
 [프로젝트 폴더·파일 연결](features/project-folders/README.md)은 여러 로컬 폴더의 파일을 캔버스에 연결하고 같은 원본을 편집한다. 툴바의 내부 오브젝트와 폴더의 실제 파일 생성을 구분하며 외부 변경·충돌·공유 경계를 유지한다. [Electron 구현·새 검증](features/project-folders/implementation.md)과 [PF-01~12 잔여 인수](features/project-folders/TODO.md)를 구분한다.
