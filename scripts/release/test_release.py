@@ -21,7 +21,7 @@ class ReleaseTests(unittest.TestCase):
     def artifacts(self):
         for kind, target in release.REQUIRED:
             filename = release.artifact_filename(kind, target, self.expected['version'])
-            suffix = ".dmg" if kind == "desktop" else (".zip" if target == "win32-x64" else ".tar.gz")
+            suffix = (".zip" if target == "win32-x64" else ".dmg") if kind == "desktop" else (".zip" if target == "win32-x64" else ".tar.gz")
             stem = filename.removesuffix(suffix)
             archive = self.root / filename
             archive.write_bytes(target.encode())
@@ -48,6 +48,12 @@ class ReleaseTests(unittest.TestCase):
         self.artifacts()
         self.assertEqual(len(release.validate_artifacts(self.root, self.expected)), 2 * len(release.REQUIRED))
         next(self.root.glob("*.json")).unlink()
+        with self.assertRaises(ValueError):
+            release.validate_artifacts(self.root, self.expected)
+
+    def test_windows_desktop_is_required_for_publication(self):
+        self.artifacts()
+        (self.root / "workanything-desktop-1.2.3-rc.1-win32-x64.json").unlink()
         with self.assertRaises(ValueError):
             release.validate_artifacts(self.root, self.expected)
 

@@ -66,9 +66,9 @@ jobs:
           rust: cli
           npm: 'false'
       - run: task release:prepare
-      - if: matrix.target == 'darwin-arm64'
+      - if: matrix.target == 'darwin-arm64' || matrix.target == 'win32-x64'
         run: task build:services:release
-      - if: matrix.target != 'darwin-arm64'
+      - if: matrix.target != 'darwin-arm64' && matrix.target != 'win32-x64'
         run: task build:cli:release
       - run: task release:package:cli
       - if: runner.os != 'Windows'
@@ -82,26 +82,34 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
-      - if: matrix.target == 'darwin-arm64'
+      - if: matrix.target == 'darwin-arm64' || matrix.target == 'win32-x64'
         run: task ci:artifact -- pack services
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: matrix.target == 'darwin-arm64'
+        if: matrix.target == 'darwin-arm64' || matrix.target == 'win32-x64'
         with:
-          name: native-darwin-arm64
+          name: native-${{ matrix.target }}
           path: .analysis/ci-artifacts/services.tar.gz
           if-no-files-found: error
           retention-days: 30
 
   desktop:
-    name: Package desktop DMG
+    name: Package desktop ${{ matrix.target }}
     needs: [checks, services]
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: darwin-arm64
+          - runner: windows-2025
+            target: win32-x64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     permissions:
       contents: read
       actions: read
     env:
-      WA_RELEASE_TARGET: darwin-arm64
+      WA_RELEASE_TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -110,7 +118,7 @@ jobs:
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
-          name: native-darwin-arm64
+          name: native-${{ matrix.target }}
           path: .analysis/ci-artifacts
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
@@ -125,7 +133,7 @@ jobs:
       - run: task release:package
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: release-desktop-darwin-arm64
+          name: release-desktop-${{ matrix.target }}
           path: dist/releases/*
           if-no-files-found: error
           compression-level: 0

@@ -238,7 +238,21 @@ tasks:
     env:
       RUSTUP_TOOLCHAIN: '1.88.0'
     cmds:
-      - cargo build --locked --release -p wa-server -p wa-cli
+      - cmd: cargo build --locked --release -p wa-server -p wa-cli
+        platforms: [darwin, linux]
+      - task: build:services:release:windows
+        platforms: [windows]
+
+  build:services:release:windows:
+    desc: Windows 서버·CLI를 정적 C runtime으로 native 빌드
+    platforms: [windows]
+    env:
+      RUSTUP_TOOLCHAIN: '1.88.0'
+      RUSTFLAGS: '-C target-feature=+crt-static'
+    cmds:
+      - cargo build --locked --release -p wa-server -p wa-cli --target x86_64-pc-windows-msvc
+      - >-
+        node -e "const fs=require('node:fs'); fs.mkdirSync('target/release',{recursive:true}); for(const name of ['wa-server.exe','wa.exe']) fs.copyFileSync('target/x86_64-pc-windows-msvc/release/'+name,'target/release/'+name);"
 
   build:cli:release:
     desc: 서버·Electron 없이 배포용 CLI만 lock 기반 빌드
@@ -276,7 +290,7 @@ tasks:
       - python3 scripts/release/release.py prepare
 
   release:package:
-    desc: 준비된 Rust·웹의 Electron·DMG 패키징과 마운트·실행 검사
+    desc: 준비된 Rust·웹의 Electron DMG/Windows ZIP 패키징과 실행 검사
     cmds:
       - python3 scripts/release/release.py package
 

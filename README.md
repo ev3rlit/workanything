@@ -2,6 +2,8 @@
 
 ## 설치
 
+Windows x64 데스크톱은 새 태그부터 portable ZIP으로 배포합니다. ZIP 전체를 풀고 `WorkAnything.exe`를 실행합니다. Authenticode 서명·전체 GUI 검증은 포함하지 않습니다.
+
 데스크톱 앱은 macOS ARM64 **DMG**, CLI는 macOS ARM64·Intel / Linux x64 / Windows x64용 독립 파일로 배포한다. 앱에는 로컬 서버·CLI가 포함되어 별도 설치 없이 개인 작업을 할 수 있다. 기존 rc.2는 tar.gz이며 새 형식은 다음 릴리즈부터 적용한다.
 
 소스 저장소는 비공개로 유지하며 설치 파일은 [공개 배포 저장소](https://github.com/ev3rlit/workanything-releases/releases)에 게시한다. 아래 latest 명령은 첫 정식 릴리즈 게시 후 사용할 수 있다. GitHub 로그인은 필요하지 않다.

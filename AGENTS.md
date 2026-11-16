@@ -1,5 +1,7 @@
 # WorkAnything 작업 규칙
 
+2026-11-16 Windows 데스크톱 배포: 다음 태그부터 Windows x64 portable ZIP을 macOS DMG와 같은 Release에 게시한다. Windows native runner가 서버·CLI를 정적 CRT로 함께 빌드하고 동일 커밋 artifact로 Electron을 패키징한다. ZIP을 다시 풀어 웹·Rust hash와 내장 서버/CLI `--help`를 검사한다. 게시 시 Windows 데스크톱 manifest도 필수로 요구한다. ZIP 전체를 풀고 `WorkAnything.exe`를 실행한다. Authenticode 서명·설치 마법사·전체 GUI/장치 인수는 포함하지 않는다. 아래 macOS 전용 설명은 이전 배포 범위의 기록이다.
+
 ## 가장 중요한 제품 요구
 
 - **2026-11-14 로컬 프로젝트 파일 방향:** 프로젝트 하나를 파일 하나에 저장하고 내부에 여러 캔버스를 둔다. 프로젝트 생성 시 기존 폴더 사용 / 새 프로젝트 파일을 선택할 수 있어야 한다. [구현 계획](docs/features/local-project-files/README.md)·[LPF TODO](docs/features/local-project-files/TODO.md)를 따른다. 프로젝트 목록 → 프로젝트 안의 캔버스 목록을 기본 탐색으로 사용한다. 현재 구현은 .wa SQLite v1과 폴더 내 workanything.wa를 사용하며 [실행 기록](docs/features/local-project-files/implementation.md)의 macOS 부분 인수·미실행 플랫폼을 구분한다. 기존 폴더 연결 근거만으로 프로젝트 파일 저장 완료를 판단하지 않는다. 기존 개인 저장·연결 파일·협업 경로를 보존하고 자동 변환·원본 삭제를 하지 않는다.
