@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -52,5 +52,18 @@ test('completed manifest is duplicated exactly to its explicit path without over
     const single=path.join(folder,'single.json');
     await recordDesktopManifest(manifest,single,single);
     assert.deepEqual(JSON.parse(await readFile(single,'utf8')),manifest);
+  }finally{await rm(folder,{recursive:true,force:true});}
+});
+
+
+test('staged desktop package supplies Windows Packager company metadata',async()=>{
+  const {getMetadataFromPackageJSON}=await import('../../node_modules/@electron/packager/dist/infer.js');
+  const source=JSON.parse(await readFile(new URL('../../apps/desktop/package.json',import.meta.url),'utf8'));
+  const {stagedPackage}=desktopPackageConfiguration(source,{WA_DESKTOP_VERSION:'0.1.0-rc.8'});
+  const folder=await mkdtemp(path.join(tmpdir(),'wa-windows-metadata-'));
+  try{
+    await writeFile(path.join(folder,'package.json'),JSON.stringify(stagedPackage));
+    const metadata=await getMetadataFromPackageJSON(['win32'],{dir:folder,name:'WorkAnything',appVersion:stagedPackage.version,electronVersion:'44.9.2'},folder);
+    assert.equal(metadata.win32metadata.CompanyName,'ev3rlit');
   }finally{await rm(folder,{recursive:true,force:true});}
 });
