@@ -1,11 +1,6 @@
 import { isStoredAsset, readAsset } from "./assetSource";
 import { safeUrl } from "./safeUrl";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Compartment, EditorState } from "@codemirror/state";
 import { createPortal } from "react-dom";
 import { EditorView, keymap, lineNumbers, placeholder } from "@codemirror/view";
