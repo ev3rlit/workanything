@@ -51,6 +51,32 @@ test("HTML input accepts equivalent native frame handles and only its focused po
   t.contents.focusedFrame.name = "unapproved";
   assert.equal(t.gate.allows(t.contents, "pointerLock", t.details), false);
 });
+test("HTML input allows the renderer nested under the approved wrapper frame only", () => {
+  const t = fixture();
+  const wrapper = t.contents.focusedFrame;
+  const renderer = {
+    processId: 3,
+    routingId: 3,
+    parent: wrapper,
+    url: "about:srcdoc",
+    name: "workanything-html-renderer",
+  };
+  t.contents.focusedFrame = renderer;
+  t.gate.set(t.event, nonce, true);
+  assert.equal(t.gate.allows(t.contents, "pointerLock", t.details), true);
+  renderer.name = "other";
+  assert.equal(t.gate.allows(t.contents, "pointerLock", t.details), false);
+  renderer.name = "workanything-html-renderer";
+  wrapper.name = `workanything-html-${next}`;
+  assert.equal(t.gate.allows(t.contents, "pointerLock", t.details), false);
+  wrapper.name = `workanything-html-${nonce}`;
+  renderer.url = "https://elsewhere.invalid/";
+  assert.equal(t.gate.allows(t.contents, "pointerLock", t.details), false);
+  renderer.url = "about:srcdoc";
+  // A deeper frame is not the renderer the wrapper owns.
+  t.contents.focusedFrame = { ...renderer, parent: renderer };
+  assert.equal(t.gate.allows(t.contents, "pointerLock", t.details), false);
+});
 test("HTML input rejects other senders, origins, frames and cleared or stale leases", () => {
   const t = fixture();
   assert.throws(() =>

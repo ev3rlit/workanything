@@ -1,5 +1,17 @@
 # HTML 화면 오브젝트와 Three.js 템플릿
 
+## 2026-12-04 HTML 사용 방식
+
+공통 문서에는 `kind: html`, 원문 `text`, 배치와 `data.htmlExperience`를 저장한다. 개인 owner·팀 권한·원문 편집·undo는 기존 경로를 쓴다. 오브젝트 추가 메뉴와 HTML 속성에서 사용 방식을 선택한다.
+
+|저장값|캔버스를 열 때|입력과 수명|
+|---|---|---|
+|생략(기존 문서)|저장된 PNG, 원문 해시가 다르면 기존 직렬 자동 캡처|기존 명시 실행과 입력 시작|
+|`session`|표지 또는 저장된 PNG. 프레임은 실행이나 수동 프리뷰 요청 때 생성|실행 뒤 더블클릭 또는 입력 시작. Escape 두 번은 입력을 반환하고 중지는 세션을 해제한다. 다시 실행은 새 세션이다.|
+|`intelligence`|HTML/CSS·인라인 SVG를 두 겹의 스크립트 없는 opaque sandbox에 표시|일반 영역은 이동·패닝·줌에 사용한다. 선언된 버튼만 클릭이나 Enter/Space로 조작하며 Escape로 캔버스에 복귀한다.|
+
+상시 열람의 `data-wa-toggle`과 `data-wa-box`는 [작성 스킬](../../skills/workanything/references/wa-gpt-intelligence-ui/SKILL.md)의 계약이다. 화면마다 선택 하나를 React 메모리에 유지한다. 선택이 바뀌면 해당 프레임의 파생 HTML만 갱신한다. 실행 프레임, 프리뷰 첨부 업로드, 모델 호출, 공유 문서 명령은 필요하지 않다. 정적 본문은 첫 화면을 자체적으로 제공해야 하며 게임용 JS·Canvas의 정지 화면은 실행형의 저장 프리뷰를 쓴다. 아래 자동 생성 및 템플릿 동작 기록은 당시 버전에 해당한다.
+
 ## 2026-11-14 커밋 전 회귀 확인
 
 로컬 프로젝트 파일·프로젝트 홈이 반영된 현재 소스에서 `task test:web` 475개, `task desktop:test` 67개, `task build:web`, `task docs:check`를 통과했다. 개인/재시작 테스트 진입은 프로젝트 선택 → 캔버스 목록에 맞추고, native 생성은 격리 `.wa` 파일의 대화상자 선택 결과를 stub했다.
@@ -54,6 +66,7 @@
 
 - `html`의 기존 공통 `Object.text`가 HTML 정본이다. 코드·스타일·자산은 HTML 안에 포함하며 소스는 기존 저장·공동 편집·undo·내보내기 경로를 사용한다. 실행 상태와 입력은 개인 메모리뿐이다.
 - `srcdoc`·`sandbox="allow-scripts allow-pointer-lock"`의 독립 프레임이며 앱 React 트리의 eval·Node·preload를 제공하지 않는다. CSP는 inline JS/CSS와 data/blob 자산만 허용한다. 상대 파일·CDN·패키지 빌드는 지원하지 않으며, 해당 작업은 기존 IDE 경로를 사용한다. CSP를 OS 전체 네트워크 격리라고 주장하지 않는다.
+- 2026-11-17: meta CSP와 sandbox만으로는 프레임이 스스로 외부 URL로 이동하는 것을 막지 못한다. 실행·자동 프리뷰 프레임 모두 제품이 소유한 래퍼 프레임(`frame-src about:`) 아래에 HTML을 한 단계 중첩해 이동을 차단하고, 래퍼가 `workanything.html.v1` 메시지만 중계한다([htmlFrameDocument.ts](../../apps/web/src/htmlFrameDocument.ts)). 데스크톱 pointer lock 게이트는 승인된 래퍼 바로 아래의 `workanything-html-renderer` 프레임을 허용한다. 단위 테스트와 타입 검사만 실행했고, 실제 브라우저에서의 이동 차단(`html-sandbox.e2e.ts`)과 Electron 입력·pointer lock은 미실행이다.
 - Electron은 기본 권한 거부를 유지한다. 기본 편집 프레임의 전용 IPC로 내부 입력 nonce를 등록하고, 포커스된 main 창의 직접 자식 `about:srcdoc`·같은 nonce의 frame name이 모두 일치할 때만 `pointerLock`을 허용한다. 입력 종료·창 숨김·탐색·닫기에서 등록을 해제한다. 카메라·마이크·클립보드 등 다른 권한은 허용하지 않는다. [Electron 공식 session 권한 문서](https://www.electronjs.org/docs/latest/api/session#sessetpermissionrequesthandlerhandler)의 request/check 양쪽 정책을 사용한다. main/preload 변경은 앱 전체 재시작이 필요하다.
 - [작은 블록 게임 원문](../../apps/web/templates/minecraft.html)은 실제 Three.js `WebGLRenderer`·`PerspectiveCamera`·`Raycaster`·`BoxGeometry`를 사용한다. 블록 지형·나무·이동·중력·점프·충돌·배치/제거만 두며 게임 코어/프레임워크를 추가하지 않는다. Three.js 0.186.1 MIT 원본과 고지를 보존하며 예제의 게임 규칙은 템플릿에만 있다.
 - `task templates:html:build`는 기존 Node/esbuild로 정적 HTML과 크기/SHA 공급 목록을 생성한다. HTML은 선택할 때만 읽고 정본에 보관하므로 큰 vendor를 앱의 초기 JavaScript에 넣지 않는다.

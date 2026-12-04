@@ -10,7 +10,8 @@ import {
 import type { CanvasObject, DocumentSession } from "./document";
 import { EditorActivity } from "./EditorActivity";
 import { CollaborativeText } from "./content";
-import { Camera, RefreshCw } from "lucide-react";
+import { Camera, Play, RefreshCw, Square } from "lucide-react";
+import { IntelligenceSurface } from "./IntelligenceSurface";
 import captureLibrary from "html-to-image/dist/html-to-image.js?raw";
 import captureLicense from "html-to-image/LICENSE?raw";
 import { useAssetSource } from "./useAssetSource";
@@ -24,7 +25,6 @@ import {
   type AutomaticHtmlPreview,
 } from "./htmlAutoPreview";
 import {
-  consumeHtmlTemplateStart,
   finishHtmlPreview,
   htmlPreviewDocument,
   htmlRunSnapshot,
@@ -160,6 +160,20 @@ export function HtmlSurface({
   session: DocumentSession;
   object: CanvasObject;
 }) {
+  if (object.data.htmlExperience === "intelligence")
+    return (
+      <IntelligenceSurface key={object.id + object.text} object={object} />
+    );
+  return <ExecutableSurface session={session} object={object} />;
+}
+
+function ExecutableSurface({
+  session,
+  object,
+}: {
+  session: DocumentSession;
+  object: CanvasObject;
+}) {
   const run = useHtmlRun(session, object.id),
     active = useContext(EditorActivity);
   const automatic = useAutomaticPreview(session, object.id);
@@ -202,6 +216,7 @@ export function HtmlSurface({
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     if (
+      object.data.htmlExperience !== "session" &&
       active &&
       session.editable &&
       !session.viewOnly &&
@@ -232,6 +247,7 @@ export function HtmlSurface({
     session,
     object.id,
     object.text,
+    object.data.htmlExperience,
     preview?.sourceHash,
     active,
     session.editable,
@@ -289,13 +305,6 @@ export function HtmlSurface({
         : htmlPreviewDocument(run.source, run.nonce, captureScript),
     [run.source, run.nonce],
   );
-  useEffect(() => {
-    const ticket = requestAnimationFrame(() => {
-      if (active && session.editable && !session.viewOnly)
-        consumeHtmlTemplateStart(session, object);
-    });
-    return () => cancelAnimationFrame(ticket);
-  }, [session, object.id, active, session.editable, session.viewOnly]);
   useEffect(() => {
     if (!active || !session.editable || session.viewOnly)
       stopHtmlRun(session, object.id, "비활성 · 중지됨");
@@ -561,7 +570,29 @@ export function HtmlSurface({
           {previewLoadError || run.previewError}
         </p>
       ) : null}
-      {!source && session.editable && !session.viewOnly && active ? (
+      {!source &&
+      session.editable &&
+      !session.viewOnly &&
+      active &&
+      object.data.htmlExperience === "session" ? (
+        <button
+          className="html-object-preview-button html-session-start"
+          aria-label={object.title + " 실행"}
+          title="실행"
+          disabled={!object.text.trim()}
+          onClick={() => {
+            try {
+              startHtmlRun(session, object.id);
+            } catch (error) {
+              updateHtmlRun(session, object.id, {
+                previewError: String(error),
+              });
+            }
+          }}
+        >
+          <Play size={24} aria-hidden="true" />
+        </button>
+      ) : !source && session.editable && !session.viewOnly && active ? (
         <button
           className={`html-object-preview-button${previewSource ? " html-object-preview-corner" : ""}`}
           aria-label={
@@ -621,6 +652,56 @@ export function HtmlSurface({
           }}
         />
       ) : null}
+      {source &&
+        object.data.htmlExperience === "session" &&
+        !run.previewOnly &&
+        !fullscreen && (
+          <div
+            className="html-session-controls"
+            role="toolbar"
+            aria-label="HTML 실행 제어"
+          >
+            <button
+              type="button"
+              aria-pressed={run.input}
+              title={
+                run.input
+                  ? "캔버스로 돌아가기 · Escape 두 번"
+                  : "키보드와 마우스로 조작"
+              }
+              onClick={() =>
+                updateHtmlRun(session, object.id, { input: !run.input })
+              }
+            >
+              {run.input ? "조작 나가기" : "조작 시작"}
+            </button>
+            <button
+              type="button"
+              aria-label="처음부터 다시 실행"
+              title="처음부터 다시 실행"
+              onClick={() => {
+                try {
+                  startHtmlRun(session, object.id);
+                } catch (error) {
+                  updateHtmlRun(session, object.id, { error: String(error) });
+                }
+              }}
+            >
+              <RefreshCw size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="실행 정지"
+              title="실행 정지"
+              onClick={() => {
+                stopHtmlRun(session, object.id);
+                focusCanvas();
+              }}
+            >
+              <Square size={16} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       {fullscreen ? (
         <button
           className="html-object-fullscreen-exit"
@@ -649,103 +730,144 @@ export default function HtmlInspector({
   const editable = session.editable && !session.viewOnly && !readOnly;
   return (
     <section className="inspector-section html-object-inspector">
-      <h3>HTML 실행</h3>
-      <div className="html-object-actions">
-        <button
-          className="secondary"
-          disabled={
-            !editable ||
-            !!run.previewRequest ||
-            !!automatic ||
-            !object.text.trim()
-          }
-          title={
-            run.source === null
-              ? "HTML을 잠깐 실행해 프리뷰 저장"
-              : "현재 실행 화면을 프리뷰로 저장"
-          }
-          onClick={() => {
+      <label>
+        HTML 사용 방식
+        <select
+          aria-label="HTML 사용 방식"
+          value={String(object.data.htmlExperience ?? "legacy")}
+          disabled={!editable}
+          onChange={async (event) => {
             try {
-              requestHtmlPreview(session, object.id);
+              await session.update(object.id, {
+                data: { htmlExperience: event.target.value },
+              });
               setError("");
             } catch (failure) {
-              setError(
-                failure instanceof Error ? failure.message : "프리뷰 생성 실패",
-              );
+              setError(String(failure));
             }
           }}
         >
-          {run.previewRequest || automatic
-            ? "프리뷰 만드는 중…"
-            : readHtmlPreview(object)
-              ? "프리뷰 갱신"
-              : "프리뷰 만들기"}
-        </button>
-        <button
-          disabled={!editable || !object.text.trim() || run.previewOnly}
-          onClick={() => {
-            try {
-              startHtmlRun(session, object.id);
-              setError("");
-            } catch (failure) {
-              setError(
-                failure instanceof Error ? failure.message : "실행 실패",
-              );
-            }
-          }}
-        >
-          {run.source === null ? "실행" : "다시 실행"}
-        </button>
-        <button
-          className="secondary"
-          disabled={run.source === null}
-          onClick={() => stopHtmlRun(session, object.id)}
-        >
-          중지
-        </button>
-        <button
-          className="secondary"
-          aria-pressed={run.input}
-          disabled={run.source === null || !editable || run.previewOnly}
-          onClick={() =>
-            updateHtmlRun(session, object.id, { input: !run.input })
-          }
-        >
-          {run.input ? "입력 종료" : "입력 시작"}
-        </button>
-        <button
-          className="secondary"
-          disabled={run.source === null || !editable || run.previewOnly}
-          onClick={() => {
-            const element = htmlSurfaces.get(session)?.get(object.id);
-            if (!element?.requestFullscreen) {
-              setError("이 환경에서는 전체 화면을 사용할 수 없습니다.");
-              return;
-            }
-            void element
-              .requestFullscreen()
-              .then(() => {
-                setError("");
-                updateHtmlRun(session, object.id, { input: true });
-                if (run.input) element.querySelector("iframe")?.focus();
-              })
-              .catch(() => setError("전체 화면을 열지 못했습니다."));
-          }}
-        >
-          전체 화면으로 플레이
-        </button>
-      </div>
-      <p role="status">
-        {run.status}
-        {run.input
-          ? run.escapeArmed
-            ? " · Escape를 한 번 더 누르면 캔버스로 돌아갑니다"
-            : " · 내부 입력 중 · Escape 두 번으로 종료"
-          : ""}
-        {run.source !== null && run.source !== object.text
-          ? " · 코드를 수정했습니다. 다시 실행하면 반영됩니다."
-          : ""}
-      </p>
+          {!object.data.htmlExperience && (
+            <option value="legacy">실행형 HTML · 기존 자동 프리뷰</option>
+          )}
+          <option value="session">실행형 HTML</option>
+          <option value="intelligence">Intelligence UI</option>
+        </select>
+      </label>
+      {object.data.htmlExperience !== "intelligence" && (
+        <>
+          <div className="html-object-actions">
+            <button
+              className="secondary"
+              disabled={
+                !editable ||
+                !!run.previewRequest ||
+                !!automatic ||
+                !object.text.trim()
+              }
+              title={
+                run.source === null
+                  ? "HTML을 잠깐 실행해 프리뷰 저장"
+                  : "현재 실행 화면을 프리뷰로 저장"
+              }
+              onClick={() => {
+                try {
+                  requestHtmlPreview(session, object.id);
+                  setError("");
+                } catch (failure) {
+                  setError(
+                    failure instanceof Error
+                      ? failure.message
+                      : "프리뷰 생성 실패",
+                  );
+                }
+              }}
+            >
+              {run.previewRequest || automatic
+                ? "프리뷰 만드는 중…"
+                : readHtmlPreview(object)
+                  ? "프리뷰 갱신"
+                  : "프리뷰 만들기"}
+            </button>
+            <button
+              disabled={!editable || !object.text.trim() || run.previewOnly}
+              onClick={() => {
+                try {
+                  startHtmlRun(session, object.id);
+                  setError("");
+                } catch (failure) {
+                  setError(
+                    failure instanceof Error ? failure.message : "실행 실패",
+                  );
+                }
+              }}
+            >
+              {run.source === null ? "실행" : "다시 실행"}
+            </button>
+            <button
+              className="secondary"
+              disabled={run.source === null}
+              onClick={() => stopHtmlRun(session, object.id)}
+            >
+              중지
+            </button>
+            <button
+              className="secondary"
+              aria-pressed={run.input}
+              disabled={run.source === null || !editable || run.previewOnly}
+              onClick={() =>
+                updateHtmlRun(session, object.id, { input: !run.input })
+              }
+            >
+              {run.input ? "입력 종료" : "입력 시작"}
+            </button>
+            <button
+              className="secondary"
+              disabled={run.source === null || !editable || run.previewOnly}
+              onClick={() => {
+                const element = htmlSurfaces.get(session)?.get(object.id);
+                if (!element?.requestFullscreen) {
+                  setError("이 환경에서는 전체 화면을 사용할 수 없습니다.");
+                  return;
+                }
+                void element
+                  .requestFullscreen()
+                  .then(() => {
+                    setError("");
+                    updateHtmlRun(session, object.id, { input: true });
+                    if (run.input) {
+                      const frame = element.querySelector("iframe");
+                      frame?.focus({ preventScroll: true });
+                      frame?.contentWindow?.postMessage(
+                        {
+                          channel: "workanything.html.v1",
+                          nonce: run.nonce,
+                          type: "input",
+                          active: true,
+                        },
+                        "*",
+                      );
+                    }
+                  })
+                  .catch(() => setError("전체 화면을 열지 못했습니다."));
+              }}
+            >
+              전체 화면으로 플레이
+            </button>
+          </div>
+          <p role="status">
+            {run.status}
+            {run.input
+              ? run.escapeArmed
+                ? " · Escape를 한 번 더 누르면 캔버스로 돌아갑니다"
+                : " · 내부 입력 중 · Escape 두 번으로 종료"
+              : ""}
+            {run.source !== null && run.source !== object.text
+              ? " · 코드를 수정했습니다. 다시 실행하면 반영됩니다."
+              : ""}
+          </p>
+        </>
+      )}
       {error || run.error || run.previewError ? (
         <p role="alert" className="field-error">
           {error || run.error || run.previewError}
@@ -767,12 +889,14 @@ export default function HtmlInspector({
           </div>
         ) : null}
       </details>
-      <p className="fine-print">
-        HTML·CSS·JavaScript를 이 오브젝트 안에서 실행합니다. 호스트 연결은 필요
-        없습니다. 화면을 더블클릭하면 조작하고 Escape를 두 번 누르면 캔버스로
-        돌아옵니다. 첫 Escape는 내부 콘텐츠에 전달합니다. 외부 파일·CDN 대신
-        코드와 자산을 HTML 안에 포함하세요.
-      </p>
+      {object.data.htmlExperience !== "intelligence" && (
+        <p className="fine-print">
+          HTML·CSS·JavaScript를 이 오브젝트 안에서 실행합니다. 호스트 연결은
+          필요 없습니다. 화면을 더블클릭하면 조작하고 Escape를 두 번 누르면
+          캔버스로 돌아옵니다. 첫 Escape는 내부 콘텐츠에 전달합니다. 외부
+          파일·CDN 대신 코드와 자산을 HTML 안에 포함하세요.
+        </p>
+      )}
     </section>
   );
 }

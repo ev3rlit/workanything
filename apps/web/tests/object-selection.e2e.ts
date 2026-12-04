@@ -170,7 +170,7 @@ test("HTML은 본문으로 이동하고 실행한 화면만 더블 클릭으로 
     .locator(".html-object-inspector")
     .getByRole("button", { name: "실행", exact: true })
     .click();
-  const inner = object.frameLocator("iframe");
+  const inner = object.frameLocator("iframe").frameLocator("#renderer");
   await expect(
     inner.getByRole("button", { name: "눌러 보세요" }),
   ).toBeVisible();

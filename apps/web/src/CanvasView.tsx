@@ -149,6 +149,7 @@ export const kinds = [
   { kind: "code", title: "코드", icon: Code2 },
   { kind: "ide-project", title: "프로젝트 파일", icon: FolderGit2 },
   { kind: "html", title: "HTML 화면", icon: AppWindow },
+  { kind: "intelligence", title: "Intelligence UI", icon: Network },
   { kind: "mermaid", title: "Mermaid", icon: Network },
   { kind: "image", title: "이미지", icon: Image },
   { kind: "video", title: "동영상", icon: Video },
@@ -191,6 +192,19 @@ export function createObject(
   if (kind === "ui-design") return { ...createUiDesign(), x, y, z };
   if (kind === "ide-project") return { ...createIdeProject(), x, y, z };
   if (kind === "html") return { ...createHtmlObject(), x, y, z };
+  if (kind === "intelligence") {
+    const source =
+      "<style>body{display:grid;place-items:center;font:24px system-ui}main{display:flex;align-items:center;gap:1em}span{border:1px solid #79998e;border-radius:12px;padding:.65em 1em;background:#edf4ef}</style><main><span>주문</span>→<span>결제</span></main>";
+    return {
+      ...createHtmlObject(source, "Intelligence UI"),
+      data: { htmlExperience: "intelligence" },
+      x,
+      y,
+      z,
+      width: 480,
+      height: 240,
+    };
+  }
   if (kind === "design-system") return { ...createDesignSystem(), x, y, z };
   if (DATA_KINDS.has(kind)) return createDataObject(kind, x, y, z);
   const dimensions =
@@ -520,7 +534,13 @@ export default function CanvasView({
       setSelected([object.id]);
       setTool("select");
       if (object.kind === "html" && !object.data.localFileId) {
-        if (session.editable && htmlRunSnapshot(session, object.id).source)
+        if (object.data.htmlExperience === "intelligence")
+          surface.current
+            ?.querySelector<HTMLElement>(
+              `[data-object-id="${CSS.escape(object.id)}"] .intelligence-control`,
+            )
+            ?.focus({ preventScroll: true });
+        else if (session.editable && htmlRunSnapshot(session, object.id).source)
           updateHtmlRun(session, object.id, { input: true });
       } else if (object.kind === "ui-design") {
         updateDesignView(session, object, { selecting: true });
@@ -1001,8 +1021,10 @@ export default function CanvasView({
         event.defaultPrevented ||
         event.isComposing ||
         (event.target as HTMLElement).closest(
-          'input,textarea,select,[contenteditable="true"],dialog,button,a,[role="listbox"]',
-        )
+          'input,textarea,select,[contenteditable="true"],dialog,button:not(.intelligence-control),a,[role="listbox"]',
+        ) ||
+        ((event.target as HTMLElement).closest(".intelligence-control") &&
+          ["Enter", " ", "Tab"].includes(event.key))
       )
         return;
       if (!surface.current?.contains(event.target as Node)) return;
@@ -1185,6 +1207,7 @@ export default function CanvasView({
         return;
       if (
         (event.target as HTMLElement).closest(".object-body") &&
+        !(event.target as HTMLElement).closest(".intelligence-surface") &&
         !(event.ctrlKey || event.metaKey)
       )
         return;
@@ -2143,6 +2166,7 @@ export default function CanvasView({
               aria-label={object.title}
               aria-description={
                 !bodyInteractive(object) &&
+                object.data.htmlExperience !== "intelligence" &&
                 !object.data.locked &&
                 !["section", "group"].includes(object.kind)
                   ? "두 번 클릭하거나 Enter 키로 내용 조작"
@@ -2172,6 +2196,23 @@ export default function CanvasView({
                 }
               }}
               onPointerDownCapture={(event) => {
+                if (
+                  tool === "select" &&
+                  !space.current &&
+                  !event.shiftKey &&
+                  event.button === 0 &&
+                  (event.target as Element).closest(
+                    ".intelligence-control,.html-session-start,.html-session-controls",
+                  )
+                ) {
+                  if (
+                    (event.target as Element).closest(
+                      ".html-session-start,.html-session-controls",
+                    )
+                  )
+                    setSelected([object.id]);
+                  return;
+                }
                 // Inactive HTML has its own input cover. Capture before its
                 // event isolation so pressing the preview also moves the object.
                 if (
