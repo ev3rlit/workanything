@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>입자 소용돌이 · VFX</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#111017;color:#f6f1ed;font:14px system-ui,sans-serif;color-scheme:dark;overflow:hidden}
+main{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 58%,#382431 0%,#191821 38%,#101017 77%)}canvas{display:block;width:100%;height:100%}
+h1{position:absolute;top:18px;left:22px;margin:0;font-size:clamp(15px,2.7vw,24px);line-height:1.2;letter-spacing:-.04em;font-weight:600;pointer-events:none}
+footer{background:#1a1921;border-top:1px solid #36343c;display:flex;align-items:center;gap:clamp(14px,4vw,40px);padding:12px 20px 16px}
+button{background:#302e38;color:inherit;border:1px solid #56535e;border-radius:50%;width:36px;height:36px;flex:none;cursor:pointer;display:grid;place-items:center}
+label{display:grid;flex:1;grid-template-columns:1fr auto;gap:6px;min-width:0;color:#dad6df;font-size:12px}output{font-variant-numeric:tabular-nums;color:#ffbf8b}
+input{width:100%;margin:0;grid-column:span 2;accent-color:#ffc294;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #ffc294;outline-offset:3px}
+[role=alert]{position:absolute;top:42%;width:100%;text-align:center}
+</style></head>
+<body>
+<main><canvas aria-label="소용돌이 입자 미리보기"></canvas><h1>입자 소용돌이</h1></main>
+<footer>
+<button id="pause" aria-label="일시 정지" title="일시 정지"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg></button>
+<label for="count">입자 수<output aria-hidden="true" id="count-value" for="count">144</output><input id="count" type="range" min="16" max="240" value="144"></label>
+<label for="speed">속도<output aria-hidden="true" id="speed-value" for="speed">1.0×</output><input id="speed" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+</footer>
+<!-- THREE_VENDOR -->
+<script>
+const canvas = document.querySelector("canvas");
+function start() {
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, .1, 80);
+  camera.position.set(0, 3.4, 7.8);
+  camera.lookAt(0, .35, 0);
+  const geometry = new THREE.BoxGeometry(1, 1, 1);
+  const materials = [0xffe6c3,0xffbf77,0xff924e,0xee6141,0xae576e,0xaa9cc8].map(color => new THREE.MeshBasicMaterial({color}));
+  const count = document.querySelector("#count"), speed = document.querySelector("#speed");
+  const particles = Array.from({length:Number(count.max)}, (_,i) => {
+    const mesh = new THREE.Mesh(geometry,materials[i % materials.length]);
+    scene.add(mesh);
+    return {mesh, seed:Math.random(), phase:(i%3)*Math.PI*2/3+(Math.random()-.5)*.48, width:.018+Math.random()*.038};
+  });
+  const resize = () => {
+    const {width,height}=canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    renderer.setSize(width,height,false);
+    camera.aspect=width/height;
+    camera.zoom=Math.min(1.16,camera.aspect*1.14);
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+  let time=0, previous=performance.now(), paused=false;
+  count.oninput=()=>{document.querySelector("#count-value").value=count.value;};
+  speed.oninput=()=>{document.querySelector("#speed-value").value=Number(speed.value).toFixed(1)+"×";};
+  const toggle=document.querySelector("#pause");
+  toggle.onclick=()=>{
+    paused=!paused;
+    toggle.title=paused?"재생":"일시 정지";
+    toggle.setAttribute("aria-label",toggle.title);
+    toggle.querySelector("path").setAttribute("d",paused?"M4 2l10 6-10 6z":"M4 2h3v12H4zm5 0h3v12H9z");
+  };
+  renderer.setAnimationLoop(now=>{
+    if(!paused) time+=Math.min((now-previous)/1000,.06)*Number(speed.value);
+    previous=now;
+    particles.forEach(({mesh,seed,phase,width},i)=>{
+      mesh.visible=i<Number(count.value);
+      if(!mesh.visible) return;
+      const life=(seed+time*.14)%1;
+      const angle=phase+life*8+time*.24;
+      const radius=.28+2.7*life+.18*Math.sin(phase+time);
+      mesh.position.set(radius*Math.cos(angle),-1.1+life*2.8+.32*Math.sin(angle*2),radius*Math.sin(angle));
+      mesh.rotation.set(0,-angle,Math.PI/4);
+      const size=width*(.4+Math.sin(Math.PI*life));
+      mesh.scale.set(size,size*(2+3*life),size);
+    });
+    renderer.render(scene,camera);
+  });
+}
+try { start(); } catch {
+  const error=document.createElement("p"); error.setAttribute("role","alert"); error.textContent="WebGL을 사용할 수 없습니다.";
+  canvas.parentElement.append(error);
+  document.querySelectorAll("footer input,footer button").forEach(node=>node.disabled=true);
+}
+</script></body></html>

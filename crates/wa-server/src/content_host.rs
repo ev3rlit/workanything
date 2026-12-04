@@ -432,6 +432,16 @@ fn valid_id(value: &Value) -> ApiResult<String> {
         .map(str::to_owned)
         .ok_or_else(|| bad("BROWSER_INPUT", "ID 형식을 확인하세요"))
 }
+// The device authority scopes a personal file's actor as user:project-session.
+// Keep both components for ownership checks; object and canvas IDs stay unscoped.
+fn browser_actor_id(value: &Value) -> ApiResult<String> {
+    if let Some((user, session)) = value.as_str().and_then(|s| s.split_once(':')) {
+        valid_id(&Value::String(user.to_owned()))?;
+        valid_id(&Value::String(session.to_owned()))?;
+        return Ok(format!("{user}:{session}"));
+    }
+    valid_id(value)
+}
 fn url(value: &Value) -> ApiResult<String> {
     let text = value
         .as_str()
@@ -684,9 +694,19 @@ impl Browser {
                 "이 실행은 같은 snapshot의 자원만 탐색할 수 있습니다",
             ));
         }
-        self.tab()?
+        let navigation = self
+            .tab()?
             .cdp
             .call("Page.navigate", json!({"url":target}))?;
+        if navigation["errorText"]
+            .as_str()
+            .is_some_and(|message| !message.is_empty())
+        {
+            return Err(bad(
+                "BROWSER_NAVIGATION",
+                "웹 화면에 연결하지 못했습니다. 주소와 개발 서버 상태를 확인하세요.",
+            ));
+        }
         let started = Instant::now();
         while started.elapsed() < Duration::from_secs(10) {
             if self
@@ -885,7 +905,7 @@ pub fn revoke_readonly_snapshots(app: &App, canvas: &str) {
 }
 pub fn browser_rpc(app: &App, input: Value) -> ApiResult<Value> {
     let who = &input["actor"];
-    let actor = valid_id(&who["id"])?;
+    let actor = browser_actor_id(&who["id"])?;
     let canvas = valid_id(&input["canvasId"])?;
     let mut all = browsers().lock().unwrap();
     all.retain(|_, s| s.host.upgrade().is_some() && s.seen.elapsed() < Duration::from_secs(300));

@@ -12,8 +12,7 @@ import { EditorActivity } from "./EditorActivity";
 import { CollaborativeText } from "./content";
 import { Camera, Play, RefreshCw, Square } from "lucide-react";
 import { IntelligenceSurface } from "./IntelligenceSurface";
-import captureLibrary from "html-to-image/dist/html-to-image.js?raw";
-import captureLicense from "html-to-image/LICENSE?raw";
+import { captureScript } from "./htmlCaptureLibrary";
 import { useAssetSource } from "./useAssetSource";
 import {
   automaticHtmlPreview,
@@ -40,7 +39,6 @@ import {
 import "./html-object.css";
 
 const htmlSurfaces = new WeakMap<DocumentSession, Map<string, HTMLElement>>();
-const captureScript = `/* ${captureLicense.replaceAll("*/", "* /")} */\n${captureLibrary}`;
 
 function useHtmlRun(session: DocumentSession, id: string) {
   return useSyncExternalStore(

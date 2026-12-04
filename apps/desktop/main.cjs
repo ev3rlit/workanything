@@ -334,6 +334,18 @@ function serverEnvironment() {
   if (process.platform === "linux")
     for (const name of ["DISPLAY", "XAUTHORITY"])
       if (process.env[name]) env[name] = process.env[name];
+  if (process.platform === "win32") {
+    const candidates = [
+      [process.env.ProgramFiles, "Google/Chrome/Application/chrome.exe"],
+      [process.env["ProgramFiles(x86)"], "Microsoft/Edge/Application/msedge.exe"],
+    ];
+    for (const [root, relative] of candidates) {
+      if (root && require("node:fs").existsSync(path.join(root, relative))) {
+        env.WA_CHROMIUM_BINARY = path.join(root, relative);
+        break;
+      }
+    }
+  }
   // One operator-selected source origin is configuration, never a renderer
   // grant. Device startup still requires the existing runtime approval/key.
   if (process.env.WA_IDE_HOST_ORIGIN) {
@@ -825,6 +837,7 @@ const personalActions = new Set([
   "listPersonalProjects",
   "createPersonalProject",
   "renamePersonalProject",
+  "registerWebScreen",
   "listPersonalCanvases",
   "createPersonalCanvas",
   "renamePersonalCanvas",

@@ -4,6 +4,7 @@
 
 | 기획 | 범위 | 현재 상태 |
 | --- | --- | --- |
+| [웹 도구 화면 배치](web-tool-screens.md) | 개인 프로젝트 화면 목록·장치별 URL·캔버스 배치와 재사용·독립 Three.js VFX 데모 | 2026-12-04 첫 단계 구현. 분할·전체화면·기기 전환은 후속 |
 | [Base64 이미지 입력](base64-images.md) | PNG·JPEG·WebP 검증·기존 첨부 저장·CLI 공통 명령·기존 Base64 읽기 전용 표시 | 신규 구현·격리 인수. 설치 앱 업데이트와 LPF 전체 인수는 별도 |
 | [모바일 앱](mobile-app/README.md) | 모바일 자체 프로젝트·캔버스/터치 UX·오프라인 저장·파일 교환·앱 수명·출시 | 2026-11-16 [공통 코어 최소 실험](mobile-app/implementation.md). [MA TODO](mobile-app/TODO.md)의 채택·실기·출시는 미완료 |
 | [모바일 커넥션](mobile-connection/README.md) | 내 머신 연결·여러 머신·리버스 터널/릴레이·페어링/권한·문서 동기화·원격 작업 | 2026-11-16 독립 기획·[Orca/Codex 조사](mobile-connection/research.md). [MC TODO](mobile-connection/TODO.md)의 구현·실기 인수는 후속 |

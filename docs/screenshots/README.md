@@ -1,5 +1,7 @@
 # 화면 참고 자료
 
+[웹 화면의 Three.js VFX 데모](web-tool-screens-2026-12-04/vfx-canvas.png)는 Windows Electron에서 개인 .wa 파일에 배치한 입자 미리보기와 조절기다. [구현 범위와 인수](../features/web-tool-screens.md)에 등록 URL·내장 화면의 실행 경로를 기록했다.
+
 [모바일 공통 코어 실험](mobile-app-2026-11-16/README.md)은 Chromium/Rust adapter·Electron 왕복과 실제 iPad Simulator 화면을 구분한다. 실제 iPad/한글 IME 인수는 아니다.
 
 [Base64 이미지 입력](base64-images-2026-11-16/README.md)은 PNG·JPEG·WebP의 CLI/GUI 입력, 기존 이미지 읽기 전용 표시, 단일 `.wa` 이동과 팀 두 사용자 화면 검증을 기록한다.

@@ -53,6 +53,8 @@ import {
   MessageSquare,
   MessageSquarePlus,
   Crop,
+  GripHorizontal,
+  PanelsTopLeft,
 } from "lucide-react";
 import { commentThreads } from "./commentThreads";
 import EditorMenu from "./EditorMenu";
@@ -96,6 +98,9 @@ import {
 } from "./dataObjects";
 import { ObjectContent, type PluginType } from "./content";
 import CanvasNavigator from "./CanvasNavigator";
+import WebScreenLibrary, { type ScreenRequest } from "./WebScreenLibrary";
+import { SCREEN_DRAG, webScreenId, type WebScreen } from "./webScreens";
+const WebScreenSurface = lazy(() => import("./WebScreenSurface"));
 import { revealObject } from "./objectSearch";
 import LinkedFile from "./LinkedFile";
 import { FILE_DRAG, fileCall, hasProjectFiles } from "./projectFiles";
@@ -422,6 +427,38 @@ export default function CanvasView({
     return () => setTerminalCanvasActive(session, false);
   }, [session, active]);
   const surface = useRef<HTMLDivElement>(null);
+  const [screenRequest, setScreenRequest] = useState<ScreenRequest | null>(
+    null,
+  );
+  const [liveScreens, setLiveScreens] = useState<Set<string>>(() => new Set());
+  const [screenDrop, setScreenDrop] = useState<Point | null>(null);
+  useEffect(() => {
+    const clear = () => setScreenDrop(null);
+    window.addEventListener("dragend", clear);
+    return () => window.removeEventListener("dragend", clear);
+  }, []);
+  useEffect(() => {
+    setLiveScreens((previous) => {
+      if (!previous.size) return previous;
+      const next = new Set(
+        state.objects
+          .filter((o) => previous.has(o.id) && webScreenId(o) && !o.data.locked)
+          .map((o) => o.id),
+      );
+      return next.size === previous.size ? previous : next;
+    });
+  }, [state.objects]);
+  useEffect(() => {
+    if (!active || !session.editable || session.viewOnly)
+      setLiveScreens(new Set());
+  }, [active, session, session.editable, session.viewOnly]);
+  const toggleScreen = (id: string, enabled: boolean) =>
+    setLiveScreens((prev) => {
+      const next = new Set(prev);
+      if (enabled) next.add(id);
+      else next.delete(id);
+      return next;
+    });
   const workspace = useRef<HTMLDivElement>(null);
   const [topChrome, setTopChrome] = useState<HTMLDivElement | null>(null);
   const [bottomChrome, setBottomChrome] = useState<HTMLDivElement | null>(null);
@@ -798,6 +835,30 @@ export default function CanvasView({
     },
     [session, state.objects, camera, palettePlugins, setSelected],
   );
+  const placeScreen = (screen: WebScreen, position?: Point) => {
+    if (!session.personal || !editable || session.viewOnly) return;
+    const rect = surface.current!.getBoundingClientRect();
+    const width = 640,
+      height = 420;
+    const center = world({ x: rect.width / 2, y: rect.height / 2 });
+    const object = {
+      ...createObject(
+        "browser",
+        Math.round(position?.x ?? center.x - width / 2),
+        Math.round(position?.y ?? center.y - height / 2),
+        Math.max(0, ...state.objects.map((o) => o.z)) + 1,
+      ),
+      width,
+      height,
+      title: screen.title,
+      data: { webScreenId: screen.id },
+    };
+    session.add(object);
+    toggleScreen(object.id, true);
+    setSelected([object.id]);
+    setEditing(null);
+    setTool("select");
+  };
   const placeFile = (id: string, kind: string, position?: Point) => {
     if (!session.personal || !session.editable) return;
     const bounds = surface.current?.getBoundingClientRect();
@@ -1560,7 +1621,8 @@ export default function CanvasView({
   const isVisible = (o: CanvasObject) => overlaps(visualBounds(o), view);
   const bodyInteractive = (object: CanvasObject) =>
     !object.data.locked &&
-    (editing === object.id ||
+    (webScreenId(object) !== null ||
+      editing === object.id ||
       (object.kind === "ui-design" &&
         selected.includes(object.id) &&
         designView(session, object).selecting) ||
@@ -1569,6 +1631,7 @@ export default function CanvasView({
   // be destroyed by camera movement. HTML browsing contexts also retain live
   // execution state. Derived VM/GPU previews remain suspendable.
   const bodyPinned = (o: CanvasObject) =>
+    liveScreens.has(o.id) ||
     o.kind === "database" ||
     o.kind === "terminal" ||
     o.kind === "html" ||
@@ -1595,6 +1658,7 @@ export default function CanvasView({
           (o) =>
             o.kind !== "connector" &&
             (selected.includes(o.id) ||
+              liveScreens.has(o.id) ||
               measuringDesignIds.has(o.id) ||
               o.kind === "database" ||
               o.kind === "terminal" ||
@@ -1608,7 +1672,15 @@ export default function CanvasView({
             ? o
             : pruneDesignView(o, view),
         ),
-    [visible, view, selected, editing, focusedBody, measuringDesignIds],
+    [
+      visible,
+      view,
+      selected,
+      editing,
+      focusedBody,
+      measuringDesignIds,
+      liveScreens,
+    ],
   );
 
   const canvasContent = (
@@ -1628,13 +1700,68 @@ export default function CanvasView({
         onDragOver={(event) => {
           if (
             session.personal &&
-            event.dataTransfer.types.includes(FILE_DRAG)
+            editable &&
+            event.dataTransfer.types.includes(SCREEN_DRAG)
+          )
+            setScreenDrop(getPoint(event.clientX, event.clientY));
+          if (
+            session.personal &&
+            (event.dataTransfer.types.includes(FILE_DRAG) ||
+              (editable &&
+                [SCREEN_DRAG, "text/uri-list"].some((t) =>
+                  event.dataTransfer.types.includes(t),
+                )))
           ) {
             event.preventDefault();
-            event.dataTransfer.dropEffect = "link";
+            event.dataTransfer.dropEffect = event.dataTransfer.types.includes(
+              SCREEN_DRAG,
+            )
+              ? "copy"
+              : "link";
           }
         }}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+            setScreenDrop(null);
+        }}
         onDrop={(event) => {
+          setScreenDrop(null);
+          if (
+            session.personal &&
+            editable &&
+            !session.viewOnly &&
+            !event.dataTransfer.types.includes(FILE_DRAG)
+          ) {
+            const p = world(getPoint(event.clientX, event.clientY));
+            const screen = event.dataTransfer.getData(SCREEN_DRAG);
+            if (screen) {
+              event.preventDefault();
+              try {
+                const item = JSON.parse(screen);
+                if (
+                  item.project === projectId &&
+                  typeof item.title === "string" &&
+                  webScreenId({
+                    kind: "browser",
+                    data: { webScreenId: item.id },
+                  })
+                )
+                  placeScreen(item, p);
+              } catch {
+                /* Ignore unrelated drag data. */
+              }
+              return;
+            }
+            const uri = event.dataTransfer
+              .getData("text/uri-list")
+              .split(/\r?\n/)
+              .find((line) => line && !line.startsWith("#"));
+            if (uri) {
+              event.preventDefault();
+              setScreenRequest({ url: uri, position: p });
+              return;
+            }
+          }
           const payload = event.dataTransfer.getData(FILE_DRAG);
           if (!payload || !session.personal || !session.editable) return;
           event.preventDefault();
@@ -1698,6 +1825,18 @@ export default function CanvasView({
           setMarquee(null);
         }}
       >
+        {screenDrop && (
+          <div
+            className="ws-drop"
+            aria-hidden="true"
+            style={{
+              left: screenDrop.x,
+              top: screenDrop.y,
+              width: 640 * camera.zoom,
+              height: 420 * camera.zoom,
+            }}
+          />
+        )}
         <TeamCanvasTools
           presentationSelection={presentationSelection}
           setPresentationSelection={setPresentationSelection}
@@ -1815,6 +1954,17 @@ export default function CanvasView({
                             data-menu-autofocus
                           />
                         </label>
+                        {session.personal && matchesObject("웹 화면 VFX") && (
+                          <button
+                            disabled={!editable}
+                            onClick={() => {
+                              close();
+                              setScreenRequest({});
+                            }}
+                          >
+                            <PanelsTopLeft size={17} />웹 화면
+                          </button>
+                        )}
                         {(objectQuery.trim() ? kinds : kinds.slice(3))
                           .filter((item) =>
                             matchesObject(`${item.title} ${item.kind}`),
@@ -2160,6 +2310,7 @@ export default function CanvasView({
               key={object.id}
               className={`canvas-object object-${object.kind} ${object.kind === "path" && (object.data.freehand as { namespace?: string })?.namespace === "workanything.freehand.v1" ? "freehand-object" : ""} ${isDesignObject(object) || object.kind === "script" ? "design-object" : ""} ${selected.includes(object.id) ? "selected" : ""} ${editing === object.id ? "editing" : ""}`}
               data-object-id={object.id}
+              data-web-screen={webScreenId(object) ?? undefined}
               data-cropping={active && cropId === object.id}
               data-testid={`object-${object.kind}`}
               role="group"
@@ -2327,6 +2478,17 @@ export default function CanvasView({
                   <span className="object-lock">잠금</span>
                 ) : null}
               </div>
+              {webScreenId(object) && (
+                <button
+                  type="button"
+                  className="ws-grip"
+                  aria-label={object.title + " 이동"}
+                  title="이동"
+                  onPointerDown={(e) => objectDown(e, object)}
+                >
+                  <GripHorizontal size={19} />
+                </button>
+              )}
               <div
                 className="object-body"
                 tabIndex={-1}
@@ -2350,6 +2512,32 @@ export default function CanvasView({
                         enabled={Boolean(session.personal && hasProjectFiles())}
                         readOnly={!editable || Boolean(object.data.locked)}
                       />
+                    ) : webScreenId(object) ? (
+                      <Suspense fallback={null}>
+                        <WebScreenSurface
+                          session={session}
+                          project={projectId}
+                          id={webScreenId(object)!}
+                          object={object}
+                          editable={
+                            editable &&
+                            !object.data.locked &&
+                            !session.viewOnly &&
+                            session.personal
+                          }
+                          live={
+                            active &&
+                            session.personal &&
+                            editable &&
+                            !session.viewOnly &&
+                            !object.data.locked &&
+                            liveScreens.has(object.id)
+                          }
+                          setLive={(enabled) =>
+                            toggleScreen(object.id, enabled)
+                          }
+                        />
+                      </Suspense>
                     ) : (
                       <ObjectContent
                         object={object}
@@ -2794,6 +2982,19 @@ export default function CanvasView({
           key={projectId}
           project={projectId}
           personal={session.personal}
+          screenRequest={screenRequest}
+          onOpenScreenList={() => setScreenRequest({})}
+          screenLibrary={
+            session.personal && (
+              <WebScreenLibrary
+                project={projectId}
+                auth={session.auth}
+                editable={editable && !session.viewOnly}
+                onPlace={placeScreen}
+                request={screenRequest}
+              />
+            )
+          }
           objects={state.objects}
           selected={selected}
           onPlace={placeFile}

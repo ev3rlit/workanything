@@ -101,7 +101,7 @@ type RecordValue = {
   detach: (id: string) => void;
 };
 const sessionRecords = new WeakMap<DocumentSession, Map<string, RecordValue>>();
-function browserRecord(
+export function browserRecord(
   session: DocumentSession,
   objectId: string,
 ): RecordValue {
@@ -344,6 +344,7 @@ type Props = {
   session: DocumentSession;
   readOnly?: boolean;
   snapshotSurface?: boolean;
+  webScreen?: boolean;
   expectedSessionId?: string;
   expectedSnapshotId?: string;
   inputActive?: boolean;
@@ -507,6 +508,7 @@ export function BrowserContent({
   session,
   readOnly = false,
   snapshotSurface = false,
+  webScreen = false,
   expectedSessionId,
   expectedSnapshotId,
   inputActive,
@@ -534,13 +536,15 @@ export function BrowserContent({
     pressed = useRef(false),
     composing = useRef(false),
     lastMove = useRef(0),
-    active = state.active
-      ? {
-          ...state.active,
-          canControl: state.active.canControl && !readOnly,
-          canManage: state.active.canManage && !readOnly,
-        }
-      : null,
+    active =
+      state.active &&
+      (!expectedSessionId || state.active.id === expectedSessionId)
+        ? {
+            ...state.active,
+            canControl: state.active.canControl && !readOnly,
+            canManage: state.active.canManage && !readOnly,
+          }
+        : null,
     pollMode = useRef(mode);
   pollMode.current = mode;
   useEffect(() => {
@@ -647,7 +651,8 @@ export function BrowserContent({
   ]);
   useEffect(() => {
     if (!active?.canControl) setMode("move");
-  }, [active?.canControl]);
+    else if (webScreen) setMode("interact");
+  }, [active?.canControl, webScreen]);
   const send = (value: Record<string, unknown>) =>
     void record.act(value).catch(() => {});
   const point = (clientX: number, clientY: number) => {
@@ -699,39 +704,41 @@ export function BrowserContent({
     );
   return (
     <div className="browser-content">
-      <div
-        className="browser-bar"
-        onPointerDown={(event) => event.stopPropagation()}
-      >
-        <span title={active.publicUrl}>
-          {active.shared ? "팀 공유" : "개인"} ·{" "}
-          {active.canControl ? "내 입력" : "관찰 전용"} ·{" "}
-          {snapshotSurface
-            ? "HTTP snapshot 자원 필터"
-            : sourceLabel(active.source)}
-        </span>
-        {!snapshotSurface ? (
-          <button
-            aria-pressed={mode === "interact"}
-            disabled={!active.canControl}
-            onClick={() => {
-              setMode(mode === "interact" ? "move" : "interact");
-              keyboard.current?.focus({ preventScroll: true });
-            }}
-          >
-            페이지 조작
-          </button>
-        ) : null}
-        {!snapshotSurface ? (
-          <button
-            aria-pressed={mode === "pick"}
-            disabled={!active.canControl}
-            onClick={() => setMode(mode === "pick" ? "move" : "pick")}
-          >
-            요소 선택
-          </button>
-        ) : null}
-      </div>
+      {!webScreen && (
+        <div
+          className="browser-bar"
+          onPointerDown={(event) => event.stopPropagation()}
+        >
+          <span title={active.publicUrl}>
+            {active.shared ? "팀 공유" : "개인"} ·{" "}
+            {active.canControl ? "내 입력" : "관찰 전용"} ·{" "}
+            {snapshotSurface
+              ? "HTTP snapshot 자원 필터"
+              : sourceLabel(active.source)}
+          </span>
+          {!snapshotSurface ? (
+            <button
+              aria-pressed={mode === "interact"}
+              disabled={!active.canControl}
+              onClick={() => {
+                setMode(mode === "interact" ? "move" : "interact");
+                keyboard.current?.focus({ preventScroll: true });
+              }}
+            >
+              페이지 조작
+            </button>
+          ) : null}
+          {!snapshotSurface ? (
+            <button
+              aria-pressed={mode === "pick"}
+              disabled={!active.canControl}
+              onClick={() => setMode(mode === "pick" ? "move" : "pick")}
+            >
+              요소 선택
+            </button>
+          ) : null}
+        </div>
+      )}
       {state.error || error ? (
         <p role="alert" className="browser-error">
           {state.error || error}
@@ -889,7 +896,7 @@ export function BrowserContent({
               return;
             if (event.key === "Escape") {
               event.preventDefault();
-              setMode("move");
+              if (!webScreen) setMode("move");
               callbacks.current.onEscape?.();
               return;
             }
@@ -939,12 +946,14 @@ export function BrowserContent({
           }}
         />
       </div>
-      <div className="browser-state">
-        {mode === "move"
-          ? "프레임 조작 · 내부 조작은 페이지 조작 버튼"
-          : "내부 조작 · Escape로 캔버스에 돌아가기"}{" "}
-        · 최대 2fps
-      </div>
+      {!webScreen && (
+        <div className="browser-state">
+          {mode === "move"
+            ? "프레임 조작 · 내부 조작은 페이지 조작 버튼"
+            : "내부 조작 · Escape로 캔버스에 돌아가기"}{" "}
+          · 최대 2fps
+        </div>
+      )}
     </div>
   );
 }

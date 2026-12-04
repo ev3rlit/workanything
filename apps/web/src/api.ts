@@ -6,7 +6,12 @@ export type User = {
   serverAdmin?: boolean;
 };
 export type Role = "admin" | "editor" | "viewer" | "none";
-export type Project = { id: string; title: string; role: Role };
+export type Project = {
+  id: string;
+  title: string;
+  role: Role;
+  webScreens?: Record<string, string>;
+};
 export type Canvas = {
   id: string;
   title: string;
@@ -129,13 +134,14 @@ function personalDevicePath(path: string): boolean {
     path,
   );
 }
-async function personalDeviceRequest<T>(
+export async function personalDeviceRequest<T>(
   path: string,
   method: string,
   body?: unknown,
   responseType = "json",
+  scope?: { projectSession: string | null },
 ): Promise<T> {
-  const projectSession = currentProjectSession();
+  const projectSession = scope ? scope.projectSession : currentProjectSession();
   if (!personalDevicePath(path))
     throw new ApiError(
       "TEAM_LOGIN_REQUIRED",
@@ -161,7 +167,7 @@ async function personalDeviceRequest<T>(
       method,
       body,
       responseType,
-      ...(projectSession ? { projectSession } : {}),
+      ...(scope || projectSession ? { projectSession } : {}),
     })) as T;
   } catch (error) {
     throw personalError(error);

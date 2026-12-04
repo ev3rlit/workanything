@@ -8,6 +8,7 @@ import {
   FileText,
   Lock,
   ChevronsDownUp,
+  PanelsTopLeft,
 } from "lucide-react";
 import type { CanvasObject } from "./document";
 import { METADATA_KINDS, isLibraryDefinition } from "./design";
@@ -17,7 +18,9 @@ import { currentProjectSession } from "./personalStore";
 import ProjectFolders from "./ProjectFolders";
 import "./canvas-navigator.css";
 
-type Mode = "files" | "search" | "hierarchy";
+import type { ReactNode } from "react";
+import type { ScreenRequest } from "./WebScreenLibrary";
+type Mode = "files" | "search" | "hierarchy" | "screens";
 export default function CanvasNavigator({
   project,
   personal,
@@ -25,6 +28,9 @@ export default function CanvasNavigator({
   selected,
   onReveal,
   onPlace,
+  screenLibrary,
+  screenRequest,
+  onOpenScreenList,
 }: {
   project: string;
   personal: boolean;
@@ -32,13 +38,24 @@ export default function CanvasNavigator({
   selected: string[];
   onReveal: (id: string) => void;
   onPlace: (id: string, kind: string) => void;
+  screenLibrary?: ReactNode;
+  screenRequest?: ScreenRequest | null;
+  onOpenScreenList?: () => void;
 }) {
   const session = currentProjectSession();
   const key = `workanything.navigator.v1.${session ? `${session}.` : ""}${project}`;
   const [mode, setMode] = useState<Mode | null>(() => {
     try {
       const v = JSON.parse(localStorage.getItem(key) ?? "{}");
-      if (["files", "search", "hierarchy", null].includes(v.mode))
+      if (
+        [
+          "files",
+          "search",
+          "hierarchy",
+          ...(screenLibrary ? ["screens"] : []),
+          null,
+        ].includes(v.mode)
+      )
         return v.mode;
     } catch {
       /* Optional view preference. */
@@ -195,7 +212,13 @@ export default function CanvasNavigator({
     { id: "files" as const, label: "프로젝트 폴더", Icon: Folder },
     { id: "search" as const, label: "검색", Icon: Search },
     { id: "hierarchy" as const, label: "하이어라키", Icon: Layers },
+    ...(screenLibrary
+      ? [{ id: "screens" as const, label: "웹 화면", Icon: PanelsTopLeft }]
+      : []),
   ];
+  useEffect(() => {
+    if (screenRequest) setMode("screens");
+  }, [screenRequest]);
   return (
     <aside
       className="canvas-navigator"
@@ -239,13 +262,17 @@ export default function CanvasNavigator({
             aria-label={label}
             aria-pressed={mode === id}
             aria-expanded={mode === id}
-            onClick={() => setMode((current) => (current === id ? null : id))}
+            onClick={() => {
+              if (id === "screens" && mode !== id) onOpenScreenList?.();
+              setMode((current) => (current === id ? null : id));
+            }}
           >
             <Icon size={21} />
           </button>
         ))}
       </nav>
       <div className="canvas-navigator-panel" hidden={mode === null}>
+        {mode === "screens" && screenLibrary}
         <div hidden={mode !== "files"} className="navigator-view">
           {personal ? (
             <ProjectFolders project={project} onPlace={onPlace} />

@@ -8,6 +8,17 @@ use axum::{
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use tower::ServiceExt;
 
+#[test]
+fn web_screen_actor_preserves_project_file_scope() {
+    assert_eq!(
+        browser_actor_id(&json!("personal-one:file-two")).unwrap(),
+        "personal-one:file-two"
+    );
+    assert!(browser_actor_id(&json!("personal-one:")).is_err());
+    assert!(browser_actor_id(&json!("personal-one:file:other")).is_err());
+    assert!(valid_id(&json!("personal-one:file-two")).is_err());
+}
+
 struct Environment(Option<std::ffi::OsString>);
 impl Environment {
     fn set(value: &str) -> Self {
