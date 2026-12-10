@@ -151,19 +151,39 @@ async function open(page: Page, baseURL: string, canvasId: string, auth: Auth) {
   );
   await page.goto(`${baseURL}/#canvas=${canvasId}`);
   await page.reload();
-  await expect(page.locator(".save-status")).toContainText("서버에 저장됨", {
-    timeout: 30000,
-  });
+  await expect
+    .poll(
+      async () =>
+        JSON.parse(
+          (await page
+            .locator(".save-status")
+            .getAttribute("data-wa-save-state")) ?? "{}",
+        ),
+      { timeout: 30000 },
+    )
+    .toMatchObject({
+      connection: "online",
+      pending: 0,
+      localStored: true,
+    });
 }
 const root = (page: Page, id: string) =>
   page.locator(`.canvas-object[data-object-id="${id}"]`);
 const visual = (page: Page, id: string) =>
   page.locator(`[data-design-node="${id}"]`).first();
-const select = (page: Page, id: string) =>
-  page
-    .getByRole("listbox", { name: "캔버스 오브젝트" })
-    .getByRole("option", { name: id, exact: true })
+async function select(page: Page, id: string) {
+  const search = page.getByRole("textbox", { name: "캔버스 검색" });
+  if (!(await search.isVisible()))
+    await page
+      .getByRole("navigation", { name: "작업 탐색" })
+      .getByRole("button", { name: "검색", exact: true })
+      .click();
+  await search.fill(id);
+  await page
+    .getByRole("list", { name: "캔버스 검색 결과" })
+    .getByRole("button", { name: id, exact: true })
     .click();
+}
 async function sample(page: Page, ms: number, pan = false) {
   return page.evaluate(
     async ({ ms, pan }) => {
@@ -366,6 +386,25 @@ test("5000개 실제 문서·화면 밖 실행 중단·두 사용자·pan/idle C
     expect(await a.locator(".design-node").count()).toBeLessThan(30);
     await expect(visual(a, "nested-0")).toHaveCount(1);
     await expect(visual(a, "nested-199")).toHaveCount(0);
+    const zoom = (deltaY: number) =>
+      a.getByTestId("canvas-surface").evaluate((surface, deltaY) => {
+        const bounds = surface.getBoundingClientRect();
+        surface.dispatchEvent(
+          new WheelEvent("wheel", {
+            bubbles: true,
+            cancelable: true,
+            ctrlKey: true,
+            clientX: bounds.left + bounds.width / 2,
+            clientY: bounds.top + bounds.height / 2,
+            deltaY,
+          }),
+        );
+      }, deltaY);
+    await zoom(25);
+    await expect(a.locator(".zoom-value")).toHaveText("82%");
+    await expect(visual(a, "nested-0")).toHaveCount(1);
+    await zoom(-25);
+    await expect(a.locator(".zoom-value")).toHaveText("100%");
     const heapBefore = await memory(a),
       cpuBefore = await webCpu(browser),
       idle = await sample(a, 2200),
@@ -396,8 +435,12 @@ test("5000개 실제 문서·화면 밖 실행 중단·두 사용자·pan/idle C
     await expect(a.locator(".selection-actions")).toHaveCount(0);
     await a.waitForTimeout(750);
     const before = await sample(a, 300);
+    const currentScript = (await f.read()).objects.find(
+      (item: CanvasObject) => item.id === script.id,
+    );
+    if (!currentScript) throw new Error("저장된 Script를 찾을 수 없습니다.");
     const changed = {
-      ...script.data,
+      ...currentScript.data,
       script: {
         ...structuredClone(DEFAULT_SCRIPT_SPEC),
         values: { label: "화면 밖 새 입력" },
@@ -411,6 +454,10 @@ test("5000개 실제 문서·화면 밖 실행 중단·두 사용자·pan/idle C
     expect(after.materials.renders).toBe(before.materials.renders);
     // A different real editor changes the document while A's preview is inactive.
     await select(b, "peer-note");
+    await b
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click();
+    await b.locator(".inspector-placement > summary").click();
     await b.getByLabel("X", { exact: true }).fill("80");
     await b.getByLabel("X", { exact: true }).press("Tab");
     await expect
@@ -460,6 +507,23 @@ test("5000개 실제 문서·화면 밖 실행 중단·두 사용자·pan/idle C
     );
     await a.screenshot({ path: artifactPath("large-canvas-owner.png") });
     await b.screenshot({ path: artifactPath("large-canvas-member.png") });
+    const navigator = a.getByRole("navigation", { name: "작업 탐색" });
+    const hierarchy = navigator.getByRole("button", { name: "하이어라키" });
+    const hierarchyList = a.locator('[aria-label="캔버스 하이어라키"]');
+    const searchList = a.locator('[aria-label="캔버스 검색 결과"]');
+    if ((await hierarchy.getAttribute("aria-expanded")) !== "true")
+      await hierarchy.click();
+    await expect(hierarchyList).toBeVisible();
+    await expect(searchList).toHaveCount(0);
+    await hierarchy.click();
+    await expect(hierarchyList).toHaveCount(0);
+    await expect(searchList).toHaveCount(0);
+    await navigator.getByRole("button", { name: "검색", exact: true }).click();
+    await a.getByRole("textbox", { name: "캔버스 검색" }).fill("peer-note");
+    await expect(
+      searchList.getByRole("button", { name: "peer-note" }),
+    ).toBeVisible();
+    await expect(hierarchyList).toHaveCount(0);
     await writeFile(
       artifactPath("large-canvas-metrics.json"),
       JSON.stringify(

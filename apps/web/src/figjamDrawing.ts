@@ -56,10 +56,16 @@ export function inkObject(
 }
 export function connectorGeometry(
   object: CanvasObject,
-  objects: CanvasObject[],
+  objects: Pick<ReadonlyMap<string, CanvasObject>, "get">,
 ) {
-  const from = objects.find((value) => value.id === object.data.fromId),
-    to = objects.find((value) => value.id === object.data.toId);
+  const from =
+      typeof object.data.fromId === "string"
+        ? objects.get(object.data.fromId)
+        : undefined,
+    to =
+      typeof object.data.toId === "string"
+        ? objects.get(object.data.toId)
+        : undefined;
   const start = from
     ? { x: from.x + from.width, y: from.y + from.height / 2 }
     : { x: object.x, y: object.y };
@@ -99,15 +105,13 @@ export function resolvedConnectorChildren(node: CanvasObject): CanvasObject[] {
     : node.data.__resolvedChildren;
   return Array.isArray(children) ? children.filter(isCanvasNode) : [];
 }
-export function flattenConnectorScene(objects: CanvasObject[]): CanvasObject[] {
-  const seen = new Set<string>(),
-    result: CanvasObject[] = [],
+export function indexConnectorScene(objects: CanvasObject[]) {
+  const result = new Map<string, CanvasObject>(),
     pending = [...objects].reverse();
   while (pending.length) {
     const object = pending.pop()!;
-    if (seen.has(object.id)) continue;
-    seen.add(object.id);
-    result.push(object);
+    if (result.has(object.id)) continue;
+    result.set(object.id, object);
     const children = resolvedConnectorChildren(object);
     for (let i = children.length - 1; i >= 0; i--) pending.push(children[i]);
   }

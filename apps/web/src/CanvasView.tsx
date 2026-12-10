@@ -118,13 +118,7 @@ import { DEFAULT_SCRIPT, DEFAULT_SCRIPT_SPEC } from "./scriptEngine";
 import KeyboardShortcuts from "./DeviceSettings";
 import DataObjectBoundary from "./DataObjectBoundary";
 import { useDevicePreferences } from "./preferences";
-import {
-  inkObject,
-  connectorGeometry,
-  flattenConnectorScene,
-  MAX_INK_POINTS,
-  type InkPoint,
-} from "./figjamDrawing";
+import { inkObject, MAX_INK_POINTS, type InkPoint } from "./figjamDrawing";
 import "./figjam.css";
 import "./canvas-chrome.css";
 import { getPersonalView, setPersonalView } from "./personalStore";
@@ -134,6 +128,13 @@ import {
   pruneDesignView,
   visualBounds,
 } from "./canvasVisibility";
+import {
+  createCanvasScene,
+  movableCanvasRoots,
+  movedCanvasRoots,
+  type CanvasDrafts,
+} from "./canvasScene";
+import { compactCanvasStyle } from "./canvasDetail";
 
 type Camera = { x: number; y: number; zoom: number };
 type Point = { x: number; y: number };
@@ -387,7 +388,9 @@ export default function CanvasView({
 }) {
   const designViewVersion = useDesignViews();
   const [cropId, setCropId] = useState<string | null>(null);
-  const cropObject = state.objects.find((object) => object.id === cropId);
+  const cropObject = cropId
+    ? state.objects.find((object) => object.id === cropId)
+    : undefined;
   useEffect(() => {
     const open = (event: Event) => {
       const id = (event as CustomEvent<{ id: string }>).detail?.id;
@@ -630,8 +633,33 @@ export default function CanvasView({
     setTool("select");
     setEditing(object.id);
   }, [editRequest, session, setSelected]);
-  const [drafts, setDrafts] = useState<Record<string, Partial<CanvasObject>>>(
-    {},
+  const [drafts, setDrafts] = useState<CanvasDrafts>({});
+  const pendingDrafts = useRef<CanvasDrafts>({});
+  const draftFrame = useRef<number | null>(null);
+  const previewDrafts = (next: CanvasDrafts) => {
+    pendingDrafts.current = next;
+    if (draftFrame.current !== null) return;
+    draftFrame.current = requestAnimationFrame(() => {
+      draftFrame.current = null;
+      setDrafts(pendingDrafts.current);
+    });
+  };
+  const cancelDraftFrame = useCallback(() => {
+    if (draftFrame.current !== null) cancelAnimationFrame(draftFrame.current);
+    draftFrame.current = null;
+  }, []);
+  useEffect(() => cancelDraftFrame, [cancelDraftFrame]);
+  const clearDrafts = useCallback(() => {
+    cancelDraftFrame();
+    pendingDrafts.current = {};
+    setDrafts(pendingDrafts.current);
+  }, [cancelDraftFrame]);
+  const baseObjects = useMemo(
+    () =>
+      resolveCanvasObjects(
+        state.objects.map((object) => designCanvasObject(session, object)),
+      ),
+    [state.objects, session, designViewVersion],
   );
   const [marquee, setMarquee] = useState<{
     x: number;
@@ -699,29 +727,60 @@ export default function CanvasView({
       cancelAnimationFrame(frame);
     };
   }, [active, tool, setSelected]);
-  const selectedObject = state.objects.find((object) =>
-    selected.includes(object.id),
+  const selectedIds = useMemo(() => new Set(selected), [selected]);
+  const revealFromNavigator = useCallback(
+    (id: string) => {
+      setSelected([id]);
+      revealObject(id);
+    },
+    [setSelected],
   );
-  const contextTargets = state.objects.filter((object) =>
-    selected.includes(object.id),
+  const selectFromContent = useCallback(
+    (object: CanvasObject) => {
+      if (object.kind === "ui-design")
+        surface.current?.focus({ preventScroll: true });
+      setSelected([object.id]);
+    },
+    [setSelected],
   );
-  const contextBounds = contextTargets.map(visualBounds);
+  const contextTargets = useMemo(
+    () =>
+      selectedIds.size
+        ? state.objects.filter((object) => selectedIds.has(object.id))
+        : [],
+    [state.objects, selectedIds],
+  );
+  const selectedObject = contextTargets[0];
+  const contextBounds = useMemo(() => {
+    const bounds = {
+      left: Infinity,
+      top: Infinity,
+      right: -Infinity,
+      bottom: -Infinity,
+    };
+    for (const object of contextTargets) {
+      const box = visualBounds(object);
+      bounds.left = Math.min(bounds.left, box.x);
+      bounds.top = Math.min(bounds.top, box.y);
+      bounds.right = Math.max(bounds.right, box.x + box.width);
+      bounds.bottom = Math.max(bounds.bottom, box.y + box.height);
+    }
+    return bounds;
+  }, [contextTargets]);
   const contextPosition = {
-    left:
-      Math.min(...contextBounds.map((box) => box.x)) * camera.zoom + camera.x,
-    top:
-      Math.min(...contextBounds.map((box) => box.y)) * camera.zoom + camera.y,
-    right:
-      Math.max(...contextBounds.map((box) => box.x + box.width)) * camera.zoom +
-      camera.x,
-    bottom:
-      Math.max(...contextBounds.map((box) => box.y + box.height)) *
-        camera.zoom +
-      camera.y,
+    left: contextBounds.left * camera.zoom + camera.x,
+    top: contextBounds.top * camera.zoom + camera.y,
+    right: contextBounds.right * camera.zoom + camera.x,
+    bottom: contextBounds.bottom * camera.zoom + camera.y,
   };
-  const colorAvailable = canColorSelection(state.objects, selected);
-  const mixedColor =
-    new Set(contextTargets.map((object) => object.color)).size > 1;
+  const colorAvailable = useMemo(
+    () => selected.length > 0 && canColorSelection(contextTargets, selected),
+    [contextTargets, selected],
+  );
+  const mixedColor = useMemo(
+    () => new Set(contextTargets.map((object) => object.color)).size > 1,
+    [contextTargets],
+  );
   useEffect(() => {
     if (!active) return;
     const reveal = (event: Event) => {
@@ -1041,9 +1100,7 @@ export default function CanvasView({
     setSelected([object.id]);
   };
   const fit = useCallback(() => {
-    const objects = resolveCanvasObjects(
-      state.objects.map((object) => designCanvasObject(session, object)),
-    ).filter((o) => o.kind !== "connector");
+    const objects = baseObjects.filter((o) => o.kind !== "connector");
     if (!objects.length) return setCamera({ x: 70, y: 100, zoom: 1 });
     const x = Math.min(...objects.map((o) => o.x)),
       y = Math.min(...objects.map((o) => o.y)),
@@ -1060,7 +1117,7 @@ export default function CanvasView({
       y: (bounds.height - height * zoom) / 2 - y * zoom,
       zoom,
     });
-  }, [state.objects, session, designViewVersion]);
+  }, [baseObjects]);
 
   useEffect(() => {
     if (!active) return;
@@ -1109,7 +1166,7 @@ export default function CanvasView({
           if (surface.current?.hasPointerCapture(pointerId))
             surface.current.releasePointerCapture(pointerId);
           gesture.current = null;
-          setDrafts({});
+          clearDrafts();
           setMarquee(null);
         }
         ink.current = null;
@@ -1239,6 +1296,7 @@ export default function CanvasView({
     preferences.largeNudge,
     editing,
     enterObject,
+    clearDrafts,
   ]);
 
   useEffect(() => {
@@ -1324,7 +1382,7 @@ export default function CanvasView({
     surface.current?.focus({ preventScroll: true });
     surface.current?.setPointerCapture(event.pointerId);
     gesture.current = null;
-    setDrafts({});
+    clearDrafts();
     setMarquee(null);
     setEditing(null);
     setSelected([]);
@@ -1435,7 +1493,7 @@ export default function CanvasView({
         snap && !event.altKey && base
           ? Math.round((base.y + dy) / 8) * 8 - base.y
           : dy;
-      setDrafts(
+      previewDrafts(
         Object.fromEntries(
           dragGesture.values.map((o) => [
             o.id,
@@ -1446,13 +1504,13 @@ export default function CanvasView({
     } else if (dragGesture.type === "resize") {
       const object = dragGesture.values[0];
       if (object.kind === "image") {
-        setDrafts({ [object.id]: imageResize(object, dx, dy) });
+        previewDrafts({ [object.id]: imageResize(object, dx, dy) });
         return;
       }
       let width = Math.max(48, object.width + dx),
         height = Math.max(40, object.height + dy);
       if (event.shiftKey) height = width / (object.width / object.height);
-      setDrafts({
+      previewDrafts({
         [object.id]: { width: Math.round(width), height: Math.round(height) },
       });
     } else {
@@ -1526,7 +1584,7 @@ export default function CanvasView({
       );
       session.undoManager.stopCapturing();
       session.transact(() => {
-        for (const [id, values] of Object.entries(drafts)) {
+        for (const [id, values] of Object.entries(pendingDrafts.current)) {
           const map = session.objects.get(id);
           if (map && !locked.has(id))
             for (const [key, value] of Object.entries(values))
@@ -1547,34 +1605,42 @@ export default function CanvasView({
     if (event && surface.current?.hasPointerCapture(event.pointerId))
       surface.current.releasePointerCapture(event.pointerId);
     gesture.current = null;
-    setDrafts({});
+    clearDrafts();
     setMarquee(null);
   };
-  const objects = useMemo(
+  const baseScene = useMemo(
+    () => createCanvasScene(baseObjects),
+    [baseObjects],
+  );
+  const movable = useMemo(
+    () => movableCanvasRoots(state.objects, baseScene.roots),
+    [state.objects, baseScene],
+  );
+  const moved = useMemo(
+    () => movedCanvasRoots(drafts, movable, baseScene.roots),
+    [drafts, movable, baseScene],
+  );
+  const scene = useMemo(
     () =>
-      resolveCanvasObjects(
-        state.objects.map((o) =>
-          designCanvasObject(
-            session,
-            drafts[o.id] ? { ...o, ...drafts[o.id] } : o,
+      moved
+        ? baseScene
+        : createCanvasScene(
+            resolveCanvasObjects(
+              state.objects.map((object) =>
+                designCanvasObject(
+                  session,
+                  drafts[object.id]
+                    ? { ...object, ...drafts[object.id] }
+                    : object,
+                ),
+              ),
+            ),
           ),
-        ),
-      ),
-    [state.objects, drafts, session, designViewVersion],
-  );
-  const visible = useMemo(
-    () => objects.filter((o) => !o.data.hidden),
-    [objects],
-  );
-  const connectorScene = useMemo(
-    () => flattenConnectorScene(objects),
-    [objects],
+    [baseScene, moved, state.objects, drafts, session, designViewVersion],
   );
   const selectedConnector =
-    selected.length === 1
-      ? state.objects.find(
-          (item) => item.id === selected[0] && item.kind === "connector",
-        )
+    selected.length === 1 && selectedObject?.kind === "connector"
+      ? selectedObject
       : undefined;
   const writeConnector = (
     field: "fromId" | "toId" | "arrow",
@@ -1588,35 +1654,13 @@ export default function CanvasView({
     });
     session.undoManager.stopCapturing();
   };
-  const connectorViews = useMemo(
-    () =>
-      visible
-        .filter((o) => o.kind === "connector")
-        .map((object) => {
-          const geometry = connectorGeometry(object, connectorScene);
-          const { start, end, label } = geometry;
-          const pad = Math.max(
-            80,
-            object.text
-              .split("\n")
-              .reduce((max, line) => Math.max(max, line.length * 14), 0),
-          );
-          return {
-            object,
-            geometry,
-            bounds: {
-              x: Math.min(start.x, end.x, label.x) - pad,
-              y: Math.min(start.y, end.y, label.y) - pad,
-              width: Math.abs(end.x - start.x) + pad * 2,
-              height: Math.abs(end.y - start.y) + pad * 2,
-            },
-          };
-        }),
-    [visible, connectorScene],
-  );
   const view = useMemo(
     () => cameraView(camera, viewportSize),
     [camera, viewportSize],
+  );
+  const connectorViews = useMemo(
+    () => scene.queryConnectors(view, selectedIds, moved),
+    [scene, view, selectedIds, moved],
   );
   const isVisible = (o: CanvasObject) => overlaps(visualBounds(o), view);
   const bodyInteractive = (object: CanvasObject) =>
@@ -1638,50 +1682,68 @@ export default function CanvasView({
     (editing === o.id && !["script", "shader"].includes(o.kind)) ||
     focusedBody === o.id ||
     (o.kind === "request" && selected.includes(o.id));
-  const measuringDesignIds = useMemo(
+  const canvasDesigns = useMemo(() => {
+    const awaiting: string[] = [];
+    let measured = 0;
+    for (const item of baseObjects) {
+      if (item.kind !== "ui-design") continue;
+      if (designView(session, item).measured) measured++;
+      else if (!item.data.hidden && awaiting.length < 8) awaiting.push(item.id);
+    }
+    return { awaiting, measured };
+  }, [baseObjects, session, designViewVersion]);
+  const requiredObjects = useMemo(
     () =>
-      new Set(
-        visible
-          .filter(
-            (item) =>
-              item.kind === "ui-design" && !designView(session, item).measured,
-          )
-          .slice(0, 8)
-          .map((item) => item.id),
-      ),
-    [visible, session, designViewVersion],
+      new Set([
+        ...selected,
+        ...liveScreens,
+        ...canvasDesigns.awaiting,
+        ...scene.pinnedIds,
+        ...(editing ? [editing] : []),
+        ...(focusedBody ? [focusedBody] : []),
+      ]),
+    [selected, liveScreens, canvasDesigns, scene, editing, focusedBody],
+  );
+  const viewportObjects = useMemo(
+    () => scene.queryObjects(view, requiredObjects, moved),
+    [scene, view, requiredObjects, moved],
   );
   const displayObjects = useMemo(
     () =>
-      visible
-        .filter(
-          (o) =>
-            o.kind !== "connector" &&
-            (selected.includes(o.id) ||
-              liveScreens.has(o.id) ||
-              measuringDesignIds.has(o.id) ||
-              o.kind === "database" ||
-              o.kind === "terminal" ||
-              o.kind === "html" ||
-              editing === o.id ||
-              focusedBody === o.id ||
-              overlaps(visualBounds(o), view)),
-        )
+      viewportObjects
+        .filter((o) => o.kind !== "connector")
         .map((o) =>
           editing === o.id || focusedBody === o.id
             ? o
             : pruneDesignView(o, view),
         ),
-    [
-      visible,
-      view,
-      selected,
-      editing,
-      focusedBody,
-      measuringDesignIds,
-      liveScreens,
-    ],
+    [viewportObjects, view, editing, focusedBody],
   );
+  const compactStyles = useMemo(() => {
+    const styles = new Map<
+      string,
+      NonNullable<ReturnType<typeof compactCanvasStyle>>
+    >();
+    for (const object of viewportObjects) {
+      if (requiredObjects.has(object.id) || object.id === cropId) continue;
+      const style = compactCanvasStyle(object, camera.zoom);
+      if (style) styles.set(object.id, style);
+    }
+    return styles;
+  }, [viewportObjects, requiredObjects, cropId, camera.zoom]);
+  const peersByObject = useMemo(() => {
+    const peers = new Map<string, SessionStatus["peers"]>();
+    for (const peer of state.peers) {
+      const ids = new Set(peer.selection);
+      if (peer.editing) ids.add(peer.editing);
+      for (const id of ids) {
+        const current = peers.get(id);
+        if (current) current.push(peer);
+        else peers.set(id, [peer]);
+      }
+    }
+    return peers;
+  }, [state.peers]);
 
   const canvasContent = (
     <div
@@ -1785,15 +1847,9 @@ export default function CanvasView({
         aria-label="편집 캔버스"
         aria-describedby="canvas-keyboard-help"
         data-testid="canvas-surface"
-        data-scene-count={objects.length}
+        data-scene-count={scene.roots.size}
         data-rendered-roots={displayObjects.length}
-        data-ui-design-measured={
-          objects.filter(
-            (object) =>
-              object.kind === "ui-design" &&
-              designView(session, object).measured,
-          ).length
-        }
+        data-ui-design-measured={canvasDesigns.measured}
         style={{
           backgroundSize: `${24 * camera.zoom}px ${24 * camera.zoom}px`,
           backgroundPosition: `${camera.x}px ${camera.y}px`,
@@ -1821,7 +1877,7 @@ export default function CanvasView({
           ink.current = null;
           setInkDraft([]);
           gesture.current = null;
-          setDrafts({});
+          clearDrafts();
           setMarquee(null);
         }}
       >
@@ -2133,8 +2189,7 @@ export default function CanvasView({
               topChrome,
             )
           : null}
-        {visible.length > 0 &&
-        !visible.some((object) => overlaps(visualBounds(object), view)) ? (
+        {scene.visibleCount > 0 && !viewportObjects.some(isVisible) ? (
           <button className="canvas-offscreen-hint" onClick={fit}>
             <Maximize size={16} />
             화면 밖 작업물 보기
@@ -2155,7 +2210,7 @@ export default function CanvasView({
             />
           </Suspense>
         ) : null}
-        {!objects.length &&
+        {!scene.roots.size &&
         (state.localReady || session.personal) &&
         tool !== "pen" ? (
           <div className="canvas-empty">
@@ -2237,79 +2292,83 @@ export default function CanvasView({
                 <path d="M0,0 L8,4 L0,8" fill="context-stroke" />
               </marker>
             </defs>
-            {connectorViews
-              .filter(
-                ({ object, bounds }) =>
-                  selected.includes(object.id) || overlaps(bounds, view),
-              )
-              .map(({ object, geometry: { label, d } }) => {
-                return (
-                  <g
-                    key={object.id}
-                    className="connector"
-                    data-connector-id={object.id}
-                    onPointerDown={(e) => {
-                      e.stopPropagation();
-                      setSelected([object.id]);
-                    }}
-                  >
-                    <path
-                      d={d}
-                      stroke={
-                        selected.includes(object.id) ? "#2559d6" : object.color
-                      }
-                      strokeWidth="2"
-                      fill="none"
-                      markerStart={
-                        object.data.arrow === "start" ||
-                        object.data.arrow === "both"
-                          ? "url(#arrow-head)"
-                          : undefined
-                      }
-                      markerEnd={
-                        object.data.arrow === "none" ||
-                        object.data.arrow === "start"
-                          ? undefined
-                          : "url(#arrow-head)"
-                      }
-                    />
-                    <path
-                      d={d}
-                      stroke="transparent"
-                      strokeWidth="14"
-                      fill="none"
-                    />
-                    {object.text ? (
-                      <text
-                        className="connector-label"
-                        aria-label="연결선 레이블"
-                        x={label.x}
-                        y={label.y}
-                      >
-                        {object.text
-                          .slice(0, 500)
-                          .split("\n")
-                          .slice(0, 6)
-                          .map((line, index) => (
-                            <tspan
-                              key={index}
-                              x={label.x}
-                              dy={index ? "1.2em" : 0}
-                            >
-                              {line}
-                            </tspan>
-                          ))}
-                      </text>
-                    ) : null}
-                  </g>
-                );
-              })}
+            {connectorViews.map(({ object, geometry: { label, d } }) => {
+              return (
+                <g
+                  key={object.id}
+                  className="connector"
+                  data-connector-id={object.id}
+                  onPointerDown={(e) => {
+                    e.stopPropagation();
+                    setSelected([object.id]);
+                  }}
+                >
+                  <path
+                    d={d}
+                    stroke={
+                      selected.includes(object.id) ? "#2559d6" : object.color
+                    }
+                    strokeWidth="2"
+                    fill="none"
+                    markerStart={
+                      object.data.arrow === "start" ||
+                      object.data.arrow === "both"
+                        ? "url(#arrow-head)"
+                        : undefined
+                    }
+                    markerEnd={
+                      object.data.arrow === "none" ||
+                      object.data.arrow === "start"
+                        ? undefined
+                        : "url(#arrow-head)"
+                    }
+                  />
+                  <path
+                    d={d}
+                    stroke="transparent"
+                    strokeWidth="14"
+                    fill="none"
+                  />
+                  {object.text &&
+                  (camera.zoom >= 0.4 || selectedIds.has(object.id)) ? (
+                    <text
+                      className="connector-label"
+                      aria-label="연결선 레이블"
+                      x={label.x}
+                      y={label.y}
+                    >
+                      {object.text
+                        .slice(0, 500)
+                        .split("\n")
+                        .slice(0, 6)
+                        .map((line, index) => (
+                          <tspan
+                            key={index}
+                            x={label.x}
+                            dy={index ? "1.2em" : 0}
+                          >
+                            {line}
+                          </tspan>
+                        ))}
+                    </text>
+                  ) : null}
+                </g>
+              );
+            })}
           </svg>
           {displayObjects.map((object) => (
             <div
               key={object.id}
               className={`canvas-object object-${object.kind} ${object.kind === "path" && (object.data.freehand as { namespace?: string })?.namespace === "workanything.freehand.v1" ? "freehand-object" : ""} ${isDesignObject(object) || object.kind === "script" ? "design-object" : ""} ${selected.includes(object.id) ? "selected" : ""} ${editing === object.id ? "editing" : ""}`}
               data-object-id={object.id}
+              data-detail={compactStyles.has(object.id) ? "compact" : undefined}
+              data-compact-text={
+                compactStyles.has(object.id) &&
+                object.kind === "text" &&
+                Boolean(object.text)
+                  ? true
+                  : undefined
+              }
               data-web-screen={webScreenId(object) ?? undefined}
               data-cropping={active && cropId === object.id}
               data-testid={`object-${object.kind}`}
@@ -2433,6 +2492,7 @@ export default function CanvasView({
                 transform: object.data.rotation
                   ? `rotate(${Number(object.data.rotation)}deg)`
                   : undefined,
+                ...compactStyles.get(object.id),
               }}
               onPointerDown={(e) => objectDown(e, object)}
               onDoubleClickCapture={(event) => {
@@ -2457,14 +2517,10 @@ export default function CanvasView({
                   enterObject(object);
               }}
             >
-              <div className="object-status">
-                {state.peers
-                  .filter(
-                    (peer) =>
-                      peer.selection?.includes(object.id) ||
-                      peer.editing === object.id,
-                  )
-                  .map((peer) => (
+              {(peersByObject.has(object.id) ||
+                Boolean(object.data.locked)) && (
+                <div className="object-status">
+                  {peersByObject.get(object.id)?.map((peer) => (
                     <span
                       className="peer-selection-label"
                       key={peer.clientId}
@@ -2474,10 +2530,11 @@ export default function CanvasView({
                       {peer.editing === object.id ? "편집" : "선택"}
                     </span>
                   ))}
-                {object.data.locked ? (
-                  <span className="object-lock">잠금</span>
-                ) : null}
-              </div>
+                  {object.data.locked ? (
+                    <span className="object-lock">잠금</span>
+                  ) : null}
+                </div>
+              )}
               {webScreenId(object) && (
                 <button
                   type="button"
@@ -2489,82 +2546,82 @@ export default function CanvasView({
                   <GripHorizontal size={19} />
                 </button>
               )}
-              <div
-                className="object-body"
-                tabIndex={-1}
-                inert={object.kind !== "html" && !bodyInteractive(object)}
-              >
-                {object.kind === "ui-design" ||
-                isVisible(object) ||
-                bodyPinned(object) ? (
-                  <DataObjectBoundary object={object}>
-                    {typeof object.data.localFileId === "string" ? (
-                      <LinkedFile
-                        session={session}
-                        objectId={object.id}
-                        interactionActive={editing === object.id && active}
-                        onExit={() => {
-                          setEditing(null);
-                          surface.current?.focus();
-                        }}
-                        project={projectId}
-                        id={object.data.localFileId}
-                        enabled={Boolean(session.personal && hasProjectFiles())}
-                        readOnly={!editable || Boolean(object.data.locked)}
-                      />
-                    ) : webScreenId(object) ? (
-                      <Suspense fallback={null}>
-                        <WebScreenSurface
+              {!compactStyles.has(object.id) && (
+                <div
+                  className="object-body"
+                  tabIndex={-1}
+                  inert={object.kind !== "html" && !bodyInteractive(object)}
+                >
+                  {object.kind === "ui-design" ||
+                  isVisible(object) ||
+                  bodyPinned(object) ? (
+                    <DataObjectBoundary object={object}>
+                      {typeof object.data.localFileId === "string" ? (
+                        <LinkedFile
                           session={session}
+                          objectId={object.id}
+                          interactionActive={editing === object.id && active}
+                          onExit={() => {
+                            setEditing(null);
+                            surface.current?.focus();
+                          }}
                           project={projectId}
-                          id={webScreenId(object)!}
-                          object={object}
-                          editable={
-                            editable &&
-                            !object.data.locked &&
-                            !session.viewOnly &&
-                            session.personal
-                          }
-                          live={
-                            active &&
-                            session.personal &&
-                            editable &&
-                            !session.viewOnly &&
-                            !object.data.locked &&
-                            liveScreens.has(object.id)
-                          }
-                          setLive={(enabled) =>
-                            toggleScreen(object.id, enabled)
-                          }
+                          id={object.data.localFileId}
+                          enabled={Boolean(
+                            session.personal && hasProjectFiles(),
+                          )}
+                          readOnly={!editable || Boolean(object.data.locked)}
                         />
-                      </Suspense>
-                    ) : (
-                      <ObjectContent
-                        object={object}
-                        session={session}
-                        editing={editing === object.id}
-                        readOnly={!editable || Boolean(object.data.locked)}
-                        viewOnly={session.viewOnly}
-                        plugin={plugins.find((p) => p.kind === object.kind)}
-                        selectedIds={selected}
-                        interactionActive={active && (commandActive ?? true)}
-                        onSelectObject={() => {
-                          if (object.kind === "ui-design")
-                            surface.current?.focus({ preventScroll: true });
-                          setSelected([object.id]);
-                        }}
-                      />
-                    )}
-                  </DataObjectBoundary>
-                ) : (
-                  <div
-                    className="offscreen-object"
-                    aria-label="화면 밖 오브젝트"
-                  >
-                    화면 밖 · 본문 일시 중단
-                  </div>
-                )}
-              </div>
+                      ) : webScreenId(object) ? (
+                        <Suspense fallback={null}>
+                          <WebScreenSurface
+                            session={session}
+                            project={projectId}
+                            id={webScreenId(object)!}
+                            object={object}
+                            editable={
+                              editable &&
+                              !object.data.locked &&
+                              !session.viewOnly &&
+                              session.personal
+                            }
+                            live={
+                              active &&
+                              session.personal &&
+                              editable &&
+                              !session.viewOnly &&
+                              !object.data.locked &&
+                              liveScreens.has(object.id)
+                            }
+                            setLive={(enabled) =>
+                              toggleScreen(object.id, enabled)
+                            }
+                          />
+                        </Suspense>
+                      ) : (
+                        <ObjectContent
+                          object={object}
+                          session={session}
+                          editing={editing === object.id}
+                          readOnly={!editable || Boolean(object.data.locked)}
+                          viewOnly={session.viewOnly}
+                          plugin={plugins.find((p) => p.kind === object.kind)}
+                          selectedIds={selected}
+                          interactionActive={active && (commandActive ?? true)}
+                          onSelectObject={selectFromContent}
+                        />
+                      )}
+                    </DataObjectBoundary>
+                  ) : (
+                    <div
+                      className="offscreen-object"
+                      aria-label="화면 밖 오브젝트"
+                    >
+                      화면 밖 · 본문 일시 중단
+                    </div>
+                  )}
+                </div>
+              )}
               {active && cropId === object.id && cropObject ? (
                 <Suspense fallback={null}>
                   <ImageCropEditor
@@ -2998,10 +3055,7 @@ export default function CanvasView({
           objects={state.objects}
           selected={selected}
           onPlace={placeFile}
-          onReveal={(id) => {
-            setSelected([id]);
-            revealObject(id);
-          }}
+          onReveal={revealFromNavigator}
         />
       )}
       {canvasContent}

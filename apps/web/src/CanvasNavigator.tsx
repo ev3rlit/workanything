@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Folder,
   Search,
@@ -98,14 +98,18 @@ export default function CanvasNavigator({
       ),
     [objects],
   );
-  const fileIds = JSON.stringify(
-    [
-      ...new Set(
-        visible
-          .map((o) => o.data.localFileId)
-          .filter((id): id is string => typeof id === "string"),
+  const fileIds = useMemo(
+    () =>
+      JSON.stringify(
+        [
+          ...new Set(
+            visible
+              .map((o) => o.data.localFileId)
+              .filter((id): id is string => typeof id === "string"),
+          ),
+        ].sort(),
       ),
-    ].sort(),
+    [visible],
   );
   useEffect(() => {
     let active = true;
@@ -122,71 +126,83 @@ export default function CanvasNavigator({
       active = false;
     };
   }, [personal, project, fileIds]);
-  const label = (o: CanvasObject) =>
-    o.title ||
-    names[String(o.data.localFileId)] ||
-    o.text.split(/\r?\n/).find(Boolean)?.slice(0, 80) ||
-    ({
-      markdown: "문서",
-      image: "이미지",
-      code: "코드",
-      html: "HTML",
-      frame: "프레임",
-      group: "그룹",
-      sticky: "포스트잇",
-    }[o.kind] ??
-      o.kind);
-  const matches = visible.filter((o) =>
-    (objectSearchText(o) + " " + label(o).toLowerCase()).includes(
-      query.trim().toLowerCase(),
-    ),
+  const label = useCallback(
+    (o: CanvasObject) =>
+      o.title ||
+      names[String(o.data.localFileId)] ||
+      o.text.split(/\r?\n/).find(Boolean)?.slice(0, 80) ||
+      ({
+        markdown: "문서",
+        image: "이미지",
+        code: "코드",
+        html: "HTML",
+        frame: "프레임",
+        group: "그룹",
+        sticky: "포스트잇",
+      }[o.kind] ??
+        o.kind),
+    [names],
   );
-  const ids = new Set(visible.map((o) => o.id)),
-    children = new Map<string, CanvasObject[]>();
-  for (const object of visible) {
-    const parent =
-      object.parentId &&
-      ids.has(object.parentId) &&
-      object.parentId !== object.id
-        ? object.parentId
-        : "";
-    children.set(parent, [...(children.get(parent) ?? []), object]);
-  }
-  const visited = new Set<string>();
-  const row = (object: CanvasObject, depth: number): React.ReactNode => {
-    if (visited.has(object.id)) return null;
-    visited.add(object.id);
-    const nested = children.get(object.id) ?? [],
-      open = !collapsed.has(object.id);
-    return (
-      <li key={object.id}>
-        <div
-          className="navigator-object-row"
-          data-selected={selected.includes(object.id)}
-          style={{ paddingLeft: depth * 14 }}
-        >
-          {nested.length ? (
-            <button
-              className="navigator-disclosure"
-              aria-label={`${label(object)} ${open ? "접기" : "펼치기"}`}
-              aria-expanded={open}
-              onClick={() =>
-                setCollapsed((previous) => {
-                  const next = new Set(previous);
-                  if (open) next.add(object.id);
-                  else next.delete(object.id);
-                  return next;
-                })
-              }
-            >
-              <ChevronRight size={14} className={open ? "expanded" : ""} />
-            </button>
-          ) : (
-            <span className="navigator-disclosure" />
-          )}
+  const searchText = useMemo(
+    () =>
+      mode === "search"
+        ? visible.map(
+            (object) =>
+              objectSearchText(object) + " " + label(object).toLowerCase(),
+          )
+        : [],
+    [visible, label, mode],
+  );
+  const matches = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return mode === "search"
+      ? visible.filter((_, position) => searchText[position].includes(needle))
+      : [];
+  }, [mode, query, searchText, visible]);
+  const { roots, children } = useMemo(() => {
+    const children = new Map<string, CanvasObject[]>();
+    if (mode !== "hierarchy") return { roots: [], children };
+    const ids = new Set(visible.map((o) => o.id));
+    for (const object of visible) {
+      const parent =
+        object.parentId &&
+        ids.has(object.parentId) &&
+        object.parentId !== object.id
+          ? object.parentId
+          : "";
+      const previous = children.get(parent);
+      if (previous) previous.push(object);
+      else children.set(parent, [object]);
+    }
+    const roots = [...(children.get("") ?? [])];
+    const covered = new Set<string>();
+    const visit = (root: CanvasObject) => {
+      const pending = [root];
+      while (pending.length) {
+        const node = pending.pop()!;
+        if (covered.has(node.id)) continue;
+        covered.add(node.id);
+        for (const child of children.get(node.id) ?? []) pending.push(child);
+      }
+    };
+    roots.forEach(visit);
+    // Cyclic imports are still reachable. Collapsing a branch does not promote
+    // its descendants to the top level.
+    for (const object of visible)
+      if (!covered.has(object.id)) {
+        roots.push(object);
+        visit(object);
+      }
+    return { roots, children };
+  }, [mode, visible]);
+  const selectedIds = useMemo(() => new Set(selected), [selected]);
+  const searchRows = useMemo(
+    () =>
+      matches.map((object) => (
+        <li key={object.id}>
           <button
             className="navigator-object"
-            aria-pressed={selected.includes(object.id)}
+            aria-pressed={selectedIds.has(object.id)}
             title={label(object)}
             onClick={(event) => {
               onReveal(object.id);
@@ -195,19 +211,66 @@ export default function CanvasNavigator({
           >
             <FileText size={15} />
             <span>{label(object)}</span>
-            {Boolean(object.data.locked) && <Lock size={12} />}
           </button>
-        </div>
-        {nested.length > 0 && (
-          <ul hidden={!open}>{nested.map((child) => row(child, depth + 1))}</ul>
-        )}
-      </li>
-    );
-  };
-  const hierarchy = (children.get("") ?? []).map((o) => row(o, 0));
-  // Preserve access to malformed cyclic imports instead of recursing forever.
-  for (const object of visible)
-    if (!visited.has(object.id)) hierarchy.push(row(object, 0));
+        </li>
+      )),
+    [matches, label, selectedIds, onReveal],
+  );
+  const hierarchy = useMemo(() => {
+    const visited = new Set<string>();
+    const row = (object: CanvasObject, depth: number): React.ReactNode => {
+      if (visited.has(object.id)) return null;
+      visited.add(object.id);
+      const nested = children.get(object.id) ?? [],
+        open = !collapsed.has(object.id);
+      return (
+        <li key={object.id}>
+          <div
+            className="navigator-object-row"
+            data-selected={selectedIds.has(object.id)}
+            style={{ paddingLeft: depth * 14 }}
+          >
+            {nested.length ? (
+              <button
+                className="navigator-disclosure"
+                aria-label={`${label(object)} ${open ? "접기" : "펼치기"}`}
+                aria-expanded={open}
+                onClick={() =>
+                  setCollapsed((previous) => {
+                    const next = new Set(previous);
+                    if (open) next.add(object.id);
+                    else next.delete(object.id);
+                    return next;
+                  })
+                }
+              >
+                <ChevronRight size={14} className={open ? "expanded" : ""} />
+              </button>
+            ) : (
+              <span className="navigator-disclosure" />
+            )}
+            <button
+              className="navigator-object"
+              aria-pressed={selectedIds.has(object.id)}
+              title={label(object)}
+              onClick={(event) => {
+                onReveal(object.id);
+                event.currentTarget.focus();
+              }}
+            >
+              <FileText size={15} />
+              <span>{label(object)}</span>
+              {Boolean(object.data.locked) && <Lock size={12} />}
+            </button>
+          </div>
+          {open && nested.length > 0 && (
+            <ul>{nested.map((child) => row(child, depth + 1))}</ul>
+          )}
+        </li>
+      );
+    };
+    return roots.map((o) => row(o, 0));
+  }, [roots, children, collapsed, selectedIds, onReveal, label]);
   const tabs = [
     { id: "files" as const, label: "프로젝트 폴더", Icon: Folder },
     { id: "search" as const, label: "검색", Icon: Search },
@@ -282,65 +345,59 @@ export default function CanvasNavigator({
             </p>
           )}
         </div>
-        <div hidden={mode !== "search"} className="navigator-view">
-          <header className="navigator-heading">
-            <strong>검색</strong>
-          </header>
-          <label className="navigator-search">
-            <Search size={15} />
-            <input
-              ref={search}
-              aria-label="캔버스 검색"
-              placeholder="제목·본문 검색"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <ul className="navigator-object-list" aria-label="캔버스 검색 결과">
-            {matches.map((o) => (
-              <li key={o.id}>
-                <button
-                  className="navigator-object"
-                  aria-pressed={selected.includes(o.id)}
-                  title={label(o)}
-                  onClick={(event) => {
-                    onReveal(o.id);
-                    event.currentTarget.focus();
-                  }}
-                >
-                  <FileText size={15} />
-                  <span>{label(o)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          {query && matches.length === 0 && (
-            <p role="status" className="navigator-notice">
-              검색 결과가 없습니다.
-            </p>
-          )}
-        </div>
-        <div hidden={mode !== "hierarchy"} className="navigator-view">
-          <header className="navigator-heading">
-            <strong>하이어라키</strong>
-            <button
-              title="모두 접기"
-              aria-label="하이어라키 모두 접기"
-              onClick={() =>
-                setCollapsed(
-                  new Set(
-                    visible.filter((o) => children.has(o.id)).map((o) => o.id),
-                  ),
-                )
-              }
+        {mode === "search" && (
+          <div className="navigator-view">
+            <header className="navigator-heading">
+              <strong>검색</strong>
+            </header>
+            <label className="navigator-search">
+              <Search size={15} />
+              <input
+                ref={search}
+                aria-label="캔버스 검색"
+                placeholder="제목·본문 검색"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+            <ul className="navigator-object-list" aria-label="캔버스 검색 결과">
+              {searchRows}
+            </ul>
+            {query && matches.length === 0 && (
+              <p role="status" className="navigator-notice">
+                검색 결과가 없습니다.
+              </p>
+            )}
+          </div>
+        )}
+        {mode === "hierarchy" && (
+          <div className="navigator-view">
+            <header className="navigator-heading">
+              <strong>하이어라키</strong>
+              <button
+                title="모두 접기"
+                aria-label="하이어라키 모두 접기"
+                onClick={() =>
+                  setCollapsed(
+                    new Set(
+                      visible
+                        .filter((o) => children.has(o.id))
+                        .map((o) => o.id),
+                    ),
+                  )
+                }
+              >
+                <ChevronsDownUp size={16} />
+              </button>
+            </header>
+            <ul
+              className="navigator-object-list"
+              aria-label="캔버스 하이어라키"
             >
-              <ChevronsDownUp size={16} />
-            </button>
-          </header>
-          <ul className="navigator-object-list" aria-label="캔버스 하이어라키">
-            {hierarchy}
-          </ul>
-        </div>
+              {hierarchy}
+            </ul>
+          </div>
+        )}
         <button
           className="navigator-collapse"
           aria-label="사이드바 접기"

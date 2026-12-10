@@ -1021,8 +1021,25 @@ small,
 }
 .object-text {
   box-shadow: none;
-  background: transparent !important;
   border-color: transparent;
+}
+.object-text:not([data-detail="compact"]) {
+  background: transparent !important;
+}
+.canvas-object[data-detail="compact"] {
+  box-shadow: none;
+}
+.canvas-object[data-detail="compact"][data-compact-text]::before {
+  position: absolute;
+  top: 25%;
+  left: 8%;
+  width: 64%;
+  height: min(18%, 6px);
+  border-radius: 99px;
+  background-color: currentColor;
+  opacity: 0.65;
+  pointer-events: none;
+  content: "";
 }
 .object-text.selected {
   background: #fff !important;

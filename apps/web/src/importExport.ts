@@ -48,7 +48,7 @@ import {
 } from "./canvasIde";
 import {
   connectorGeometry,
-  flattenConnectorScene,
+  indexConnectorScene,
   resolvedConnectorChildren,
 } from "./figjamDrawing";
 import {
@@ -607,7 +607,7 @@ export function resolveExportObjects(
   const chosen = new Set(selected.map((object) => object.id)),
     result: CanvasObject[] = [];
   const scene = resolveCanvasObjects(all),
-    flat = flattenConnectorScene(scene);
+    flat = indexConnectorScene(scene);
   const children = resolvedConnectorChildren;
   let measure: CanvasRenderingContext2D | null | undefined;
   const decorate = (node: CanvasObject): CanvasObject => {
@@ -1996,7 +1996,7 @@ export async function renderHtml(
       const geometry =
         (o.data.__resolvedConnector as
           ReturnType<typeof connectorGeometry> | undefined) ??
-        connectorGeometry(o, flattenConnectorScene(resolveCanvasObjects(all)));
+        connectorGeometry(o, indexConnectorScene(resolveCanvasObjects(all)));
       const marker = `wa-arrow-${crypto.randomUUID()}`,
         arrows = `${o.data.arrow === "start" || o.data.arrow === "both" ? ` marker-start="url(#${marker})"` : ""}${o.data.arrow === "none" || o.data.arrow === "start" ? "" : ` marker-end="url(#${marker})"`}`;
       body = `<svg role="img" aria-label="${esc(o.title)}" xmlns="http://www.w3.org/2000/svg" viewBox="${o.x} ${o.y} ${o.width} ${o.height}" style="width:100%;height:100%;overflow:visible"><defs><marker id="${marker}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="${esc(o.color)}"/></marker></defs><path d="${esc(geometry.d)}" fill="none" stroke="${esc(o.color)}" stroke-width="2"${arrows}/><text x="${geometry.label.x}" y="${geometry.label.y}" text-anchor="middle" font-size="13" font-family="sans-serif" fill="${esc(o.color)}">${o.text

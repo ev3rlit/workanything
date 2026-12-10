@@ -25,9 +25,12 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
   page.on("pageerror", (error) => errors.push(error.message));
   try {
     await server.listen();
-    await page.goto(server.resolvedUrls!.local[0]);
+    await page.goto(server.resolvedUrls!.local[0], {
+      waitUntil: "domcontentloaded",
+      timeout: 30000,
+    });
     await expect(
-      page.getByRole("heading", { name: "개인 작업", exact: true }),
+      page.getByRole("heading", { name: "프로젝트", exact: true }),
     ).toBeVisible();
     const fixture = await page.evaluate(async () => {
       const load = (path: string) => import(path);
@@ -64,12 +67,17 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
     });
     await page.reload();
     await page
+      .getByRole("button", { name: "개인 작업 이 기기", exact: true })
+      .click();
+    await page
       .locator(".personal-recent-grid")
       .getByRole("button", { name: fixture.title, exact: true })
       .click();
     const surface = page.getByTestId("canvas-surface");
     const inside = page.locator(`[data-object-id="${fixture.inside}"]`);
-    const outside = page.locator(`[data-object-id="${fixture.outside}"]`);
+    const outsideSelected = page.locator(
+      `[data-object-id="${fixture.outside}"].selected`,
+    );
     const marquee = surface.locator(".selection-marquee");
     const drag = async (name: string, reverse = false) => {
       await surface.focus();
@@ -94,7 +102,7 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
         expect(box!.width).toBeCloseTo(b.x - a.x, 0);
         expect(box!.height).toBeCloseTo(b.y - a.y, 0);
         await expect(inside).toHaveClass(/selected/);
-        await expect(outside).not.toHaveClass(/selected/);
+        await expect(outsideSelected).toHaveCount(0);
         await page.screenshot({ path: artifactPath(`marquee-${name}.png`) });
       } finally {
         await page.mouse.up();

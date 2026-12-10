@@ -7,6 +7,12 @@ import {
 } from "./canvasVisibility";
 import { resolveCanvasObjects, resolveDesignTree } from "./design";
 import type { CanvasObject } from "./document";
+import {
+  createCanvasScene,
+  movableCanvasRoots,
+  movedCanvasRoots,
+} from "./canvasScene";
+import { compactCanvasStyle } from "./canvasDetail";
 const node = (
   id: string,
   x = 0,
@@ -26,6 +32,53 @@ const node = (
   data,
 });
 describe("device canvas visibility", () => {
+  it("uses a compact appearance only while passive objects are small on screen", () => {
+    const sticky = { ...node("note"), kind: "sticky", width: 220, height: 200 };
+    expect(compactCanvasStyle(sticky, 0.15)).toEqual({});
+    expect(compactCanvasStyle(sticky, 0.25)).toBeNull();
+    expect(compactCanvasStyle({ ...sticky, height: 24 }, 1)).toBeNull();
+    expect(compactCanvasStyle({ ...sticky, kind: "text" }, 0.15)).toMatchObject(
+      { backgroundColor: "transparent" },
+    );
+    expect(compactCanvasStyle({ ...sticky, kind: "html" }, 0.15)).toBeNull();
+  });
+  it("retains solid fill, ellipse outline and combined opacity of compact design leaves", () => {
+    const shape = {
+      ...node("ellipse"),
+      kind: "shape",
+      data: {
+        shape: "ellipse",
+        opacity: 0.8,
+        design: {
+          opacity: 0.5,
+          fills: {
+            fill: { id: "fill", type: "solid", order: 0, color: "#ff0000" },
+          },
+          stroke: { color: "#000000", width: 2, align: "outside" },
+        },
+      },
+    };
+    const style = compactCanvasStyle(shape, 0.15);
+    expect(style).toMatchObject({
+      backgroundColor: "rgba(255,0,0,1)",
+      borderRadius: "50%",
+      outline: "2px solid #000000",
+      opacity: 0.4,
+    });
+    expect(style?.backgroundImage).toBeUndefined();
+    expect(
+      compactCanvasStyle({ ...shape, children: [node("child")] }, 0.15),
+    ).toBeNull();
+    expect(
+      compactCanvasStyle(
+        {
+          ...shape,
+          data: { ...shape.data, design: { ...shape.data.design, blur: 3 } },
+        },
+        0.15,
+      ),
+    ).toBeNull();
+  });
   it("keeps overscan in CSS pixels at every zoom", () => {
     expect(
       cameraView({ x: 20, y: 40, zoom: 2 }, { width: 1000, height: 800 }),
@@ -122,5 +175,73 @@ describe("device canvas visibility", () => {
       expect(scene[i].x).toBe(standalone.x);
     }
     expect(objects[0].data).toEqual({ design: { radius: 0 } });
+  });
+  it("queries scene bounds in draw order, including overflow and required offscreen objects", () => {
+    const raw = [
+      node("offscreen", 900),
+      { ...node("wide", -200), width: 310 },
+      { ...node("overflow", 700), children: [node("visible-child", 20)] },
+      node("hidden", 0, { hidden: true }),
+      node("unknown-import", 5000, { importStyle: { transform: "scale(2)" } }),
+    ];
+    const scene = createCanvasScene(raw);
+    const required = new Set(["hidden", "offscreen", "wide"]);
+    const view = { x: 0, y: 0, width: 140, height: 100 };
+    expect(scene.queryObjects(view, required).map(({ id }) => id)).toEqual([
+      "offscreen",
+      "wide",
+      "overflow",
+      "unknown-import",
+    ]);
+    expect(createCanvasScene([]).queryObjects(view, required)).toEqual([]);
+  });
+  it("moves a root and its attached line across the viewport using only draft bounds", () => {
+    const raw = [
+      node("source", 1000),
+      node("target", 1400),
+      {
+        ...node("wire", 1200),
+        kind: "connector",
+        data: { fromId: "source", toId: "target" },
+      },
+    ];
+    const base = createCanvasScene(resolveCanvasObjects(raw));
+    const movable = movableCanvasRoots(raw, base.roots);
+    const drafts = { source: { x: 36, y: 12 } };
+    const moved = movedCanvasRoots(drafts, movable, base.roots);
+    const view = { x: 0, y: 0, width: 250, height: 110 };
+    const selected = new Set<string>();
+    const full = createCanvasScene(
+      resolveCanvasObjects([{ ...raw[0], ...drafts.source }, ...raw.slice(1)]),
+    );
+    expect(base.queryConnectors(view, selected)).toEqual([]);
+    expect(base.queryObjects(view, selected, moved)).toEqual(
+      full.queryObjects(view, selected),
+    );
+    expect(base.queryConnectors(view, selected, moved)).toEqual(
+      full.queryConnectors(view, selected),
+    );
+    expect(base.roots.get("source")?.x).toBe(1000);
+    expect(
+      movedCanvasRoots({ source: { width: 10 } }, movable, base.roots),
+    ).toBeUndefined();
+  });
+  it("resolves nested geometry and referenced instance sources through the document scene", () => {
+    const raw = [
+      node("parent"),
+      { ...node("child"), parentId: "parent" },
+      { ...node("component"), kind: "component" },
+      {
+        ...node("instance"),
+        kind: "instance",
+        data: { instance: { sourceId: "component" } },
+      },
+    ];
+    const scene = createCanvasScene(resolveCanvasObjects(raw));
+    const movable = movableCanvasRoots(raw, scene.roots);
+    expect(movable.size).toBe(0);
+    expect(
+      movedCanvasRoots({ component: { x: 20 } }, movable, scene.roots),
+    ).toBeUndefined();
   });
 });

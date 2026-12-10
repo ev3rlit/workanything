@@ -377,7 +377,7 @@ export const ObjectContent = memo(function ObjectContent({
   viewOnly?: boolean;
   plugin?: PluginType;
   selectedIds?: string[];
-  onSelectObject?: () => void;
+  onSelectObject?: (object: CanvasObject) => void;
   interactionActive?: boolean;
 }) {
   if (object.data.localFileId)
@@ -415,7 +415,7 @@ export const ObjectContent = memo(function ObjectContent({
           object={object}
           session={session}
           selected={interactionActive && selectedIds.includes(object.id)}
-          onSelectObject={onSelectObject ?? (() => {})}
+          onSelectObject={() => onSelectObject?.(object)}
         />
       </Suspense>
     );
@@ -426,7 +426,7 @@ export const ObjectContent = memo(function ObjectContent({
           object={object}
           session={session}
           selected={selectedIds.includes(object.id)}
-          onSelectObject={onSelectObject}
+          onSelectObject={onSelectObject && (() => onSelectObject(object))}
         />
       </Suspense>
     );
