@@ -47,6 +47,8 @@ function current(entry: Entry) {
     entry.session.editable &&
     !entry.session.viewOnly &&
     object?.kind === "html" &&
+    object.data.htmlExperience !== "session" &&
+    object.data.htmlExperience !== "intelligence" &&
     object.text === entry.job.source
   );
 }

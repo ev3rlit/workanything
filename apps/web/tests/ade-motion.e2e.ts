@@ -30,6 +30,7 @@ async function openSample(page: Page, react: boolean) {
   await expect(slider).toBeEnabled();
   const disc = page
     .frameLocator("iframe:not(.html-object-auto-preview)")
+    .frameLocator("#renderer")
     .getByRole("slider", { name: "원의 반지름" });
   const metric = page.locator(".signal-metric");
   if (react) {

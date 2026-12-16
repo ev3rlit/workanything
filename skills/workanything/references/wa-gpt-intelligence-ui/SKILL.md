@@ -22,6 +22,13 @@ description: Generate and revise self-contained interactive HTML tools in WorkAn
 
 ## 단일 HTML 생성
 
+먼저 사용 방식을 선택한다. 두 방식 모두 `kind: "html"`과 `text`를 쓴다.
+
+- 지도·관계도·읽는 자료는 `data.htmlExperience: "intelligence"`로 생성한다. 첫 화면 전체를 HTML/CSS 또는 인라인 SVG로 작성한다. 이 화면은 스크립트 없는 sandbox에서 열린다. 정적 자료는 이것으로 완성된다.
+- 특정 범위를 강조하려면 원문에 `<button data-wa-toggle="guild_lock" data-wa-box="70 17 28 6">guild_lock</button>`을 둔다. 네 수는 본문 뷰포트의 왼쪽·위·너비·높이(%)다. `html[data-wa-selected="guild_lock"]` CSS로 관련 자원을 강조한다. 같은 버튼을 다시 누르면 값은 빈 문자열이 된다. 버튼 배치와 키보드 입력은 WorkAnything이 제공한다. 열람 상태를 Command로 보내지 않는다.
+- 시작·중지가 의미 있는 게임·시간 시뮬레이션은 `data.htmlExperience: "session"`을 쓴다. 아래 JavaScript 및 명시 실행 절차는 이 방식에 적용한다. 상시 화면의 현재 상호작용 범위는 단일 선택 토글이다. 임의 JavaScript로만 그리는 기존 도구는 원문에 정적 표현을 마련한 뒤 명시적으로 전환한다.
+- 기존 오브젝트에서 정책 필드가 없으면 원래 실행 및 자동 프리뷰 정책을 유지한다. 구버전 설치본은 두 표시 정책을 구분하지 못한다. 사용 방식 선택기가 있는 클라이언트에서 결과를 확인한다.
+
 필요한 CSS·JavaScript·자산·초기 데이터를 포함한 실행 가능한 HTML을 UTF-8 파일로 만든다. 코드 펜스·해설을 원문에 섞지 않는다. JSX/TSX·npm 프로젝트는 입력 포맷이 아니다. React/Tailwind를 선택했다면 기존 빌드 도구로 단일 HTML까지 번들링한다. 간단한 동작은 DOM·표준 JavaScript로 충분하다. 라이브러리가 필요하면 정확한 버전·라이선스·고지·오프라인 포함 가능 여부를 확인해 필요한 부분만 묶는다.
 
 - 외부 CDN·fetch·API 키·호스트 전용 API 없이 핵심 동작을 제공한다. 대화 링크·스크린샷만으로 실행물을 가져왔다고 하지 않는다.
@@ -60,6 +67,8 @@ wa context --canvas <canvas-id> --ids <object-id>
 공통 명령은 열린 앱의 현재 사용자 undo 경로를 따른다. `wa undo` 같은 없는 명령을 안내하지 않는다. 실제 앱에서 undo/redo를 확인하고, 닫힌 앱에서 적용했다면 그 작업의 GUI undo 가능 여부를 별도로 보고한다. 저장 확인을 undo 검증으로 대신하지 않는다.
 
 ## 실행과 보고
+
+상시 열람에서는 캔버스를 열어 첫 화면을 확인하고, 토글이 있으면 첫 클릭·재선택·Tab 진입·Escape 복귀를 검사한다. 문서 revision과 다른 열람자의 선택은 그대로여야 한다.
 
 앱에서 명시적으로 실행하고 입력 시작 또는 화면 더블클릭으로 조작한다. Escape 두 번으로 캔버스로 돌아간다. 첫 Escape는 콘텐츠에 전달되며 IME 조합 중에는 복귀를 유발하지 않아야 한다. 정지·다시 실행·전체 화면 종료를 확인한다. 코드 수정·원격 수신·재열기만으로 플레이를 시작하지 않는다. 실행 중인 이전 코드는 유지하고 명시 재실행으로 최신 코드를 적용한다. 자동 프리뷰는 파생 이미지이며 실제 입력 세션이 아니다.
 

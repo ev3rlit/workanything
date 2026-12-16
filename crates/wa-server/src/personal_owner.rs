@@ -348,6 +348,24 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
             put(db, "projects", &id, &value)?;
             value
         }
+        "registerWebScreen" => {
+            let project_id = field(p, "projectId")?;
+            let screen_id = field(p, "id")?;
+            let title = field(p, "title")?.trim();
+            store::valid_title(title)?;
+            uuid::Uuid::parse_str(screen_id)
+                .map_err(|_| ApiError::bad("WEB_SCREEN", "화면 ID를 확인하세요"))?;
+            let mut project = get(db, "projects", project_id)?.ok_or_else(ApiError::not_found)?;
+            if project.get("webScreens").is_none() {
+                project["webScreens"] = json!({});
+            }
+            let screens = project["webScreens"]
+                .as_object_mut()
+                .ok_or_else(|| ApiError::bad("WEB_SCREEN", "화면 목록을 읽을 수 없습니다"))?;
+            screens.insert(screen_id.to_string(), json!(title));
+            put(db, "projects", project_id, &project)?;
+            Value::Null
+        }
         "renamePersonalProject" | "renamePersonalCanvas" => {
             let id = field(p, "id")?;
             let title = field(p, "title")?;
@@ -677,6 +695,22 @@ pub(crate) fn execute_uncommitted(db: &Connection, action: &str, p: &Value) -> A
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn web_screen_registration_keeps_project_entries_and_only_stores_names() {
+        let db = Connection::open_in_memory().unwrap();
+        initialize(&db).unwrap();
+        let project = execute(&db, "createPersonalProject", &json!({"title":"VFX"})).unwrap();
+        let first = store::id();
+        let second = store::id();
+        for (id, title) in [(&first, "VFX"), (&second, "Balance"), (&first, "Sparks")] {
+            execute(&db,"registerWebScreen",&json!({"projectId":project["id"],"id":id,"title":title,"url":"http://localhost/private"})).unwrap();
+        }
+        let items = execute(&db, "listPersonalProjects", &Value::Null).unwrap();
+        assert_eq!(
+            items[0]["webScreens"],
+            json!({first:"Sparks",second:"Balance"})
+        );
+    }
     #[test]
     fn base64_image_command_stores_attachment_not_document_string() {
         let directory = tempfile::tempdir().unwrap();

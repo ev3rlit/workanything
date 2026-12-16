@@ -63,7 +63,7 @@ test('Rust artifact preserves executable permissions between jobs', async t => {
   for (const kind of ['rust', 'services']) {
     const dir = path.join(cwd, kind === 'services' ? 'target/release' : 'target/debug');
     await mkdir(dir, { recursive: true });
-    for (const name of ['wa-server', 'wa']) {
+    for (const name of ['wa-server', 'wa'].map(name => name + (process.platform === 'win32' ? '.exe' : ''))) {
       await writeFile(path.join(dir, name), 'fixture');
       await chmod(path.join(dir, name), 0o755);
     }
@@ -71,6 +71,7 @@ test('Rust artifact preserves executable permissions between jobs', async t => {
     await rm(dir, { recursive: true });
     const unpacked = run('unpack', kind);
     assert.equal(unpacked.status, 0, unpacked.stderr);
-    assert.equal((await stat(path.join(dir, 'wa'))).mode & 0o777, 0o755);
+    assert.equal(await readFile(path.join(dir, process.platform === 'win32' ? 'wa.exe' : 'wa'), 'utf8'), 'fixture');
+    if (process.platform !== 'win32') assert.equal((await stat(path.join(dir, 'wa'))).mode & 0o777, 0o755);
   }
 });

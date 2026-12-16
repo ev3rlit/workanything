@@ -1155,7 +1155,8 @@ export default function Inspector({
             </ActiveEditorSurface>
           </Suspense>
         ) : null}
-        {["browser", "preview"].includes(object.kind) ? (
+        {["browser", "preview"].includes(object.kind) &&
+        !object.data.webScreenId ? (
           <Suspense
             fallback={
               <section className="inspector-section">

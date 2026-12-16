@@ -53,6 +53,7 @@ for (const react of [false, true]) {
       );
       const disc = live
         .contentFrame()
+        .frameLocator("#renderer")
         .getByRole("slider", { name: "원의 반지름" });
       const wired = page.locator("[data-channel] > path:first-child");
       const saved = page.locator(".editor-header .save-status");
@@ -102,8 +103,7 @@ for (const react of [false, true]) {
         if (react) {
           await expect(live).toHaveCount(0);
           await expect(metric.getByLabel("현재 값")).toHaveCount(0);
-          await page.locator(".html-object-surface").click();
-          await button(page, "HTML 실행").click();
+          await page.locator(".html-session-start").click();
           await expect(disc).toHaveAttribute("aria-valuenow", "52");
           await expect(metric).toHaveAttribute("data-status", "denied");
           await permitDisplay(page);

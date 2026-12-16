@@ -98,6 +98,7 @@ for (const [width, height] of [
       if (react) {
         const disc = page
           .frameLocator("iframe:not(.html-object-auto-preview)")
+          .frameLocator("#renderer")
           .getByRole("slider", { name: "원의 반지름" });
         await expect(disc).toHaveAttribute("aria-valuenow", "52");
       } else
@@ -174,6 +175,7 @@ for (const [width, height] of [
         const metric = page.locator(".signal-metric");
         const disc = page
           .frameLocator("iframe:not(.html-object-auto-preview)")
+          .frameLocator("#renderer")
           .getByRole("slider", { name: "원의 반지름" });
         const upstream = panel.getByRole("button", { name: /value → radius/ });
         const downstream = panel.getByRole("button", { name: /area → value/ });

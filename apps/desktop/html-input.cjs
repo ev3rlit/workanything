@@ -1,4 +1,6 @@
 const CONTRACT = "workanything.html-input.v1";
+// Must match HTML_RENDERER_FRAME in apps/web/src/htmlFrameDocument.ts.
+const RENDERER_FRAME = "workanything-html-renderer";
 // Native frame handles can have different JS wrappers for the same frame.
 const sameFrame = (a, b) =>
   !!a && !!b && a.processId === b.processId && a.routingId === b.routingId;
@@ -53,12 +55,25 @@ function createHtmlInputGate({ window: getWindow, origin: getOrigin }) {
         )
           return false;
         const frame = contents.focusedFrame;
+        if (
+          !frame ||
+          sameFrame(frame, contents.mainFrame) ||
+          frame.url !== "about:srcdoc"
+        )
+          return false;
+        const approved = (candidate) =>
+          !!candidate &&
+          sameFrame(candidate.parent, contents.mainFrame) &&
+          candidate.url === "about:srcdoc" &&
+          candidate.name === `workanything-html-${nonce}`;
+        // Current web builds run the HTML one frame below the approved
+        // wrapper, whose frame-src blocks navigation. Older builds served by
+        // a remote endpoint still run it directly in the approved frame.
         return (
-          !!frame &&
-          !sameFrame(frame, contents.mainFrame) &&
-          sameFrame(frame.parent, contents.mainFrame) &&
-          frame.url === "about:srcdoc" &&
-          frame.name === `workanything-html-${nonce}`
+          approved(frame) ||
+          (frame.name === RENDERER_FRAME &&
+            !sameFrame(frame.parent, contents.mainFrame) &&
+            approved(frame.parent))
         );
       } catch {
         return false;

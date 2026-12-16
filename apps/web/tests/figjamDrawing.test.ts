@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   connectorGeometry,
-  flattenConnectorScene,
+  indexConnectorScene,
   inkObject,
   MAX_INK_POINTS,
   resolvedConnectorChildren,
@@ -28,14 +28,12 @@ describe("기본 캔버스 획과 연결선", () => {
       kind: "plugin:external.widget",
       data: { __resolvedChildren: "literal payload" },
     };
-    expect(flattenConnectorScene([opaque])).toEqual([opaque]);
+    expect([...indexConnectorScene([opaque]).values()]).toEqual([opaque]);
     const nested = {
       ...opaque,
       data: { __resolvedChildren: [object("not-a-document-child")] },
     };
-    expect(flattenConnectorScene([nested]).map((value) => value.id)).toEqual([
-      "opaque",
-    ]);
+    expect([...indexConnectorScene([nested]).keys()]).toEqual(["opaque"]);
   });
   it("문서 노드 형상이 아닌 자식과 순환 중복을 순회하지 않고 원본 payload를 보존한다", () => {
     const child = object("child"),
@@ -54,12 +52,13 @@ describe("기본 캔버스 획과 연결선", () => {
     };
     const original = JSON.stringify(parent.data);
     expect(resolvedConnectorChildren(parent)).toEqual([child]);
-    expect(
-      flattenConnectorScene([parent, parent]).map((value) => value.id),
-    ).toEqual(["parent", "child"]);
+    expect([...indexConnectorScene([parent, parent]).keys()]).toEqual([
+      "parent",
+      "child",
+    ]);
     expect(JSON.stringify(parent.data)).toBe(original);
     child.children = [parent];
-    expect(flattenConnectorScene([parent]).map((value) => value.id)).toEqual([
+    expect([...indexConnectorScene([parent]).keys()]).toEqual([
       "parent",
       "child",
     ]);
@@ -123,7 +122,7 @@ describe("기본 캔버스 획과 연결선", () => {
       kind: "connector",
       data: { fromId: "a", toId: "b" },
     };
-    const geometry = connectorGeometry(line, flattenConnectorScene([root]));
+    const geometry = connectorGeometry(line, indexConnectorScene([root]));
     expect(geometry.start).toEqual({ x: 180, y: 125 });
     expect(geometry.end).toEqual({ x: 420, y: 225 });
     expect(geometry.label).toEqual({ x: 300, y: 165 });

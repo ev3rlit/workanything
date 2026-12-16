@@ -1,7 +1,7 @@
 import { currentProjectSession } from "./personalStore";
 import { hasProjectFiles } from "./projectFiles";
 
-type Mode = "files" | "search" | "hierarchy" | null;
+type Mode = "files" | "search" | "hierarchy" | "screens" | null;
 // Keep the side panel overlaid on small screens. Beyond that breakpoint,
 // reserve room for the canvas, its rail and at least one editable object.
 export function navigatorBounds(viewport: number) {
@@ -28,7 +28,8 @@ export function initialNavigator(project: string, personal: boolean) {
   let width = 260;
   try {
     const v = JSON.parse(localStorage.getItem(key) ?? "{}");
-    if (v.mode === "files") mode = files ? "files" : null;
+    if (v.mode === "screens") mode = personal ? "screens" : null;
+    else if (v.mode === "files") mode = files ? "files" : null;
     else if (v.mode === "search" || v.mode === "hierarchy" || v.mode === null)
       mode = v.mode;
     if (typeof v.width === "number" && Number.isFinite(v.width))

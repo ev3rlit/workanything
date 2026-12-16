@@ -1,5 +1,7 @@
 # 태그 기반 데스크톱 릴리즈
 
+2026-11-16 Windows 데스크톱 배포: 다음 태그부터 Windows x64 portable ZIP을 macOS DMG와 같은 Release에 게시한다. Windows native runner가 서버·CLI를 정적 CRT로 함께 빌드하고 동일 커밋 artifact로 Electron을 패키징한다. ZIP을 다시 풀어 웹·Rust hash와 내장 서버/CLI `--help`를 검사한다. 게시 시 Windows 데스크톱 manifest도 필수로 요구한다. ZIP 전체를 풀고 `WorkAnything.exe`를 실행한다. Authenticode 서명·설치 마법사·전체 GUI/장치 인수는 포함하지 않는다. 아래 macOS 전용 설명은 이전 배포 범위의 기록이다.
+
 로컬 macOS 빌드와 응용 프로그램 폴더 설치는 `task desktop:install`로 수행한다. [로컬 설치 절차](desktop-install.md)는 현재 소스의 빌드·서명된 앱 교체이며, 아래 태그/CI 기반 Release 게시 절차와 구분한다.
 
 React/Electron 앱과 공통 Rust 서버·CLI를 같은 커밋에서 배포한다. 데스크톱은 macOS Apple Silicon (ARM64) DMG, 독립 CLI는 macOS ARM64·Intel / Linux x64 / Windows x64를 같은 버전·Release로 제공한다. 기존 egui 앱·데이터와 CLI 내장 데스크톱 구조는 유지한다. [외부 한 줄 설치](install-cli.md)는 개발용 Taskfile과 별개다. 현재 비공개 저장소를 공개로 전환하거나 인증 설치 흐름을 추가하지 않는다. [소스 관리와 제외 목록](source-control.md)을 함께 참고한다.

@@ -27,3 +27,6 @@ if (bytes.length > 1_000_000) throw Error("단일 HTML 크기 제한을 초과�
 await writeFile(path.join(destination, "threejs.html"), bytes);
 await writeFile(path.join(destination, "threejs.json"), JSON.stringify({ version: 1, bytes: bytes.length, sha256: sha(bytes), source: "apps/web/templates/minecraft.html", sourceSha256: sha(source), dependencies: { three: "0.186.1 MIT" }, vendorSha256: sha(await readFile(vendor)) }, null, 2) + "\n");
 console.log(`Three.js 블록 게임 HTML 생성: ${bytes.length} bytes`);
+const vfx = await readFile(path.join(root, "apps/web/templates/vfx.html"), "utf8");
+const demo = vfx.replace("<!-- THREE_VENDOR -->", () => `<script>${bundled.outputFiles[0].text.replace(/<\/script/gi, "<\\/script")}</script>`);
+await writeFile(path.join(destination, "vfx.html"), demo + `\n<!-- Three.js 0.186.1\n${license}\n-->\n`);

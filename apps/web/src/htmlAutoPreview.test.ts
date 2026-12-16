@@ -18,6 +18,7 @@ const disposals: (() => void)[] = [];
 const asset = "personal-asset:11111111-1111-4111-8111-111111111111";
 function fixture() {
   const object = createHtmlObject("<p>자동 프리뷰</p>");
+  object.data = {}; // Existing documents use automatic preview generation.
   const value = {
     editable: true,
     viewOnly: false,

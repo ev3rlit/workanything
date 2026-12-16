@@ -189,6 +189,30 @@ export function listPersonalProjects(): Promise<Project[]> {
     request(tx.objectStore("projects").getAll()),
   );
 }
+export async function registerWebScreen(
+  projectId: string,
+  id: string,
+  title: string,
+  session: string | null,
+) {
+  if (hasDesktopPersonalStore())
+    return desktopPersonalCall<void>(
+      "registerWebScreen",
+      { projectId, id, title },
+      session,
+    );
+  await transaction(["projects"], "readwrite", async (tx) => {
+    const store = tx.objectStore("projects");
+    const project: Project | undefined = await request(store.get(projectId));
+    if (!project) throw Error("개인 프로젝트를 찾을 수 없습니다.");
+    await request(
+      store.put(
+        { ...project, webScreens: { ...project.webScreens, [id]: title } },
+        projectId,
+      ),
+    );
+  });
+}
 export async function createPersonalProject(title: string): Promise<Project> {
   if (hasDesktopPersonalStore())
     return desktopPersonalCall("createPersonalProject", { title });

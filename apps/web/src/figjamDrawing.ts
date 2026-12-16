@@ -57,10 +57,24 @@ export function inkObject(
 }
 export function connectorGeometry(
   object: CanvasObject,
-  objects: CanvasObject[],
+  objects:
+    | CanvasObject[]
+    | {
+        get(id: string): CanvasObject | undefined;
+        values(): Iterable<CanvasObject>;
+      },
 ) {
-  const from = objects.find((value) => value.id === object.data.fromId),
-    to = objects.find((value) => value.id === object.data.toId);
+  const lookup = Array.isArray(objects)
+    ? indexConnectorScene(objects)
+    : objects;
+  const from =
+      typeof object.data.fromId === "string"
+        ? lookup.get(object.data.fromId)
+        : undefined,
+    to =
+      typeof object.data.toId === "string"
+        ? lookup.get(object.data.toId)
+        : undefined;
   const generated = object.data.adeGenerated === true;
   const vertical = !!(
     (generated || object.data.channel) &&
@@ -72,7 +86,7 @@ export function connectorGeometry(
     const detour = aroundStack(
       from,
       to,
-      objects.filter(
+      Array.from(lookup.values()).filter(
         (o) =>
           !o.parentId &&
           !o.data.hidden &&
@@ -122,15 +136,13 @@ export function resolvedConnectorChildren(node: CanvasObject): CanvasObject[] {
     : node.data.__resolvedChildren;
   return Array.isArray(children) ? children.filter(isCanvasNode) : [];
 }
-export function flattenConnectorScene(objects: CanvasObject[]): CanvasObject[] {
-  const seen = new Set<string>(),
-    result: CanvasObject[] = [],
+export function indexConnectorScene(objects: CanvasObject[]) {
+  const result = new Map<string, CanvasObject>(),
     pending = [...objects].reverse();
   while (pending.length) {
     const object = pending.pop()!;
-    if (seen.has(object.id)) continue;
-    seen.add(object.id);
-    result.push(object);
+    if (result.has(object.id)) continue;
+    result.set(object.id, object);
     const children = resolvedConnectorChildren(object);
     for (let i = children.length - 1; i >= 0; i--) pending.push(children[i]);
   }

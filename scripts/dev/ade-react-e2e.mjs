@@ -10,7 +10,9 @@ export async function run(ctx) {
   const html = start.find((o) => o.kind === "html").id,
     source = start.find((o) => o.data.ade?.tool === "parameter").id;
   const frame = () =>
-    live(html).frameLocator("iframe:not(.html-object-auto-preview)");
+    live(html)
+      .frameLocator("iframe:not(.html-object-auto-preview)")
+      .frameLocator("#renderer");
   const slider = () => frame().getByRole("slider", { name: "원의 반지름" });
   const metric = () => page.locator(".signal-metric");
   const input = () => item(source).locator('input[type="range"]');

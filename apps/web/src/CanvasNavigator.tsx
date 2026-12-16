@@ -1,5 +1,7 @@
+import type { ScreenRequest } from "./WebScreenLibrary";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import {
+  PanelsTopLeft,
   Folder,
   Search,
   Layers,
@@ -71,7 +73,13 @@ function CanvasNavigator({
   selected,
   onReveal,
   onPlace,
+  screenRequest,
+  screenLibrary,
+  onOpenScreenList,
 }: {
+  screenRequest?: ScreenRequest | null;
+  screenLibrary?: React.ReactNode;
+  onOpenScreenList?: () => void;
   project: string;
   personal: boolean;
   objects: CanvasObject[];
@@ -87,6 +95,9 @@ function CanvasNavigator({
   const [temporary, open] = useState<typeof initial.mode>(null);
   const mode = overlay ? temporary : pinned;
   const setMode = overlay ? open : pin;
+  useEffect(() => {
+    if (screenRequest) setMode("screens");
+  }, [screenRequest, setMode]);
   const [preferredWidth, setWidth] = useState(initial.width);
   const width = Math.min(preferredWidth, maxWidth);
   const [query, setQuery] = useState(""),
@@ -183,6 +194,7 @@ function CanvasNavigator({
     if (selected.some((id) => objects.some((o) => o.id === id && automatic(o))))
       setLinksOpen(true);
   }, [selected, objects]);
+  const selectedIds = useMemo(() => new Set(selected), [selected]);
   const main =
     mode !== "hierarchy"
       ? []
@@ -248,7 +260,7 @@ function CanvasNavigator({
       <li key={object.id}>
         <div
           className="navigator-object-row"
-          data-selected={selected.includes(object.id)}
+          data-selected={selectedIds.has(object.id)}
           style={{ paddingLeft: depth * 14 }}
         >
           {nested.length ? (
@@ -272,7 +284,7 @@ function CanvasNavigator({
           )}
           <button
             className="navigator-object"
-            aria-pressed={selected.includes(object.id)}
+            aria-pressed={selectedIds.has(object.id)}
             title={label(object)}
             onClick={(event) => {
               reveal(object.id, event.currentTarget);
@@ -294,6 +306,9 @@ function CanvasNavigator({
   for (const object of main)
     if (!visited.has(object.id)) hierarchy.push(row(object, 0));
   const tabs = [
+    ...(screenLibrary
+      ? [{ id: "screens" as const, label: "웹 화면", Icon: PanelsTopLeft }]
+      : []),
     ...(files
       ? [{ id: "files" as const, label: "프로젝트 폴더", Icon: Folder }]
       : []),
@@ -359,13 +374,17 @@ function CanvasNavigator({
             aria-label={label}
             aria-pressed={mode === id}
             aria-expanded={mode === id}
-            onClick={() => setMode((current) => (current === id ? null : id))}
+            onClick={() => {
+              if (id === "screens" && mode !== id) onOpenScreenList?.();
+              setMode((current) => (current === id ? null : id));
+            }}
           >
             <Icon size={21} />
           </button>
         ))}
       </nav>
       <div className="canvas-navigator-panel" hidden={mode === null}>
+        {mode === "screens" && screenLibrary}
         {files && (
           <div hidden={mode !== "files"} className="navigator-view">
             <ProjectFolders project={project} onPlace={onPlace} />
@@ -390,7 +409,7 @@ function CanvasNavigator({
               <li key={o.id}>
                 <button
                   className="navigator-object"
-                  aria-pressed={selected.includes(o.id)}
+                  aria-pressed={selectedIds.has(o.id)}
                   title={label(o)}
                   onClick={(event) => {
                     reveal(o.id, event.currentTarget);

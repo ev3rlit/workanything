@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { isStoredAsset, readAsset } from "./assetSource";
 import {
   ArrowRight,
@@ -48,12 +54,14 @@ export const ICON_CATALOG = [
   { id: "download", name: "다운로드 Download", icon: Download },
 ];
 export function useDocumentFonts(objects: CanvasObject[], token: string) {
-  const fonts = objects
-    .filter((item) => item.kind === "font")
-    .map((item) => item.data.font as { family: string; url: string })
-    .filter(Boolean);
-  const key = JSON.stringify(fonts),
-    [errors, setErrors] = useState<string[]>([]),
+  const { fonts, key } = useMemo(() => {
+    const fonts = objects
+      .filter((item) => item.kind === "font")
+      .map((item) => item.data.font as { family: string; url: string })
+      .filter(Boolean);
+    return { fonts, key: JSON.stringify(fonts) };
+  }, [objects]);
+  const [errors, setErrors] = useState<string[]>([]),
     [retry, setRetry] = useState(0);
   useEffect(() => {
     const online = () => setRetry((value) => value + 1);

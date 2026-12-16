@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / ".analysis/release/state.json"
 OUTPUT = ROOT / "dist/releases"
 TARGETS = {"darwin-arm64", "darwin-x64", "linux-x64", "win32-x64"}
-DESKTOP_TARGETS = {"darwin-arm64"}
+DESKTOP_TARGETS = {"darwin-arm64", "win32-x64"}
 REQUIRED = {("desktop", target) for target in DESKTOP_TARGETS} | {("cli", target) for target in TARGETS}
 RUST = "1.88.0"
 
@@ -152,7 +152,7 @@ def package():
     current = identity()
     os_name, arch, target = native_target()
     if target not in DESKTOP_TARGETS:
-        raise ValueError("이번 데스크톱 배포 대상은 macOS ARM64입니다.")
+        raise ValueError("데스크톱 배포 대상은 macOS ARM64와 Windows x64입니다.")
     if state != {**current, "target": target}:
         raise ValueError("빌드 시작 후 태그·커밋·플랫폼이 변경되었습니다.")
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -168,25 +168,36 @@ def package():
         if identity() != current:
             raise ValueError("패키징 도중 소스가 변경되었습니다.")
         basename = f"workanything-desktop-{state['version']}-{target}"
-        filename = basename + ".dmg"
-        run(["node", "scripts/release/dmg.mjs", bundle, OUTPUT / filename])
+        filename = artifact_filename("desktop", target, state["version"])
+        if os_name == "darwin":
+            run(["node", "scripts/release/dmg.mjs", bundle, OUTPUT / filename])
+        else:
+            archive_bundle(bundle, OUTPUT / filename, os_name)
+            with tempfile.TemporaryDirectory(prefix="workanything-unzip-") as extracted:
+                with zipfile.ZipFile(OUTPUT / filename) as archive:
+                    if archive.testzip() is not None:
+                        raise ValueError("Windows ZIP integrity check failed")
+                    archive.extractall(extracted)
+                extracted_manifest = {**manifest, "appPath": str(Path(extracted) / bundle.name)}
+                verify_bundle(extracted_manifest)
+                if not (Path(extracted) / bundle.name / "WorkAnything.exe").is_file():
+                    raise ValueError("Windows ZIP is missing WorkAnything.exe")
         # Build provenance contains no machine-local absolute paths.
         public_manifest = {key: value for key, value in manifest.items() if key not in {"appPath", "executable"}}
         public_manifest.update(state)
         public_manifest["kind"] = "desktop"
         public_manifest.update({"archive": filename, "sha256": digest(OUTPUT / filename),
                                 "bytes": (OUTPUT / filename).stat().st_size,
-                                "validation": ["production web manifest hashes", "bundled Rust hashes", "mounted DMG signature and Applications link", "mounted wa-server/wa --help"],
+                                "validation": ["production web manifest hashes", "bundled Rust hashes", *( ["mounted DMG signature and Applications link", "mounted wa-server/wa --help"] if os_name == "darwin" else ["extracted ZIP integrity", "extracted wa-server/wa --help"] )],
                                 "limits": ["GUI/OS integration is not tested by this packaging job.",
-                                           "macOS uses ad-hoc signing; no Developer ID or notarization.",
-                                           "DMG installs by dragging WorkAnything.app into Applications."]})
+                                           *( ["macOS uses ad-hoc signing; no Developer ID or notarization.", "DMG installs by dragging WorkAnything.app into Applications."] if os_name == "darwin" else ["Windows archive is portable: extract all files and run WorkAnything.exe.", "Windows Authenticode signing is not provided."] )]})
         write_json(OUTPUT / f"{basename}.json", public_manifest)
         print(f"Release artifact: {OUTPUT / filename}")
 
 
 def artifact_filename(kind, target, version):
     if kind == "desktop":
-        return f"workanything-desktop-{version}-{target}.dmg"
+        return f"workanything-desktop-{version}-{target}" + (".zip" if target == "win32-x64" else ".dmg")
     return f"workanything-cli-{target}" + (".zip" if target == "win32-x64" else ".tar.gz")
 
 
@@ -203,7 +214,7 @@ def validate_artifacts(directory, expected):
         if any(value.get(key) != item for key, item in expected.items()):
             raise ValueError("서로 다른 태그·커밋의 산출물이 섞였습니다.")
         filename = artifact_filename(kind, target, expected["version"])
-        suffix = ".dmg" if kind == "desktop" else (".zip" if target == "win32-x64" else ".tar.gz")
+        suffix = (".zip" if target == "win32-x64" else ".dmg") if kind == "desktop" else (".zip" if target == "win32-x64" else ".tar.gz")
         if value.get("archive") != filename or path.name != filename.removesuffix(suffix) + ".json":
             raise ValueError("예상하지 않은 산출물 이름입니다.")
         archive = directory / filename
@@ -235,6 +246,7 @@ def collect():
     (OUTPUT / "RELEASE_NOTES.md").write_text(
         f"WorkAnything {expected['tag']}\n\n소스 커밋: `{expected['commit']}`\n\n"
         "데스크톱: macOS Apple Silicon (ARM64) DMG를 열어 WorkAnything.app을 Applications로 옮기세요.\n"
+        "Windows x64 데스크톱: ZIP 전체를 풀고 WorkAnything.exe를 실행하세요. Authenticode 서명은 제공하지 않습니다.\n"
         "CLI: macOS ARM64/Intel, Linux x64, Windows x64용 독립 압축 파일을 제공합니다.\n"
         "SHA256SUMS로 다운로드를 확인할 수 있습니다. 데스크톱에는 서버·CLI가 계속 포함됩니다.\n\n"
         "외부 CLI 설치:\n\n"

@@ -42,6 +42,69 @@ async function drag(page: Page, object: Locator, dx: number, dy: number) {
   await page.mouse.up();
 }
 
+test("축소 보기 포스트잇은 이동·선택·편집하고 확대하면 본문을 되찾는다", async ({
+  page,
+}) => {
+  await start(page);
+  const note = await add(page, "포스트잇", "sticky");
+  const body = note.locator(":scope > .object-body");
+  const zoom = async (deltaY: number) => {
+    const bounds = (await note.boundingBox())!;
+    await surface(page).evaluate(
+      (el, center) => {
+        el.dispatchEvent(
+          new WheelEvent("wheel", {
+            bubbles: true,
+            cancelable: true,
+            ctrlKey: true,
+            ...center,
+          }),
+        );
+      },
+      {
+        deltaY,
+        clientX: bounds.x + bounds.width / 2,
+        clientY: bounds.y + bounds.height / 2,
+      },
+    );
+  };
+
+  await expect(body).toBeVisible();
+  const original = await position(note);
+  await zoom(1000);
+  await expect(page.locator(".zoom-value")).toHaveText("15%");
+  await expect(note).toHaveAttribute("data-detail", "compact");
+  await expect(body).toHaveCount(0);
+
+  const compact = (await note.boundingBox())!;
+  const x = compact.x + compact.width / 2;
+  const y = compact.y + compact.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 45, y + 30, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => position(note)).not.toEqual(original);
+  await expect(body).toBeVisible();
+  await surface(page).press("ControlOrMeta+z");
+  await expect.poll(() => position(note)).toEqual(original);
+
+  await surface(page).press("Escape");
+  await expect(note).toHaveAttribute("data-detail", "compact");
+  await note.dblclick();
+  const editor = note.locator(".cm-content");
+  await expect(editor).toBeFocused();
+  await page.keyboard.insertText("축소 보기에서 작성한 본문");
+  await expect(editor).toContainText("축소 보기에서 작성한 본문");
+
+  await surface(page).press("Escape");
+  await expect(body).toHaveAttribute("inert", "");
+  await surface(page).press("Escape");
+  await expect(note).toHaveAttribute("data-detail", "compact");
+  await zoom(-Math.log(1 / 0.15) / 0.008);
+  await expect(page.locator(".zoom-value")).toHaveText("100%");
+  await expect(body).toContainText("축소 보기에서 작성한 본문");
+});
+
 for (const example of [
   { title: "포스트잇", kind: "sticky" },
   { title: "텍스트", kind: "text" },
@@ -138,9 +201,8 @@ test("잠근 오브젝트는 본문 드래그·더블 클릭으로 변경하지 
   await start(page);
   const object = await add(page, "포스트잇", "sticky");
   await object.click();
-  await page
-    .getByRole("button", { name: "상세 속성 열기", exact: true })
-    .click();
+  await page.getByRole("button", { name: "보기", exact: true }).click();
+  await page.getByRole("button", { name: "속성 패널", exact: true }).click();
   await page.locator(".inspector-placement > summary").click();
   await page.getByRole("button", { name: "잠그기", exact: true }).click();
   const before = await position(object);
@@ -167,7 +229,7 @@ test("HTML은 본문으로 이동하고 실행한 화면만 더블 클릭으로 
     .getByRole("button", { name: "HTML 실행", exact: true })
     .click();
   await expect(page.locator(".inspector:visible")).toHaveCount(0);
-  const inner = object.frameLocator(live);
+  const inner = object.frameLocator(live).frameLocator("#renderer");
   await expect(
     inner.getByRole("button", { name: "눌러 보세요" }),
   ).toBeVisible();

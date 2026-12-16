@@ -26,7 +26,10 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
   page.on("pageerror", (error) => errors.push(error.message));
   try {
     await server.listen();
-    await page.goto(server.resolvedUrls!.local[0]);
+    await page.goto(server.resolvedUrls!.local[0], {
+      waitUntil: "domcontentloaded",
+      timeout: 30000,
+    });
     await openPersonalProject(page);
     const fixture = await page.evaluate(async () => {
       const load = (path: string) => import(path);
@@ -72,6 +75,9 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
     const surface = page.getByTestId("canvas-surface");
     const inside = page.locator(`[data-object-id="${fixture.inside}"]`);
     const outside = page.locator(`[data-object-id="${fixture.outside}"]`);
+    const outsideSelected = page.locator(
+      `[data-object-id="${fixture.outside}"].selected`,
+    );
     const marquee = surface.locator(".selection-marquee");
     const drag = async (name: string, reverse = false) => {
       await expect(outside).toBeInViewport();
@@ -97,7 +103,7 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
         expect(box!.width).toBeCloseTo(b.x - a.x, 0);
         expect(box!.height).toBeCloseTo(b.y - a.y, 0);
         await expect(inside).toHaveClass(/selected/);
-        await expect(outside).not.toHaveClass(/selected/);
+        await expect(outsideSelected).toHaveCount(0);
         await page.screenshot({ path: artifactPath(`marquee-${name}.png`) });
       } finally {
         await page.mouse.up();

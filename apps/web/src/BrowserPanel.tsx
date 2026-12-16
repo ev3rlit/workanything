@@ -112,7 +112,7 @@ type RecordValue = {
   detach: (id: string) => void;
 };
 const sessionRecords = new WeakMap<DocumentSession, Map<string, RecordValue>>();
-function browserRecord(
+export function browserRecord(
   session: DocumentSession,
   objectId: string,
 ): RecordValue {
@@ -357,6 +357,7 @@ type Props = {
   session: DocumentSession;
   readOnly?: boolean;
   snapshotSurface?: boolean;
+  webScreen?: boolean;
   expectedSessionId?: string;
   expectedSnapshotId?: string;
   inputActive?: boolean;
@@ -520,6 +521,7 @@ export function BrowserContent({
   session,
   readOnly = false,
   snapshotSurface = false,
+  webScreen = false,
   expectedSessionId,
   expectedSnapshotId,
   inputActive,
@@ -548,13 +550,15 @@ export function BrowserContent({
     pressed = useRef(false),
     composing = useRef(false),
     lastMove = useRef(0),
-    active = state.active
-      ? {
-          ...state.active,
-          canControl: state.active.canControl && !readOnly,
-          canManage: state.active.canManage && !readOnly,
-        }
-      : null,
+    active =
+      state.active &&
+      (!expectedSessionId || state.active.id === expectedSessionId)
+        ? {
+            ...state.active,
+            canControl: state.active.canControl && !readOnly,
+            canManage: state.active.canManage && !readOnly,
+          }
+        : null,
     pollMode = useRef(mode);
   pollMode.current = mode;
   useEffect(() => {
@@ -661,7 +665,8 @@ export function BrowserContent({
   ]);
   useEffect(() => {
     if (!active?.canControl || stream?.editing === false) setMode("move");
-  }, [active?.canControl, stream?.editing]);
+    else if (webScreen) setMode("interact");
+  }, [active?.canControl, stream?.editing, webScreen]);
   const send = (value: Record<string, unknown>) =>
     void record.act(value).catch(() => {});
   const point = (clientX: number, clientY: number) => {
@@ -745,7 +750,7 @@ export function BrowserContent({
   return (
     <div className="browser-content">
       {quick}
-      {!stream ? (
+      {!stream && !webScreen ? (
         <div
           className="browser-bar"
           onPointerDown={(event) => event.stopPropagation()}
@@ -937,7 +942,7 @@ export function BrowserContent({
               return;
             if (event.key === "Escape") {
               event.preventDefault();
-              setMode("move");
+              if (!webScreen) setMode("move");
               callbacks.current.onEscape?.();
               return;
             }
@@ -987,7 +992,7 @@ export function BrowserContent({
           }}
         />
       </div>
-      {!stream ? (
+      {!stream && !webScreen ? (
         <div className="browser-state">
           {mode === "move"
             ? "프레임 조작 · 내부 조작은 페이지 조작 버튼"

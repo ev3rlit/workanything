@@ -113,7 +113,6 @@ export async function loadCanvasTemplateObjects(
   );
   object.width = 960;
   object.height = 800;
-  module.allowHtmlTemplateStart(object);
   return [object];
 }
 
