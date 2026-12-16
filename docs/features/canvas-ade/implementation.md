@@ -866,7 +866,7 @@ macOS arm64 · 생산 웹 · Chromium · 전용 저장소의 wa-server와 독립
 
 - [수정 전 5개 실패와 재검사](evidence/gesture-red-green.json). [입력 검사](../../../apps/web/tests/ade-motion.e2e.ts)에서 원의 반지름 68을 30까지 끌었다가 Esc 후 놓으면 30이 저장됐다. Home 키는 10에 도달하지 못하고 68을 유지했다. 입력의 최댓값을 120으로 바꿔 허용 범위를 초과하거나 원본 제공을 취소해도 메트릭은 연결된 채였다. 이 네 경우를 제품 빌드 `42ebb11a`에서 재현했다.
 - [React 예제](../../../apps/web/src/ade/live/webTemplate.ts)가 미리 보는 크기와 승인된 입력을 구분한다. 포인터를 잃거나 취소하면 미리보기를 버린다. 마우스를 놓고 확정한 한 값만 명령으로 전달한다. Home·End와 Shift+방향키를 지원한다. 범위 오류·수신 중단은 `clear("area")`로 처리하므로 마지막 값 또는 대기 화면의 52가 실제 넓이로 남지 않는다.
-- 이 수정 후 출력만 먼저 허용하고 검토를 닫자 넓이에 ‘입력 대기’만 남아 같은 자리에서 다시 허용할 수 없었다. [메트릭](../../../apps/web/src/ade/channels/Signals.tsx)은 직접 연결된 [데이터 입력](../../../apps/web/src/ade/channels/session.ts)의 권한을 확인한다. 아직 필요한 입력을 허용할 때까지 같은 검토 버튼과 초점을 유지한다. 변경 명령은 포함하지 않는다. [메뉴](../../../apps/web/src/ade/channels/ChannelGrant.tsx)를 닫았다가 Enter로 열어 14,527을 확인했다. 개발 빌드 3건과 20건·3건은 중복 검사를 포함한다.
+- 이 수정 후 출력만 먼저 허용하고 검토를 닫자 넓이에 ‘입력 대기’만 남아 같은 자리에서 다시 허용할 수 없었다. [메트릭](../../../apps/web/src/ade/channels/signals.tsx)은 직접 연결된 [데이터 입력](../../../apps/web/src/ade/channels/session.ts)의 권한을 확인한다. 아직 필요한 입력을 허용할 때까지 같은 검토 버튼과 초점을 유지한다. 변경 명령은 포함하지 않는다. [메뉴](../../../apps/web/src/ade/channels/ChannelGrant.tsx)를 닫았다가 Enter로 열어 14,527을 확인했다. 개발 빌드 3건과 20건·3건은 중복 검사를 포함한다.
 
 ## 2026-12-16 KST · C03·C04·C07 · 이동·직접 조작과 보이는 연결
 
