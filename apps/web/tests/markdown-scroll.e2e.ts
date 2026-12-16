@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openPersonalProject } from "./personal-project";
 import { createServer } from "vite";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,9 +28,7 @@ test("Markdown 표와 긴 코드의 스크롤은 문서 오브젝트에서만 �
     await server.listen();
     const origin = server.resolvedUrls!.local[0];
     await page.goto(origin);
-    await expect(
-      page.getByRole("heading", { name: "개인 작업", exact: true }),
-    ).toBeVisible();
+    await openPersonalProject(page);
     const fixture = await page.evaluate(async () => {
       const load = (path: string) => import(path);
       const [store, documents, canvas] = await Promise.all([
@@ -83,6 +82,7 @@ test("Markdown 표와 긴 코드의 스크롤은 문서 오브젝트에서만 �
       return { title: target.title, id: object.id };
     });
     await page.reload();
+    await openPersonalProject(page);
     await page
       .locator(".personal-recent-grid")
       .getByRole("button", { name: fixture.title, exact: true })

@@ -1,0 +1,521 @@
+.ade .signal-parameter,
+.ade .signal-function,
+.ade .signal-metric,
+.ade .signal-settings {
+  --ink: var(--ade-accent);
+  --track: #e5eaf2;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 0;
+  min-width: 0;
+  padding: 18px 21px;
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ade .signal-metric {
+  padding: 21px 24px;
+  gap: 21px;
+}
+.ade .signal-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  flex: none;
+  white-space: nowrap;
+}
+.ade .signal-title > span:first-child {
+  margin-right: auto;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+.ade .signal-title > output,
+.ade .signal-title > input {
+  font-size: 17px;
+  font-weight: 550;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.ade .signal-title > small {
+  font-weight: 450;
+}
+.ade .signal-title > input {
+  background: var(--ade-wash);
+  width: 62px;
+  border: 0;
+  text-align: right;
+  padding: 3px 5px;
+  appearance: textfield;
+}
+.ade .signal-title > input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.ade .signal-title button,
+.ade .signal-settings button,
+.ade .signal-equation-form button {
+  padding: 4px;
+  border: 0;
+  flex-shrink: 0;
+}
+.ade .signal-control {
+  position: relative;
+}
+.ade .signal-control > input {
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: 24px;
+  min-height: 24px;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+  opacity: 1;
+  outline-offset: 2px;
+}
+.ade .signal-control > input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--ink) var(--progress),
+    var(--track) var(--progress)
+  );
+}
+.ade .signal-control > input::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -6px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #23334324;
+  transition: transform 0.16s cubic-bezier(0.25, 0.84, 0.26, 1);
+}
+:root[data-wa-motion="reduce"]
+  .ade
+  .signal-control
+  > input::-webkit-slider-thumb {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ade .signal-control > input::-webkit-slider-thumb {
+    transition: none;
+  }
+}
+.ade .signal-control > input::-moz-range-track {
+  height: 4px;
+  background: var(--track);
+}
+.ade .signal-control > input::-moz-range-progress {
+  background: var(--ink);
+  height: 4px;
+}
+.ade .signal-control > input::-moz-range-thumb {
+  border: 3px solid var(--ink);
+  background: white;
+}
+.ade .signal-control > input:is(:hover, :active)::-webkit-slider-thumb {
+  transform: scale(1.24);
+}
+.ade .signal-control > output,
+.ade .signal-tip {
+  position: absolute;
+  top: -23px;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: #253045;
+  color: white;
+  font-size: 12px;
+  padding: 3px 7px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.signal-scale,
+.signal-x,
+.signal-y {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ade-muted);
+}
+.ade .signal-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr 32px;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  padding: 8px 12px;
+}
+.ade .signal-settings label {
+  font-size: 11px;
+  gap: 1px;
+}
+.ade .signal-settings input {
+  padding: 2px 5px;
+  min-height: 26px;
+}
+.ade .signal-settings div {
+  grid-column: 3;
+  grid-row: 1/3;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+}
+.ade .signal-arg {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ade .signal-equation {
+  font-size: 16px;
+  min-height: 36px;
+  overflow: auto;
+  padding-block: 2px;
+  scrollbar-width: thin;
+}
+.ade[data-zoom="edit"] .signal-function {
+  padding: 9px 15px;
+  gap: 5px;
+}
+.ade .signal-equation-form {
+  display: grid;
+  gap: 5px;
+  flex: none;
+}
+.ade .signal-equation-form input {
+  padding: 4px 7px;
+  min-height: 29px;
+}
+.ade .signal-equation-form > input {
+  font-family: ui-monospace, monospace;
+}
+.ade .signal-equation-form > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ade .signal-chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: minmax(62px, 1fr) 16px;
+  gap: 8px 12px;
+  flex: 1;
+  min-width: 0;
+  min-height: 86px;
+  color: var(--ink);
+}
+.signal-y {
+  align-items: end;
+  flex-direction: column;
+  padding: 1px 0;
+}
+.signal-x {
+  grid-column: 2;
+}
+.signal-plot {
+  position: relative;
+  min-width: 0;
+  touch-action: pan-y;
+}
+.signal-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.signal-plot i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: var(--ink);
+  border: 2px solid white;
+  border-radius: 50%;
+}
+.ade .signal-plot input[type="range"] {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ade .signal-plot:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.ade .signal-await {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--ade-muted);
+}
+.ade .signal-function p[role="alert"] {
+  color: var(--error);
+}
+.ade:is(:fullscreen, :popover-open)
+  :is(.signal-parameter, .signal-function, .signal-metric) {
+  margin: auto;
+  max-width: 1120px;
+  width: 90%;
+}
+.ade:is(:fullscreen, :popover-open) .signal-metric {
+  padding-block: 7vh;
+}
+@container (width < 220px) {
+  .ade :is(.signal-parameter, .signal-function, .signal-metric) {
+    padding: 10px;
+    gap: 6px;
+  }
+  .ade .signal-title {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .canvas-object.object-ade,
+  .ade *,
+  .ade *::before,
+  .ade *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+.ade .signal-single {
+  justify-content: flex-start;
+}
+.ade .signal-single > output {
+  margin: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(24px, 14cqi, 52px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .signal-single > output {
+    animation: ade-read-in 0.18s ease-out;
+  }
+  @keyframes ade-read-in {
+    from {
+      opacity: 0.5;
+      transform: translateY(3px);
+    }
+  }
+}
+
+.ade[data-zoom="overview"]
+  :is(.signal-scale, .signal-x, .signal-y, .signal-arg) {
+  display: none;
+}
+.ade[data-zoom="overview"] .signal-title {
+  font-size: 25px;
+  line-height: 1.15;
+}
+.ade[data-zoom="overview"] .signal-title > output {
+  font-size: 30px;
+}
+.ade[data-zoom="overview"] .signal-title > small {
+  font-size: 19px;
+}
+.ade[data-zoom="overview"] .signal-chart {
+  display: block;
+}
+.ade[data-zoom="overview"] .signal-plot {
+  height: 100%;
+}
+.ade .signal-fraction {
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    var(--ink) var(--progress),
+    var(--track) var(--progress)
+  );
+}
+.ade[data-zoom="overview"] .signal-equation {
+  scrollbar-width: none;
+}
+:root[data-wa-contrast="high"] .ade .signal-parameter {
+  --track: var(--line);
+}
+@media (forced-colors: active) {
+  .ade .signal-control > input,
+  .ade .signal-fraction {
+    /* Forced colors suppress gradients on native form parts. Keep the
+       system palette and draw only the rail using its text color. */
+    --ink: Highlight;
+    --track: CanvasText;
+    forced-color-adjust: none;
+  }
+  .ade .signal-control > input::-webkit-slider-runnable-track {
+    background: CanvasText;
+  }
+  .ade .signal-control > input::-webkit-slider-thumb {
+    background: Canvas;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+  .ade .signal-control > input::-moz-range-thumb {
+    background: Canvas;
+  }
+  .ade .signal-plot svg {
+    color: CanvasText;
+  }
+  .ade .signal-plot i {
+    background: Highlight;
+    border-color: Canvas;
+  }
+
+  .ade .signal-plot:focus-within {
+    outline: 2px solid Highlight;
+  }
+}
+.ade:is(:fullscreen, :popover-open) .signal-settings {
+  margin: auto;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  max-width: 620px;
+  width: 90%;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 40px;
+}
+.ade:is(:fullscreen, :popover-open) .signal-settings label {
+  font-size: 14px;
+  gap: 6px;
+}
+.ade:is(:fullscreen, :popover-open) .signal-settings input {
+  min-height: 42px;
+  padding: 9px;
+}
+.ade:is(:fullscreen, :popover-open) .signal-parameter,
+.ade:is(:fullscreen, :popover-open) .signal-function {
+  max-width: 740px;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade[data-zoom="edit"] :is(.signal-settings, .signal-equation-form) {
+    animation: ade-focus-in 0.18s ease-out;
+  }
+}
+
+@container (width < 322px) {
+  .ade .signal-metric {
+    padding: 14px 17px;
+    gap: 9px;
+  }
+}
+.ade:not([data-zoom="edit"], [data-zoom="full"]) .signal-metric {
+  overflow: hidden;
+}
+
+.ade .signal-review button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.ade .signal-review > .editor-menu-trigger {
+  color: var(--ade-accent);
+  background: transparent;
+  border-color: transparent;
+  min-height: 40px;
+  padding-inline: 12px;
+}
+.ade .signal-review > .editor-menu-trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--ade-tint);
+  border-color: transparent;
+}
+.ade .signal-review-panel header,
+.ade .signal-review-panel .ade-link-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 6px 4px 9px;
+}
+.ade .signal-review-panel header {
+  color: var(--ade-muted);
+  font-size: 12px;
+}
+.ade .signal-review-panel header button {
+  width: 34px;
+  height: 34px;
+  border-color: transparent;
+  padding: 0;
+}
+.ade .signal-review-panel .ade-link-line > div {
+  overflow-wrap: anywhere;
+}
+.ade .signal-review-panel .ade-link-line small {
+  display: block;
+  color: var(--ade-muted);
+  font-size: 12px;
+}
+.ade .signal-review-panel .ade-link-line button {
+  flex: none;
+  width: 52px;
+  min-height: 40px;
+  border-color: transparent;
+  color: var(--ade-accent);
+}
+.ade .signal-review-panel .ade-link-line button[aria-pressed="true"] {
+  background: transparent;
+}
+.ade .signal-review-panel [role="alert"] {
+  color: var(--error);
+}
+
+.ade .signal-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  font-size: clamp(18px, 19cqw, 44px);
+  font-weight: 530;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+.ade .signal-number [role="slider"] {
+  display: block;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 9px;
+  text-align: center;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  overflow-wrap: anywhere;
+}
+.ade .signal-number [role="slider"]:is(:hover, :focus-visible, :active) {
+  color: var(--ade-accent);
+}
+.ade .signal-number small {
+  font-size: 0.53em;
+  margin-left: 0.3em;
+}
+.ade .signal-function[data-plot] {
+  gap: 6px;
+}
+.ade .signal-function[data-plot] .signal-chart {
+  min-height: 84px;
+}
+.ade :is(.signal-function, .signal-metric) .signal-plot svg {
+  cursor: crosshair;
+  touch-action: none;
+}

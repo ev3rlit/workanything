@@ -221,3 +221,36 @@
   height: auto;
   min-height: 100%;
 }
+
+.navigator-cables {
+  border-top: 1px solid var(--line, #e1e5eb);
+  margin-top: 6px;
+  padding-block: 4px;
+}
+.navigator-cables > button {
+  padding-left: 5px;
+}
+.navigator-cables > button small {
+  color: #677387;
+  margin-left: auto;
+  padding-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.navigator-cables > button .expanded {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navigator-cables > button svg:first-child {
+    transition: transform 0.16s ease;
+  }
+}
+
+/* On narrow web windows the home menu already exposes the project list.
+   Electron keeps a separate way to browse local project files. */
+@media (max-width: 960px) {
+  .personal-dashboard
+    .workspace-home-body
+    > aside.home-project-navigator:not([data-folders]) {
+    display: none;
+  }
+}

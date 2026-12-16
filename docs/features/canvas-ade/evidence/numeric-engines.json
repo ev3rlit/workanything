@@ -1,0 +1,199 @@
+{
+  "at": "2026-12-14T21:41:45.975Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "animated idle render; reduced-motion still; no HUD, text, controls or automatic build; separate editor and HP routes with one-step undo and redo",
+    "three isolated display + real input, linked CSV/HP and scene commands, standalone metric, tape, stop and fresh reconnect",
+    "excalibur isolated display + real input, linked CSV/HP and scene commands, standalone metric, tape, stop and fresh reconnect",
+    "babylon isolated display + real input, linked CSV/HP and scene commands, standalone metric, tape, stop and fresh reconnect",
+    "three reopened replay checkpoints, final position and HP",
+    "excalibur reopened replay checkpoints, final position and HP",
+    "babylon reopened replay checkpoints, final position and HP"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "ea3695a9569a565b8de16492afa1e934a2c4c36547e2e90261d3a6d011f5eee1",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "demo-selected.png": "328e94b315e6ec6c717e45f7f2d5d7eb1b82121627147627fbada3a80c42bd14",
+    "demo-fullscreen.png": "1950455763448df040c6c645d1626969b8653c8814313058766a3cdf1187e7e2",
+    "demo-editor.png": "0ae953a3c39dc87865bc6a72e1c3fd7ba35d917442c4a3987314f060dc10f9d4",
+    "demo-three-metric.png": "c3054525094e8dee931532d62c10cc43a49978c97276b970201aac9a4c62ad13",
+    "demo-excalibur-metric.png": "2823d6f5bc3a3fed330b3af04596d80433d9b3761fab1462801378ddd12f74ed",
+    "demo-babylon-metric.png": "381813649c0119474449749bb7d5725b3755792276a6bea334515f9a349e89ea",
+    "demo-three-replay.png": "8b0a31a3a563a18e19fa367d2f0f09b4b52e0931e06d34669643285c4d68ea1e",
+    "demo-excalibur-replay.png": "a3090334c8cc14674106e5a58cb2ebfa0cb8a99b67baf2663e2dc6663447e6e8",
+    "demo-babylon-replay.png": "6d8df484d145939f83c656a94f05b12f146fd07f6e3e796bea8ee23989e31e9b"
+  },
+  "electron": "44.9.2",
+  "initial": {
+    "text": "",
+    "count": 0,
+    "overflow": 0
+  },
+  "games": [
+    {
+      "engine": "three",
+      "version": "Three.js r186",
+      "artifact": {
+        "artifactHash": "75736c9ff770275ce306525db99a642dd4dd5e51098fee7aede2511fd41f3345",
+        "sourceHash": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+        "version": "6.0.3"
+      },
+      "tick": 47,
+      "end": 65,
+      "base": 1200,
+      "hp": 871,
+      "edited": 1210,
+      "findings": {
+        "text": "",
+        "count": 0,
+        "overflow": 0
+      },
+      "keys": [
+        2,
+        80,
+        16,
+        8,
+        16,
+        0
+      ],
+      "sample": [
+        65,
+        135176274,
+        871,
+        883,
+        1173333,
+        426667,
+        1446051,
+        -338468,
+        0,
+        2,
+        97,
+        0
+      ],
+      "performance": {
+        "cpu": 0.24999998013178507,
+        "dps": 0,
+        "enemies": 1,
+        "gpu": 0.35325,
+        "hp": 871,
+        "memory": 25.65019416809082,
+        "ms": 8.333333333333334,
+        "tick": 65
+      }
+    },
+    {
+      "engine": "excalibur",
+      "version": "Excalibur 1.0.1",
+      "artifact": {
+        "artifactHash": "75736c9ff770275ce306525db99a642dd4dd5e51098fee7aede2511fd41f3345",
+        "sourceHash": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+        "version": "6.0.3"
+      },
+      "tick": 23,
+      "end": 41,
+      "base": 1210,
+      "hp": 1150,
+      "edited": 1220,
+      "findings": {
+        "text": "",
+        "count": 0,
+        "overflow": 0
+      },
+      "keys": [
+        2,
+        80,
+        16,
+        0
+      ],
+      "sample": [
+        41,
+        1089874844,
+        1150,
+        883,
+        1173333,
+        0,
+        1600255,
+        -693519,
+        0,
+        2,
+        97,
+        0
+      ],
+      "performance": {
+        "cpu": 0.2416666547457377,
+        "dps": 97,
+        "enemies": 1,
+        "gpu": 0.374666,
+        "hp": 1150,
+        "memory": 49.01778316497803,
+        "ms": 8.341666666666848,
+        "tick": 38
+      }
+    },
+    {
+      "engine": "babylon",
+      "version": "Babylon.js 9.39.0",
+      "artifact": {
+        "artifactHash": "75736c9ff770275ce306525db99a642dd4dd5e51098fee7aede2511fd41f3345",
+        "sourceHash": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+        "version": "6.0.3"
+      },
+      "tick": 26,
+      "end": 44,
+      "base": 1220,
+      "hp": 1086,
+      "edited": 1230,
+      "findings": {
+        "text": "",
+        "count": 0,
+        "overflow": 0
+      },
+      "keys": [
+        2,
+        80,
+        16,
+        0
+      ],
+      "sample": [
+        44,
+        2148110667,
+        1086,
+        883,
+        1173333,
+        0,
+        1522156,
+        -719946,
+        0,
+        2,
+        97,
+        0
+      ],
+      "performance": {
+        "cpu": 0.6076923150282639,
+        "dps": 97,
+        "enemies": 1,
+        "gpu": 0.272916,
+        "hp": 1160,
+        "memory": 49.88127040863037,
+        "ms": 8.315384615384783,
+        "tick": 42
+      }
+    }
+  ],
+  "fullscreen": {
+    "x": 0,
+    "y": 0,
+    "width": 1450,
+    "height": 950,
+    "text": "",
+    "count": 0,
+    "overflow": 0
+  },
+  "passed": true
+}

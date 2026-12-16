@@ -431,6 +431,11 @@ test("DP states: 미선택·긴 한글 화면/요소·다중 선택·다른 종�
   await query.dispatchEvent("compositionend", { data: "문" });
   await page.keyboard.press("Enter");
   await expect(palette(page)).not.toBeVisible();
+  await expect(
+    object(page, seeded.main.id).locator(
+      ".pui-canvas-content[data-ui-mode=edit] iframe:not([inert])",
+    ),
+  ).toBeVisible();
   await panel(page)
     .getByLabel("UI 요소 선택", { exact: true })
     .selectOption("title");
@@ -447,10 +452,13 @@ test("DP states: 미선택·긴 한글 화면/요소·다중 선택·다른 종�
   await page.keyboard.press("ControlOrMeta+a");
   await expect(page.locator(".canvas-object.selected")).toHaveCount(3);
   await expect(
-    page.getByText("시안을 수정하거나 시연하려면 화면 하나를 선택하세요.", {
-      exact: true,
-    }),
-  ).toBeVisible();
+    page.getByRole("button", { name: "시안 도구 열기", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.locator(
+      ".canvas-object.selected .pui-canvas-content[data-ui-mode=canvas] iframe[inert]",
+    ),
+  ).toHaveCount(2);
   await search(page, "선택 화면 수정");
   await expect(option(page, "선택 화면 수정")).toBeDisabled();
   await expect(option(page, "선택 화면 수정")).toContainText(
@@ -461,7 +469,8 @@ test("DP states: 미선택·긴 한글 화면/요소·다중 선택·다른 종�
   await screenshot(page, "multiple-selection");
   await page.keyboard.press("Escape");
   await page
-    .getByRole("button", { name: `${longTitle} 선택`, exact: true })
+    .getByRole("list", { name: "캔버스 하이어라키" })
+    .getByRole("button", { name: longTitle, exact: true })
     .click();
   await expect(object(page, seeded.main.id)).toHaveClass(/selected/);
   await expect(page.locator(".canvas-object.selected")).toHaveCount(1);
@@ -718,6 +727,21 @@ test("DP states: 고정 producer 중단·보존 초안 재열기·명시 재시�
     name: "고정 스트림 예제",
     exact: true,
   });
+  // The preserved draft may stop between announcing a root and receiving it.
+  // Keep the incomplete result intact and explicitly retry from the document.
+  const basis = page.getByLabel("UI 생성 기준", { exact: true });
+  if (
+    canceled.screen.ui.root &&
+    !canceled.screen.ui.elements[canceled.screen.ui.root]
+  ) {
+    await expect(basis).toHaveValue("draft");
+    await expect(
+      page.getByText("미완성 초안은 생성 기준으로", { exact: false }),
+    ).toBeVisible();
+    await expect(retry).toBeDisabled();
+  }
+  await basis.selectOption("canonical");
+  await expect(basis).toHaveValue("canonical");
   await expect(retry).toBeEnabled({ timeout: 5000 });
   await retry.click();
   await expect(panel(page).locator(".pui-draft")).toContainText("ready ·", {
@@ -726,6 +750,7 @@ test("DP states: 고정 producer 중단·보존 초안 재열기·명시 재시�
   const retried = await downloadDraft(page, "explicit-retry-draft");
   expect(retried.runId).not.toBe(canceled.runId);
   expect(retried.source).toBe("fixture");
+  expect(retried.baseScreen).toEqual(canceled.baseScreen);
   expect((await document(seeded.canvas.id)).objects).toEqual(before);
   await screenshot(page, "fixture-explicit-retry-not-applied");
   checks.push({

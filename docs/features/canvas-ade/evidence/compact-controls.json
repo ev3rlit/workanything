@@ -1,0 +1,302 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "inline-before",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts -g 떠 있는 설정 --timeout=18000",
+      "status": {
+        "startTime": "2026-12-15T16:13:27.686Z",
+        "duration": 5309.148,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "8fdd4728cbb79f800884c5840bed97fe49eeff4feff5a5066cf7ff45e1c9a1ab",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "떠 있는 설정에서 값과 범위를 한 번에 검증하고 되돌린다",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "떠 있는 설정에서 값과 범위를 한 번에 검증하고 되돌린다",
+          "status": "failed",
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "inline-v1",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts /ade-motion.e2e.ts -g 떠 있는 설정|연결한 입력|첫 동작|슬라이더 --timeout=25000",
+      "status": {
+        "startTime": "2026-12-15T16:14:41.735Z",
+        "duration": 6567.137,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "e2f490e6eab548ffc12dc341676027e6e969f3944ccfecbc1913ba1d5335e0a6",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "떠 있는 설정에서 값과 범위를 한 번에 검증하고 되돌린다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "원의 키보드 슬라이더 · Home과 End로 범위의 양 끝을 선택한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "연결한 입력이 원의 범위를 벗어나면 지난 넓이를 지우고 유효한 값에서 복귀한다",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "parameter-options.png": "56d6351b1fa60f8baca530bf629177ff0277eb0276a8594815d654cea1ba01c3"
+      },
+      "failures": []
+    },
+    {
+      "title": "spatial-v1",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-opening.e2e.ts /ade-create.e2e.ts /ade-canvas.e2e.ts --timeout=33000 --max-failures=3",
+      "status": {
+        "startTime": "2026-12-15T16:16:09.281Z",
+        "duration": 51467.460999999996,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "e4bdaca7b4a2982b4d518fd6852ea4871fa94101049ca7c1714851312c759ee3",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "빈 곳에서 식, 범위, 숫자, 색을 만들고 직접 조작",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "열린 위치, 빠른 검색, 오류 취소와 기존 더블클릭",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "붙여넣은 표, TS, PNG와 웹 주소를 저장하되 실행하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "작은 화면에서 IME 확정과 키보드 접근, 선택 위치",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "코드와 표를 확대해도 위치·편집 내용과 카메라가 유지된다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "평면도에서 바로 벽을 움직이고 취소·실행 취소한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "3D 모델의 시점만 직접 회전하고 Esc로 복원한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "떠 있는 설정에서 값과 범위를 한 번에 검증하고 되돌린다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 768",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 360",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "template-collisions.png": "8833c02dd4020069197bd9b01e1b32c0ce3ed53354c48351cdbe2447ce257112",
+        "find-circle.png": "e9cbf1cd4600f375ad9e14db1218eb949891b1cce04084864e230398028f845e"
+      },
+      "failures": []
+    },
+    {
+      "title": "interrupt-before",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-canvas.e2e.ts -g Space|창 전환 --timeout=20000",
+      "status": {
+        "startTime": "2026-12-15T16:20:58.874Z",
+        "duration": 8368.029,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "reportSHA256": "83ef134150750e1b5e34039ec4d3dc82e80a9cb97df621f41ebbc4a091bc5aa1",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "조절기를 사용한 직후에도 Space는 값 대신 캔버스를 이동한다",
+          "status": "failed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 중 Esc·창 전환은 위치를 되돌리고 다음 조작은 정상 동작한다",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "조절기를 사용한 직후에도 Space는 값 대신 캔버스를 이동한다",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toHaveValue(expected) failed",
+            "Locator:  getByRole('slider', { name: '주파수' })",
+            "Expected: \"0.8\"",
+            "Received: \"3.4\"",
+            "Timeout:  1800ms"
+          ]
+        },
+        {
+          "name": "이동 중 Esc·창 전환은 위치를 되돌리고 다음 조작은 정상 동작한다",
+          "status": "failed",
+          "observations": [
+            "Error: expect(received).toEqual(expected) // deep equality"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "interrupt-v1",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-canvas.e2e.ts /ade-opening.e2e.ts --timeout=29000 --max-failures=2",
+      "status": {
+        "startTime": "2026-12-15T16:21:50.593Z",
+        "duration": 40215.286,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "388e79a746d18134db535350b74ff7d5e5dabef6ad209f614d0251ae7b48654b",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "조절기를 사용한 직후에도 Space는 값 대신 캔버스를 이동한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 중 Esc·창 전환은 위치를 되돌리고 다음 조작은 정상 동작한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 768",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 360",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "template-routed.png": "2a2164db8ff836d394c4e419d09df2831cd223883c00c9b2840329d48520a664",
+        "template-light.png": "7fbec2daf7359279b04fb2192676503fb411005120a46275cd33b7647eb15681"
+      },
+      "failures": []
+    }
+  ]
+}

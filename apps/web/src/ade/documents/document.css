@@ -1,0 +1,145 @@
+.ade .ade-paper {
+  gap: 14px;
+  padding: 16px 20px 26px;
+}
+.ade-paper > * {
+  width: min(100%, 860px);
+  align-self: center;
+}
+.ade .ade-paper > .ade-row select {
+  flex: 1;
+  min-width: 94px;
+  background: var(--ade-wash);
+  border-color: transparent;
+}
+.ade .ade-paper > .ade-row button {
+  border-color: transparent;
+  padding: 6px;
+}
+.ade .ade-paper > .ade-row button:last-child {
+  color: var(--ade-accent);
+}
+.ade-doc-text {
+  min-height: 42px;
+  max-height: min(28cqh, 255px);
+  overflow: auto;
+}
+.ade-doc-text[data-empty="true"]:not(:focus-within) {
+  min-height: 26px;
+  height: 32px;
+}
+.ade-doc-text[data-empty="true"]:not(:focus-within) .cm-content {
+  padding-block: 0;
+}
+.ade-doc-text .cm-editor {
+  height: auto;
+}
+.ade-doc-text[data-paper="true"] {
+  flex: 1;
+  min-height: 120px;
+  max-height: none;
+}
+.ade-doc-text[data-paper="true"] .cm-editor {
+  height: 100%;
+}
+.ade-doc-text[data-direct="true"] .cm-content {
+  cursor: text;
+}
+/* CodeMirror sets a 90px minimum. The entire blank page is a writing target. */
+.ade-doc-text[data-direct="true"][data-paper="true"] .cm-content {
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.ade-doc-text[data-direct="true"][data-empty="true"] .cm-placeholder {
+  display: inline;
+  color: var(--ade-muted);
+}
+.ade-doc-text[data-direct="true"]:not([data-paper="true"])[data-empty="true"] {
+  min-height: 34px;
+}
+.ade-doc-text[data-direct="true"][data-paper="true"][data-empty="true"] {
+  min-height: 120px;
+  height: auto;
+}
+.ade-paper-plot .signal-chart {
+  --ink: var(--ade-accent);
+  color: var(--ink);
+}
+.ade-paper-plot .signal-equation {
+  font-size: 18px;
+}
+.ade .ade-paper .ade-doc-view {
+  flex: 1 1 320px;
+  min-height: 145px;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.ade-doc-view > .ade-inline-game {
+  width: min(100%, calc(100cqh * 16 / 9));
+  max-height: 100%;
+}
+.ade-paper-plot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ade-paper-plot .signal-chart {
+  height: 175px;
+  flex: auto;
+}
+.ade .ade-paper-plot label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 24px auto 52px;
+  gap: 10px;
+}
+.ade .ade-paper-plot output {
+  font-size: 14px;
+  text-align: right;
+  color: var(--ade-accent);
+  font-variant-numeric: tabular-nums;
+}
+.ade-inline-game {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #14223c;
+}
+.ade-paper .request-object {
+  max-height: 380px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ade-response pre {
+  margin-top: 8px;
+  max-height: 310px;
+  overflow: auto;
+}
+.ade-response p {
+  font-variant-numeric: tabular-nums;
+}
+.ade-paper .request-object .data-confirm {
+  flex-direction: row;
+}
+.ade-paper .request-object section button {
+  white-space: normal;
+}
+
+/* CodeMirror appends a themed, full-height tooltip container. Place it outside
+   the paper's flex flow while keeping it inside the active top layer. */
+.ade-doc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.ade-doc-overlay :is(.cm-tooltip, .markdown-floating-tools) {
+  pointer-events: auto;
+}
+.ade-doc-overlay .markdown-toolbar button {
+  padding: 0;
+  border: 0;
+  min-height: 28px;
+}

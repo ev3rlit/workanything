@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-14T18:35:08.230Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "three distinct read-only requests with exact source, total USD 0.11 split to cents, wrong count and altered grant refused",
+    "three real concurrent loopback calls, elapsed time and token counts, switched responses refused with no partial write, approved batch connected",
+    "two chosen excerpts with provenance, one undo and redo, all three results and sources recovered, follow-up starts with no inherited grant"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "6e730a0b836758be9153332125b76a89b823415c231c1babf2e0a30b573b35b9",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+    "parallel-setup.png": "22f788a03884dcb2c21be231fff61c7bed41f7af5d9b5c6f406d35e8500ffcc7",
+    "batch.json": "1f5dc8a566893857533d6da432033339fecbc21606e0dcbc5c8b222ee011017d",
+    "parallel-review.png": "9d24309474adecaf7dcb23fb5e68d2e6d2f2a46831938bd28a2fb0bf63b0d629",
+    "parallel-parts.png": "99432a18452696333cfc3ace1127303de584fec0db562cab3957f0390720fdb0",
+    "parallel-reopened.png": "52f53a6728e78c5fdf9460a694a610eaccf0ca3413e1aab5dafad1379297d078"
+  },
+  "electron": "44.9.2",
+  "measurements": [
+    {
+      "condition": "속도",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "elapsedMs": 349,
+      "finishReason": "complete",
+      "inputTokens": 164,
+      "outputTokens": 21,
+      "startedAt": 1797273320391,
+      "outputHash": "85dae0ee361b9af1f3454dcaad48d5925c361415c7686f76b2a53f8c2620eb57",
+      "state": "complete",
+      "cost": null
+    },
+    {
+      "condition": "품질",
+      "model": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "elapsedMs": 435,
+      "finishReason": "complete",
+      "inputTokens": 165,
+      "outputTokens": 12,
+      "startedAt": 1797273320391,
+      "outputHash": "b0a5d5072ac7bbfb21a697beb56a74f9b0c8c4fdb96805d94b5a45e96343d434",
+      "state": "complete",
+      "cost": null
+    },
+    {
+      "condition": "비용",
+      "model": "SmolVLM-256M-Instruct-Q8_0.gguf",
+      "elapsedMs": 465,
+      "finishReason": "complete",
+      "inputTokens": 228,
+      "outputTokens": 37,
+      "startedAt": 1797273320391,
+      "outputHash": "514cb235eb1747bda8eb1e09ddaf906aff066ec9927ef080c82c22233484642c",
+      "state": "complete",
+      "cost": null
+    }
+  ],
+  "passed": true
+}

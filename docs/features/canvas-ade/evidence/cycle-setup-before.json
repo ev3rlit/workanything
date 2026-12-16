@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-15T00:50:35.922Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "development",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner"
+  ],
+  "errors": [],
+  "hashes": {
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+  },
+  "electron": "44.9.2",
+  "passed": false,
+  "failure": "Error: expect(locator).toBeAttached() failed\n\nLocator: locator('[data-connector-id=\"711661f8-74fe-4974-b695-24941884a190\"] path').first()\nExpected: attached\nTimeout: 14000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeAttached\" locator('[data-connector-id=\"711661f8-74fe-4974-b695-24941884a190\"] path').first() with timeout 14000ms\n  - waiting for locator('[data-connector-id=\"711661f8-74fe-4974-b695-24941884a190\"] path').first()\n"
+}

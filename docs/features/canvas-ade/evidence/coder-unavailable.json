@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-15T16:45:23.985Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "1 · personal project with original world, keeper description, stats, victory conditions and target interval",
+    "explicit call with one authorized WebP and original brief, previously generated ImageGen files prepared with external SDK, wrong file refused before changes, out-of-order matching by digest, original bytes re-read from project, single undo/redo",
+    "reference and three options together in focus mode; selected by arrow key; authored reason, provenance and new asset linked to the response",
+    "3–4 · selected image → procedural character → 3D view; source hashes, rotation, animation frames, material, shader and explicit scene binding"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "73a1947a6029c9bdc408ed00ff34aefc4bd39cc241c918c5855cafa2d2330c00",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "7cf5ae96e2d5646fffd2104f072daede442a03a1676baf0f51c35518642d9e4f",
+    "art-review-request.json": "572ac62b47e14fbd7d4566b45ebd67cbd171ee16eacadc7287c5e14e77d79dfc",
+    "response-compare.png": "b3abcc65197389430e4780339ad44ff35b0a38cf966a7bc506186e1d2abc13d2",
+    "response-chosen.png": "ce4d9b91c8dfbea0c82df4acd56f4034873a87cdf52a9be81913e1e969adcf90",
+    "response-art.png": "9d363881ee5cac77e079ea81d41a5d5933befb59dd860cf0bf0b41c8b5083d15",
+    "journey-inspection.png": "3076ca1feac72a4c688cb12b49e85aa4fd0772a99e4bc5eb69ec33ba682e18be",
+    "typescript-request.json": "311fdc003a5e2a2d7075c8c857e71cbd49b5fdc5657d951907065dc834b97bd4"
+  },
+  "electron": "44.9.2",
+  "project": {
+    "original": "12e2eb93a47973411b8f9822c40e161f11b1f9ba3ffae58990000e5116850770",
+    "canvas": "d4011740-d864-44c4-b3d7-83f42c15a672",
+    "values": {
+      "hp": 1200,
+      "atk": 150,
+      "def": 80,
+      "speed": 3.2
+    }
+  },
+  "displaySizes": [
+    [
+      430,
+      466
+    ],
+    [
+      640,
+      640
+    ],
+    [
+      640,
+      640
+    ],
+    [
+      640,
+      640
+    ]
+  ],
+  "art": {
+    "source": "df4157115969107ff4d32e8c20c044f82a53162ff7e77ac082c8b1a06d7c1aee",
+    "authorizedWebP": "b2da4572d6ba767da7ec1f9e2869d1f26b25b711e2ca2a45f0a3ad746e1d78f8",
+    "provider": "ImageGen · reused original files; no fresh generation",
+    "files": [
+      "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+      "312867b71a418b5e0e53be870d98ae1d6546ae21962786c41c4f45cf6dd4aa30"
+    ],
+    "choice": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+    "note": "작은 화면에서도 노란 실루엣이 배경과 구분된다."
+  },
+  "model": {
+    "hash": "1ab094bb4dc5977ca24d78cc9c963167320f41e18a68715471ddecd633a773a4",
+    "concept": "등불",
+    "material": "dots",
+    "yaw": 28,
+    "initialFrame": "8794e79516d59e5673cc58d3ca3ad2ee55d5b530e30ab26ffdd4685112fc5002",
+    "inspectedFrame": "f30b4a9993bf3a1d10b0b4d63706397b0be0b824ff1f2940fd6ab5b4a8b08de2"
+  },
+  "passed": false,
+  "failure": "wa ade local --request <local file> · \"code\":\"LOCAL_IO_FAILED\",\"details\":null,\"message\":\"지정한 로컬 모델에 연결할 수 없거나 시간이 초과되었습니다. 다른 모델을 호출하지 않았습니다\"",
+  "resultSHA256": "d4d212559ec9796a9edf5b778d80c2693db8c209c472cb102df09e6903383dca"
+}

@@ -10,17 +10,31 @@ export default function UiDesignViewer({
   object,
   session,
   onMode,
+  study,
 }: {
   object: CanvasObject;
   session: DocumentSession;
   onMode: (test: boolean) => void;
+  study?: {
+    screens: readonly CanvasObject[];
+    observe: (
+      screen: string,
+      action: "click" | "change" | "submit" | "navigate" | "back" | "reset",
+      target?: string,
+    ) => void;
+    close: () => void;
+  };
 }) {
   const [snapshot, setSnapshot] = useState(() =>
-    structuredClone(session.snapshot().objects),
+    structuredClone(study ? [...study.screens] : session.snapshot().objects),
   );
-  const [mode, setMode] = useState<"present" | "test">("present"),
+  const [mode, setMode] = useState<"present" | "test">(
+      study ? "test" : "present",
+    ),
     [current, setCurrent] = useState(object.id),
-    [width, setWidth] = useState(() => designView(session, object).width);
+    [width, setWidth] = useState(() =>
+      study ? 390 : designView(session, object).width,
+    );
   const [history, setHistory] = useState<
       { id: string; restore: [string, MockValue | undefined][] }[]
     >([]),
@@ -52,6 +66,7 @@ export default function UiDesignViewer({
     [liveObjects, snapshot],
   );
   const reset = () => {
+    study?.observe(current, "reset");
     setCurrent(object.id);
     setHistory([]);
     setMock({});
@@ -59,6 +74,10 @@ export default function UiDesignViewer({
   };
   const receive = (message: DesignFrameMessage) => {
     if (message.type === "viewerEscape") {
+      if (study) {
+        study.close();
+        return;
+      }
       if (mode === "test") {
         setMode("present");
         onMode(false);
@@ -89,6 +108,14 @@ export default function UiDesignViewer({
     }
     if (message.type === "measure" && message.height) setHeight(message.height);
     if (mode !== "test") return;
+    if (
+      message.type === "interaction" &&
+      message.id &&
+      (message.key === "click" ||
+        message.key === "change" ||
+        message.key === "submit")
+    )
+      study?.observe(current, message.key, message.id);
     if (message.state) setMock(message.state);
     if (message.type === "navigate") {
       if (
@@ -124,6 +151,7 @@ export default function UiDesignViewer({
       ]);
       setMock({ ...before, ...overrides });
       setHistory((previous) => [...previous, { id: current, restore }]);
+      study?.observe(current, "navigate", message.target);
       setCurrent(message.target!);
       setError("");
       container.current?.scrollTo(0, 0);
@@ -133,6 +161,7 @@ export default function UiDesignViewer({
   const back = () => {
     if (history.length) {
       const previous = history[history.length - 1];
+      study?.observe(current, "back", previous.id);
       setCurrent(previous.id);
       setMock((current) => {
         const next = { ...current };
@@ -158,25 +187,29 @@ export default function UiDesignViewer({
         role="toolbar"
         aria-label="시안 발표와 테스트"
       >
-        <button
-          aria-pressed={mode === "present"}
-          onClick={() => {
-            setMode("present");
-            onMode(false);
-          }}
-        >
-          발표
-        </button>
-        <button
-          aria-pressed={mode === "test"}
-          onClick={() => {
-            setMode("test");
-            setFull(false);
-            onMode(true);
-          }}
-        >
-          시안 테스트
-        </button>
+        {!study ? (
+          <>
+            <button
+              aria-pressed={mode === "present"}
+              onClick={() => {
+                setMode("present");
+                onMode(false);
+              }}
+            >
+              발표
+            </button>
+            <button
+              aria-pressed={mode === "test"}
+              onClick={() => {
+                setMode("test");
+                setFull(false);
+                onMode(true);
+              }}
+            >
+              시안 테스트
+            </button>
+          </>
+        ) : null}
         <label>
           기기
           <select
@@ -198,7 +231,9 @@ export default function UiDesignViewer({
               뒤로
             </button>
             <button onClick={reset}>테스트 초기화</button>
-            <span>개인 모의 상태 · 실제 서비스 호출 없음</span>
+            {!study ? (
+              <span>개인 모의 상태 · 실제 서비스 호출 없음</span>
+            ) : null}
           </>
         ) : (
           <button
@@ -209,7 +244,7 @@ export default function UiDesignViewer({
           </button>
         )}
         <span>{target?.title}</span>
-        {changed ? (
+        {changed && !study ? (
           <button
             onClick={() => {
               setSnapshot(structuredClone(session.snapshot().objects));

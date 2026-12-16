@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-15T01:29:58.035Z",
+  "client": "darwin arm64",
+  "node": "v22.16.0",
+  "hosting": "local",
+  "cli": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+  "meter": "31566ca1d832ca2269ddbcd196db34782a23f493984efb4b0c923a0471f8c3c5",
+  "web": "production",
+  "checks": [],
+  "errors": [],
+  "hashes": {
+    "density-near.png": "1595baaf2ebc0f2703b878bd094676582709b523bc3cf62a444978a12e85f26a",
+    "density-far.png": "676de0957bede1e9fa4d0b8a69ddc721bef1d2be27b4f4b97460903a76dd8388"
+  },
+  "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+  "server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+  "bundle": "21d06b04426107da5bde895dd43213ff10172297649f624f387f6e28e49ecd11",
+  "webIndex": "08136aaabe8eab75e948d07b7f1a9dff06cb47c48251c885f70efefd1e1027f6",
+  "index": "08136aaabe8eab75e948d07b7f1a9dff06cb47c48251c885f70efefd1e1027f6",
+  "browser": "156.0.8078.4",
+  "density": {
+    "cards": 301,
+    "wires": 201,
+    "steps": 60,
+    "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+    "unit": "ms",
+    "initial": {
+      "bodies": 3,
+      "fields": 1,
+      "nodes": 162,
+      "dpr": 1,
+      "viewport": [
+        1420,
+        910
+      ]
+    },
+    "panPixels": 90,
+    "pan": {
+      "count": 133,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag": {
+      "inputs": 61,
+      "count": 60,
+      "median": 17.5,
+      "p95": 19.4,
+      "max": 19.7
+    },
+    "far": {
+      "bodies": 4,
+      "fields": 1,
+      "nodes": 183,
+      "dpr": 1,
+      "viewport": [
+        1420,
+        910
+      ]
+    },
+    "return": {
+      "bodies": 3,
+      "fields": 1,
+      "nodes": 162,
+      "dpr": 1,
+      "viewport": [
+        1420,
+        910
+      ]
+    },
+    "last": {
+      "value": 3.87,
+      "observed": 7.74
+    },
+    "navigator": {
+      "hierarchy": {
+        "rows": 1005,
+        "hidden": 703,
+        "nodes": 10490
+      },
+      "connections": {
+        "rows": 1005,
+        "hidden": 502,
+        "nodes": 10490
+      },
+      "search": {
+        "rows": 505,
+        "hidden": 503,
+        "nodes": 5798
+      },
+      "closed": {
+        "rows": 505,
+        "hidden": 505,
+        "nodes": 5797
+      },
+      "reopened": {
+        "rows": 505,
+        "hidden": 2,
+        "nodes": 5798
+      }
+    }
+  },
+  "externalRequests": [],
+  "launches": 1
+}

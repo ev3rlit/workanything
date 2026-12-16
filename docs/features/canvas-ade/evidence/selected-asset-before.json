@@ -1,0 +1,131 @@
+{
+  "at": "2026-12-15T02:47:31.471Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "keyboard and pointer level editing, Escape cancels a drag without committing, point insertion and removal",
+    "runtime positions, active transition, path, objective and branching dialogue both ways, explicit command recorded in the verified replay"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "42ebb11a14a0373a4348450dff7789405a4b4293e99c813452d6fc15f91df233",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "layout-author.png": "95768b3cabead174090da3eb7350e1df06c8e453aa2ff19c568715327a6bbc3f",
+    "branch-lines.png": "e55a7de11867076f789fb0fe9e7c9cd7bbb095c915fd5bbb11ad7e0abe1cbbf2",
+    "current-transition.png": "392dcc8218e428f38fdb872ec9eae59d772c2bb42f9632a17cb31cfe32408c4e",
+    "active-rule.png": "e0e4cf6cffe17d9b32ff5e314951c66c11eef1bd817e0e27d5aa948dbec84684"
+  },
+  "electron": "44.9.2",
+  "geometry": {
+    "level": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "garden-level",
+        330,
+        330
+      ]
+    ],
+    "transition": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        351,
+        351
+      ],
+      [
+        "ade-transition",
+        315,
+        315
+      ],
+      [
+        "ade-rule-actions",
+        296,
+        296
+      ]
+    ],
+    "story": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-story",
+        330,
+        330
+      ]
+    ],
+    "behavior": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-transition",
+        330,
+        330
+      ],
+      [
+        "ade-rule-actions",
+        311,
+        311
+      ]
+    ]
+  },
+  "rules": {
+    "animation": "내 체력 ≤ 100%지침",
+    "behavior": "거리 > 2.5m ∧ 별빛 = 0순찰",
+    "quest": "정화 = 0정화"
+  },
+  "recordedChoice": 2,
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: the selected source must travel with the project\n+ actual - expected\n\n+ undefined\n- '014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6'\n"
+}

@@ -1,4 +1,6 @@
+import { LiveVisibility } from "./ade/live/visibility";
 import {
+  useContext,
   useCallback,
   useEffect,
   useRef,
@@ -13,6 +15,7 @@ import {
   subscribeTerminalLaunch,
   terminalLaunchState,
   confirmTerminalBinding,
+  terminalActor,
   type RuntimeBinding,
 } from "./terminalLaunch";
 import { desktopPersonalCall, hasDesktopPersonalStore } from "./personalStore";
@@ -25,6 +28,7 @@ import {
   Play,
   RefreshCw,
   Save,
+  Settings2,
   Square,
   TerminalSquare,
   Unplug,
@@ -523,12 +527,33 @@ function LiveTerminal({
     [scroll, setScroll] = useState({ top: 0, base: 0 });
   const inputOwner = useRef(false);
   const ownsPty = useRef(false);
+  const displayLive = useContext(LiveVisibility);
+  const opened = useRef(false);
+  // Rendering may be suspended while the PTY still owns already accepted
+  // keystrokes. Revoke the queue on binding/authority changes or unmount.
+  const transport = useRef<{
+    queue: Promise<void>;
+    allowed: boolean;
+    owner: boolean;
+  } | null>(null);
+  useEffect(() => {
+    transport.current = {
+      queue: Promise.resolve(),
+      allowed: false,
+      owner: false,
+    };
+    return () => {
+      transport.current = null;
+    };
+  }, [binding.terminalId, binding.deviceId, object.id, session, readOnly]);
   const restartOnEnter = useRef<(() => void) | null>(null);
   const scrollToBottom = useRef(() => {});
   const snapshot = object.data.snapshot as
     { text?: string; observedAt?: string } | undefined;
   useEffect(() => {
     if (
+      opened.current ||
+      !displayLive ||
       !session.personal ||
       readOnly ||
       session.viewOnly ||
@@ -539,12 +564,13 @@ function LiveTerminal({
     // A visible personal terminal is an open terminal tab, not a start form.
     // Defer to the committed frame so StrictMode's probe cannot open a shell.
     const frame = requestAnimationFrame(() => {
+      opened.current = true;
       void startCanvasTerminal(session, object.id).catch(() => {});
     });
     return () => cancelAnimationFrame(frame);
-  }, [session, object.id, readOnly, binding.deviceId]);
+  }, [session, object.id, readOnly, binding.deviceId, displayLive]);
   useEffect(() => {
-    if (!binding.terminalId || !ref.current) return;
+    if (!displayLive || !binding.terminalId || !ref.current) return;
     setStatus(null);
     setError("");
     const term = new Terminal({
@@ -566,8 +592,8 @@ function LiveTerminal({
     fit.fit();
     let active = true,
       offset = 0,
-      timer: ReturnType<typeof setTimeout> | undefined,
-      inputQueue = Promise.resolve();
+      timer: ReturnType<typeof setTimeout> | undefined;
+    const target = transport.current!;
     const reportScroll = (top = term.buffer.active.viewportY) => {
       if (active)
         setScroll({
@@ -612,16 +638,18 @@ function LiveTerminal({
         if (!active) return;
         setStatus(value.session);
         setError("");
-        ownsPty.current = value.session.ownerId === session.auth.user.id;
+        ownsPty.current = value.session.ownerId === terminalActor(session.auth);
         if (value.session.status === "running")
           confirmTerminalBinding(session, object.id, value.session.id);
         const previouslyOwnedInput = inputOwner.current;
         inputOwner.current =
           !readOnly &&
           !session.viewOnly &&
-          value.session.inputOwner === session.auth.user.id &&
+          value.session.inputOwner === terminalActor(session.auth) &&
           (session.editable || ownsPty.current) &&
           value.session.status === "running";
+        target.allowed = inputOwner.current;
+        target.owner = ownsPty.current;
         if (inputOwner.current && !previouslyOwnedInput)
           void api(path + "/resize", session.auth.token, "POST", {
             cols: Math.max(1, Math.min(500, term.cols)),
@@ -639,6 +667,7 @@ function LiveTerminal({
       } catch (error) {
         if (active) {
           inputOwner.current = false;
+          target.allowed = false;
           setError(
             error instanceof Error
               ? error.message
@@ -661,13 +690,13 @@ function LiveTerminal({
         (!session.editable && !ownsPty.current)
       )
         return;
-      inputQueue = inputQueue
+      target.queue = target.queue
         .then(() =>
-          active &&
+          transport.current === target &&
           !session.viewOnly &&
-          inputOwner.current &&
+          target.allowed &&
           !readOnly &&
-          (session.editable || ownsPty.current)
+          (session.editable || target.owner)
             ? api(path + "/input", session.auth.token, "POST", { text })
             : undefined,
         )
@@ -711,7 +740,14 @@ function LiveTerminal({
       scrollToBottom.current = () => {};
       term.dispose();
     };
-  }, [binding.terminalId, binding.deviceId, object.id, session, readOnly]);
+  }, [
+    binding.terminalId,
+    binding.deviceId,
+    object.id,
+    session,
+    readOnly,
+    displayLive,
+  ]);
   const displayedError =
     error || (status?.status === "running" ? "" : launch.error);
   const mayStart = !readOnly && !session.viewOnly && !binding.deviceId;
@@ -736,10 +772,11 @@ function LiveTerminal({
     if (
       !binding.terminalId ||
       !mayStart ||
-      status?.ownerId !== session.auth.user.id
+      status?.ownerId !== terminalActor(session.auth)
     )
       return;
     inputOwner.current = false;
+    if (transport.current) transport.current.allowed = false;
     setActionBusy(true);
     try {
       await api(
@@ -764,6 +801,9 @@ function LiveTerminal({
   return (
     <div
       className="live-terminal"
+      data-local={session.personal}
+      data-state={status?.status}
+      data-rendering={displayLive}
       data-terminal-viewport-y={scroll.top}
       data-terminal-base-y={scroll.base}
       onPointerDown={(e) => e.stopPropagation()}
@@ -796,16 +836,19 @@ function LiveTerminal({
               )}
             </select>
             {status?.status === "running" &&
-            status.ownerId === session.auth.user.id ? (
+            status.ownerId === terminalActor(session.auth) ? (
               <button
                 disabled={actionBusy || launch.busy}
+                aria-label="터미널 종료"
+                title="터미널 종료"
                 onClick={() => void stop()}
               >
-                터미널 종료
+                <Square size={14} />
               </button>
             ) : null}
             <button
               aria-label="연결 설정 열기"
+              title="연결 설정"
               disabled={!hasDesktopPersonalStore()}
               onClick={() =>
                 void desktopPersonalCall("openRuntimeSettings").catch(
@@ -813,7 +856,7 @@ function LiveTerminal({
                 )
               }
             >
-              연결 설정
+              <Settings2 size={15} />
             </button>
           </>
         ) : null}
@@ -828,10 +871,10 @@ function LiveTerminal({
               ? "연결 확인 필요 · 마지막 수신 출력"
               : (status?.status ?? "연결 중")}{" "}
             ·{" "}
-            {status?.inputOwner === session.auth.user.id &&
+            {status?.inputOwner === terminalActor(session.auth) &&
             !readOnly &&
             !session.viewOnly &&
-            (session.editable || status.ownerId === session.auth.user.id)
+            (session.editable || status.ownerId === terminalActor(session.auth))
               ? "내 입력 제어권"
               : "관찰 전용"}{" "}
             · 관찰자 {status?.observerCount ?? 0}명
@@ -1269,7 +1312,8 @@ function LocalRuntimePanel({ object, session, projectId }: RuntimePanelProps) {
                 <>
                   <p className="fine-print">
                     입력 담당:{" "}
-                    {selectedTerminal?.inputOwner === session.auth.user.id
+                    {selectedTerminal?.inputOwner ===
+                    terminalActor(session.auth)
                       ? "나"
                       : (members.find(
                           (member) =>
@@ -1400,7 +1444,8 @@ function LocalRuntimePanel({ object, session, projectId }: RuntimePanelProps) {
                         busy ||
                         session.viewOnly ||
                         (!admin &&
-                          selectedTerminal?.inputOwner !== session.auth.user.id)
+                          selectedTerminal?.inputOwner !==
+                            terminalActor(session.auth))
                       }
                       onClick={() =>
                         void execute(async () => {

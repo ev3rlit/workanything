@@ -1,6 +1,12 @@
 import { isStoredAsset, readAsset } from "./assetSource";
 import { safeUrl } from "./safeUrl";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { Compartment, EditorState } from "@codemirror/state";
 import { createPortal } from "react-dom";
 import { EditorView, keymap, lineNumbers, placeholder } from "@codemirror/view";
@@ -27,7 +33,7 @@ import {
   yUndoManagerKeymap,
 } from "y-codemirror.next";
 import type * as Y from "yjs";
-import type { DocumentSession } from "./document";
+import { objectFromMap, type DocumentSession } from "./document";
 import { IDE_TEXT_LIMIT } from "./canvasIde";
 import { ideTextEol, ideTextEolLabel, type IdeTextEol } from "./ideTextEol";
 import "./ide-text-eol.css";
@@ -48,6 +54,7 @@ export function CollaborativeText({
   ideViewId,
   localSource,
   markdownAccessory,
+  markdownOverlay,
 }: {
   session: DocumentSession;
   objectId: string;
@@ -68,6 +75,8 @@ export function CollaborativeText({
     resolveImage?: MarkdownLiveOptions["resolveImage"];
   };
   markdownAccessory?: ReactNode;
+  /** Display menus in the same top layer as the expanded document. */
+  markdownOverlay?: RefObject<HTMLElement | null>;
 }) {
   const [raw, setRaw] = useState(false);
   const rawMode = useRef(raw);
@@ -93,6 +102,7 @@ export function CollaborativeText({
       : [
           embeddedCodeHighlightStyle,
           markdownSlash({
+            overlay: markdownOverlay?.current,
             editable: () => !readOnly && session.editable,
             isolate: () => {
               if (!localBacked) session.undoManager.stopCapturing();
@@ -360,7 +370,7 @@ export function CollaborativeText({
       editor.dispatch({
         effects: markdownMode.current.reconfigure(markdownExtensions()),
       });
-  }, [raw, markdown]);
+  }, [raw, markdown, markdownOverlay]);
   useEffect(() => {
     const editor = editorRef.current;
     if (
@@ -462,12 +472,24 @@ export function CollaborativeText({
               }}
               onAction={(action) => {
                 const view = editorRef.current;
+                const current = session.objects.get(objectId);
                 if (
                   !view ||
+                  view.state.readOnly ||
+                  readOnly ||
+                  !current ||
                   !session.editable ||
-                  !["markdown", "ide-file"].includes(
-                    String(session.objects.get(objectId)?.get("kind")),
-                  )
+                  session.viewOnly
+                )
+                  return;
+                const kind = current.get("kind");
+                const data =
+                  kind === "ade" ? objectFromMap(current).data : undefined;
+                if (
+                  data?.locked ||
+                  (!["markdown", "ide-file"].includes(String(kind)) &&
+                    (data?.ade as { tool?: string } | undefined)?.tool !==
+                      "document")
                 )
                   return;
                 if (!localBacked) session.undoManager.stopCapturing();
@@ -477,7 +499,7 @@ export function CollaborativeText({
               }}
             />
           </div>,
-          document.body,
+          markdownOverlay?.current ?? document.body,
         )}
       {errorNotice}
       {eolNotice}

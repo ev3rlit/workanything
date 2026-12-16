@@ -1,0 +1,115 @@
+{
+  "at": "2026-12-14T23:37:08.890Z",
+  "client": "darwin arm64",
+  "node": "v22.16.0",
+  "hosting": "local",
+  "cli": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+  "meter": "2a16de7d45a4e485bccff18455451e942bfcec86306188c002c5fb837b8b56f2",
+  "web": "production",
+  "checks": [
+    "two authenticated browser contexts edited the input and function concurrently, converged on the plot; one author's undo preserved the other edit",
+    "same-ID rewire propagated to the second editor, both sessions denied delivery after swap and undo until the owner explicitly granted the original endpoint again",
+    "package fields and edits synchronized, grants and sampled output stayed local, independent undo, redo and explicit command verified",
+    "offline formula merged with online slider, stale value cleared, old access not reused",
+    "live downgrade cleared access and blocked changes; revocation hid the document and rejected peer REST and CLI requests",
+    "stopped and restarted owner, merged in-flight edits, retained denial until explicit re-grant",
+    "earlier formula and input captured, three-sample failure retained, independent collaborator slider survived single-object restore, each user's undo, past branch remapped both channel endpoints",
+    "fixture review retained a separate decision per account, blocked blank reasons and duplicate input, displayed both opinions and restored only the owner's vote",
+    "eight further bounded definitions authored in one profile and opened in the other, equal derived samples, frame 15, six colors, cell edit and undo",
+    "owner authored tool, second user updated live curve and applied all 300 cells. Viewer cannot change or apply, recalculates read-only, earlier table remains fixed.",
+    "session link stays in member profile, credential URL rejected, local test target has no opener/referrer and is absent from request and document",
+    "optional local model, collaborator project ACL and private object filtering, wrong actor denied, reviewed result synchronized without device endpoint",
+    "the same local-model result survived backup into a fresh store without any subsequent AI call",
+    "stopped backup restored to a fresh store, same object SHA-256, new browser reactivated installed renderer only on grant"
+  ],
+  "errors": [],
+  "hashes": {
+    "team-rewired.png": "8850724d77fd38c32281bdb63bd8fc95830855bb877e9d94b2e718c2a67f4af9",
+    "team-sender.png": "ce5d15ff808b593d687d489bc41645c8e0d5a87c5313775a7578ac5beef5282c",
+    "team-receiver.png": "5a9c26b60cf8bee216ec6ec794355fda962755b0ba751c2216a4094dfc8e9f2e",
+    "team-offline.png": "f1771fac7ac18a90ce23070f70bf26ecf020fca05b6caec27552e72080b526fc",
+    "team-revocation.png": "ce2f03e8c97a54b2062d92d328e6cc68cfc4781372477b96cd4223857bb5acb6",
+    "team-counterexample.png": "782d67e6ab27aecca5426c65224095325e9cc440dc83123fe0f0293cc0d2a659",
+    "team-history.png": "87e0489091f14d60108314351d30bf206fd7b80f64e7c3751a5164a9a2bd0e97",
+    "team-fork.png": "47d135b54fa5d8809067c679e6cb533d3ed282ed7b00083f2797e872e16bba27",
+    "team-review-conflict.png": "ad207b878a6768dcb9ad218a04954041734c9ab5c2bc6ea4e72517094d48966b",
+    "team-review-decisions.png": "1b6aa00f9c6a081494f34b2883ffc2707fbbc758297bd5e4b2e051b1802b8a46",
+    "team-generator.png": "1272d62e60bd9b8eb4b0fc82df312b1f835206d5e7af40fd6d4d86011fd876cf",
+    "team-compact-links.png": "485bf715f2cbcfe6f43664807c16afe822d238152e4584798e6c7c0a72abd360",
+    "team-expanded-links.png": "9936354ba6a95773cce34f84adca557df8bce97778c2f8c83a2867cc756307e2",
+    "team-same-title.png": "9e2056a993318cc9297de381788a5f2a705c4297c5a7af4ad59cbfa6cd25c039",
+    "host-model.png": "6087f489a42d95ee8fb60532e6f604fa1a5ff747191ddbcece2532ff3b9e3bde",
+    "team-restored.png": "767abb064d57eb181db5b589408842343a0ac8d8e673426e9ad7e2411716f0a4"
+  },
+  "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+  "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+  "index": "e9bd528dd9c953758fa15f13b0656a59d1325ae5cb9054608c92149614bc1fe2",
+  "browser": "156.0.8078.4",
+  "timeline": {
+    "failure": "e3bb95d3-d048-4d8e-91c3-e18418ee1839",
+    "digest": "0a12cf8450e9da14f28e55f0f7a0cb3c6432a8604a7a1a77284299de2770c4b1",
+    "snapshot": "c31f90e1622052cc195ba616fb11ed205593fa696859e45f78138dfb70b3cd93",
+    "counterexample": {
+      "left": -1,
+      "right": 0,
+      "x": 0
+    },
+    "branch": "191bbd7f-2cf8-4eb8-9ef3-a0d4598215d0",
+    "unrelatedValue": 3.35
+  },
+  "reviews": {
+    "fixture": true,
+    "initial": "28c3735bd1f03c6f493362f7a6b0b507d8daee2ac5ab7c81829bee7e8587f1e6",
+    "decisions": [
+      {
+        "actor": "a2c5d73e-feea-4dcb-b260-34dff75d2ee0",
+        "status": "passed",
+        "reason": "테스트 · 간격 1 확인"
+      },
+      {
+        "actor": "fbf0252b-7d7e-4a52-bd22-a8ea33ca8180",
+        "status": "failed",
+        "reason": "테스트 · 다른 초깃값 요청"
+      }
+    ]
+  },
+  "sharedTools": {
+    "probability": "99.4079%",
+    "items": "53",
+    "easing": "1",
+    "formula": "-0.95892",
+    "conversion": "100",
+    "manager": "100 → 123 → 100",
+    "sprites": [
+      "314",
+      "314"
+    ],
+    "palette": [
+      "#2559d6",
+      "#4920b8",
+      "#be29da",
+      "#e04ea5",
+      "#e77275",
+      "#edc597"
+    ]
+  },
+  "generator": {
+    "id": "732ec415-869e-497d-8efa-97167234c295",
+    "table": "c819fe2e-039d-4b40-acf5-82417604545f",
+    "rows": 100,
+    "sha256": "a73c835bafe11b0575341c747af697f7578b5307a9326d7bd4e7b0078ad946b0",
+    "growth": 1.25
+  },
+  "optionalModel": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "objectId": "ade-result-1553c1bb-e6c7-46d5-a658-6f15ea1ca419",
+    "inputDigest": "cf9e8b3067a3ae44a82997cd70bc44efdb6af40dce9f67e0275a901a2dfe9e23",
+    "requestHash": "0284e3dc77c0ed71138a1bdc7722bf8d9ee556b36fc6851cfdd3c0620b1bcc46",
+    "resultHash": "0827f33b24fba07aa53be454e1919ac495ef503cf23a97d8dc1c84dd45eef61a",
+    "wrongActorRejected": true
+  },
+  "documentSha256": "0720318b20127ec19c7f5d4018536a168486d544646217b6e1442192c46ead0e",
+  "passed": true,
+  "externalRequests": [],
+  "launches": 3
+}

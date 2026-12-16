@@ -20,7 +20,16 @@
   opacity: 0;
   pointer-events: none;
 }
-.html-object-surface:fullscreen {
+.html-object-surface:popover-open {
+  inset: 0;
+  position: fixed;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.html-object-surface:is(:fullscreen, :popover-open) {
   width: 100vw;
   height: 100vh;
   background: #111;
@@ -31,12 +40,86 @@
   top: 12px;
   right: 12px;
   z-index: 2;
-  padding: 10px 14px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
   border: 1px solid #ffffff80;
   border-radius: 6px;
   background: #1b1b1be8;
   color: #fff;
   cursor: pointer;
+}
+.wa-live-html {
+  width: min(86vw, 1040px);
+  height: min(82vh, 850px);
+  border: 1px solid #e1e5eb;
+  border-radius: 14px;
+  padding: 0;
+  color: #202631;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #1b30512e;
+}
+.wa-live-html[open] {
+  display: flex;
+  flex-direction: column;
+}
+.wa-live-html::backdrop {
+  background: #1b273648;
+}
+.wa-live-html > header {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 8px 12px 8px 20px;
+  border-bottom: 1px solid #e1e5eb;
+}
+.wa-live-html > header strong {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.wa-live-html button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.wa-live-html button:hover {
+  background: #edf3ff;
+  color: #204eaa;
+}
+.wa-live-html > div {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.wa-live-html .cm-editor {
+  height: 100%;
+}
+.wa-live-html .cm-content {
+  padding: 1em 0;
+}
+.wa-live-html .cm-line {
+  padding-left: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wa-live-html[open] {
+    animation: wa-code-up 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes wa-code-up {
+    from {
+      opacity: 0.4;
+      transform: translateY(8px);
+    }
+  }
 }
 .html-object-fullscreen-exit:focus-visible {
   outline: 2px solid #fff;

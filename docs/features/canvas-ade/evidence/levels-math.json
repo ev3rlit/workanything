@@ -1,0 +1,129 @@
+{
+  "at": "2026-12-14T22:19:29.137Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "coefficient keyboard edit and undo, connected a=2, independent 241 points and outside metric x-axis matched",
+    "editable TeX and MathML, symbolic integral and independent central differences, 3025 vertices, orbit and fullscreen, pointer and arrow move, exact area",
+    "inverse matrix, five independent sweep arms, actual counterexamples, numeric TS notebook full build, failed second cell retained, recovery",
+    "seeded binomial distribution with independent theoretical tail, .wa close/reopen, byte-identical result hashes for Monte Carlo and compiled notebook"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "7ef88558c57b08f10d9f8ebd1ffccd64da074154f1785edfe027b67c345d2dbe",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "research-linked.png": "45b88a6077e370d8bd40545f6987eea4a6e0651999330993c437fda16202fd07",
+    "research-latex.png": "0e7e19ac25591bce8bc2a0f202c48d1bdcbd068220926096a04cd0204abbf195",
+    "research-algebra.png": "bf840102b1f674b9e0ca088983749e210b7c25f5b31be349d29b8dfac697467f",
+    "research-surface.png": "22d93f2b834a7d617aff551d39df7e4628b82cf063b5b61c45acacc20f485f37",
+    "research-geometry.png": "a810174ca748a2d37880ec791a6be946006663947df1f13b79b391b5b1be61a6",
+    "research-sweep.png": "8e9a156eb3524e4ef5c247f190acc3c80fa42c9400808b7ce4fa8a1c91ffafff",
+    "research-cell-error.png": "54acaf25dab588159b1ec6a618896c1784132819627181e356abf7038c82a701",
+    "research-probability.png": "660428f5791580a7b8e92192671252210fa68eb1d002db3cffd0c471c616bbf3",
+    "research-replay.png": "e9be421c9df045bfde26bdeca6cda4de5f6f72bc95deac27fcae7a009ac1da89"
+  },
+  "electron": "44.9.2",
+  "results": [
+    {
+      "method": "plot",
+      "status": "observed",
+      "hash": "96f7fbedc6eec8b51eb869330dcacd81d7315b6d6863a8e7371f36a500f981eb",
+      "summary": "표본 241 · 0 … 32",
+      "duration": 1,
+      "inputs": 3
+    },
+    {
+      "method": "algebra",
+      "status": "passed",
+      "hash": "056504143ac2ea3d69d4a8c109ec6b30fe9ed82a735b815d937bf76f0f8d0aab",
+      "summary": "미분 근사 오차 0.0000000000156614 · 적분 잔차 0",
+      "duration": 161,
+      "inputs": 3
+    },
+    {
+      "method": "geometry",
+      "status": "observed",
+      "hash": "e76f63bda9dccffbdabbb08b50e69e55bf503766b3e82520e18479f7ac3508e4",
+      "summary": "넓이 6.65",
+      "duration": 0,
+      "inputs": 3
+    },
+    {
+      "method": "matrix",
+      "status": "observed",
+      "hash": "eb9ca4e8c10224d4fb903d2f43d72c6fd1825591705db284f56e3109ca01d978",
+      "summary": "행렬식 8",
+      "duration": 0,
+      "inputs": 3
+    },
+    {
+      "method": "sweep",
+      "status": "observed",
+      "hash": "989decaa18bfa4e5116ae94c2572a7a37a54a5a5c6b499ae89a3c86e5091e496",
+      "summary": "a · 5개 조건",
+      "duration": 1,
+      "inputs": 3
+    },
+    {
+      "method": "counter",
+      "status": "failed",
+      "hash": "cb3592bc71e9d1e118756fd9e8e7a72ffa24562d10b29718f643d68107fa74d6",
+      "summary": "반례 x = -0.7000000000000002",
+      "duration": 1,
+      "inputs": 3
+    },
+    {
+      "method": "notebook",
+      "status": "observed",
+      "hash": "49fa4faf86ad40f31a36e00c04abb4eb6a0a2aa0cfc53b717b5547dd92ac4f6c",
+      "summary": "셀 2 · 16",
+      "duration": 745,
+      "inputs": 3
+    },
+    {
+      "method": "notebook",
+      "status": "failed",
+      "hash": "a6432e2b9246495915421ec2b8d25e53a488ca3f9fd60548cb6a558556bb9dfc",
+      "summary": "셀 2 · src/main.ts 2:26 TS2304 Cannot find name 'missingName'.",
+      "duration": 516,
+      "inputs": 3
+    },
+    {
+      "method": "notebook",
+      "status": "observed",
+      "hash": "34bc26155331780e9ade2669eede74c4c4743771135fcbc8eb01611fad35f7e5",
+      "summary": "셀 2 · 15",
+      "duration": 556,
+      "inputs": 3
+    },
+    {
+      "method": "probability",
+      "status": "observed",
+      "hash": "5bae58ba9cf9b6e5f0cd081b92a5962ca17afbda10cae7364939be3286e1f3bd",
+      "summary": "27.87% · 이론 27.6345%",
+      "duration": 2,
+      "inputs": 3
+    },
+    {
+      "method": "probability",
+      "status": "observed",
+      "hash": "5bae58ba9cf9b6e5f0cd081b92a5962ca17afbda10cae7364939be3286e1f3bd",
+      "summary": "27.87% · 이론 27.6345%",
+      "duration": 2,
+      "inputs": 1
+    },
+    {
+      "method": "notebook",
+      "status": "observed",
+      "hash": "34bc26155331780e9ade2669eede74c4c4743771135fcbc8eb01611fad35f7e5",
+      "summary": "셀 2 · 15",
+      "duration": 582,
+      "inputs": 1
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,88 @@
+{
+  "command": "task check",
+  "ranAtApprox": "2026-12-15T02:04:48.026Z",
+  "logSha256": "722e29b09b08b0900dc0f54dcd838337f28d8395276e99f04f9f3fec484ab633",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "webIndexSha256": "67e99adb89f0628525f657035b19adb866b074b8dbbb0d675b1a07cd7a83867d",
+  "rust": {
+    "passed": 401,
+    "failed": 0,
+    "ignored": [
+      "real_builtin_kind_conversion_keeps_peer_review_through_personal_undo",
+      "real_legacy_review_initialization",
+      "mysql_and_postgres_real_engine_contract",
+      "account_panel::tests::real_account_snapshot_api",
+      "agent_panel::tests::real_models_and_media_api",
+      "canvas::canvas_bench::headless_native_canvas_cpu_frames",
+      "canvas::path_edit::tests::real_path_edit_api",
+      "code_reference::tests::real_code_reference_api",
+      "content::markdown_api_tests::real_markdown_asset_api",
+      "content::tests::real_markdown_authenticated_image_gpu",
+      "content::tests::real_native_widget_group_composite",
+      "content::widget_gpu::tests::real_native_widget_gpu",
+      "dashboard::tests::real_dashboard_api",
+      "extension_panel::tests::real_extension_lifecycle_api",
+      "git_panel::tests::real_git_panel_api",
+      "json_panel::tests::real_json_review_api",
+      "request_panel::api_tests::real_request_template_api",
+      "web_panel::media_review::tests::real_media_review_api",
+      "web_panel::web_device::tests::real_native_device_review_bridge",
+      "text_layout::tests::actual_browser_text_uses_the_same_font_wrap_and_web_overflow_contract",
+      "content_host::tests::snapshot_browser_device_authority_fetch_isolation_capture_stop_and_revoke"
+    ]
+  },
+  "web": {
+    "files": 112,
+    "fileCount": 112,
+    "passed": 677,
+    "count": 677
+  },
+  "nodeTests": [
+    {
+      "task": "desktop:test",
+      "pass": 71,
+      "fail": 0,
+      "cancel": 0,
+      "skip": 0
+    },
+    {
+      "task": "test:desktop-install",
+      "pass": 9,
+      "fail": 0,
+      "cancel": 0,
+      "skip": 0
+    },
+    {
+      "task": "test:native-host",
+      "pass": 34,
+      "fail": 0,
+      "cancel": 0,
+      "skip": 0
+    },
+    {
+      "task": "test:compute-host",
+      "pass": 6,
+      "fail": 0,
+      "cancel": 0,
+      "skip": 0
+    },
+    {
+      "task": "test:ide-host",
+      "pass": 2,
+      "fail": 0,
+      "cancel": 0,
+      "skip": 0
+    }
+  ],
+  "format": "passed",
+  "lint": "passed",
+  "build": "passed",
+  "docs": "OK: Markdown 334개, JSON 파일 868개, JSON 예시 17개",
+  "excluded": "SKIP: 선택적 로컬 산출물 링크 226개 (.analysis 및 apps/{desktop,rust-desktop,web}/dist; 선별 docs 근거는 계속 검사)",
+  "warnings": [
+    "dependency annotation",
+    "Vite chunk size"
+  ]
+}

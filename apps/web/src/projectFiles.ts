@@ -23,7 +23,15 @@ export function fileCall<T>(
     projectSession: session,
   }) as Promise<T>;
 }
+export type FileProposal = {
+  text: string;
+  version: string;
+  entry: string;
+  tests: string;
+};
+export type StoredProposal = FileProposal & { revision: string };
 export type FileSnapshot = {
+  proposal?: StoredProposal;
   name: string;
   relative: string;
   kind: string;

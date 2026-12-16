@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { openPersonalProject } from "./personal-project";
 import { createServer, type ViteDevServer } from "vite";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +8,34 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { artifactPath } from "./artifacts";
 
+async function layout(page: Page, name: "한 영역" | "4분할") {
+  await page.getByRole("button", { name: "보기", exact: true }).click();
+  await page
+    .getByRole("region", { name: "보기", exact: true })
+    .getByRole("button", { name, exact: true })
+    .click();
+}
+async function nameNote(page: Page, name: string) {
+  const body = page.locator(
+    ".dock-canvas-slot[data-active=true] .canvas-object.selected [contenteditable=true]",
+  );
+  await expect(body).toBeVisible({ timeout: 3500 });
+  await body.press("Escape");
+  const field = page.getByLabel("오브젝트 이름", { exact: true });
+  if (!(await field.isVisible()))
+    await page
+      .locator(".dock-canvas-slot[data-active=true]")
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click({ timeout: 5500 });
+  await field.fill(name);
+  await expect(
+    page.locator(`.canvas-object[aria-label="${name}"]`),
+  ).toHaveCount(1);
+  await page.getByRole("button", { name: "보기", exact: true }).click();
+  await page
+    .getByRole("button", { name: "캔버스에 집중", exact: true })
+    .click();
+}
 let server: ViteDevServer;
 let origin: string;
 test.beforeAll(async () => {
@@ -82,9 +111,7 @@ test("개인 도킹: 네 캔버스 편집·탭 이동·닫기·재열기·독립
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(origin);
-  await expect(
-    page.getByRole("heading", { name: "개인 작업", exact: true }),
-  ).toBeVisible();
+  await openPersonalProject(page);
   await page.evaluate(async () => {
     const load = (path: string) => import(path);
     const store = await load("/src/personalStore.ts");
@@ -94,6 +121,7 @@ test("개인 도킹: 네 캔버스 편집·탭 이동·닫기·재열기·독립
       await store.createPersonalCanvas(workspace.projects[0].id, title);
   });
   await page.reload();
+  await openPersonalProject(page);
   await page
     .locator(".personal-recent-grid")
     .getByRole("button", { name: "도킹 A", exact: true })
@@ -101,14 +129,26 @@ test("개인 도킹: 네 캔버스 편집·탭 이동·닫기·재열기·독립
   await expect(page.locator(".save-status:visible")).toContainText(
     "이 기기에 저장됨",
   );
-  await page.getByRole("button", { name: "4분할", exact: true }).click();
+  await layout(page, "4분할");
   await expect(page.locator(".dock-canvas-slot:visible")).toHaveCount(4);
   const first = page.locator(".dock-canvas-slot:visible").first();
   expect((await first.boundingBox())!.width).toBeGreaterThan(300);
+  await expect(page.locator(".canvas-navigator")).toHaveCount(1);
+  const positions = () =>
+    page
+      .locator(".dock-canvas-slot:visible .canvas-surface")
+      .evaluateAll((els) =>
+        els.map((el) => {
+          const rect = el.getBoundingClientRect();
+          return [rect.x, rect.y, rect.width, rect.height];
+        }),
+      );
+  const initialBounds = await positions();
   await first
     .getByRole("button", { name: "첫 포스트잇 추가", exact: true })
     .click();
-  await page.getByLabel("오브젝트 이름").fill("A에만 추가됨");
+  expect(await positions()).toEqual(initialBounds);
+  await nameNote(page, "A에만 추가됨");
   await expect(first.locator(".object-sticky")).toHaveCount(1);
   await expect(
     page.locator(".dock-canvas-slot:visible .object-sticky"),
@@ -119,7 +159,7 @@ test("개인 도킹: 네 캔버스 편집·탭 이동·닫기·재열기·독립
     .nth(1)
     .getByRole("button", { name: "첫 포스트잇 추가", exact: true })
     .click();
-  await page.getByLabel("오브젝트 이름").fill("B에만 추가됨");
+  await nameNote(page, "B에만 추가됨");
   await expect(
     page.locator(".dock-canvas-slot:visible .object-sticky"),
   ).toHaveCount(2);
@@ -170,7 +210,7 @@ test("개인 도킹: 네 캔버스 편집·탭 이동·닫기·재열기·독립
   );
   await page.mouse.up();
   await expect(page.locator(".dock-canvas-slot:visible")).toHaveCount(3);
-  await page.getByRole("button", { name: "4분할", exact: true }).click();
+  await layout(page, "4분할");
   await expect(page.locator(".dock-canvas-slot:visible")).toHaveCount(4);
   const layoutBeforeResize = await page.evaluate(
     () =>
@@ -236,6 +276,7 @@ test("개인 도킹: 네 캔버스 편집·탭 이동·닫기·재열기·독립
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(page.locator(".dock-canvas-slot:visible")).toHaveCount(4);
   await page.reload();
+  await openPersonalProject(page);
   await page
     .locator(".personal-recent-grid")
     .getByRole("button", { name: "도킹 A", exact: true })
@@ -244,8 +285,9 @@ test("개인 도킹: 네 캔버스 편집·탭 이동·닫기·재열기·독립
   await expect(
     page.locator(`[data-canvas-id="${aId}"] .object-sticky`),
   ).toHaveCount(1);
-  await page.getByRole("button", { name: "한 영역", exact: true }).click();
+  await layout(page, "한 영역");
   await expect(page.locator(".dock-canvas-slot:visible")).toHaveCount(1);
+  await page.getByRole("button", { name: "보기", exact: true }).click();
   await page.getByText("탭·패널 배치", { exact: true }).click();
   await page.getByRole("button", { name: "활성 탭 닫기", exact: true }).click();
   await page.getByLabel("캔버스 열기", { exact: true }).selectOption(aId!);
@@ -259,9 +301,7 @@ test("손상된 개인 배치를 복구해도 문서와 원래 배치 복구본�
   page,
 }) => {
   await page.goto(origin);
-  await expect(
-    page.getByRole("heading", { name: "개인 작업", exact: true }),
-  ).toBeVisible();
+  await openPersonalProject(page);
   const key = await page.evaluate(async () => {
     const load = (path: string) => import(path);
     const store = await load("/src/personalStore.ts");
@@ -280,11 +320,12 @@ test("손상된 개인 배치를 복구해도 문서와 원래 배치 복구본�
   await page
     .getByRole("button", { name: "첫 포스트잇 추가", exact: true })
     .click();
-  await page.getByLabel("오브젝트 이름").fill("배치와 독립된 문서");
+  await nameNote(page, "배치와 독립된 문서");
   await expect(page.locator(".save-status:visible")).toContainText(
     "이 기기에 저장됨",
   );
   await page.reload();
+  await openPersonalProject(page);
   await page.locator(".personal-recent-grid button").first().click();
   await expect(
     page.locator('.canvas-object[aria-label="배치와 독립된 문서"]'),

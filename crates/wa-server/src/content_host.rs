@@ -885,7 +885,10 @@ pub fn revoke_readonly_snapshots(app: &App, canvas: &str) {
 }
 pub fn browser_rpc(app: &App, input: Value) -> ApiResult<Value> {
     let who = &input["actor"];
-    let actor = valid_id(&who["id"])?;
+    let actor = match crate::device::scoped_personal_actor(&who["id"]) {
+        Some(actor) => actor,
+        None => valid_id(&who["id"])?,
+    };
     let canvas = valid_id(&input["canvasId"])?;
     let mut all = browsers().lock().unwrap();
     all.retain(|_, s| s.host.upgrade().is_some() && s.seen.elapsed() < Duration::from_secs(300));

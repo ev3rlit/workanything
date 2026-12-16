@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-14T18:04:58.088Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "object: posted, downloaded, installed, created, bumped and kept old version",
+    "agent: posted, downloaded, installed, created, bumped and kept old version",
+    "skill: posted, downloaded, installed, created, bumped and kept old version",
+    "template: posted, downloaded, installed, created, bumped and kept old version",
+    "workflow: posted, downloaded, installed, created, bumped and kept old version",
+    "renderer: posted, downloaded, installed, created, bumped and kept old version",
+    "inspector: posted, downloaded, installed, created, bumped and kept old version",
+    "integration: posted, downloaded, installed, created, bumped and kept old version",
+    "domain: posted, downloaded, installed, created, bumped and kept old version",
+    "detected altered content, recognized original and installed the package created by an offline SDK consumer",
+    "no data before grant, no writes with only data grants; approved inspector 1 → 1.05, renderer 1.05, adapter 2.1",
+    "all nine prior editions uninstalled, new versions available, original objects unchanged after relaunch; file reinstallation retained original data"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "8503a97c26f79ecdca3c0f764a449115017330a7e2762dd5cb5d4bd65c5a4105",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "object.wa-pack.json": "e82de798eeb362c666467cdbaf44ec08f88cabe069978596285f18d3a97c7317",
+    "agent.wa-pack.json": "a63e43bc595deaa279d0d7171fbe817d1b3f5c5c65e6d390a5c5019a3c86d991",
+    "skill.wa-pack.json": "6e7901a306596fdfb4927457b64fb3cb318170f4051d788e8889595b9569194d",
+    "template.wa-pack.json": "c9f5af99e73f3c4d79671e842930d9fe87b48644438aa76e7c6fbd68fa8df535",
+    "workflow.wa-pack.json": "59f14283fb34487fa1313eb23340547015a4b99d6e77c64d2dae4585e2a09208",
+    "package-renderer-form.png": "3d6a09423611afe7bc115c454df146ba582d042d79c9aef21e0443a298d28e03",
+    "renderer.wa-pack.json": "59dfc534d61c873d3a1680bdd4140ac4c2d4f8028b5b7aa8defe959e42f2247a",
+    "inspector.wa-pack.json": "45681584059daed0bb17aec8779f1d828864b03ef99a6068c0b761e9ede64213",
+    "package-inspector.png": "9ac000de70f572c6acf716e3be0c193855792a888452cce1ae877fd348efc916",
+    "integration.wa-pack.json": "fb2c77d015ba56bdefd9de0ce86d8f4ec27b6eddc60c7a728b35836b2abc2f4e",
+    "domain.wa-pack.json": "ff2a887a331f7e3061bf9b21b2151a4fb19423c55cb84f0f6ea9038b6d5cddc8",
+    "package-shelf.png": "4aafb3baec5ad0de24f97172c5ba69057d479d16cc1bf012d7b9603560b1154e",
+    "package-controls.png": "2fdd58d439b6e2b0e00a9fb03e456f6e8f81155724522ab3dbaf04f99ca5f199",
+    "package-fallback.png": "76c2c2c6e8a06b45e3a8afe036a399e42d8fb4407322d1a781fdf06e4bd9972c"
+  },
+  "electron": "44.9.2",
+  "catalog": [
+    {
+      "kind": "object",
+      "first": "c7163c938bcbdaa812ae312379760e50ddb64ce762b6eafd098f92e14e9d53e6",
+      "placed": [
+        "generator"
+      ],
+      "second": "16a81ba08a9a4049e78caa43cfe6ee43ad4dd27a0c2821a82f54d1697a354954"
+    },
+    {
+      "kind": "agent",
+      "first": "48bfa2b26c2338d6105299ebc39000a89c8508f1960008bd29bd31fe4ec8a804",
+      "placed": [
+        "agent"
+      ],
+      "second": "ab9148b29b12ebb509d9aed753c5ce4d001a4a05d502830ce9d3a0fd857aa7e9"
+    },
+    {
+      "kind": "skill",
+      "first": "3784acd17a3aed23a1c7a11b031425ea31aaf4f70d0523dddb74caf91bc73e3f",
+      "placed": [
+        "record"
+      ],
+      "second": "7093afe3f76aca56a21ed4428f90f5fa510f46aa14da1514e7368b0d980ed2b1"
+    },
+    {
+      "kind": "template",
+      "first": "35b6ac014999b31e98bd1ed8561f1cf2407be5781b27813075de4a2c507e33da",
+      "placed": [
+        "parameter",
+        "formula",
+        "metric"
+      ],
+      "second": "38e0e79899c7dec5ba13057f8e12549176fed24049ba17f3e3f0f0b1da4dd255"
+    },
+    {
+      "kind": "workflow",
+      "first": "b7bd53a68735c9cf5a06982cdc178242d7667bdf0537708e4dc1dcfa12184ddb",
+      "placed": [
+        "workflow"
+      ],
+      "second": "a277f1f927c5bc2a08483a0a404449c68c8166caa869092bbe9b91ca0eb8cb70"
+    },
+    {
+      "kind": "renderer",
+      "first": "af4c22b0d5c3d6aaef6be9027ec991f1a9d8dde4057a7e6cc32d2a2d097e3b53",
+      "placed": [
+        "plugin:studio.renderer"
+      ],
+      "second": "1f3b1f90248d70276007c171916a1e8253a5e361e613001f9cec835a47175ec1"
+    },
+    {
+      "kind": "inspector",
+      "first": "3f2977daf30cf060736ac7f8015aad5e0961a62d7ad111c5d88efd63f116694d",
+      "placed": [
+        "plugin:studio.inspector"
+      ],
+      "second": "336a5e0ba1f26908d1c8c30cf3c2cedb905ae5954ea7c35ecc6e35da2076164b"
+    },
+    {
+      "kind": "integration",
+      "first": "a612a8d7b8c69e0e85944b0d143cbb722afa21dd24d5abb59266d5a58f61b748",
+      "placed": [
+        "plugin:studio.integration"
+      ],
+      "second": "ab5012e2dac9f8b7b43bb2044402d529484fad4498c480ac0124150559b070a6"
+    },
+    {
+      "kind": "domain",
+      "first": "e83eda5b086781fde4884c342dba4dd6fd82a28e76fa4c8d94b6753a09c84c10",
+      "placed": [
+        "agent",
+        "workflow"
+      ],
+      "second": "2af40a18080c9224bd99347d21b410a00a9a5c1ce3dfa31e4b2bb0144d9753eb"
+    }
+  ],
+  "passed": true
+}

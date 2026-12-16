@@ -1,0 +1,61 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "scope": "Vitest. Wall-clock jumps, suspended timer callbacks, handler completion, host refresh, single-use request IDs. Not physical suspend or resume.",
+  "runs": [
+    {
+      "command": "npm run test --workspace @workanything/web -- src/ade/channels/sdk.test.ts",
+      "timestamp": "2026-12-15T01:55:45.355Z",
+      "totals": "4 failed | 12 passed (16)",
+      "failures": [
+        {
+          "test": "keeps expired readings out of a newly opened meter before suspended timers wake",
+          "error": "expected 'connected' to be 'stale' // Object.is equality"
+        },
+        {
+          "test": "stops fan-out if the first receiver stalls past the value lifetime",
+          "error": "expected [ [ { status: 'waiting' } ], …(1) ] to deeply equal [ [ { status: 'waiting' } ], …(1) ]"
+        },
+        {
+          "test": "prevents late command commits before the timeout callback can run",
+          "error": "promise resolved \"2\" instead of rejecting"
+        },
+        {
+          "test": "drops delayed replies even when a handler does not check the deadline",
+          "error": "promise resolved \"3\" instead of rejecting"
+        }
+      ],
+      "rust": [],
+      "logSha256": "0301d1e9f98547aacdc73885344a96d4a6a555a707c1413c7cae580eafca73bc"
+    },
+    {
+      "command": "npm run test --workspace @workanything/web -- src/ade/channels/sdk.test.ts",
+      "timestamp": "2026-12-15T01:56:49.135Z",
+      "totals": "16 passed (16)",
+      "failures": [],
+      "rust": [],
+      "logSha256": "47d63891d4fb89f5e7e08615ded778973d3df984d4657e73a49013fd98357b2b"
+    },
+    {
+      "command": "npm run test --workspace @workanything/web -- src/ade/channels/sdk.test.ts",
+      "timestamp": "2026-12-15T01:58:14.561Z",
+      "totals": "17 passed (17)",
+      "failures": [],
+      "rust": [],
+      "logSha256": "1ba1c003c77d6814b781dfe19bbcb9653ae61e8ee083c93ec558eb568688ef5f"
+    },
+    {
+      "command": "task test:ade-sdk && task test:ade",
+      "timestamp": "2026-12-15T02:07:17.157Z",
+      "totals": "162 passed (162)",
+      "failures": [],
+      "rust": [
+        4,
+        1,
+        7
+      ],
+      "logSha256": "b11936e454626e505899d1f61e2bcf0d518af150933a093fb2e48310029114a5"
+    }
+  ]
+}

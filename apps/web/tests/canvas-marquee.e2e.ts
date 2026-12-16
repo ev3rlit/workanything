@@ -1,3 +1,4 @@
+import { openPersonalProject } from "./personal-project";
 import { expect, test } from "@playwright/test";
 import { createServer } from "vite";
 import { dirname, resolve } from "node:path";
@@ -26,9 +27,7 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
   try {
     await server.listen();
     await page.goto(server.resolvedUrls!.local[0]);
-    await expect(
-      page.getByRole("heading", { name: "개인 작업", exact: true }),
-    ).toBeVisible();
+    await openPersonalProject(page);
     const fixture = await page.evaluate(async () => {
       const load = (path: string) => import(path);
       const [store, documents, canvas] = await Promise.all([
@@ -54,7 +53,9 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
       });
       const inside = canvas.createObject("sticky", 250, 200, 0);
       Object.assign(inside, { width: 120, height: 80, text: "선택 대상" });
-      const outside = canvas.createObject("sticky", 680, 430, 1);
+      // Keep the control on screen after opening the project panel at 144%.
+      // At x=680 the view culls the second item before we can inspect it.
+      const outside = canvas.createObject("sticky", 454, 324, 1);
       Object.assign(outside, { width: 120, height: 80, text: "선택 영역 밖" });
       session.add(inside);
       session.add(outside);
@@ -63,6 +64,7 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
       return { title: target.title, inside: inside.id, outside: outside.id };
     });
     await page.reload();
+    await openPersonalProject(page);
     await page
       .locator(".personal-recent-grid")
       .getByRole("button", { name: fixture.title, exact: true })
@@ -72,6 +74,7 @@ test("영역 선택 사각형은 캔버스 이동·확대·패널 offset에서�
     const outside = page.locator(`[data-object-id="${fixture.outside}"]`);
     const marquee = surface.locator(".selection-marquee");
     const drag = async (name: string, reverse = false) => {
+      await expect(outside).toBeInViewport();
       await surface.focus();
       await page.keyboard.press("Escape");
       const bounds = await inside.boundingBox();

@@ -1,0 +1,219 @@
+{
+  "at": "2026-12-15T16:32:56.839Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "keyboard and pointer level editing, Escape cancels a drag without committing, point insertion and removal",
+    "runtime positions, active transition, path, objective and branching dialogue both ways, explicit command recorded in the verified replay",
+    "the original PNG in the project matched the chosen image byte for byte before and after a full restart",
+    "searchable original, visible references, derivation and game binding persisted with authoring inputs and replay after .wa reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "3d466f5697ddd0e264bbb9f7249d8b48462559287f8191443d107d8a00e3283a",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "layout-author.png": "5ec3d8b086b8875d741f6986344ede475e1c13cf8a51ee32c916b8193f437912",
+    "branch-lines.png": "c30dbae7530ff043de237743ac083432ef3e15e6a38f15585877725925b4206e",
+    "current-transition.png": "6bfbd1652cc76056760f700888df62248713ad80d45229b1d60d0a6e869275ea",
+    "active-rule.png": "4d3dc0e17927619c000f444aa30a93f24b1b45b6e74231b4a2acf7eb8ca25cd8",
+    "asset-search.png": "6f0d78830b5aa631b21b6f950da686895f1f4d1ddb276e1b5ebcc635482ee87e"
+  },
+  "electron": "44.9.2",
+  "geometry": {
+    "level": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "garden-level",
+        330,
+        330
+      ]
+    ],
+    "transition": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-transition",
+        330,
+        330
+      ],
+      [
+        "ade-rule-actions",
+        311,
+        311
+      ]
+    ],
+    "story": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-story",
+        330,
+        330
+      ]
+    ],
+    "behavior": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-transition",
+        330,
+        330
+      ],
+      [
+        "ade-rule-actions",
+        311,
+        311
+      ]
+    ],
+    "assets": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ]
+    ]
+  },
+  "rules": {
+    "animation": "내 체력 ≤ 100%지침",
+    "behavior": "거리 > 2.5m ∧ 별빛 = 0순찰",
+    "quest": "정화 = 0정화"
+  },
+  "recordedChoice": 2,
+  "navigation": [
+    {
+      "type": "pointerdown",
+      "name": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "tag": "BUTTON",
+      "selected": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "current": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "transform": "translate(-923.5px, 121px) scale(1)"
+    },
+    {
+      "type": "focusin",
+      "name": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "tag": "BUTTON",
+      "selected": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "current": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "transform": "translate(-923.5px, 121px) scale(1)"
+    },
+    {
+      "type": "pointerup",
+      "name": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "tag": "BUTTON",
+      "selected": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "current": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "transform": "translate(-923.5px, 121px) scale(1)"
+    },
+    {
+      "type": "click",
+      "name": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "tag": "BUTTON",
+      "selected": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "current": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "transform": "translate(-923.5px, 121px) scale(1)"
+    },
+    {
+      "type": "focusin",
+      "tag": "DIV",
+      "selected": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "current": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "transform": "translate(-923.5px, 121px) scale(1)"
+    },
+    {
+      "type": "workanything:reveal-object",
+      "open": true,
+      "dest": "1f114a4b-9183-4f38-acf3-ac533436e5e6",
+      "selected": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "current": "0f896e0f-a57a-43ad-a450-23b3b0e40485",
+      "transform": "translate(-923.5px, 121px) scale(1)"
+    },
+    {
+      "type": "changed",
+      "tag": "DIV",
+      "selected": "1f114a4b-9183-4f38-acf3-ac533436e5e6",
+      "current": "1f114a4b-9183-4f38-acf3-ac533436e5e6",
+      "transform": "translate(-1501.5px, -1063px) scale(1)"
+    },
+    {
+      "type": "focusin",
+      "name": "1f114a4b-9183-4f38-acf3-ac533436e5e6",
+      "tag": "SELECT",
+      "selected": "1f114a4b-9183-4f38-acf3-ac533436e5e6",
+      "current": "1f114a4b-9183-4f38-acf3-ac533436e5e6",
+      "transform": "translate(-1501.5px, -1063px) scale(1)"
+    }
+  ],
+  "selectedOriginal": {
+    "digest": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+    "bytes": 1964786,
+    "mime": "image/png"
+  },
+  "passed": true
+}

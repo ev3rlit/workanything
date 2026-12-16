@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-15T00:43:26.876Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "edge pan and blank-area picker both canceled with Escape, exact original camera, selection, zoom and document retained",
+    "canceling a multi-port choice removed only the proposed wire and restored the previous camera",
+    "dragged across two offscreen destinations without releasing the captured endpoint, stopped in the center, original route remained until drop, undo and redo kept its ID",
+    "same telemetry and rerouted link after reopening .wa"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "reach-connection.png": "a77923f4af1a0e004a91edd36f4540d292f71a729111cc767b8850d292a6cb47",
+    "reach-options.png": "4f3742d1a169543a16c9c7ed90e8699e8d4cb1dc2eb8dd71571ce7bb6bbf0f69",
+    "reach-rewire.png": "c8217bfa03c6387d4f80b86c6a43b5873ccc8ab167ca58eee90220bf94ac155d"
+  },
+  "electron": "44.9.2",
+  "edgePan": {
+    "initial": {
+      "x": 475.5,
+      "y": -3818,
+      "zoom": 1
+    },
+    "panned": {
+      "x": 306.9309997558594,
+      "y": -3818,
+      "zoom": 1
+    },
+    "reached": {
+      "x": -548.219970703125,
+      "y": -3818,
+      "zoom": 1
+    },
+    "moved": {
+      "x": -1979.6300048828125,
+      "y": -3818,
+      "zoom": 1
+    },
+    "pickBounds": {
+      "x": 1100.8046875,
+      "y": 511,
+      "width": 228,
+      "height": 77
+    },
+    "bounds": {
+      "x": 49,
+      "y": 56,
+      "width": 1401,
+      "height": 894
+    },
+    "wire": "0091c996-2cc2-4a88-bdf5-9c5588368129",
+    "first": "9fc20b21-e0f4-4425-a2fb-f7b7cd1c16f7",
+    "second": "df912c8f-f656-4743-a3a4-08ee494fef90"
+  },
+  "passed": true
+}

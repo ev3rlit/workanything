@@ -20,6 +20,7 @@ export function useMaterials(
   nodes: CanvasObject[],
   objects: CanvasObject[],
   previewCanvas?: RefObject<HTMLCanvasElement | null>,
+  live = true,
 ) {
   const [images, setImages] = useState<Record<string, Record<string, string>>>(
       {},
@@ -84,13 +85,15 @@ export function useMaterials(
     let alive = true,
       frame: number | undefined,
       visible = true;
-    const animated = paints.some(({ paint }) => {
-      if (paint.type !== "shader") return false;
-      const input = shaderInputs(
-        objects.find((item) => item.id === paint.shaderId)?.text ?? "",
-      );
-      return input.time || input.pointer;
-    });
+    const animated =
+      live &&
+      paints.some(({ paint }) => {
+        if (paint.type !== "shader") return false;
+        const input = shaderInputs(
+          objects.find((item) => item.id === paint.shaderId)?.text ?? "",
+        );
+        return input.time || input.pointer;
+      });
     const usesTime = paints.some(
       ({ paint }) =>
         paint.type === "shader" &&
@@ -181,7 +184,7 @@ export function useMaterials(
       if (frame !== undefined) cancelAnimationFrame(frame);
       observer?.disconnect();
     };
-  }, [key, sourceKey, retry, previewCanvas]);
+  }, [key, sourceKey, retry, previewCanvas, live]);
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     pointer.current = [

@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-14T18:36:13.168Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "selection, actual frame membership, directed graph with protected edge, canvas IDE file, multi-canvas project and historical decision; device, private and deleted content excluded",
+    "explicit model render and art source reviewed as WebP, changed source forced review, CLI decoded both images, rejected wrong object binding and implicit vision",
+    "actual local vision model received both images with explicit --images, answer not graded",
+    "independent receipts, model settings, budgets, pause/resume and stop. Over-budget and late responses rejected, accepted result and separate stopped task survived relaunch"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "6e730a0b836758be9153332125b76a89b823415c231c1babf2e0a30b573b35b9",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+    "agent-linked-inputs.png": "5a59cd48bd34b26e1a4f8c00d45f0add6ecaa27f35a88fda3c440c276c6371cc",
+    "agent-project-review.png": "4c70c1ae5c20e534ede52cb1b3cf188e3aa34b0f6f4d29e155e2f6179f048db8",
+    "history.json": "fc22c8495118b0d0f74edc086625af1745055d114811b2ddc4f5438d6d18440b",
+    "agent-visual-review.png": "e0cd3ef50eaade4dd161c32c8c143dbd0e59962ffb5bf942c38dbe6580bd3167",
+    "visual.json": "d062b691bec36b6939e1e15e098ac6d550d91edf954a7f8b9fc3799379456728"
+  },
+  "electron": "44.9.2",
+  "scopes": {
+    "selection": 2,
+    "frame": 1,
+    "connected": 2,
+    "canvas": 2,
+    "project": 2,
+    "history": 1
+  },
+  "visual": [
+    {
+      "id": "ad07262c-1c7a-4aa3-8679-e75a20dfb25c",
+      "canvas": "e38fc550-4fb6-493d-8c93-c62221ee837a",
+      "width": 640,
+      "height": 640,
+      "mime": "image/webp",
+      "digest": "1d88d4c11fa82df1b774f9828261ece8c3bb6ee1c5f3492f2a2b5024089c0e39",
+      "sourceHash": "f1a00c601584d4ac0ef5828341f14cd7e40e62f2bcac12270d6dc6268d831cb4"
+    },
+    {
+      "id": "b541eada-5f47-4eb1-94ae-2d57e86d12f8",
+      "canvas": "e38fc550-4fb6-493d-8c93-c62221ee837a",
+      "width": 640,
+      "height": 500,
+      "mime": "image/webp",
+      "digest": "28fe5822e95fcdf5dc3ab862d8bee12bae66b6e0e9c5013e9bb0dfa419d3b833",
+      "sourceHash": "51fd4ff562bd271e86bda68c0da77d27eb4fb51adef80c7d1d3fe1761735438a"
+    }
+  ],
+  "visionModel": {
+    "model": "SmolVLM-256M-Instruct-Q8_0.gguf",
+    "text": " Colorful character in green with yellow on top and blue on the bottom."
+  },
+  "passed": true
+}

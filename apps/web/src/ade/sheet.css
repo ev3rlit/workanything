@@ -1,0 +1,56 @@
+.object-body.ade-sheet:popover-open {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--surface, #fff);
+  color: var(--text);
+  outline: none;
+  user-select: text;
+  cursor: default;
+}
+.ade-sheet:popover-open::backdrop {
+  background: var(--surface, #fff);
+}
+.ade-sheet-controls {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  z-index: 10;
+}
+.ade-sheet-controls button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.ade-sheet:popover-open .code-source-header {
+  padding: 8px 54px 8px 6px;
+  align-items: center;
+}
+.ade-sheet:popover-open > .data-object {
+  padding: clamp(22px, 5vw, 84px);
+  padding-top: 54px;
+}
+.ade-sheet:popover-open .data-table-scroll {
+  max-height: calc(100dvh - 224px);
+}
+.ade-sheet:popover-open > .collaborative-text {
+  max-width: 960px;
+  margin: auto;
+  padding: 40px 32px;
+}
+.ade-sheet:popover-open > .code-source-body {
+  background: var(--surface);
+}

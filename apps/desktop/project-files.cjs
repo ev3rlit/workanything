@@ -147,7 +147,7 @@ class ProjectFiles {
     if (
       !folder ||
       folder.project !== project ||
-      (id && binding?.project !== project)
+      (id && (binding?.project !== project || folder.id !== binding.folderId))
     )
       throw Error("로컬 파일 연결이 없습니다. 원본 폴더를 확인하세요.");
     if (action === "reconnect") {
@@ -256,6 +256,47 @@ class ProjectFiles {
     const bytes = await this.bytes(target);
     const version = hash(bytes);
     const mime = images[path.extname(target).toLowerCase()];
+    if (action === "history") {
+      return require("./project-history.cjs").history(
+        folder.path,
+        target,
+        input.at,
+      );
+    }
+    if (action === "proposal") {
+      if (!/\.ts$/i.test(target))
+        throw Error("연결한 TypeScript 파일만 검토할 수 있습니다.");
+      state.proposals ??= {};
+      const current = state.proposals[id];
+      if ((current?.revision ?? null) !== input.revision)
+        throw Error(
+          "다른 창에서 변경안을 수정했습니다. 기존 변경안을 다시 여세요.",
+        );
+      if (input.value === null) delete state.proposals[id];
+      else {
+        const { text, version: base, entry, tests } = input.value ?? {};
+        if (
+          typeof text !== "string" ||
+          Buffer.byteLength(text) > 65536 ||
+          typeof tests !== "string" ||
+          Buffer.byteLength(tests) > 32768 ||
+          typeof entry !== "string" ||
+          entry.length > 80 ||
+          typeof base !== "string" ||
+          !/^[a-f0-9]{64}$/.test(base)
+        )
+          throw Error("변경안 64 KiB와 테스트 32 KiB 이내로 작성하세요.");
+        state.proposals[id] = {
+          text,
+          version: base,
+          entry,
+          tests,
+          revision: randomUUID(),
+        };
+      }
+      await this.persist(state);
+      return { proposal: state.proposals[id] };
+    }
     if (action === "read") {
       let text;
       if (!mime) {
@@ -283,9 +324,22 @@ class ProjectFiles {
           ? `data:${mime};base64,${bytes.toString("base64")}`
           : undefined,
         draft: state.drafts[id],
+        proposal: state.proposals?.[id],
       };
     }
     if (action === "save") {
+      const adopting = Object.hasOwn(input, "proposalRevision");
+      if (adopting) {
+        const proposal = state.proposals?.[id];
+        if (
+          !proposal ||
+          proposal.revision !== input.proposalRevision ||
+          proposal.text !== input.text ||
+          proposal.version !== input.version ||
+          state.drafts[id]
+        )
+          throw Error("다른 편집이 있습니다. 원본과 변경안을 다시 확인하세요.");
+      }
       if (
         mime ||
         typeof input.text !== "string" ||
@@ -302,7 +356,8 @@ class ProjectFiles {
       const original = await fs.stat(target);
       state.previous ??= {};
       state.previous[id] = { version, base64: bytes.toString("base64") };
-      state.drafts[id] = { text: input.text, version: input.version };
+      if (!adopting)
+        state.drafts[id] = { text: input.text, version: input.version };
       await this.persist(state);
       const temp = path.join(path.dirname(target), `.wa-${randomUUID()}.tmp`);
       try {
@@ -326,6 +381,7 @@ class ProjectFiles {
         await fs.rm(temp, { force: true });
       }
       delete state.drafts[id];
+      if (adopting) delete state.proposals[id];
       await this.persist(state);
       return { version: hash(Buffer.from(input.text)) };
     }

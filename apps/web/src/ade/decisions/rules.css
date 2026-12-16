@@ -1,0 +1,203 @@
+.ade .ade-decision {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: contain;
+}
+.ade:is(:fullscreen, :popover-open) .ade-decision {
+  width: min(94%, 606px);
+  margin-inline: auto;
+  margin-block: 7vh;
+}
+.ade .ade-rule-heading,
+.ade .ade-rule-input,
+.ade .ade-rule-actions,
+.ade .ade-rule-test,
+.ade .ade-rule-end {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.ade .ade-rule-heading {
+  gap: 9px;
+}
+.ade .ade-rule-heading strong {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.ade-rule-heading small,
+.ade-rule-heading output {
+  margin-left: auto;
+  font-size: 12px;
+  flex: none;
+}
+.ade .ade-rule-heading output {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--ade-accent);
+}
+.ade .ade-rule-heading output strong {
+  font-size: 19px;
+}
+.ade .ade-rule-end button,
+.ade .ade-rule-heading button,
+.ade .ade-rule-actions button,
+.ade .ade-rule-test button {
+  border: none;
+  padding: 5px;
+  background: none;
+  flex: none;
+  min-width: 26px;
+  min-height: 26px;
+}
+.ade .ade-rule-test input,
+.ade .ade-rule-input select,
+.ade .ade-rule-actions select,
+.ade .ade-rule-test select:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.ade .ade-rule-book {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ade .ade-rule-line {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  justify-content: start;
+  position: relative;
+  min-height: 40px;
+  padding: 7px 8px 7px 26px;
+  gap: 10px;
+  border: 0;
+  border-radius: 8px;
+}
+.ade .ade-rule-line:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.ade .ade-rule-line:before {
+  display: block;
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: calc(50% - 4px);
+  border: 2px solid var(--ade-paper);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c8d1df;
+}
+.ade .ade-rule-line > span {
+  flex: 1;
+  min-width: 0;
+}
+.ade .ade-rule-line strong {
+  font-weight: 530;
+  max-width: 42%;
+}
+.ade .ade-rule-line svg {
+  color: #8694a6;
+}
+.ade .ade-rule-item {
+  position: relative;
+}
+.ade .ade-rule-item:has(+ .ade-rule-item):before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 20px;
+  height: calc(100% + 4px);
+  width: 1.5px;
+  background: var(--ade-line);
+}
+.ade .ade-rule-item[data-tested="true"]:not([data-hit="true"]):before {
+  background: #89aaf2;
+}
+.ade .ade-rule-item[data-tested="true"] .ade-rule-line:before {
+  background: #89aaf2;
+}
+.ade .ade-rule-item[data-hit="true"] .ade-rule-line {
+  background: var(--ade-tint);
+  color: #1845a6;
+}
+.ade .ade-rule-item[data-hit="true"] .ade-rule-line:before {
+  background: #2559d6;
+}
+.ade .ade-transition {
+  padding: 7px 0 6px 19px;
+  min-inline-size: 0;
+  gap: 6px;
+}
+.ade .ade-rule-item > .ade-rule-actions {
+  padding: 7px 0 6px 19px;
+}
+.ade .ade-rule-test select:nth-child(2) {
+  width: 48px;
+}
+.ade .ade-rule-actions {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.ade .ade-rule-actions input {
+  width: 66px;
+}
+.ade .ade-rule-actions select {
+  min-width: 60px;
+}
+.ade .ade-rule-actions :is(input, select),
+.ade .ade-rule-input select,
+.ade .ade-rule-test :is(input, select) {
+  padding: 5px 6px;
+  border-color: transparent;
+  background: var(--ade-wash);
+}
+.ade .ade-rule-end small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ade[data-zoom="preview"] .ade-decision,
+.ade[data-zoom="overview"] .ade-decision {
+  overflow: hidden;
+}
+.ade[data-zoom="overview"] .ade-decision {
+  flex: auto;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .ade-rule-item .ade-rule-line,
+  .ade .ade-rule-line:before,
+  .ade .ade-rule-item:before {
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+  .ade .ade-rule-heading output,
+  .ade .ade-transition {
+    animation: ade-rule-in 0.18s cubic-bezier(0.2, 0.8, 0.22, 1) both;
+  }
+  @keyframes ade-rule-in {
+    from {
+      opacity: 0.4;
+      transform: translateY(3px);
+    }
+  }
+}

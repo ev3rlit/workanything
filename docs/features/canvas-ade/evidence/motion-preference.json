@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-15T00:53:26.647Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "device setting alone stopped data markers and camera and control motion while actual samples changed, re-enabling restored both delivery markers",
+    "two delivery markers reach downstream nodes during sustained input; reduced motion and live preference changes stop movement; chart still updates, Escape and undo both restore the initial value"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "45a12cc92ae137a688f6605a4b3afaec6e81b626e91365d5913c5f5958f5d790",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "motion-device.png": "1745976f9ade487fd1b631733ef1443f95885ff94a4193d4848062dc3fd8db16",
+    "motion-reduced.png": "f766ddae12cc7aa5d52a6a7a5a3bd880fcc5aa0e29b3bac9a9e98632dcc55c65"
+  },
+  "electron": "44.9.2",
+  "activity": [
+    {
+      "system": false,
+      "local": false,
+      "motion": true,
+      "values": 61,
+      "spanMs": 525,
+      "wires": [
+        {
+          "frames": 59,
+          "from": 3,
+          "to": 98
+        },
+        {
+          "frames": 58,
+          "from": 3,
+          "to": 99
+        }
+      ]
+    },
+    {
+      "system": true,
+      "local": false,
+      "motion": false,
+      "values": 60,
+      "spanMs": 500,
+      "wires": [
+        {
+          "frames": 0
+        },
+        {
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "system": false,
+      "local": true,
+      "motion": false,
+      "values": 61,
+      "spanMs": 516,
+      "wires": [
+        {
+          "frames": 0
+        },
+        {
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "system": false,
+      "local": false,
+      "motion": true,
+      "values": 61,
+      "spanMs": 533,
+      "wires": [
+        {
+          "frames": 63,
+          "from": 3,
+          "to": 99
+        },
+        {
+          "frames": 61,
+          "from": 3,
+          "to": 99
+        }
+      ]
+    }
+  ],
+  "devicePreference": {
+    "world": 0,
+    "toolbar": "none",
+    "handle": "none",
+    "transition": "0s"
+  },
+  "passed": true
+}

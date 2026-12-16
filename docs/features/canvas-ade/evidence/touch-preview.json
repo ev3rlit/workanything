@@ -1,0 +1,71 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "before",
+      "web": "Vite with snapshot value on the thumb",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-motion.e2e.ts --grep 터치 미리보기 --timeout=23000",
+      "status": {
+        "startTime": "2026-12-15T02:35:24.230Z",
+        "duration": 18280.378,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "89523e073b233fe03df393076a5de7ec20f46bc2b3436332ef196b2d037a40ea",
+      "cases": [
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "터치 미리보기와 취소, 손을 뗀 뒤 한 번만 반영",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "터치 미리보기와 취소, 손을 뗀 뒤 한 번만 반영",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toHaveAttribute(expected) failed",
+            "Locator:  locator('iframe:not(.html-object-auto-preview)').contentFrame().getByRole('slider', { name: '원의 반지름' })",
+            "Expected: \"31\"",
+            "Received: \"68\"",
+            "Timeout:  15000ms"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "after",
+      "web": "Vite with an accessible local preview",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-motion.e2e.ts --grep 터치 미리보기 --timeout=23000",
+      "status": {
+        "startTime": "2026-12-15T02:36:03.863Z",
+        "duration": 3178.603,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "c2f80581c600ca173c9cdd3a331a50f22669d24b9477fd20fcf28759c4180717",
+      "cases": [
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "터치 미리보기와 취소, 손을 뗀 뒤 한 번만 반영",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": []
+    }
+  ]
+}

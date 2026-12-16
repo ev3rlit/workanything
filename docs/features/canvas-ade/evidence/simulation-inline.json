@@ -1,0 +1,633 @@
+{
+  "at": "2026-12-15T16:46:39.190Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "cancelled build or workers, original table intact and cancellation retained",
+    "four overlapping workers, 40,000 battles; independent BigInt seed stream, outcomes, distributions, means, median, p95 and first 16 losses match",
+    "seek and play a failed seed, save replay and re-run the original 10,000 with exact statistics",
+    "partial adoption ATK 150 to 154 only; reason, one user undo and redo including receipt",
+    "reopen .wa, replay from preserved baseline after adoption, reject same-cell conflict, restore only adopted fields"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "73a1947a6029c9bdc408ed00ff34aefc4bd39cc241c918c5855cafa2d2330c00",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "7cf5ae96e2d5646fffd2104f072daede442a03a1676baf0f51c35518642d9e4f",
+    "simulation-setup.png": "129b9ff85e436f5768dde9c390edfb95f0d98a62df038833c94208705ae5434d",
+    "simulation-results.png": "2387415f4c5147a1a9f16787966181aa69909ffe1582d7332c9da22c94467e11",
+    "simulation-failure.png": "ade35d79544e5f7c2e1a6ed38c3a9fac6177ec527c670979c5b7d15f102a12d7",
+    "simulation-adopt.png": "521d62d825c614669fad6482625894b41407ca45e7c4314048e18d2eec56892b"
+  },
+  "electron": "44.9.2",
+  "build": {
+    "artifactHash": "75736c9ff770275ce306525db99a642dd4dd5e51098fee7aede2511fd41f3345",
+    "sourceHash": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+    "version": "6.0.3"
+  },
+  "sourceVersion": "e9442e5e4f4172b6c913d855eed0ccf0f19b3ec1472fa502e4e99d089ddea5df",
+  "independent": [
+    {
+      "label": "기준",
+      "started": 1797353209851,
+      "ms": 1162.5,
+      "high": 0.7288134541715403,
+      "hp": [
+        5125,
+        2237,
+        1890,
+        692,
+        54,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "low": 0.7112175097456876,
+      "maxHp": 609,
+      "meanHp": 140.4036,
+      "meanSeconds": 7.884313333333334,
+      "medianSeconds": 7.7,
+      "minHp": 0,
+      "n": 10000,
+      "outcomes": {
+        "lost": 2799,
+        "timeout": 0,
+        "won": 7201
+      },
+      "p95Seconds": 8.633333333333333,
+      "rate": 0.7201,
+      "seconds": [
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "balance": {
+          "echo": {
+            "atk": 162,
+            "def": 72,
+            "hp": 980,
+            "speed": 1.85
+          },
+          "keeper": {
+            "atk": 150,
+            "def": 80,
+            "hp": 1200,
+            "speed": 3.2
+          }
+        },
+        "design": {
+          "behavior": "hunt",
+          "choiceA": "별의 빛",
+          "choiceB": "정원의 메아리",
+          "concept": 0,
+          "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+          "enemy": {
+            "x": 2.8,
+            "z": -2.4
+          },
+          "fleeAt": 0.22,
+          "fragments": [
+            {
+              "x": -3,
+              "z": -2
+            },
+            {
+              "x": 3.25,
+              "z": 0.45
+            },
+            {
+              "x": -1.1,
+              "z": 2.6
+            }
+          ],
+          "objective": "both",
+          "palette": [
+            "#62e3bb",
+            "#ffbf64",
+            "#d8c3ff"
+          ],
+          "returnAt": 0.28,
+          "shift": 0.15,
+          "start": {
+            "x": 0,
+            "z": 0
+          }
+        },
+        "rules": {
+          "critical": 0.18,
+          "echoInterval": 14,
+          "gravity": 9.81,
+          "interval": 18,
+          "power": 1,
+          "radius": 2.25,
+          "spawnRate": 0.75
+        },
+        "seed": 7341
+      },
+      "signature": 2913192963,
+      "version": "moon-garden/1",
+      "firstFailure": {
+        "index": 2,
+        "seed": 1013911568,
+        "tick": 245,
+        "reason": "lost",
+        "hp": 0,
+        "remaining": 151
+      }
+    },
+    {
+      "label": "A · 여유 체력",
+      "started": 1797353209852,
+      "ms": 1172.2000000476837,
+      "high": 0.779525358606341,
+      "hp": [
+        4625,
+        2259,
+        2096,
+        922,
+        95,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "low": 0.7630662070780557,
+      "maxHp": 640,
+      "meanHp": 163.5623,
+      "meanSeconds": 7.91668,
+      "medianSeconds": 7.7,
+      "minHp": 0,
+      "n": 10000,
+      "outcomes": {
+        "lost": 2286,
+        "timeout": 0,
+        "won": 7714
+      },
+      "p95Seconds": 8.633333333333333,
+      "rate": 0.7714,
+      "seconds": [
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "balance": {
+          "echo": {
+            "atk": 162,
+            "def": 72,
+            "hp": 980,
+            "speed": 1.85
+          },
+          "keeper": {
+            "atk": 150,
+            "def": 80,
+            "hp": 1230,
+            "speed": 3.2
+          }
+        },
+        "design": {
+          "behavior": "hunt",
+          "choiceA": "별의 빛",
+          "choiceB": "정원의 메아리",
+          "concept": 0,
+          "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+          "enemy": {
+            "x": 2.8,
+            "z": -2.4
+          },
+          "fleeAt": 0.22,
+          "fragments": [
+            {
+              "x": -3,
+              "z": -2
+            },
+            {
+              "x": 3.25,
+              "z": 0.45
+            },
+            {
+              "x": -1.1,
+              "z": 2.6
+            }
+          ],
+          "objective": "both",
+          "palette": [
+            "#62e3bb",
+            "#ffbf64",
+            "#d8c3ff"
+          ],
+          "returnAt": 0.28,
+          "shift": 0.15,
+          "start": {
+            "x": 0,
+            "z": 0
+          }
+        },
+        "rules": {
+          "critical": 0.18,
+          "echoInterval": 14,
+          "gravity": 9.81,
+          "interval": 18,
+          "power": 1,
+          "radius": 2.25,
+          "spawnRate": 0.75
+        },
+        "seed": 7341
+      },
+      "signature": 3244280551,
+      "version": "moon-garden/1",
+      "firstFailure": {
+        "index": 2,
+        "seed": 1013911568,
+        "tick": 245,
+        "reason": "lost",
+        "hp": 0,
+        "remaining": 151
+      }
+    },
+    {
+      "label": "B · 방어",
+      "started": 1797353209852,
+      "ms": 1161.9000000953674,
+      "high": 0.7863337719018031,
+      "hp": [
+        4574,
+        2254,
+        2116,
+        956,
+        97,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "low": 0.7700524946050782,
+      "maxHp": 626,
+      "meanHp": 161.5357,
+      "meanSeconds": 7.919806666666667,
+      "medianSeconds": 7.7,
+      "minHp": 0,
+      "n": 10000,
+      "outcomes": {
+        "lost": 2217,
+        "timeout": 0,
+        "won": 7783
+      },
+      "p95Seconds": 8.633333333333333,
+      "rate": 0.7783,
+      "seconds": [
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "balance": {
+          "echo": {
+            "atk": 162,
+            "def": 72,
+            "hp": 980,
+            "speed": 1.85
+          },
+          "keeper": {
+            "atk": 150,
+            "def": 85,
+            "hp": 1200,
+            "speed": 3.2
+          }
+        },
+        "design": {
+          "behavior": "hunt",
+          "choiceA": "별의 빛",
+          "choiceB": "정원의 메아리",
+          "concept": 0,
+          "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+          "enemy": {
+            "x": 2.8,
+            "z": -2.4
+          },
+          "fleeAt": 0.22,
+          "fragments": [
+            {
+              "x": -3,
+              "z": -2
+            },
+            {
+              "x": 3.25,
+              "z": 0.45
+            },
+            {
+              "x": -1.1,
+              "z": 2.6
+            }
+          ],
+          "objective": "both",
+          "palette": [
+            "#62e3bb",
+            "#ffbf64",
+            "#d8c3ff"
+          ],
+          "returnAt": 0.28,
+          "shift": 0.15,
+          "start": {
+            "x": 0,
+            "z": 0
+          }
+        },
+        "rules": {
+          "critical": 0.18,
+          "echoInterval": 14,
+          "gravity": 9.81,
+          "interval": 18,
+          "power": 1,
+          "radius": 2.25,
+          "spawnRate": 0.75
+        },
+        "seed": 7341
+      },
+      "signature": 1758328247,
+      "version": "moon-garden/1",
+      "firstFailure": {
+        "index": 2,
+        "seed": 1013911568,
+        "tick": 245,
+        "reason": "lost",
+        "hp": 0,
+        "remaining": 151
+      }
+    },
+    {
+      "label": "C · 빠른 돌파",
+      "started": 1797353209852,
+      "ms": 1135.6000001430511,
+      "high": 0.7494926266077026,
+      "hp": [
+        5470,
+        2411,
+        1254,
+        749,
+        112,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "low": 0.7323222861776312,
+      "maxHp": 650,
+      "meanHp": 133.9798,
+      "meanSeconds": 7.66394,
+      "medianSeconds": 7.633333333333334,
+      "minHp": 0,
+      "n": 10000,
+      "outcomes": {
+        "lost": 2590,
+        "timeout": 0,
+        "won": 7410
+      },
+      "p95Seconds": 8.233333333333333,
+      "rate": 0.741,
+      "seconds": [
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "balance": {
+          "echo": {
+            "atk": 162,
+            "def": 72,
+            "hp": 980,
+            "speed": 1.85
+          },
+          "keeper": {
+            "atk": 154,
+            "def": 80,
+            "hp": 1200,
+            "speed": 3.4
+          }
+        },
+        "design": {
+          "behavior": "hunt",
+          "choiceA": "별의 빛",
+          "choiceB": "정원의 메아리",
+          "concept": 0,
+          "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+          "enemy": {
+            "x": 2.8,
+            "z": -2.4
+          },
+          "fleeAt": 0.22,
+          "fragments": [
+            {
+              "x": -3,
+              "z": -2
+            },
+            {
+              "x": 3.25,
+              "z": 0.45
+            },
+            {
+              "x": -1.1,
+              "z": 2.6
+            }
+          ],
+          "objective": "both",
+          "palette": [
+            "#62e3bb",
+            "#ffbf64",
+            "#d8c3ff"
+          ],
+          "returnAt": 0.28,
+          "shift": 0.15,
+          "start": {
+            "x": 0,
+            "z": 0
+          }
+        },
+        "rules": {
+          "critical": 0.18,
+          "echoInterval": 14,
+          "gravity": 9.81,
+          "interval": 18,
+          "power": 1,
+          "radius": 2.25,
+          "spawnRate": 0.75
+        },
+        "seed": 7341
+      },
+      "signature": 3686386145,
+      "version": "moon-garden/1",
+      "firstFailure": {
+        "index": 0,
+        "seed": 7341,
+        "tick": 225,
+        "reason": "lost",
+        "hp": 0,
+        "remaining": 70
+      }
+    }
+  ],
+  "partial": {
+    "label": "C ATK only",
+    "high": 0.7957023291192572,
+    "hp": [
+      4200,
+      2427,
+      2315,
+      953,
+      102,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "low": 0.7796766414185813,
+    "maxHp": 653,
+    "meanHp": 168.9595,
+    "meanSeconds": 7.767826666666666,
+    "medianSeconds": 7.7,
+    "minHp": 0,
+    "n": 10000,
+    "outcomes": {
+      "lost": 2122,
+      "timeout": 0,
+      "won": 7878
+    },
+    "p95Seconds": 8.3,
+    "rate": 0.7878,
+    "seconds": [
+      0,
+      10000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "settings": {
+      "balance": {
+        "echo": {
+          "atk": 162,
+          "def": 72,
+          "hp": 980,
+          "speed": 1.85
+        },
+        "keeper": {
+          "atk": 154,
+          "def": 80,
+          "hp": 1200,
+          "speed": 3.2
+        }
+      },
+      "design": {
+        "behavior": "hunt",
+        "choiceA": "별의 빛",
+        "choiceB": "정원의 메아리",
+        "concept": 0,
+        "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+        "enemy": {
+          "x": 2.8,
+          "z": -2.4
+        },
+        "fleeAt": 0.22,
+        "fragments": [
+          {
+            "x": -3,
+            "z": -2
+          },
+          {
+            "x": 3.25,
+            "z": 0.45
+          },
+          {
+            "x": -1.1,
+            "z": 2.6
+          }
+        ],
+        "objective": "both",
+        "palette": [
+          "#62e3bb",
+          "#ffbf64",
+          "#d8c3ff"
+        ],
+        "returnAt": 0.28,
+        "shift": 0.15,
+        "start": {
+          "x": 0,
+          "z": 0
+        }
+      },
+      "rules": {
+        "critical": 0.18,
+        "echoInterval": 14,
+        "gravity": 9.81,
+        "interval": 18,
+        "power": 1,
+        "radius": 2.25,
+        "spawnRate": 0.75
+      },
+      "seed": 7341
+    },
+    "signature": 3611191392,
+    "version": "moon-garden/1",
+    "firstFailure": {
+      "index": 2,
+      "seed": 1013911568,
+      "tick": 245,
+      "reason": "lost",
+      "hp": 0,
+      "remaining": 126
+    }
+  },
+  "passed": true
+}

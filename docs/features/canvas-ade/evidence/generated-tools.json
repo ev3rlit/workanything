@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-14T17:13:05.236Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "bounded prompt; independently matched 100 curve points, CSV, JSON and all 300 applied table cells; one-step undo",
+    "SDK state input overrides only the live parameter; downstream metric recomputes on remote CLI update",
+    "rejected undeclared script and reused an exported tool without copying its source connection",
+    "probability real input and control-free preview",
+    "easing real input and control-free preview",
+    "items real input and control-free preview",
+    "formula real input and control-free preview",
+    "palette real input and control-free preview",
+    "conversion real input and control-free preview",
+    "sprites real input and control-free preview",
+    "manager real input and control-free preview",
+    "ten tool instances, 100 points and channel bindings restored after Electron restart"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "52d23931f83729f0de1189e0ada7986fceaaa65b7b2665c800dfe41d8597753e",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "tools-experience.png": "83823f02bd8acc7a249259b13c2f3122c5ab4adbfa42b1d7beba3a52c6e02985",
+    "experience.json": "b1a498a858cb0695e361b54c0c3a2e5bea59912fa39a1921d325c9b9764b0e89",
+    "experience.csv": "1b1c5e1df1a2df33a33eee5b9df4a6d3b5c9da7b824f944b6c40dfa091a4e650",
+    "experience.wa-tool.json": "47711db10e7dbabc06e236b77362fd3495c2e390640feb4e1fa4463f9c6c6cec",
+    "tools-metric.png": "b1dfaa757f80536527985ba0a5039a15a4aa6ef9bfc45d207ac61942202a172a",
+    "tools-probability.png": "087f2d1684829740bc493543fb8f2c02ed814e85d1febdc94a70ffbef4421faa",
+    "tools-palette.png": "e2f47da9b32d79c239f4e4ea32f1815ba569dd703760a6fc7a37bc43d7d41c7a",
+    "frame.png": "c08db8d17d8687cf81d934e4b3d81ddfdb3ff7448eabc0d66096d2c6f56f11e1"
+  },
+  "electron": "44.9.2",
+  "curve": {
+    "defaults": {
+      "base": 100,
+      "growth": 1.25,
+      "levels": 100
+    },
+    "last": [
+      100,
+      392727477224,
+      1963637385715
+    ],
+    "count": 100
+  },
+  "controls": {
+    "probability": {
+      "attempts": 100,
+      "chance": 0.05,
+      "minimum": 1
+    },
+    "easing": {
+      "endSlope": 0,
+      "fps": 30,
+      "seconds": 1,
+      "startSlope": 0
+    },
+    "items": {
+      "count": 12,
+      "level": 5,
+      "seed": 7341
+    },
+    "formula": {
+      "a": 1,
+      "b": 0,
+      "count": 201,
+      "from": -5,
+      "to": 5
+    },
+    "palette": {
+      "count": 6,
+      "lightness": 0.55,
+      "spread": 170
+    },
+    "conversion": {
+      "offset": 0,
+      "scale": 2
+    },
+    "sprites": {
+      "columns": 4,
+      "fps": 12,
+      "rows": 4
+    },
+    "manager": {}
+  },
+  "passed": true
+}

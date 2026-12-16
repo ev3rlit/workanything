@@ -1,0 +1,56 @@
+.solstice-level {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  overflow: hidden;
+  user-select: none;
+  background: #101829;
+}
+.solstice-level > :is(img, canvas) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  touch-action: none;
+}
+.solstice-level > canvas {
+  opacity: 0;
+  cursor: grab;
+  outline-offset: -4px;
+}
+.solstice-level > canvas:focus-visible {
+  outline: 2px solid #9de1ff84;
+  outline-offset: -2px;
+}
+.solstice-level > canvas[data-live] {
+  opacity: 1;
+}
+.solstice-level > canvas:active {
+  cursor: grabbing;
+}
+.solstice-level > span {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #101829cc;
+  color: white;
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-align: center;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 7/5), (min-aspect-ratio: 2/1) {
+  .ade[data-tool="solstice"][data-zoom="full"]
+    .solstice-level
+    > :is(img, canvas) {
+    object-fit: contain;
+  }
+}
+@media (forced-colors: active) {
+  .solstice-level > canvas:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

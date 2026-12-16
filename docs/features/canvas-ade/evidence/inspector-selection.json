@@ -1,0 +1,260 @@
+{
+  "cause": "The link receipt reached the CLI before this client's live canvas contained that ID. Requiring the rendered connection before selection is a test precondition, not a permission grant.",
+  "trials": [
+    {
+      "at": "2026-12-15T00:19:04.290Z",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "326e5ada773a6ed85639cf03a99d78e04f6fdeccda5b5291fccbd99a05a9bcef",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+        "object.wa-pack.json": "e82de798eeb362c666467cdbaf44ec08f88cabe069978596285f18d3a97c7317",
+        "agent.wa-pack.json": "a63e43bc595deaa279d0d7171fbe817d1b3f5c5c65e6d390a5c5019a3c86d991",
+        "skill.wa-pack.json": "6e7901a306596fdfb4927457b64fb3cb318170f4051d788e8889595b9569194d",
+        "template.wa-pack.json": "c9f5af99e73f3c4d79671e842930d9fe87b48644438aa76e7c6fbd68fa8df535",
+        "workflow.wa-pack.json": "59f14283fb34487fa1313eb23340547015a4b99d6e77c64d2dae4585e2a09208",
+        "package-renderer-form.png": "06e28d02d12c31bc784ace76b9020a789c5875184d1f2881b08fe1752b8c3afb",
+        "renderer.wa-pack.json": "59dfc534d61c873d3a1680bdd4140ac4c2d4f8028b5b7aa8defe959e42f2247a",
+        "inspector.wa-pack.json": "45681584059daed0bb17aec8779f1d828864b03ef99a6068c0b761e9ede64213",
+        "package-inspector.png": "4fc0244098ad3db69744604582d9462aa56c1b0e7aa3fd2df115fa7977fa94f6",
+        "integration.wa-pack.json": "fb2c77d015ba56bdefd9de0ce86d8f4ec27b6eddc60c7a728b35836b2abc2f4e",
+        "domain.wa-pack.json": "ff2a887a331f7e3061bf9b21b2151a4fb19423c55cb84f0f6ea9038b6d5cddc8",
+        "package-shelf.png": "f320942c7694ec4d395dd30c4cbb75e8d38bca3e59d6c711971183a485a51854"
+      },
+      "passed": false,
+      "error": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '연결 설정', exact: true })\u001b[22m\n"
+    },
+    {
+      "at": "2026-12-15T00:22:37.815Z",
+      "web": "development",
+      "hashes": {
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+        "object.wa-pack.json": "e82de798eeb362c666467cdbaf44ec08f88cabe069978596285f18d3a97c7317",
+        "agent.wa-pack.json": "a63e43bc595deaa279d0d7171fbe817d1b3f5c5c65e6d390a5c5019a3c86d991",
+        "skill.wa-pack.json": "6e7901a306596fdfb4927457b64fb3cb318170f4051d788e8889595b9569194d",
+        "template.wa-pack.json": "c9f5af99e73f3c4d79671e842930d9fe87b48644438aa76e7c6fbd68fa8df535",
+        "workflow.wa-pack.json": "59f14283fb34487fa1313eb23340547015a4b99d6e77c64d2dae4585e2a09208",
+        "package-renderer-form.png": "c3440ec072608c8b72e46d51ab6936d128ba32e404aff68021165bcbcaa44e9b",
+        "renderer.wa-pack.json": "59dfc534d61c873d3a1680bdd4140ac4c2d4f8028b5b7aa8defe959e42f2247a",
+        "inspector.wa-pack.json": "45681584059daed0bb17aec8779f1d828864b03ef99a6068c0b761e9ede64213",
+        "package-inspector.png": "553d9ca59b95e08ef200494cccc5c2594bdd4a30977a33db120b28dedb76beb4",
+        "integration.wa-pack.json": "fb2c77d015ba56bdefd9de0ce86d8f4ec27b6eddc60c7a728b35836b2abc2f4e",
+        "domain.wa-pack.json": "ff2a887a331f7e3061bf9b21b2151a4fb19423c55cb84f0f6ea9038b6d5cddc8",
+        "package-shelf.png": "d383f35a66cbf37a5ed3ef4a07defc1906e7fd363e22904ba863ae0aa65efaad"
+      },
+      "passed": false,
+      "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('[data-connector-id=\"f351541b-7685-4ed7-8fa7-4de5b2cc02c1\"]')\nExpected: \"true\"\nReceived: \"\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('[data-connector-id=\"f351541b-7685-4ed7-8fa7-4de5b2cc02c1\"]') with timeout 5000ms\n  - waiting for locator('[data-connector-id=\"f351541b-7685-4ed7-8fa7-4de5b2cc02c1\"]')\n    9 × locator resolved to <g class=\"connector\" data-channel=\"command\" aria-label=\"set → apply\" data-connector-id=\"f351541b-7685-4ed7-8fa7-4de5b2cc02c1\">…</g>\n      - unexpected value \"null\"\n"
+    },
+    {
+      "at": "2026-12-15T00:25:52.205Z",
+      "web": "development",
+      "hashes": {
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+        "object.wa-pack.json": "e82de798eeb362c666467cdbaf44ec08f88cabe069978596285f18d3a97c7317",
+        "agent.wa-pack.json": "a63e43bc595deaa279d0d7171fbe817d1b3f5c5c65e6d390a5c5019a3c86d991",
+        "skill.wa-pack.json": "6e7901a306596fdfb4927457b64fb3cb318170f4051d788e8889595b9569194d",
+        "template.wa-pack.json": "c9f5af99e73f3c4d79671e842930d9fe87b48644438aa76e7c6fbd68fa8df535",
+        "workflow.wa-pack.json": "59f14283fb34487fa1313eb23340547015a4b99d6e77c64d2dae4585e2a09208",
+        "package-renderer-form.png": "b023f821dbe397b3061174a651e03e82011da66b31bc5f093e4e046309b15b0c",
+        "renderer.wa-pack.json": "59dfc534d61c873d3a1680bdd4140ac4c2d4f8028b5b7aa8defe959e42f2247a",
+        "inspector.wa-pack.json": "45681584059daed0bb17aec8779f1d828864b03ef99a6068c0b761e9ede64213",
+        "package-inspector.png": "fab46c9ec762708e0d2fac6f4e6fa0f0c232877380f2367e3aea4d4d38ef26e3",
+        "integration.wa-pack.json": "fb2c77d015ba56bdefd9de0ce86d8f4ec27b6eddc60c7a728b35836b2abc2f4e",
+        "domain.wa-pack.json": "ff2a887a331f7e3061bf9b21b2151a4fb19423c55cb84f0f6ea9038b6d5cddc8",
+        "package-shelf.png": "9f16790ee163710b9ce0c54d32cb0e84639e4b54359d70a4b74fb5d307827b0f",
+        "package-controls.png": "3ec11e227cfb16658c06357ec3cee07ecb979e4ebe0d7112fb3781984a7a1260",
+        "package-fallback.png": "88a00c68310d4e50a5edfb09adfc4cb0da866efbd0b601a553d6bfd577caffa8"
+      },
+      "passed": true,
+      "focus": [
+        {
+          "type": "before",
+          "focused": "IFRAME",
+          "inFrame": true,
+          "selection": "object-plugin:studio.inspector",
+          "editing": true
+        },
+        {
+          "type": "focus",
+          "focused": "IFRAME",
+          "inFrame": true,
+          "selection": "object-plugin:studio.inspector",
+          "editing": true
+        },
+        {
+          "type": "workanything:reveal-object",
+          "focused": "DIV",
+          "inFrame": false,
+          "selection": "object-plugin:studio.inspector",
+          "editing": true
+        },
+        {
+          "type": "selection",
+          "focused": "DIV",
+          "inFrame": false,
+          "wire": "command",
+          "editing": false
+        },
+        {
+          "type": "after",
+          "focused": "BUTTON",
+          "inFrame": false,
+          "wire": "command",
+          "editing": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-15T00:29:31.310Z",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "2939a044b5197074f05ef7d8bdb228d486906efbbdbd6cd73d09b84fdef1b485",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+        "object.wa-pack.json": "e82de798eeb362c666467cdbaf44ec08f88cabe069978596285f18d3a97c7317",
+        "agent.wa-pack.json": "a63e43bc595deaa279d0d7171fbe817d1b3f5c5c65e6d390a5c5019a3c86d991",
+        "skill.wa-pack.json": "6e7901a306596fdfb4927457b64fb3cb318170f4051d788e8889595b9569194d",
+        "template.wa-pack.json": "c9f5af99e73f3c4d79671e842930d9fe87b48644438aa76e7c6fbd68fa8df535",
+        "workflow.wa-pack.json": "59f14283fb34487fa1313eb23340547015a4b99d6e77c64d2dae4585e2a09208",
+        "package-renderer-form.png": "dc5f9c602671c36660db711961dd2e902738523d147288709ec423b07665454c",
+        "renderer.wa-pack.json": "59dfc534d61c873d3a1680bdd4140ac4c2d4f8028b5b7aa8defe959e42f2247a",
+        "inspector.wa-pack.json": "45681584059daed0bb17aec8779f1d828864b03ef99a6068c0b761e9ede64213",
+        "package-inspector.png": "60a1946c3f6d334998e1aa8d60e967f8b007a1150f462c2bc8d7c8dafe04eb65",
+        "integration.wa-pack.json": "fb2c77d015ba56bdefd9de0ce86d8f4ec27b6eddc60c7a728b35836b2abc2f4e",
+        "domain.wa-pack.json": "ff2a887a331f7e3061bf9b21b2151a4fb19423c55cb84f0f6ea9038b6d5cddc8",
+        "package-shelf.png": "a8c9a239df3e6ea41e340cf43d22092f739f88a217984655f7d129afc3200fac"
+      },
+      "passed": false,
+      "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('[data-connector-id=\"b2d8b6ff-8898-46ab-8845-def0d8642b39\"]')\nExpected: \"true\"\nReceived: \"\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('[data-connector-id=\"b2d8b6ff-8898-46ab-8845-def0d8642b39\"]') with timeout 5000ms\n  - waiting for locator('[data-connector-id=\"b2d8b6ff-8898-46ab-8845-def0d8642b39\"]')\n    9 × locator resolved to <g class=\"connector\" data-channel=\"command\" aria-label=\"set → apply\" data-connector-id=\"b2d8b6ff-8898-46ab-8845-def0d8642b39\">…</g>\n      - unexpected value \"null\"\n"
+    },
+    {
+      "at": "2026-12-15T00:31:44.362Z",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "2939a044b5197074f05ef7d8bdb228d486906efbbdbd6cd73d09b84fdef1b485",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "passed": false,
+      "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('[data-connector-id=\"40d8680b-646a-4f7d-998b-2e3d73be845a\"]')\nExpected: \"true\"\nReceived: \"\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('[data-connector-id=\"40d8680b-646a-4f7d-998b-2e3d73be845a\"]') with timeout 5000ms\n  - waiting for locator('[data-connector-id=\"40d8680b-646a-4f7d-998b-2e3d73be845a\"]')\n    8 × locator resolved to <g class=\"connector\" data-channel=\"command\" aria-label=\"set → apply\" data-connector-id=\"40d8680b-646a-4f7d-998b-2e3d73be845a\">…</g>\n      - unexpected value \"null\"\n",
+      "focus": [
+        [
+          "workanything:reveal-object",
+          "DIV",
+          null,
+          null,
+          "state"
+        ],
+        [
+          "selection",
+          "DIV",
+          "object-plugin:studio.inspector",
+          false,
+          null
+        ],
+        [
+          "selection",
+          "DIV",
+          "object-plugin:studio.inspector",
+          true,
+          null
+        ],
+        [
+          "blur",
+          "IFRAME",
+          "object-plugin:studio.inspector",
+          true,
+          null
+        ],
+        [
+          "workanything:reveal-object",
+          "IFRAME",
+          "object-plugin:studio.inspector",
+          true,
+          null
+        ]
+      ],
+      "transitions": 0
+    },
+    {
+      "at": "2026-12-15T00:32:47.453Z",
+      "web": "development",
+      "hashes": {
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "passed": false,
+      "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('[data-connector-id=\"f0cceb2f-e041-4700-a139-42aa8e20fd1f\"]')\nExpected: \"true\"\nReceived: \"\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('[data-connector-id=\"f0cceb2f-e041-4700-a139-42aa8e20fd1f\"]') with timeout 5000ms\n  - waiting for locator('[data-connector-id=\"f0cceb2f-e041-4700-a139-42aa8e20fd1f\"]')\n    9 × locator resolved to <g class=\"connector\" data-channel=\"command\" aria-label=\"set → apply\" data-connector-id=\"f0cceb2f-e041-4700-a139-42aa8e20fd1f\">…</g>\n      - unexpected value \"null\"\n",
+      "focus": [
+        [
+          "workanything:reveal-object",
+          "DIV",
+          null,
+          null,
+          "state"
+        ],
+        [
+          "selection",
+          "DIV",
+          "object-plugin:studio.inspector",
+          false,
+          null
+        ],
+        [
+          "selection",
+          "DIV",
+          "object-plugin:studio.inspector",
+          true,
+          null
+        ],
+        [
+          "blur",
+          "IFRAME",
+          "object-plugin:studio.inspector",
+          true,
+          null
+        ],
+        [
+          "workanything:reveal-object",
+          "IFRAME",
+          "object-plugin:studio.inspector",
+          true,
+          null
+        ]
+      ],
+      "transitions": 0
+    },
+    {
+      "at": "2026-12-15T00:33:31.613Z",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "2939a044b5197074f05ef7d8bdb228d486906efbbdbd6cd73d09b84fdef1b485",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+        "inspector-command.png": "9c1e2c0699375c7f6382e31b40d05e6b92e04728389fbc046e44ab6775e821c3"
+      },
+      "passed": true,
+      "transitions": 8
+    }
+  ],
+  "trace": [
+    {
+      "focus": "BODY",
+      "rendererHasRequestedObject": true
+    },
+    {
+      "focus": "DIV",
+      "rendererHasRequestedObject": true
+    },
+    {
+      "focus": "BUTTON",
+      "rendererHasRequestedObject": true
+    },
+    {
+      "focus": "IFRAME",
+      "rendererHasRequestedObject": false
+    }
+  ]
+}

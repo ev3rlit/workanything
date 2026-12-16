@@ -1,0 +1,189 @@
+{
+  "at": "2026-12-14T19:15:04.980Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "native cancellation, device-approved Lean kernel, connected coefficient, failed proof with errors and exit-zero sorry distinguished",
+    "CLI request and report matched native hash, changed hash refused, source directives refused",
+    "proof graph: typed premises, exact Lean theorem match, cycle refusal, keyboard selection, new conjecture",
+    "independent verification rechecks report source, hash and diagnostics for all three states",
+    "all diagnostics reopened from the .wa file without approval reuse or implicit execution"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "7f5bb5e42154e3fe1a4960a3eba9d6a47243597fb7c0c85bff1c0afa414010d1",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "research-proof.png": "4eb24428826f8734095991abab06b38ef653115a8c9cd91575023fc95ebdb2ce",
+    "research-proof-error.png": "2190eb849afeed02f12e8d5dd9f0ae089853431936f9fb4d0adc1b8a2ae75462",
+    "research-incomplete.png": "098cb5898638a4f295bd1861edd33c853a135bfa65d11ce5899bce52cab41093",
+    "lean.json": "c7c510b48097d35696e1be7bed61a1b9a28e825dd75cade36d62e4270d935272",
+    "research-proof-links.png": "0622439ea312105fd5f5050534b15adbfd22b1c5c3a349214c4d59c7e3bf11fa",
+    "research-verify-lean.png": "47bf3abc3183f22dbebe364f1003b7c7cd73bb6352339e2e44d573fb55a83975"
+  },
+  "electron": "44.9.2",
+  "lean": [
+    {
+      "id": "fc3b3060-a84e-4fbe-99d6-355bf01bac2a",
+      "origin": "device",
+      "duration": 1578,
+      "flags": [
+        "--stdin",
+        "--json",
+        "-j1",
+        "-M512",
+        "-T500000"
+      ],
+      "input": {
+        "claim": "2*x^2 + 0*x + 0 = x*(2*x + 0) + 0",
+        "domain": "Int",
+        "id": "8f5140ee-579f-4b68-9434-d592be758f54",
+        "namespace": "workanything.lean.v1",
+        "tactic": "grind"
+      },
+      "messages": [
+        {
+          "data": "'wa_claim' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 3
+          },
+          "severity": "information"
+        }
+      ],
+      "namespace": "workanything.lean.result.v1",
+      "source": "theorem wa_claim (x : Int) : 2*x^2 + 0*x + 0 = x*(2*x + 0) + 0 := by\n  grind\n#print axioms wa_claim\n",
+      "sourceHash": "94201b612bbdc40d201a2f384b7395987a6a3ad7d4cf2ff2df301cd39c07446f",
+      "status": "proved",
+      "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    },
+    {
+      "id": "f5749c21-f6d4-4949-8777-8eb60249f94e",
+      "origin": "device",
+      "duration": 272,
+      "flags": [
+        "--stdin",
+        "--json",
+        "-j1",
+        "-M512",
+        "-T500000"
+      ],
+      "input": {
+        "claim": "x + 1 = x",
+        "domain": "Int",
+        "id": "28179d67-567b-4757-ab46-eed0e3910e18",
+        "namespace": "workanything.lean.v1",
+        "tactic": "omega"
+      },
+      "messages": [
+        {
+          "data": "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 2,
+            "line": 2
+          },
+          "severity": "error"
+        },
+        {
+          "data": "'wa_claim' depends on axioms: [sorryAx]",
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 3
+          },
+          "severity": "information"
+        }
+      ],
+      "namespace": "workanything.lean.result.v1",
+      "source": "theorem wa_claim (x : Int) : x + 1 = x := by\n  omega\n#print axioms wa_claim\n",
+      "sourceHash": "92c60ad0633d39d76b375cd09c388baae0988aba957446fb889a94283b3ed6ae",
+      "status": "failed",
+      "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    },
+    {
+      "id": "28481ec0-b555-4b7d-b401-3cab4c979fe1",
+      "origin": "device",
+      "duration": 275,
+      "flags": [
+        "--stdin",
+        "--json",
+        "-j1",
+        "-M512",
+        "-T500000"
+      ],
+      "input": {
+        "claim": "x + 1 = x",
+        "domain": "Int",
+        "id": "aba055ec-cbd5-4863-8858-c9c5f36237a3",
+        "namespace": "workanything.lean.v1",
+        "tactic": "sorry"
+      },
+      "messages": [
+        {
+          "data": "declaration uses `sorry`",
+          "kind": "hasSorry",
+          "pos": {
+            "column": 8,
+            "line": 1
+          },
+          "severity": "warning"
+        },
+        {
+          "data": "'wa_claim' depends on axioms: [sorryAx]",
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 3
+          },
+          "severity": "information"
+        }
+      ],
+      "namespace": "workanything.lean.result.v1",
+      "source": "theorem wa_claim (x : Int) : x + 1 = x := by\n  sorry\n#print axioms wa_claim\n",
+      "sourceHash": "ddd38c0a8b047e630f96a4dcd2e4fb589adb56e8076b916c4b1e9b6aaa51f114",
+      "status": "incomplete",
+      "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    },
+    {
+      "id": "5b802134-936b-4609-af4b-a6a6501a0493",
+      "origin": "file",
+      "duration": 278,
+      "flags": [
+        "--stdin",
+        "--json",
+        "-j1",
+        "-M512",
+        "-T500000"
+      ],
+      "input": {
+        "claim": "2*x^2 + 0*x + 0 = x*(2*x + 0) + 0",
+        "domain": "Int",
+        "id": "54d48582-7905-4cb5-b1d0-d23d8db6c292",
+        "namespace": "workanything.lean.v1",
+        "tactic": "grind"
+      },
+      "messages": [
+        {
+          "data": "'wa_claim' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 3
+          },
+          "severity": "information"
+        }
+      ],
+      "namespace": "workanything.lean.result.v1",
+      "source": "theorem wa_claim (x : Int) : 2*x^2 + 0*x + 0 = x*(2*x + 0) + 0 := by\n  grind\n#print axioms wa_claim\n",
+      "sourceHash": "94201b612bbdc40d201a2f384b7395987a6a3ad7d4cf2ff2df301cd39c07446f",
+      "status": "proved",
+      "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-14T18:35:38.319Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "dataset 1 → computed summary only → approved real local model → checked response → validation → exported bytes",
+    "new binding cleared old artifact; a manually reselected old analysis was refused",
+    "dataset 2 → computed summary only → approved real local model → checked response → validation → exported bytes",
+    "both revisions retained independently after .wa close and reopen, restored MD digests match"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "6e730a0b836758be9153332125b76a89b823415c231c1babf2e0a30b573b35b9",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+    "stats-1.json": "8a201f2a6a5d15ead0fd07ded978ad2dc72be88f3642dbed6331674508abe775",
+    "report-1.md": "26531dff9be03063988b8b4f6ea96b9235dcfc3ddccc049e24a57dff51ec273a",
+    "analysis-1.png": "f66f4e5d59c0553e2010b11161f5a3aed63dfa64606bb7c702ce641e2e116b26",
+    "analysis-mismatch.png": "f81f46ed915127fa3f6fd584dc02370e880fd5e1c74df898cae998743c8628c1",
+    "stats-2.json": "2a3e811482e2e93c1370063fd9a7c8a3d36c64a12a03d43e419e9c033f11c024",
+    "report-2.md": "9b99842b7f13e02dbcc91bd5089a20a65d95c809c6089ee940d0dbbc40fef2f9",
+    "analysis-2.png": "ee254abf076ff43997fcd7cddea8059751f8bc0effdb68b4229e19d17aa39bf1",
+    "reopened-2.md": "26531dff9be03063988b8b4f6ea96b9235dcfc3ddccc049e24a57dff51ec273a",
+    "reopened-4.md": "9b99842b7f13e02dbcc91bd5089a20a65d95c809c6089ee940d0dbbc40fef2f9"
+  },
+  "electron": "44.9.2",
+  "iterations": [
+    {
+      "dataset": "15716b32-cc5b-46de-8607-4a5c05bb64f2",
+      "count": 2,
+      "mean": 1090,
+      "expectedMedian": 1090,
+      "statistics": "b68d1ad3e827b3c3ff5177d9393180bd6e779d27f39ecd4931393e9e40f1c1e5",
+      "approvedInput": "28a79270ee6aaafe0304c1de3233e43b3cfdaf6e4d7ff26229a3e1c4cf269f71",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "answer": "82ed7f970d78f0a054ab67820f5864ec41e27a5eff5c6b05b10fea7222c01ef2",
+      "modelText": "The statistics provided indicate that the mean is 1090, the median is also 1090, the range is from 980 to 1200, and the standard deviation is 110. These values suggest that the data is normally distributed, with a mean of 1090, a median of 1090, a range of 980 to 1200, and a standard deviation of 110. This distribution is typical for a normally distributed dataset.",
+      "plan": "7479bd4b8088bb96d3d3f0e2ed6365784778f7aab05d3a315e2afc4c2c72faf2",
+      "md": "26531dff9be03063988b8b4f6ea96b9235dcfc3ddccc049e24a57dff51ec273a"
+    },
+    {
+      "dataset": "463112c2-5c40-4e41-8a89-69eb406bac75",
+      "count": 4,
+      "mean": 19,
+      "expectedMedian": 21,
+      "statistics": "7c5aebe6c1cc0e72cbb7d7ebec92a89edfc1a6a3df0ade1cc3b88909788d34ae",
+      "approvedInput": "c865fdc8dd989d6ad3877f810b0e58e8201751dbb7a83adacc74d20b12c9985f",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "answer": "bfa491709e5313d220869acf1dc15cccba8bea04b3e91cbacb1a7d33f4a9714b",
+      "modelText": "The statistics provided indicate that the variable `n` (number of data points) is 4, the mean is 19, the median is 21, the range is 4 to 30, and the standard deviation is 10.63014581273465. These values suggest that the data is relatively evenly distributed around the mean, with a range of 30 data points. The standard deviation indicates that the data is somewhat spread out, but not too wide. The mean and median are both within the range of 19, which suggests that the data is not too skewed or too dispersed.",
+      "plan": "68a2d06a51d0382a295b47b2553c40d4ad6746394626840d27ddc4a7507d8f4b",
+      "md": "9b99842b7f13e02dbcc91bd5089a20a65d95c809c6089ee940d0dbbc40fef2f9"
+    }
+  ],
+  "passed": true
+}

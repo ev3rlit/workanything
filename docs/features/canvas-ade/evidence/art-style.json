@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-14T20:50:50.006Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "reordered three sources, mirrored the second cell, observed sprite frame advance, saved transparent 2x2 and captioned 3x1 sheets",
+    "named project guide with extracted palette, editable face and outfit regions, description and proportions; exact self-match and independent mismatched candidate fail",
+    "CLI number links drive hue preview and separate luminance readout; out-of-range 200 clears the reading; 180 creates a derivative only on explicit apply",
+    "reopened guide, PNG, typed connections and live preview with no repeated application"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "77efa4415fa42944f78872fb6ed3f750bcf8dfd66acf6e578dd0050f1bc10686",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "art-strip.png": "70568d47ee732ae5b61b33fc983929ff483843fce4f34a677561748224128d81",
+    "art-character.png": "404dcd98ee7b9e5766834e468375497472932aef44e97bb5c00b678213a52aa7",
+    "art-style.png": "c2c783353b3249839cb03bb8999265f8a4c65785e68e1e94811fe623e3bc80ab",
+    "style-delta.png": "2d2ac8ecd612843cd208b4b18b8a04fbba3e127990adc762170cb1ff76a53c79",
+    "image-channel.png": "d447118885d70c14d02bf1fca6837339138b9f9c886de0f7f87180c8bf7c8be7"
+  },
+  "electron": "44.9.2",
+  "matches": {
+    "aspect": 0,
+    "clothing": 0,
+    "maximum": 0,
+    "palette": 0,
+    "portrait": 0
+  },
+  "different": {
+    "aspect": 0,
+    "clothing": 34.53411865234375,
+    "maximum": 41.89117431640625,
+    "palette": 21.017002234311384,
+    "portrait": 41.89117431640625
+  },
+  "passed": true
+}

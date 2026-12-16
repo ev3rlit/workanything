@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-14T17:29:07.187Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "paper graph with 201 real samples; local slider independent of the source, stale formula and explicit reevaluation",
+    "game plan renders a keyboard-playable build with an empty overlay; input version changed on real source edit and rebuild",
+    "device runtime disabled and restored in a disposable profile, two real loopback GET responses, saved only reviewed snapshots and no private URL or headers",
+    "reopened all three documents without an implicit HTTP request or another TS build"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "50afd4424e27537d10adcc891c935e62ad22563c018da7643c797df593eb4bda",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "document-typeset.png": "e616d583b12d4db6be9a92de8b4507b09275218c1bc810617421624116d401b5",
+    "document-stage-fit.png": "7f2cc10528926cbc9179d539f47337a148da38a2eb74acad9203b559ada5a44f",
+    "document-http.png": "853fed6caea25a290da281129d7961e87a5ada257e7c3da8a97b8a4f96261d46"
+  },
+  "electron": "44.9.2",
+  "http": {
+    "hits": 2,
+    "mean": 1090,
+    "privateValuePersisted": false
+  },
+  "sources": [
+    {
+      "kind": "chart",
+      "versions": [
+        {
+          "hash": "029c52cc727429162f887565cb19fb39cdcc57f285c6f4af2ae45718bef3b23c",
+          "kind": "ade",
+          "objectId": "752a635f-1d3b-400c-bdd1-d4d4258f27b4",
+          "title": "주기 함수"
+        },
+        {
+          "hash": "a4e399872c6017c39c3518de0ec42e9c3260f1d3c9a9ca3cbb9397103b460ad0",
+          "kind": "markdown",
+          "objectId": "3b5b608c-b831-48f8-a2b5-d3b64aff4e0a",
+          "title": "계수에 따른 곡선"
+        }
+      ]
+    },
+    {
+      "kind": "play",
+      "versions": [
+        {
+          "hash": "0c560f4b25badf32aedc8eff48dba6f271e465dd411d4a1f2e92c4be2db5913e",
+          "kind": "ade",
+          "objectId": "b1182b69-1348-4fbc-8b25-24f4eab6a365",
+          "title": "달빛 정원"
+        },
+        {
+          "hash": "d448ef5bd2d82c009dce336009046987ca85c8dd434b3528282e097c8ae9a052",
+          "kind": "markdown",
+          "objectId": "61b8072e-1e82-40a9-b824-c7c4a6be761d",
+          "title": "달빛 정원 · 기획서"
+        },
+        {
+          "hash": "c8a61b9588ecfc9e9e647f5c2106bb7928f2774beb8353897c84152c4a351301",
+          "kind": "table",
+          "objectId": "a4a41378-eeea-4519-86af-01a4d6067d81",
+          "title": "밸런스 · CSV"
+        },
+        {
+          "hash": "1430ae0ecc007042f2b8060be2fbc1eb03b8ddadfb0515d02ffbf9186878bc1b",
+          "kind": "code",
+          "objectId": "ff238037-1a89-43f2-ae01-1deb98af75de",
+          "title": "src/main.ts"
+        }
+      ]
+    },
+    {
+      "kind": "http",
+      "versions": [
+        {
+          "hash": "09dfc33be1bb417287ef697e6dbe5ff54eb7e3218b194694619924b02ae62188",
+          "kind": "request",
+          "objectId": "2b0daf77-48c1-48d8-abdc-fb51643111bf",
+          "title": "지역 통계"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

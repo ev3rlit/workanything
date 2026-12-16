@@ -7,17 +7,22 @@ import {
 import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { artifactPath } from "./artifacts";
+import { authScope } from "../src/api";
 test.use({ trace: "off" });
 async function fixture(request: APIRequestContext) {
-  const auth = await (
-      await request.post("/api/register", {
-        data: {
-          name: "탐색 검증",
-          email: `navigation-${randomUUID()}@example.test`,
-          password: "Navigation-test-password-2026!",
-        },
-      })
-    ).json(),
+  const registration = await request.post("/api/register", {
+    data: {
+      name: "탐색 검증",
+      email: `navigation-${randomUUID()}@example.test`,
+      password: "Navigation-test-password-2026!",
+    },
+  });
+  expect(registration.ok()).toBe(true);
+  const auth = {
+      ...(await registration.json()),
+      scope: "team",
+      serverUrl: new URL(registration.url()).origin,
+    },
     headers = { Authorization: `Bearer ${auth.token}` };
   const { project } = await (
       await request.post("/api/projects", {
@@ -66,7 +71,9 @@ async function open(page: Page, base: string, auth: unknown, canvas: string) {
     auth,
   );
   await page.reload();
-  await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+  await expect(page.locator(".save-status")).toContainText(
+    "팀 서버에 동기화됨",
+  );
 }
 async function shellReady(page: Page) {
   await page.evaluate(async () => {
@@ -86,7 +93,7 @@ async function shellReady(page: Page) {
         throw Error("실제 앱 shell 파일 누락: " + file);
   });
 }
-test("오프라인 초기 목록은 확인된 cache로 열고 온라인 재조회하며 명시적 쓰기 실패와 실제401을 숨기지 않는다", async ({
+test("오프라인 목록은 캐시로 열고 팀 본문은 권한 재확인 후 복원하며 쓰기 실패와 실제 401을 알린다", async ({
   browser,
   request,
   baseURL,
@@ -136,11 +143,8 @@ test("오프라인 초기 목록은 확인된 cache로 열고 온라인 재조�
     await expect
       .poll(() =>
         page.evaluate(
-          (user) =>
-            localStorage.getItem(
-              `workanything.navigation.v1.${user}.plugins`,
-            ) !== null,
-          f.auth.user.id,
+          (key) => localStorage.getItem(key) !== null,
+          `workanything.navigation.v1.${authScope(f.auth)}.plugins`,
         ),
       )
       .toBe(true);
@@ -148,13 +152,16 @@ test("오프라인 초기 목록은 확인된 cache로 열고 온라인 재조�
     await shellReady(page);
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('[data-object-id="note-0"]')).toContainText(
-      "실제 문서 0",
-    );
+    await expect(
+      page.getByRole("heading", { name: "팀 문서 연결이 제한되었습니다" }),
+    ).toBeVisible();
+    await expect(page.locator('[data-object-id="note-0"]')).toHaveCount(0);
+    await expect(page.getByText("실제 문서 0", { exact: true })).toHaveCount(0);
     await expect(
       page.getByRole("note", { name: "오프라인 목록 안내" }),
     ).toBeVisible();
     await expect(page.locator(".global-error")).toHaveCount(0);
+    await page.getByRole("button", { name: "프로젝트 패널 열기/닫기" }).click();
     await page.getByText("프로젝트 관리", { exact: true }).click();
     page.once("dialog", (dialog) => dialog.accept());
     await page
@@ -164,7 +171,12 @@ test("오프라인 초기 목록은 확인된 cache로 열고 온라인 재조�
       "서버에 연결할 수 없습니다",
     );
     await context.setOffline(false);
-    await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+    await expect(page.locator('[data-object-id="note-0"]')).toContainText(
+      "실제 문서 0",
+    );
+    await expect(page.locator(".save-status")).toContainText(
+      "팀 서버에 동기화됨",
+    );
     await expect(
       page.getByRole("note", { name: "오프라인 목록 안내" }),
     ).toHaveCount(0);
@@ -199,7 +211,9 @@ test("오프라인 초기 목록은 확인된 cache로 열고 온라인 재조�
       )
       .toBeGreaterThan(priorClose.queued);
     await context.setOffline(false);
-    await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+    await expect(page.locator(".save-status")).toContainText(
+      "팀 서버에 동기화됨",
+    );
     await expect
       .poll(() =>
         page.evaluate(
@@ -229,17 +243,19 @@ test("오프라인 초기 목록은 확인된 cache로 열고 온라인 재조�
         })
       ).ok(),
     ).toBe(true);
-    await expect(page.locator('[data-object-id="note-0"]')).toContainText(
-      "재접속 후 검토",
+    const updated = page.locator('[data-object-id="note-0"]');
+    await expect(updated).toHaveAccessibleName("재접속 후 검토");
+    await expect(updated).toContainText("실제 문서 0");
+    await expect(page.locator(".save-status")).toContainText(
+      "팀 서버에 동기화됨",
     );
-    await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
     await page.screenshot({
       path: artifactPath("navigation-online-no-stale-toast.png"),
     });
     const fresh = await browser.newContext(),
       empty = await fresh.newPage();
     try {
-      await empty.goto(baseURL!);
+      await empty.goto(baseURL! + "/#canvas=" + f.canvas.id);
       await shellReady(empty);
       await empty.evaluate(
         (auth) =>
@@ -272,7 +288,8 @@ test("오프라인 초기 목록은 확인된 cache로 열고 온라인 재조�
         {
           actualOfflineReload: true,
           completeShellVerified: true,
-          cachedDocumentVisible: true,
+          offlineTeamBodyHiddenUntilReauthorized: true,
+          cachedNavigationVisible: true,
           knownEmptyPluginCache: true,
           noStaleBackgroundToast: true,
           onlineRefresh: true,
@@ -302,6 +319,10 @@ test("레이어 roving 초점·Space 다중 선택·Enter 캔버스 초점은 �
     page = await context.newPage();
   try {
     await open(page, baseURL!, f.auth, f.canvas.id);
+    await page.getByRole("button", { name: "보기", exact: true }).click();
+    await page
+      .getByRole("button", { name: "레이어 패널", exact: true })
+      .click();
     const read = async () =>
         await (
           await request.get(`/api/canvases/${f.canvas.id}`, {

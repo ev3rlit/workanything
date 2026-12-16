@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-15T16:54:34.141Z",
+  "platform": "linux",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "display": "Xvfb private :84, Openbox, xterm, x11rb, xdotool, no host display or external network",
+  "browser": "156.0.8078.149",
+  "size": [
+    480,
+    172
+  ],
+  "frames": 5,
+  "errors": [],
+  "uiHash": "4df17c39a5691c6221381f3a021c8f3347f557608fe26c3ac18c70fb8f8249c1",
+  "web": "d123ac9382c3a7f29945615e746f4aead85b9917961b3b8328d4b59d6e3eea6c",
+  "server": "70c36722c1bcd2f7f73b32981e0217808215b87a4c55cd0371eef7c37ef63ae0",
+  "checks": [
+    "exact X11 window selected once, rejected invalid key, mismatch, missing confirmation and registration reuse",
+    "real X11 input verified by an independent file and changing JPEG, captured a matching PNG; no session or text in the document",
+    "Linux Chromium with the desktop gateway, real web UI selected the registration, private frames, full view, separate text and Enter verified by xterm and tee",
+    "compact view stopped JPEG polling; re-entry required fresh input consent; explicit disconnect detached the app",
+    "detaching preserved the app, explicit re-registration succeeded, process termination revoked input"
+  ],
+  "passed": true,
+  "first": "7736982ef75b4b59682eb91114f18fe1fb21fdf1a8248fc1070f1b7d9cf195d8",
+  "second": "6c07570e056b638b889c3848345bd3a00eba6c675538b7835912769f42296cc5",
+  "pngHash": "117d3c704e3c7fdc1cb39622c9d05d9466d1a66394321c6f50874f1f29d11e0a",
+  "width": 480,
+  "height": 172
+}

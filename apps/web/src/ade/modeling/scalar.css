@@ -1,0 +1,85 @@
+.ade-graph-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--ade-paper);
+  box-shadow: inset 0 1px var(--ade-line);
+}
+.ade .ade-graph-panel .ade-diagram {
+  max-height: none;
+  flex: 1;
+  padding: 4px 12px 9px;
+  scrollbar-width: thin;
+  display: grid;
+  align-items: safe center;
+  background: radial-gradient(#dae0eb 0.7px, transparent 0.8px) 0 0 / 15px 15px;
+}
+.ade .ade-graph-panel .ade-diagram > div {
+  margin-inline: auto;
+}
+.ade .ade-graph-bar,
+.ade .ade-graph-fields .ade-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ade .ade-graph-bar {
+  padding: 8px 14px 0;
+}
+.ade .ade-graph-bar canvas {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+.ade .ade-graph-bar select {
+  border: none;
+  background: var(--ade-wash);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  padding: 5px 8px;
+  max-width: 45%;
+}
+.ade .ade-graph-bar select:last-child {
+  margin-left: auto;
+}
+.ade .ade-graph-fields select {
+  flex: 1;
+}
+.ade .ade-graph-fields button {
+  border: none;
+}
+.ade-model-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+}
+.ade-model-main:has(.ade-graph-panel) {
+  grid-template-rows: minmax(0, 1fr) minmax(154px, 44%);
+}
+.ade .ade-model-scroll pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@container (max-width:520px) {
+  .ade-model[data-active="true"]:has(.ade-graph-panel) {
+    grid-template-rows: 66% minmax(0, 1fr);
+  }
+  .ade .ade-graph-bar {
+    gap: 4px;
+    padding: 5px 6px 0;
+  }
+  .ade-model-main:has(.ade-graph-panel) {
+    grid-template-rows: minmax(0, 1fr) minmax(122px, 46%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-graph-panel {
+    animation: ade-model-in 0.22s ease both;
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "at": "2026-12-15T16:28:36.786Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "keyboard and pointer level editing, Escape cancels a drag without committing, point insertion and removal",
+    "runtime positions, active transition, path, objective and branching dialogue both ways, explicit command recorded in the verified replay"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "3d466f5697ddd0e264bbb9f7249d8b48462559287f8191443d107d8a00e3283a",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "layout-author.png": "5f87eedefa1e80141b9ceb8e080648d45eb3fba2ad463c8f75a49c0150ed4045",
+    "branch-lines.png": "344547bdd8a151af56957abb7d5f93cbe49cf45c66d6b56823b1d1438fc326d8",
+    "current-transition.png": "ec8bbe21927cbf1135eb1e9b29a585768707fe31606c6e9b41a88d73cd8d71cf",
+    "active-rule.png": "ca245c62bf1278c67649f071da793a0fd61a899d610bf34e75e6647dc195aa10",
+    "asset-search.png": "a1dd69328088b312fa7151cb78bd1a17a9f7d048b69ccfb71e11878ac1843cfc"
+  },
+  "electron": "44.9.2",
+  "geometry": {
+    "level": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "garden-level",
+        330,
+        330
+      ]
+    ],
+    "transition": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-transition",
+        330,
+        330
+      ],
+      [
+        "ade-rule-actions",
+        311,
+        311
+      ]
+    ],
+    "story": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-story",
+        330,
+        330
+      ]
+    ],
+    "behavior": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-transition",
+        330,
+        330
+      ],
+      [
+        "ade-rule-actions",
+        311,
+        311
+      ]
+    ],
+    "assets": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ]
+    ]
+  },
+  "rules": {
+    "animation": "내 체력 ≤ 100%지침",
+    "behavior": "거리 > 2.5m ∧ 별빛 = 0순찰",
+    "quest": "정화 = 0정화"
+  },
+  "recordedChoice": 2,
+  "passed": false,
+  "failure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('[data-object-id=\"577cf43e-9e3b-456c-9a73-e8e981c5ace2\"]').first().locator('.ade')\nExpected: \"edit\"\nReceived: \"preview\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('[data-object-id=\"577cf43e-9e3b-456c-9a73-e8e981c5ace2\"]').first().locator('.ade') with timeout 5000ms\n  - waiting for locator('[data-object-id=\"577cf43e-9e3b-456c-9a73-e8e981c5ace2\"]').first().locator('.ade')\n    14 × locator resolved to <div class=\"ade\" tabindex=\"-1\" data-tool=\"art\" data-zoom=\"preview\">…</div>\n       - unexpected value \"preview\"\n"
+}

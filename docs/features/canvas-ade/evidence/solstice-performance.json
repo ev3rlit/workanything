@@ -1,0 +1,1546 @@
+{
+  "environment": {
+    "platform": "macOS 26.2 (25C56) arm64",
+    "device": "Apple M1 Max",
+    "memoryGiB": 32,
+    "compiler": "Apple clang 21.0.0",
+    "electron": "44.9.2",
+    "targetFramesPerSecond": 60,
+    "triangles": 923027,
+    "standalone": "New link for each run. 1.8 s warm-up and 10 s window. Count / 10.",
+    "electronApp": "Same ad-hoc signed package and copied example per trial. Short samples after 1.8 s warm-up. Submitted count / measured wall time. No recording. No network delays injected.",
+    "summaries": "Median of three runs per condition. Per-run quantiles use index floor((n-1)*p). Pooled 72 samples per input. Window and panel presentation excluded.",
+    "screen": "The OS console lock flag was off at checks in runs 1 and 2. It changed from off to on during run 3. No attempt was made to keep the display awake or force foreground priority. The table counts work handed off to each path.",
+    "standaloneBuild": "Each trial freshly links the same object files to a new executable. The signed Electron module and shader hashes are invariant across all three trials.",
+    "positions": "Overlook camera, unlinked day scene. Separate four-view trial with overlook, orrery, bay and lighthouse.",
+    "evidence": "A local personal .wa, clean browser profile and local server per run. Timings in ms, Metal allocation in bytes, process working sets in KiB. No collaboration or remote round trips."
+  },
+  "summary": {
+    "1920": {
+      "direct": {
+        "fps": 60,
+        "runs": [
+          60,
+          60,
+          60
+        ],
+        "gapP95": 20.2,
+        "gapP99": 22.193,
+        "maxGap": 24.646,
+        "gpuP50": 4.148,
+        "elapsedP50": 5.006,
+        "elapsedP95": 9.18
+      },
+      "electron": {
+        "fps": 59.9,
+        "runs": [
+          59.9,
+          60,
+          59.8
+        ],
+        "gapP95": 20.55,
+        "gapP99": 23.01,
+        "maxGap": 38.183,
+        "gpuP50": 3.718,
+        "elapsedP50": 5.063,
+        "elapsedP95": 8.889
+      },
+      "lostPct": 0.17
+    },
+    "2560": {
+      "direct": {
+        "fps": 60,
+        "runs": [
+          60,
+          60,
+          60
+        ],
+        "gapP95": 20.551,
+        "gapP99": 22.908,
+        "maxGap": 26.565,
+        "gpuP50": 4.951,
+        "elapsedP50": 5.82,
+        "elapsedP95": 9.967
+      },
+      "electron": {
+        "fps": 58.92,
+        "runs": [
+          59.96,
+          56.91,
+          58.92
+        ],
+        "gapP95": 24.183,
+        "gapP99": 27.534,
+        "maxGap": 37.144,
+        "gpuP50": 6.799,
+        "elapsedP50": 8.709,
+        "elapsedP95": 15.822
+      },
+      "lostPct": 1.8
+    },
+    "3840": {
+      "direct": {
+        "fps": 60,
+        "runs": [
+          60,
+          59.8,
+          60
+        ],
+        "gapP95": 20.54,
+        "gapP99": 22.886,
+        "maxGap": 24.58,
+        "gpuP50": 6.885,
+        "elapsedP50": 7.824,
+        "elapsedP95": 11.135
+      },
+      "electron": {
+        "fps": 59.13,
+        "runs": [
+          59.7,
+          55.77,
+          59.13
+        ],
+        "gapP95": 23.164,
+        "gapP99": 25.409,
+        "maxGap": 38.84,
+        "gpuP50": 8.232,
+        "elapsedP50": 9.91,
+        "elapsedP95": 15.561
+      },
+      "lostPct": 1.45
+    },
+    "preview": {
+      "width": 1280,
+      "total": 29.96,
+      "runs": [
+        29.97,
+        29.96,
+        29.96
+      ],
+      "meanPerView": 29.96,
+      "medianWorstP95": 39.784,
+      "maxGap": 76.097
+    },
+    "moving": {
+      "width": 1280,
+      "total": 30.01,
+      "runs": [
+        30,
+        30.04,
+        30.01
+      ],
+      "meanPerView": 30.01,
+      "medianWorstP95": 39.371,
+      "maxGap": 55.779
+    },
+    "four": {
+      "width": 768,
+      "total": 120.03,
+      "runs": [
+        120.04,
+        119.67,
+        120.03
+      ],
+      "meanPerView": 30.01,
+      "medianWorstP95": 45.582,
+      "maxGap": 85.347
+    },
+    "focused": {
+      "width": 2560,
+      "total": 58.94,
+      "runs": [
+        58.14,
+        59.69,
+        58.94
+      ],
+      "meanPerView": 58.94,
+      "medianWorstP95": 21.626,
+      "maxGap": 74.998
+    },
+    "drag": {
+      "n": 72,
+      "p50": 17.83,
+      "p95": 30.363,
+      "max": 73.775
+    },
+    "keyboard": {
+      "n": 72,
+      "p50": 17.367,
+      "p95": 30.835,
+      "max": 113.946
+    }
+  },
+  "runs": [
+    {
+      "at": "2026-12-16T02:39:37.171Z",
+      "mode": "performance",
+      "hashes": {
+        "bin/wa": "0102171dcdd54c899e88a640c3ca4ff78152ed8dcfcbcbbf6ec9ea451abe3073",
+        "bin/wa-server": "f6e2681c3169e977d9cfe2ed203d3565b0141d44e891ac218a774f7eb79986a0",
+        "bin/solstice.node": "bed0eea0dbe5bcc6028c90ac6177f1e2b12e1d520541b47694fd84551abffc44",
+        "web/index.html": "0302618213614a3c3cc2a0c116527341b93499b724cf46636d37dc046a54628d",
+        "web/offline-shell.json": "b3141c59c08621177280cefbb65d56d752ae6783f34c5f215249f3b0522ff226",
+        "standalone": "e368c21b1b36da8226d6e22ac1a2e50c2e70bd2c52df8a3afd165905163a6009",
+        "Coast.metal": "a0855f1e3a04b25c259690659c819b859d36850c123322a5bc24f1e140e1ef2a",
+        "Solstice.wa": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+        "uhd.png": "76dd2a9c040b5bfb1501aeddc2dc2fa9400132fc1fd081734741de227be569f9",
+        "four.png": "125d2dd6cb3c86d43d71a1c884265b86557b8de9b8c2894a3c32a3eb262800bb"
+      },
+      "checks": [
+        "Standalone CAMetalLayer using the same scene and shaders at 1080p, 1440p and 2160p",
+        "48 inputs changed the next matching 1920x1080 Metal pose",
+        "Changing canvas position, zoom, direct input and 2560/3840 target sizes with actual WebGPU canvas dimensions",
+        "Reduced motion and overview paused submission and returned to a live preview",
+        "Delete, idle release of the renderer and undo with a fresh live texture",
+        "Four independent views of the scene, one while focused and four again on return"
+      ],
+      "errors": [],
+      "standalone": {
+        "1920": {
+          "frames": 600,
+          "fps": 59.988,
+          "gapP50": 17.054,
+          "gapP95": 19.734,
+          "gapP99": 21.62,
+          "maxGap": 24.156,
+          "over34": 0,
+          "gpuP50": 4.873,
+          "gpuP95": 7.599,
+          "elapsedP50": 5.864,
+          "elapsedP95": 9.202,
+          "allocatedMin": 224821248,
+          "allocatedMax": 224821248
+        },
+        "2560": {
+          "frames": 600,
+          "fps": 60.013,
+          "gapP50": 17.343,
+          "gapP95": 20.197,
+          "gapP99": 22.512,
+          "maxGap": 23.512,
+          "over34": 0,
+          "gpuP50": 6.436,
+          "gpuP95": 9.528,
+          "elapsedP50": 7.537,
+          "elapsedP95": 11.086,
+          "allocatedMin": 276627456,
+          "allocatedMax": 276627456
+        },
+        "3840": {
+          "frames": 600,
+          "fps": 60.012,
+          "gapP50": 16.93,
+          "gapP95": 18.901,
+          "gapP99": 20.926,
+          "maxGap": 23.455,
+          "over34": 0,
+          "gpuP50": 6.885,
+          "gpuP95": 9.497,
+          "elapsedP50": 7.824,
+          "elapsedP95": 10.44,
+          "allocatedMin": 424509440,
+          "allocatedMax": 424509440
+        }
+      },
+      "desktop": {
+        "electron": "44.9.2",
+        "webgpu": "enabled",
+        "compositing": "enabled",
+        "sandbox": true,
+        "packaged": true
+      },
+      "performance": {
+        "preview": {
+          "width": 1280,
+          "seconds": 10.0109,
+          "fps": 29.97,
+          "ram": {
+            "Browser": 339920,
+            "GPU": 117248,
+            "Tab": 294896
+          },
+          "items": [
+            {
+              "frames": 300,
+              "fps": 30.002,
+              "gapP50": 32.871,
+              "gapP95": 39.784,
+              "gapP99": 43.314,
+              "maxGap": 45.205,
+              "over34": 122,
+              "gpuP50": 3.871,
+              "gpuP95": 7.038,
+              "elapsedP50": 5.856,
+              "elapsedP95": 11.359,
+              "allocatedMin": 187908096,
+              "allocatedMax": 187908096
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "moving": {
+          "width": 1280,
+          "seconds": 16.035,
+          "fps": 30,
+          "ram": {
+            "Browser": 340992,
+            "GPU": 123648,
+            "Tab": 354096
+          },
+          "items": [
+            {
+              "frames": 481,
+              "fps": 30.003,
+              "gapP50": 33.589,
+              "gapP95": 39.371,
+              "gapP99": 42.209,
+              "maxGap": 44.12,
+              "over34": 192,
+              "gpuP50": 3.782,
+              "gpuP95": 8.211,
+              "elapsedP50": 5.175,
+              "elapsedP95": 10.311,
+              "allocatedMin": 187908096,
+              "allocatedMax": 187908096
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ],
+          "motion": {
+            "x": [
+              10.498214721679688,
+              265.950927734375
+            ],
+            "y": [
+              74.89794921875,
+              208.97166442871094
+            ],
+            "width": [
+              958.0982666015625,
+              1277.739486694336
+            ]
+          }
+        },
+        "active": {
+          "width": 1920,
+          "seconds": 10.0164,
+          "fps": 59.9,
+          "ram": {
+            "Browser": 341104,
+            "GPU": 124944,
+            "Tab": 283200
+          },
+          "items": [
+            {
+              "frames": 600,
+              "fps": 59.967,
+              "gapP50": 16.756,
+              "gapP95": 21.016,
+              "gapP99": 23.01,
+              "maxGap": 27.802,
+              "over34": 0,
+              "gpuP50": 3.718,
+              "gpuP95": 8.342,
+              "elapsedP50": 5.063,
+              "elapsedP95": 9.758,
+              "allocatedMin": 246382592,
+              "allocatedMax": 246382592
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "retina": {
+          "width": 2560,
+          "seconds": 10.0238,
+          "fps": 59.96,
+          "ram": {
+            "Browser": 349152,
+            "GPU": 121424,
+            "Tab": 289808
+          },
+          "items": [
+            {
+              "frames": 601,
+              "fps": 59.92,
+              "gapP50": 16.768,
+              "gapP95": 21.799,
+              "gapP99": 24.477,
+              "maxGap": 30.071,
+              "over34": 0,
+              "gpuP50": 3.867,
+              "gpuP95": 8.241,
+              "elapsedP50": 5.613,
+              "elapsedP95": 10.509,
+              "allocatedMin": 296206336,
+              "allocatedMax": 307265536
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "uhd": {
+          "width": 3840,
+          "seconds": 10.0167,
+          "fps": 59.7,
+          "ram": {
+            "Browser": 289648,
+            "GPU": 107104,
+            "Tab": 226064
+          },
+          "items": [
+            {
+              "frames": 598,
+              "fps": 59.664,
+              "gapP50": 16.685,
+              "gapP95": 20.517,
+              "gapP99": 22.7,
+              "maxGap": 38.84,
+              "over34": 1,
+              "gpuP50": 5.79,
+              "gpuP95": 9.471,
+              "elapsedP50": 7.205,
+              "elapsedP95": 11.418,
+              "allocatedMin": 520699904,
+              "allocatedMax": 520699904
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "four": {
+          "width": 768,
+          "seconds": 10.0303,
+          "fps": 120.04,
+          "ram": {
+            "Browser": 293856,
+            "GPU": 112832,
+            "Tab": 214368
+          },
+          "items": [
+            {
+              "frames": 301,
+              "fps": 30,
+              "gapP50": 33.389,
+              "gapP95": 36.941,
+              "gapP99": 39.616,
+              "maxGap": 39.938,
+              "over34": 81,
+              "gpuP50": 1.848,
+              "gpuP95": 5.15,
+              "elapsedP50": 3.237,
+              "elapsedP95": 6.609,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 301,
+              "fps": 29.994,
+              "gapP50": 33.602,
+              "gapP95": 37.957,
+              "gapP99": 41.286,
+              "maxGap": 44.838,
+              "over34": 122,
+              "gpuP50": 2.395,
+              "gpuP95": 4.072,
+              "elapsedP50": 3.243,
+              "elapsedP95": 5.21,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 301,
+              "fps": 29.992,
+              "gapP50": 33.593,
+              "gapP95": 40.486,
+              "gapP99": 43.393,
+              "maxGap": 45.483,
+              "over34": 137,
+              "gpuP50": 1.914,
+              "gpuP95": 5.162,
+              "elapsedP50": 2.998,
+              "elapsedP95": 6.25,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 301,
+              "fps": 29.986,
+              "gapP50": 33.35,
+              "gapP95": 42.585,
+              "gapP99": 45.46,
+              "maxGap": 48.34,
+              "over34": 128,
+              "gpuP50": 2.024,
+              "gpuP95": 5.357,
+              "elapsedP50": 3.038,
+              "elapsedP95": 6.628,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ],
+            [
+              2,
+              19,
+              14
+            ],
+            [
+              -19.399999618530273,
+              3.450000047683716,
+              15
+            ],
+            [
+              -10,
+              9.965001106262207,
+              34
+            ]
+          ]
+        },
+        "focused": {
+          "width": 2560,
+          "seconds": 3.5259,
+          "fps": 58.14,
+          "ram": {
+            "Browser": 286048,
+            "GPU": 101552,
+            "Tab": 197104
+          },
+          "items": [
+            {
+              "frames": 205,
+              "fps": 58.275,
+              "gapP50": 17.049,
+              "gapP95": 21.626,
+              "gapP99": 25.455,
+              "maxGap": 74.998,
+              "over34": 1,
+              "gpuP50": 4.736,
+              "gpuP95": 9.568,
+              "elapsedP50": 6.15,
+              "elapsedP95": 11.404,
+              "allocatedMin": 327254016,
+              "allocatedMax": 327254016
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        }
+      },
+      "input": {
+        "drag": {
+          "p50": 18.162,
+          "p95": 24.251,
+          "max": 25.484,
+          "ms": [
+            24.549,
+            14.396,
+            18.162,
+            23.759,
+            22.332,
+            19.374,
+            18.454,
+            24.251,
+            15.493,
+            10.694,
+            14.927,
+            8.48,
+            23.907,
+            21.389,
+            19.486,
+            10.986,
+            24.191,
+            18.743,
+            12.448,
+            12.34,
+            9.046,
+            11.177,
+            12.699,
+            25.484
+          ]
+        },
+        "keyboard": {
+          "p50": 15.768,
+          "p95": 23.582,
+          "max": 26.763,
+          "ms": [
+            26.763,
+            17.391,
+            22.385,
+            23.582,
+            16.944,
+            14.401,
+            22.616,
+            10.471,
+            9.732,
+            22.704,
+            8.746,
+            18.781,
+            21.657,
+            15.768,
+            20.564,
+            12.046,
+            7.184,
+            8.451,
+            11.624,
+            25.771,
+            9.376,
+            20.191,
+            14.109,
+            9.253
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-16T02:42:23.654Z",
+      "mode": "performance",
+      "hashes": {
+        "bin/wa": "0102171dcdd54c899e88a640c3ca4ff78152ed8dcfcbcbbf6ec9ea451abe3073",
+        "bin/wa-server": "f6e2681c3169e977d9cfe2ed203d3565b0141d44e891ac218a774f7eb79986a0",
+        "bin/solstice.node": "bed0eea0dbe5bcc6028c90ac6177f1e2b12e1d520541b47694fd84551abffc44",
+        "web/index.html": "0302618213614a3c3cc2a0c116527341b93499b724cf46636d37dc046a54628d",
+        "web/offline-shell.json": "b3141c59c08621177280cefbb65d56d752ae6783f34c5f215249f3b0522ff226",
+        "standalone": "231488e43535be16e1c9b4a556a2605bf14cf5a0822c8f76b70f60198e2a7195",
+        "Coast.metal": "a0855f1e3a04b25c259690659c819b859d36850c123322a5bc24f1e140e1ef2a",
+        "Solstice.wa": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+        "uhd.png": "ad23f843164d93cfa3bbae0b6046b8f3140c324267abf04497ad89a249a639b4",
+        "four.png": "1ac765c4ab91f9472757bfeffd3535edff3a7c0a0926d31bf958e342b1b2e76b"
+      },
+      "checks": [
+        "Standalone CAMetalLayer using the same scene and shaders at 1080p, 1440p and 2160p",
+        "48 inputs changed the next matching 1920x1080 Metal pose",
+        "Changing canvas position, zoom, direct input and 2560/3840 target sizes with actual WebGPU canvas dimensions",
+        "Reduced motion and overview paused submission and returned to a live preview",
+        "Delete, idle release of the renderer and undo with a fresh live texture",
+        "Four independent views of the scene, one while focused and four again on return"
+      ],
+      "errors": [],
+      "standalone": {
+        "1920": {
+          "frames": 600,
+          "fps": 59.982,
+          "gapP50": 16.698,
+          "gapP95": 20.2,
+          "gapP99": 22.617,
+          "maxGap": 24.646,
+          "over34": 0,
+          "gpuP50": 3.797,
+          "gpuP95": 7.032,
+          "elapsedP50": 4.479,
+          "elapsedP95": 7.795,
+          "allocatedMin": 224821248,
+          "allocatedMax": 224821248
+        },
+        "2560": {
+          "frames": 600,
+          "fps": 59.983,
+          "gapP50": 16.701,
+          "gapP95": 20.551,
+          "gapP99": 23.174,
+          "maxGap": 27.758,
+          "over34": 0,
+          "gpuP50": 4.951,
+          "gpuP95": 8.095,
+          "elapsedP50": 5.82,
+          "elapsedP95": 8.832,
+          "allocatedMin": 276627456,
+          "allocatedMax": 291635200
+        },
+        "3840": {
+          "frames": 598,
+          "fps": 59.831,
+          "gapP50": 16.721,
+          "gapP95": 21.553,
+          "gapP99": 24.279,
+          "maxGap": 26.34,
+          "over34": 0,
+          "gpuP50": 7.457,
+          "gpuP95": 14.088,
+          "elapsedP50": 8.184,
+          "elapsedP95": 15.353,
+          "allocatedMin": 424509440,
+          "allocatedMax": 458211328
+        }
+      },
+      "desktop": {
+        "electron": "44.9.2",
+        "webgpu": "enabled",
+        "compositing": "enabled",
+        "sandbox": true,
+        "packaged": true
+      },
+      "performance": {
+        "preview": {
+          "width": 1280,
+          "seconds": 10.0123,
+          "fps": 29.96,
+          "ram": {
+            "Browser": 336656,
+            "GPU": 116352,
+            "Tab": 295680
+          },
+          "items": [
+            {
+              "frames": 300,
+              "fps": 30.014,
+              "gapP50": 33.254,
+              "gapP95": 37.497,
+              "gapP99": 40.379,
+              "maxGap": 42.809,
+              "over34": 89,
+              "gpuP50": 1.9,
+              "gpuP95": 5.796,
+              "elapsedP50": 3.514,
+              "elapsedP95": 7.507,
+              "allocatedMin": 187908096,
+              "allocatedMax": 187908096
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "moving": {
+          "width": 1280,
+          "seconds": 16.0138,
+          "fps": 30.04,
+          "ram": {
+            "Browser": 336816,
+            "GPU": 123264,
+            "Tab": 358672
+          },
+          "items": [
+            {
+              "frames": 481,
+              "fps": 30.005,
+              "gapP50": 33.313,
+              "gapP95": 36.311,
+              "gapP99": 40.779,
+              "maxGap": 50.077,
+              "over34": 108,
+              "gpuP50": 1.889,
+              "gpuP95": 5.264,
+              "elapsedP50": 3.442,
+              "elapsedP95": 6.548,
+              "allocatedMin": 187908096,
+              "allocatedMax": 187908096
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ],
+          "motion": {
+            "x": [
+              10.498214721679688,
+              265.950927734375
+            ],
+            "y": [
+              74.89794921875,
+              208.97166442871094
+            ],
+            "width": [
+              958.0982666015625,
+              1277.739486694336
+            ]
+          }
+        },
+        "active": {
+          "width": 1920,
+          "seconds": 10.0175,
+          "fps": 60,
+          "ram": {
+            "Browser": 254352,
+            "GPU": 96704,
+            "Tab": 196816
+          },
+          "items": [
+            {
+              "frames": 601,
+              "fps": 59.962,
+              "gapP50": 16.677,
+              "gapP95": 20.55,
+              "gapP99": 22.531,
+              "maxGap": 38.183,
+              "over34": 1,
+              "gpuP50": 2.662,
+              "gpuP95": 7.154,
+              "elapsedP50": 4.033,
+              "elapsedP95": 8.523,
+              "allocatedMin": 251002880,
+              "allocatedMax": 251002880
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "retina": {
+          "width": 2560,
+          "seconds": 10.016,
+          "fps": 56.91,
+          "ram": {
+            "Browser": 268000,
+            "GPU": 102784,
+            "Tab": 200336
+          },
+          "items": [
+            {
+              "frames": 570,
+              "fps": 56.942,
+              "gapP50": 17.508,
+              "gapP95": 26.774,
+              "gapP99": 33.562,
+              "maxGap": 37.96,
+              "over34": 5,
+              "gpuP50": 6.799,
+              "gpuP95": 9.914,
+              "elapsedP50": 8.709,
+              "elapsedP95": 21.643,
+              "allocatedMin": 307265536,
+              "allocatedMax": 307265536
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "uhd": {
+          "width": 3840,
+          "seconds": 10.0239,
+          "fps": 55.77,
+          "ram": {
+            "Browser": 269104,
+            "GPU": 100688,
+            "Tab": 201312
+          },
+          "items": [
+            {
+              "frames": 559,
+              "fps": 55.74,
+              "gapP50": 17.385,
+              "gapP95": 26.979,
+              "gapP99": 32.241,
+              "maxGap": 38.702,
+              "over34": 4,
+              "gpuP50": 8.232,
+              "gpuP95": 13.669,
+              "elapsedP50": 9.91,
+              "elapsedP95": 22.895,
+              "allocatedMin": 520699904,
+              "allocatedMax": 520699904
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "four": {
+          "width": 768,
+          "seconds": 10.0272,
+          "fps": 119.67,
+          "ram": {
+            "Browser": 287120,
+            "GPU": 109104,
+            "Tab": 219664
+          },
+          "items": [
+            {
+              "frames": 300,
+              "fps": 29.928,
+              "gapP50": 33.504,
+              "gapP95": 43.182,
+              "gapP99": 60.662,
+              "maxGap": 70.128,
+              "over34": 137,
+              "gpuP50": 3.036,
+              "gpuP95": 6.465,
+              "elapsedP50": 4.317,
+              "elapsedP95": 8.854,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 300,
+              "fps": 29.924,
+              "gapP50": 33.408,
+              "gapP95": 45.582,
+              "gapP99": 60.226,
+              "maxGap": 78.831,
+              "over34": 123,
+              "gpuP50": 2.583,
+              "gpuP95": 6.307,
+              "elapsedP50": 3.743,
+              "elapsedP95": 8.587,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 300,
+              "fps": 29.908,
+              "gapP50": 33.03,
+              "gapP95": 43.057,
+              "gapP99": 54.013,
+              "maxGap": 85.347,
+              "over34": 116,
+              "gpuP50": 3.202,
+              "gpuP95": 6.984,
+              "elapsedP50": 4.643,
+              "elapsedP95": 9.222,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 300,
+              "fps": 29.92,
+              "gapP50": 33.541,
+              "gapP95": 44.762,
+              "gapP99": 60.169,
+              "maxGap": 83.989,
+              "over34": 127,
+              "gpuP50": 2.79,
+              "gpuP95": 6.53,
+              "elapsedP50": 3.933,
+              "elapsedP95": 8.416,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            }
+          ],
+          "eyes": [
+            [
+              2,
+              19,
+              14
+            ],
+            [
+              -19.399999618530273,
+              3.450000047683716,
+              15
+            ],
+            [
+              -10,
+              9.965001106262207,
+              34
+            ],
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "focused": {
+          "width": 2560,
+          "seconds": 3.5183,
+          "fps": 59.69,
+          "ram": {
+            "Browser": 287056,
+            "GPU": 102224,
+            "Tab": 211568
+          },
+          "items": [
+            {
+              "frames": 210,
+              "fps": 59.609,
+              "gapP50": 16.971,
+              "gapP95": 20.906,
+              "gapP99": 22.816,
+              "maxGap": 36.134,
+              "over34": 1,
+              "gpuP50": 4.951,
+              "gpuP95": 9.821,
+              "elapsedP50": 6.434,
+              "elapsedP95": 11.558,
+              "allocatedMin": 340672512,
+              "allocatedMax": 340672512
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        }
+      },
+      "input": {
+        "drag": {
+          "p50": 16.917,
+          "p95": 32.317,
+          "max": 73.775,
+          "ms": [
+            19.959,
+            23.166,
+            9.851,
+            13.701,
+            16.115,
+            16.917,
+            30.363,
+            73.775,
+            8.664,
+            15.291,
+            17.426,
+            30.281,
+            18.039,
+            42.624,
+            30.674,
+            13.147,
+            15.972,
+            32.317,
+            13.509,
+            12.487,
+            22.337,
+            11.957,
+            15.069,
+            16.991
+          ]
+        },
+        "keyboard": {
+          "p50": 17.367,
+          "p95": 30.835,
+          "max": 49.029,
+          "ms": [
+            14.465,
+            10.105,
+            10.929,
+            17.367,
+            25.307,
+            13.135,
+            14.366,
+            18.08,
+            11.545,
+            20.729,
+            21.982,
+            18.953,
+            25.623,
+            23.029,
+            14.128,
+            30.835,
+            49.029,
+            8.382,
+            12.443,
+            42.654,
+            10.713,
+            19.607,
+            27.986,
+            14.518
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-16T02:45:09.383Z",
+      "mode": "performance",
+      "hashes": {
+        "bin/wa": "0102171dcdd54c899e88a640c3ca4ff78152ed8dcfcbcbbf6ec9ea451abe3073",
+        "bin/wa-server": "f6e2681c3169e977d9cfe2ed203d3565b0141d44e891ac218a774f7eb79986a0",
+        "bin/solstice.node": "bed0eea0dbe5bcc6028c90ac6177f1e2b12e1d520541b47694fd84551abffc44",
+        "web/index.html": "0302618213614a3c3cc2a0c116527341b93499b724cf46636d37dc046a54628d",
+        "web/offline-shell.json": "b3141c59c08621177280cefbb65d56d752ae6783f34c5f215249f3b0522ff226",
+        "standalone": "9ceed62c71f5b4ef38b0e25e43ce8829ebe91cc6e69dd27b03b54b83e9477b1a",
+        "Coast.metal": "a0855f1e3a04b25c259690659c819b859d36850c123322a5bc24f1e140e1ef2a",
+        "Solstice.wa": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+        "uhd.png": "86d80fa29af3e7c8955f6a5fcd37266d2a9a453f777d49c70b46832e198a750e",
+        "four.png": "85dfe6eeefcc00b879857c66186f317d5389acfa681a247cdab700b5c4b9b7db"
+      },
+      "checks": [
+        "Standalone CAMetalLayer using the same scene and shaders at 1080p, 1440p and 2160p",
+        "48 inputs changed the next matching 1920x1080 Metal pose",
+        "Changing canvas position, zoom, direct input and 2560/3840 target sizes with actual WebGPU canvas dimensions",
+        "Reduced motion and overview paused submission and returned to a live preview",
+        "Delete, idle release of the renderer and undo with a fresh live texture",
+        "Four independent views of the scene, one while focused and four again on return"
+      ],
+      "errors": [],
+      "standalone": {
+        "1920": {
+          "frames": 600,
+          "fps": 60.008,
+          "gapP50": 16.96,
+          "gapP95": 20.518,
+          "gapP99": 22.193,
+          "maxGap": 26.154,
+          "over34": 0,
+          "gpuP50": 4.148,
+          "gpuP95": 7.87,
+          "elapsedP50": 5.006,
+          "elapsedP95": 9.18,
+          "allocatedMin": 224821248,
+          "allocatedMax": 233308160
+        },
+        "2560": {
+          "frames": 600,
+          "fps": 59.998,
+          "gapP50": 16.993,
+          "gapP95": 20.729,
+          "gapP99": 22.908,
+          "maxGap": 26.565,
+          "over34": 0,
+          "gpuP50": 4.235,
+          "gpuP95": 8.848,
+          "elapsedP50": 5.112,
+          "elapsedP95": 9.967,
+          "allocatedMin": 276627456,
+          "allocatedMax": 276627456
+        },
+        "3840": {
+          "frames": 600,
+          "fps": 60.007,
+          "gapP50": 17.003,
+          "gapP95": 20.54,
+          "gapP99": 22.886,
+          "maxGap": 24.58,
+          "over34": 0,
+          "gpuP50": 5.969,
+          "gpuP95": 9.892,
+          "elapsedP50": 7.006,
+          "elapsedP95": 11.135,
+          "allocatedMin": 458211328,
+          "allocatedMax": 458211328
+        }
+      },
+      "desktop": {
+        "electron": "44.9.2",
+        "webgpu": "enabled",
+        "compositing": "enabled",
+        "sandbox": true,
+        "packaged": true
+      },
+      "performance": {
+        "preview": {
+          "width": 1280,
+          "seconds": 10.0121,
+          "fps": 29.96,
+          "ram": {
+            "Browser": 336672,
+            "GPU": 115936,
+            "Tab": 295216
+          },
+          "items": [
+            {
+              "frames": 300,
+              "fps": 29.991,
+              "gapP50": 33.332,
+              "gapP95": 44.302,
+              "gapP99": 63.414,
+              "maxGap": 76.097,
+              "over34": 122,
+              "gpuP50": 3.198,
+              "gpuP95": 7.243,
+              "elapsedP50": 5.221,
+              "elapsedP95": 13.09,
+              "allocatedMin": 184221696,
+              "allocatedMax": 187908096
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "moving": {
+          "width": 1280,
+          "seconds": 16.128,
+          "fps": 30.01,
+          "ram": {
+            "Browser": 337024,
+            "GPU": 122256,
+            "Tab": 342624
+          },
+          "items": [
+            {
+              "frames": 484,
+              "fps": 29.998,
+              "gapP50": 33.458,
+              "gapP95": 42.246,
+              "gapP99": 45.27,
+              "maxGap": 55.779,
+              "over34": 198,
+              "gpuP50": 3.263,
+              "gpuP95": 7.38,
+              "elapsedP50": 4.547,
+              "elapsedP95": 9.161,
+              "allocatedMin": 187908096,
+              "allocatedMax": 187908096
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ],
+          "motion": {
+            "x": [
+              10.498214721679688,
+              265.950927734375
+            ],
+            "y": [
+              74.89794921875,
+              208.97166442871094
+            ],
+            "width": [
+              958.0982666015625,
+              1277.739486694336
+            ]
+          }
+        },
+        "active": {
+          "width": 1920,
+          "seconds": 10.0171,
+          "fps": 59.8,
+          "ram": {
+            "Browser": 336224,
+            "GPU": 122880,
+            "Tab": 278384
+          },
+          "items": [
+            {
+              "frames": 599,
+              "fps": 59.825,
+              "gapP50": 16.798,
+              "gapP95": 19.851,
+              "gapP99": 23.353,
+              "maxGap": 45.965,
+              "over34": 1,
+              "gpuP50": 4.024,
+              "gpuP95": 7.39,
+              "elapsedP50": 5.375,
+              "elapsedP95": 8.889,
+              "allocatedMin": 251002880,
+              "allocatedMax": 251002880
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "retina": {
+          "width": 2560,
+          "seconds": 10.0141,
+          "fps": 58.92,
+          "ram": {
+            "Browser": 355504,
+            "GPU": 117616,
+            "Tab": 284192
+          },
+          "items": [
+            {
+              "frames": 590,
+              "fps": 58.872,
+              "gapP50": 17.464,
+              "gapP95": 24.183,
+              "gapP99": 27.534,
+              "maxGap": 37.144,
+              "over34": 1,
+              "gpuP50": 7.418,
+              "gpuP95": 10.863,
+              "elapsedP50": 10.095,
+              "elapsedP95": 15.822,
+              "allocatedMin": 307265536,
+              "allocatedMax": 307265536
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "uhd": {
+          "width": 3840,
+          "seconds": 10.0291,
+          "fps": 59.13,
+          "ram": {
+            "Browser": 347712,
+            "GPU": 112896,
+            "Tab": 273440
+          },
+          "items": [
+            {
+              "frames": 593,
+              "fps": 59.148,
+              "gapP50": 17.297,
+              "gapP95": 23.164,
+              "gapP99": 25.409,
+              "maxGap": 62.578,
+              "over34": 1,
+              "gpuP50": 8.817,
+              "gpuP95": 10.887,
+              "elapsedP50": 10.402,
+              "elapsedP95": 15.561,
+              "allocatedMin": 520699904,
+              "allocatedMax": 520699904
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        },
+        "four": {
+          "width": 768,
+          "seconds": 10.0306,
+          "fps": 120.03,
+          "ram": {
+            "Browser": 289344,
+            "GPU": 104096,
+            "Tab": 208752
+          },
+          "items": [
+            {
+              "frames": 301,
+              "fps": 29.979,
+              "gapP50": 33.52,
+              "gapP95": 42.631,
+              "gapP99": 53.904,
+              "maxGap": 56.736,
+              "over34": 139,
+              "gpuP50": 2.995,
+              "gpuP95": 4.436,
+              "elapsedP50": 4.604,
+              "elapsedP95": 10.086,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 301,
+              "fps": 29.982,
+              "gapP50": 33.757,
+              "gapP95": 43.78,
+              "gapP99": 53.67,
+              "maxGap": 58.242,
+              "over34": 144,
+              "gpuP50": 2.894,
+              "gpuP95": 4.113,
+              "elapsedP50": 3.87,
+              "elapsedP95": 5.945,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 301,
+              "fps": 29.988,
+              "gapP50": 33.922,
+              "gapP95": 45.074,
+              "gapP99": 52.507,
+              "maxGap": 59.538,
+              "over34": 149,
+              "gpuP50": 3.069,
+              "gpuP95": 4.321,
+              "elapsedP50": 3.955,
+              "elapsedP95": 5.742,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            },
+            {
+              "frames": 301,
+              "fps": 29.993,
+              "gapP50": 34.044,
+              "gapP95": 45.877,
+              "gapP99": 54.756,
+              "maxGap": 61.953,
+              "over34": 152,
+              "gpuP50": 2.867,
+              "gpuP95": 4.191,
+              "elapsedP50": 3.844,
+              "elapsedP95": 5.386,
+              "allocatedMin": 194871296,
+              "allocatedMax": 194871296
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ],
+            [
+              2,
+              19,
+              14
+            ],
+            [
+              -19.399999618530273,
+              3.450000047683716,
+              15
+            ],
+            [
+              -10,
+              9.965001106262207,
+              34
+            ]
+          ]
+        },
+        "focused": {
+          "width": 2560,
+          "seconds": 3.5293,
+          "fps": 58.94,
+          "ram": {
+            "Browser": 303904,
+            "GPU": 102352,
+            "Tab": 206752
+          },
+          "items": [
+            {
+              "frames": 208,
+              "fps": 58.975,
+              "gapP50": 17.449,
+              "gapP95": 24.164,
+              "gapP99": 29.391,
+              "maxGap": 33.024,
+              "over34": 0,
+              "gpuP50": 6.328,
+              "gpuP95": 9.524,
+              "elapsedP50": 8.601,
+              "elapsedP95": 14.768,
+              "allocatedMin": 285425664,
+              "allocatedMax": 285425664
+            }
+          ],
+          "eyes": [
+            [
+              -20.299999237060547,
+              12.720000267028809,
+              39
+            ]
+          ]
+        }
+      },
+      "input": {
+        "drag": {
+          "p50": 20.269,
+          "p95": 27.84,
+          "max": 30.081,
+          "ms": [
+            23.876,
+            24.328,
+            23.264,
+            14.999,
+            22.891,
+            8.832,
+            12.342,
+            17.83,
+            20.269,
+            12.639,
+            30.081,
+            25.644,
+            14.49,
+            21.222,
+            29.773,
+            13.313,
+            13.885,
+            22.747,
+            13.741,
+            12.521,
+            27.84,
+            13.599,
+            26.982,
+            25.736
+          ]
+        },
+        "keyboard": {
+          "p50": 18.692,
+          "p95": 29.186,
+          "max": 113.946,
+          "ms": [
+            113.946,
+            25.939,
+            25.329,
+            25.011,
+            10.508,
+            26.269,
+            18.692,
+            22.391,
+            14.744,
+            18.741,
+            8.469,
+            11.39,
+            14.571,
+            12.667,
+            27.532,
+            25.616,
+            11.811,
+            13.024,
+            12.667,
+            41.436,
+            10.288,
+            25.078,
+            14.115,
+            29.186
+          ]
+        }
+      }
+    }
+  ]
+}

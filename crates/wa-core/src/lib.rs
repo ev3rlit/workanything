@@ -1,4 +1,5 @@
 //! Shared document contract. CRDT bytes, not exported JSON, are the source of truth.
+pub mod ade;
 pub mod canvas_ide;
 mod context;
 pub mod design_foundation;
@@ -82,6 +83,7 @@ pub fn is_builtin_kind(kind: &str) -> bool {
             | "ide-project"
             | "ide-file"
             | "ide-view"
+            | "ade"
     )
 }
 
@@ -420,6 +422,7 @@ pub fn validate_objects(items: &[Object]) -> Result<()> {
         if index.insert(item.id.as_str(), item).is_some() {
             return Err(Error("중복 오브젝트 ID".into()));
         }
+        ade::validate(item)?;
         object_views::validate(item)?;
         progressive_ui::validate(item)?;
         ui_design::validate(item)?;

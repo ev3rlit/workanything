@@ -6,6 +6,10 @@
 task desktop:dev
 ```
 
+macOS에서는 Xcode Command Line Tools의 `xcrun clang++`와 Node 설치의 C 헤더로 [천문항](../features/canvas-ade/solstice.md) 모듈을 빌드한다. C++·Metal 소스를 바꾼 뒤에는 실행 명령을 다시 시작한다. 렌더러는 해당 오브젝트가 보일 때 로드된다.
+
+예제 프로젝트로 시작하려면 `task ade:solstice`를 실행하고 **천문항**, **황혼과 렌더링 지표**, **네 시점** 중 하나를 선택한다. 첫 실행 시 `examples/solstice/Solstice.wa`를 `.analysis/solstice/demo/천문항.wa`로 복사하고 이후에는 작업 복사본을 그대로 연다. 이 명령의 프로필은 같은 폴더의 `profile/`이다.
+
 Rust 서버·CLI만 `cargo build --locked -p wa-server -p wa-cli`로 debug 증분 빌드하고 Vite·현재 Electron 소스를 실행한다. 웹 production 빌드나 Electron 패키징은 하지 않는다. 새 npm 의존성을 추가하지 않고 설치된 Electron·Vite를 재사용한다.
 
 - React·CSS 변경은 실행 중인 Electron 창에 즉시 반영한다.

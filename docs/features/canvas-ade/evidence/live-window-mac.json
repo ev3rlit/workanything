@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T20:02:15.346Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "unsupported platform reported before choosing any target, no input or capture, all four zoom levels and stream release"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "dd00fcb102a1c4e7579489718d6709934e7f86f5e8a6e8d4bfe728db831862fa",
+    "target/debug/wa-server": "4d75260d523f4026ecc4e5a79310da062d1b0de763c0410a4bad7ca80034007e",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "window-unsupported.png": "9b7c8fa143158ed91c0d66caed6cb134619a59c5f276bc10c9dfe4b0fedeac79"
+  },
+  "electron": "44.9.2",
+  "passed": true
+}

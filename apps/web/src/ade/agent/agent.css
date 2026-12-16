@@ -1,0 +1,346 @@
+.ade .ade-agent {
+  padding: 16px;
+  gap: 14px;
+}
+.ade .ade-agent > textarea {
+  resize: none;
+  min-height: 66px;
+  padding: 10px 12px;
+  line-height: 1.6;
+}
+.ade .ade-agent > .ade-row select {
+  flex: 1;
+}
+.ade
+  .ade-agent
+  > .ade-row:has(+ .agent-sources:not(:empty):not(:has(.agent-filter))) {
+  padding-right: 42px;
+}
+.ade .agent-sources:not(:has(.agent-filter)) {
+  align-self: flex-end;
+  width: max-content;
+}
+.ade .agent-sources:empty {
+  display: none;
+}
+.ade .agent-sources {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 31px;
+  gap: 6px;
+  margin-top: -45px;
+  pointer-events: none;
+}
+.ade .agent-sources > * {
+  pointer-events: auto;
+}
+.ade .agent-sources:has(.agent-filter) {
+  margin: 0;
+}
+.ade .agent-sources button {
+  border-color: transparent;
+  color: var(--ade-muted);
+}
+.ade .agent-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr));
+  gap: 2px 5px;
+  max-height: 106px;
+  overflow: auto;
+}
+.ade .agent-pick label {
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+  padding: 5px;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.ade .agent-pick label:has(input:checked) {
+  color: var(--ade-accent);
+  background: var(--ade-tint);
+}
+.ade .ade-agent .ade-rights label.agent-grant {
+  display: grid;
+  min-width: 0;
+  min-height: 34px;
+  place-items: center;
+  cursor: pointer;
+}
+.ade .ade-agent .ade-rights label.agent-grant:has(:disabled) {
+  cursor: default;
+}
+.ade .ade-agent .ade-rights > div[data-source-id] {
+  padding-block: 2px;
+}
+.ade .ade-agent .ade-rights > div[data-source-id]:focus-within {
+  background: var(--ade-wash);
+}
+.ade .ade-agent .ade-rights label.agent-grant:hover:not(:has(:disabled)) {
+  background: var(--ade-tint);
+  border-radius: 6px;
+}
+.ade .agent-pick label:hover {
+  background: var(--ade-wash);
+}
+.ade .agent-pick span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade .agent-pick svg,
+.ade .agent-pick input {
+  flex-shrink: 0;
+}
+.ade .ade-agent .agent-filter {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  gap: 7px;
+}
+.ade .ade-agent .agent-filter input {
+  min-width: 0;
+  flex: 1;
+}
+.ade .ade-agent .ade-rights {
+  border: 0;
+  max-height: 205px;
+}
+.ade .ade-agent .ade-rights > div {
+  min-height: 36px;
+  border-bottom: 1px solid var(--ade-line);
+}
+.ade .ade-agent .ade-rights > div:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.ade .ade-agent .ade-rights > div input:not(:disabled) {
+  cursor: pointer;
+}
+.ade .ade-agent .agent-review {
+  align-self: flex-end;
+  min-height: 34px;
+  padding-inline: 17px;
+  margin-top: auto;
+}
+.ade .agent-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ade .agent-summary > strong {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.ade .agent-summary dl {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  font-size: 12px;
+  gap: 5px;
+}
+.ade .agent-summary dl > div {
+  display: contents;
+}
+.ade .agent-summary dt {
+  color: var(--ade-muted);
+}
+.ade .agent-summary dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ade .agent-summary details {
+  border-top: 1px solid var(--ade-line);
+}
+.ade .agent-summary summary {
+  padding-block: 9px;
+  color: var(--ade-fg);
+  overflow-wrap: anywhere;
+}
+.ade .agent-summary summary small {
+  float: right;
+  margin-left: 10px;
+}
+.ade .agent-summary img {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+}
+.ade .agent-summary pre {
+  max-height: 226px;
+  overflow: auto;
+  margin: 0 0 5px;
+}
+.ade .ade-agent .agent-actions {
+  position: sticky;
+  bottom: -16px;
+  background: var(--ade-paper);
+  padding: 10px 0 14px;
+  margin-top: auto;
+}
+.ade .agent-actions > button:first-child {
+  margin-right: auto;
+  border: 0;
+}
+.ade:is(:fullscreen, :popover-open) .ade-agent {
+  width: min(100%, 740px);
+  margin-inline: auto;
+  padding-top: 32px;
+}
+.ade:is(:fullscreen, :popover-open) .ade-agent .ade-rights {
+  max-height: 45dvh;
+}
+.ade:is(:fullscreen, :popover-open) .agent-pick {
+  max-height: clamp(118px, 48dvh, 490px);
+  overscroll-behavior: contain;
+}
+.ade:is(:fullscreen, :popover-open) .ade-agent:has(.ade-rights) .agent-pick {
+  max-height: clamp(96px, 22dvh, 240px);
+}
+@container (width < 445px) {
+  .ade:is(:fullscreen, :popover-open) .ade-agent {
+    padding: 16px;
+  }
+  .ade .ade-agent .ade-rights > div {
+    grid-template-columns: minmax(76px, 1fr) repeat(
+        var(--grants, 4),
+        minmax(39px, 13.5%)
+      );
+    padding-inline: 3px;
+  }
+  .ade .agent-pick label {
+    min-height: 38px;
+  }
+  .ade .agent-review {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .agent-pick label,
+  .ade .ade-rights > div {
+    transition: background 0.16s ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .agent-summary,
+  .ade .agent-pick {
+    animation: ade-agent-new 0.2s ease-out;
+  }
+  @keyframes ade-agent-new {
+    from {
+      opacity: 0.4;
+      transform: translateY(4px);
+    }
+  }
+}
+.ade .agent-cases {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+}
+.ade .agent-cases li {
+  display: grid;
+  gap: 5px;
+}
+.ade .agent-cases .ade-row input:first-child {
+  flex: 1;
+}
+.ade .agent-cases .ade-row input:nth-child(2) {
+  flex: 2;
+}
+.ade .agent-cases button,
+.ade .agent-case-new,
+.ade .agent-comparison button:not(.ade-primary),
+.ade .agent-actions button:not(.ade-primary) {
+  border-color: transparent;
+}
+.ade .agent-cases textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.ade .agent-case-new {
+  align-self: flex-start;
+  color: var(--ade-accent);
+}
+.ade .agent-comparison,
+.ade .agent-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ade .agent-comparison progress {
+  height: 6px;
+  flex: 1;
+  min-width: 50px;
+  max-width: 164px;
+  accent-color: var(--ade-accent);
+}
+.ade .agent-comparison pre {
+  max-height: 232px;
+  overflow: auto;
+  user-select: text;
+  white-space: pre-wrap;
+}
+.ade .agent-comparison-list {
+  border-top: 1px solid var(--ade-line);
+}
+.ade .agent-comparison-list details {
+  border-bottom: 1px solid var(--ade-line);
+  padding: 10px 0;
+}
+.ade .agent-comparison-list summary {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+}
+.ade .agent-comparison-list summary strong {
+  display: inline-block;
+  margin-inline: 3px 14px;
+  color: var(--ade-fg);
+}
+.ade .agent-comparison-list summary small {
+  float: right;
+}
+.ade .agent-comparison-list label {
+  flex-direction: row;
+  line-height: 1.55;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px;
+  cursor: pointer;
+}
+.ade .agent-comparison-list label:has(input:checked) {
+  background: var(--ade-tint);
+  color: var(--ade-fg);
+  border-radius: 6px;
+}
+.ade .agent-comparison-list label span {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ade .agent-comparison-list label input {
+  flex: none;
+  margin-top: 2px;
+}
+.ade .agent-comparison-list details[open] summary {
+  margin-bottom: 6px;
+}
+.ade .agent-actions button:not(.ade-primary) {
+  padding-inline: 7px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .agent-cases li,
+  .ade .agent-parts,
+  .ade .agent-comparison-list details[open] > :not(summary) {
+    animation: ade-agent-new 0.18s ease-out;
+  }
+}

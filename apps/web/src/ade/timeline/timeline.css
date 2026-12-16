@@ -1,0 +1,403 @@
+.ade .ade-film,
+.ade-film-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  outline: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ade .ade-film:focus-visible {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: -3px;
+}
+.ade .ade-film > progress {
+  width: 100%;
+  height: 3px;
+  min-height: 3px;
+}
+.ade .ade-film-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.ade .ade-film-preview {
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: var(--ade-wash);
+  color: var(--ade-muted);
+}
+.ade .ade-film-preview > strong {
+  font-size: clamp(16px, 5cqw, 32px);
+  font-weight: 520;
+}
+.ade .ade-film-stage {
+  display: grid;
+  place-items: center;
+  background: var(--ade-wash);
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  color: var(--ade-muted);
+}
+.ade .ade-film-stage:has(> .ade-wave) {
+  padding: 4%;
+}
+.ade .ade-film-stage:has(img, video) {
+  background: #15191f;
+}
+.ade .ade-film-preview:has(strong) .ade-film-stage {
+  flex: none;
+}
+.ade .ade-film-stage :is(video, img) {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ade .ade-wave {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  color: #4874c9;
+}
+.ade .ade-film-bar {
+  display: flex;
+  gap: 12px;
+  padding: 7px 14px;
+  align-items: center;
+  flex: none;
+}
+.ade .ade-film :is(time, output) {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ade .ade-film time {
+  color: var(--ade-muted);
+}
+.ade .ade-film-bar input {
+  min-width: 0;
+  flex: 1;
+}
+.ade .ade-film-bar button,
+.ade .ade-clip-settings header button,
+.ade .ade-film-mix footer button:not(.ade-primary) {
+  border: 0;
+  padding: 6px 8px;
+}
+.ade .ade-timeline-scroll {
+  overflow: auto;
+  padding: 4px 18px 15px;
+  min-height: 64px;
+  max-height: 35%;
+  flex: none;
+}
+.ade .ade-timeline-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 280px;
+}
+.ade .ade-time-rule {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ade-muted);
+  font-size: 10px;
+  line-height: 18px;
+}
+.ade .ade-wave-region,
+.ade .ade-time-playhead {
+  position: absolute;
+  pointer-events: none;
+  top: 22px;
+  bottom: 0;
+}
+.ade .ade-wave-region {
+  background: #2559d61c;
+  border-inline: 1px solid #2559d6;
+}
+.ade .ade-time-playhead {
+  width: 1.5px;
+  transform: translateX(-1px);
+  background: #c34131;
+}
+.ade .ade-time-playhead:before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  width: 8px;
+  height: 9px;
+  background: #c34131;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}
+.ade .ade-wave-lane,
+.ade .ade-visual-lane {
+  display: flex;
+  background: var(--ade-wash);
+  border-radius: 5px;
+}
+.ade .ade-timeline-track button {
+  border: 1px solid transparent;
+  height: 46px;
+  flex: none;
+  min-width: 2px;
+  overflow: hidden;
+  justify-content: flex-start;
+  padding: 1px;
+  border-radius: 5px;
+  background: var(--ade-tint);
+  font-size: 12px;
+  touch-action: none;
+  user-select: none;
+}
+.ade .ade-visual-lane button {
+  background: #e6eaf1;
+}
+.ade .ade-visual-lane img {
+  max-width: 50%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.ade .ade-visual-lane button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding-inline: 4px;
+}
+.ade .ade-timeline-track .ade-wave-lane button {
+  cursor: crosshair;
+  background: #e1ecfc;
+}
+.ade .ade-timeline-track button:hover:not(:disabled) {
+  background: #d5e4fa;
+}
+.ade .ade-timeline-track button[aria-pressed="true"],
+.ade .ade-film-board button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--ade-accent);
+  border-color: var(--ade-accent);
+  color: var(--ade-accent);
+}
+.ade .ade-clip-settings {
+  container-type: inline-size;
+  display: flex;
+  flex: none;
+  width: clamp(210px, 34cqw, 312px);
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  overflow: auto;
+  border-left: 1px solid var(--ade-line);
+}
+.ade .ade-clip-settings header,
+.ade .ade-cue-actions,
+.ade .ade-voice,
+.ade .ade-film-mix header,
+.ade .ade-film-mix footer,
+.ade .ade-film-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ade .ade-clip-settings header {
+  flex-wrap: nowrap;
+}
+.ade .ade-film strong,
+.ade .ade-cue-sources button {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ade .ade-clip-settings header strong {
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 550;
+}
+.ade .ade-clip-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 8px;
+}
+.ade .ade-clip-fields label,
+.ade .ade-voice label {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ade .ade-film label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+}
+.ade .ade-film :is(.ade-clip-settings, .ade-film-mix) input[type="number"] {
+  padding: 5px;
+}
+.ade .ade-cue-actions button {
+  font-size: 12px;
+}
+.ade .ade-film-board {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(min(172px, 100%), 1fr));
+  gap: 12px;
+  padding: 16px;
+  align-content: start;
+  align-items: start;
+  overflow: auto;
+}
+.ade .ade-film-board button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 6px;
+  gap: 8px;
+  text-align: left;
+  border-radius: 8px;
+}
+.ade .ade-film-board button[aria-current="true"]:not([aria-pressed="true"]) {
+  border-color: #7596e2;
+}
+.ade .ade-film-board span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 3px;
+}
+.ade .ade-film-board img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: var(--ade-wash);
+  border-radius: 4px;
+}
+.ade .ade-film-board :is(small, p) {
+  color: var(--ade-muted);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.ade .ade-film-board p {
+  padding: 0 3px 6px;
+}
+.ade .ade-film-board strong {
+  flex: 1;
+  font-weight: 500;
+}
+.ade .ade-cue-sources {
+  position: absolute;
+  top: 53px;
+  right: 42px;
+  min-width: min(240px, 90%);
+  max-width: min(380px, 90%);
+  max-height: 68%;
+  overflow: auto;
+  background: white;
+  padding: 8px;
+  border: 1px solid var(--ade-line);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px #19273514;
+  z-index: 2;
+}
+.ade .ade-cue-sources > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ade .ade-cue-sources small {
+  color: var(--ade-muted);
+  padding: 6px;
+}
+.ade .ade-cue-sources button {
+  display: block;
+  border: 0;
+  text-align: left;
+}
+.ade .ade-film-mix {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: 12px 18px;
+  gap: 12px;
+}
+.ade .ade-film-mix header {
+  gap: 14px;
+}
+.ade .ade-film-mix header form {
+  flex: 1;
+  min-width: 96px;
+}
+.ade .ade-voice {
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ade-line);
+}
+.ade .ade-voice > span {
+  min-width: 96px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.ade .ade-voice > label:has(input[type="number"]) {
+  width: 76px;
+}
+.ade .ade-film-mix footer {
+  justify-content: space-between;
+  margin-top: auto;
+}
+@container (width<480px) {
+  .ade .ade-film-main {
+    flex-direction: column;
+  }
+  .ade .ade-film-main > .ade-clip-settings {
+    width: 100%;
+    max-height: 50%;
+    border: 0;
+    border-top: 1px solid var(--ade-line);
+  }
+  .ade .ade-film-main .ade-film-stage {
+    min-height: 90px;
+  }
+  .ade .ade-film-bar {
+    gap: 6px;
+    padding-inline: 6px;
+  }
+  .ade .ade-film-bar time {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .ade-clip-settings,
+  .ade .ade-cue-sources {
+    animation: ade-clip-open 0.16s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .ade .ade-timeline-track button,
+  .ade .ade-film-board button {
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+}
+@keyframes ade-clip-open {
+  from {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

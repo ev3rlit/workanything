@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-14T18:40:50.988Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "CSV → math → plot, identical inputs require explicit rerun, saved subgraph with different SQLite input",
+    "two distinct concurrent CLI requests, exact approved source versions, TS type check + true, analyst → report without SQL text",
+    "concept 3 → procedural model → saved viewer object → real WebGL render",
+    "statistical report gated by verification, exported file byte comparison, reopen .wa and call function with first dataset"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "18d95a5ad310d0ac367efb598d755efd085dd886a910385811aabf945f9c433a",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+    "workflow-plot.png": "af3e3cae2b264315ff2299d6fe905b3fca2e000840454390b3fc2312ae211825",
+    "developer-request.json": "3cf2de28095efc0327a08df1da7df7767a8f41ad67332099aa18151c7444f4fa",
+    "analyst-request.json": "7df3b072235a2b4fe27a24fc98e2b2b57173f3c0bcb2bff10956eafb89515205",
+    "workflow-developer.png": "e414f466e94e702b9d26630b722237bd6971d4c7b53e36c576b007e2a75664e8",
+    "workflow-rendered.png": "08a5a4129ae6d005eff52ecb02749bce427afbf25c27d8f7acd08af5d1bf6107",
+    "report.md": "42f5fe500a353a80f42b46da231ba9a5b659ac4c16d17a7fd6fccb1831166b2c",
+    "workflow-report.png": "60f150dd23e6a51a54b47b11f476bdeb7526cbd5dfec1a248324619edc456f03"
+  },
+  "electron": "44.9.2",
+  "programs": {
+    "sheet": "e27e891c2ff3ecc19ed51bea8d96085d61043202869864643b0e83ca3852089a",
+    "fn": "e28cfd7d5a33cf6d7f2bc21ec87427d8e2f25a608679029656eec86954f79d47",
+    "build": {
+      "artifactHash": "0434c38825c8019ccd428e7109d46396313ee5bf51da930ef684c20a98cae901",
+      "sourceHash": "18367d85f8afd493abf054e862612bd5d10f8e51d907fdf579a82b6aa7709e2d",
+      "value": true,
+      "version": "6.0.3"
+    },
+    "character": "adba34636358a068009782b02d3a840168a76186a9b833bebc5e84f81c3db9c5"
+  },
+  "passed": true
+}

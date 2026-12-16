@@ -1,4 +1,5 @@
 import type { CanvasObject } from "./document";
+import { aroundStack, socket, stacked, wirePath } from "./ade/channels/curve";
 export type InkPoint = { x: number; y: number };
 export const MAX_INK_POINTS = 2048;
 /** Native pointer samples become ordinary editable path points; no fitting algorithm is substituted. */
@@ -60,18 +61,40 @@ export function connectorGeometry(
 ) {
   const from = objects.find((value) => value.id === object.data.fromId),
     to = objects.find((value) => value.id === object.data.toId);
+  const generated = object.data.adeGenerated === true;
+  const vertical = !!(
+    (generated || object.data.channel) &&
+    from &&
+    to &&
+    stacked(from, to)
+  );
+  if (vertical && from && to && generated && !object.data.channel) {
+    const detour = aroundStack(
+      from,
+      to,
+      objects.filter(
+        (o) =>
+          !o.parentId &&
+          !o.data.hidden &&
+          !["connector", "section", "group", "canvas-info"].includes(o.kind),
+      ),
+      object.data.relation,
+    );
+    if (detour) return detour;
+  }
   const start = from
-    ? { x: from.x + from.width, y: from.y + from.height / 2 }
+    ? socket(from, false, vertical ? to : undefined)
     : { x: object.x, y: object.y };
   const end = to
-    ? { x: to.x, y: to.y + to.height / 2 }
+    ? socket(to, true, vertical ? from : undefined)
     : { x: object.x + object.width, y: object.y + object.height };
   const middle = (start.x + end.x) / 2;
   return {
     start,
     end,
     label: { x: middle, y: (start.y + end.y) / 2 - 10 },
-    d: `M${start.x} ${start.y} C${middle} ${start.y},${middle} ${end.y},${end.x} ${end.y}`,
+    ...(vertical ? { vertical } : {}),
+    d: wirePath(start, end, vertical),
   };
 }
 function isCanvasNode(value: unknown): value is CanvasObject {

@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-15T16:46:18.570Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "reviewed bytes match real download and credential-free CLI input, private canary excluded",
+    "rejected ungranted proposal and paused response; resumed receipt matches SHA-256",
+    "actual loopback model response, free-form quality not graded",
+    "separate reviewed result, three source edges, originals intact, duplicate refused",
+    "Electron close, reopen .wa, readback result, receipt and excluded note"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "73a1947a6029c9bdc408ed00ff34aefc4bd39cc241c918c5855cafa2d2330c00",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "7cf5ae96e2d5646fffd2104f072daede442a03a1676baf0f51c35518642d9e4f",
+    "agent-selection.png": "3c273484906bb3366bdf151ea31692567928b607dec788c8a40538148ae1f1ed",
+    "agent-result.png": "d778c76431c23bec10a71827d04a55766559196a3be510c79e4beffd198f2caf"
+  },
+  "electron": "44.9.2",
+  "request": {
+    "inputs": [
+      {
+        "kind": "markdown",
+        "sha256": "f667363f0646250f24732f033786a545c95015ea0d9c460e164e24e2d5c94899"
+      },
+      {
+        "kind": "table",
+        "sha256": "13d45e31d125aacff4ef6460528c6bb9a5feb5cca895ade82250d0e712af4aaa"
+      }
+    ],
+    "hash": "47292d96fdd7cdd13ff661f4db2c16e73c3e55b2ea7f1bf4b390b008bf954243"
+  },
+  "model": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "status": "complete",
+    "text": "- 성공하면 승리 가능\n- 성공하면 승리 가능"
+  },
+  "passed": true
+}

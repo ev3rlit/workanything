@@ -232,8 +232,14 @@ export default function TeamCanvasTools({
   useEffect(() => {
     const open = (event: Event) => {
       const detail = (event as CustomEvent).detail;
-      if (enabled && detail?.canvasId === session.canvasId)
+      if (!enabled || detail?.canvasId !== session.canvasId) return;
+      if (Array.isArray(detail.items)) {
+        const eligible = new Set(frames.map((frame) => frame.id));
+        const order = [...new Set<string>(detail.items)];
+        if (order.length && order.every((id) => eligible.has(id))) start(order);
+      } else if (typeof detail.objectId === "string") {
         start([detail.objectId]);
+      }
     };
     window.addEventListener("workanything:ui-design-viewer", open);
     const exit = (event: Event) => {
@@ -248,7 +254,7 @@ export default function TeamCanvasTools({
       window.removeEventListener("workanything:ui-design-viewer", open);
       window.removeEventListener("workanything:ui-design-viewer-exit", exit);
     };
-  }, [enabled, session, start, stop]);
+  }, [enabled, session, start, stop, frames]);
   useEffect(() => {
     if (!enabled) return;
     // The shared presence transport throttles continuous motion and flushes its final value.
@@ -456,6 +462,7 @@ export default function TeamCanvasTools({
     >
       <button
         className="icon-button presentation-trigger"
+        data-empty={!frames.length || undefined}
         ref={trigger}
         aria-label="발표 시작"
         aria-description={

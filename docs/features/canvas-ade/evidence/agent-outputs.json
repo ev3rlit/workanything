@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-14T22:49:18.118Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "actual local coder, write grant required, repeated literal refused, only two changed lines shown; stale source and modified proposal blocked before adoption; undo/redo restored text and history",
+    "extract JSON from table with the same loopback server; one explicit key bound to a meter by keyboard; undo/redo includes binding, changed output clears data, restart restores value without new AI calls or duplicate meters"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "2f4a8914bf8d877faa03c17d4dece64cbdb10cafd9b3041d487c47e7ca114de2",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "edit-request.json": "faa2e53741939710700103e398f319dbabe764610ddee842a981e259d7c03b80",
+    "answer-change.png": "776ff7086999f230062ac9dfa93b2cf52d79eec2006b4391c0eba4a87526202f",
+    "answer-stale.png": "33c7af7aa35e0ecf202e2ede6a9e1aaab9786a3312cc9fe02ea6df6d254dc31f",
+    "extract-request.json": "39f7bb1c7954c9340d65bae5e8c138f60859ab6d83c05a4e5e70078527839346",
+    "answer-fields.png": "6c3a24792d8c5fa6f448c8ea82ee579474d64b9ebd0a0b65bd00d077377a30c9",
+    "answer-meter.png": "992c243be85efdc927a048303201c1560ff9d3c42674fb02f3cfed32a55e3bed"
+  },
+  "electron": "44.9.2",
+  "structured": {
+    "model": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "answer": "The critical value has been changed from 0.18 to 0.21.",
+    "before": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+    "after": "96e8ce5350f3cc6aec4e8676e3a9776c242a4db955fbbe321696742c19748d39",
+    "changesHash": "1c4dcaad6966052912be24f224b34c7a3e80063948ad44ca9a5b1222e9acd5aa",
+    "extracted": {
+      "atk": 150,
+      "hp": 1200
+    },
+    "published": {
+      "hp": 1200
+    }
+  },
+  "passed": true
+}

@@ -1,6 +1,6 @@
 ---
 name: workanything
-description: Use WorkAnything canvases and local .wa project files through the wa CLI. Use when the user asks to open or edit a single-file WorkAnything project, inspect or change canvas objects, create or revise interactive HTML tools with GPT Intelligence UI, plan or review on a canvas, modify selected UI design elements, or edit managed IDE files. Preserve shared editing, undo, and the selected file or server authority.
+description: Use WorkAnything canvases and local .wa project files through the wa CLI. Use when the user asks to open or edit a single-file WorkAnything project, inspect or change canvas objects, create or revise interactive HTML tools with GPT Intelligence UI, plan or review on a canvas, modify selected UI design elements, edit managed IDE files, review ADE agent requests and alternatives, or connect typed object channels. Preserve shared editing, undo, and the selected file or server authority.
 ---
 
 # WorkAnything
@@ -21,6 +21,7 @@ description: Use WorkAnything canvases and local .wa project files through the w
 
 | 요청 | 읽을 자료 |
 | --- | --- |
+| ADE 에이전트 요청 검토·응답, 대안 비교, 오브젝트 데이터 채널 | [에이전트와 채널](references/canvas-ade.md) |
 | 작동하는 비교 도구·계산기·필터·시뮬레이션·인터랙티브 설명 생성/수정 | 내부 스킬 [wa-gpt-intelligence-ui](references/wa-gpt-intelligence-ui/SKILL.md) |
 | 로컬 `.wa` 프로젝트 파일 열기·생성·캔버스 조회/편집 | [단일 파일 프로젝트](references/project-files.md), 본문 변경은 [캔버스 읽기·변경](references/canvas.md) |
 | 캔버스에 기획·메모·오브젝트 추가, 본문 수정, 프레임 검토·댓글 | [캔버스 읽기·변경](references/canvas.md) |

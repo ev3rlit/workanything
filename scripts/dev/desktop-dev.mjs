@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
+import { constants } from "node:fs";
+import { copyFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createServer as createTcpServer } from "node:net";
 import { createServer } from "vite";
+import { buildSolstice } from "./solstice-build.mjs";
 import {
   superviseDesktop,
   watchDesktopSources,
@@ -12,6 +15,24 @@ import {
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(import.meta.url);
+const demo = process.argv[2] === "solstice";
+const demoDir = path.join(root, ".analysis/solstice/demo");
+const project = path.join(demoDir, "천문항.wa");
+if (demo) {
+  if (process.platform !== "darwin")
+    throw Error("천문항 실시간 탐색에는 macOS와 Metal이 필요합니다.");
+  await mkdir(demoDir, { recursive: true, mode: 0o700 });
+  try {
+    await copyFile(
+      path.join(root, "examples/solstice/Solstice.wa"),
+      project,
+      constants.COPYFILE_EXCL,
+    );
+  } catch (e) {
+    if (e.code !== "EEXIST") throw e;
+  }
+  console.log("천문항 예제 · " + project);
+}
 const port = Number(process.env.WA_DEV_PORT ?? 5173);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw new Error("WA_DEV_PORT는 1~65535 포트 번호여야 합니다.");
@@ -83,6 +104,7 @@ try {
   else if (result.code !== 0)
     throw new Error(`Rust 빌드 실패 (${result.code ?? result.signal})`);
   else {
+    buildSolstice();
     const selectedPort =
       process.env.WA_DEV_PORT === undefined ? await availablePort(port) : port;
     vite = await createServer({
@@ -105,6 +127,9 @@ try {
         ...process.env,
         WA_DESKTOP_DEV_URL: `http://127.0.0.1:${address.port}`,
         WA_DESKTOP_DEV_SUPERVISED: "1",
+        ...(demo
+          ? { WA_DESKTOP_DEV_PROFILE: path.join(demoDir, "profile") }
+          : {}),
       };
       delete env.ELECTRON_RUN_AS_NODE;
       stopSourceWatch = await watchDesktopSources(
@@ -120,11 +145,15 @@ try {
       else
         supervisor = superviseDesktop({
           launch: () =>
-            launch(require("electron"), [path.join(root, "apps/desktop")], {
-              env,
-              stdio: ["pipe", "inherit", "inherit"],
-              detached: process.platform !== "win32",
-            }),
+            launch(
+              require("electron"),
+              [path.join(root, "apps/desktop"), ...(demo ? [project] : [])],
+              {
+                env,
+                stdio: ["pipe", "inherit", "inherit"],
+                detached: process.platform !== "win32",
+              },
+            ),
           onRestart: () =>
             console.log(
               "Electron 소스 변경 · 저장/종료를 기다린 뒤 같은 프로필로 다시 엽니다.",

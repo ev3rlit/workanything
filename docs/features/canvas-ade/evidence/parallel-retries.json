@@ -1,0 +1,62 @@
+[
+  {
+    "name": "retry-360",
+    "results": [
+      {
+        "status": "failed",
+        "head": "The input document provides the following information:\n\n- **Input ID**: de9e8662-531c-4c92-a73e-e6c6",
+        "sha256": "7919fcb2358428f2eabd3401d3f77e2058b71b80a4a07e2e4140be62ed25ee39"
+      },
+      {
+        "status": "complete",
+        "head": "\"HP in the input is greater than the expected value.\"",
+        "sha256": "e7eed7de825c861c2788941ceb96599606be4783a8f89606ff300a4c2d068b71"
+      },
+      {
+        "status": "failed",
+        "head": " The user's goal is to compare HP in the input. They have two concise lines of text:\n\n\"승률과 조정 근거를 남깁",
+        "sha256": "bdc4e14d6abb37bafde549e5e5a03104231af16d8145243210aa342774d152d3"
+      }
+    ]
+  },
+  {
+    "name": "retry-1024",
+    "results": [
+      {
+        "status": "failed",
+        "head": "The input document provides the following information:\n\n- **Input ID**: de9e8662-531c-4c92-a73e-e6c6",
+        "sha256": "9d9a7aa39335137b3eaa927eb6dea92453a1e41273d6eba3250989a813c47026"
+      },
+      {
+        "status": "complete",
+        "head": "\"HP in the input is greater than the expected value.\"",
+        "sha256": "e7eed7de825c861c2788941ceb96599606be4783a8f89606ff300a4c2d068b71"
+      },
+      {
+        "status": "failed",
+        "head": " The user's goal is to compare HP in the input. They have two concise lines of text:\n\n\"승률과 조정 근거를 남깁",
+        "sha256": "09c7271e2c5c3eab7d70281c2dcc5c8f8154761fa0742f1faf33a60f8e8214d4"
+      }
+    ]
+  },
+  {
+    "name": "clean-360",
+    "results": [
+      {
+        "status": "complete",
+        "head": "- Keeper's speed: 3.2\n- Player's speed: 1.85",
+        "sha256": "85dae0ee361b9af1f3454dcaad48d5925c361415c7686f76b2a53f8c2620eb57"
+      },
+      {
+        "status": "complete",
+        "head": "HP in the input is 1200.",
+        "sha256": "b0a5d5072ac7bbfb21a697beb56a74f9b0c8c4fdb96805d94b5a45e96343d434"
+      },
+      {
+        "status": "complete",
+        "head": " The HP value in the input is 980. The HP value in the input is 162. The HP value in the input is 3.",
+        "sha256": "514cb235eb1747bda8eb1e09ddaf906aff066ec9927ef080c82c22233484642c"
+      }
+    ]
+  }
+]

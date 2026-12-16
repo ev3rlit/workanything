@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-14T19:47:58.098Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "HTTP in four zoom levels, waited for the real server before cancellation, preserved the unsaved private form in memory, explicitly published one reply and linked only the status, reopened without private state"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "4f38bd96cf4127205bbe1c84e48a743ea838c71a6385ea62f1f5a6928d31f7b7",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "request-metric.png": "40d07e118aba56c8f84b2bf4717fd93320816635618150cb38cf4c3aaec0e4d3"
+  },
+  "electron": "44.9.2",
+  "api": {
+    "calls": 2,
+    "cancelled": 1,
+    "status": 202,
+    "secretPersisted": false
+  },
+  "passed": true
+}

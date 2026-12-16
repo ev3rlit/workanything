@@ -856,7 +856,9 @@ small,
 }
 .canvas-surface {
   position: relative;
-  overflow: hidden;
+  /* The camera owns pan/zoom. Focusing a nested editor may scroll its
+     inspector but must never pan the transformed world behind the camera. */
+  overflow: clip;
   flex: 1;
   touch-action: none;
   background-color: var(--canvas);
@@ -1397,6 +1399,22 @@ small,
   gap: 8px;
   color: #63718b;
   font-size: 11px;
+}
+.extension-fallback {
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.extension-fallback strong {
+  color: #202631;
+  font-size: 14px;
+}
+.extension-fallback > * {
+  flex: none;
+  max-width: 100%;
+}
+.extension-fallback summary {
+  cursor: pointer;
 }
 .object-fallback pre {
   font-size: 10px;

@@ -1,4 +1,15 @@
+import { createPortal } from "react-dom";
 import {
+  ArrowRight,
+  Globe,
+  MousePointer2,
+  Scan,
+  Square,
+  RefreshCw,
+} from "lucide-react";
+import { StreamControls } from "./ade/live/visibility";
+import {
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -162,7 +173,9 @@ function browserRecord(
             enabled: false,
             localOwner: false,
             loading: false,
-            error: "운영자가 실행 host와 별도 BrowserHost를 연결해야 합니다.",
+            error: cap.deviceOwned
+              ? "이 기기의 Chrome 또는 Chromium 설치를 확인하세요."
+              : "기기 실행을 연결해 주세요.",
             sessions: [],
             active: null,
           });
@@ -514,6 +527,7 @@ export function BrowserContent({
   onFailure,
   onEscape,
 }: Props) {
+  const stream = useContext(StreamControls);
   const callbacks = useRef({ onFrame, onFailure, onEscape });
   callbacks.current = { onFrame, onFailure, onEscape };
   const { record, state } = useBrowser(object, session),
@@ -646,8 +660,8 @@ export function BrowserContent({
     snapshotSurface,
   ]);
   useEffect(() => {
-    if (!active?.canControl) setMode("move");
-  }, [active?.canControl]);
+    if (!active?.canControl || stream?.editing === false) setMode("move");
+  }, [active?.canControl, stream?.editing]);
   const send = (value: Record<string, unknown>) =>
     void record.act(value).catch(() => {});
   const point = (clientX: number, clientY: number) => {
@@ -674,6 +688,37 @@ export function BrowserContent({
   };
   const snapshot = object.data.snapshot as
     { url?: string; source?: Source; observedAt?: string } | undefined;
+  const quick =
+    stream?.slot && stream.editing
+      ? createPortal(
+          <AddressBar
+            {...{ record, state, session, object, readOnly, mode }}
+            change={(next) => {
+              setMode(next);
+              if (next === "interact")
+                keyboard.current?.focus({ preventScroll: true });
+            }}
+          />,
+          stream.slot,
+        )
+      : null;
+  if (!active && stream)
+    return (
+      <div className="browser-content wa-stream-body">
+        {quick}
+        {snapshot?.url ? (
+          <Media
+            object={{ ...object, kind: "image", data: { url: snapshot.url } }}
+            session={session}
+          />
+        ) : (
+          <div className="wa-stream-idle">
+            <Globe size={25} />
+            <span>{stream.editing ? state.error : object.title}</span>
+          </div>
+        )}
+      </div>
+    );
   if (!active)
     return (
       <div className="browser-content">
@@ -699,39 +744,42 @@ export function BrowserContent({
     );
   return (
     <div className="browser-content">
-      <div
-        className="browser-bar"
-        onPointerDown={(event) => event.stopPropagation()}
-      >
-        <span title={active.publicUrl}>
-          {active.shared ? "팀 공유" : "개인"} ·{" "}
-          {active.canControl ? "내 입력" : "관찰 전용"} ·{" "}
-          {snapshotSurface
-            ? "HTTP snapshot 자원 필터"
-            : sourceLabel(active.source)}
-        </span>
-        {!snapshotSurface ? (
-          <button
-            aria-pressed={mode === "interact"}
-            disabled={!active.canControl}
-            onClick={() => {
-              setMode(mode === "interact" ? "move" : "interact");
-              keyboard.current?.focus({ preventScroll: true });
-            }}
-          >
-            페이지 조작
-          </button>
-        ) : null}
-        {!snapshotSurface ? (
-          <button
-            aria-pressed={mode === "pick"}
-            disabled={!active.canControl}
-            onClick={() => setMode(mode === "pick" ? "move" : "pick")}
-          >
-            요소 선택
-          </button>
-        ) : null}
-      </div>
+      {quick}
+      {!stream ? (
+        <div
+          className="browser-bar"
+          onPointerDown={(event) => event.stopPropagation()}
+        >
+          <span title={active.publicUrl}>
+            {active.shared ? "팀 공유" : "개인"} ·{" "}
+            {active.canControl ? "내 입력" : "관찰 전용"} ·{" "}
+            {snapshotSurface
+              ? "HTTP snapshot 자원 필터"
+              : sourceLabel(active.source)}
+          </span>
+          {!snapshotSurface ? (
+            <button
+              aria-pressed={mode === "interact"}
+              disabled={!active.canControl}
+              onClick={() => {
+                setMode(mode === "interact" ? "move" : "interact");
+                keyboard.current?.focus({ preventScroll: true });
+              }}
+            >
+              페이지 조작
+            </button>
+          ) : null}
+          {!snapshotSurface ? (
+            <button
+              aria-pressed={mode === "pick"}
+              disabled={!active.canControl}
+              onClick={() => setMode(mode === "pick" ? "move" : "pick")}
+            >
+              요소 선택
+            </button>
+          ) : null}
+        </div>
+      ) : null}
       {state.error || error ? (
         <p role="alert" className="browser-error">
           {state.error || error}
@@ -939,13 +987,152 @@ export function BrowserContent({
           }}
         />
       </div>
-      <div className="browser-state">
-        {mode === "move"
-          ? "프레임 조작 · 내부 조작은 페이지 조작 버튼"
-          : "내부 조작 · Escape로 캔버스에 돌아가기"}{" "}
-        · 최대 2fps
-      </div>
+      {!stream ? (
+        <div className="browser-state">
+          {mode === "move"
+            ? "프레임 조작 · 내부 조작은 페이지 조작 버튼"
+            : "내부 조작 · Escape로 캔버스에 돌아가기"}{" "}
+          · 최대 2fps
+        </div>
+      ) : null}
     </div>
+  );
+}
+function AddressBar({
+  record,
+  state,
+  session,
+  object,
+  readOnly,
+  mode,
+  change,
+}: Props & {
+  record: RecordValue;
+  state: RecordState;
+  mode: string;
+  change: (next: "move" | "interact" | "pick") => void;
+}) {
+  const active = state.active;
+  const [url, setUrl] = useState(""),
+    [busy, setBusy] = useState(false),
+    [issue, setIssue] = useState("");
+  const stored = object.data.browser as
+    { publicUrl?: string; workspaceId?: string } | undefined;
+  const edit = !!(
+    state.enabled &&
+    !readOnly &&
+    session.editable &&
+    !object.data.locked
+  );
+  useEffect(() => {
+    setUrl(active?.publicUrl ?? stored?.publicUrl ?? "");
+  }, [active?.id, active?.publicUrl, stored?.publicUrl]);
+  const run = async (action: () => Promise<unknown>) => {
+    if (!edit || busy) return;
+    try {
+      setBusy(true);
+      setIssue("");
+      await action();
+    } catch (e) {
+      setIssue(e instanceof Error ? e.message : "실행할 수 없습니다.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const disabled =
+    !edit || busy || !(active ? active.canControl : state.localOwner);
+  const label = active ? "URL로 이동" : "개인 브라우저 시작";
+  return (
+    <form
+      className="wa-web-controls"
+      onSubmit={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (disabled || !url.trim()) return;
+        void run(() =>
+          active
+            ? record.act({ type: "navigate", url })
+            : record.create({
+                objectId: object.id,
+                url,
+                device: "desktop",
+                workspaceId: stored?.workspaceId,
+                shared: false,
+              }),
+        );
+      }}
+    >
+      <input
+        type="url"
+        aria-label="웹 주소"
+        placeholder="https://"
+        autoComplete="off"
+        spellCheck={false}
+        required
+        value={url}
+        disabled={disabled}
+        onChange={(e) => {
+          setIssue("");
+          setUrl(e.target.value);
+        }}
+      />
+      {active && url === active.publicUrl ? (
+        <button
+          type="button"
+          title="다시 로드"
+          aria-label="다시 로드"
+          disabled={disabled}
+          onClick={() => void run(() => record.act({ type: "reload" }))}
+        >
+          <RefreshCw size={15} />
+        </button>
+      ) : (
+        <button
+          title={label}
+          aria-label={label}
+          disabled={disabled || !url.trim()}
+        >
+          <ArrowRight size={16} />
+        </button>
+      )}
+      {active?.shared ? <small>팀 공유</small> : null}
+      {active ? (
+        <>
+          <button
+            type="button"
+            title="페이지 조작"
+            aria-label="페이지 조작"
+            aria-pressed={mode === "interact"}
+            disabled={disabled}
+            onClick={() => change(mode === "interact" ? "move" : "interact")}
+          >
+            <MousePointer2 size={16} />
+          </button>
+          <button
+            type="button"
+            title="요소 선택"
+            aria-label="요소 선택"
+            aria-pressed={mode === "pick"}
+            disabled={disabled}
+            onClick={() => change(mode === "pick" ? "move" : "pick")}
+          >
+            <Scan size={16} />
+          </button>
+          {active.canManage && !readOnly ? (
+            <button
+              type="button"
+              title="브라우저 종료"
+              aria-label="브라우저 종료"
+              disabled={busy}
+              onClick={() => void run(() => record.remove())}
+            >
+              <Square size={15} />
+            </button>
+          ) : null}
+        </>
+      ) : null}
+      {issue ? <span role="alert">{issue}</span> : null}
+    </form>
   );
 }
 export default function BrowserPanel({

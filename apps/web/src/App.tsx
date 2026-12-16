@@ -17,7 +17,6 @@ import { useEditorPanels } from "./useEditorPanels";
 import {
   ArrowLeft,
   Check,
-  ChevronDown,
   ChevronRight,
   CircleAlert,
   Cloud,
@@ -74,6 +73,7 @@ import AccountSettings from "./AccountSettings";
 import { renamePersonalCanvas } from "./personalStore";
 import { objectSearchText, revealObject } from "./objectSearch";
 import { DocumentSession } from "./document";
+import { frameNewWorkspace } from "./ade/opening";
 import {
   CANVAS_TEMPLATES,
   loadCanvasTemplateObjects,
@@ -958,6 +958,12 @@ export function Editor({
                 : "팀 서버에 동기화됨";
   const quietSaved = quietSaveState(state, session.personal);
   const shareLabel = session.personal ? "팀에 공유" : "공유";
+  const hasAde = useMemo(
+    () =>
+      allowedView &&
+      state.objects.some((o) => o.kind === "ade" && !o.data.hidden),
+    [allowedView, state.objects],
+  );
   const appliedPeers = state.peers.filter(
     (peer) => peer.appliedRevision === state.revision && !!state.revision,
   ).length;
@@ -1022,11 +1028,15 @@ export function Editor({
           target={dock?.header}
           show={!dock || dock.contextActive}
         >
-          <header className="editor-header">
+          <header
+            className="editor-header"
+            data-ade-canvas={hasAde || undefined}
+          >
             <div className="header-start">
               <button
                 className="icon-button"
                 aria-label="문서함으로"
+                title="문서함으로"
                 onClick={onDashboard}
               >
                 <ArrowLeft size={17} />
@@ -1035,6 +1045,7 @@ export function Editor({
                 ref={leftToggle}
                 className="icon-button"
                 aria-label="프로젝트 패널 열기/닫기"
+                title="프로젝트 패널 열기/닫기"
                 aria-expanded={dock ? dock.toolVisible("explorer") : leftOpen}
                 onClick={() => {
                   if (dock) {
@@ -1053,8 +1064,7 @@ export function Editor({
                 title="캔버스 이름 변경"
                 disabled={!allowedView || !session.editable}
               >
-                {canvas.title}
-                <ChevronDown size={13} />
+                <span>{canvas.title}</span>
               </button>
               <span
                 className={`save-status ${quietSaved ? "save-quiet" : ""} status-${session.personal ? (state.localError ? "denied" : state.localStored ? "personal" : "connecting") : state.connection}`}
@@ -1138,6 +1148,18 @@ export function Editor({
                       <br />
                       {statusText}
                     </p>
+                    {hasAde ? (
+                      <button
+                        className="ade-compact-share"
+                        onClick={() => {
+                          close();
+                          onShare();
+                        }}
+                      >
+                        <Share2 size={16} />
+                        {shareLabel}
+                      </button>
+                    ) : null}
                     {projectMenu?.(close)}
                     <button
                       disabled={!allowedView}
@@ -1499,6 +1521,8 @@ export function Editor({
                 editRequest={editRequest}
                 onOpenComments={openComments}
                 commandActive={!dock || dock.contextActive}
+                restoreTools={dock?.restoreTools}
+                navigatorHost={dock?.navigator}
                 onOpenInspector={() => {
                   if (dock) dock.openTool("inspector");
                   else setRightOpen(true);
@@ -2560,7 +2584,10 @@ function WorkspaceApp({
               setCanvas(null);
               setDashboardOpen(true);
             } else if (prompt.type === "canvas") {
-              const initialObjects = await loadCanvasTemplateObjects(template);
+              const initialObjects = await loadCanvasTemplateObjects(template, {
+                project: projectId,
+                personal: false,
+              });
               if (prompt.category)
                 initialObjects.push({
                   id: CANVAS_INFO_ID,
@@ -2589,6 +2616,8 @@ function WorkspaceApp({
                 { title, ...(initialObjects.length ? { initialObjects } : {}) },
               );
               setCanvases((current) => [...current, result.canvas]);
+              if (template === "ade-game")
+                frameNewWorkspace(result.canvas.id, initialObjects);
               selectCanvas(result.canvas);
             } else if (prompt.type === "rename-project") {
               await api(`/projects/${projectId}`, auth.token, "PATCH", {

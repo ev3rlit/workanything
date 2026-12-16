@@ -1,0 +1,662 @@
+{
+  "at": "2026-12-14T23:17:14.755Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "1 · personal project with original world, keeper description, stats, victory conditions and target interval",
+    "explicit call with one authorized WebP and original brief, previously generated ImageGen files prepared with external SDK, wrong file refused before changes, out-of-order matching by digest, original bytes re-read from project, single undo/redo",
+    "reference and three options together in focus mode; selected by arrow key; authored reason, provenance and new asset linked to the response",
+    "3–4 · selected image → procedural character → 3D view; source hashes, rotation, animation frames, material, shader and explicit scene binding",
+    "5 · same 3D model and scene explicitly reviewed by local coder alongside the authorized TS entry; accepted the literal diff separately",
+    "6–7 · Three.js compiled and ran with the selected model and new TS; keyboard movement, choice and action, no overlay controls; separate HP channel and three CSV sliders matched recorded inputs",
+    "8–10 · reviewed local model plan with seed and count → four isolated 10,000 runs, independent seed/percentile/distribution checks and an actual failure seek, playback and saved tape",
+    "11 · selected a single measured alternative by distance to the target midpoint; remeasurement signature matches, all original arms retained",
+    "12 · closed and reopened the same .wa, compared inputs, files, TS, model, recorded play, trial data and adoption reasons; no automatic execution, explicit baseline rerun matches"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "dd802a8006d9ad055dbe46d6aba3b513d40c37f3f41a18b85748943256f652a1",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "art-review-request.json": "9ccb976f7615dceb8ddbc0ab1cdd218bba0dc4054b9e6ee0064838faa83ade43",
+    "response-compare.png": "90a7c57ea75da8c4e805a7cd2dc98370f67ace992a99b7d9764cbfe4712acbbd",
+    "response-chosen.png": "dea3db40cb215d75af0324606e86185e53b9a92bf81a655b98ad9d1476eb5f1b",
+    "response-art.png": "e4fdf2838ceaf8358c2dd213aa2ca85ec422a5d80ee6b3748a51ea1ec29f1027",
+    "journey-inspection.png": "4eab2d63e82658e5173cd16b917c58e03bff8ad6ad94556038273738b634ec4c",
+    "typescript-request.json": "b3416cdf34481840046b544f874e3e17738a9b245cf05103e16b9959306002fb",
+    "journey-review.png": "08ee7b466d95bd53af1bb83a4d93469c0fb8848a2e55ea8b493e8349fa838e41",
+    "journey-stage.png": "d29907065265efca098b30bebbe82f30451445eea7b9f95512d6d3505135e1bb",
+    "journey-live.png": "c5ca3dbe9fa907abfc5c2c9fa98ec6a0e0c5edb7295a18502956bc14d5e777b5",
+    "simulation-request.json": "fbd8c7bde8543d5d1afbe12fc9ace4d923e6b9c745fadee8977ee5f5be93645e",
+    "journey-conditions.png": "a92801aba53b55437028e02e64b008dba1e03df6c2fbd6abeb1f890a897dd766",
+    "journey-trials.png": "7b2ca162ebff9cb3d923b6fe20af1c85a03179d52f69e446ae551699343961dd",
+    "journey-loss.png": "82e665a082e24a88367019e071ae5aef59559a2f5af30c681ed1a0746223ebad",
+    "journey-adoption.png": "72a456a00a98ef4bc66b576ac2d8fd406b422aafc0c81de132401167560f148c",
+    "journey-reopened.png": "d0392dca57c74c4163cafd4c93942ed28eca220b418c581a00da555d037d488c"
+  },
+  "electron": "44.9.2",
+  "project": {
+    "original": "12e2eb93a47973411b8f9822c40e161f11b1f9ba3ffae58990000e5116850770",
+    "canvas": "66ed9a0b-8ef5-4b81-8062-e35c64d1aa91",
+    "values": {
+      "hp": 1200,
+      "atk": 150,
+      "def": 80,
+      "speed": 3.2
+    },
+    "objects": 76,
+    "preserved": 13,
+    "rerun": "7697/10000 · d6cb2b1d00ead815dc75606c51c157ad4a588e7a9509c33e9856ab8147a4ef31"
+  },
+  "art": {
+    "source": "cbaed2dc891342d107d3c5e0aa91c767fb27f232336644f7bce06fe3b0052e6b",
+    "authorizedWebP": "312a44471ff631dab0329fdd8bc43173e2b12d0484cdd9b868a79d68df3818f0",
+    "provider": "ImageGen · reused original files; no fresh generation",
+    "files": [
+      "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+      "312867b71a418b5e0e53be870d98ae1d6546ae21962786c41c4f45cf6dd4aa30"
+    ],
+    "choice": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+    "note": "작은 화면에서도 노란 실루엣이 배경과 구분된다."
+  },
+  "model": {
+    "hash": "1ebd95e874edde05a63c480bf7bec1fdee6b5977498d5327cf3a5ce3a81bc689",
+    "concept": "등불",
+    "material": "dots",
+    "yaw": 28,
+    "initialFrame": "8794e79516d59e5673cc58d3ca3ad2ee55d5b530e30ab26ffdd4685112fc5002",
+    "inspectedFrame": "af4c16f4682c823ffc7d54ad1d88d6237ebc2e4578ab57b7d33b9f6edbad0329"
+  },
+  "code": {
+    "model": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "original": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+    "proposal": "96e8ce5350f3cc6aec4e8676e3a9776c242a4db955fbbe321696742c19748d39",
+    "receipt": "1873f62a-5966-4a41-be0e-a1d57a331dba"
+  },
+  "play": {
+    "renderer": "Three.js r186",
+    "artifact": {
+      "artifactHash": "6f9f16e94039310d8ea9e0df6007432fe544d9bb2ad87f40d40cd158950a95a0",
+      "sourceHash": "96e8ce5350f3cc6aec4e8676e3a9776c242a4db955fbbe321696742c19748d39",
+      "version": "6.0.3"
+    },
+    "tick": 26,
+    "end": 42,
+    "before": {
+      "hp": 1200,
+      "atk": 150,
+      "def": 80,
+      "speed": 3.2
+    },
+    "balance": {
+      "hp": 1210,
+      "atk": 151,
+      "def": 81,
+      "speed": 3.2
+    },
+    "keys": 4,
+    "checkpoints": 2,
+    "hudControls": 0
+  },
+  "experiment": {
+    "conditions": {
+      "atk": 153,
+      "count": 10000,
+      "def": 83,
+      "hp": 1220,
+      "seed": 7341
+    },
+    "model": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "request": "fbd8c7bde8543d5d1afbe12fc9ace4d923e6b9c745fadee8977ee5f5be93645e",
+    "compiler": {
+      "artifactHash": "6f9f16e94039310d8ea9e0df6007432fe544d9bb2ad87f40d40cd158950a95a0",
+      "sourceHash": "96e8ce5350f3cc6aec4e8676e3a9776c242a4db955fbbe321696742c19748d39",
+      "version": "6.0.3"
+    },
+    "sourceVersion": "a77e57101211ea738e4831e4f1546a4f35eddec5b1bece0c793b0a8c87ea72de",
+    "arms": [
+      {
+        "label": "기준",
+        "started": 1797290305052,
+        "ms": 1814.1000001430511,
+        "high": 0.7778474361969245,
+        "hp": [
+          4411,
+          2295,
+          2220,
+          948,
+          122,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "low": 0.7613454350819326,
+        "maxHp": 624,
+        "meanHp": 165.8623,
+        "meanSeconds": 7.762853333333334,
+        "medianSeconds": 7.7,
+        "minHp": 0,
+        "n": 10000,
+        "outcomes": {
+          "lost": 2303,
+          "timeout": 0,
+          "won": 7697
+        },
+        "p95Seconds": 8.633333333333333,
+        "rate": 0.7697,
+        "seconds": [
+          0,
+          10000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "settings": {
+          "balance": {
+            "echo": {
+              "atk": 162,
+              "def": 72,
+              "hp": 980,
+              "speed": 1.85
+            },
+            "keeper": {
+              "atk": 151,
+              "def": 81,
+              "hp": 1210,
+              "speed": 3.2
+            }
+          },
+          "design": {
+            "behavior": "hunt",
+            "choiceA": "별의 빛",
+            "choiceB": "정원의 메아리",
+            "concept": 1,
+            "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+            "enemy": {
+              "x": 2.8,
+              "z": -2.4
+            },
+            "finish": {
+              "amount": 0.66,
+              "frequency": 7,
+              "graph": null,
+              "metalness": 0.06,
+              "pattern": "dots",
+              "roughness": 0.79,
+              "target": "Hood",
+              "tint": "#ffbf64"
+            },
+            "fleeAt": 0.22,
+            "fragments": [
+              {
+                "x": -3,
+                "z": -2
+              },
+              {
+                "x": 3.25,
+                "z": 0.45
+              },
+              {
+                "x": -1.1,
+                "z": 2.6
+              }
+            ],
+            "objective": "both",
+            "palette": [
+              "#62e3bb",
+              "#ffbf64",
+              "#d8c3ff"
+            ],
+            "returnAt": 0.28,
+            "shift": 0.15,
+            "start": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          "rules": {
+            "critical": 0.21,
+            "echoInterval": 14,
+            "gravity": 9.81,
+            "interval": 18,
+            "power": 1,
+            "radius": 2.25,
+            "spawnRate": 0.75
+          },
+          "seed": 7341
+        },
+        "signature": 2058611240,
+        "version": "moon-garden/1",
+        "firstFailure": {
+          "index": 2,
+          "seed": 1013911568,
+          "tick": 231,
+          "reason": "lost",
+          "hp": 0,
+          "remaining": 66
+        }
+      },
+      {
+        "label": "A · HP",
+        "started": 1797290305052,
+        "ms": 1822.1000001430511,
+        "high": 0.7949136429507118,
+        "hp": [
+          4239,
+          2296,
+          2282,
+          1036,
+          143,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "low": 0.7788659419845199,
+        "maxHp": 635,
+        "meanHp": 174.4392,
+        "meanSeconds": 7.772813333333334,
+        "medianSeconds": 7.7,
+        "minHp": 0,
+        "n": 10000,
+        "outcomes": {
+          "lost": 2130,
+          "timeout": 0,
+          "won": 7870
+        },
+        "p95Seconds": 8.633333333333333,
+        "rate": 0.787,
+        "seconds": [
+          0,
+          10000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "settings": {
+          "balance": {
+            "echo": {
+              "atk": 162,
+              "def": 72,
+              "hp": 980,
+              "speed": 1.85
+            },
+            "keeper": {
+              "atk": 151,
+              "def": 81,
+              "hp": 1220,
+              "speed": 3.2
+            }
+          },
+          "design": {
+            "behavior": "hunt",
+            "choiceA": "별의 빛",
+            "choiceB": "정원의 메아리",
+            "concept": 1,
+            "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+            "enemy": {
+              "x": 2.8,
+              "z": -2.4
+            },
+            "finish": {
+              "amount": 0.66,
+              "frequency": 7,
+              "graph": null,
+              "metalness": 0.06,
+              "pattern": "dots",
+              "roughness": 0.79,
+              "target": "Hood",
+              "tint": "#ffbf64"
+            },
+            "fleeAt": 0.22,
+            "fragments": [
+              {
+                "x": -3,
+                "z": -2
+              },
+              {
+                "x": 3.25,
+                "z": 0.45
+              },
+              {
+                "x": -1.1,
+                "z": 2.6
+              }
+            ],
+            "objective": "both",
+            "palette": [
+              "#62e3bb",
+              "#ffbf64",
+              "#d8c3ff"
+            ],
+            "returnAt": 0.28,
+            "shift": 0.15,
+            "start": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          "rules": {
+            "critical": 0.21,
+            "echoInterval": 14,
+            "gravity": 9.81,
+            "interval": 18,
+            "power": 1,
+            "radius": 2.25,
+            "spawnRate": 0.75
+          },
+          "seed": 7341
+        },
+        "signature": 3706657443,
+        "version": "moon-garden/1",
+        "firstFailure": {
+          "index": 2,
+          "seed": 1013911568,
+          "tick": 245,
+          "reason": "lost",
+          "hp": 0,
+          "remaining": 66
+        }
+      },
+      {
+        "label": "B · ATK",
+        "started": 1797290305053,
+        "ms": 1812.9000000953674,
+        "high": 0.8087088855353624,
+        "hp": [
+          3960,
+          2380,
+          2414,
+          1078,
+          160,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "low": 0.7930599474454905,
+        "maxHp": 667,
+        "meanHp": 180.4379,
+        "meanSeconds": 7.703666666666667,
+        "medianSeconds": 7.7,
+        "minHp": 0,
+        "n": 10000,
+        "outcomes": {
+          "lost": 1990,
+          "timeout": 0,
+          "won": 8010
+        },
+        "p95Seconds": 8.3,
+        "rate": 0.801,
+        "seconds": [
+          0,
+          10000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "settings": {
+          "balance": {
+            "echo": {
+              "atk": 162,
+              "def": 72,
+              "hp": 980,
+              "speed": 1.85
+            },
+            "keeper": {
+              "atk": 153,
+              "def": 81,
+              "hp": 1210,
+              "speed": 3.2
+            }
+          },
+          "design": {
+            "behavior": "hunt",
+            "choiceA": "별의 빛",
+            "choiceB": "정원의 메아리",
+            "concept": 1,
+            "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+            "enemy": {
+              "x": 2.8,
+              "z": -2.4
+            },
+            "finish": {
+              "amount": 0.66,
+              "frequency": 7,
+              "graph": null,
+              "metalness": 0.06,
+              "pattern": "dots",
+              "roughness": 0.79,
+              "target": "Hood",
+              "tint": "#ffbf64"
+            },
+            "fleeAt": 0.22,
+            "fragments": [
+              {
+                "x": -3,
+                "z": -2
+              },
+              {
+                "x": 3.25,
+                "z": 0.45
+              },
+              {
+                "x": -1.1,
+                "z": 2.6
+              }
+            ],
+            "objective": "both",
+            "palette": [
+              "#62e3bb",
+              "#ffbf64",
+              "#d8c3ff"
+            ],
+            "returnAt": 0.28,
+            "shift": 0.15,
+            "start": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          "rules": {
+            "critical": 0.21,
+            "echoInterval": 14,
+            "gravity": 9.81,
+            "interval": 18,
+            "power": 1,
+            "radius": 2.25,
+            "spawnRate": 0.75
+          },
+          "seed": 7341
+        },
+        "signature": 1667265348,
+        "version": "moon-garden/1",
+        "firstFailure": {
+          "index": 2,
+          "seed": 1013911568,
+          "tick": 231,
+          "reason": "lost",
+          "hp": 0,
+          "remaining": 55
+        }
+      },
+      {
+        "label": "C · DEF",
+        "started": 1797290305053,
+        "ms": 1830.6000001430511,
+        "high": 0.7980681118166361,
+        "hp": [
+          4196,
+          2302,
+          2292,
+          1062,
+          144,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "low": 0.7821090155290232,
+        "maxHp": 629,
+        "meanHp": 174.6266,
+        "meanSeconds": 7.774733333333333,
+        "medianSeconds": 7.7,
+        "minHp": 0,
+        "n": 10000,
+        "outcomes": {
+          "lost": 2098,
+          "timeout": 0,
+          "won": 7902
+        },
+        "p95Seconds": 8.633333333333333,
+        "rate": 0.7902,
+        "seconds": [
+          0,
+          10000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "settings": {
+          "balance": {
+            "echo": {
+              "atk": 162,
+              "def": 72,
+              "hp": 980,
+              "speed": 1.85
+            },
+            "keeper": {
+              "atk": 151,
+              "def": 83,
+              "hp": 1210,
+              "speed": 3.2
+            }
+          },
+          "design": {
+            "behavior": "hunt",
+            "choiceA": "별의 빛",
+            "choiceB": "정원의 메아리",
+            "concept": 1,
+            "dialogue": "정원이 잠들기 전에 무엇을 지킬까요?",
+            "enemy": {
+              "x": 2.8,
+              "z": -2.4
+            },
+            "finish": {
+              "amount": 0.66,
+              "frequency": 7,
+              "graph": null,
+              "metalness": 0.06,
+              "pattern": "dots",
+              "roughness": 0.79,
+              "target": "Hood",
+              "tint": "#ffbf64"
+            },
+            "fleeAt": 0.22,
+            "fragments": [
+              {
+                "x": -3,
+                "z": -2
+              },
+              {
+                "x": 3.25,
+                "z": 0.45
+              },
+              {
+                "x": -1.1,
+                "z": 2.6
+              }
+            ],
+            "objective": "both",
+            "palette": [
+              "#62e3bb",
+              "#ffbf64",
+              "#d8c3ff"
+            ],
+            "returnAt": 0.28,
+            "shift": 0.15,
+            "start": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          "rules": {
+            "critical": 0.21,
+            "echoInterval": 14,
+            "gravity": 9.81,
+            "interval": 18,
+            "power": 1,
+            "radius": 2.25,
+            "spawnRate": 0.75
+          },
+          "seed": 7341
+        },
+        "signature": 124856982,
+        "version": "moon-garden/1",
+        "firstFailure": {
+          "index": 2,
+          "seed": 1013911568,
+          "tick": 245,
+          "reason": "lost",
+          "hp": 0,
+          "remaining": 66
+        }
+      }
+    ]
+  },
+  "adoption": {
+    "reason": "A · HP의 승률 78.70%가 세 대안 중 목표 구간의 중앙값에 가장 가깝다.",
+    "field": "hp",
+    "before": {
+      "hp": 1210,
+      "atk": 151,
+      "def": 81,
+      "speed": 3.2
+    },
+    "after": {
+      "hp": 1220,
+      "atk": 151,
+      "def": 81,
+      "speed": 3.2
+    },
+    "remeasured": 3706657443
+  },
+  "passed": true
+}

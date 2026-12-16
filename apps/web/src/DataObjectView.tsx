@@ -26,13 +26,17 @@ const DecisionObject = lazy(() =>
 const BoardObject = lazy(() =>
   import("./ReviewObjects").then((module) => ({ default: module.BoardObject })),
 );
-export default function DataObjects(props: DataProps) {
+export default function DataObjects(
+  props: DataProps & { preview?: boolean; onEdit?: () => void },
+) {
   const kind = props.object.kind;
   return (
     <div
-      className="data-object"
+      className={props.preview ? "ade-values" : "data-object"}
+      data-ade-inline={props.preview || undefined}
       onPointerDown={(event) => {
         event.stopPropagation();
+        if (props.preview) return;
         window.dispatchEvent(
           new CustomEvent("workanything-design-select", {
             detail: { id: props.object.id },

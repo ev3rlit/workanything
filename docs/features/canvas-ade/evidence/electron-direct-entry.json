@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-15T16:27:48.039Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "one-gesture slider preview without opening an editor or selecting the card; live graph and Escape rollback, release and one-step undo",
+    "overview retains signal data, Enter focuses slider, invalid entry reverted, range and unit saved, Escape exits",
+    "smaller desktop, full-window graph, Tab containment, keyboard cursor, Escape twice and formula editing without clipped controls",
+    "palette collapsed outside search, four common actions and four groups, keyboard traversal, focus restored and synonym and Enter add an unobscured object with one undo",
+    "Ctrl or Meta+K, focus, normalized multiword aliases, exact ranking, IME guard, both add paths, one undo each",
+    "saved settings and recomputed formula survived reopen",
+    "double-click at an empty point, keyboard adjustment, local settings and wire preference survived a fresh Electron and .wa lease"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "3d466f5697ddd0e264bbb9f7249d8b48462559287f8191443d107d8a00e3283a",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "slider-direct.png": "94af5fba626b5c333d360d2d3c14b04921e2772d62319136eccda49b5a4ed27e",
+    "ux-overview.png": "4653a8f0f093ef09e86d8d618b8b8e00de66741d525eea1cc24a114479c10f0f",
+    "ux-settings.png": "99a01bbeb017f0d344f31fbf910705dbe4cbdf38159cdbedc862b177c9c98d45",
+    "ux-chart-focus.png": "37e330907416bdbcbf810e035d36232916da571589c140d27851db68357a0ca0",
+    "ux-narrow.png": "6974edb927e3c35ca5dbcfd6c724e5863d2c0c48250f8f75fcec16f76dfac864",
+    "ux-palette.png": "110374bbf831d57004395b7737814b233add3e11402b9df6d7d4bed2e139bf79",
+    "ux-media-folder.png": "923b8e8419cfc267ef744d0495da7bf2aa232a171b7f409aa192ea50dd20d92d",
+    "command-find.png": "bf438724c03f6ac0198aef4c0226befd9985c433692e9c9198ab0b772ae653e2",
+    "command-add.png": "afdf961b690520c39772c1563cab4080d95d04dce6a9fcd04128f91b5aab9f2e",
+    "command-result.png": "e0ff7d238fcd0243129ee4878f71a6ac033d3cf395b6743a7c3914cf9932d463",
+    "quick-number.png": "bc8a0fc14f65b748918448abb503097a482267bfa3caebc4e950e8d650b9fe6c",
+    "quick-direct.png": "4baf43aabbec28a9763db1ad4f490ecbd41c77e00d88bc996a76fe1572269701"
+  },
+  "electron": "44.9.2",
+  "views": {
+    "overview": {
+      "width": 83,
+      "height": 45,
+      "controls": 0,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "settings": {
+      "width": 242,
+      "height": 130,
+      "controls": 6,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "full": {
+      "width": 443,
+      "height": 354,
+      "controls": 1,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "formula": {
+      "width": 258,
+      "height": 130,
+      "controls": 4,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    }
+  },
+  "small": [
+    960,
+    690
+  ],
+  "paletteBounds": {
+    "trigger": {
+      "x": 65,
+      "y": 148,
+      "width": 36,
+      "height": 36
+    },
+    "paletteBounds": {
+      "x": 113,
+      "y": 136,
+      "width": 300,
+      "height": 536
+    },
+    "anchor": {
+      "x": 121,
+      "y": 148,
+      "width": 284,
+      "height": 36
+    }
+  },
+  "commandSearch": {
+    "tools": 26,
+    "immediate": 6,
+    "originalPosition": "translate(-110.5px, 15px) scale(1)",
+    "movedPosition": "translate(-110.5px, -394px) scale(1)",
+    "cameraRestored": true,
+    "exact": "함수",
+    "related": "수학 · 연구",
+    "compound": "ADE 슬라이더",
+    "nfkc": "ｇＬＴＦ",
+    "composition": "Enter ignored until end",
+    "esc": true,
+    "undo": true
+  },
+  "quickEntry": {
+    "value": 43,
+    "unit": "Hz",
+    "position": [
+      -385,
+      -87
+    ],
+    "wires": "related"
+  },
+  "passed": true
+}

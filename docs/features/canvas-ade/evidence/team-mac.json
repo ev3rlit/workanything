@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-14T18:09:32.760Z",
+  "client": "darwin arm64",
+  "node": "v22.16.0",
+  "hosting": "local",
+  "cli": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+  "meter": "653a765719ab2dae5328e19ff63a7438a1cf71cbc3a506539e7402d031907a39",
+  "web": "production",
+  "checks": [
+    "two authenticated browser contexts edited the input and function concurrently, converged on the plot; one author's undo preserved the other edit",
+    "package fields and edits synchronized, grants and sampled output stayed local, independent undo, redo and explicit command verified",
+    "offline formula merged with online slider, stale value cleared, old access not reused",
+    "live downgrade cleared access and blocked changes; revocation hid the document and rejected peer REST and CLI requests",
+    "stopped and restarted owner, merged in-flight edits, retained denial until explicit re-grant",
+    "stopped backup restored to a fresh store, same object SHA-256, new browser reactivated installed renderer only on grant"
+  ],
+  "errors": [],
+  "hashes": {
+    "team-sender.png": "d3a6f0ead2452ba4e57d6141bdd435cfbe850018c3a262f9d377af78ec449500",
+    "team-receiver.png": "4e65af05188bf2bf25c0b41bb83a12af319d51b4aebaf0bc27c4c42e74b63a3d",
+    "team-offline.png": "62b3096413987854ac928e6da1ec0ad3e3d2c1b0aef4d1a60211f2e055a2e016",
+    "team-revocation.png": "ce2f03e8c97a54b2062d92d328e6cc68cfc4781372477b96cd4223857bb5acb6",
+    "team-restored.png": "05686589c80640dc327c7afcceaece199d7ba6657382ecbdaae3ba64a511c0d4"
+  },
+  "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+  "server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+  "index": "06f69f47fc6548ecff0315fa3f3bf5592d8426409f83fb771000b2c36adebdb2",
+  "browser": "156.0.8078.4",
+  "documentSha256": "a189599e5e59a7992ebf11209c2038c19b1e4fa73474a12dfe8e335c4834c42d",
+  "passed": true,
+  "externalRequests": [],
+  "launches": 3
+}

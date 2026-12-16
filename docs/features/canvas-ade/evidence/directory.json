@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-14T21:59:00.767Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "one-gesture slider preview without opening an editor or selecting the card; live graph and Escape rollback, release and one-step undo",
+    "overview retains signal data, Enter focuses slider, invalid entry reverted, range and unit saved, Escape exits",
+    "smaller desktop, full-window graph, Tab containment, keyboard cursor, Escape twice and formula editing without clipped controls",
+    "palette collapsed outside search, four common actions and four groups, keyboard traversal, focus restored and synonym and Enter add an unobscured object with one undo",
+    "saved settings and recomputed formula survived reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "634817a61435b70bd1af4bd1580be76684d67b6b77dabfdc0cd7b25fac7f1709",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "slider-direct.png": "48a16c94d45cd238da5c0b39a9d654b584e945bddb1928af72b190a99482fed7",
+    "ux-overview.png": "6996e5df3465a949181a7ca2b94213e16fef9a2eb38693aa7f02cb10e48fe1dd",
+    "ux-settings.png": "e2fe9c7329cfead0ef52d7cc8f0245e0fc73dc92f658223f84dbacfe4aa5ead8",
+    "ux-chart-focus.png": "d040adcf6e56640ed934416f8497dc150b045811cd6e6942eed151898549eba2",
+    "ux-narrow.png": "1644fea8822522c94d640b12d4bfbb88cdbca3b86fa9ae75efc16720997c037e",
+    "ux-palette.png": "1a20c3eb5552b85517b4f3257f9586e4037ea91029914304a4eb9ec38df7f52a",
+    "ux-media-folder.png": "54ff4357b9d3299e35413c476c9a1f02f2cde9f89e8cbd263d61416a5acd7221"
+  },
+  "electron": "44.9.2",
+  "views": {
+    "overview": {
+      "width": 83,
+      "height": 45,
+      "controls": 1,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "settings": {
+      "width": 242,
+      "height": 130,
+      "controls": 6,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "full": {
+      "width": 854,
+      "height": 682,
+      "controls": 1,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "formula": {
+      "width": 258,
+      "height": 130,
+      "controls": 4,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    }
+  },
+  "small": [
+    960,
+    690
+  ],
+  "passed": true
+}

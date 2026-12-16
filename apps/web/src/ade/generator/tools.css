@@ -1,0 +1,201 @@
+.ade .ade-tool-create {
+  justify-content: safe center;
+  padding: clamp(16px, 6cqw, 40px);
+}
+.ade-tool-create fieldset {
+  gap: 20px;
+}
+.ade .ade-tool-request {
+  position: relative;
+}
+.ade .ade-tool-request textarea {
+  border: 1px solid var(--ade-line);
+  background: var(--ade-wash);
+  width: 100%;
+  border-radius: 12px;
+  padding: 14px 53px 14px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.ade .ade-tool-request button {
+  position: absolute;
+  right: 11px;
+  bottom: 14px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+}
+.ade .ade-tool-create .ade-row {
+  justify-content: space-between;
+}
+.ade .ade-tool-create .ade-row select {
+  border: 0;
+  font-size: 13px;
+  max-width: 55%;
+}
+.ade .ade-tool-create .ade-row button {
+  border-color: transparent;
+  padding: 4px;
+  color: var(--ade-muted);
+}
+.ade .ade-tool-work {
+  gap: 12px;
+  padding-inline: 20px;
+}
+.ade .ade-tool-field {
+  display: grid;
+  grid-template-columns: minmax(75px, auto) 1fr 74px;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+}
+.ade .ade-tool-field input {
+  min-width: 0;
+  accent-color: var(--ade-accent);
+}
+.ade .ade-tool-field input[type="number"] {
+  text-align: right;
+  background: var(--ade-wash);
+  border: 0;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 5px;
+}
+.ade .ade-tool-field output {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ade-accent);
+  justify-content: end;
+}
+.ade .ade-tool-plot > small {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  color: var(--ade-muted);
+}
+.ade .ade-tool-plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  container-type: inline-size;
+}
+.ade .ade-tool-plot > output {
+  font-size: clamp(16px, 6cqi, 28px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.ade .ade-tool-plot svg {
+  width: 100%;
+  height: clamp(68px, 18cqi, 230px);
+}
+.ade-tool-swatches {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+  gap: 9px;
+}
+.ade-tool-swatches i {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: block;
+  max-width: 58px;
+  box-shadow: 0 0 0 1px #2b3c5512 inset;
+}
+.ade-tool-actions {
+  align-items: start !important;
+}
+.ade-tool-actions details {
+  margin-left: auto;
+}
+.ade-tool-actions summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px !important;
+}
+.ade .ade-generated-data {
+  overflow: auto;
+  max-height: 270px;
+  min-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.ade .ade-generated-data td {
+  white-space: nowrap;
+}
+.ade .ade-generated-data :is(th, td) {
+  max-width: 248px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ade .ade-generated-data button {
+  border: 0;
+  justify-content: start;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade-generated-sprites {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ade .ade-generated-sprites canvas {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: 140px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.ade .ade-generated-sprites input {
+  flex: 1;
+}
+.ade .ade-tool-work .color-palette {
+  align-self: center;
+  grid-template-columns: repeat(8, 36px);
+  gap: 6px;
+}
+@container (width < 375px) {
+  .ade .ade-tool-work .color-palette {
+    grid-template-columns: repeat(4, 38px);
+  }
+}
+.ade .ade-tool-work .color-palette :is(button, label) {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  min-height: 0;
+  border: 0;
+  border-radius: 50%;
+}
+.ade .ade-tool-work label.color-palette-custom input {
+  min-height: 0;
+}
+.ade .ade-tool-work .color-palette-swatch svg {
+  color: currentColor;
+}
+@container (width < 300px) {
+  .ade .ade-tool-field {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ade .ade-tool-field input[type="range"] {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .ade .ade-tool-work {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-tool-plot path,
+  .ade-tool-swatches i {
+    transition: background-color 0.18s;
+  }
+  .ade-tool-preview {
+    animation: ade-focus-in 0.2s ease-out;
+  }
+}

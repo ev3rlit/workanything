@@ -537,6 +537,36 @@ pub fn watch(app: App) {
         }
     });
 }
+/// Only the actor returned by the authority may carry the personal project scope.
+/// Canvas, tab, session and object identifiers keep their own unqualified grammar.
+pub(crate) fn scoped_personal_actor(value: &Value) -> Option<String> {
+    let text = value.as_str()?;
+    let (owner, project) = text.strip_prefix("personal-")?.split_once(':')?;
+    for component in [owner, project] {
+        if uuid::Uuid::parse_str(component).ok()?.to_string() != component {
+            return None;
+        }
+    }
+    Some(text.to_owned())
+}
+
+#[test]
+fn live_actor_accepts_only_the_exact_personal_project_pair() {
+    let owner = store::id();
+    let project = store::id();
+    let actor = format!("personal-{owner}:{project}");
+    assert_eq!(scoped_personal_actor(&json!(actor)), Some(actor.clone()));
+    for invalid in [
+        owner,
+        format!("user:{project}"),
+        format!("{actor}:other"),
+        format!("{actor}/"),
+        format!("personal-x:{project}"),
+    ] {
+        assert!(scoped_personal_actor(&json!(invalid)).is_none());
+    }
+}
+
 pub fn shutdown(app: &App) {
     app.runtime.shutdown();
     crate::workers::revoke_canvas(app, None);

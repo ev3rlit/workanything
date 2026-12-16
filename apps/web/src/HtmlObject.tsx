@@ -10,7 +10,11 @@ import {
 import type { CanvasObject, DocumentSession } from "./document";
 import { EditorActivity } from "./EditorActivity";
 import { CollaborativeText } from "./content";
-import { Camera, RefreshCw } from "lucide-react";
+import { Camera, Minimize2, RefreshCw } from "lucide-react";
+import reactRuntime, { notices } from "virtual:wa-html-react-runtime";
+import { htmlManifest, needsReactFrame } from "./ade/live/htmlManifest";
+import { attachHtml, htmlClient } from "./ade/live/htmlChannels";
+import { exitFocus, focused, enterFocus } from "./ade/focus";
 import captureLibrary from "html-to-image/dist/html-to-image.js?raw";
 import captureLicense from "html-to-image/LICENSE?raw";
 import { useAssetSource } from "./useAssetSource";
@@ -42,7 +46,16 @@ import "./html-object.css";
 const htmlSurfaces = new WeakMap<DocumentSession, Map<string, HTMLElement>>();
 const captureScript = `/* ${captureLicense.replaceAll("*/", "* /")} */\n${captureLibrary}`;
 
-function useHtmlRun(session: DocumentSession, id: string) {
+function libraries(source: string) {
+  return needsReactFrame(source)
+    ? captureScript +
+        "\n;/* " +
+        notices.replaceAll("*/", "* /") +
+        " */\n" +
+        reactRuntime
+    : captureScript;
+}
+export function useHtmlRun(session: DocumentSession, id: string) {
   return useSyncExternalStore(
     (listener) => subscribeHtmlRun(session, id, listener),
     () => htmlRunSnapshot(session, id),
@@ -71,7 +84,7 @@ function AutomaticPreviewFrame({
     undefined,
   );
   const source = useMemo(
-    () => htmlPreviewDocument(job.source, job.nonce, captureScript),
+    () => htmlPreviewDocument(job.source, job.nonce, libraries(job.source)),
     [job],
   );
   useEffect(() => {
@@ -156,7 +169,11 @@ function AutomaticPreviewFrame({
 export function HtmlSurface({
   session,
   object,
+  zoom = 1,
+  visible = true,
 }: {
+  visible?: boolean;
+  zoom?: number;
   session: DocumentSession;
   object: CanvasObject;
 }) {
@@ -175,6 +192,79 @@ export function HtmlSurface({
     previousInput = useRef(false),
     receivedPreview = useRef("");
   const [fullscreen, setFullscreen] = useState(false);
+  const declaration = useMemo(() => {
+    if (!run.source || run.previewOnly) return {};
+    try {
+      return { ports: htmlManifest(run.source) };
+    } catch (e) {
+      return { issue: (e as Error).message };
+    }
+  }, [run.source, run.previewOnly]);
+  useLayoutEffect(() => {
+    if (
+      !active ||
+      !frame.current ||
+      !run.source ||
+      run.error ||
+      run.source !== object.text ||
+      object.data.locked ||
+      session.viewOnly ||
+      !session.editable
+    )
+      return;
+    const issue = (message: string) =>
+      updateHtmlRun(session, object.id, {
+        status: "채널 중지",
+        error: message,
+      });
+    if (declaration.issue) {
+      issue(declaration.issue);
+      return;
+    }
+    if (declaration.ports)
+      return attachHtml(
+        session,
+        object.id,
+        frame.current,
+        run.source,
+        run.nonce,
+        declaration.ports,
+        issue,
+      );
+  }, [
+    active,
+    session,
+    session.viewOnly,
+    session.editable,
+    run.source,
+    run.error,
+    run.nonce,
+    object.id,
+    object.data.locked,
+    object.text,
+    declaration,
+  ]);
+  useEffect(() => {
+    if (
+      !fullscreen &&
+      !run.input &&
+      !run.previewOnly &&
+      run.source &&
+      (declaration.ports || needsReactFrame(run.source)) &&
+      (!visible || zoom < 0.42)
+    )
+      stopHtmlRun(session, object.id, "화면 밖 · 중지됨");
+  }, [
+    fullscreen,
+    run.input,
+    run.source,
+    run.previewOnly,
+    visible,
+    zoom,
+    session,
+    object.id,
+    declaration.ports,
+  ]);
   const preview = readHtmlPreview(object);
   const { source: previewSource, error: previewLoadError } = useAssetSource(
     preview?.url ?? null,
@@ -250,7 +340,7 @@ export function HtmlSurface({
     }
     surfaces.set(object.id, element);
     const onFullscreenChange = () => {
-      const isFullscreen = document.fullscreenElement === element;
+      const isFullscreen = focused(element);
       setFullscreen(isFullscreen);
       if (!isFullscreen && previousFullscreen) {
         updateHtmlRun(session, object.id, { input: false, escapeArmed: false });
@@ -259,11 +349,12 @@ export function HtmlSurface({
     };
     let previousFullscreen = false;
     document.addEventListener("fullscreenchange", onFullscreenChange);
+    element.addEventListener("toggle", onFullscreenChange);
     return () => {
       document.removeEventListener("fullscreenchange", onFullscreenChange);
+      element.removeEventListener("toggle", onFullscreenChange);
       if (surfaces.get(object.id) === element) surfaces.delete(object.id);
-      if (document.fullscreenElement === element)
-        void document.exitFullscreen();
+      if (focused(element)) void exitFocus(element).catch(() => {});
     };
   }, [session, object.id]);
   const focusCanvas = () => {
@@ -286,8 +377,13 @@ export function HtmlSurface({
     () =>
       run.source === null
         ? undefined
-        : htmlPreviewDocument(run.source, run.nonce, captureScript),
-    [run.source, run.nonce],
+        : htmlPreviewDocument(
+            run.source,
+            run.nonce,
+            libraries(run.source) +
+              (declaration.ports ? "\n" + htmlClient(run.nonce) : ""),
+          ),
+    [run.source, run.nonce, declaration.ports],
   );
   useEffect(() => {
     const ticket = requestAnimationFrame(() => {
@@ -301,8 +397,8 @@ export function HtmlSurface({
       stopHtmlRun(session, object.id, "비활성 · 중지됨");
   }, [active, session, session.editable, session.viewOnly, object.id]);
   useEffect(() => {
-    if (run.source === null && document.fullscreenElement === surface.current)
-      void document.exitFullscreen();
+    if (run.source === null && surface.current && focused(surface.current))
+      void exitFocus(surface.current);
   }, [run.source]);
   useEffect(() => {
     if (!run.previewRequest) return;
@@ -423,8 +519,8 @@ export function HtmlSurface({
       } else if (value.type === "escape") {
         if (!htmlRunSnapshot(session, object.id).input) return;
         updateHtmlRun(session, object.id, { input: false });
-        if (document.fullscreenElement === surface.current)
-          void document.exitFullscreen();
+        if (surface.current && focused(surface.current))
+          void exitFocus(surface.current);
         focusCanvas();
       } else if (
         value.type === "escape-armed" ||
@@ -498,6 +594,15 @@ export function HtmlSurface({
   return (
     <div
       className="html-object-surface"
+      data-zoom={
+        fullscreen
+          ? "full"
+          : run.input
+            ? "edit"
+            : zoom < 0.42
+              ? "overview"
+              : "preview"
+      }
       ref={surface}
       tabIndex={0}
       data-html-input={run.input ? "active" : "inactive"}
@@ -521,8 +626,8 @@ export function HtmlSurface({
         if (run.escapeArmed) {
           event.preventDefault();
           updateHtmlRun(session, object.id, { input: false });
-          if (document.fullscreenElement === surface.current)
-            void document.exitFullscreen();
+          if (surface.current && focused(surface.current))
+            void exitFocus(surface.current);
           focusCanvas();
         } else updateHtmlRun(session, object.id, { escapeArmed: true });
       }}
@@ -561,7 +666,11 @@ export function HtmlSurface({
           {previewLoadError || run.previewError}
         </p>
       ) : null}
-      {!source && session.editable && !session.viewOnly && active ? (
+      {!source &&
+      session.editable &&
+      !session.viewOnly &&
+      active &&
+      zoom >= 0.42 ? (
         <button
           className={`html-object-preview-button${previewSource ? " html-object-preview-corner" : ""}`}
           aria-label={
@@ -624,9 +733,13 @@ export function HtmlSurface({
       {fullscreen ? (
         <button
           className="html-object-fullscreen-exit"
-          onClick={() => void document.exitFullscreen()}
+          aria-label="전체 화면 종료"
+          title="전체 화면 종료"
+          onClick={() => {
+            if (surface.current) void exitFocus(surface.current);
+          }}
         >
-          전체 화면 종료
+          <Minimize2 size={17} />
         </button>
       ) : null}
     </div>
@@ -722,8 +835,7 @@ export default function HtmlInspector({
               setError("이 환경에서는 전체 화면을 사용할 수 없습니다.");
               return;
             }
-            void element
-              .requestFullscreen()
+            void enterFocus(element)
               .then(() => {
                 setError("");
                 updateHtmlRun(session, object.id, { input: true });

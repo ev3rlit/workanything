@@ -18,6 +18,7 @@ import {
   type Action,
 } from "flexlayout-react";
 import {
+  Cable,
   Columns2,
   Grid2X2,
   Maximize2,
@@ -28,15 +29,20 @@ import {
   ArrowRight,
   X,
   PanelsTopLeft,
+  PanelTopClose,
+  PanelTopOpen,
   Check,
   Focus,
   Presentation,
 } from "lucide-react";
+import { useRelatedWires } from "./ade/channels/wireView";
 import { Editor } from "./App";
 import EditorMenu from "./EditorMenu";
 import { ViewPreferences } from "./DeviceSettings";
 import { api, authScope, type Canvas, type Project } from "./api";
 import { DocumentSession } from "./document";
+import { type CanvasVisit } from "./objectSearch";
+import { referenceIndex } from "./ade/access";
 import { readFrameLink } from "./teamModel";
 import {
   canvasTab,
@@ -167,6 +173,7 @@ export default function DockWorkspace(props: Props) {
     () => new Set([...dockCanvases(loaded.model), canvas.id]),
   );
   const [activeCanvas, setActiveCanvas] = useState(canvas.id);
+  const [relatedWires, toggleWires] = useRelatedWires(auth, activeCanvas);
   const [moveTarget, setMoveTarget] = useState("");
   const [presentationRequest, setPresentationRequest] = useState({
     canvasId: "",
@@ -175,6 +182,7 @@ export default function DockWorkspace(props: Props) {
   const [sessions] = useState(() => new Map<string, DocumentSession>());
   const [slots] = useState(() => ({
     header: element("dock-header-slot"),
+    navigator: element("dock-navigator-slot"),
     explorer: element("dock-tool-root"),
     layers: element("dock-tool-root"),
     inspector: element("dock-tool-root"),
@@ -188,6 +196,58 @@ export default function DockWorkspace(props: Props) {
   modelRef.current = model;
   const activeCanvasRef = useRef(activeCanvas);
   activeCanvasRef.current = activeCanvas;
+  // A temporary view, independent of the serialized split, tabs and open panels.
+  const [isolated, isolate] = useState<string>();
+  const canIsolate =
+    active && dockTabVisible(model, dockCanvasId(activeCanvas));
+  const canvasOnly = canIsolate && isolated === activeCanvas;
+  // Activating a pane on pointerdown must not move its controls before pointerup.
+  // Keep one rail outside the split, bound to the active canvas.
+  const shareNavigator =
+    dockCanvases(model).filter((id) => dockTabVisible(model, dockCanvasId(id)))
+      .length > 1;
+  const restoreTools = useCallback(() => isolate(undefined), []);
+  const wasIsolated = useRef(false);
+  useLayoutEffect(() => {
+    if (isolated && !canvasOnly) restoreTools();
+    if (wasIsolated.current === canvasOnly) return;
+    wasIsolated.current = canvasOnly;
+    if (!canIsolate) return;
+    slots.canvases
+      .get(activeCanvas)
+      ?.querySelector<HTMLElement>(".canvas-surface")
+      ?.focus({ preventScroll: true });
+  }, [activeCanvas, canIsolate, canvasOnly, isolated, restoreTools, slots]);
+  useEffect(() => {
+    if (!canIsolate) return;
+    const toggle = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing ||
+        composing ||
+        !(event.ctrlKey || event.metaKey) ||
+        event.altKey ||
+        event.shiftKey ||
+        !(
+          event.code === "Backslash" ||
+          event.key === "\\" ||
+          event.key === "₩"
+        ) ||
+        !(event.target instanceof Element) ||
+        event.target.closest(
+          "input,textarea,select,[contenteditable=true],dialog,[role=textbox],:popover-open",
+        ) ||
+        document.fullscreenElement ||
+        document.querySelector("dialog[open], [popover]:popover-open")
+      )
+        return;
+      event.preventDefault();
+      isolate(canvasOnly ? undefined : activeCanvas);
+    };
+    window.addEventListener("keydown", toggle);
+    return () => window.removeEventListener("keydown", toggle);
+  }, [canIsolate, composing, canvasOnly, activeCanvas]);
 
   useEffect(() => {
     if (auth.scope === "personal") return;
@@ -312,6 +372,88 @@ export default function DockWorkspace(props: Props) {
     },
     [activate],
   );
+  const [visit, setVisit] = useState<CanvasVisit>();
+  useEffect(() => {
+    if (!active) return;
+    const jump = (e: Event) => {
+      const link = (e as CustomEvent<CanvasVisit>).detail;
+      if (!link || activeCanvasRef.current !== link.from) return;
+      const here = catalog.get(link.from);
+      const item = catalog.get(link.canvas);
+      if (
+        !here ||
+        !item ||
+        here.projectId !== link.projectId ||
+        item.projectId !== link.projectId ||
+        !propsRef.current.projects.some(
+          (project) => project.id === link.projectId,
+        )
+      ) {
+        setNotice("같은 프로젝트의 캔버스 목록을 다시 확인하세요.");
+        return;
+      }
+      setVisit(link);
+      openCanvas(item);
+    };
+    window.addEventListener("workanything:visit-object", jump);
+    return () => window.removeEventListener("workanything:visit-object", jump);
+  }, [active, openCanvas, catalog]);
+  useEffect(() => {
+    if (!visit) return;
+    if (!active || activeCanvas !== visit.canvas) {
+      setVisit(undefined);
+      return;
+    }
+    const session = sessions.get(activeCanvas);
+    if (!session) return;
+    let frame = 0;
+    const finish = () => {
+      const snapshot = session.snapshot();
+      if (
+        snapshot.connection === "denied" ||
+        (snapshot.connection === "offline" && !session.personal)
+      ) {
+        setVisit(undefined);
+        setNotice("원본 캔버스의 접근 권한과 연결을 확인하세요.");
+        return;
+      }
+      if (
+        snapshot.connection !== "online" &&
+        !(session.personal && snapshot.localStored)
+      )
+        return;
+      const found = referenceIndex(snapshot.objects).get(visit.id);
+      if (!found) return;
+      window.dispatchEvent(
+        new CustomEvent("workanything:reveal-object", {
+          detail: {
+            canvas: activeCanvas,
+            id: visit.id,
+            open: visit.open,
+            history: true,
+          },
+        }),
+      );
+      setVisit(undefined);
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(finish);
+    };
+    const unsubscribe = session.subscribe(schedule);
+    schedule();
+    const timeout = window.setTimeout(() => {
+      setVisit(undefined);
+      setNotice(
+        "저장한 원본을 찾을 수 없습니다. 탐색에서 저장본을 다시 읽으세요.",
+      );
+    }, 12000);
+    return () => {
+      unsubscribe();
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+    };
+  }, [active, activeCanvas, visit, visited, sessions]);
   useEffect(() => {
     openCanvas(canvas);
   }, [canvas.id, openCanvas]);
@@ -350,6 +492,7 @@ export default function DockWorkspace(props: Props) {
   }, [canvases, model]);
 
   const openTool = useCallback((tool: DockTool) => {
+    isolate(undefined);
     const current = modelRef.current;
     const existing = current.getNodeById(tool);
     if (existing) {
@@ -638,18 +781,46 @@ export default function DockWorkspace(props: Props) {
           </label>
           <hr />
           <button
+            aria-pressed={relatedWires}
             onClick={() => {
-              for (const tool of DOCK_TOOLS)
-                if (model.getNodeById(tool))
-                  model.doAction(Actions.deleteTab(tool));
-              const item = catalog.get(activeCanvas);
-              if (item) openCanvas(item);
+              toggleWires();
               close();
             }}
           >
-            <Focus size={16} />
-            캔버스에 집중
+            <Cable size={16} />
+            <span>관련 연결선만 보기</span>
+            {relatedWires && <Check size={15} aria-hidden="true" />}
           </button>
+          {canIsolate && (
+            <button
+              aria-keyshortcuts={"Control+\\ Meta+\\"}
+              onClick={() => {
+                close();
+                isolate(activeCanvas);
+              }}
+            >
+              <PanelTopClose size={16} />
+              도구 숨기기
+              <kbd className="dock-view-key" aria-hidden="true">
+                {/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘\\" : "Ctrl+\\"}
+              </kbd>
+            </button>
+          )}
+          {DOCK_TOOLS.some((tool) => model.getNodeById(tool)) && (
+            <button
+              onClick={() => {
+                for (const tool of DOCK_TOOLS)
+                  if (model.getNodeById(tool))
+                    model.doAction(Actions.deleteTab(tool));
+                const item = catalog.get(activeCanvas);
+                if (item) openCanvas(item);
+                close();
+              }}
+            >
+              <Focus size={16} />
+              캔버스에 집중
+            </button>
+          )}
           {DOCK_TOOLS.map((tool) => (
             <button
               key={tool}
@@ -773,6 +944,7 @@ export default function DockWorkspace(props: Props) {
     <div
       className={`dock-workspace ${compact ? "dock-compact" : ""}`}
       data-layout-revision={revision}
+      data-canvas-only={canvasOnly || undefined}
       onCompositionStartCapture={() => setComposing(true)}
       onCompositionEndCapture={() => setComposing(false)}
     >
@@ -796,48 +968,69 @@ export default function DockWorkspace(props: Props) {
           </button>
         </div>
       ) : null}
-      <div className="dock-layout-area">
-        <Layout
-          model={model}
-          factory={factory}
-          supportsPopout={false}
-          realtimeResize
-          onAction={(action) => {
-            if (composing) {
-              setNotice("한글 입력을 마친 뒤 탭을 이동하세요.");
-              return undefined;
+      {canvasOnly && (
+        <button
+          className="dock-restore-tools"
+          aria-label="도구 표시"
+          aria-keyshortcuts={"Escape Control+\\ Meta+\\"}
+          title="도구 표시 (Esc)"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              restoreTools();
             }
-            return action;
           }}
-          onTabSetPlaceHolder={() => (
-            <div className="dock-empty">
-              열린 캔버스가 없습니다. ‘보기 → 다른 캔버스 열기’에서 다시 여세요.
-            </div>
-          )}
-          i18nTranslator={(key) =>
-            ({
-              "flexlayout.ui.close.tab": "탭 닫기",
-              "flexlayout.ui.close.tabset": "영역 닫기",
-              "flexlayout.ui.active.tabset": "활성 영역",
-              "flexlayout.ui.move.tabset": "영역 이동",
-              "flexlayout.ui.move.tabs (?)": "탭 ?개 이동",
-              "flexlayout.ui.maximize.tabset": "영역 최대화",
-              "flexlayout.ui.restore.tabset": "분할로 돌아가기",
-              "flexlayout.ui.overflow.menu.tooltip": "더 많은 탭",
-              "flexlayout.ui.splitter": "분할 경계 크기 조절",
-              "flexlayout.ui.error.rendering.component":
-                "패널을 표시하지 못했습니다",
-              "flexlayout.ui.error.rendering.component.retry": "다시 시도",
-              "flexlayout.ui.menu.maximize": "영역 최대화",
-              "flexlayout.ui.menu.restore": "분할로 돌아가기",
-              "flexlayout.ui.menu.close.all": "이 영역의 모든 탭 닫기",
-              "flexlayout.ui.menu.close.right": "오른쪽 탭 닫기",
-              "flexlayout.ui.menu.close.others": "다른 탭 닫기",
-            })[key] ??
-            I18nLabelDefaults[key] ??
-            key
-          }
-        />
+          onClick={restoreTools}
+        >
+          <PanelTopOpen size={18} />
+        </button>
+      )}
+      <div className="dock-layout-row">
+        {shareNavigator && <Slot node={slots.navigator} />}
+        <div className="dock-layout-area">
+          <Layout
+            model={model}
+            factory={factory}
+            supportsPopout={false}
+            realtimeResize
+            onAction={(action) => {
+              if (composing) {
+                setNotice("한글 입력을 마친 뒤 탭을 이동하세요.");
+                return undefined;
+              }
+              return action;
+            }}
+            onTabSetPlaceHolder={() => (
+              <div className="dock-empty">
+                열린 캔버스가 없습니다. ‘보기 → 다른 캔버스 열기’에서 다시
+                여세요.
+              </div>
+            )}
+            i18nTranslator={(key) =>
+              ({
+                "flexlayout.ui.close.tab": "탭 닫기",
+                "flexlayout.ui.close.tabset": "영역 닫기",
+                "flexlayout.ui.active.tabset": "활성 영역",
+                "flexlayout.ui.move.tabset": "영역 이동",
+                "flexlayout.ui.move.tabs (?)": "탭 ?개 이동",
+                "flexlayout.ui.maximize.tabset": "영역 최대화",
+                "flexlayout.ui.restore.tabset": "분할로 돌아가기",
+                "flexlayout.ui.overflow.menu.tooltip": "더 많은 탭",
+                "flexlayout.ui.splitter": "분할 경계 크기 조절",
+                "flexlayout.ui.error.rendering.component":
+                  "패널을 표시하지 못했습니다",
+                "flexlayout.ui.error.rendering.component.retry": "다시 시도",
+                "flexlayout.ui.menu.maximize": "영역 최대화",
+                "flexlayout.ui.menu.restore": "분할로 돌아가기",
+                "flexlayout.ui.menu.close.all": "이 영역의 모든 탭 닫기",
+                "flexlayout.ui.menu.close.right": "오른쪽 탭 닫기",
+                "flexlayout.ui.menu.close.others": "다른 탭 닫기",
+              })[key] ??
+              I18nLabelDefaults[key] ??
+              key
+            }
+          />
+        </div>
       </div>
       {[...visited].map((id) => {
         const item = catalog.get(id);
@@ -872,12 +1065,15 @@ export default function DockWorkspace(props: Props) {
             onSession={activeCanvas === id ? props.onSession : undefined}
             dock={{
               viewMenu,
+              restoreTools:
+                canvasOnly && activeCanvas === id ? restoreTools : undefined,
               presentationRequest:
                 presentationRequest.canvasId === id
                   ? presentationRequest.version
                   : 0,
               toolVisible: (tool) => dockTabVisible(model, tool),
               header: slots.header,
+              navigator: shareNavigator ? slots.navigator : undefined,
               explorer: slots.explorer,
               layers: slots.layers,
               inspector: slots.inspector,

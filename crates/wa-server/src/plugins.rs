@@ -319,6 +319,8 @@ fn normalize(input: &Value) -> ApiResult<(Value, Vec<Asset>)> {
         return Err(ApiError::bad("PLUGIN_PERMISSION","확장은 document.read/write만 요청할 수 있습니다. 파일·네트워크·프로세스·runtime 권한은 부여되지 않습니다"));
     }
     manifest["permissions"] = permissions;
+    wa_core::ade::validate_manifest_channels(&manifest)
+        .map_err(|e| ApiError::bad("PLUGIN_CHANNELS", &e.0))?;
     let mut assets = Vec::new();
     let mut metadata = Vec::new();
     let mut names = HashSet::new();

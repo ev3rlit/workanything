@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-14T21:28:40.214Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "isolated Linux x64 container started with two virtual CPUs, no external network, desktop mount or published port",
+    "authenticated Linux worker ready · Blender 5.2.4 LTS",
+    "wrong grant denied; macOS and Linux split 100003 samples into four disjoint ranges, result vs closed-form mean",
+    "four contiguous frames assigned across macOS and Linux, two per host; restarted Linux after both frames completed",
+    "inspected frame 1 from macOS next to 4 from Linux, looped, explicitly adopted the Linux frame with matching SHA-256",
+    "Linux process forcibly restarted during 50M samples, recovered an interrupted receipt and resubmitted only that part to macOS",
+    "number channel sets frame but cannot start Blender; out-of-range 25 refused; explicit frame 1 returned to a separate metric; disconnect clears it",
+    "restarted owner and Electron, explicit re-pair and receipt recovery, no device address, ID, grant, local path or repeated apply in .wa",
+    "gravity channel at 9.81 and 0.11 vs independent analytic time, upper and lower rejects, cleared separate reading on physical process loss"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "4bd2d54ed75b0dfd50041b1ef72e63776e75e31464fa1bb8370d2265d7b63998",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "device-pair.png": "6dcc0b86c0dd2bd504efdb952c208c4d9fac582c537f48465fd10c6e9ad0928c",
+    "device-simulation.png": "47906c12431080a0da809dad611236d72c1599747bbfc8d520c92471450fed5f",
+    "device-assignment.png": "1044ee072ff8c9e87331e745f094d761e41dbb70957694f72ea8382ff6b64074",
+    "cluster-assigned.png": "00905dd039baadb06c8fd88fd65f0743dceaa819d7ff0fb342c51e2481810aff",
+    "device-compare.png": "fb58e22595cf1b5be548f077e2f9fb320fea87a08c5fa57bbbf11ddf0ee12c84",
+    "cluster-interrupted.png": "7391ab1421d464bf0acdb9371d2b32f79759f35369b19b300ef4bd249d1599cb",
+    "cluster-resumed.png": "6f7d2034197cac9353a043946f838e25a92167bcbfd802bf2b712936a27a288a",
+    "device-probe.png": "8fa9ed76f071a9c26826191e4e60769916063cbd70cad8155080272e9a61d498",
+    "device-recovered.png": "1b49673a2584877bb8d48d636b7a3e3f633422487440273c318f16ac961b9838",
+    "device-gravity.png": "e80fadbae1e314ab05b99b87851e8425c7472a365d406710b260aa5927671bcf"
+  },
+  "electron": "44.9.2",
+  "worker": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.14.0",
+    "version": "Blender 5.2.4 LTS",
+    "archive": "2fd14c50987426897ba60237ee996edf2b4151f4b1a72a460ca20be58c1d2d86"
+  },
+  "freeFall": {
+    "count": 100003,
+    "expected": 1.4254452631854968,
+    "max": 1.5641176264060361,
+    "mean": 1.4248952008203484,
+    "min": 1.277105474782752,
+    "stdev": 0.0828762759395343
+  },
+  "render": {
+    "elapsedMs": 5122,
+    "engine": "BLENDER_WORKBENCH",
+    "frame": 4,
+    "kind": "render",
+    "revision": "4fca52c824d58425dfe6843317bf6672b62d5da9c177c8e385c9c12f561b25c5",
+    "scene": "정원",
+    "sha256": "cabf716de4504c697b89f903e360c337d35f87b7475d65ffe06c267a0e192d8c",
+    "version": "5.2.4"
+  },
+  "zeroSpread": {
+    "gravity": 0.11,
+    "measured": 13.484,
+    "expected": 13.483997249264842
+  },
+  "passed": true
+}

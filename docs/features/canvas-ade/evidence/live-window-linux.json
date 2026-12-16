@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-14T20:04:51.039Z",
+  "platform": "linux",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "display": "Xvfb private :84, Openbox, xterm, x11rb, xdotool, no host display or external network",
+  "server": "4141b828741ce61fdf342a908c2990d662b997ce79e960d96908f74834be63a3",
+  "checks": [
+    "exact X11 window selected once, rejected invalid key, mismatch, missing confirmation and registration reuse",
+    "real X11 input verified by an independent file and changing JPEG, captured a matching PNG; no session or text in the document",
+    "detaching preserved the app, explicit re-registration succeeded, process termination revoked input"
+  ],
+  "passed": true,
+  "first": "7736982ef75b4b59682eb91114f18fe1fb21fdf1a8248fc1070f1b7d9cf195d8",
+  "second": "6c07570e056b638b889c3848345bd3a00eba6c675538b7835912769f42296cc5",
+  "pngHash": "117d3c704e3c7fdc1cb39622c9d05d9466d1a66394321c6f50874f1f29d11e0a",
+  "width": 480,
+  "height": 172
+}

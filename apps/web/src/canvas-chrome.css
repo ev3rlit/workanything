@@ -197,3 +197,36 @@
     min-width: 40px;
   }
 }
+
+/* Keep the beginning of long canvas names legible even on narrow docks. */
+.editor-header .canvas-title {
+  min-width: 0;
+  justify-content: flex-start;
+}
+.editor-header .canvas-title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editor-header[data-ade-canvas] .presentation-trigger[data-empty],
+.editor-header .editor-menu-panel .ade-compact-share {
+  display: none;
+}
+.editor-header[data-ade-canvas]
+  .editor-presentation-host:has(.presentation-trigger[data-empty]:only-of-type),
+.editor-header[data-ade-canvas]
+  .team-canvas-tools:has(.presentation-trigger[data-empty]:only-of-type) {
+  display: contents;
+}
+@media (max-width: 700px) {
+  .editor-header[data-ade-canvas] .header-start .canvas-title {
+    padding-inline: 4px;
+    max-width: none;
+  }
+  .editor-header[data-ade-canvas] .header-end > .share-button {
+    display: none;
+  }
+  .editor-header[data-ade-canvas] .editor-menu-panel .ade-compact-share {
+    display: flex;
+  }
+}

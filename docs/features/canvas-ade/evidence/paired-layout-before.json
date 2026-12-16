@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-14T23:01:51.036Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "1 · personal project with original world, keeper description, stats, victory conditions and target interval",
+    "explicit call with one authorized WebP and original brief, previously generated ImageGen files prepared with external SDK, wrong file refused before changes, out-of-order matching by digest, original bytes re-read from project, single undo/redo",
+    "reference and three options together in focus mode; selected by arrow key; authored reason, provenance and new asset linked to the response",
+    "3–4 · selected image → procedural character → 3D view; source hashes, rotation, animation frames, material, shader and explicit scene binding",
+    "5 · same 3D model and scene explicitly reviewed by local coder alongside the authorized TS entry; accepted the literal diff separately"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "8d25aee2ea29fc523a4f261bdfa51a0a3886371658875499e348ec2051a040ea",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "art-review-request.json": "67f99ae17dd0eab725ba9c04c586293e10b6a7be031679af666cc8c766bd471b",
+    "response-compare.png": "90a7c57ea75da8c4e805a7cd2dc98370f67ace992a99b7d9764cbfe4712acbbd",
+    "response-chosen.png": "25d7b06104355216b5a297e69825e0dd68cfb3c8e4c73e96b067ba7f25338577",
+    "response-art.png": "5a1de979e175e533eb87a83db959206766ed84a2116b1f9086d847e285176bb3",
+    "journey-inspection.png": "e658903bc4550236bf34046146835a0788f09e5c1229f5f677c1fcd7b51f262e",
+    "typescript-request.json": "5e45b9cb7011d6cc031985c8f4ec24f464d21624fd1db9bcd8464f57373a1758",
+    "journey-review.png": "8f60fb7ed26633cd1aa208643af25f9da15378a9f2aac9b704ce5f124a9e9233",
+    "journey-stage.png": "9e10394c7da43a7487b52e98aa7026b9a531052e30486abf9e9dada631ddcade"
+  },
+  "electron": "44.9.2",
+  "project": {
+    "original": "12e2eb93a47973411b8f9822c40e161f11b1f9ba3ffae58990000e5116850770",
+    "canvas": "394500fc-a750-4ad9-83c8-6102080c80be",
+    "values": {
+      "hp": 1200,
+      "atk": 150,
+      "def": 80,
+      "speed": 3.2
+    }
+  },
+  "art": {
+    "source": "cbaed2dc891342d107d3c5e0aa91c767fb27f232336644f7bce06fe3b0052e6b",
+    "authorizedWebP": "312a44471ff631dab0329fdd8bc43173e2b12d0484cdd9b868a79d68df3818f0",
+    "provider": "ImageGen · reused original files; no fresh generation",
+    "files": [
+      "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+      "312867b71a418b5e0e53be870d98ae1d6546ae21962786c41c4f45cf6dd4aa30"
+    ],
+    "choice": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+    "note": "작은 화면에서도 노란 실루엣이 배경과 구분된다."
+  },
+  "model": {
+    "hash": "ec9dd6482b6a49fb4268350035bedc6d0b1854b3c09be1393f0f1ffdbda4b61e",
+    "concept": "등불",
+    "material": "dots",
+    "yaw": 28,
+    "initialFrame": "8794e79516d59e5673cc58d3ca3ad2ee55d5b530e30ab26ffdd4685112fc5002",
+    "inspectedFrame": "2439503bcd4f24f4bae93abb099848b208242cf1f3245d2617ab6da2789176c4"
+  },
+  "code": {
+    "model": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "original": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+    "proposal": "96e8ce5350f3cc6aec4e8676e3a9776c242a4db955fbbe321696742c19748d39",
+    "receipt": "ed2a65d5-c3c4-4b4e-8403-a91ac50f3a8c"
+  },
+  "passed": false,
+  "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1210\nReceived: 1200\n\nCall Log:\n- Timeout 28000ms exceeded while waiting on the predicate"
+}

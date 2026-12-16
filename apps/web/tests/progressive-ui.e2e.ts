@@ -464,16 +464,22 @@ test("Progressive UI: 두 사용자 Spec·연결·자식 순서·undo·개인 Pl
       .getByRole("button", { name: "완료 처리", exact: true })
       .click();
     await expect(
-      player(p).getByRole("dialog", { name: "확인 모달" }),
+      p.getByRole("dialog", { name: "확인 모달", exact: true }),
     ).toBeVisible();
     await expect(
-      player(q).getByRole("dialog", { name: "확인 모달" }),
+      q.getByRole("dialog", { name: "확인 모달", exact: true }),
     ).toHaveCount(0);
     await p.screenshot({
       path: artifactPath("pui-owner-modal-and-private-play.png"),
     });
     await q.screenshot({ path: artifactPath("pui-peer-independent-play.png") });
     await p.getByRole("button", { name: "모달 닫기", exact: true }).click();
+    await expect(
+      p.getByRole("dialog", { name: "확인 모달", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      frame(p).getByRole("textbox", { name: "검토 메모", exact: true }),
+    ).toHaveValue("나에게만 남기는 메모");
     await Promise.all(
       pages.map((page) =>
         page.getByRole("button", { name: "Play 종료", exact: true }).click(),
@@ -495,9 +501,49 @@ test("Progressive UI: 두 사용자 Spec·연결·자식 순서·undo·개인 Pl
     await q
       .getByRole("button", { name: "고정 스트림 예제", exact: true })
       .click();
-    await expect(
-      q.getByRole("button", { name: "검토한 초안 적용", exact: true }),
-    ).toBeEnabled({ timeout: 15_000 });
+    // The unrelated fixed fixture omits two existing interaction sources.
+    // Reject that draft before reviewing an actual revision of the merged UI.
+    const apply = q.getByRole("button", {
+      name: "검토한 초안 적용",
+      exact: true,
+    });
+    await expect(q.locator(".pui-draft")).toContainText("error ·", {
+      timeout: 15_000,
+    });
+    await expect(q.locator(".pui-draft")).toContainText(
+      "interactions/peerLink",
+    );
+    await expect(apply).toBeDisabled();
+    expect(JSON.stringify(await read())).toBe(authored);
+    await q
+      .getByLabel("UI 생성 기준", { exact: true })
+      .selectOption("canonical");
+    await q
+      .getByLabel("UI 생성 요청", { exact: true })
+      .fill("연결을 보존하고 목록 제목만 수정");
+    await q
+      .getByRole("button", { name: "전송 내용 검토", exact: true })
+      .click();
+    const nextUi = structuredClone(merged.ui);
+    nextUi.elements.title.props.text = "참여자의 개인 검토안";
+    const external = q
+      .locator("summary")
+      .filter({ hasText: /^외부 도구의 요청·결과$/ });
+    if (
+      !(await external.evaluate((node) =>
+        node.parentElement?.hasAttribute("open"),
+      ))
+    )
+      await external.click();
+    await q
+      .getByLabel("외부 UI 완성본 가져오기", { exact: true })
+      .setInputFiles({
+        name: "peer-proposal.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify(nextUi)),
+      });
+    await expect(q.locator(".pui-draft")).toContainText("ready ·");
+    await expect(apply).toBeEnabled({ timeout: 15_000 });
     expect(
       (
         await request.post(`${apiOrigin}/api/projects/${project.id}/members`, {
@@ -536,14 +582,14 @@ test("Progressive UI: 두 사용자 Spec·연결·자식 순서·undo·개인 Pl
     expect(
       await q.evaluate(
         () =>
-          !!(window as any).puiTest.local.uiLocalSnapshot(
+          (window as any).puiTest.local.uiLocalSnapshot(
             (window as any).puiTest.local.uiLocalKey(
               (window as any).puiTest.session,
               (window as any).puiTest.objectId,
             ),
-          ).draft,
+          ).draft?.screen.ui.elements.title.props.text,
       ),
-    ).toBe(true);
+    ).toBe("참여자의 개인 검토안");
     expect(JSON.stringify(await read())).toBe(authored);
     checks.push({
       id: "V10-revoke-draft",

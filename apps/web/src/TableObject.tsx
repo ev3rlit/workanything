@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { DataProps } from "./ReviewObjects";
 import {
   addDataObjects,
@@ -23,7 +23,12 @@ export function downloadText(
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export default function TableObject({ object, session }: DataProps) {
+export default function TableObject({
+  object,
+  session,
+  preview,
+  onEdit,
+}: DataProps & { preview?: boolean; onEdit?: () => void }) {
   const table = (object.data.table ?? { columns: {}, rows: {} }) as TableData,
     [filter, setFilter] = useState(""),
     [sort, setSort] = useState(""),
@@ -31,8 +36,90 @@ export default function TableObject({ object, session }: DataProps) {
     [error, setError] = useState(""),
     columns = orderedData(table.columns),
     rows = visibleRows(table, filter, sort, descending);
+  const pending = useRef<string | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (preview || !pending.current) return;
+    const input = root.current?.querySelector<HTMLInputElement>(
+      '[aria-label="' + CSS.escape(pending.current) + '"]',
+    );
+    pending.current = null;
+    input?.focus({ preventScroll: true });
+    input?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    input?.select();
+  }, [preview]);
+  if (preview) {
+    const visible = columns.slice(
+      0,
+      Math.min(8, Math.max(2, Math.floor((object.width - 24) / 60))),
+    );
+    const values = orderedData(table.rows);
+    const shown = values.slice(
+      0,
+      Math.min(12, Math.max(1, Math.floor((object.height - 100) / 32))),
+    );
+    const more =
+      visible.length < columns.length || shown.length < values.length;
+    return (
+      <div
+        className="ade-table-read"
+        onClick={(e) => {
+          if (!onEdit || e.shiftKey || e.ctrlKey || e.metaKey) return;
+          pending.current =
+            (e.target as Element).closest<HTMLElement>("[data-cell]")?.dataset
+              .cell ?? null;
+          setFilter("");
+          setSort("");
+          setDescending(false);
+          onEdit();
+        }}
+      >
+        <table aria-label={object.title}>
+          {more || object.title !== "표" ? (
+            <caption>
+              {object.title !== "표" ? object.title : null}
+              {more ? (
+                <small>
+                  {values.length}행 · {columns.length}열
+                </small>
+              ) : null}
+            </caption>
+          ) : null}
+          <thead>
+            <tr>
+              {visible.map((c) => (
+                <th
+                  scope="col"
+                  key={c.id}
+                  data-cell={"열 이름 " + c.id}
+                  title={c.label}
+                >
+                  {c.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((r) => (
+              <tr key={r.id}>
+                {visible.map((c) => (
+                  <td
+                    key={c.id}
+                    title={r.cells?.[c.id]}
+                    data-cell={"셀 " + r.id + " " + c.id}
+                  >
+                    {r.cells?.[c.id]}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
   return (
-    <div className="table-object">
+    <div ref={root} className="table-object">
       <div className="data-actions">
         <input
           aria-label="표 검색"

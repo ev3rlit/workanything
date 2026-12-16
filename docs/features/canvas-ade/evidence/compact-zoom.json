@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-14T17:12:10.514Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "overview retains signal data, Enter focuses slider, invalid entry reverted, range and unit saved, Escape exits",
+    "smaller desktop, full-window graph, Tab containment, keyboard cursor, Escape twice and formula editing without clipped controls",
+    "palette collapsed outside search, synonym and Enter add an unobscured object with one undo",
+    "saved settings and recomputed formula survived reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "52d23931f83729f0de1189e0ada7986fceaaa65b7b2665c800dfe41d8597753e",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "ux-overview.png": "2de450e12a2b26bede6cf00029f7ef2a0abc96b949fe7747260140330904a01d",
+    "ux-settings.png": "915cb7146aec5fd1c02ad7cf7f4c0ca918fd3a1e93653908e70b37bab873c25b",
+    "ux-chart-focus.png": "d040adcf6e56640ed934416f8497dc150b045811cd6e6942eed151898549eba2",
+    "ux-narrow.png": "627474c544f7442e5ef72aecde410156329505740285ed7ed56c6c15c4b26232",
+    "ux-palette.png": "b957321fa24571a06616002996ee82d705c106bfefc6acfa1532355eeb44f18f"
+  },
+  "electron": "44.9.2",
+  "views": {
+    "overview": {
+      "width": 83,
+      "height": 45,
+      "controls": 1,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "settings": {
+      "width": 242,
+      "height": 130,
+      "controls": 6,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "full": {
+      "width": 864,
+      "height": 690,
+      "controls": 1,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "formula": {
+      "width": 258,
+      "height": 130,
+      "controls": 4,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    }
+  },
+  "small": [
+    960,
+    690
+  ],
+  "passed": true
+}

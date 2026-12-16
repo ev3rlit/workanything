@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-14T23:30:30.912Z",
+  "node": "v22.16.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "mode": "local",
+  "physicalHostsVerified": false,
+  "steps": [
+    "duplicate endpoints and device IDs rejected before dispatch",
+    "each origin denied anonymous access, matched its approved identity, scene hash and budgets",
+    "dropped a PUT receipt, resubmitted the same key on a fresh connection, rejected a conflicting batch and checked the analytical mean",
+    "source mismatch failed on worker 2 without output, recovered on worker 1, reconnected after discarding a render receipt and checked four PNGs",
+    "matched nine distinct durable receipts with eight completed results and one rejected input"
+  ],
+  "simulation": {
+    "conditions": {
+      "kind": "simulation",
+      "height": 10,
+      "gravity": 9.81,
+      "seed": 7341,
+      "variation": 0.2
+    },
+    "samples": 100003,
+    "mean": 1.425044921455768,
+    "exact": 1.4254452631854968,
+    "shards": [
+      {
+        "worker": 1,
+        "offset": 0,
+        "kind": "simulation",
+        "samples": 25000,
+        "sum": 35643.31624932878,
+        "sumSquares": 50989.51237675259,
+        "min": 1.277109061235049,
+        "max": 1.5641176264060361
+      },
+      {
+        "worker": 2,
+        "offset": 25000,
+        "kind": "simulation",
+        "samples": 25001,
+        "sum": 35615.89977253022,
+        "sumSquares": 50908.56281817151,
+        "min": 1.2771300839199606,
+        "max": 1.5640923062227314
+      },
+      {
+        "worker": 1,
+        "offset": 50001,
+        "kind": "simulation",
+        "samples": 25001,
+        "sum": 35615.95854274508,
+        "sumSquares": 50909.43673571596,
+        "min": 1.277105474782752,
+        "max": 1.5641003143495904
+      },
+      {
+        "worker": 2,
+        "offset": 75002,
+        "kind": "simulation",
+        "samples": 25001,
+        "sum": 35633.59271573711,
+        "sumSquares": 50959.31393380335,
+        "min": 1.2771141946182174,
+        "max": 1.564103493285864
+      }
+    ]
+  },
+  "render": {
+    "revision": "4fca52c824d58425dfe6843317bf6672b62d5da9c177c8e385c9c12f561b25c5",
+    "engine": "BLENDER_WORKBENCH",
+    "frames": [
+      {
+        "worker": 1,
+        "frame": 1,
+        "version": "5.2.4",
+        "sha256": "2ab674657af9603243066b2868864be475a49498890a048caf3e157629c47237",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "worker": 2,
+        "frame": 2,
+        "version": "5.2.4",
+        "sha256": "77b9b39a6f90406b1711ab5f9a684f6c26251c1ac698ae724f3850aee1099da9",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "worker": 1,
+        "frame": 3,
+        "version": "5.2.4",
+        "sha256": "2b8157fedec5633277dadccb2c7cdc947263519d44ffb5dea04924b2e550101f",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "worker": 2,
+        "frame": 4,
+        "version": "5.2.4",
+        "sha256": "4032ec55c68e38c3008cad075147de65800d46eaad38338900e0faf46a2c7687",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  "ok": true
+}

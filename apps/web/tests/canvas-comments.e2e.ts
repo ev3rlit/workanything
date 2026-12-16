@@ -1,21 +1,19 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openPersonalProject, startPersonalCanvas } from "./personal-project";
 
 const panel = (page: Page) =>
   page.locator(".canvas-comments-menu:popover-open");
 const surface = (page: Page) =>
   page.getByRole("region", { name: "편집 캔버스", exact: true });
 async function start(page: Page) {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
-    .click();
+  await startPersonalCanvas(page);
   await expect(surface(page)).toBeVisible();
 }
 async function note(page: Page, title = "포스트잇") {
   await page
     .getByRole("button", { name: "포스트잇 추가", exact: true })
     .click();
-  const text = page.locator(".canvas-object [contenteditable=true]");
+  const text = page.locator(".canvas-object.selected [contenteditable=true]");
   await text.fill("검토할 메모");
   await text.press("Escape");
   if (title !== "포스트잇") {
@@ -91,6 +89,7 @@ test("속성 없이 댓글 게시·작업물 배지·저장 후 재열기", asyn
   ).toHaveCount(0);
   await page.getByRole("button", { name: "문서함으로", exact: true }).click();
   await page.reload();
+  await openPersonalProject(page);
   await page
     .locator(".personal-recent-grid")
     .getByRole("button", { name: "새 캔버스 2", exact: true })

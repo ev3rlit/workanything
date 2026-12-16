@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-14T20:15:59.977Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "independent profiler, remove and reselect source, 30 fps target, real play without HUD, pause, timeout and retained graph",
+    "all available saved counters independently sorted, missing samples excluded, source, entry and table versions linked",
+    "failed and passed frame budgets, same trace after .wa reopen, runtime values absent until new execution"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "64a8b60aaff861ca3247ea362be9bc1c801611dabfd4d648b81097cc884a982c",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "388c13188e68c1dee0fe65d9cf7e8ffdf8b79e0f42f253a7e722b2b7f0925187",
+    "profile-live.png": "c0625c6c2242aa7ccc71d994623d16344550d9c574d4e903c241494673515ad2",
+    "profile-paused.png": "78e7299992ccd4918cb68d71480af6fb69ced433d014d39d4f15d54add62a63a",
+    "profile-focus.png": "2fcca2f229e45917184517e36c59f5de123d8339efa8c4c79a2d7bc1a893479e",
+    "profile-saved.png": "ab143e4e1e2769b4276db3c62d6476972ae39fc3552188b87f7905530d58e5d3",
+    "profile-budget.png": "525340fa8f7a3a6a6b4f2aeddf039c35d69df6ac84cc04ee752d92036956d465"
+  },
+  "electron": "44.9.2",
+  "overflow": {
+    "x": 0,
+    "y": 0
+  },
+  "inspected": "33.2 ms",
+  "counters": {
+    "ms": {
+      "p95": 10,
+      "maximum": 33.19999999999891,
+      "count": 64
+    },
+    "cpu": {
+      "p95": 0.5,
+      "maximum": 1,
+      "count": 64
+    },
+    "gpu": {
+      "p95": 0.790124,
+      "maximum": 0.790124,
+      "count": 8
+    },
+    "memory": {
+      "p95": 30.66027545928955,
+      "maximum": 30.66027545928955,
+      "count": 5
+    }
+  },
+  "rawDigest": "961680f551a0fe1fa034d21cffeb85ab1ebb5bfe77e9b7baca18e37d65dbd82c",
+  "environment": {
+    "client": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) WorkAnythingDev/44.9.2 Chrome/152.0.7977.167 Electron/44.9.2 Safari/537.36",
+    "engine": "three",
+    "first": 0,
+    "pixelRatio": 2,
+    "port": "profile",
+    "run": "8dcfe43c-133b-4e59-ad11-b3ed4d80d6d6",
+    "samples": 64,
+    "source": "달빛 정원",
+    "statistic": "nearest rank p95",
+    "target": 30,
+    "units": "ms / MiB",
+    "viewport": [
+      1450,
+      950
+    ]
+  },
+  "sourceVersions": [
+    {
+      "hash": "5ccd2655790ddbc31b5de24fc7c791f709deb6db48e3379b68eb01a923ed97d8",
+      "kind": "ade",
+      "objectId": "7855a222-e8a6-4476-baf3-4c7cd561e4f5",
+      "title": "달빛 정원"
+    },
+    {
+      "hash": "442ee9c0a1efb33b82cc66aec258760476904c7d49278c8fb85a3964c5c55490",
+      "kind": "table",
+      "objectId": "c4beb0a4-770c-4569-a7a2-9c6978368bdf",
+      "title": "밸런스 · CSV"
+    },
+    {
+      "hash": "d7f788df2affad984418c31c70b05e0f959c98147a93cbdbf2eb8519d8220672",
+      "kind": "code",
+      "objectId": "3d83f95c-91fe-4ff6-b726-face310119fa",
+      "title": "src/main.ts"
+    }
+  ],
+  "limits": [
+    {
+      "limit": 0,
+      "status": "failed",
+      "measured": 10
+    },
+    {
+      "limit": 11,
+      "status": "passed",
+      "measured": 10
+    }
+  ],
+  "passed": true
+}

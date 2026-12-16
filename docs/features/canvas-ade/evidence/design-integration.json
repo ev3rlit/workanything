@@ -1,0 +1,118 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "expanded design and presentation",
+      "web": "Vite development servers and standalone renderer with this checkout, separate loopback web tests, independent of the production distribution.",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /design-prototyping-states.e2e.ts /design-prototyping-editing.e2e.ts /progressive-renderer.e2e.ts /progressive-responsive.e2e.ts /progressive-ui.e2e.ts --max-failures=2",
+      "status": {
+        "startTime": "2026-12-15T01:38:47.856Z",
+        "duration": 114370.387,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "449191f6af6bb9fa6bd12bc4c1e2c6e4e8c0721fbe6a3746bc999356cffe6b43",
+      "cases": [
+        {
+          "file": "design-prototyping-editing.e2e.ts",
+          "title": "DP-08: 일반 제어·고급 JSON 정본·한 번 undo·초기화와 breakpoint 오류 보존",
+          "status": "passed"
+        },
+        {
+          "file": "design-prototyping-editing.e2e.ts",
+          "title": "DP-08: 실제 두 사용자의 dirty field 충돌·무관한 수정 보존·개인 undo",
+          "status": "passed"
+        },
+        {
+          "file": "design-prototyping-editing.e2e.ts",
+          "title": "DP-08/09: 일반 이미지 입력·Grid·줄바꿈·너비와 실제 반응형 Play",
+          "status": "passed"
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 미선택·긴 한글 화면/요소·다중 선택·다른 종류와 검색 키보드",
+          "status": "passed"
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 실제 viewer의 변경 명령 차단·서버 403·개인 시연 원문 보존",
+          "status": "passed"
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 잘못된 JSON·외부 후속 변경의 초안 보존과 최신 원문 복구",
+          "status": "passed"
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 고정 producer 중단·보존 초안 재열기·명시 재시도와 정본 불변",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "portable fixed renderer replays Korean input, navigation, overlays and reset without network",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "partial Input header stays a skeleton, edit clicks select without native input or disabled styling",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "catalog showcase: all 17 registered types render, Korean fields/select/checkbox/tabs work and authored disabled states hold",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "catalog boundary: unknown types/props/actions stay safe and a valid screen can recover",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "isolated renderer message to next-frame timing at 100/500 elements and 1/4/12 frames",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "JSONL pipeline timing: receiveBytes through actual ProgressiveFrame at 100/500 nodes, 1/4/12 frames, local/10ms chunks",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "setMockState updates an Input by ID or name before and after typing in product Player and portable replay",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "mock input reducer resolves canonical aliases and preserves per-screen state immutably",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-responsive.e2e.ts",
+          "title": "authored grocery layout reflows at four widths, retains rows and portable images",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-responsive.e2e.ts",
+          "title": "the same components can render a different user's typography and colors",
+          "status": "passed"
+        },
+        {
+          "file": "progressive-ui.e2e.ts",
+          "title": "Progressive UI: 두 사용자 Spec·연결·자식 순서·undo·개인 Play·권한 회수·서버 재시작과 정지 백업 복원",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {}
+    }
+  ]
+}

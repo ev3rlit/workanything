@@ -1,5 +1,7 @@
 # WorkAnything 문서
 
+[Canvas 기반 ADE](features/canvas-ade/README.md)는 Three.js와 TypeScript 기반 게임 엔진을 활용한 게임 개발부터 시작한다. [분야별 기능](features/canvas-ade/domains.md)과 [전체 구현 추적표](features/canvas-ade/TODO.md)를 [단일 구현 메타프롬프트](features/canvas-ade/implementation-prompt.md)로 진행하기 위한 기획이다.
+
 [GPT Intelligence UI 도입](features/gpt-intelligence-ui.md)은 외부 에이전트가 생성한 인터랙티브 UI 코드를 기존 HTML 오브젝트에서 표시·조작·저장한다. 내부 스킬 `wa-gpt-intelligence-ui`·대표 스킬 라우팅을 구현하고 GIU-01~05의 생산 웹/macOS Electron·CLI·협업·격리 Linux ARM64 셀프호스팅 인수 근거와 플랫폼 제한을 기록했다.
 
 [macOS 로컬 앱 빌드·설치](development/desktop-install.md)는 `task desktop:install`의 한 번 실행, 정확한 새 manifest·서명 검사, 실행 중 앱 보호·교체/복원과 설치 위치 변경을 설명한다.
@@ -211,6 +213,8 @@
 [독립 에이전트의 문서 기반 설치 9경로](design/evidence/2026-10-21-installation-operator.json)는 18:22 KST에 시작하여 새 고정 source/image로 운영 문서·실제 CLI 도움말·GUI를 따라 수행했다. 전체 검증 scenario helper 없이 빌드·초기 관리자·CLI/GUI 초대·두 사용자 공유/동시 편집·코드/첨부·정지 tar·빈 새 volume 복원·기존 계정 재편집과 개인 undo를 재현했다. [원본·복원 두 계정 화면](screenshots/product-operator-2026-10-21/README.md)과 [실제 명령·환경 경계](../deploy/README.md#독립-에이전트의-문서-기반-설치-재현)를 연결한다. 같은 Mac의 Docker Linux·독립 브라우저라는 환경을 유지하며 신규 인간 운영자·공개 TLS·장시간 soak의 결과로 일반화하지 않는다.
 
 ## 읽는 순서
+
+- [WorkAnything 제품 설명과 AI 브리핑](design/product-brief-for-ai.md) — 제품 소개, 사용자 흐름, 기능 및 검증 범위를 담은 첨부용 Markdown.
 
 [최종 native 통합 패키지·빌드 기록](design/evidence/2026-10-21-release-native-followup.json)은 Rust 93·웹 104·데스크톱 정책 4·외부 창 정책/인자 9개 검사, macOS 패키지와 Linux 생산 이미지 소스 빌드를 연결한다. 같은 패키지의 owner 9경로 뒤 SDK 종료 대기 실패와, 디버거 해제 후 정상 GPU 종료 3회를 함께 보존한다. 이후 [SDK 진단·검증 도구 교정](design/evidence/2026-10-21-desktop-sdk-quit.json) 뒤 같은 패키지의 전체 owner 11경로가 통과했다. 작은 진단에서 간헐 지연 원인은 재현·확정하지 못했으며 이전 설치·CI snapshot의 전체 통과 범위를 최신 소스에 자동 적용하지 않는다.
 

@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-14T18:27:03.146Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "dataset 1 → computed summary only → approved real local model → checked response → validation → exported bytes",
+    "new binding cleared old artifact; a manually reselected old analysis was refused",
+    "dataset 2 → computed summary only → approved real local model → checked response → validation → exported bytes",
+    "both revisions retained independently after .wa close and reopen, restored MD digests match"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "d557ec0ba3dffbf85df3a795da5b983864296bbcb9f9513d8a1506355c0a04f9",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "f8335e83fa1151c35fd36a2a0a7aa42cf48fbc744c1eec6b0da8e85739e175f6",
+    "stats-1.json": "d31f2b03a6a8878bf99a52b14c8b9101f4a1a2a8ca75309d345d214facd58eb3",
+    "report-1.md": "61456367466b794bd2354611acd5d7705dc5fc04eb6aedb4fb99b5896b49696d",
+    "analysis-1.png": "4eddb6d95fd369ad5882254304ccfb3b211a4d41bfdb4997c4f0e6f0a7f93854",
+    "analysis-mismatch.png": "713aed788185b29333a46e5ad106f9a760810bd4a8b6d437b26fa679696c4bcd",
+    "stats-2.json": "86f8bdcffbaebb747123939acb66658e5b9730d581f44ec3af6506d8386dcbbd",
+    "report-2.md": "3682131e4ae801fb99524dd6432288cd77767caff854a7d031e0aafc5d33c7f6",
+    "analysis-2.png": "3f1ecaad6aaa6cf5a2edc17c5d3f9be94e8a66962393c8f2029bd259de41b432",
+    "reopened-2.md": "61456367466b794bd2354611acd5d7705dc5fc04eb6aedb4fb99b5896b49696d",
+    "reopened-4.md": "3682131e4ae801fb99524dd6432288cd77767caff854a7d031e0aafc5d33c7f6"
+  },
+  "electron": "44.9.2",
+  "iterations": [
+    {
+      "dataset": "168ad691-55b4-4dd4-ad90-96385a10d89c",
+      "count": 2,
+      "mean": 1090,
+      "expectedMedian": 1090,
+      "statistics": "b68d1ad3e827b3c3ff5177d9393180bd6e779d27f39ecd4931393e9e40f1c1e5",
+      "approvedInput": "ef3cbce6ad5c2aaff333fdf133d521f6b6184279dc813cda81016467689794d6",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "answer": "2fae8ebebe94042f381a6a825c8f81bd0c9ce85fafeb3e5d9b47c8e9c617f4db",
+      "modelText": "The given statistics are:\n\n- Mean: 1090\n- Central value: 1090\n- Range: 980 ~ 1200\n- Standard deviation: 110\n\nThese statistics provide a summary of the data, including the mean, central value, range, and standard deviation. The mean and central value are central to understanding the central tendency of the data. The range gives an idea of the spread of the data. The standard deviation measures the variability of the data.",
+      "plan": "1411e46d12b0d81bf4c31b2202e5088236b01a7f5a4a95ca3d7909e8a41f830d",
+      "md": "61456367466b794bd2354611acd5d7705dc5fc04eb6aedb4fb99b5896b49696d"
+    },
+    {
+      "dataset": "ac3603be-4c28-4388-815a-d4b3762ffd91",
+      "count": 4,
+      "mean": 19,
+      "expectedMedian": 21,
+      "statistics": "7c5aebe6c1cc0e72cbb7d7ebec92a89edfc1a6a3df0ade1cc3b88909788d34ae",
+      "approvedInput": "7fce488be0253a60d5001872b90ef89eca75499bf7b304755c9f460602ff1864",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "answer": "351447a9d1b3211289ccaf0b103f9adfe2e402087c278e290ab6143b31621c7b",
+      "modelText": "The given statistics are:\n\n- Mean: 19\n- Central value: 21\n- Range: 4 ~ 30\n- Standard deviation: 10.63014581273465\n\nThese statistics provide a summary of the data, including the mean, central value, range, and standard deviation. The mean and central value are central to understanding the central tendency of the data. The range indicates the spread of the data, while the standard deviation provides an idea of how spread out the data is.",
+      "plan": "5b6ce67a5754181e39312f36f75bed125619a1398246ca5446025490afe6666f",
+      "md": "3682131e4ae801fb99524dd6432288cd77767caff854a7d031e0aafc5d33c7f6"
+    }
+  ],
+  "passed": true
+}

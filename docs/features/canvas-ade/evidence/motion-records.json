@@ -1,0 +1,335 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Real UI recordings captured by Playwright. Files report encoder frame rates, not hardware throughput. Change counts are distinct observed values, not frame counts. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "app preference did not reach the frame",
+      "web": "67e99adb89f0628525f657035b19adb866b074b8dbbb0d675b1a07cd7a83867d",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-motion.e2e.ts",
+      "status": {
+        "startTime": "2026-12-15T02:15:25.012Z",
+        "duration": 2257.6299999999997,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "74d92f567805fbad022497b4bbb15a036a706c67b5edf9bbc4972ee91adc2e18",
+      "cases": [
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "열린 React의 원과 메트릭은 앱과 OS의 동작 줄이기를 바로 반영한다",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "motion": [
+        {
+          "local": true,
+          "system": false,
+          "value": 30,
+          "active": 1
+        }
+      ],
+      "activity": {}
+    },
+    {
+      "title": "recorder tried to overwrite evidence",
+      "web": "Vite with motion bridge",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-motion.e2e.ts",
+      "status": {
+        "startTime": "2026-12-15T02:16:22.305Z",
+        "duration": 5962.032999999999,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "40b18132aeff3ab77b6e62acf749dec84c09ad2a12d0b237df30448937038676",
+      "cases": [
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "열린 React의 원과 메트릭은 앱과 OS의 동작 줄이기를 바로 반영한다",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "motion": [
+        {
+          "local": true,
+          "system": false,
+          "value": 30,
+          "active": 0
+        }
+      ],
+      "activity": {}
+    },
+    {
+      "title": "padded capture from trace",
+      "web": "Vite with motion bridge",
+      "playwright": "1.64.1",
+      "command": "WA_ADE_CAPTURE=1 task test:web:e2e -- /ade-motion.e2e.ts",
+      "status": {
+        "startTime": "2026-12-15T02:17:07.111Z",
+        "duration": 18706.665,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "63fade5dbf2d8917a67c3f900445e6cbb056d2b81dbfb885d426161c820d78cf",
+      "cases": [
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "열린 React의 원과 메트릭은 앱과 OS의 동작 줄이기를 바로 반영한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "주파수 → 함수 → 파형 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "반지름 → 원 → 넓이 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "motion": [
+        {
+          "local": true,
+          "system": false,
+          "value": 30,
+          "active": 0
+        },
+        {
+          "local": true,
+          "system": true,
+          "value": 94,
+          "active": 0
+        },
+        {
+          "local": false,
+          "system": true,
+          "value": 47,
+          "active": 0
+        },
+        {
+          "local": false,
+          "system": false,
+          "value": 84,
+          "active": 1
+        }
+      ],
+      "activity": {
+        "wave": {
+          "samples": [
+            3.7,
+            0.65,
+            3.05
+          ],
+          "changes": 62,
+          "webmSHA256": "4e34830d79dfab19a54b5aaac2c72448f1e25b86563f1cfc9ebbf17c2da873e8"
+        },
+        "radius": {
+          "samples": [
+            93,
+            20,
+            78
+          ],
+          "changes": 74,
+          "webmSHA256": "6ca2b1e121034b2946d794e8d112dd0a1121bf1906640f534099aeead9d2d5ad"
+        }
+      }
+    },
+    {
+      "title": "clean capture",
+      "web": "Vite with motion bridge",
+      "playwright": "1.64.1",
+      "command": "WA_ADE_CAPTURE=1 task test:web:e2e -- /ade-motion.e2e.ts",
+      "status": {
+        "startTime": "2026-12-15T02:18:14.626Z",
+        "duration": 17944.358,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "8caebf14b41d1195bb90d052fd6665a83aa392ef461d48c64de5243e3873e7ab",
+      "cases": [
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "열린 React의 원과 메트릭은 앱과 OS의 동작 줄이기를 바로 반영한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "주파수 → 함수 → 파형 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "반지름 → 원 → 넓이 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "motion": [
+        {
+          "local": true,
+          "system": false,
+          "value": 30,
+          "active": 0
+        },
+        {
+          "local": true,
+          "system": true,
+          "value": 94,
+          "active": 0
+        },
+        {
+          "local": false,
+          "system": true,
+          "value": 47,
+          "active": 0
+        },
+        {
+          "local": false,
+          "system": false,
+          "value": 84,
+          "active": 1
+        }
+      ],
+      "activity": {
+        "wave": {
+          "samples": [
+            3.7,
+            0.65,
+            3.05
+          ],
+          "changes": 62,
+          "webmSHA256": "af3efd2daaa279ab906d0407e0c754adaf5e66d9a0dfa3048ffcab533b90cc29"
+        },
+        "radius": {
+          "samples": [
+            93,
+            20,
+            78
+          ],
+          "changes": 74,
+          "webmSHA256": "093c10eae8af4ec0d9e5f44de21d267f5187b67701ff4ffcbecbc64b7ff65e00"
+        }
+      }
+    },
+    {
+      "title": "product",
+      "web": "42ebb11a14a0373a4348450dff7789405a4b4293e99c813452d6fc15f91df233",
+      "playwright": "1.64.1",
+      "command": "WA_ADE_CAPTURE=1 task test:web:e2e -- /ade-motion.e2e.ts",
+      "status": {
+        "startTime": "2026-12-15T02:23:33.305Z",
+        "duration": 16287.308999999997,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "a42f7eb4971dab1089724d827121a10ac5fe045c0fec494cd7a4c02d13a8b2a7",
+      "cases": [
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "열린 React의 원과 메트릭은 앱과 OS의 동작 줄이기를 바로 반영한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "주파수 → 함수 → 파형 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "반지름 → 원 → 넓이 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "motion": [
+        {
+          "local": true,
+          "system": false,
+          "value": 30,
+          "active": 0
+        },
+        {
+          "local": true,
+          "system": true,
+          "value": 94,
+          "active": 0
+        },
+        {
+          "local": false,
+          "system": true,
+          "value": 47,
+          "active": 0
+        },
+        {
+          "local": false,
+          "system": false,
+          "value": 84,
+          "active": 1
+        }
+      ],
+      "activity": {
+        "wave": {
+          "samples": [
+            3.7,
+            0.65,
+            3.05
+          ],
+          "changes": 62,
+          "webmSHA256": "8e577193eff4ad2f4be20cc3a99dd2af1a25e80bb8a1c1939eb377e5c9a8755b",
+          "mp4": {
+            "duration": "6.100000",
+            "size": "567704",
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "60/1",
+            "nb_read_frames": "366",
+            "sha256": "8c4607b4f3702d7169e56b1362c69e7cd8ce6c21d097c75b524d4725e930c1cd"
+          }
+        },
+        "radius": {
+          "samples": [
+            93,
+            20,
+            78
+          ],
+          "changes": 74,
+          "webmSHA256": "61d94c7140aa18764e2d7661c9cbc24784d9b935d379fd08473979ddf37038be",
+          "mp4": {
+            "duration": "5.733333",
+            "size": "442437",
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "60/1",
+            "nb_read_frames": "344",
+            "sha256": "117796b43bc4c32c81773f295513e05241eb4b16be403284766ce3812f04639c"
+          }
+        }
+      }
+    }
+  ]
+}

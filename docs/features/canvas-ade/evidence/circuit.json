@@ -1,0 +1,126 @@
+{
+  "at": "2026-12-14T22:09:52.039Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "real RC charging and discharging decks in network-disabled ngspice, interpolated voltage and opposite source current at 1000 grid times; pinned trace, keyboard cursor and fullscreen exit",
+    "independent compound formula and conservation of energy; probability recovers after invalid target and yields identical CSV only after restoring its seed",
+    "typed slider input, 501 voltage samples to a graph and offscreen statistics, derived mean returned without opening the lab; invalid input clears data, model cannot silently change connected ports",
+    "reloaded analytical chain, original settings, history and selected model in the same file"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "fa4ec507e219fecefb913a3b1884ae3997cdb55268a8cd5308ac9a68be0698de",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "charge.csv": "984f5c0dec711ebda5d937465d697612f8563517511b72bf8f26157cb7bf149f",
+    "charge.cir": "79e5a34cd87ecaf5f676ba865682a112796b8ce76d949aef8d63b20d8b0c7a37",
+    "rc-compare.png": "5647fb6adbb398abce4e6fe890ccfd0833f931ed6a4530db4395c6227506245f",
+    "discharge.csv": "65e117334c252b527be1bdd984f360d7276195b9a9ac771937e400abcb0ae10c",
+    "discharge.cir": "8ced4a44dda85ea26a26ead8e1de7f682c48525280696331f39e369e13e51c90",
+    "rc-full.png": "aa81379b8b79b512ea9453efbb76d0292ec08a8a81dae15f1828a729a01a2e73",
+    "monthly.csv": "f36360dd36b55955ae3cc45319d442ab0436b06727f83405a3388d498e19685f",
+    "cashflow.png": "b637d775800d9e07ffc51f13618f7c851cc4b456e3b9e4be3b24fe74f0da2945",
+    "fall.csv": "ce3dcdb4cbd4ac2a92cace38b10fedd367eea1aadf456220eaa4aebeb2c05f99",
+    "seeded.csv": "503836e132180c8f684b0d79a8bbdf66e452dfd9b950e53b667fb309b17b93a2",
+    "new-seed.csv": "e2197f671489a210b8a1607139c0ea05b0f64200b4406e2b5084dbc663890486",
+    "same-seed.csv": "503836e132180c8f684b0d79a8bbdf66e452dfd9b950e53b667fb309b17b93a2",
+    "probability-samples.png": "6274fadc50e7ce85bb3222285dfe65293adfc9704c2d821a978e0129ea6bd9db",
+    "rc-linked.png": "95c3bcca5d488af0f0378625436749c7c622f5732cf5bc9dac439b2312091801",
+    "rc-overview.png": "ba4c54e9127bec78308b1070b528f62ce869536d231a51585ef0b63d47969198"
+  },
+  "electron": "44.9.2",
+  "spice": [
+    {
+      "index": "charge",
+      "referencePoints": 518,
+      "compared": 500,
+      "maxErrorV": 0.00003516154465912913,
+      "maxErrorMA": 0.00003910413745966679,
+      "hash": "0b3814b56263dce9f2e4fc69e32a42e34b187e1b434e4194596a771730147352"
+    },
+    {
+      "index": "discharge",
+      "referencePoints": 511,
+      "compared": 500,
+      "maxErrorV": 0.000002831756202859026,
+      "maxErrorMA": 0.0000014533864896026927,
+      "hash": "3c8a94cc542573661a25f4846dd9481b935b693ba6e9752b75b0011be17f9c7a"
+    }
+  ],
+  "models": {
+    "balance": 2395.075331451667,
+    "observedVelocity": 24.261079942986875,
+    "seeded": [
+      [
+        0,
+        0,
+        0.00024414062500000016
+      ],
+      [
+        1,
+        0.005,
+        0.002929687500000001
+      ],
+      [
+        2,
+        0.014,
+        0.016113281249999993
+      ],
+      [
+        3,
+        0.054,
+        0.05371093749999999
+      ],
+      [
+        4,
+        0.096,
+        0.12084960937500003
+      ],
+      [
+        5,
+        0.194,
+        0.19335937500000008
+      ],
+      [
+        6,
+        0.245,
+        0.22558593750000014
+      ],
+      [
+        7,
+        0.197,
+        0.19335937500000008
+      ],
+      [
+        8,
+        0.124,
+        0.12084960937500003
+      ],
+      [
+        9,
+        0.047,
+        0.05371093749999999
+      ],
+      [
+        10,
+        0.021,
+        0.016113281249999993
+      ],
+      [
+        11,
+        0.002,
+        0.0029296874999999983
+      ],
+      [
+        12,
+        0.001,
+        0.00024414062500000016
+      ]
+    ]
+  },
+  "passed": true
+}

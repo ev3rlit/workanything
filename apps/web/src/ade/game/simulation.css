@@ -1,0 +1,107 @@
+.ade .ade-trial-editor {
+  overflow: auto;
+}
+.ade .ade-trial-editor table {
+  min-width: 380px;
+}
+.ade .ade-trial-editor input {
+  width: 100%;
+  min-width: 56px;
+  font:
+    12px ui-monospace,
+    monospace;
+  padding: 5px;
+}
+.ade .ade-trial-editor td:first-child {
+  min-width: 106px;
+  max-width: 170px;
+  overflow-wrap: anywhere;
+}
+.ade .ade-trial-review,
+.ade .ade-trial-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ade .ade-trial-summary {
+  gap: 5px;
+}
+.ade .ade-trial-summary button {
+  display: grid;
+  grid-template-columns: minmax(82px, 1fr) minmax(30px, 2fr) 62px 40px;
+  gap: 8px;
+  text-align: left;
+  padding: 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ade .ade-trial-summary button > b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ade .ade-trial-summary button > span:last-child {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.ade .ade-rate {
+  height: 11px;
+  border-radius: 3px;
+  background: #d2dfe3;
+  position: relative;
+  overflow: hidden;
+}
+.ade .ade-rate i {
+  display: block;
+  height: 100%;
+  background: #19837c;
+}
+.ade .ade-rate em {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #ecbe5173;
+  border-inline: 1px solid #966000;
+}
+.ade .ade-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  min-width: max-content;
+}
+.ade .ade-trial-review fieldset {
+  border: 1px solid var(--ade-line);
+  border-radius: 8px;
+  padding: 9px;
+}
+.ade .ade-trial-review fieldset input:not([type="checkbox"]) {
+  flex: 1;
+}
+.ade .ade-trial-review .garden-replay {
+  width: 100%;
+}
+@container (width < 390px) {
+  .ade .ade-trial-summary button {
+    grid-template-columns: minmax(68px, 1fr) minmax(28px, 1fr) 56px;
+  }
+  .ade .ade-trial-summary button > span:last-child {
+    display: none;
+  }
+}
+.ade .ade-trial-editor td[data-diff="true"],
+.ade .ade-trial-editor td[data-diff="true"] input {
+  color: var(--ade-accent);
+  font-weight: 650;
+  background: var(--ade-tint);
+}
+.ade .ade-trial-editor td {
+  font-variant-numeric: tabular-nums;
+}
+.ade .ade-trial-editor input {
+  border-color: transparent;
+  background: transparent;
+}
+.ade .ade-trial-editor input:hover {
+  border-color: var(--ade-line);
+}

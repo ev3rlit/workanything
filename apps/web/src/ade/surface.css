@@ -1,0 +1,755 @@
+.canvas-object .ade-origin {
+  position: absolute;
+  right: 6px;
+  top: -24px;
+  pointer-events: none;
+}
+.ade-origin > .ade-outdated {
+  background: #fff6dc;
+  color: #944e00;
+  border-radius: 4px;
+  font: 500 11px/20px system-ui;
+  padding: 2px 6px;
+}
+.canvas-object.object-ade {
+  border-radius: 12px;
+  border-color: var(--line);
+  box-shadow: 0 3px 9px #202e4408;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.canvas-object.object-ade:not(.selected):hover {
+  border-color: #abb8cb;
+  box-shadow: 0 5px 15px #202e440c;
+}
+.object-ade > .object-body {
+  border-radius: inherit;
+  padding: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ade {
+  --ade-fg: var(--text, #202631);
+  --ade-muted: var(--muted, #606b7b);
+  --ade-line: var(--line, #e1e5eb);
+  --ade-paper: var(--surface, #fff);
+  --ade-wash: #f4f6fa;
+  --ade-accent: var(--accent, #2559d6);
+  --ade-tint: #edf3ff;
+  caret-color: var(--ade-accent);
+  scrollbar-width: thin;
+  scrollbar-color: #c7d0dc transparent;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ade-paper);
+  color: var(--ade-fg);
+  font:
+    13px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  text-align: left;
+  overflow: hidden;
+  container-type: inline-size;
+  user-select: text;
+}
+.ade :is(input, textarea, button, select) {
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  border-radius: 6px;
+  margin: 0;
+  box-shadow: none;
+  line-height: 1.3;
+}
+.ade :is(button, select, input, textarea) {
+  border: 1px solid var(--ade-line);
+  background: var(--ade-paper);
+  color: var(--ade-fg);
+  padding: 6px 9px;
+}
+.ade :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.ade button:hover:not(:disabled) {
+  background: var(--ade-wash);
+  border-color: var(--ade-muted);
+}
+.ade :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: 1px;
+}
+.ade button:is([aria-pressed="true"], .is-selected) {
+  background: var(--ade-tint);
+  color: var(--ade-accent);
+  border-color: transparent;
+}
+.ade button.ade-primary {
+  color: white;
+  background: var(--ade-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+.ade button.ade-primary:hover:not(:disabled) {
+  background: #1947bb;
+}
+.ade :disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.ade button svg {
+  flex: none;
+}
+.ade :is(label, fieldset) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--ade-muted);
+  font-size: 12px;
+  min-width: 0;
+}
+.ade fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 10px;
+}
+.ade :is(label input, label textarea, label select) {
+  width: 100%;
+  font-size: 13px;
+}
+.ade :is(input[type="checkbox"], input[type="radio"]) {
+  padding: 0;
+  min-height: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ade-accent);
+}
+.ade input[type="range"] {
+  min-height: 22px;
+  padding: 0;
+  accent-color: var(--ade-accent);
+}
+.ade textarea {
+  resize: vertical;
+  min-height: 44px;
+  line-height: 1.45;
+  field-sizing: fixed;
+}
+.ade :is(p, h2, h3, h4, pre) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ade small,
+.ade time,
+.ade p {
+  color: var(--ade-muted);
+  font-size: 12px;
+}
+.ade a {
+  color: #1c56a2;
+}
+.ade pre {
+  white-space: pre-wrap;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--ade-wash);
+}
+.ade .ade-before {
+  background: #fff1ee;
+}
+.ade .ade-after {
+  background: var(--ade-tint);
+}
+.ade details {
+  min-width: 0;
+}
+.ade summary {
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--ade-muted);
+}
+.ade .ade-head,
+.ade .ade-tabs,
+.ade .ade-row,
+.ade .ade-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.ade .ade-head {
+  min-height: 42px;
+  padding: 7px 16px;
+  gap: 9px;
+  color: var(--ade-accent);
+}
+.ade .ade-head strong {
+  color: var(--ade-fg);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade .ade-head small {
+  font-size: 11px;
+  flex: none;
+}
+.ade .ade-head button,
+.ade .ade-error button {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  padding: 5px;
+  min-height: 26px;
+}
+.ade .ade-error {
+  background: #fff0eb;
+  color: var(--error, #b42318);
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+  max-height: 90px;
+  overflow: auto;
+}
+.ade .ade-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.ade .ade-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+.ade .ade-body > * {
+  flex-shrink: 0;
+}
+.ade .ade-row {
+  flex-wrap: wrap;
+}
+.ade .ade-row label {
+  flex: 1;
+  min-width: 80px;
+}
+.ade .ade-row > input[type="number"] {
+  width: 84px;
+}
+.ade .ade-tabs {
+  overflow-x: auto;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--ade-line);
+  gap: 6px;
+}
+.ade .ade-tabs button {
+  border: 0;
+  flex: none;
+  font-weight: 550;
+  font-size: 13px;
+}
+.ade .ade-tabs button:not([aria-pressed="true"]) {
+  color: var(--ade-muted);
+}
+.ade .ade-status {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--ade-accent);
+}
+.ade .ade-rights {
+  border: 1px solid var(--ade-line);
+  border-radius: 7px;
+  overflow: auto;
+}
+.ade .ade-rights > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) repeat(var(--grants, 4), 55px);
+  align-items: center;
+  padding: 7px 6px;
+  gap: 3px;
+  text-align: center;
+  font-size: 11px;
+}
+.ade .ade-rights > div:first-child {
+  background: var(--ade-wash);
+  color: var(--ade-muted);
+}
+.ade .ade-rights > div > *:first-child {
+  text-align: left;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade .ade-rights input {
+  justify-self: center;
+}
+.ade .ade-packet {
+  flex: 1;
+  min-height: 100px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.ade .ade-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  font-size: 23px;
+  text-align: center;
+  overflow: hidden;
+  background: var(--ade-wash);
+  padding: 24px;
+  color: var(--ade-accent);
+}
+.ade .ade-cover b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.ade:is(:fullscreen, :popover-open) {
+  background: var(--ade-paper);
+  padding: 0;
+}
+.ade:is(:fullscreen, :popover-open) .ade-body {
+  padding: 24px max(24px, calc((100% - 1060px) / 2));
+}
+.ade table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ade :is(th, td) {
+  border-bottom: 1px solid var(--ade-line);
+  padding: 6px;
+  text-align: left;
+}
+.ade progress {
+  accent-color: var(--ade-accent);
+  max-width: 100%;
+}
+@container (width < 370px) {
+  .ade .ade-head small,
+  .ade .ade-status {
+    display: none;
+  }
+  .ade .ade-body {
+    padding: 8px;
+  }
+}
+@media (forced-colors: active) {
+  .ade button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+}
+.ade .ade-slider {
+  gap: 2px;
+  min-width: 92px;
+}
+.ade .ade-slider > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ade .ade-slider output,
+.ade output {
+  color: var(--ade-fg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ade .ade-bars {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--ade-wash);
+  overflow: auto;
+}
+.ade .ade-bars figcaption {
+  font-size: 12px;
+  color: var(--ade-muted);
+  font-weight: 600;
+}
+.ade .ade-bars > div {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  min-height: 108px;
+}
+.ade .ade-bars > div > div {
+  min-width: 27px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+}
+.ade .ade-bars i {
+  width: 82%;
+  border-radius: 3px 3px 0 0;
+  background: var(--ade-accent);
+}
+.ade .ade-bars small {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.ade .ade-line {
+  flex-shrink: 0;
+}
+.ade select {
+  width: auto;
+}
+.ade img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  background: transparent;
+}
+.ade .ade-row > select {
+  max-width: min(100%, 330px);
+}
+.ade .ade-row > label > select {
+  width: 100%;
+}
+.ade label > select {
+  width: 100%;
+}
+:root[data-wa-contrast="high"] .ade {
+  scrollbar-color: var(--ade-muted) var(--ade-paper);
+}
+:root[data-wa-contrast="high"] .object-ade:not(.selected) {
+  border-color: var(--line);
+}
+.ade ::selection {
+  background: #c9dcff;
+  color: #192d57;
+}
+.ade button {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+.ade button:active:not(:disabled) {
+  background: #e5eeff;
+}
+.ade .ade-head svg {
+  color: var(--ade-muted);
+}
+.ade-preview {
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: clamp(16px, 7cqw, 40px);
+  user-select: none;
+}
+.ade-preview > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ade-preview svg {
+  flex: none;
+  color: var(--ade-accent);
+}
+.ade-preview strong {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade-preview > div > span[data-state] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ade-muted);
+  white-space: nowrap;
+}
+.ade-preview span[data-state="failed"] svg {
+  color: #b42318;
+}
+.ade-preview span[data-state="passed"] svg,
+.ade-preview span[data-state="complete"] svg {
+  color: #177245;
+}
+.ade .ade-preview > p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: #354255;
+  text-wrap: pretty;
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+}
+.ade-preview .ade-sources {
+  font-size: 12px;
+  color: var(--ade-muted);
+}
+.ade-preview .ade-sources svg {
+  color: inherit;
+}
+.ade-sources span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ade-preview[data-minimal="true"] strong {
+  font-size: 26px;
+}
+.ade .ade-preview[data-minimal="true"] p {
+  font-size: 20px;
+  -webkit-line-clamp: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade[data-zoom="edit"] .ade-body {
+    animation: ade-focus-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes ade-focus-in {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.ade[popover]:not(:popover-open) {
+  display: none;
+}
+.ade:popover-open {
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  outline: none;
+}
+.ade:popover-open::backdrop {
+  background: var(--ade-paper, #fff);
+}
+.ade .ade-verification fieldset {
+  gap: 13px;
+}
+.ade .ade-check-result {
+  background: transparent;
+  padding: 10px 4px;
+  text-align: left;
+  gap: 9px;
+  border: 0;
+  border-top: 1px solid var(--ade-line);
+  border-radius: 0;
+  justify-content: flex-start;
+  white-space: nowrap;
+}
+.ade .ade-check-result[data-result="passed"] svg:first-child {
+  color: #148252;
+}
+.ade .ade-check-result[data-result="failed"] svg:first-child {
+  color: #bc372a;
+}
+.ade .ade-check-result > span:nth-of-type(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ade-muted);
+  flex: 1;
+}
+.ade .ade-check-result > b {
+  font-weight: 550;
+}
+.ade .ade-outdated {
+  color: #8b5300;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ade .ade-verification > .ade-check-result + .ade-check-result {
+  margin-top: -14px;
+}
+
+.ade .ade-check-list {
+  display: grid;
+  gap: 4px;
+}
+.ade .ade-check-list button {
+  justify-content: space-between;
+  border-color: transparent;
+  background: var(--ade-wash);
+  min-height: 39px;
+}
+.ade .ade-check-list button > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ade .ade-check-list small {
+  white-space: nowrap;
+}
+.ade .ade-check-result {
+  overflow: hidden;
+}
+.ade .ade-check-result > span:nth-of-type(2) {
+  min-width: 0;
+}
+.canvas-surface
+  .connector[data-relation="derived"]:not([data-related="true"]):not(:hover) {
+  opacity: 0.23;
+}
+.canvas-surface .connector[data-related="true"]:not(:hover) > path:first-child {
+  stroke: #657ea4;
+}
+
+.ade input[type="range"]:not(.signal-plot input, .signal-control input) {
+  accent-color: var(--ade-accent);
+  cursor: ew-resize;
+}
+.ade input[type="range"]:disabled {
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade:fullscreen {
+    animation: ade-expand-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ade[data-zoom="preview"] .ade-preview {
+    animation: ade-read-in 0.18s ease-out;
+  }
+  .ade-evidence section {
+    animation: ade-focus-in 0.16s ease-out;
+  }
+  @keyframes ade-expand-in {
+    from {
+      opacity: 0.72;
+      scale: 0.985;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}
+:root[data-wa-motion="reduce"] :is(.canvas-object.object-ade, .ade, .ade *),
+:root[data-wa-motion="reduce"] .ade *::before,
+:root[data-wa-motion="reduce"] .ade *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .canvas-object.object-ade,
+  .ade,
+  .ade *,
+  .ade *::before,
+  .ade *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Signals are drawn on the paper. Keep an opaque sheet for configuration,
+   compact overviews and the independent top layer used for focus. */
+.canvas-surface
+  .canvas-object.object-ade:is(
+    [data-ade="metric"],
+    [data-ade="parameter"],
+    [data-ade="formula"],
+    [data-ade="game"],
+    [data-ade="solstice"],
+    [data-ade="agent"],
+    [data-ade="simulation"]
+  ):not(.editing) {
+  border-color: transparent;
+  box-shadow: none;
+}
+.canvas-surface
+  .canvas-object.object-ade:is(
+    [data-ade="metric"],
+    [data-ade="parameter"],
+    [data-ade="formula"],
+    [data-ade="agent"],
+    [data-ade="simulation"]
+  ):not(.editing)
+  .ade:is([data-zoom="preview"], [data-zoom="overview"]) {
+  background: transparent;
+}
+.canvas-surface
+  .object-ade:is(
+    [data-ade="metric"],
+    [data-ade="parameter"],
+    [data-ade="formula"]
+  )
+  .signal-title {
+  text-shadow: 0 0 3px var(--surface);
+}
+.canvas-surface
+  .object-ade:is(
+    [data-ade="metric"],
+    [data-ade="parameter"],
+    [data-ade="formula"]
+  )
+  .signal-control {
+  --track: color-mix(in srgb, var(--muted) 23%, var(--surface));
+}
+.canvas-surface
+  .canvas-object.object-ade:is(
+    [data-ade="metric"],
+    [data-ade="parameter"],
+    [data-ade="formula"],
+    [data-ade="game"],
+    [data-ade="solstice"],
+    [data-ade="agent"],
+    [data-ade="simulation"]
+  ):not(.editing):not(.selected):hover {
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.canvas-surface .object-ade[data-ade="simulation"] .ade-preview {
+  align-items: center;
+  text-align: center;
+}
+.canvas-surface .object-ade[data-ade="simulation"] .ade-preview > div {
+  max-width: 100%;
+}

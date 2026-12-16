@@ -133,12 +133,14 @@ export { uiDataDiff } from "./uiDataDiff";
 export function ProgressiveContent({
   object,
   session,
+  editing,
   selected,
   onSelectObject,
 }: {
   object: CanvasObject;
   session: DocumentSession;
   selected: boolean;
+  editing: boolean;
   onSelectObject?: () => void;
 }) {
   const key = uiLocalKey(session, object.id),
@@ -153,7 +155,7 @@ export function ProgressiveContent({
   const errors = validateScreen(screen);
   if (errors.length)
     return (
-      <div className="object-error" role="alert">
+      <div className="object-error" role="alert" inert={!editing}>
         <strong>UI 화면을 복구하세요</strong>
         <p>{errors[0]}</p>
         <button
@@ -1998,7 +2000,12 @@ function ProgressivePanelBody({
             </option>
           </select>
         </label>
-        {generationDraft ? (
+        {generationDraft && generationErrors.length > 0 ? (
+          <p role="status" className="field-error">
+            미완성 초안은 생성 기준으로 쓸 수 없습니다. 초안을 보완하거나 위에서
+            정식 문서의 선택 화면을 고르세요.
+          </p>
+        ) : generationDraft ? (
           <p className="fine-print">
             개인 초안의 수동 수정과 연결을 유지하며 이번 요청 범위만 바꿉니다.
             적용 전에는 원래 정식 화면부터 누적된 변경 전체를 따로 검토합니다.{" "}

@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-15T01:10:08.191Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "development",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner"
+  ],
+  "errors": [],
+  "hashes": {
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "compact-tools.png": "3263eca467e2d84f026f1f07b2137391204838761f05eb3482ed9f8b903e2903"
+  },
+  "electron": "44.9.2",
+  "quiet": {
+    "normal": {
+      "bounds": [
+        49,
+        56,
+        1401,
+        894
+      ],
+      "win": [
+        1450,
+        950
+      ],
+      "zoom": 1,
+      "x": 630.5,
+      "y": 347,
+      "buttons": [
+        "문서함으로",
+        "프로젝트 패널 열기/닫기",
+        "캔버스 이름 변경",
+        "명령 검색",
+        "보기",
+        "발표 시작",
+        "댓글",
+        "팀에 공유",
+        "문서 메뉴",
+        "프로젝트 폴더",
+        "검색",
+        "하이어라키",
+        "선택",
+        "캔버스 이동",
+        "오브젝트 더 보기",
+        "단축키",
+        "축소",
+        "100%",
+        "확대",
+        "모두 보기"
+      ]
+    }
+  },
+  "passed": false,
+  "failure": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('toolbar', { name: '캔버스 도구', exact: true }).locator(':scope>button:visible')\nExpected: 3\nReceived: 5\nTimeout:  12000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('toolbar', { name: '캔버스 도구', exact: true }).locator(':scope>button:visible') with timeout 12000ms\n  - waiting for getByRole('toolbar', { name: '캔버스 도구', exact: true }).locator(':scope>button:visible')\n    28 × locator resolved to 5 elements\n       - unexpected value \"5\"\n"
+}

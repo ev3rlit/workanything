@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-14T19:33:20.584Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "two table model, deletion of referenced primary key refused, rename propagated, exported DDL executed by SQLite, orphan insert rejected and valid join matched",
+    "OpenAPI path parameters and schema, created a request from the design, one opt-in device GET, two independent Ajv verdicts, no private query saved",
+    "reopened .wa without a server, restored the foreign key and schema comparison without another network call"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "13fe4b56fa77a7c11324c073fe758f96cbe6b8c3f4b286ca6e85696569fc61c4",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "plan-tables.png": "419e56d9c7fff4f1e3f5a2a1ef12705841af4a6a0fa4563a3f089670acd33cfc",
+    "tables.sql": "b57caf3ec64c84f1208fa3d5e845b56d37767ae98c6d9b542af5a2364571d642",
+    "endpoint.json": "46e2a2d51e209614bafbd9e0ff08cfd4d2db34c4aabb848d2b2a323b1ccdc76e",
+    "plan-response.png": "8f739799263b70665875562238953e327ffc88d03372fc5fc113751fe89cb220"
+  },
+  "electron": "44.9.2",
+  "join": {
+    "name": "Spring",
+    "place": "Busan"
+  },
+  "foreignKeyViolationRejected": true,
+  "checksBySnapshot": [
+    {
+      "snapshot": "31e05847-e59c-457a-9e69-312650724f7e",
+      "status": "passed",
+      "measurements": {
+        "elapsedMs": 7,
+        "errors": 0,
+        "status": 200
+      }
+    },
+    {
+      "snapshot": "31e05847-e59c-457a-9e69-312650724f7e",
+      "status": "failed",
+      "measurements": {
+        "elapsedMs": 7,
+        "errors": 2,
+        "status": 200
+      }
+    }
+  ],
+  "calls": 1,
+  "passed": true
+}

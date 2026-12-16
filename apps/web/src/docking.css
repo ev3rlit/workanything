@@ -68,6 +68,17 @@
   padding: 7px 12px;
   font-size: 13px;
 }
+.dock-layout-row {
+  display: flex;
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+.dock-layout-row > .dock-slot,
+.dock-navigator-slot {
+  display: contents;
+}
 .dock-layout-area {
   flex: 1;
   position: relative;
@@ -195,5 +206,84 @@
 @media (prefers-reduced-motion: reduce) {
   .dock-layout-area * {
     transition-duration: 0s !important;
+  }
+}
+
+/* Keep the real canvas, workers, iframe, and panel DOM attached. Removing
+   tabs or moving child frames would reset their editor or runtime state. */
+.dock-view-key {
+  margin-inline-start: auto;
+  font: inherit;
+  color: var(--muted);
+}
+.dock-workspace[data-canvas-only] > :is(.dock-slot, .dock-layout-row) {
+  visibility: hidden;
+}
+.dock-workspace[data-canvas-only] .dock-canvas-slot[data-active="true"] {
+  position: fixed;
+  inset: 0;
+  visibility: visible;
+  z-index: 90;
+  outline: none;
+  background: var(--canvas, #f6f7f9);
+}
+.dock-workspace[data-canvas-only] .canvas-navigation-layout > .canvas-navigator,
+.dock-workspace[data-canvas-only] .canvas-workspace > .canvas-chrome-top,
+.dock-workspace[data-canvas-only] .canvas-chrome-bottom .zoom-controls {
+  display: none;
+}
+.dock-workspace[data-canvas-only] .editor-header .save-status:not(.save-quiet),
+.dock-workspace[data-canvas-only] .dock-notice {
+  visibility: visible;
+  position: fixed;
+  z-index: 93;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  max-width: calc(100vw - 80px);
+  background: var(--surface);
+}
+.dock-workspace > .dock-restore-tools {
+  position: fixed;
+  z-index: 92;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--surface);
+  box-shadow: 0 1px 5px #20263118;
+}
+.dock-workspace > .dock-restore-tools:is(:hover, :focus-visible) {
+  color: var(--accent);
+  box-shadow: 0 2px 9px #20263124;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .dock-workspace > .dock-restore-tools {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .dock-workspace > .dock-restore-tools {
+    border: 1px solid ButtonText;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion="reduce"]) .dock-restore-tools {
+    transition:
+      color 140ms,
+      box-shadow 140ms;
+    animation: reveal-restorer 180ms cubic-bezier(0.22, 0.86, 0.25, 1);
+  }
+  @keyframes reveal-restorer {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
 }

@@ -1,12 +1,10 @@
+import { openPersonalProject, startPersonalCanvas } from "./personal-project";
 import { expect, test, type Page } from "@playwright/test";
 
 const surface = (page: Page) =>
   page.getByRole("region", { name: "편집 캔버스", exact: true });
 async function start(page: Page) {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
-    .click();
+  await startPersonalCanvas(page);
   await expect(surface(page)).toBeVisible();
 }
 async function view(page: Page, action: string) {
@@ -46,6 +44,7 @@ test("기본 화면·인라인 색상·개인 undo·저장 후 재열기", async
   await expect(object).toContainText("미니멀 편집기 저장 회귀");
   await page.getByRole("button", { name: "문서함으로", exact: true }).click();
   await page.reload();
+  await openPersonalProject(page);
   await page
     .locator(".personal-recent-grid")
     .getByRole("button", { name: "새 캔버스 2", exact: true })
@@ -70,6 +69,7 @@ test("새 패널 폭·패널 간 전환·배치 복원·문서 메뉴 접근", a
   await expect(page.locator(".inspector:visible")).toHaveCount(0);
   await page.getByRole("button", { name: "문서함으로", exact: true }).click();
   await page.reload();
+  await openPersonalProject(page);
   await page
     .locator(".personal-recent-grid")
     .getByRole("button", { name: "새 캔버스 2", exact: true })

@@ -1,0 +1,62 @@
+{
+  "run": "metal-video-1797359309585",
+  "meta": {
+    "mode": "video",
+    "at": "2026-12-15T18:28:31.120Z",
+    "macOS": "26.2",
+    "chip": "Apple M1 Max",
+    "memoryBytes": 34359738368,
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "hashes": {
+      "scripts/dev/metal-canvas/Bridge.mm": "a0be868b49b791fdb6071ebb6af9a9af040b3d64d648eb0caf728befc3a3c04b",
+      "scripts/dev/metal-canvas/Scene.hpp": "5e1392bb252211c3da3e54bfc02767a6c11a52bf5410ab4d0614b153ce694de1",
+      "scripts/dev/metal-canvas/Scene.metal": "1752066729d00e2b3b02ef323839df291d1e9cd525993be878dc5bee8b111367",
+      "scripts/dev/metal-canvas/Standalone.mm": "35e08a166c084942abd38f1ca17cbd1e6e341ece292f64ef8cbe41e8821a8441",
+      "scripts/dev/metal-canvas/main.cjs": "52fd4e1499110fb39383b853ee3d541ffd953c7fd8c0bdcd290b5589b062b2cd",
+      "scripts/dev/metal-canvas/metrics.mjs": "ef43cc2a7e569caa1b8f9d94f700c46401089cf6be75f38ba3ec2016a61cd300",
+      "scripts/dev/metal-canvas/metrics.test.mjs": "18701cd5f71ae4596a2ccd07d38d2d1b777299e7467a8a81350606d8f0c593fb",
+      "scripts/dev/metal-canvas/preload.cjs": "5a4a4a8c8a55f3aee90d5664b9de9ff42907eb4f3535971dc53c3792faba420d",
+      "scripts/dev/metal-canvas/report.mjs": "a2d7922cbcd5d693b0cd75522f326f669c0f5d30ffde3f29c60ff3bb2be3e2dd",
+      "scripts/dev/metal-canvas/run.mjs": "1fd1b7e162037097d103e2c8733a2525d4db07e8aa7a424f1a7d5aec50e74786",
+      "apps/web/dist/index.html": "d123ac9382c3a7f29945615e746f4aead85b9917961b3b8328d4b59d6e3eea6c",
+      "apps/desktop/main.cjs": "4c1c12cbddc71627bf59491b42e2af3f140319563ce07b76297892c66e33ab38",
+      "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+      "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+    },
+    "device": {
+      "ready": {
+        "sandbox": true,
+        "format": "bgra8unorm",
+        "vendor": "apple",
+        "arch": "metal-3"
+      },
+      "display": 120.00000762939453,
+      "scale": 2,
+      "gpu": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "raw_draw": "disabled_off_ok",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      },
+      "electron": "44.9.2",
+      "chrome": "152.0.7977.167"
+    },
+    "passed": true
+  },
+  "rawSHA256": {
+    "meta.json": "654de647b89b4a3c26357f71126b8c10cc8eae91c724a0ade2bfd2d7d247cf37",
+    "metal-canvas.mp4": "5dffbba5dd59cc1c0fe337a2ad259b3c555caf31837c301d4eae2245b34160e3",
+    "quartet.png": "41efb5f9831b106699bf1d3a45c889362b9cc9d6c48da0b0ec39711ee9536725",
+    "reel.png": "d77a57d528f7a7838266fa130702c64db532c88b05a136de6f3bf3c67dbf22dc"
+  }
+}

@@ -48,6 +48,7 @@ let pendingProjectPath =
   process.argv.find(
     (value) => /\.wa$/i.test(value) && path.isAbsolute(value),
   ) ?? null;
+let solsticeInstalled = false;
 app.on("open-file", (event, file) => {
   event.preventDefault();
   pendingProjectPath = file;
@@ -190,7 +191,14 @@ const deviceProcess = createDeviceProcess({
     update({ runtimeError: error });
   },
 });
+const adeTools = require("./ade-tools.cjs").localTools({
+  dialog,
+  window: () => mainWindow,
+  cli: () => cliBinary,
+  enabled: () => runtimeApproved && !stopping && state.status === "ready",
+});
 async function stopDevice() {
+  adeTools.revoke();
   runtimeEpoch++;
   runtimeApproved = false;
   teamApprovalRequired = true;
@@ -557,6 +565,14 @@ function showFailure(error) {
   openSettings();
 }
 function createMainWindow() {
+  if (process.platform === "darwin" && !solsticeInstalled) {
+    require("./solstice.cjs").installSolstice(
+      require("electron"),
+      () => mainWindow,
+      () => uiOrigin,
+    );
+    solsticeInstalled = true;
+  }
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 1000,
@@ -909,6 +925,8 @@ ipcMain.handle("desktop:project-files", async (event, action, payload) => {
       "create",
       "bind",
       "read",
+      "history",
+      "proposal",
       "recovery",
       "resource",
       "draft",
@@ -952,6 +970,7 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
         "startAgentWorker",
         "stopAgentWorker",
         "registerAgentProfile",
+        "checkLeanProof",
         "progressiveProfiles",
         "progressiveStart",
         "progressiveStop",
@@ -999,6 +1018,7 @@ ipcMain.handle("desktop:personal", async (event, action, payload) => {
     throw new Error(
       "개인 저장 owner에 연결할 수 없습니다. 현재 편집은 유지되며 다시 연결한 뒤 저장을 재시도하세요.",
     );
+  if (action === "checkLeanProof") return adeTools.prove(payload);
   if (action === "registerAgentProfile") {
     if (!runtimeApproved)
       throw new Error("연결 설정에서 내 기기의 개인 실행을 승인하세요.");

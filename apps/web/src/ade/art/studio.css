@@ -1,0 +1,514 @@
+.ade-art,
+.ade-art-preview {
+  display: flex;
+  flex: auto;
+  min-width: 0;
+  min-height: 0;
+}
+.ade-art {
+  flex-direction: column;
+}
+.ade-art-preview {
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ade-art-preview,
+.ade-art-compare {
+  background: #f1f3f6;
+}
+.ade .ade-art-preview > .ade-raster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ade-art-board > div,
+.ade-paint-square {
+  background-color: #fff;
+  background-image: repeating-conic-gradient(#ebedf1 0 25%, transparent 0 50%);
+  background-size: 22px 22px;
+}
+.ade-art-preview:has(> svg) {
+  background: var(--ade-wash);
+  color: var(--ade-muted);
+}
+.ade .ade-raster {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.ade .ade-art-picks {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+}
+.ade .ade-art-picks button {
+  display: flex;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.ade-art-board {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(148px, 100%), 1fr));
+}
+.ade-art-board > div {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+.ade .ade-art-board > div > button:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.ade .ade-art-board > div > button:last-child {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 5px;
+  opacity: 0;
+}
+.ade .ade-art-board > div:is(:hover, :focus-within) > button:last-child {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ade .ade-art-board > div > button:last-child {
+    opacity: 1;
+  }
+}
+.ade .ade-art-compare {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  container-type: size;
+}
+.ade .ade-art-split {
+  position: relative;
+  min-width: 0;
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  max-height: 100%;
+}
+.ade .ade-art-split > div,
+.ade .ade-art-split > i {
+  position: absolute;
+  inset: 0;
+}
+.ade .ade-art-split > div {
+  background: var(--ade-wash);
+}
+.ade .ade-art-split > i {
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 3px #20263188;
+  display: grid;
+  align-items: center;
+}
+.ade .ade-art-split > i > svg {
+  box-sizing: content-box;
+  padding: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px #141f3840;
+}
+.ade .ade-art-split:focus-within > i > svg {
+  outline: 2px solid var(--ade-accent);
+}
+.ade .ade-art-split > input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: col-resize;
+  opacity: 0;
+  touch-action: none;
+}
+.ade .ade-art-split > input::-webkit-slider-thumb {
+  cursor: col-resize;
+}
+.ade .ade-art-history section {
+  position: relative;
+  padding: 2px 16px 14px;
+  border-left: 1px solid var(--ade-line);
+}
+.ade .ade-art-history section:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: 10px;
+  left: -4.5px;
+  border-radius: 50%;
+  background: var(--ade-accent);
+}
+.ade .ade-art-history section p {
+  margin-top: 8px;
+  line-height: 1.7;
+}
+.ade-art-draw {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 207px;
+  flex: auto;
+  min-height: 0;
+  min-width: 0;
+}
+.ade-paint-surface {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: #edf0f4;
+  container-type: size;
+}
+.ade-paint-square {
+  position: relative;
+  box-shadow: 0 2px 14px #23344916;
+  overflow: hidden;
+  width: min(calc(100cqw - 24px), calc((100cqh - 24px) * var(--ratio)));
+  max-height: 100%;
+  min-width: 1px;
+}
+.ade-paint-square canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.ade-paint-square canvas[data-tool="move"] {
+  cursor: grab;
+}
+.ade-paint-square canvas[data-tool="pixel"] {
+  image-rendering: pixelated;
+}
+.ade-paint-square canvas:focus-visible {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: -2px;
+}
+.ade-pixel-grid,
+.ade-paint-mask {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.ade-pixel-grid {
+  background-image:
+    linear-gradient(to right, #21325126 1px, transparent 1px),
+    linear-gradient(to bottom, #21325126 1px, transparent 1px);
+}
+.ade-paint-mask {
+  border: 1.5px dashed var(--ade-accent);
+  box-shadow: 0 0 0 1px #fff9;
+}
+.ade .ade-art-draw aside {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 12px;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--ade-line);
+}
+.ade .ade-art-draw aside > * {
+  flex-shrink: 0;
+}
+.ade .ade-art-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.ade .ade-art-line > select {
+  flex: 1;
+}
+.ade .ade-art-line > button {
+  padding: 6px 8px;
+  border-color: transparent;
+}
+.ade .ade-art-layers {
+  display: grid;
+  gap: 3px;
+  max-height: 180px;
+  overflow: auto;
+}
+.ade .ade-art-layers button:first-child,
+.ade .ade-layer-label {
+  flex: 1;
+  justify-content: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade .ade-art-layers button,
+.ade .ade-layer-label {
+  border: 0;
+  background: var(--ade-wash);
+}
+.ade .ade-art-save {
+  margin-top: auto;
+  justify-content: space-between;
+}
+.ade .ade-art-draw .color-palette {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+}
+.ade .ade-art-draw .color-palette :is(button, label) {
+  width: 100%;
+  height: 33px;
+  min-height: 33px;
+}
+.ade .ade-art-draw .color-palette input {
+  min-height: 0;
+}
+.ade .ade-art-draw .color-palette-swatch {
+  width: 24px;
+  height: 24px;
+}
+.ade .ade-art-draw .ade-slider {
+  gap: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .ade-art-preview .ade-raster,
+  .ade .ade-art-board > div {
+    animation: ade-image-in 0.24s ease-out;
+  }
+  .ade .ade-art-board .ade-raster {
+    transition: transform 0.25s ease;
+  }
+  .ade .ade-art-board button:hover .ade-raster {
+    transform: scale(1.04);
+  }
+  @keyframes ade-image-in {
+    from {
+      opacity: 0.45;
+      scale: 0.995;
+    }
+  }
+}
+@container (width<450px) {
+  .ade .ade-art-draw {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(140px, 1fr) minmax(100px, 40%);
+  }
+  .ade .ade-art-draw aside {
+    border-left: 0;
+    border-top: 1px solid var(--ade-line);
+  }
+}
+
+.ade-image-columns {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) clamp(210px, 35cqw, 340px);
+}
+.ade-image-columns > aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  gap: 12px;
+  border-left: 1px solid var(--ade-line);
+}
+.ade-image-columns > aside > * {
+  flex-shrink: 0;
+}
+.ade .ade-region {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 0 0 10px;
+}
+.ade .ade-region > select {
+  justify-self: center;
+}
+.ade-region .ade-paint-square {
+  touch-action: none;
+  cursor: crosshair;
+}
+.ade-region .ade-paint-square .ade-paint-mask {
+  box-shadow:
+    0 0 0 100vmax #18213866,
+    0 0 0 1px #fff;
+  outline: 1px solid white;
+}
+.ade .ade-art-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px;
+}
+.ade .ade-art-swatches > button,
+.ade .ade-art-swatches > .ade-art-wheel {
+  border: 1px solid #20263120;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  position: relative;
+}
+.ade .ade-art-swatches > button[aria-pressed="true"] {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: 1px;
+}
+.ade .ade-art-swatches > .ade-art-wheel {
+  background: conic-gradient(
+    #f25c65,
+    #ffde80,
+    #a4ed7c,
+    #52dbce,
+    #6681f3,
+    #e98fdf,
+    #f25c65
+  );
+}
+.ade .ade-art-wheel:focus-within {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: 2px;
+}
+.ade .ade-art-wheel > input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+@container (width<480px) {
+  .ade-image-columns {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(120px, 1fr) minmax(100px, 45%);
+  }
+  .ade-image-columns > aside {
+    border: 0;
+    border-top: 1px solid var(--ade-line);
+  }
+}
+
+.ade-art-sequence {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+.ade .ade-strip {
+  display: flex;
+  gap: 7px;
+  overflow: auto;
+  flex: none;
+  align-items: center;
+  padding: 10px;
+}
+.ade .ade-strip button {
+  display: block;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 2px;
+  overflow: hidden;
+}
+.ade .ade-strip button[aria-pressed="true"] {
+  outline: 2px solid var(--ade-accent);
+}
+.ade .ade-art-sequence canvas {
+  image-rendering: pixelated;
+}
+.ade .ade-image-columns .ade-art-line > button {
+  padding: 5px 7px;
+}
+
+.ade .ade-art-preview > img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.ade .ade-generate-stage {
+  position: relative;
+}
+.ade .ade-generation-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  inset: auto 12px 12px;
+  background: var(--ade-paper);
+  padding: 5px 8px 5px 12px;
+  border-radius: 7px;
+}
+.ade .ade-generation-progress progress {
+  flex: 1;
+  min-width: 36px;
+}
+.ade .ade-generation-progress button {
+  border: 0;
+  padding: 5px;
+}
+.ade .ade-guide-copy {
+  white-space: pre-line;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ade-muted);
+  overflow-wrap: anywhere;
+  margin-block: 4px;
+}
+.ade .ade-image-columns textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+.ade .ade-image-columns .ade-image-more > *:not(summary) {
+  margin-top: 10px;
+  width: 100%;
+}
+.ade .ade-add-machine {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ade-muted);
+}
+.ade .ade-image-columns aside > details[open] .ade-pair {
+  margin-top: 6px;
+}
+
+.ade .ade-image-conditions {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 18px;
+  font-size: 12px;
+}
+.ade .ade-image-conditions dt {
+  color: var(--ade-muted);
+}
+.ade .ade-image-conditions dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ade .ade-art-history section p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

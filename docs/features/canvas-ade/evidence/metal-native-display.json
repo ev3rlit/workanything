@@ -1,0 +1,158 @@
+{
+  "mode": "initial native display-link test",
+  "device": "Apple M1 Max",
+  "width": 1920,
+  "height": 1080,
+  "elapsed": 6000,
+  "rawSHA256": "d146229fa27def43ca74a84f8de07afa493ef54edfeae2b475933b7bcb70f7b4",
+  "windowMs": [
+    0,
+    6000
+  ],
+  "views": [
+    {
+      "id": 0,
+      "completed": {
+        "fps": 119.167,
+        "count": 715,
+        "intervalMs": {
+          "n": 714,
+          "min": 1.829,
+          "mean": 8.384,
+          "p50": 8.332,
+          "p95": 10.483,
+          "p99": 11.896,
+          "max": 23.064
+        },
+        "over17ms": 1,
+        "over34ms": 0
+      },
+      "metalMs": {
+        "n": 715,
+        "min": 0.986,
+        "mean": 1.869,
+        "p50": 1.842,
+        "p95": 2.002,
+        "p99": 2.18,
+        "max": 4.564
+      },
+      "requestToGpuDoneMs": {
+        "n": 715,
+        "min": 1.896,
+        "mean": 3.542,
+        "p50": 2.974,
+        "p95": 5.733,
+        "p99": 12.669,
+        "max": 19.9
+      },
+      "presented": {
+        "fps": 118.333,
+        "count": 710,
+        "intervalMs": {
+          "n": 709,
+          "min": 8.333,
+          "mean": 8.369,
+          "p50": 8.333,
+          "p95": 8.333,
+          "p99": 8.333,
+          "max": 16.667
+        },
+        "over17ms": 0,
+        "over34ms": 0
+      },
+      "requestToPresentMs": {
+        "n": 710,
+        "min": 32.074,
+        "mean": 33.138,
+        "p50": 32.815,
+        "p95": 32.834,
+        "p99": 43.458,
+        "max": 57.749
+      }
+    }
+  ],
+  "totalCompletedFps": 119.167,
+  "lifetime": {
+    "screenMaxHz": 120,
+    "backingScale": 2,
+    "callbacks": 716,
+    "noDrawableOrSlot": 0,
+    "metalBytes": 26198016
+  },
+  "commonWindow": {
+    "windowMs": [
+      2500,
+      5000
+    ],
+    "views": [
+      {
+        "id": 0,
+        "completed": {
+          "fps": 119.6,
+          "count": 299,
+          "intervalMs": {
+            "n": 298,
+            "min": 4.369,
+            "mean": 8.334,
+            "p50": 8.244,
+            "p95": 10.123,
+            "p99": 10.854,
+            "max": 12.133
+          },
+          "over17ms": 0,
+          "over34ms": 0
+        },
+        "metalMs": {
+          "n": 299,
+          "min": 0.986,
+          "mean": 1.857,
+          "p50": 1.844,
+          "p95": 1.949,
+          "p99": 2.506,
+          "max": 2.544
+        },
+        "requestToGpuDoneMs": {
+          "n": 299,
+          "min": 1.896,
+          "mean": 3.238,
+          "p50": 2.957,
+          "p95": 4.759,
+          "p99": 5.719,
+          "max": 6.888
+        },
+        "presented": {
+          "fps": 120,
+          "count": 300,
+          "intervalMs": {
+            "n": 299,
+            "min": 8.333,
+            "mean": 8.333,
+            "p50": 8.333,
+            "p95": 8.333,
+            "p99": 8.333,
+            "max": 8.333
+          },
+          "over17ms": 0,
+          "over34ms": 0
+        },
+        "requestToPresentMs": {
+          "n": 300,
+          "min": 32.074,
+          "mean": 32.814,
+          "p50": 32.82,
+          "p95": 32.83,
+          "p99": 32.832,
+          "max": 32.834
+        }
+      }
+    ],
+    "totalCompletedFps": 119.6,
+    "lifetime": {
+      "screenMaxHz": 120,
+      "backingScale": 2,
+      "callbacks": 716,
+      "noDrawableOrSlot": 0,
+      "metalBytes": 26198016
+    }
+  }
+}

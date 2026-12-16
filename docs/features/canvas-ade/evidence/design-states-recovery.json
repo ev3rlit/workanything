@@ -1,0 +1,353 @@
+{
+  "command": "task test:web:e2e -- design-prototyping-states.e2e.ts",
+  "trials": [
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:02:32.942Z",
+        "duration": 431595.795,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 4,
+        "flaky": 0
+      },
+      "head": "5c489add7f760d6c4e78a8d58371d3a78a05e064",
+      "browser": "156.0.8078.4",
+      "arch": "arm64",
+      "platform": "darwin",
+      "viewport": "1440x900",
+      "initialSource": {
+        "package-lock.json": "3a46393ff3eb9f3f9f0159d09409a20b8854498fdf3b8bed595a35b5e87bfa16",
+        "apps/web/src/App.tsx": "a7a0ed16df153e96943c06c75c9a24d06d6dcddc86fc4375166a78e5f26e5ca0",
+        "apps/web/src/CanvasView.tsx": "b0f5e1f8efba5969e8873a4579522f257450a16f67fa90a61c2c57038de6ef1f",
+        "apps/web/src/canvas-chrome.css": "eb548db9c8a9b1b01d898726c3b4784e22873e9e68d897656145675635ff10f4",
+        "apps/web/src/PresentationView.tsx": "16c4c5fddf7c99e3661db4fd1f875d1f4c48c12cf10ede74eeabb98149b607ac",
+        "apps/web/src/DockWorkspace.tsx": "80a1e8659b3dbeebecfd582efa1d54ea4e6e1ee4bc766d290cddd3d1c18498d4",
+        "apps/web/src/docking.ts": "b85069b11602bb8e18c3bfe96d84af8585da09d6d763947080e69f2be0c63cb0",
+        "apps/web/src/Inspector.tsx": "f474c27b784d2c3bc677c1d8f564f0f8f71e7b4c295b5c803532c7c45e87d06c",
+        "apps/web/src/ProgressivePanel.tsx": "3f7288a6c8e285ed5eb3229d94fdc335ecc0d05a1a1d5a6d9b9d603c674706f8",
+        "apps/web/src/DesignCommands.tsx": "87f213454e1370b2d33728fe5d485e17ccb08d0e33996a3d8fdb2c5d29f912cb",
+        "apps/web/src/design-commands.css": "41b8a856ebebd34cb9dec87d6f0e74533ea07477e08633876540cb3fe6fadbee",
+        "apps/web/src/UiStyleControls.tsx": "be60c7801052f00623f3140ae1d2335d857acef99aad6a604b60cf511290efdb",
+        "apps/web/src/uiStyleEditing.ts": "c583184b261129fa5a58ab9c008b0e91a401409228570d3a9269573f507a9a45",
+        "apps/web/src/ui-style-controls.css": "5c31e7acb0805c6b22e89f4704740998d4806905bfb522e148696619cbe3dec8",
+        "apps/web/src/progressiveSession.ts": "0affea6485638f4a44dd4f730e08ac156a37006a806f976b11f5e38f7b448ae2",
+        "apps/web/src/progressiveUi.ts": "23ecc6fffb76aec94abb8209411fd0fd9a953d50b956fcdff70b4c0ea7cd4484",
+        "apps/web/src/progressiveStream.ts": "81723507de268821dbf7b95b82a12f5a29b150f82541f5b9362fefd85126cdd7",
+        "apps/web/src/progressiveRenderer.tsx": "d8e7b81f40dce3911fcb96da1dc022e285adfda8ef40d4ac236f085b239224e5",
+        "apps/web/src/progressive-frame.tsx": "350f9e68e169d1ceb2fa46f0f911f650cdde0d3e65085fa866883b0b7762a16b",
+        "apps/web/src/progressive-panel.css": "6658458234d556bf82b798872beef9faed5f8449508347d490e6554b548e75ef",
+        "apps/web/src/document.ts": "18f6bfbe079cc7e1ce0657fb93924ad71602cd071ca3d55a118b54d875bf1ca8",
+        "apps/web/src/style.css": "4ec83aad4d3ee4db5ea480ca9786dfee0bc60845011aba9eaff7077f2fc857f3",
+        "apps/web/src/docking.css": "35618eaf15a5b81e9b13a84ec15c0f97fd245b6553fb3200f50101d12bc8edce",
+        "crates/wa-core/src/progressive_ui.rs": "3879ba20515cb044c70bf1c9fa72f8c33ee94f9a725cf6a215bafaceb718ba7b",
+        "crates/wa-core/src/ui-presentation-rules.json": "48e1b02708db0acc09a96d9a21960d4e0ea3a1837c533b4ae077bdabc901eafd",
+        "apps/web/tests/design-prototyping-states.e2e.ts": "c7493ef00150c65fe2ca4b761a7f5083aa47ffb1b5f4956c6ab9c9ccb4f2f391",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7"
+      },
+      "sourceUnchangedDuringRun": true,
+      "checks": [],
+      "pageErrors": [],
+      "limitations": [
+        "No OS IME, physical mobile, screen reader or geometry matrix",
+        "Malformed/stale JSON input and malformed file rejection; no bypass to persist invalid canonical schema",
+        "Fixed producer cancellation only; no synthetic transport/model error treated as real stream failure"
+      ],
+      "failures": [
+        {
+          "line": 387,
+          "title": "DP states: 미선택·긴 한글 화면/요소·다중 선택·다른 종류와 검색 키보드",
+          "status": "timedOut",
+          "errors": [
+            "Test timeout of 120000ms exceeded.",
+            "Error: locator.click: Test timeout of 120000ms exceeded.",
+            "ter 키로 내용 조작\" data-object-id=\"70012531-bc64-460d-8ebb-292b77b8d9b8\" aria-label=\"토요일 오전에 배우는 생활 도자기 첫걸음 — 동네 문화센터 클래스 예약 목록과 상세 화면을 함께 검토하는 긴 이름\">…</div> intercepts pointer events"
+          ]
+        },
+        {
+          "line": 493,
+          "title": "DP states: 실제 viewer의 변경 명령 차단·서버 403·개인 시연 원문 보존",
+          "status": "timedOut",
+          "errors": [
+            "Test timeout of 90000ms exceeded."
+          ]
+        },
+        {
+          "line": 584,
+          "title": "DP states: 잘못된 JSON·외부 후속 변경의 초안 보존과 최신 원문 복구",
+          "status": "timedOut",
+          "errors": [
+            "Test timeout of 90000ms exceeded.",
+            "Error: locator.click: Test timeout of 90000ms exceeded.",
+            "ter 키로 내용 조작\" data-object-id=\"70430e28-91a5-4ec4-9024-eaa3c9393906\" aria-label=\"토요일 오전에 배우는 생활 도자기 첫걸음 — 동네 문화센터 클래스 예약 목록과 상세 화면을 함께 검토하는 긴 이름\">…</div> intercepts pointer events"
+          ]
+        },
+        {
+          "line": 680,
+          "title": "DP states: 고정 producer 중단·보존 초안 재열기·명시 재시도와 정본 불변",
+          "status": "timedOut",
+          "errors": [
+            "Test timeout of 120000ms exceeded."
+          ]
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:10:03.117Z",
+        "duration": 21072.432,
+        "expected": 0,
+        "skipped": 3,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "head": "5c489add7f760d6c4e78a8d58371d3a78a05e064",
+      "browser": "156.0.8078.4",
+      "arch": "arm64",
+      "platform": "darwin",
+      "viewport": "1440x900",
+      "initialSource": {
+        "package-lock.json": "3a46393ff3eb9f3f9f0159d09409a20b8854498fdf3b8bed595a35b5e87bfa16",
+        "apps/web/src/App.tsx": "a7a0ed16df153e96943c06c75c9a24d06d6dcddc86fc4375166a78e5f26e5ca0",
+        "apps/web/src/CanvasView.tsx": "a81d44d38583c3392968f7a25e0939642ffbe32dcf4d82c74f7b3df1b2253fc4",
+        "apps/web/src/canvas-chrome.css": "eb548db9c8a9b1b01d898726c3b4784e22873e9e68d897656145675635ff10f4",
+        "apps/web/src/PresentationView.tsx": "16c4c5fddf7c99e3661db4fd1f875d1f4c48c12cf10ede74eeabb98149b607ac",
+        "apps/web/src/DockWorkspace.tsx": "80a1e8659b3dbeebecfd582efa1d54ea4e6e1ee4bc766d290cddd3d1c18498d4",
+        "apps/web/src/docking.ts": "b85069b11602bb8e18c3bfe96d84af8585da09d6d763947080e69f2be0c63cb0",
+        "apps/web/src/Inspector.tsx": "f474c27b784d2c3bc677c1d8f564f0f8f71e7b4c295b5c803532c7c45e87d06c",
+        "apps/web/src/ProgressivePanel.tsx": "fdc2ab6fdeab477cb4582ddfa931307e38bbda3a381223e9f5236dc04ee0d010",
+        "apps/web/src/DesignCommands.tsx": "0b450ba67c5557e8c60af8d4ed6ab44dead20ddadc2805dae147ac9a9b72fba6",
+        "apps/web/src/design-commands.css": "41b8a856ebebd34cb9dec87d6f0e74533ea07477e08633876540cb3fe6fadbee",
+        "apps/web/src/UiStyleControls.tsx": "be60c7801052f00623f3140ae1d2335d857acef99aad6a604b60cf511290efdb",
+        "apps/web/src/uiStyleEditing.ts": "c583184b261129fa5a58ab9c008b0e91a401409228570d3a9269573f507a9a45",
+        "apps/web/src/ui-style-controls.css": "5c31e7acb0805c6b22e89f4704740998d4806905bfb522e148696619cbe3dec8",
+        "apps/web/src/progressiveSession.ts": "0affea6485638f4a44dd4f730e08ac156a37006a806f976b11f5e38f7b448ae2",
+        "apps/web/src/progressiveUi.ts": "23ecc6fffb76aec94abb8209411fd0fd9a953d50b956fcdff70b4c0ea7cd4484",
+        "apps/web/src/progressiveStream.ts": "81723507de268821dbf7b95b82a12f5a29b150f82541f5b9362fefd85126cdd7",
+        "apps/web/src/progressiveRenderer.tsx": "294b9f79b6611751e6880ba51d27251fc07f43dcc6f947caae739b5109ec3bcb",
+        "apps/web/src/progressive-frame.tsx": "350f9e68e169d1ceb2fa46f0f911f650cdde0d3e65085fa866883b0b7762a16b",
+        "apps/web/src/progressive-panel.css": "6658458234d556bf82b798872beef9faed5f8449508347d490e6554b548e75ef",
+        "apps/web/src/document.ts": "18f6bfbe079cc7e1ce0657fb93924ad71602cd071ca3d55a118b54d875bf1ca8",
+        "apps/web/src/style.css": "4ec83aad4d3ee4db5ea480ca9786dfee0bc60845011aba9eaff7077f2fc857f3",
+        "apps/web/src/docking.css": "35618eaf15a5b81e9b13a84ec15c0f97fd245b6553fb3200f50101d12bc8edce",
+        "crates/wa-core/src/progressive_ui.rs": "3879ba20515cb044c70bf1c9fa72f8c33ee94f9a725cf6a215bafaceb718ba7b",
+        "crates/wa-core/src/ui-presentation-rules.json": "48e1b02708db0acc09a96d9a21960d4e0ea3a1837c533b4ae077bdabc901eafd",
+        "apps/web/tests/design-prototyping-states.e2e.ts": "c7493ef00150c65fe2ca4b761a7f5083aa47ffb1b5f4956c6ab9c9ccb4f2f391",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7"
+      },
+      "sourceUnchangedDuringRun": true,
+      "checks": [],
+      "pageErrors": [],
+      "limitations": [
+        "No OS IME, physical mobile, screen reader or geometry matrix",
+        "Malformed/stale JSON input and malformed file rejection; no bypass to persist invalid canonical schema",
+        "Fixed producer cancellation only; no synthetic transport/model error treated as real stream failure"
+      ],
+      "failures": [
+        {
+          "line": 387,
+          "title": "DP states: 미선택·긴 한글 화면/요소·다중 선택·다른 종류와 검색 키보드",
+          "status": "failed",
+          "errors": [
+            "Locator: getByText('시안을 수정하거나 시연하려면 화면 하나를 선택하세요.', { exact: true })"
+          ]
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:11:29.682Z",
+        "duration": 18406.162,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "head": "5c489add7f760d6c4e78a8d58371d3a78a05e064",
+      "browser": "156.0.8078.4",
+      "arch": "arm64",
+      "platform": "darwin",
+      "viewport": "1440x900",
+      "initialSource": {
+        "package-lock.json": "3a46393ff3eb9f3f9f0159d09409a20b8854498fdf3b8bed595a35b5e87bfa16",
+        "apps/web/src/App.tsx": "a7a0ed16df153e96943c06c75c9a24d06d6dcddc86fc4375166a78e5f26e5ca0",
+        "apps/web/src/CanvasView.tsx": "a81d44d38583c3392968f7a25e0939642ffbe32dcf4d82c74f7b3df1b2253fc4",
+        "apps/web/src/canvas-chrome.css": "eb548db9c8a9b1b01d898726c3b4784e22873e9e68d897656145675635ff10f4",
+        "apps/web/src/PresentationView.tsx": "16c4c5fddf7c99e3661db4fd1f875d1f4c48c12cf10ede74eeabb98149b607ac",
+        "apps/web/src/DockWorkspace.tsx": "80a1e8659b3dbeebecfd582efa1d54ea4e6e1ee4bc766d290cddd3d1c18498d4",
+        "apps/web/src/docking.ts": "b85069b11602bb8e18c3bfe96d84af8585da09d6d763947080e69f2be0c63cb0",
+        "apps/web/src/Inspector.tsx": "f474c27b784d2c3bc677c1d8f564f0f8f71e7b4c295b5c803532c7c45e87d06c",
+        "apps/web/src/ProgressivePanel.tsx": "fdc2ab6fdeab477cb4582ddfa931307e38bbda3a381223e9f5236dc04ee0d010",
+        "apps/web/src/DesignCommands.tsx": "0b450ba67c5557e8c60af8d4ed6ab44dead20ddadc2805dae147ac9a9b72fba6",
+        "apps/web/src/design-commands.css": "41b8a856ebebd34cb9dec87d6f0e74533ea07477e08633876540cb3fe6fadbee",
+        "apps/web/src/UiStyleControls.tsx": "be60c7801052f00623f3140ae1d2335d857acef99aad6a604b60cf511290efdb",
+        "apps/web/src/uiStyleEditing.ts": "c583184b261129fa5a58ab9c008b0e91a401409228570d3a9269573f507a9a45",
+        "apps/web/src/ui-style-controls.css": "5c31e7acb0805c6b22e89f4704740998d4806905bfb522e148696619cbe3dec8",
+        "apps/web/src/progressiveSession.ts": "0affea6485638f4a44dd4f730e08ac156a37006a806f976b11f5e38f7b448ae2",
+        "apps/web/src/progressiveUi.ts": "23ecc6fffb76aec94abb8209411fd0fd9a953d50b956fcdff70b4c0ea7cd4484",
+        "apps/web/src/progressiveStream.ts": "81723507de268821dbf7b95b82a12f5a29b150f82541f5b9362fefd85126cdd7",
+        "apps/web/src/progressiveRenderer.tsx": "294b9f79b6611751e6880ba51d27251fc07f43dcc6f947caae739b5109ec3bcb",
+        "apps/web/src/progressive-frame.tsx": "350f9e68e169d1ceb2fa46f0f911f650cdde0d3e65085fa866883b0b7762a16b",
+        "apps/web/src/progressive-panel.css": "6658458234d556bf82b798872beef9faed5f8449508347d490e6554b548e75ef",
+        "apps/web/src/document.ts": "18f6bfbe079cc7e1ce0657fb93924ad71602cd071ca3d55a118b54d875bf1ca8",
+        "apps/web/src/style.css": "4ec83aad4d3ee4db5ea480ca9786dfee0bc60845011aba9eaff7077f2fc857f3",
+        "apps/web/src/docking.css": "35618eaf15a5b81e9b13a84ec15c0f97fd245b6553fb3200f50101d12bc8edce",
+        "crates/wa-core/src/progressive_ui.rs": "3879ba20515cb044c70bf1c9fa72f8c33ee94f9a725cf6a215bafaceb718ba7b",
+        "crates/wa-core/src/ui-presentation-rules.json": "48e1b02708db0acc09a96d9a21960d4e0ea3a1837c533b4ae077bdabc901eafd",
+        "apps/web/tests/design-prototyping-states.e2e.ts": "4364d3875c1062a6d88fc47a4809d8b0c098c4e3a164515e6457b7c5ecdf3254",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7"
+      },
+      "sourceUnchangedDuringRun": true,
+      "checks": [
+        {
+          "id": "V02-V09-targets-keyboard",
+          "detail": {
+            "noSelection": true,
+            "longKorean": true,
+            "elementContext": true,
+            "multipleNoFirstItemMutation": true,
+            "nonUiBlocked": true,
+            "keyboard": "search/arrows/Enter/Escape/focus + synthetic composition event guard only",
+            "canonicalUnchanged": true
+          }
+        },
+        {
+          "id": "V02-real-viewer",
+          "detail": {
+            "mutationCommandsDisabled": 7,
+            "disabledEnterNoRequest": true,
+            "serverForbiddenStatus": 403,
+            "playAllowed": true,
+            "canonicalUnchanged": true
+          }
+        },
+        {
+          "id": "V02-JSON-recovery",
+          "detail": {
+            "malformedInputPreserved": true,
+            "canonicalUnchangedOnError": true,
+            "externalRevisionBlocksStaleApply": true,
+            "latestExplicitRecovery": true,
+            "malformedFileRejected": true,
+            "scope": "Invalid editor input, not persisted malformed canonical schema"
+          }
+        }
+      ],
+      "pageErrors": [],
+      "limitations": [
+        "No OS IME, physical mobile, screen reader or geometry matrix",
+        "Malformed/stale JSON input and malformed file rejection; no bypass to persist invalid canonical schema",
+        "Fixed producer cancellation only; no synthetic transport/model error treated as real stream failure"
+      ],
+      "failures": [
+        {
+          "line": 689,
+          "title": "DP states: 고정 producer 중단·보존 초안 재열기·명시 재시도와 정본 불변",
+          "status": "failed",
+          "errors": [
+            "Locator:  getByRole('button', { name: '고정 스트림 예제', exact: true })",
+            "Received: disabled"
+          ]
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:14:06.822Z",
+        "duration": 16924.491,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "head": "5c489add7f760d6c4e78a8d58371d3a78a05e064",
+      "browser": "156.0.8078.4",
+      "arch": "arm64",
+      "platform": "darwin",
+      "viewport": "1440x900",
+      "initialSource": {
+        "package-lock.json": "3a46393ff3eb9f3f9f0159d09409a20b8854498fdf3b8bed595a35b5e87bfa16",
+        "apps/web/src/App.tsx": "a7a0ed16df153e96943c06c75c9a24d06d6dcddc86fc4375166a78e5f26e5ca0",
+        "apps/web/src/CanvasView.tsx": "a81d44d38583c3392968f7a25e0939642ffbe32dcf4d82c74f7b3df1b2253fc4",
+        "apps/web/src/canvas-chrome.css": "eb548db9c8a9b1b01d898726c3b4784e22873e9e68d897656145675635ff10f4",
+        "apps/web/src/PresentationView.tsx": "16c4c5fddf7c99e3661db4fd1f875d1f4c48c12cf10ede74eeabb98149b607ac",
+        "apps/web/src/DockWorkspace.tsx": "80a1e8659b3dbeebecfd582efa1d54ea4e6e1ee4bc766d290cddd3d1c18498d4",
+        "apps/web/src/docking.ts": "b85069b11602bb8e18c3bfe96d84af8585da09d6d763947080e69f2be0c63cb0",
+        "apps/web/src/Inspector.tsx": "f474c27b784d2c3bc677c1d8f564f0f8f71e7b4c295b5c803532c7c45e87d06c",
+        "apps/web/src/ProgressivePanel.tsx": "f6a54075ed09ece09fdab26fb75cecb9d2c84cd4f44304fee6a8b394ba616718",
+        "apps/web/src/DesignCommands.tsx": "0b450ba67c5557e8c60af8d4ed6ab44dead20ddadc2805dae147ac9a9b72fba6",
+        "apps/web/src/design-commands.css": "41b8a856ebebd34cb9dec87d6f0e74533ea07477e08633876540cb3fe6fadbee",
+        "apps/web/src/UiStyleControls.tsx": "be60c7801052f00623f3140ae1d2335d857acef99aad6a604b60cf511290efdb",
+        "apps/web/src/uiStyleEditing.ts": "c583184b261129fa5a58ab9c008b0e91a401409228570d3a9269573f507a9a45",
+        "apps/web/src/ui-style-controls.css": "5c31e7acb0805c6b22e89f4704740998d4806905bfb522e148696619cbe3dec8",
+        "apps/web/src/progressiveSession.ts": "0affea6485638f4a44dd4f730e08ac156a37006a806f976b11f5e38f7b448ae2",
+        "apps/web/src/progressiveUi.ts": "23ecc6fffb76aec94abb8209411fd0fd9a953d50b956fcdff70b4c0ea7cd4484",
+        "apps/web/src/progressiveStream.ts": "81723507de268821dbf7b95b82a12f5a29b150f82541f5b9362fefd85126cdd7",
+        "apps/web/src/progressiveRenderer.tsx": "294b9f79b6611751e6880ba51d27251fc07f43dcc6f947caae739b5109ec3bcb",
+        "apps/web/src/progressive-frame.tsx": "350f9e68e169d1ceb2fa46f0f911f650cdde0d3e65085fa866883b0b7762a16b",
+        "apps/web/src/progressive-panel.css": "6658458234d556bf82b798872beef9faed5f8449508347d490e6554b548e75ef",
+        "apps/web/src/document.ts": "18f6bfbe079cc7e1ce0657fb93924ad71602cd071ca3d55a118b54d875bf1ca8",
+        "apps/web/src/style.css": "4ec83aad4d3ee4db5ea480ca9786dfee0bc60845011aba9eaff7077f2fc857f3",
+        "apps/web/src/docking.css": "35618eaf15a5b81e9b13a84ec15c0f97fd245b6553fb3200f50101d12bc8edce",
+        "crates/wa-core/src/progressive_ui.rs": "3879ba20515cb044c70bf1c9fa72f8c33ee94f9a725cf6a215bafaceb718ba7b",
+        "crates/wa-core/src/ui-presentation-rules.json": "48e1b02708db0acc09a96d9a21960d4e0ea3a1837c533b4ae077bdabc901eafd",
+        "apps/web/tests/design-prototyping-states.e2e.ts": "257f8b00496b5e69648a48d08c1f96afdc255b8c0dd3d49537f0ad75cb41acdc",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7"
+      },
+      "sourceUnchangedDuringRun": true,
+      "checks": [
+        {
+          "id": "V02-V09-targets-keyboard",
+          "detail": {
+            "noSelection": true,
+            "longKorean": true,
+            "elementContext": true,
+            "multipleNoFirstItemMutation": true,
+            "nonUiBlocked": true,
+            "keyboard": "search/arrows/Enter/Escape/focus + synthetic composition event guard only",
+            "canonicalUnchanged": true
+          }
+        },
+        {
+          "id": "V02-real-viewer",
+          "detail": {
+            "mutationCommandsDisabled": 7,
+            "disabledEnterNoRequest": true,
+            "serverForbiddenStatus": 403,
+            "playAllowed": true,
+            "canonicalUnchanged": true
+          }
+        },
+        {
+          "id": "V02-JSON-recovery",
+          "detail": {
+            "malformedInputPreserved": true,
+            "canonicalUnchangedOnError": true,
+            "externalRevisionBlocksStaleApply": true,
+            "latestExplicitRecovery": true,
+            "malformedFileRejected": true,
+            "scope": "Invalid editor input, not persisted malformed canonical schema"
+          }
+        },
+        {
+          "id": "V04-V05-fixture-cancel",
+          "detail": {
+            "canceledRunId": "fa4b298d-8de9-4e52-8f53-9d2ba40f1888",
+            "retryRunId": "2e42ee5e-ac5e-470f-a6bb-52b2e5b09d69",
+            "canceledEvents": 1,
+            "restoredExactDraft": true,
+            "explicitRetryOnly": true,
+            "canonicalUnchanged": true,
+            "modelCalled": false
+          }
+        }
+      ],
+      "pageErrors": [],
+      "limitations": [
+        "No OS IME, physical mobile, screen reader or geometry matrix",
+        "Malformed/stale JSON input and malformed file rejection; no bypass to persist invalid canonical schema",
+        "Fixed producer cancellation only; no synthetic transport/model error treated as real stream failure"
+      ],
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-14T21:35:15.390Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "actual VP9 edit, attached reference from the canvas, private image excluded, ordered shots and notes, imported PCM with saved original SHA-256",
+    "waveform drag and exact span, live A/B switching at the current time, FFmpeg PCM independent levels inside and outside the section, fade and trailing silence, adopted WAV matches preview",
+    "actual muted video synchronized to audio clock with a 100ms source offset, full screen, released on exit, restarted owner and exact same decoded waveform after reopen",
+    "time input cannot autoplay, play publishes a separate RMS and shot, bad time clears reading, stale arrangement refused, FFmpeg confirms the cut left a gap with intact following sound"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "ad582fe12b308f7646e4fe2acdfec6efe7169a76621f88ee84bc49a977b21f1b",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "timeline-board.png": "2c7f1de35d4a889cce7456c970e12af0bda569a540ba5c4b444a0751d116def3",
+    "timeline-wave.png": "139ca17c23d7d4f3ce31584e80e5d8d91e6694921ca6a9e7b4c310401c6ca6a5",
+    "original.wav": "d29ba1b2d4f1212074d6e32a923374e3ee2ff96060573c9b00652c4c28413e99",
+    "alternate.wav": "19711d4c5e4819f19ffa728cc8177a31848dc2347d5636fe279ed959b1eeedab",
+    "timeline-mix.png": "6603f56a61d8eb4afc13f5e0402bb19c1433a98dd91466b9e8e49e699fccb1d7",
+    "adopted.wav": "19711d4c5e4819f19ffa728cc8177a31848dc2347d5636fe279ed959b1eeedab",
+    "timeline-live.png": "e84ab277dbeb5eee7a18fc05eca1093c9ad937207761784d7988ba29779f4749",
+    "reopened.wav": "19711d4c5e4819f19ffa728cc8177a31848dc2347d5636fe279ed959b1eeedab",
+    "timeline-connected.png": "222121f428380c700f18edcd572cd47f70fd8c259ca9ce34c1193732faa02dfe",
+    "original-again.wav": "d29ba1b2d4f1212074d6e32a923374e3ee2ff96060573c9b00652c4c28413e99",
+    "gap.wav": "30b06d54ffabec21e402fdc93ab28287889e12291a112dac32c9234332ec63fb"
+  },
+  "electron": "44.9.2",
+  "audio": {
+    "original": "803a33f7157cfc369828005b648e305c84ff00ffc2821810aecfe67cbf64599b",
+    "alternate": "8109f70ee4fc663fb2f1e823413b5ba7d6e03034230d9c2ac506bf1a8b92075b",
+    "relative": 0.24998456295387902,
+    "frames": 202860
+  },
+  "sync": {
+    "at": 827,
+    "video": 967.858,
+    "playing": true
+  },
+  "passed": true
+}

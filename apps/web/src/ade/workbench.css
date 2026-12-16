@@ -1,0 +1,129 @@
+.ade .ade-work-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 11px 14px 11px 16px;
+  min-width: 0;
+  flex: none;
+  border-bottom: 1px solid var(--ade-line);
+}
+.ade .ade-work-menu > label:first-child {
+  min-width: 0;
+  max-width: 100%;
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  margin-right: auto;
+}
+.ade .ade-work-menu > label:first-child > select {
+  width: auto;
+  max-width: 100%;
+  field-sizing: content;
+  border: 0;
+  padding: 6px 26px 6px 9px;
+  border-radius: 7px;
+  appearance: none;
+  color: var(--ade-accent);
+  background: var(--ade-tint);
+  font-weight: 560;
+  cursor: pointer;
+}
+.ade .ade-work-menu > label:first-child > svg {
+  position: absolute;
+  right: 7px;
+  color: var(--ade-accent);
+  pointer-events: none;
+}
+.ade .ade-work-menu > button:not(.ade-primary) {
+  border: 0;
+}
+.ade .ade-inline-write {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  gap: 6px;
+}
+.ade .ade-inline-write:has(button) > :first-child {
+  padding-right: 39px;
+}
+.ade .ade-inline-write > button {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 0;
+  color: var(--ade-accent);
+}
+.ade .ade-inline-write > small {
+  color: var(--ade-error, #a53e42);
+}
+.ade .ade-inline-write :is(input, textarea) {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.6;
+  resize: vertical;
+}
+.ade .ade-inline-write input {
+  min-height: 34px;
+}
+.ade .ade-work-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  gap: 14px;
+  padding: clamp(12px, 4cqw, 36px);
+  overflow: hidden;
+}
+.ade .ade-work-preview > strong {
+  color: var(--ade-fg);
+  font-weight: 560;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ade .ade-study-layout {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-width: 0;
+}
+.ade .ade-study-layout > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+@container (width > 870px) {
+  .ade .ade-study-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(254px, 31%);
+    gap: 26px;
+  }
+  .ade .ade-study-layout > div:first-child {
+    position: sticky;
+    top: 0;
+  }
+  .ade .ade-work-menu {
+    padding-inline: max(16px, calc((100% - 1060px) / 2));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .ade-work-preview,
+  .ade .ade-study-layout {
+    animation: ade-focus-in 0.23s ease-out;
+  }
+  .ade .ade-inline-write button {
+    animation: ade-focus-in 0.13s ease-out;
+  }
+}

@@ -108,6 +108,27 @@ describe("Base64 image ingress", () => {
       false,
     );
   });
+  it("sizes a pasted image with the validated bitmap, preserving its aspect ratio and original", async () => {
+    const close = vi.fn(),
+      decode = vi.fn().mockResolvedValue({ width: 1280, height: 720, close });
+    vi.stubGlobal("createImageBitmap", decode);
+    const save = vi.fn().mockResolvedValue("personal-asset:quick");
+    const original = image(),
+      size = { width: original.width, height: original.height };
+    const result = await prepareImageInput(original, save, undefined, {
+      width: 480,
+      height: 360,
+    });
+    expect(result).toMatchObject({
+      width: 480,
+      height: 270,
+      data: { url: "personal-asset:quick" },
+    });
+    expect(original).toMatchObject(size);
+    expect(decode).toHaveBeenCalledOnce();
+    expect(close).toHaveBeenCalledOnce();
+    expect(save).toHaveBeenCalledOnce();
+  });
   it("decodes before one attachment save and rewrites crop/size refs", async () => {
     const close = vi.fn();
     vi.stubGlobal(

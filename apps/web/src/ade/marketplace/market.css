@@ -1,0 +1,99 @@
+.ade-market .ade-row input[type="search"],
+.ade-market .ade-row input[aria-label="패키지 이름"],
+.ade-market .ade-row input[aria-label="패키지 ID"] {
+  flex: 1;
+}
+.ade .ade-market .ade-row input[aria-label="패키지 버전"] {
+  max-width: 110px;
+}
+.ade-market .end {
+  margin-left: auto;
+}
+.ade-market > .ade-actions {
+  margin-top: auto;
+}
+.ade-market :is(small, code) {
+  overflow-wrap: anywhere;
+}
+.ade-market .ade-row strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade .ade-market > textarea {
+  flex: 1;
+  min-height: 88px;
+  resize: none;
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+}
+.ade .ade-market .ade-part {
+  flex-direction: row;
+  gap: 6px;
+  padding: 4px 0;
+}
+.ade .ade-catalog {
+  display: grid;
+  gap: 1px;
+}
+.ade .ade-catalog > button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) max-content;
+  gap: 10px;
+  text-align: left;
+  border: 0;
+  min-height: 54px;
+}
+.ade-catalog span {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.ade-catalog span > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade .ade-catalog svg {
+  color: var(--ade-accent);
+}
+.ade-market input[hidden] {
+  display: none;
+}
+
+.ade .ade-market .ade-definition-mode {
+  background: transparent;
+  border: none;
+  color: var(--ade-muted);
+  align-self: flex-start;
+  padding-inline: 4px;
+}
+.ade .ade-package-steps {
+  margin: 4px 0;
+  padding-inline-start: 24px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.ade .ade-market .ade-row > code {
+  max-width: 100%;
+}
+.ade .ade-market .ade-row > .end {
+  max-width: 100%;
+}
+.ade:is(:fullscreen, :popover-open) .ade-market {
+  width: min(100%, 680px);
+  margin-inline: auto;
+  padding-block: clamp(16px, 4vh, 44px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-market {
+    animation: ade-shelf-in 0.16s ease-out;
+  }
+  @keyframes ade-shelf-in {
+    from {
+      opacity: 0.4;
+      transform: translateY(4px);
+    }
+  }
+}

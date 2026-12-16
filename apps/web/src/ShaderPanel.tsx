@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { LiveVisibility } from "./ade/live/visibility";
+import { useContext, useEffect, useRef, useState } from "react";
 import { uploadSessionAsset } from "./api";
 import { captureDesignNode } from "./captureDesign";
 import type { CanvasObject, DocumentSession } from "./document";
@@ -54,6 +55,7 @@ export function ShaderContent({
     [preview],
     session.snapshot().objects,
     previewCanvas,
+    useContext(LiveVisibility),
   );
   return (
     <div className="shader-preview" onPointerMove={result.onPointerMove}>

@@ -11,8 +11,36 @@ export function objectSearchText(object: CanvasObject): string {
   visit(object.data, 0);
   return values.join("\n").toLowerCase();
 }
-export function revealObject(id: string) {
+export function revealObject(
+  id: string,
+  open = false,
+  history = open,
+  include?: string[],
+) {
   window.dispatchEvent(
-    new CustomEvent("workanything:reveal-object", { detail: { id } }),
+    new CustomEvent("workanything:reveal-object", {
+      detail: { id, open, history, include },
+    }),
+  );
+}
+
+export type CanvasVisit = {
+  from: string;
+  projectId: string;
+  canvas: string;
+  id: string;
+  open: boolean;
+};
+export function visitCanvasObject(
+  from: string,
+  projectId: string,
+  canvas: string,
+  id: string,
+  open = false,
+) {
+  window.dispatchEvent(
+    new CustomEvent<CanvasVisit>("workanything:visit-object", {
+      detail: { from, projectId, canvas, id, open },
+    }),
   );
 }

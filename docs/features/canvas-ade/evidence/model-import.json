@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-15T00:04:12.133Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "empty 3D card, keyboard picker cancelled, two-model drop denied, BIN and glTF drop read 8 triangles, undo restored empty, explicit sample opened",
+    "GLB round trip and matching triangle count; glTF with attached buffer, FBX, OBJ and USD decoded 8 triangles each; external glTF resource rejected before a request",
+    "downloaded original GLB matches import byte for byte, mapped 5 motion tracks, played and scrubbed second clip, linear HDR environment changed the same camera pixels",
+    "project attachments, animation time, retarget and lighting reopened from .wa"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "7e37e3bfb8241700d9e3f9edd811042370465b59b630a6924254ebb0d0a86ee7",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "crystal.obj": "8e694c907d9638ffa875b154ebd5dfd220da3f13670f1dd7e5bce1e67d0faa71",
+    "crystal.usd": "53d747bf286d8eb617d3010e35b87d9c82cf33a0f989c8cfa79f5a0509c94440",
+    "crystal.fbx": "7e76645e74dd7e5f6e6f64431e92add3dd55ea6aa982cc6f64250a4061c36232",
+    "crystal.gltf": "916ff2087f8b7a5394af5bae98ea5a1db78f77d9f42e51988be8cb5b0f03b444",
+    "crystal.bin": "63e4b303010252cbcd9c3cd957f0ca980665dfb12272e6168a47837928fe1d8e",
+    "cool.hdr": "1ab698600410e3427c80b4122c63bcec4ad316c6015636f398aa9b9e3c9671ec",
+    "model-new.png": "3b5e843c5ff1a92a46b54f7c41dbcc3894b7911a34408cb7cff27c2b9fb7fddd",
+    "model-drop-error.png": "05b86cc3a02eb3e9b10729662db91d483e8c22fff725db35d9df78a6d36cac34",
+    "model-first-drop.png": "91196f54eb531a534386ded20f4a95958f02d26e508e6cd2ea21e05364bc5124",
+    "original.glb": "b4f12650458e159acb52d4243586e97e22367c14472f4f8922a197d8aad3b7b8",
+    "loaded-gltf.png": "ad5116df5b68f227d554b92bcb6ae89c30f8b7c75888ceba19957dee3addf9f2",
+    "model-blocked-remote.png": "e70b7b62ba7a2570d8c4b24edc2bbaa4b847ff44d377472c9cd0d0877257e247",
+    "loaded-obj.png": "e97e288e69e48578e25d13a465f642f869f142210148b99b6afbfee643212d18",
+    "loaded-fbx.png": "750436e0b07ebe98e76c72cd4f7f64b76c7b068479d5608c25b9555d8f8f7722",
+    "loaded-usd.png": "bedadc69f1306fe9a27c806e6fcf07d053449d883b58950cd72d4f9a4bb44cbf",
+    "loaded-glb.png": "884d289e7de0b507b66428ba78f3b655cf2c47314ca1caabb37a87b972851eb2",
+    "recover.glb": "b4f12650458e159acb52d4243586e97e22367c14472f4f8922a197d8aad3b7b8",
+    "model-motion.png": "844bb90de08ea67cd33001971c9a4c340d7dd62215d91a4d391e54880db28933",
+    "model-hdr.png": "bc65aeb63550252770f3208bc07ac76ee22a4b557db26d01ab50962066076034"
+  },
+  "electron": "44.9.2",
+  "standalone": {
+    "emptyInitially": true,
+    "fileChooserCancelled": true,
+    "rejectedTwoSources": true,
+    "received": [
+      [
+        "crystal.gltf",
+        "916ff2087f8b7a5394af5bae98ea5a1db78f77d9f42e51988be8cb5b0f03b444"
+      ],
+      [
+        "crystal.bin",
+        "63e4b303010252cbcd9c3cd957f0ca980665dfb12272e6168a47837928fe1d8e"
+      ]
+    ],
+    "triangles": 8,
+    "undoToBlank": true,
+    "sampleOptIn": true
+  },
+  "rig": {
+    "triangles": 6796,
+    "instances": 22,
+    "meshes": 12,
+    "animations": 1
+  },
+  "hdri": {
+    "before": "b3a357d6e9c1019c554e824eca6283784f6d7b22b7ee46ddaf240aaf3b9f9e7c",
+    "after": "6773471ca21f543b4d3927a493c8a33d32e23c922b4735be4581ce673ef878af"
+  },
+  "passed": true
+}

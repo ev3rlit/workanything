@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { EditorState } from "@codemirror/state";
-import { EditorView, keymap, lineNumbers } from "@codemirror/view";
-import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
-import { codeHighlight, codeHighlightStyle } from "./codeHighlight";
+import { FileEditor } from "./FileEditor";
+import { lazy, Suspense } from "react";
+import { GitPullRequest } from "lucide-react";
 import { CollaborativeText, Mermaid } from "./content";
 import type { DocumentSession } from "./document";
 import { fileCall } from "./projectFiles";
@@ -11,70 +10,8 @@ import { linkedHtml, resourcePath } from "./linkedFilePreview";
 import { Save, Code, Play, Square, Link, Download } from "lucide-react";
 import "./project-files.css";
 
-function FileEditor({
-  value,
-  kind,
-  readOnly,
-  onChange,
-  project,
-  id,
-  relative,
-}: {
-  value: string;
-  kind: string;
-  readOnly: boolean;
-  onChange: (text: string) => void;
-  project: string;
-  id: string;
-  relative: string;
-}) {
-  const host = useRef<HTMLDivElement>(null),
-    editor = useRef<EditorView | null>(null),
-    change = useRef(onChange);
-  change.current = onChange;
-  useEffect(() => {
-    if (!host.current) return;
-    const eol = value.includes("\r\n") ? "\r\n" : "\n";
-    const view = new EditorView({
-      parent: host.current,
-      state: EditorState.create({
-        doc: value,
-        extensions: [
-          history(),
-          keymap.of([...defaultKeymap, ...historyKeymap]),
-          EditorState.lineSeparator.of(eol),
-          EditorView.lineWrapping,
-          EditorView.editable.of(!readOnly),
-          EditorState.readOnly.of(readOnly),
-          EditorView.contentAttributes.of({ "aria-label": "연결 파일 본문" }),
-          codeHighlightStyle,
-          ...[lineNumbers(), codeHighlight(relative)],
-          EditorView.updateListener.of((update) => {
-            if (update.docChanged && !syncing.current)
-              change.current(update.state.sliceDoc());
-          }),
-        ],
-      }),
-    });
-    editor.current = view;
-    return () => {
-      view.destroy();
-      editor.current = null;
-    };
-  }, [kind, readOnly, project, id, relative]);
-  const syncing = useRef(false);
-  useEffect(() => {
-    const view = editor.current;
-    if (view && view.state.sliceDoc() !== value) {
-      syncing.current = true;
-      view.dispatch({
-        changes: { from: 0, to: view.state.doc.length, insert: value },
-      });
-      syncing.current = false;
-    }
-  }, [value]);
-  return <div className="linked-file-editor" ref={host} />;
-}
+const Review = lazy(() => import("./ade/software/Review"));
+
 export default function LinkedFile({
   session,
   objectId,
@@ -149,6 +86,7 @@ function ConnectedFile({
     () => () => store.setComposing(compositionOwner.current, false),
     [store],
   );
+  const [reviewing, review] = useState(false);
   const [source, setSource] = useState(false),
     [running, setRunning] = useState(false);
   const [html, setHtml] = useState(""),
@@ -216,21 +154,43 @@ function ConnectedFile({
         <header>
           <Link size={14} aria-label="원본 파일 연결" />
           <span title={file?.name}>{file?.name ?? "파일 연결"}</span>
-          {file?.text !== undefined && (
-            <button
-              title="원본 파일 저장 (⌘S)"
-              aria-label="원본 파일 저장"
-              disabled={
-                readOnly ||
-                state.busy ||
-                state.draft === undefined ||
-                !!conflict
-              }
-              onClick={() => void store.save()}
-            >
-              <Save size={16} />
-            </button>
-          )}
+          {file?.text !== undefined &&
+            /\.ts$/i.test(file.relative) &&
+            interactionActive &&
+            !readOnly && (
+              <button
+                type="button"
+                title={
+                  file.proposal ? "보관한 변경안 열기" : "변경 검토 및 테스트"
+                }
+                aria-label="변경 검토 및 테스트"
+                disabled={
+                  state.busy || state.draft !== undefined || !!state.error
+                }
+                onClick={() => review(true)}
+              >
+                <GitPullRequest
+                  size={16}
+                  color={file.proposal ? "var(--accent)" : undefined}
+                />
+              </button>
+            )}
+          {file?.text !== undefined &&
+            (!/\.ts$/i.test(file.relative) || state.draft !== undefined) && (
+              <button
+                title="원본 파일 저장 (⌘S)"
+                aria-label="원본 파일 저장"
+                disabled={
+                  readOnly ||
+                  state.busy ||
+                  state.draft === undefined ||
+                  !!conflict
+                }
+                onClick={() => void store.save()}
+              >
+                <Save size={16} />
+              </button>
+            )}
           {["mermaid", "html"].includes(file?.kind ?? "") && (
             <button
               title="소스 보기"
@@ -252,6 +212,15 @@ function ConnectedFile({
           )}
         </header>
       )}
+      {reviewing &&
+      file &&
+      file.text !== undefined &&
+      !readOnly &&
+      interactionActive ? (
+        <Suspense fallback={<span role="status">검토 준비 중…</span>}>
+          <Review store={store} file={file} close={() => review(false)} />
+        </Suspense>
+      ) : null}
       {state.error && (
         <div role="alert">
           {state.error}

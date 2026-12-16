@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-15T01:00:31.009Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "45a12cc92ae137a688f6605a4b3afaec6e81b626e91365d5913c5f5958f5d790",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "rewire-preview.png": "018f94357cc57d971953ac9bc0ba830300e9cc35e3481daafcb29f70cad7ee8a"
+  },
+  "electron": "44.9.2",
+  "passed": false,
+  "failure": "Error: expect(locator).toContainText(expected) failed\n\nLocator: locator('.ade-wire-error')\nExpected substring: \"호환\"\nReceived string:    \"순환 연결입니다. 다른 경로를 선택하세요.\"\nTimeout: 15000ms\n\nCall log:\n  - Expect \"toContainText\" locator('.ade-wire-error') with timeout 15000ms\n  - waiting for locator('.ade-wire-error')\n    34 × locator resolved to <div role=\"alert\" class=\"ade-wire-error\">…</div>\n       - unexpected value \"순환 연결입니다. 다른 경로를 선택하세요.\"\n"
+}

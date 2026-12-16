@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
+import { test } from "@playwright/test";
 
 const inherited = process.env.WA_TEST_RUN_ACTIVE === "1";
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -40,6 +41,16 @@ if (!inherited) {
   );
   console.info(`검증 근거: ${TEST_RUN_DIR}`);
 }
+// Preserve every attempt while keeping the first run's documented filenames.
+export function attemptArtifact(name: string): string {
+  const { repeatEachIndex, retry } = test.info();
+  return artifactPath(
+    (repeatEachIndex ? repeatEachIndex + "-" : "") +
+      (retry ? "retry-" + retry + "-" : "") +
+      name,
+  );
+}
+
 export function artifactPath(name: string): string {
   if (
     name.includes("/") ||

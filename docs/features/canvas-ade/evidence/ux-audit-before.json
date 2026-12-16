@@ -1,0 +1,2317 @@
+{
+  "at": "2026-12-14T23:08:37.590Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "development",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner"
+  ],
+  "errors": [],
+  "hashes": {
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "audit-formula.png": "5fcf398cc50ae79038ef67bbe7352084b7f4c5fa4d1f4221174699e5183e2597",
+    "audit-agent.png": "548aefaa2d5097bd1618f744f1037ac443c2124bf7e1d7a45e5483b8f5307063",
+    "audit-workflow.png": "dcccf9311df7ea33367ba662e6e096e2c621c51a93b664037ec39d8855ba7299",
+    "audit-verification.png": "561dc5de0f5800c81f2bf044e3742c4901af0d04520838f80d20725bdabce243",
+    "audit-application.png": "8ece0765f09aa61dad317f217c7bbb98e2381e198d689b38d1db2d271e42fda3",
+    "audit-timeline.png": "7fbccf98dc252cadb0f33ae28a1b569caf7a526bf7980fb454a24ddd25bbad29",
+    "audit-planning.png": "6dae6d13c1dd285e2550ce2d48f67b951ae3aaad9165ced383a5898d91398bcc",
+    "audit-laboratory.png": "174bffbef336dd90b8c203e4b2a353ad3d92c73e7a9c6a5023863fdf9336f6fb",
+    "audit-architecture.png": "ebc752deb97a4c9acdcdbb9778bc20cf76fd81ee29c761dc8893235cae24c31a",
+    "audit-devices.png": "b7728f7dcdf4d1e128e39247e950ecce86cea41c90121bb5ffef0671f97e3508",
+    "audit-marketplace.png": "1802c6e2cc25cbbf5ae1881a745ea89d5c40ed71595274a33c1df7093a3584cc"
+  },
+  "electron": "44.9.2",
+  "audit": {
+    "version": "4.14.1",
+    "levels": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "size": [
+      1000,
+      720
+    ],
+    "states": {
+      "parameter": {
+        "preview": {
+          "level": "preview",
+          "width": 242,
+          "height": 130,
+          "buttons": 0,
+          "controls": 1,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 11,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"parameter\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "overview": {
+          "level": "overview",
+          "width": 83,
+          "height": 45,
+          "buttons": 0,
+          "controls": 1,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 228,
+          "height": 123,
+          "buttons": 1,
+          "controls": 3,
+          "clipped": [],
+          "focus": "매개변수",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"parameter\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "returnFocus": true
+      },
+      "formula": {
+        "preview": {
+          "level": "preview",
+          "width": 258,
+          "height": 130,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 88,
+          "height": 45,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 258,
+          "height": 130,
+          "buttons": 1,
+          "controls": 4,
+          "clipped": [],
+          "focus": "함수 식",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"formula\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "returnFocus": true
+      },
+      "metric": {
+        "preview": {
+          "level": "preview",
+          "width": 398,
+          "height": 262,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 136,
+          "height": 90,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 363,
+          "height": 239,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": "body",
+          "overflow": [],
+          "passedRules": 6,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"metric\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "returnFocus": true
+      },
+      "decision": {
+        "preview": {
+          "level": "preview",
+          "width": 358,
+          "height": 296,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 123,
+          "height": 101,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 358,
+          "height": 296,
+          "buttons": 4,
+          "controls": 5,
+          "clipped": [],
+          "focus": "A 입력",
+          "overflow": [],
+          "passedRules": 15,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"decision\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 4,
+          "controls": 5,
+          "clipped": [],
+          "focus": "규칙",
+          "overflow": [],
+          "passedRules": 15,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"decision\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "profiler": {
+        "preview": {
+          "level": "preview",
+          "width": 488,
+          "height": 328,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 167,
+          "height": 112,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 386,
+          "height": 259,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "측정 대상",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"profiler\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "프로파일러",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"profiler\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "game": {
+        "preview": {
+          "level": "preview",
+          "width": 798,
+          "height": 448,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 273,
+          "height": 153,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 798,
+          "height": 448,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": "body",
+          "overflow": [],
+          "passedRules": 10,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"game\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": "달빛 정원",
+          "overflow": [],
+          "passedRules": 10,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"game\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "gameEditor": {
+        "preview": {
+          "level": "preview",
+          "width": 366,
+          "height": 514,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 125,
+          "height": 176,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 366,
+          "height": 514,
+          "buttons": 1,
+          "controls": 2,
+          "clipped": [],
+          "focus": "select",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"gameEditor\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 1,
+          "controls": 2,
+          "clipped": [],
+          "focus": "게임 편집기",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"gameEditor\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "agent": {
+        "preview": {
+          "level": "preview",
+          "width": 448,
+          "height": 498,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 153,
+          "height": 170,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 448,
+          "height": 498,
+          "buttons": 6,
+          "controls": 15,
+          "clipped": [],
+          "focus": "body",
+          "overflow": [],
+          "passedRules": 15,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"agent\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "select[aria-label=\"문맥 범위\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 6,
+          "controls": 15,
+          "clipped": [],
+          "focus": "목표",
+          "overflow": [],
+          "passedRules": 15,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"agent\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "select[aria-label=\"문맥 범위\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "simulation": {
+        "preview": {
+          "level": "preview",
+          "width": 638,
+          "height": 508,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 218,
+          "height": 174,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 638,
+          "height": 508,
+          "buttons": 5,
+          "controls": 22,
+          "clipped": [],
+          "focus": "body",
+          "overflow": [],
+          "passedRules": 15,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"simulation\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 5,
+          "controls": 22,
+          "clipped": [],
+          "focus": "전투 실험실",
+          "overflow": [],
+          "passedRules": 15,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"simulation\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 4,
+              "nodes": [
+                {
+                  "selector": ".ade-row:nth-child(1) > label:nth-child(1)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": ".ade-row:nth-child(1) > label:nth-child(2)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "label:nth-child(3)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": ".ade-row:nth-child(1) > label:nth-child(4)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "workflow": {
+        "preview": {
+          "level": "preview",
+          "width": 638,
+          "height": 508,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 218,
+          "height": 174,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 638,
+          "height": 508,
+          "buttons": 5,
+          "controls": 10,
+          "clipped": [],
+          "focus": "연결 흐름",
+          "overflow": [],
+          "passedRules": 14,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"workflow\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 5,
+          "controls": 10,
+          "clipped": [],
+          "focus": "실행 흐름",
+          "overflow": [],
+          "passedRules": 14,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"workflow\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": ".ade-row:nth-child(2) > label:nth-child(1)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "history": {
+        "preview": {
+          "level": "preview",
+          "width": 638,
+          "height": 508,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 218,
+          "height": 174,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 638,
+          "height": 508,
+          "buttons": 19,
+          "controls": 22,
+          "clipped": [],
+          "focus": "시점 이름",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"history\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 19,
+          "controls": 22,
+          "clipped": [],
+          "focus": "버전 · 분기",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"history\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "verification": {
+        "preview": {
+          "level": "preview",
+          "width": 488,
+          "height": 420,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 167,
+          "height": 144,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 488,
+          "height": 420,
+          "buttons": 7,
+          "controls": 8,
+          "clipped": [],
+          "focus": "검증 대상",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"verification\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 7,
+          "controls": 8,
+          "clipped": [],
+          "focus": "검증 대상",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"verification\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "intelligence": {
+        "preview": {
+          "level": "preview",
+          "width": 518,
+          "height": 410,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 177,
+          "height": 140,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 518,
+          "height": 410,
+          "buttons": 6,
+          "controls": 8,
+          "clipped": [],
+          "focus": "탐색 기준",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"intelligence\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 6,
+          "controls": 8,
+          "clipped": [],
+          "focus": "프로젝트 탐색",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"intelligence\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "document": {
+        "preview": {
+          "level": "preview",
+          "width": 529,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 181,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 529,
+          "height": 522,
+          "buttons": 3,
+          "controls": 6,
+          "clipped": [],
+          "focus": "문서 본문",
+          "overflow": [],
+          "passedRules": 16,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"document\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 6,
+          "clipped": [],
+          "focus": "실행 문서",
+          "overflow": [],
+          "passedRules": 16,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"document\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "application": {
+        "preview": {
+          "level": "preview",
+          "width": 538,
+          "height": 478,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 184,
+          "height": 164,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 538,
+          "height": 478,
+          "buttons": 2,
+          "controls": 5,
+          "clipped": [],
+          "focus": "내보내기 형식",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"application\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 5,
+          "clipped": [],
+          "focus": "앱 내보내기",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"application\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "fieldset > label",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "generator": {
+        "preview": {
+          "level": "preview",
+          "width": 482,
+          "height": 406,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 165,
+          "height": 139,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 482,
+          "height": 406,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "만들 도구",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"generator\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "만들 도구",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"generator\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "model": {
+        "preview": {
+          "level": "preview",
+          "width": 668,
+          "height": 492,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 229,
+          "height": 168,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 668,
+          "height": 492,
+          "buttons": 6,
+          "controls": 11,
+          "clipped": [],
+          "focus": "3D · 애니메이션 렌더링",
+          "overflow": [],
+          "passedRules": 18,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"model\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 6,
+          "controls": 11,
+          "clipped": [],
+          "focus": "3D · 애니메이션 렌더링",
+          "overflow": [],
+          "passedRules": 18,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"model\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "art": {
+        "preview": {
+          "level": "preview",
+          "width": 618,
+          "height": 510,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 212,
+          "height": 175,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 618,
+          "height": 510,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "이미지 작업",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"art\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "아트 · 미디어",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"art\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "timeline": {
+        "preview": {
+          "level": "preview",
+          "width": 678,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 232,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 565,
+          "height": 435,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"timeline\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "영상 · 사운드",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"timeline\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "planning": {
+        "preview": {
+          "level": "preview",
+          "width": 665,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 228,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 665,
+          "height": 522,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "기획 작업",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"planning\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "기획 · 제품",
+          "overflow": [],
+          "passedRules": 13,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"planning\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "math": {
+        "preview": {
+          "level": "preview",
+          "width": 599,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 205,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 599,
+          "height": 522,
+          "buttons": 2,
+          "controls": 11,
+          "clipped": [],
+          "focus": "수학 작업",
+          "overflow": [],
+          "passedRules": 16,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"math\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 15,
+              "nodes": [
+                {
+                  "selector": ".katex-base:nth-child(2) > .mbin",
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters"
+                },
+                {
+                  "selector": ".katex-base:nth-child(4) > .mbin",
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters"
+                },
+                {
+                  "selector": "text[x=\"43\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"103.25\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 11,
+          "clipped": [],
+          "focus": "수학 · 연구",
+          "overflow": [],
+          "passedRules": 16,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"math\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 6,
+              "nodes": [
+                {
+                  "selector": "text[x=\"223.75\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"284\"]",
+                  "reason": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                },
+                {
+                  "selector": "text[x=\"344.25\"]",
+                  "reason": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                },
+                {
+                  "selector": "text[x=\"404.5\"]",
+                  "reason": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "laboratory": {
+        "preview": {
+          "level": "preview",
+          "width": 654,
+          "height": 514,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 224,
+          "height": 176,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 583,
+          "height": 458,
+          "buttons": 1,
+          "controls": 3,
+          "clipped": [],
+          "focus": "데이터 작업",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"laboratory\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 1,
+          "controls": 3,
+          "clipped": [],
+          "focus": "데이터 분석",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"laboratory\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "scenario": {
+        "preview": {
+          "level": "preview",
+          "width": 652,
+          "height": 440,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 223,
+          "height": 151,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 652,
+          "height": 440,
+          "buttons": 2,
+          "controls": 10,
+          "clipped": [],
+          "focus": "실험 모델",
+          "overflow": [],
+          "passedRules": 19,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"scenario\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 21,
+              "nodes": [
+                {
+                  "selector": "text[x=\"44\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"151\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"262\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[x=\"304\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 10,
+          "clipped": [],
+          "focus": "시뮬레이션",
+          "overflow": [],
+          "passedRules": 19,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"scenario\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 19,
+              "nodes": [
+                {
+                  "selector": "text[x=\"44\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"151\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"262\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[x=\"304\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "architecture": {
+        "preview": {
+          "level": "preview",
+          "width": 592,
+          "height": 482,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 203,
+          "height": 165,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 592,
+          "height": 482,
+          "buttons": 4,
+          "controls": 13,
+          "clipped": [],
+          "focus": "공간 보기",
+          "overflow": [],
+          "passedRules": 18,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"architecture\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 8,
+              "nodes": [
+                {
+                  "selector": "text[x=\"45\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[x=\"32\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[y=\"31.4346875\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"35.17203125\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 4,
+          "controls": 13,
+          "clipped": [],
+          "focus": "평면도 · 공간",
+          "overflow": [],
+          "passedRules": 18,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"architecture\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            },
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 6,
+              "nodes": [
+                {
+                  "selector": "text[y=\"31.4346875\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"35.17203125\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"17.4346875\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"21.17203125\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "devices": {
+        "preview": {
+          "level": "preview",
+          "width": 584,
+          "height": 434,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 200,
+          "height": 149,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 584,
+          "height": 434,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "기기 작업",
+          "overflow": [],
+          "passedRules": 14,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"devices\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "실행 기기",
+          "overflow": [],
+          "passedRules": 14,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"devices\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "marketplace": {
+        "preview": {
+          "level": "preview",
+          "width": 496,
+          "height": 450,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 170,
+          "height": 154,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 496,
+          "height": 450,
+          "buttons": 3,
+          "controls": 4,
+          "clipped": [],
+          "focus": "확장 검색",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"marketplace\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 4,
+          "clipped": [],
+          "focus": "확장 검색",
+          "overflow": [],
+          "passedRules": 12,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"marketplace\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "record": {
+        "preview": {
+          "level": "preview",
+          "width": 408,
+          "height": 288,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 140,
+          "height": 99,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 408,
+          "height": 288,
+          "buttons": 2,
+          "controls": 2,
+          "clipped": [],
+          "focus": "body",
+          "overflow": [],
+          "passedRules": 10,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"record\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 2,
+          "clipped": [],
+          "focus": "실행 기록",
+          "overflow": [],
+          "passedRules": 9,
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "aria-prohibited-attr",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "div[data-tool=\"record\"]",
+                  "reason": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      }
+    }
+  },
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'parameter/overview/overview controls',\n+   'timeline/edit/focus'\n+ ]\n- []\n"
+}

@@ -1,12 +1,10 @@
+import { startPersonalCanvas } from "./personal-project";
 import { expect, test, type Page, type Locator } from "@playwright/test";
 import { artifactPath } from "./artifacts";
 
 const surface = (page: Page) => page.getByTestId("canvas-surface");
 async function start(page: Page) {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
-    .click();
+  await startPersonalCanvas(page);
   await expect(surface(page)).toBeVisible();
 }
 async function add(page: Page, title: string, kind: string) {
@@ -162,15 +160,14 @@ test("HTML은 본문으로 이동하고 실행한 화면만 더블 클릭으로 
   await start(page);
   const object = await add(page, "HTML 화면", "html");
   await object.dblclick({ position: { x: 25, y: 40 } });
-  await expect(object.locator("iframe")).toHaveCount(0);
+  const live = "iframe:not(.html-object-auto-preview)";
+  await expect(object.locator(live)).toHaveCount(0);
   await page
-    .getByRole("button", { name: "상세 속성 열기", exact: true })
+    .getByRole("toolbar", { name: "오브젝트 도구", exact: true })
+    .getByRole("button", { name: "HTML 실행", exact: true })
     .click();
-  await page
-    .locator(".html-object-inspector")
-    .getByRole("button", { name: "실행", exact: true })
-    .click();
-  const inner = object.frameLocator("iframe");
+  await expect(page.locator(".inspector:visible")).toHaveCount(0);
+  const inner = object.frameLocator(live);
   await expect(
     inner.getByRole("button", { name: "눌러 보세요" }),
   ).toBeVisible();
@@ -204,6 +201,8 @@ test("HTML은 본문으로 이동하고 실행한 화면만 더블 클릭으로 
     inner.getByRole("button", { name: "클릭했습니다" }),
   ).toBeVisible();
   await page.screenshot({ path: artifactPath("html-body-drag.png") });
+  await page.getByRole("button", { name: "보기", exact: true }).click();
+  await page.getByRole("button", { name: "속성 패널", exact: true }).click();
   await page.locator(".inspector-placement > summary").click();
   await page.getByRole("button", { name: "잠그기", exact: true }).click();
   await object.dblclick({ position: { x: 45, y: 80 } });

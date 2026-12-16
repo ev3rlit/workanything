@@ -1,0 +1,213 @@
+{
+  "at": "2026-12-14T17:10:34.888Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "persisted versions, explicit validate edge replacement, independent mean, failed range, numeric counterexample, missing and conflicting requirements",
+    "sandboxed TS diagnostic, cancelled worker, retry, fail then pass against an independently chosen expectation",
+    "bot tape and checkpoints, four seeded trial arms, no false performance pass, actual mesh, 1254-square source and distinct RGBA values",
+    "human request stays pending; checked payload SHA-256, downloaded proof, separate metric, stale source after CLI edit",
+    "reopened all evidence, stale state, selected inputs and settings"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "52d23931f83729f0de1189e0ada7986fceaaa65b7b2665c800dfe41d8597753e",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "verification-counterexamples.png": "1a0ef1d34b58bc2c9fb974b70ceeadd42a9dcb37d98c4747ca5f0f4dbaaddbca",
+    "verification-review.png": "bac0c5600f175bcb9810902e7c8f79a685de0bb064e09b2f1226b5b566723244",
+    "proof.json": "6b4769571aa58d63f43dd466dfcc475f72f85045f1ef91fd9af63d7477584567",
+    "verification-evidence.png": "d75fb3bd970d8592870c7546ab7551cb91185b87aeff9295ddc721896b1197f8",
+    "verification-stale.png": "ed97b42dc38c21ce4d6b0cb92a3752b3ed7ef7d14b4e030088a3e7cbe8f9122e"
+  },
+  "electron": "44.9.2",
+  "cases": [
+    {
+      "method": "data",
+      "status": "passed",
+      "target": "밸런스 · CSV",
+      "source": "0d415d1977497fe8d9ac10950b9c2e2dba171f4b6b255f51df7309e5cef350cc",
+      "digest": "a9b4aca8b17c6bac8de0d9d57a8f3be29a0e7d401fc5c2b32f00a4ef282eaa5b",
+      "measurements": {
+        "count": 2,
+        "max": 1200,
+        "mean": 1090,
+        "median": 1090,
+        "min": 980,
+        "sd": 110
+      },
+      "message": "2행 · 평균 1090 · 누락 0 · 범위 밖 0"
+    },
+    {
+      "method": "data",
+      "status": "failed",
+      "target": "밸런스 · CSV",
+      "source": "0d415d1977497fe8d9ac10950b9c2e2dba171f4b6b255f51df7309e5cef350cc",
+      "digest": "e0a60ebed6ef0fb6ebd8426ec44ab7e81553015ba61d6dd2185f2625aaf637ec",
+      "measurements": {
+        "count": 2,
+        "max": 1200,
+        "mean": 1090,
+        "median": 1090,
+        "min": 980,
+        "sd": 110
+      },
+      "message": "2행 · 평균 1090 · 누락 0 · 범위 밖 1"
+    },
+    {
+      "method": "numeric",
+      "status": "failed",
+      "target": "제곱",
+      "source": "b32b4b65c1d5af1405724f0d29f09063ae2428d5603e06726b1ef9d3791a781f",
+      "digest": "2f16270aa0695014a71fdb625cc1d8d1a35b5d47e36bf1e86f6ed2c8d428379a",
+      "message": "반례 x = 0"
+    },
+    {
+      "method": "coverage",
+      "status": "failed",
+      "target": "달빛 정원 · 기획서",
+      "source": "d448ef5bd2d82c009dce336009046987ca85c8dd434b3528282e097c8ae9a052",
+      "digest": "4b87d0886656439dbaf1bf504c7cd30b40d5b422dee91f03c1bf0f0437ef8c88",
+      "message": "누락 1 · 금지 문구 1 · 모순 1"
+    },
+    {
+      "method": "static",
+      "status": "failed",
+      "target": "error.ts",
+      "source": "4fa925eca6d523e648835b1741e729ad3b17bb980ec492047bac6c2532962f2a",
+      "digest": "c83e47548d9df3251dee396ee2eb06daca5f78b5e912e3a931cca6a0e0bc441f",
+      "message": "src/main.ts 1:26 TS2322 Type 'string' is not assignable to type 'number'."
+    },
+    {
+      "method": "static",
+      "status": "cancelled",
+      "target": "four.ts",
+      "source": "0b6486307987d12006b21424ee6d77c1cf96e9c077bb7f9594c7e70ee9438bc6",
+      "digest": "57e927da625dbe884fc51365a069af912b10a80c2b705d0cdfa03241884d0525",
+      "message": "검사 중단"
+    },
+    {
+      "method": "static",
+      "status": "passed",
+      "target": "four.ts",
+      "source": "0b6486307987d12006b21424ee6d77c1cf96e9c077bb7f9594c7e70ee9438bc6",
+      "digest": "56821789de192dbc2fd118d976aa2b91adf8e891e33392fc1c390e3cab1a23a2",
+      "message": "TS 6.0.3 · 오류 없음"
+    },
+    {
+      "method": "unit",
+      "status": "failed",
+      "target": "four.ts",
+      "source": "0b6486307987d12006b21424ee6d77c1cf96e9c077bb7f9594c7e70ee9438bc6",
+      "digest": "80734af4508ae8a152bca44c7243815ba091242917ee38a724de569b03dae559",
+      "message": "반환값 불일치"
+    },
+    {
+      "method": "unit",
+      "status": "passed",
+      "target": "four.ts",
+      "source": "0b6486307987d12006b21424ee6d77c1cf96e9c077bb7f9594c7e70ee9438bc6",
+      "digest": "99b95bf92e1290ca47eb412afdc5d5ef0e164012b9b49e99f7422c21685a5aa7",
+      "message": "예상 결과 일치"
+    },
+    {
+      "method": "play",
+      "status": "passed",
+      "target": "달빛 정원",
+      "source": "d2a79cc67063d3cd4925cdcadb792176a46fbb34f67caab9b038aa45059a41b1",
+      "digest": "237ecd33b29b80939d21e523cca9f6adaa1d1de44188164ee764a9a5d1e5f3f4",
+      "measurements": {
+        "checkpoints": 8,
+        "ticks": 231
+      },
+      "message": "won · 231 ticks"
+    },
+    {
+      "method": "replay",
+      "status": "passed",
+      "target": "자동 플레이 · 통과",
+      "source": "cae1253d6a50e391d943539e69966c503ec884d386dc002c926bfca23f3b6d00",
+      "digest": "19f736532cdea26293dc2ae635a4131786ec22ad3a8538041a482f0a47f8aa2b",
+      "measurements": {
+        "checkpoints": 8,
+        "ticks": 231
+      },
+      "message": "won · 231 ticks"
+    },
+    {
+      "method": "trial",
+      "status": "passed",
+      "target": "전투 · 250 × 4",
+      "source": "e367c676c0654f8781c9ff894584b077470a40e0ad59614ce492b04d4f3d6287",
+      "digest": "ce49d0e3bb06709e7342ad0f278ca03f6377f8abdbd522b87974850f3305ab39",
+      "measurements": {
+        "arms": 4,
+        "matched": 4
+      },
+      "message": "4 / 4개 실험 일치"
+    },
+    {
+      "method": "performance",
+      "status": "skipped",
+      "target": "자동 플레이 · 통과",
+      "source": "cae1253d6a50e391d943539e69966c503ec884d386dc002c926bfca23f3b6d00",
+      "digest": "91ebb4b086907a863efe4a9c02a86100485b3fbd261555c98c85dfd0a5568517",
+      "message": "실측 자료 없음"
+    },
+    {
+      "method": "mesh",
+      "status": "passed",
+      "target": "달빛 정원",
+      "source": "d2a79cc67063d3cd4925cdcadb792176a46fbb34f67caab9b038aa45059a41b1",
+      "digest": "01fce07933a04db3664c74ac6fb76fc187076dc67e9cf6b5d640146d658abdcc",
+      "measurements": {
+        "errors": 0,
+        "missingUV": 0,
+        "triangles": 6796,
+        "vertices": 4506
+      },
+      "message": "6796 △ · UV 누락 0 · 오류 0"
+    },
+    {
+      "method": "image",
+      "status": "passed",
+      "target": "시안 A",
+      "source": "d37a6388b9c07dc13fc24fe41830975ac612b13a6d931482006c5ac2fc63be36",
+      "digest": "0e3207693da76050b3ea67e15a483d9cd8c7e7ea733d350eff8f007fe6547633",
+      "measurements": {
+        "alpha": 0,
+        "height": 1254,
+        "transparent": 0,
+        "width": 1254
+      },
+      "message": "1254 × 1254 · 투명도 사용 0 px"
+    },
+    {
+      "method": "pixel",
+      "status": "failed",
+      "target": "시안 A",
+      "source": "d37a6388b9c07dc13fc24fe41830975ac612b13a6d931482006c5ac2fc63be36",
+      "digest": "f4946e8b530b8aac801a9b018102a7297b6f2a4e914279e62b6a67772185457f",
+      "measurements": {
+        "changed": 1572437,
+        "mae": 19.243856819262888,
+        "max": 245,
+        "ratio": 0.9999497620373974,
+        "rmse": 37.8096154245845
+      },
+      "message": "변경 1572437 px · 최대 차이 245"
+    },
+    {
+      "method": "human",
+      "status": "pending",
+      "target": "시안 A",
+      "source": "d37a6388b9c07dc13fc24fe41830975ac612b13a6d931482006c5ac2fc63be36",
+      "digest": "df0a54450c02e0bd95b015dbdedd667a76b08f9b9e28dc5372cd661f7f11d46f",
+      "message": "원본과 캐릭터 비율 검토"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,246 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "quiet-before",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-canvas.e2e.ts --timeout=20000",
+      "status": {
+        "startTime": "2026-12-15T15:47:41.396Z",
+        "duration": 53255.71000000001,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "reportSHA256": "fa0c9b1f38292357718a97d9d94e3aacc9c8f6b05d3361180b612d54a5f1bae2",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "failed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "failed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "signals-before.png": "a055ac4536560c493c902f4315e54ef8c4b09ce311eea392c4ef10a4abd66b2c"
+      },
+      "failures": [
+        {
+          "name": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toHaveCSS(expected) failed",
+            "Locator:  locator('[data-ade=\"parameter\"]').first()",
+            "Expected: \"rgba(0, 0, 0, 0)\"",
+            "Received: \"rgb(255, 255, 255)\"",
+            "Timeout:  15000ms"
+          ]
+        },
+        {
+          "name": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toBeVisible() failed",
+            "Locator: locator('[data-ade=\"parameter\"]').first().getByRole('button', { name: '주파수 이동' })",
+            "Expected: visible",
+            "Timeout: 15000ms",
+            "Error: element(s) not found"
+          ]
+        },
+        {
+          "name": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toBeVisible() failed",
+            "Locator: getByRole('button', { name: '출력 연결', exact: true })",
+            "Expected: visible",
+            "Timeout: 15000ms",
+            "Error: element(s) not found"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "quiet-v2",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-canvas.e2e.ts --timeout=16000",
+      "status": {
+        "startTime": "2026-12-15T15:51:08.422Z",
+        "duration": 34923.342,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "reportSHA256": "305c940548d32164576846c576f36fd85a6876199ae84e6ae5778c64ecafa5c5",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "failed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "timedOut"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "failed",
+          "observations": [
+            "Error: expect(received).toBe(expected) // Object.is equality",
+            "Expected: 0",
+            "Received: 1"
+          ]
+        },
+        {
+          "name": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "timedOut",
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "quiet-v3",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-canvas.e2e.ts --timeout=13000",
+      "status": {
+        "startTime": "2026-12-15T15:52:09.931Z",
+        "duration": 11536.277999999998,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "3e587e5b5381fcc9d6192f88db473a7c25bd5713d781c3333212c57e0241afb1",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toBeVisible() failed",
+            "Locator: locator('.ade-drop-menu:popover-open')",
+            "Expected: visible",
+            "Timeout: 2800ms",
+            "Error: element(s) not found"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "quiet-repeat",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-canvas.e2e.ts --repeat-each=3 --timeout=25000",
+      "status": {
+        "startTime": "2026-12-15T15:54:52.353Z",
+        "duration": 25677.992,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "baf1e4939f48d24328868b11230a78ff88c8d327b0b79e60fced8b16059ef563",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "signals-hover.png": "242c378cd507fc0f80be073146d55ff970b29e8895c2a26a1d55e284ba0f9807",
+        "signals-rest.png": "7f95375629141149a57d4c01a3b69391f4148c0921c20d255eda631679f828f1",
+        "signals-related.png": "c9c3b4d8e27e4d37002caad8aee62894484eef82489f87fa7813662ad95dba63"
+      },
+      "failures": []
+    }
+  ]
+}

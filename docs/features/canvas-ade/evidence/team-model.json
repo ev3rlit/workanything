@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-14T18:27:31.194Z",
+  "client": "darwin arm64",
+  "node": "v22.16.0",
+  "hosting": "Docker",
+  "cli": "f8335e83fa1151c35fd36a2a0a7aa42cf48fbc744c1eec6b0da8e85739e175f6",
+  "meter": "653a765719ab2dae5328e19ff63a7438a1cf71cbc3a506539e7402d031907a39",
+  "web": "production",
+  "checks": [
+    "two authenticated browser contexts edited the input and function concurrently, converged on the plot; one author's undo preserved the other edit",
+    "package fields and edits synchronized, grants and sampled output stayed local, independent undo, redo and explicit command verified",
+    "offline formula merged with online slider, stale value cleared, old access not reused",
+    "live downgrade cleared access and blocked changes; revocation hid the document and rejected peer REST and CLI requests",
+    "stopped and restarted owner, merged in-flight edits, retained denial until explicit re-grant",
+    "optional local model, collaborator project ACL and private object filtering, wrong actor denied, reviewed result synchronized without device endpoint",
+    "the same local-model result survived backup into a fresh store without any subsequent AI call",
+    "stopped backup restored to a fresh store, same object SHA-256, new browser reactivated installed renderer only on grant"
+  ],
+  "errors": [],
+  "hashes": {
+    "team-sender.png": "4341c1bd705e22d6bd1ced9b30dbfb21685f16cbd0ccfbed16913b5a4757f415",
+    "team-receiver.png": "60122fa5449cf901347718702f2b35c056a6cd05678dbfbea913357ee6346cca",
+    "team-offline.png": "7797453d67fc33e173e3109495eb1089139f2da8844e9c68e7aee741dcfea447",
+    "team-revocation.png": "ce2f03e8c97a54b2062d92d328e6cc68cfc4781372477b96cd4223857bb5acb6",
+    "host-model.png": "1b756be1d247427721c996a313cb20a6180fd71adae257c0ca11c4d678657901",
+    "team-restored.png": "ba1a480d41fb614f665cfc510a93b986393601be89a8de216d08e5cf2070b48a"
+  },
+  "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+  "image": "sha256:b392f7dc0301b290114d1001aded525c5fd1c1403deb3230f2fbb6bd8ef39b86 linux/arm64",
+  "server": "16f7abbb4ddcea3f00661fdd6e9b7079e483e5eaa557bd7d123286ab2f86a928  /usr/local/bin/wa-server",
+  "index": "2e32ef9e5551d640c74f6a2161b0c5905be22130cb28b921a5604aae83fd04c9",
+  "browser": "156.0.8078.4",
+  "optionalModel": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "objectId": "ade-result-6c54f9fd-33f1-4242-b15c-3b93f96a55dc",
+    "inputDigest": "cf9e8b3067a3ae44a82997cd70bc44efdb6af40dce9f67e0275a901a2dfe9e23",
+    "requestHash": "cc0520b2138adb4977f314f46af77ea7c3ec2a133b5f0f8e856f9f4cb2fda2c0",
+    "resultHash": "d30d1733521ff87ea01d2fdbe01afd4088e55395134189fbabdcb2f277c601a9",
+    "wrongActorRejected": true
+  },
+  "documentSha256": "3b6aca3aa92610d25edeff6be7662ee1e056ddf0547a2b09004e1e6946aa9132",
+  "passed": true,
+  "externalRequests": [],
+  "launches": 3
+}

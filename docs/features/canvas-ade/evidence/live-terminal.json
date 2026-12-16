@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-14T19:48:14.657Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "opt-in terminal, actual PTY input in focus, thumbnail disposed xterm only, background output returned, same environment and one device binding, stopped shell stayed stopped"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "4f38bd96cf4127205bbe1c84e48a743ea838c71a6385ea62f1f5a6928d31f7b7",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "terminal-input.png": "ab3aaf5bfd4f815f853679ffc0fa830f7f9d2c74c372c33eaaca1a72d8e4f934",
+    "terminal-return.png": "c772e888cad282abf975736447c40d0f7b3450fbb13093b882db5413acb06650"
+  },
+  "electron": "44.9.2",
+  "pty": {
+    "seed": 11554,
+    "first": 11593,
+    "later": 11595,
+    "again": 11597,
+    "sessions": 1,
+    "privateBindingSaved": false
+  },
+  "passed": true
+}

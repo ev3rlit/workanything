@@ -1,5 +1,9 @@
 # 화면 참고 자료
 
+[Canvas ADE 직접 조작](canvas-ade-2026-12-16/README.md)에서 콘텐츠 중심 보기, 이동 핸들과 연결선의 상태별 화면을 비교한다. [천문항 영상](canvas-ade-2026-12-16/solstice.mp4)은 실제 Electron 캔버스에서 C++·Metal 레벨을 탐색하는 과정이다.
+
+[Canvas ADE](canvas-ade-2026-12-15/README.md)는 로그인 없는 .wa, 검토한 입력과 실제 로컬 모델 결과, 게임·분야별 실행 화면을 기록한다.
+
 [모바일 공통 코어 실험](mobile-app-2026-11-16/README.md)은 Chromium/Rust adapter·Electron 왕복과 실제 iPad Simulator 화면을 구분한다. 실제 iPad/한글 IME 인수는 아니다.
 
 [Base64 이미지 입력](base64-images-2026-11-16/README.md)은 PNG·JPEG·WebP의 CLI/GUI 입력, 기존 이미지 읽기 전용 표시, 단일 `.wa` 이동과 팀 두 사용자 화면 검증을 기록한다.

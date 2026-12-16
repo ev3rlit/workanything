@@ -314,3 +314,18 @@ test("deleted pending objects release the just-created PTY rather than leaving a
   );
   expect(readRuntimeBinding(session, "one").terminalId).toBeUndefined();
 });
+
+test("personal PTY ownership is scoped to the same project session as the device", async () => {
+  const { terminalActor } = await import("./terminalLaunch");
+  const user = { id: "user", name: "Me", email: "" };
+  expect(
+    terminalActor({ user, scope: "personal", projectSession: "file-a" }),
+  ).toBe("user:file-a");
+  expect(
+    terminalActor({ user, scope: "personal", projectSession: "file-b" }),
+  ).not.toBe("user:file-a");
+  expect(terminalActor({ user, scope: "personal" })).toBe("user");
+  expect(terminalActor({ user, scope: "team", projectSession: "ignore" })).toBe(
+    "user",
+  );
+});

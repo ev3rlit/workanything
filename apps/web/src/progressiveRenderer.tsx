@@ -134,6 +134,7 @@ export const ProgressiveFrame = memo(function ProgressiveFrame(
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       srcDoc={document}
+      inert={props.mode === "canvas"}
       tabIndex={props.mode === "play" ? 0 : -1}
       style={{
         display: "block",

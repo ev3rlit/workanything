@@ -1,3 +1,4 @@
+import { openPersonalProject, startPersonalCanvas } from "./personal-project";
 import { expect, test, type Page } from "@playwright/test";
 import { artifactPath } from "./artifacts";
 
@@ -5,10 +6,7 @@ const surface = (page: Page) => page.getByTestId("canvas-surface");
 const dialog = (page: Page) =>
   page.getByRole("dialog", { name: "단축키", exact: true });
 async function start(page: Page) {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "빈 캔버스로 시작", exact: true })
-    .click();
+  await startPersonalCanvas(page);
   await expect(surface(page)).toBeVisible();
 }
 async function options(page: Page) {
@@ -181,6 +179,7 @@ test("화면 옵션은 보기 메뉴에서 바꾸고 기존 이동량과 개인 
   }));
   expect(after).toEqual({ x: before.x + 3, y: before.y + 24 });
   await page.reload();
+  await openPersonalProject(page);
   await page
     .getByRole("region", { name: "내 캔버스", exact: true })
     .getByRole("button", { name: "새 캔버스 2", exact: true })

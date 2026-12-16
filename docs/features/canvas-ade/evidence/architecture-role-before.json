@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T16:30:55.939Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "3d466f5697ddd0e264bbb9f7249d8b48462559287f8191443d107d8a00e3283a",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+  },
+  "electron": "44.9.2",
+  "passed": false,
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('[data-object-id=\"cee360a2-6d4f-49c7-a513-a8236b77890a\"] .ade').first().getByRole('img', { name: '평면도' })\nExpected: visible\nTimeout: 16000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('[data-object-id=\"cee360a2-6d4f-49c7-a513-a8236b77890a\"] .ade').first().getByRole('img', { name: '평면도' }) with timeout 16000ms\n  - waiting for locator('[data-object-id=\"cee360a2-6d4f-49c7-a513-a8236b77890a\"] .ade').first().getByRole('img', { name: '평면도' })\n"
+}

@@ -65,6 +65,36 @@ function fixture(options = {}) {
   return { request, calls, gateway, handlers, approvals: () => approvals };
 }
 
+test("only a paired compute request from the app can recover its missing Origin", async () => {
+  const f = fixture();
+  const path = "http://127.0.0.1:4786/v1/capabilities";
+  const origin = "https://canvas.example.test";
+  const headers = {
+    Authorization: "Bearer " + "a".repeat(43),
+    "X-WA-Compute": "1",
+  };
+  await f.request(path, origin, { headers });
+  assert.equal(f.calls.at(-1).request.headers.get("origin"), origin);
+  assert.equal(f.calls.at(-1).request.headers.get("x-wa-device-key"), null);
+  for (const [url, from, auth] of [
+    [path, "null", headers],
+    [path, undefined, headers],
+    [path, "https://other.example.test", headers],
+    [path, origin, {}],
+    [path, origin, { Authorization: headers.Authorization }],
+    [path + "?target=x", origin, headers],
+    [path + "/extra", origin, headers],
+    ["http://example.test/v1/capabilities", origin, headers],
+  ]) {
+    await f.request(url, from, { headers: auth });
+    assert.equal(f.calls.at(-1).request.headers.get("origin"), null);
+  }
+  await f.request(path, origin, { headers: { ...headers, Origin: "null" } });
+  assert.equal(f.calls.at(-1).request.headers.get("origin"), "null");
+  assert.equal(f.approvals(), 0);
+  f.gateway.close();
+});
+
 test("a missing Origin is restored only for exact opt-in IDE management requests", async () => {
   const f = fixture({ ideHostOrigin: "http://localhost:4792" });
   await f.request("http://localhost:4792/runs", "https://canvas.example.test", {

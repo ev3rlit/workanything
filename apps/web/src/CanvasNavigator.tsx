@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import {
   Folder,
   Search,
@@ -8,17 +8,63 @@ import {
   FileText,
   Lock,
   ChevronsDownUp,
+  Cable,
+  ClipboardCheck,
+  History,
+  Network,
+  Bot,
+  Activity,
+  Box,
+  GitBranch,
+  SlidersHorizontal,
+  SquareFunction,
+  Workflow,
+  WandSparkles,
+  Shapes,
+  Gamepad2,
+  BookOpenText,
+  Table2,
+  FileCode2,
 } from "lucide-react";
 import type { CanvasObject } from "./document";
 import { METADATA_KINDS, isLibraryDefinition } from "./design";
+import { captions } from "./ade/captions";
+import { ade } from "./ade/model";
 import { objectSearchText } from "./objectSearch";
 import { fileCall } from "./projectFiles";
-import { currentProjectSession } from "./personalStore";
+import { initialNavigator, navigatorBounds } from "./navigatorState";
 import ProjectFolders from "./ProjectFolders";
 import "./canvas-navigator.css";
 
-type Mode = "files" | "search" | "hierarchy";
-export default function CanvasNavigator({
+const adeIcons = {
+  agent: Bot,
+  parameter: SlidersHorizontal,
+  formula: SquareFunction,
+  metric: Activity,
+  model: Box,
+  intelligence: Network,
+  history: GitBranch,
+  workflow: Workflow,
+  verification: ClipboardCheck,
+  record: History,
+  generator: WandSparkles,
+  game: Gamepad2,
+  document: BookOpenText,
+};
+function RowIcon({ object }: { object: CanvasObject }) {
+  const tool = ade(object)?.tool;
+  const Glyph = tool
+    ? (adeIcons[tool as keyof typeof adeIcons] ?? Shapes)
+    : object.kind === "connector"
+      ? Cable
+      : object.kind === "table"
+        ? Table2
+        : object.kind === "code"
+          ? FileCode2
+          : FileText;
+  return <Glyph size={15} />;
+}
+function CanvasNavigator({
   project,
   personal,
   objects,
@@ -33,53 +79,70 @@ export default function CanvasNavigator({
   onReveal: (id: string) => void;
   onPlace: (id: string, kind: string) => void;
 }) {
-  const session = currentProjectSession();
-  const key = `workanything.navigator.v1.${session ? `${session}.` : ""}${project}`;
-  const [mode, setMode] = useState<Mode | null>(() => {
-    try {
-      const v = JSON.parse(localStorage.getItem(key) ?? "{}");
-      if (["files", "search", "hierarchy", null].includes(v.mode))
-        return v.mode;
-    } catch {
-      /* Optional view preference. */
-    }
-    return session || window.innerWidth < 700
-      ? null
-      : personal
-        ? "files"
-        : "hierarchy";
-  });
-  const [width, setWidth] = useState(() => {
-      try {
-        const value = JSON.parse(localStorage.getItem(key) ?? "{}").width;
-        return typeof value === "number" && Number.isFinite(value)
-          ? Math.max(200, Math.min(420, value))
-          : 260;
-      } catch {
-        return 260;
-      }
-    }),
-    [query, setQuery] = useState(""),
+  const [initial] = useState(() => initialNavigator(project, personal));
+  const { key, files } = initial;
+  const [viewport, setViewport] = useState(() => window.innerWidth);
+  const { overlay, maxWidth } = navigatorBounds(viewport);
+  const [pinned, pin] = useState(initial.mode);
+  const [temporary, open] = useState<typeof initial.mode>(null);
+  const mode = overlay ? temporary : pinned;
+  const setMode = overlay ? open : pin;
+  const [preferredWidth, setWidth] = useState(initial.width);
+  const width = Math.min(preferredWidth, maxWidth);
+  const [query, setQuery] = useState(""),
     [collapsed, setCollapsed] = useState<Set<string>>(() => new Set()),
     [names, setNames] = useState<Record<string, string>>({});
   const search = useRef<HTMLInputElement>(null),
     drag = useRef<{ x: number; width: number } | null>(null);
+  const rail = useRef<HTMLElement>(null);
+  const close = () => {
+    rail.current
+      ?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')
+      ?.focus({ preventScroll: true });
+    setMode(null);
+  };
+  const reveal = (id: string, button?: HTMLButtonElement) => {
+    if (overlay) open(null);
+    onReveal(id);
+    // Enter in the search field jumps straight to the canvas. Browsing
+    // a pinned list keeps its row focused for the next arrow key.
+    if (!overlay) button?.focus({ preventScroll: true });
+  };
   useEffect(() => {
+    const resize = () => {
+      setViewport(window.innerWidth);
+      if (!navigatorBounds(window.innerWidth).overlay) open(null);
+    };
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
+  const lastPref = useRef({ mode: initial.mode, width: initial.width });
+  useEffect(() => {
+    if (
+      lastPref.current.mode === pinned &&
+      lastPref.current.width === preferredWidth
+    )
+      return;
+    const changed = { mode: pinned, width: preferredWidth };
+    lastPref.current = changed;
     try {
-      localStorage.setItem(key, JSON.stringify({ mode, width }));
+      localStorage.setItem(key, JSON.stringify(changed));
     } catch {
       /* Keep the live UI usable. */
     }
-  }, [key, mode, width]);
+  }, [key, pinned, preferredWidth]);
   useEffect(() => {
     if (mode === "search") search.current?.focus();
   }, [mode]);
+  const listing = mode === "hierarchy" || mode === "search";
   const visible = useMemo(
     () =>
-      objects.filter(
-        (o) => !METADATA_KINDS.has(o.kind) && !isLibraryDefinition(o),
-      ),
-    [objects],
+      listing
+        ? objects.filter(
+            (o) => !METADATA_KINDS.has(o.kind) && !isLibraryDefinition(o),
+          )
+        : [],
+    [objects, listing],
   );
   const fileIds = JSON.stringify(
     [
@@ -105,8 +168,33 @@ export default function CanvasNavigator({
       active = false;
     };
   }, [personal, project, fileIds]);
+  const display = useMemo(
+    () =>
+      listing && objects.some((o) => o.kind === "ade")
+        ? captions(objects)
+        : new Map<string, string>(),
+    [objects, listing],
+  );
+  const [linksOpen, setLinksOpen] = useState(false);
+  const automatic = (o: CanvasObject) =>
+    o.kind === "connector" && o.data.adeGenerated === true && !o.parentId;
+  const wires = mode === "hierarchy" ? visible.filter(automatic) : [];
+  useEffect(() => {
+    if (selected.some((id) => objects.some((o) => o.id === id && automatic(o))))
+      setLinksOpen(true);
+  }, [selected, objects]);
+  const main =
+    mode !== "hierarchy"
+      ? []
+      : wires.length
+        ? visible.filter((o) => !automatic(o))
+        : visible;
   const label = (o: CanvasObject) =>
-    o.title ||
+    (automatic(o)
+      ? (display.get(String(o.data.fromId)) ?? "…") +
+        " → " +
+        (display.get(String(o.data.toId)) ?? "…")
+      : (o.title && display.get(o.id)) || o.title) ||
     names[String(o.data.localFileId)] ||
     o.text.split(/\r?\n/).find(Boolean)?.slice(0, 80) ||
     ({
@@ -119,21 +207,36 @@ export default function CanvasNavigator({
       sticky: "포스트잇",
     }[o.kind] ??
       o.kind);
-  const matches = visible.filter((o) =>
-    (objectSearchText(o) + " " + label(o).toLowerCase()).includes(
-      query.trim().toLowerCase(),
-    ),
-  );
-  const ids = new Set(visible.map((o) => o.id)),
+  // Prefer the named object to a wire mentioning that name or a reference
+  // buried in a document. Only traverse object bodies while actually searching.
+  const term = query.trim().toLowerCase();
+  const exact: CanvasObject[] = [],
+    titles: CanvasObject[] = [],
+    content: CanvasObject[] = [],
+    links: CanvasObject[] = [];
+  if (mode === "search")
+    for (const o of visible) {
+      const name = label(o).toLowerCase();
+      if (automatic(o)) {
+        if (name.includes(term) || objectSearchText(o).includes(term))
+          links.push(o);
+      } else if (name === term || o.title.toLowerCase() === term) exact.push(o);
+      else if (name.includes(term)) titles.push(o);
+      else if (objectSearchText(o).includes(term)) content.push(o);
+    }
+  const matches = [...exact, ...titles, ...content, ...links];
+  const ids = new Set(main.map((o) => o.id)),
     children = new Map<string, CanvasObject[]>();
-  for (const object of visible) {
+  for (const object of main) {
     const parent =
       object.parentId &&
       ids.has(object.parentId) &&
       object.parentId !== object.id
         ? object.parentId
         : "";
-    children.set(parent, [...(children.get(parent) ?? []), object]);
+    const group = children.get(parent);
+    if (group) group.push(object);
+    else children.set(parent, [object]);
   }
   const visited = new Set<string>();
   const row = (object: CanvasObject, depth: number): React.ReactNode => {
@@ -172,11 +275,10 @@ export default function CanvasNavigator({
             aria-pressed={selected.includes(object.id)}
             title={label(object)}
             onClick={(event) => {
-              onReveal(object.id);
-              event.currentTarget.focus();
+              reveal(object.id, event.currentTarget);
             }}
           >
-            <FileText size={15} />
+            <RowIcon object={object} />
             <span>{label(object)}</span>
             {Boolean(object.data.locked) && <Lock size={12} />}
           </button>
@@ -189,10 +291,12 @@ export default function CanvasNavigator({
   };
   const hierarchy = (children.get("") ?? []).map((o) => row(o, 0));
   // Preserve access to malformed cyclic imports instead of recursing forever.
-  for (const object of visible)
+  for (const object of main)
     if (!visited.has(object.id)) hierarchy.push(row(object, 0));
   const tabs = [
-    { id: "files" as const, label: "프로젝트 폴더", Icon: Folder },
+    ...(files
+      ? [{ id: "files" as const, label: "프로젝트 폴더", Icon: Folder }]
+      : []),
     { id: "search" as const, label: "검색", Icon: Search },
     { id: "hierarchy" as const, label: "하이어라키", Icon: Layers },
   ];
@@ -205,7 +309,23 @@ export default function CanvasNavigator({
       onKeyDown={(e) => {
         if (e.key === "Escape" && !e.nativeEvent.isComposing) {
           e.stopPropagation();
-          setMode(null);
+          close();
+        }
+        if (
+          e.target === search.current &&
+          !e.nativeEvent.isComposing &&
+          (e.key === "ArrowDown" || e.key === "Enter")
+        ) {
+          const first = e.currentTarget.querySelector<HTMLButtonElement>(
+            ".navigator-object-list .navigator-object",
+          );
+          if (first) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.key === "Enter" && matches.length) reveal(matches[0].id);
+            else first.focus();
+          }
+          return;
         }
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
           const current = e.target as HTMLElement;
@@ -230,7 +350,7 @@ export default function CanvasNavigator({
         }
       }}
     >
-      <nav className="canvas-activity-bar" aria-label="작업 탐색">
+      <nav ref={rail} className="canvas-activity-bar" aria-label="작업 탐색">
         {tabs.map(({ id, label, Icon }) => (
           <button
             key={id}
@@ -246,15 +366,11 @@ export default function CanvasNavigator({
         ))}
       </nav>
       <div className="canvas-navigator-panel" hidden={mode === null}>
-        <div hidden={mode !== "files"} className="navigator-view">
-          {personal ? (
+        {files && (
+          <div hidden={mode !== "files"} className="navigator-view">
             <ProjectFolders project={project} onPlace={onPlace} />
-          ) : (
-            <p className="navigator-notice">
-              로컬 폴더는 개인 프로젝트에서 연결하세요.
-            </p>
-          )}
-        </div>
+          </div>
+        )}
         <div hidden={mode !== "search"} className="navigator-view">
           <header className="navigator-heading">
             <strong>검색</strong>
@@ -277,11 +393,10 @@ export default function CanvasNavigator({
                   aria-pressed={selected.includes(o.id)}
                   title={label(o)}
                   onClick={(event) => {
-                    onReveal(o.id);
-                    event.currentTarget.focus();
+                    reveal(o.id, event.currentTarget);
                   }}
                 >
-                  <FileText size={15} />
+                  <RowIcon object={o} />
                   <span>{label(o)}</span>
                 </button>
               </li>
@@ -299,26 +414,46 @@ export default function CanvasNavigator({
             <button
               title="모두 접기"
               aria-label="하이어라키 모두 접기"
-              onClick={() =>
+              onClick={() => {
+                setLinksOpen(false);
                 setCollapsed(
                   new Set(
                     visible.filter((o) => children.has(o.id)).map((o) => o.id),
                   ),
-                )
-              }
+                );
+              }}
             >
               <ChevronsDownUp size={16} />
             </button>
           </header>
           <ul className="navigator-object-list" aria-label="캔버스 하이어라키">
             {hierarchy}
+            {wires.length > 0 ? (
+              <li className="navigator-cables">
+                <button
+                  type="button"
+                  className="navigator-object"
+                  aria-expanded={linksOpen}
+                  onClick={() => setLinksOpen(!linksOpen)}
+                >
+                  <ChevronRight
+                    className={linksOpen ? "expanded" : ""}
+                    size={14}
+                  />
+                  <Cable size={15} />
+                  <span>연결</span>
+                  <small>{wires.length}</small>
+                </button>
+                {linksOpen && <ul>{wires.map((o) => row(o, 0))}</ul>}
+              </li>
+            ) : null}
           </ul>
         </div>
         <button
           className="navigator-collapse"
           aria-label="사이드바 접기"
           title="사이드바 접기"
-          onClick={() => setMode(null)}
+          onClick={close}
         >
           <PanelLeftClose size={16} />
         </button>
@@ -331,7 +466,7 @@ export default function CanvasNavigator({
           aria-label="사이드바 너비"
           aria-orientation="vertical"
           aria-valuemin={200}
-          aria-valuemax={420}
+          aria-valuemax={maxWidth}
           aria-valuenow={width}
           onPointerDown={(e) => {
             drag.current = { x: e.clientX, width };
@@ -343,7 +478,7 @@ export default function CanvasNavigator({
                 Math.max(
                   200,
                   Math.min(
-                    420,
+                    maxWidth,
                     drag.current.width + e.clientX - drag.current.x,
                   ),
                 ),
@@ -356,18 +491,24 @@ export default function CanvasNavigator({
             drag.current = null;
           }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-              e.preventDefault();
-              setWidth((v) =>
-                Math.max(
-                  200,
-                  Math.min(420, v + (e.key === "ArrowRight" ? 20 : -20)),
-                ),
-              );
-            }
+            const next =
+              e.key === "ArrowLeft"
+                ? width - 20
+                : e.key === "ArrowRight"
+                  ? width + 20
+                  : e.key === "Home"
+                    ? 200
+                    : e.key === "End"
+                      ? maxWidth
+                      : undefined;
+            if (next === undefined) return;
+            e.preventDefault();
+            e.stopPropagation();
+            setWidth(Math.max(200, Math.min(maxWidth, next)));
           }}
         />
       )}
     </aside>
   );
 }
+export default memo(CanvasNavigator);

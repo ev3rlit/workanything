@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-14T17:55:57.613Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "followed explicit and stored links in the production UI, excluded the private node",
+    "linked authored decisions and hypotheses, ranked experiments by shared input, requirement mismatch and exact archived version, Alt+Left returns to query",
+    "geometry has no effect; changing, reopening and restoring the actual source invalidates then revalidates three immutable records"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "25f560c95def6ea8fe46ede9baf3cd2bb61cba1631e3adf9962786d76e75db35",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "explore-impact.png": "89dafeb6e102a29eee7e62ffc4c1bdccf8c2168ede91b37bf3aef2de77cd5b27",
+    "explore-gaps.png": "f60f4e447c13e03441daf1349896487bf295b0538e7e9dec6f0d9a4dfea6d312",
+    "explore-changed.png": "0a9cbbccd0561400bfe164a0f7fa2dc0e555ce3c2841aefec2c3bc302b2cf733"
+  },
+  "electron": "44.9.2",
+  "before": "d448ef5bd2d82c009dce336009046987ca85c8dd434b3528282e097c8ae9a052",
+  "paths": [
+    "게임 밸런스 디자이너fb3a4ba4b밸런스 · CSV → 입력",
+    "달빛 정원a1ec160f2밸런스 · CSV → 입력",
+    "전투 실험실30fd0c756밸런스 · CSV → 입력"
+  ],
+  "revisions": [
+    {
+      "revision": "679a760e-8622-42a3-a244-e09908992342",
+      "x": 67
+    },
+    {
+      "revision": "82e7bb95-bbbf-40fd-aa6f-c1e357f6b1f7",
+      "x": 67
+    },
+    {
+      "revision": "82e7bb95-bbbf-40fd-aa6f-c1e357f6b1f7",
+      "x": 67
+    },
+    {
+      "revision": "82e7bb95-bbbf-40fd-aa6f-c1e357f6b1f7",
+      "x": 67
+    },
+    {
+      "revision": "82e7bb95-bbbf-40fd-aa6f-c1e357f6b1f7",
+      "x": 67
+    }
+  ],
+  "stale": [
+    "달빛 정원 · 기획서 · 선택 이유원본 변경3cf71144c달빛 정원 · 기획서",
+    "요구사항 · 실패원본 변경a5c3397bb달빛 정원 · 기획서",
+    "요구사항 · 통과원본 변경23a7ce7b1달빛 정원 · 기획서"
+  ],
+  "passed": true
+}

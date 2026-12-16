@@ -1,0 +1,171 @@
+.ade .ade-data-study {
+  display: grid;
+  grid-template-columns: clamp(200px, 32cqw, 260px) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+.ade .ade-study-fields,
+.ade .ade-data-report {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ade .ade-study-fields {
+  overflow: auto;
+  padding: 15px;
+  border-right: 1px solid var(--ade-line);
+}
+.ade .ade-study-fields > small {
+  margin-top: auto;
+  line-height: 1.6;
+}
+.ade .ade-study-fields .ade-row {
+  flex-direction: row;
+}
+.ade .ade-study-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.ade .ade-study-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.ade .ade-study-field > span {
+  font-size: 12px;
+  color: var(--ade-muted);
+}
+.ade .ade-study-field output {
+  font-weight: 550;
+  padding: 6px 10px;
+  color: var(--ade-accent);
+}
+.ade .ade-study-graph,
+.ade .ade-study-static {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.ade .ade-study-static {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ade-muted);
+}
+.ade .ade-study-static strong {
+  font-size: 18px;
+  font-weight: 520;
+}
+.ade .ade-study-graph {
+  gap: 18px;
+  align-self: stretch;
+  overflow: auto;
+  padding: clamp(14px, 3cqw, 34px);
+  font-variant-numeric: tabular-nums;
+}
+.ade .ade-study-graph > div:first-child,
+.ade .ade-study-graph > footer {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.ade .ade-study-graph > div > span:first-child {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 540;
+}
+.ade .ade-study-graph strong {
+  font-size: 20px;
+  font-weight: 550;
+  color: var(--ade-accent);
+}
+.ade .ade-study-graph > footer {
+  color: var(--ade-muted);
+  font-size: 12px;
+}
+.ade .ade-study-graph p,
+.ade .ade-study-scroll [data-failed="true"] {
+  color: #a53623;
+}
+.ade .ade-study-scroll {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 14px 18px;
+}
+.ade .ade-study-scroll :is(p, table) {
+  margin-top: 12px;
+}
+.ade .ade-study-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.ade .ade-study-scroll :is(td, th) {
+  border-bottom: 1px solid var(--ade-line);
+  padding: 9px 6px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ade .ade-study-scroll th {
+  font-weight: 530;
+}
+.ade .ade-study-scroll th:first-child {
+  text-align: left;
+}
+.ade .ade-study-scroll thead {
+  position: sticky;
+  top: -14px;
+  color: var(--ade-muted);
+  background: white;
+}
+.ade .ade-sample-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ade .ade-sample-view .ade-row {
+  padding: 12px 18px 0;
+}
+.ade .ade-sample-view .ade-row small {
+  margin-right: auto;
+}
+.ade[data-tool="laboratory"] .ade-work-menu > select {
+  max-width: 40%;
+}
+.ade .ade-data-report .ade-row {
+  flex-wrap: wrap;
+}
+.ade .ade-data-report .ade-row:first-child {
+  justify-content: flex-end;
+}
+@container (width<520px) {
+  .ade .ade-data-study {
+    display: flex;
+    flex-direction: column;
+  }
+  .ade .ade-study-fields {
+    border-right: 0;
+    border-bottom: 1px solid var(--ade-line);
+    padding-block: 12px;
+    max-height: 48%;
+    flex-shrink: 0;
+  }
+  .ade .ade-data-study > .ade-study-graph {
+    min-height: 220px;
+  }
+  .ade .ade-study-graph {
+    gap: 9px;
+  }
+}

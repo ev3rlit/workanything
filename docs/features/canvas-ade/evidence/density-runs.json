@@ -1,0 +1,495 @@
+{
+  "conditions": "macOS arm64 M1 Max. Each run uses a fresh server, empty storage and new contexts. Single measured document before starting other tests, HTTP + WebSocket, loopback with no artificial delay, viewport 1420x910 DPR 1. The statistics describe camera wheel animation frame intervals and local DOM observer -> matching rAF callback after slider input. Not network or hardware latency.",
+  "measurements": [
+    {
+      "at": "2026-12-14T23:43:32.255Z",
+      "index": "e9bd528dd9c953758fa15f13b0656a59d1325ae5cb9054608c92149614bc1fe2",
+      "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+      "client": "darwin arm64",
+      "browser": "156.0.8078.4",
+      "node": "v22.16.0",
+      "mode": "all",
+      "outcome": "all passed",
+      "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+      "density": {
+        "cards": 301,
+        "wires": 201,
+        "steps": 60,
+        "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+        "unit": "ms",
+        "initial": {
+          "bodies": 301,
+          "fields": 1,
+          "nodes": 1652,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "panPixels": 90,
+        "pan": {
+          "count": 133,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "drag": {
+          "inputs": 61,
+          "count": 60,
+          "median": 17.6,
+          "p95": 18.8,
+          "max": 19.5
+        },
+        "far": {
+          "bodies": 301,
+          "fields": 2,
+          "nodes": 1727,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "return": {
+          "bodies": 301,
+          "fields": 2,
+          "nodes": 1724,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "last": {
+          "value": 3.87,
+          "observed": 7.74
+        }
+      },
+      "hashes": {
+        "density-near.png": "9b235015edc66ff3f85f971f07d02549679c38874f69172c9110173bfd6a92fd",
+        "density-far.png": "a44494397981acda7de9e3cc773bb68dc531a2dcdbe50eadc8bb424420b693dd"
+      }
+    },
+    {
+      "at": "2026-12-14T23:43:57.130Z",
+      "index": "133dae4de9c8a65cb5aae206d3398a35683f3646e58b2eb873622866338c00e3",
+      "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+      "client": "darwin arm64",
+      "browser": "156.0.8078.4",
+      "node": "v22.16.0",
+      "mode": "pruneBodies",
+      "outcome": "all passed",
+      "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+      "density": {
+        "cards": 301,
+        "wires": 201,
+        "steps": 60,
+        "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+        "unit": "ms",
+        "initial": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 1354,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "panPixels": 90,
+        "pan": {
+          "count": 133,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "drag": {
+          "inputs": 61,
+          "count": 60,
+          "median": 18,
+          "p95": 19.4,
+          "max": 20
+        },
+        "far": {
+          "bodies": 4,
+          "fields": 1,
+          "nodes": 1371,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "return": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 1354,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "last": {
+          "value": 3.87,
+          "observed": 7.74
+        }
+      },
+      "hashes": {
+        "density-near.png": "01dd711640f168e8973afe279f32e10a191b651fea34ecc12d5555eec8f2784a",
+        "density-far.png": "94f38a35f83622f21a744202f669ac41915a4e3f61385ea93999e1c5f4c05a0a"
+      }
+    },
+    {
+      "at": "2026-12-14T23:44:23.238Z",
+      "index": "133dae4de9c8a65cb5aae206d3398a35683f3646e58b2eb873622866338c00e3",
+      "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+      "client": "darwin arm64",
+      "browser": "156.0.8078.4",
+      "node": "v22.16.0",
+      "mode": "pruneBodies",
+      "outcome": "all passed",
+      "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+      "density": {
+        "cards": 301,
+        "wires": 201,
+        "steps": 60,
+        "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+        "unit": "ms",
+        "initial": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 1354,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "panPixels": 90,
+        "pan": {
+          "count": 133,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 33.3
+        },
+        "drag": {
+          "inputs": 61,
+          "count": 60,
+          "median": 17.9,
+          "p95": 19.5,
+          "max": 19.8
+        },
+        "far": {
+          "bodies": 4,
+          "fields": 1,
+          "nodes": 1371,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "return": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 1354,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "last": {
+          "value": 3.87,
+          "observed": 7.74
+        }
+      },
+      "hashes": {
+        "density-near.png": "5941ebeb6c09ae2d1c7f19e1023604b7a09e9f05798bf40bbdee970a874a0891",
+        "density-far.png": "e06068df1cf9e771c070a0c2de2778ff4904c0760aaacb28aac05f56cb228b18"
+      }
+    },
+    {
+      "at": "2026-12-14T23:44:48.940Z",
+      "index": "e9bd528dd9c953758fa15f13b0656a59d1325ae5cb9054608c92149614bc1fe2",
+      "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+      "client": "darwin arm64",
+      "browser": "156.0.8078.4",
+      "node": "v22.16.0",
+      "mode": "all",
+      "outcome": "density passed; restore failed when production assets changed in place during test",
+      "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+      "density": {
+        "cards": 301,
+        "wires": 201,
+        "steps": 60,
+        "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+        "unit": "ms",
+        "initial": {
+          "bodies": 301,
+          "fields": 1,
+          "nodes": 1652,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "panPixels": 90,
+        "pan": {
+          "count": 134,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "drag": {
+          "inputs": 61,
+          "count": 60,
+          "median": 17.9,
+          "p95": 19.2,
+          "max": 19.6
+        },
+        "far": {
+          "bodies": 301,
+          "fields": 2,
+          "nodes": 1727,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "return": {
+          "bodies": 301,
+          "fields": 2,
+          "nodes": 1724,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "last": {
+          "value": 3.87,
+          "observed": 7.74
+        }
+      },
+      "hashes": {
+        "density-near.png": "1e60b723c5bb7d80e1fa5b7e955ac7f14074e3d2e3bff0f99c4832b79d093798",
+        "density-far.png": "da4a82d91a81ac9635b93e963a6904d0dadbe3c90773db33d67c3a15962702e3"
+      }
+    },
+    {
+      "at": "2026-12-14T23:48:55.402Z",
+      "index": "983bc78126da07d210d108e08b143584696654e77d4c50c755f96d155167b2d8",
+      "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+      "client": "darwin arm64",
+      "browser": "156.0.8078.4",
+      "node": "v22.16.0",
+      "mode": "all",
+      "outcome": "all passed",
+      "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+      "density": {
+        "cards": 301,
+        "wires": 201,
+        "steps": 60,
+        "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+        "unit": "ms",
+        "initial": {
+          "bodies": 301,
+          "fields": 1,
+          "nodes": 1652,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "panPixels": 90,
+        "pan": {
+          "count": 134,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "drag": {
+          "inputs": 61,
+          "count": 61,
+          "median": 17.7,
+          "p95": 19.4,
+          "max": 27.3
+        },
+        "far": {
+          "bodies": 301,
+          "fields": 2,
+          "nodes": 1727,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "return": {
+          "bodies": 301,
+          "fields": 2,
+          "nodes": 1724,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "last": {
+          "value": 3.87,
+          "observed": 7.74
+        }
+      },
+      "hashes": {
+        "density-near.png": "b9ebf1d842ceb21c100069bca2e2d7941d177027602571a4b7eea2f18270ec62",
+        "density-far.png": "3bc3d6d2ec5cf7837f13e81534bc2711e003f10f8580e02d03efa22c362c7205"
+      }
+    },
+    {
+      "at": "2026-12-14T23:52:04.472Z",
+      "index": "4452a4152d4aa9f4a78cd2b1cc1a38f304b0d02db6a9537eece148c84287d065",
+      "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+      "client": "darwin arm64",
+      "browser": "156.0.8078.4",
+      "node": "v22.16.0",
+      "mode": "pruneContainers",
+      "outcome": "all passed",
+      "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+      "density": {
+        "cards": 301,
+        "wires": 201,
+        "steps": 60,
+        "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+        "unit": "ms",
+        "initial": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 162,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "panPixels": 90,
+        "pan": {
+          "count": 133,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 16.8
+        },
+        "drag": {
+          "inputs": 61,
+          "count": 60,
+          "median": 17.5,
+          "p95": 19.2,
+          "max": 19.7
+        },
+        "far": {
+          "bodies": 4,
+          "fields": 1,
+          "nodes": 183,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "return": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 162,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "last": {
+          "value": 3.87,
+          "observed": 7.74
+        }
+      },
+      "hashes": {
+        "density-near.png": "400e03e883134f4b81d908f14c6b75995485c4000492948b6d1d1d43b62636c6",
+        "density-far.png": "c3f58249d94c4c36166417f3b72595aac6d2fbc8c5b2c2d25ce9cd3c1e14c809"
+      }
+    },
+    {
+      "at": "2026-12-14T23:52:32.813Z",
+      "index": "4452a4152d4aa9f4a78cd2b1cc1a38f304b0d02db6a9537eece148c84287d065",
+      "server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+      "client": "darwin arm64",
+      "browser": "156.0.8078.4",
+      "node": "v22.16.0",
+      "mode": "pruneContainers",
+      "outcome": "all passed",
+      "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+      "density": {
+        "cards": 301,
+        "wires": 201,
+        "steps": 60,
+        "document": "one separate canvas, 100 parameter/formula/metric groups and a distant consumer",
+        "unit": "ms",
+        "initial": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 162,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "panPixels": 90,
+        "pan": {
+          "count": 133,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 16.8
+        },
+        "drag": {
+          "inputs": 61,
+          "count": 60,
+          "median": 17.4,
+          "p95": 19.1,
+          "max": 19.5
+        },
+        "far": {
+          "bodies": 4,
+          "fields": 1,
+          "nodes": 183,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "return": {
+          "bodies": 3,
+          "fields": 1,
+          "nodes": 162,
+          "dpr": 1,
+          "viewport": [
+            1420,
+            910
+          ]
+        },
+        "last": {
+          "value": 3.87,
+          "observed": 7.74
+        }
+      },
+      "hashes": {
+        "density-near.png": "d78377b91a2991bbc94040a596c904f0b58200ffec0a071b5c33cc27ffa76781",
+        "density-far.png": "7c44f177cff8cd1e03c30dacda97473b9f6c1aa3ba563f2b8b7eea5160a25aeb"
+      }
+    }
+  ]
+}

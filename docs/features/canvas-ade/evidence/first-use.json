@@ -1,0 +1,1181 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "controls",
+      "web": "8b411ab06575b230297d208c1121c62a309a0a8b4c88851e71e4414d5ce55228",
+      "fixtureOverride": { "canvas-marquee.e2e.ts": "1 test starts its own local Vite server with this checkout for zoom and drag coordinates. The other 35 use the production web entry above." },
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-first-use.e2e.ts /shortcuts.e2e.ts /canvas-minimal.e2e.ts /canvas-marquee.e2e.ts /navigation.e2e.ts /object-selection.e2e.ts --max-failures=4",
+      "status": {
+        "startTime": "2026-12-15T01:36:09.830Z",
+        "duration": 57656.861,
+        "expected": 36,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "b4bb4ffc543c8d2911ec8e5879c1c2c99f066b19dd4b9dd46ef399bcaf1de029",
+      "cases": [
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 signals 360×740 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 react 360×740 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 signals 390×844 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 react 390×844 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 signals 768×1024 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 react 768×1024 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 signals 1024×768 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 react 1024×768 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 signals 1440×900 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "처음 여는 react 1440×900 · 세 오브젝트와 실제 배선, 화면 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "저장한 사이드바 너비와 검색 중 입력, 좁은 화면에서 가린 대상 찾기",
+          "status": "passed"
+        },
+        {
+          "file": "canvas-marquee.e2e.ts",
+          "title": "영역 선택 사각형은 캔버스 이동·확대·패널 offset에서도 드래그 포인터와 일치한다",
+          "status": "passed"
+        },
+        {
+          "file": "canvas-minimal.e2e.ts",
+          "title": "기본 화면·인라인 색상·개인 undo·저장 후 재열기",
+          "status": "passed"
+        },
+        {
+          "file": "canvas-minimal.e2e.ts",
+          "title": "새 패널 폭·패널 간 전환·배치 복원·문서 메뉴 접근",
+          "status": "passed"
+        },
+        {
+          "file": "canvas-minimal.e2e.ts",
+          "title": "여러 포스트잇의 색상 변경은 한 번에 되돌리고 본문을 유지한다",
+          "status": "passed"
+        },
+        {
+          "file": "canvas-minimal.e2e.ts",
+          "title": "분할·단일 영역 복귀·마지막 탭 닫기 후 재열기",
+          "status": "passed"
+        },
+        {
+          "file": "canvas-minimal.e2e.ts",
+          "title": "모바일: 숨겨진 도구 없이 검색·추가·메뉴 Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "navigation.e2e.ts",
+          "title": "오프라인 목록은 캐시로 열고 팀 본문은 권한 재확인 후 복원하며 쓰기 실패와 실제 401을 알린다",
+          "status": "passed"
+        },
+        {
+          "file": "navigation.e2e.ts",
+          "title": "레이어 roving 초점·Space 다중 선택·Enter 캔버스 초점은 문서를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "포스트잇: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "텍스트: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "사각형: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "문서: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "코드: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "터미널: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "JSON 트리: 본문 클릭·드래그·undo·더블 클릭 조작·Escape 복귀",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "다중 이동은 한 번에 undo하고 Escape·pointercancel은 드래그를 버린다",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "잠근 오브젝트는 본문 드래그·더블 클릭으로 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "HTML은 본문으로 이동하고 실행한 화면만 더블 클릭으로 조작한다",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "UI 시안은 프레임 본문으로 이동하고 요소 선택은 별도 진입한다",
+          "status": "passed"
+        },
+        {
+          "file": "object-selection.e2e.ts",
+          "title": "섹션 테두리는 핸들 없이 이동하며 내부 작업물을 가리지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "shortcuts.e2e.ts",
+          "title": "단축키 창은 설정 입력 없이 여백·닫기 초점·복귀를 유지한다",
+          "status": "passed"
+        },
+        {
+          "file": "shortcuts.e2e.ts",
+          "title": "물음표는 캔버스에서 도움말을 열고 본문 입력은 유지한다",
+          "status": "passed"
+        },
+        {
+          "file": "shortcuts.e2e.ts",
+          "title": "작은 화면은 제목과 닫기를 유지하며 목록만 스크롤한다",
+          "status": "passed"
+        },
+        {
+          "file": "shortcuts.e2e.ts",
+          "title": "열린 단축키 창은 화면 폭을 바꿔도 모달과 화면 안 배치를 유지한다",
+          "status": "passed"
+        },
+        {
+          "file": "shortcuts.e2e.ts",
+          "title": "화면 옵션은 보기 메뉴에서 바꾸고 기존 이동량과 개인 저장을 보존한다",
+          "status": "passed"
+        }
+      ],
+      "measurements": {
+        "react-1024": {
+          "cards": [
+            {
+              "title": "반지름",
+              "x": 121,
+              "y": 346,
+              "width": 206,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "원 · React",
+              "x": 375,
+              "y": 252,
+              "width": 338,
+              "height": 320,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "넓이",
+              "x": 761,
+              "y": 306,
+              "width": 245,
+              "height": 212,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 327,
+                  "y": 412
+                },
+                {
+                  "x": 338.6251220703125,
+                  "y": 406.3636779785156
+                },
+                {
+                  "x": 351,
+                  "y": 403
+                },
+                {
+                  "x": 363.3748779296875,
+                  "y": 406.3636779785156
+                },
+                {
+                  "x": 375,
+                  "y": 412
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 713,
+                  "y": 412
+                },
+                {
+                  "x": 725,
+                  "y": 412
+                },
+                {
+                  "x": 737,
+                  "y": 412
+                },
+                {
+                  "x": 749,
+                  "y": 412
+                },
+                {
+                  "x": 761,
+                  "y": 412
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 327,
+                  "y": 412
+                },
+                {
+                  "x": 338.6251220703125,
+                  "y": 417.6363220214844
+                },
+                {
+                  "x": 351,
+                  "y": 421
+                },
+                {
+                  "x": 363.3748779296875,
+                  "y": 417.6363220214844
+                },
+                {
+                  "x": 375,
+                  "y": 412
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "react-1440": {
+          "cards": [
+            {
+              "title": "반지름",
+              "x": 195,
+              "y": 382,
+              "width": 244,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "원 · React",
+              "x": 531,
+              "y": 294,
+              "width": 400,
+              "height": 320,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "넓이",
+              "x": 1019,
+              "y": 346,
+              "width": 290,
+              "height": 212,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 439,
+                  "y": 448
+                },
+                {
+                  "x": 462.0013427734375,
+                  "y": 442.9082336425781
+                },
+                {
+                  "x": 485.4591064453125,
+                  "y": 442.0028381347656
+                },
+                {
+                  "x": 508.3324890136719,
+                  "y": 447.561767578125
+                },
+                {
+                  "x": 531,
+                  "y": 454
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 931,
+                  "y": 454
+                },
+                {
+                  "x": 953.006591796875,
+                  "y": 453.78680419921875
+                },
+                {
+                  "x": 975,
+                  "y": 453
+                },
+                {
+                  "x": 996.993408203125,
+                  "y": 452.21319580078125
+                },
+                {
+                  "x": 1019,
+                  "y": 452
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 439,
+                  "y": 448
+                },
+                {
+                  "x": 461.66748046875,
+                  "y": 454.438232421875
+                },
+                {
+                  "x": 484.5408935546875,
+                  "y": 459.99713134765625
+                },
+                {
+                  "x": 507.9986572265625,
+                  "y": 459.0917663574219
+                },
+                {
+                  "x": 531,
+                  "y": 454
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "react-360": {
+          "cards": [
+            {
+              "title": "반지름",
+              "x": 121,
+              "y": 118,
+              "width": 223,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "원 · React",
+              "x": 121,
+              "y": 290,
+              "width": 223,
+              "height": 184,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "넓이",
+              "x": 121,
+              "y": 514,
+              "width": 223,
+              "height": 164,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 232.5,
+                  "y": 250
+                },
+                {
+                  "x": 238.07711791992188,
+                  "y": 259.57720947265625
+                },
+                {
+                  "x": 241.5,
+                  "y": 270
+                },
+                {
+                  "x": 238.07711791992188,
+                  "y": 280.42279052734375
+                },
+                {
+                  "x": 232.5,
+                  "y": 290
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 232.5,
+                  "y": 474
+                },
+                {
+                  "x": 232.5,
+                  "y": 484
+                },
+                {
+                  "x": 232.5,
+                  "y": 494
+                },
+                {
+                  "x": 232.5,
+                  "y": 504
+                },
+                {
+                  "x": 232.5,
+                  "y": 514
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 232.5,
+                  "y": 250
+                },
+                {
+                  "x": 226.92288208007812,
+                  "y": 259.57720947265625
+                },
+                {
+                  "x": 223.5,
+                  "y": 270
+                },
+                {
+                  "x": 226.92288208007812,
+                  "y": 280.42279052734375
+                },
+                {
+                  "x": 232.5,
+                  "y": 290
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "react-390": {
+          "cards": [
+            {
+              "title": "반지름",
+              "x": 121,
+              "y": 118,
+              "width": 253,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "원 · React",
+              "x": 121,
+              "y": 314,
+              "width": 253,
+              "height": 240,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "넓이",
+              "x": 121,
+              "y": 618,
+              "width": 253,
+              "height": 164,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 247.5,
+                  "y": 250
+                },
+                {
+                  "x": 253.20269775390625,
+                  "y": 265.69976806640625
+                },
+                {
+                  "x": 256.5,
+                  "y": 282
+                },
+                {
+                  "x": 253.20269775390625,
+                  "y": 298.30023193359375
+                },
+                {
+                  "x": 247.5,
+                  "y": 314
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 247.5,
+                  "y": 250
+                },
+                {
+                  "x": 241.79730224609375,
+                  "y": 265.69976806640625
+                },
+                {
+                  "x": 238.5,
+                  "y": 282
+                },
+                {
+                  "x": 241.79730224609375,
+                  "y": 298.30023193359375
+                },
+                {
+                  "x": 247.5,
+                  "y": 314
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 247.5,
+                  "y": 554
+                },
+                {
+                  "x": 247.5,
+                  "y": 570
+                },
+                {
+                  "x": 247.5,
+                  "y": 586
+                },
+                {
+                  "x": 247.5,
+                  "y": 602
+                },
+                {
+                  "x": 247.5,
+                  "y": 618
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "react-768": {
+          "cards": [
+            {
+              "title": "반지름",
+              "x": 242,
+              "y": 186,
+              "width": 390,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "원 · React",
+              "x": 242,
+              "y": 384,
+              "width": 390,
+              "height": 280,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "넓이",
+              "x": 242,
+              "y": 730,
+              "width": 390,
+              "height": 164,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 437,
+                  "y": 318
+                },
+                {
+                  "x": 442.7081604003906,
+                  "y": 334.20733642578125
+                },
+                {
+                  "x": 446,
+                  "y": 351
+                },
+                {
+                  "x": 442.7081604003906,
+                  "y": 367.7926330566406
+                },
+                {
+                  "x": 437,
+                  "y": 384
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 437,
+                  "y": 664
+                },
+                {
+                  "x": 437,
+                  "y": 680.5
+                },
+                {
+                  "x": 437,
+                  "y": 697
+                },
+                {
+                  "x": 437,
+                  "y": 713.5
+                },
+                {
+                  "x": 437,
+                  "y": 730
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 437,
+                  "y": 318
+                },
+                {
+                  "x": 431.2918395996094,
+                  "y": 334.20733642578125
+                },
+                {
+                  "x": 428,
+                  "y": 351
+                },
+                {
+                  "x": 431.2918395996094,
+                  "y": 367.7926330566406
+                },
+                {
+                  "x": 437,
+                  "y": 384
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "signals-1024": {
+          "cards": [
+            {
+              "title": "주파수",
+              "x": 121,
+              "y": 346,
+              "width": 213,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파동",
+              "x": 382,
+              "y": 346,
+              "width": 227,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파형",
+              "x": 657,
+              "y": 280,
+              "width": 350,
+              "height": 264,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 609,
+                  "y": 412
+                },
+                {
+                  "x": 621,
+                  "y": 412
+                },
+                {
+                  "x": 633,
+                  "y": 412
+                },
+                {
+                  "x": 645,
+                  "y": 412
+                },
+                {
+                  "x": 657,
+                  "y": 412
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 334,
+                  "y": 412
+                },
+                {
+                  "x": 346,
+                  "y": 412
+                },
+                {
+                  "x": 358,
+                  "y": 412
+                },
+                {
+                  "x": 370,
+                  "y": 412
+                },
+                {
+                  "x": 382,
+                  "y": 412
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "signals-1440": {
+          "cards": [
+            {
+              "title": "주파수",
+              "x": 223,
+              "y": 392,
+              "width": 244,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파동",
+              "x": 555,
+              "y": 392,
+              "width": 260,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파형",
+              "x": 903,
+              "y": 326,
+              "width": 400,
+              "height": 264,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 815,
+                  "y": 458
+                },
+                {
+                  "x": 837,
+                  "y": 458
+                },
+                {
+                  "x": 859,
+                  "y": 458
+                },
+                {
+                  "x": 881,
+                  "y": 458
+                },
+                {
+                  "x": 903,
+                  "y": 458
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 467,
+                  "y": 458
+                },
+                {
+                  "x": 489,
+                  "y": 458
+                },
+                {
+                  "x": 511,
+                  "y": 458
+                },
+                {
+                  "x": 533,
+                  "y": 458
+                },
+                {
+                  "x": 555,
+                  "y": 458
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "signals-360": {
+          "cards": [
+            {
+              "title": "주파수",
+              "x": 121,
+              "y": 118,
+              "width": 223,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파동",
+              "x": 121,
+              "y": 290,
+              "width": 223,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파형",
+              "x": 121,
+              "y": 462,
+              "width": 223,
+              "height": 216,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 232.5,
+                  "y": 422
+                },
+                {
+                  "x": 232.5,
+                  "y": 432
+                },
+                {
+                  "x": 232.5,
+                  "y": 442
+                },
+                {
+                  "x": 232.5,
+                  "y": 452
+                },
+                {
+                  "x": 232.5,
+                  "y": 462
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 232.5,
+                  "y": 250
+                },
+                {
+                  "x": 232.5,
+                  "y": 260
+                },
+                {
+                  "x": 232.5,
+                  "y": 270
+                },
+                {
+                  "x": 232.5,
+                  "y": 280
+                },
+                {
+                  "x": 232.5,
+                  "y": 290
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "signals-390": {
+          "cards": [
+            {
+              "title": "주파수",
+              "x": 121,
+              "y": 126,
+              "width": 253,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파동",
+              "x": 121,
+              "y": 324,
+              "width": 253,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파형",
+              "x": 121,
+              "y": 522,
+              "width": 253,
+              "height": 252,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 247.5,
+                  "y": 456
+                },
+                {
+                  "x": 247.5,
+                  "y": 472.5
+                },
+                {
+                  "x": 247.5,
+                  "y": 489
+                },
+                {
+                  "x": 247.5,
+                  "y": 505.5
+                },
+                {
+                  "x": 247.5,
+                  "y": 522
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 247.5,
+                  "y": 258
+                },
+                {
+                  "x": 247.5,
+                  "y": 274.5
+                },
+                {
+                  "x": 247.5,
+                  "y": 291
+                },
+                {
+                  "x": 247.5,
+                  "y": 307.5
+                },
+                {
+                  "x": 247.5,
+                  "y": 324
+                }
+              ],
+              "inside": false
+            }
+          ]
+        },
+        "signals-768": {
+          "cards": [
+            {
+              "title": "주파수",
+              "x": 242,
+              "y": 216,
+              "width": 390,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파동",
+              "x": 242,
+              "y": 414,
+              "width": 390,
+              "height": 132,
+              "overflow": 0,
+              "onScreen": true
+            },
+            {
+              "title": "파형",
+              "x": 242,
+              "y": 612,
+              "width": 390,
+              "height": 252,
+              "overflow": 0,
+              "onScreen": true
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 437,
+                  "y": 546
+                },
+                {
+                  "x": 437,
+                  "y": 562.5
+                },
+                {
+                  "x": 437,
+                  "y": 579
+                },
+                {
+                  "x": 437,
+                  "y": 595.5
+                },
+                {
+                  "x": 437,
+                  "y": 612
+                }
+              ],
+              "inside": false
+            },
+            {
+              "points": [
+                {
+                  "x": 437,
+                  "y": 348
+                },
+                {
+                  "x": 437,
+                  "y": 364.5
+                },
+                {
+                  "x": 437,
+                  "y": 381
+                },
+                {
+                  "x": 437,
+                  "y": 397.5
+                },
+                {
+                  "x": 437,
+                  "y": 414
+                }
+              ],
+              "inside": false
+            }
+          ]
+        }
+      },
+      "hashes": {
+        "first-360.png": "74680faa8eb59f8078cca1f1d7994fbe6805c530a2cba9e80b4658a2105f020d",
+        "first-390.png": "e3835dd8424a2e9996de1c0545d847217d8c4f31a2b35e44dade468f33ef64e7",
+        "first-wire-390.png": "0d7b0f082879fd805d6efed8f2c36a6bafcae915aa3efadac5015d5d3c70ce3d",
+        "first-only-390.png": "a02ee099c10610ee096771df22817ed5bd2d599a3933b93f40288ab2336cad8a",
+        "first-768.png": "aa8bb602be568e00c8938040f6ce66f221a2b18dd7caa64badbc19833b78d686",
+        "first-1024.png": "12fe3fae0f505b7ea19f0ea5694e7f66c0d51c74b0bcca30e595c943c4a3580d",
+        "first-1440.png": "bbb554eeeae03dcb054f1d920563e9ab8ede477d863b004c4798e93981b4dd8b",
+        "first-react.png": "695a06e8754f0192729ba46b9569c9b17ee46e05650e248836eaec648fa9a83f",
+        "first-react-review.png": "0ab1f7e92580abca57fe8b6d481e317686e439aa5542ba21c2ab1e0948b0c7b9",
+        "first-react-value.png": "50ca841ee903a2044bdf70c31462fb76491e09b771ab6e242b1b57a92a8f540a",
+        "first-review-1440.png": "6c32503617391fdff847c8b840146534350d7a8971c078cb96662a5bbb170b65",
+        "first-value-1440.png": "2a42557448eb624b7a748df11320fe47241c13269c60618cb021f3cc017a8204",
+        "first-path.png": "8c791206e685436359b1acdeff37edee8cd4a00ffbf73bd498ba3006441c0022",
+        "first-sidebar-limited.png": "3028145648b92cd5b4c382285a9e9d56d77692396163bcc6bd9c3e74854bc608",
+        "first-sidebar-wide.png": "e56ac6c958079a4d677441342b0a18277a0946a48c38f465536af70bb4b1f2a4"
+      }
+    }
+  ]
+}

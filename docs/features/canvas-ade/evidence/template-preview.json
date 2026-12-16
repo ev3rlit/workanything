@@ -1,0 +1,77 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "prior",
+      "web": "Vite with hidden project folder corrected, static thumbnails",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-first-use.e2e.ts --grep 개인 작업의 템플릿|저장한 사이드바 --timeout=26000",
+      "status": {
+        "startTime": "2026-12-15T01:43:43.073Z",
+        "duration": 8430.602,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "3588f514e7abfc12e296035d152c1df6cbc57887b3932414ef563ab6effd2aa3",
+      "cases": [
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "저장한 사이드바 너비와 검색 중 입력, 좁은 화면에서 가린 대상 찾기",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "개인 작업의 템플릿을 키보드로 열고 다시 접기 · 390px",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "개인 작업의 템플릿을 키보드로 열고 다시 접기 · 1280px",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "template-before.png": "f59ff0d6a7f34306b418d354b1578c9423d1cb8cc1efee73f5725e399c4901c9"
+      }
+    },
+    {
+      "title": "after",
+      "web": "Vite with inert illustrated controls and motion settings",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-first-use.e2e.ts --grep 개인 작업의 템플릿 --timeout=26000",
+      "status": {
+        "startTime": "2026-12-15T01:45:31.594Z",
+        "duration": 6356.028,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "74687b1a5f41d01a0cf5c137b81d1580807d716f70aef0526ca452eefee49fee",
+      "cases": [
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "개인 작업의 템플릿을 키보드로 열고 다시 접기 · 390px",
+          "status": "passed"
+        },
+        {
+          "file": "ade-first-use.e2e.ts",
+          "title": "개인 작업의 템플릿을 키보드로 열고 다시 접기 · 1280px",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "template-phone.png": "6c7f6ce994933f5450c4f3ce04bb7357c482a78d88d83f8a6b7126a1fb222897",
+        "template-desktop.png": "651c469ea5e94a65d6a01f8a070bac68ed1586f11f2c4c5172864bbd7afd0ff6"
+      }
+    }
+  ]
+}

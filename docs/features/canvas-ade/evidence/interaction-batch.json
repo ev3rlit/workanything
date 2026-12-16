@@ -1,0 +1,351 @@
+{
+  "command": "WA_ADE_SUITE=<suite> task test:ade:ui",
+  "scope": "Separate no-login Electron profiles and .wa files, local models only when requested. Screenshots counted after checking against each run's original SHA-256 list.",
+  "ran": 14,
+  "marks": 76,
+  "screenshots": 69,
+  "runs": [
+    {
+      "suite": "catalog",
+      "at": "2026-12-15T00:41:54.831Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "1d6e477e5cba1d71edfc567ab42b9961f2967de4f8d24a8e1f38ad8d6c2e65f4",
+      "screenshots": 5,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "object: posted, downloaded, installed, created, bumped and kept old version",
+        "agent: posted, downloaded, installed, created, bumped and kept old version",
+        "skill: posted, downloaded, installed, created, bumped and kept old version",
+        "template: posted, downloaded, installed, created, bumped and kept old version",
+        "workflow: posted, downloaded, installed, created, bumped and kept old version",
+        "renderer: posted, downloaded, installed, created, bumped and kept old version",
+        "inspector: posted, downloaded, installed, created, bumped and kept old version",
+        "integration: posted, downloaded, installed, created, bumped and kept old version",
+        "domain: posted, downloaded, installed, created, bumped and kept old version",
+        "detected altered content, recognized original and installed the package created by an offline SDK consumer",
+        "no data before grant, no writes with only data grants; approved inspector 1 → 1.05, renderer 1.05, adapter 2.1",
+        "all nine prior editions uninstalled, new versions available, original objects unchanged after relaunch; file reinstallation retained original data"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "inspector",
+      "at": "2026-12-15T00:43:08.354Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "40d989fd9c85987d82389c5eb48abb0308e2697f2aec0fecae2edca1a24ff5e9",
+      "screenshots": 1,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "eight sandbox-to-wire transitions, inspector stayed read-only until explicit command permission, one key changed the slider by 0.05"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "reach",
+      "at": "2026-12-15T00:43:26.876Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "e008997e59b55ea0042a41ac12f2c1a407056546620a9a05d978a77aef8b60db",
+      "screenshots": 3,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "edge pan and blank-area picker both canceled with Escape, exact original camera, selection, zoom and document retained",
+        "canceling a multi-port choice removed only the proposed wire and restored the previous camera",
+        "dragged across two offscreen destinations without releasing the captured endpoint, stopped in the center, original route remained until drop, undo and redo kept its ID",
+        "same telemetry and rerouted link after reopening .wa"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "usability",
+      "at": "2026-12-15T00:43:58.508Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "8a1dbf4b333a1fa7c8bfd74af727f0c0df063884e2ed50f686702a62624258d7",
+      "screenshots": 10,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "one-gesture slider preview without opening an editor or selecting the card; live graph and Escape rollback, release and one-step undo",
+        "overview retains signal data, Enter focuses slider, invalid entry reverted, range and unit saved, Escape exits",
+        "smaller desktop, full-window graph, Tab containment, keyboard cursor, Escape twice and formula editing without clipped controls",
+        "palette collapsed outside search, four common actions and four groups, keyboard traversal, focus restored and synonym and Enter add an unobscured object with one undo",
+        "Ctrl or Meta+K, focus, normalized multiword aliases, exact ranking, IME guard, both add paths, one undo each",
+        "saved settings and recomputed formula survived reopen"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "extension",
+      "at": "2026-12-15T00:44:27.296Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "0f0774e2c5fea94b14182663d75b68a0ae2e43c753bc5aca7eb9523486b2ab14",
+      "screenshots": 2,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "denied a missing permission, installed the SDK-built JSON via file picker, instantiated the real sandbox in .wa",
+        "CLI metadata only; rejected stale revision and self route; documents and installed packages alone cannot disclose values",
+        "preview omits inputs and actions; Escape from the sandbox returns to the canvas without disconnecting",
+        "renderer revision edit, live fan-out to metric, persisted undo and redo",
+        "command from sandbox changed the slider; event arrived once; revocation cleared both values and blocked writes",
+        "reopen and package disable/restore kept data, dropped session grants and required re-approval"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "agent",
+      "at": "2026-12-15T00:44:53.082Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "4105bdd697237e9f99f1d725d2a5e2be3df04ce95d9d5493499743041144c560",
+      "screenshots": 2,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "reviewed bytes match real download and credential-free CLI input, private canary excluded",
+        "rejected ungranted proposal and paused response; resumed receipt matches SHA-256",
+        "actual loopback model response, free-form quality not graded",
+        "separate reviewed result, three source edges, originals intact, duplicate refused",
+        "Electron close, reopen .wa, readback result, receipt and excluded note"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "journey",
+      "at": "2026-12-15T00:45:13.997Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "e2d63d12b7e258e5cac671f66ba8cd8360cdd67fac5054f4ce3909cfa9634063",
+      "screenshots": 12,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "1 · personal project with original world, keeper description, stats, victory conditions and target interval",
+        "explicit call with one authorized WebP and original brief, previously generated ImageGen files prepared with external SDK, wrong file refused before changes, out-of-order matching by digest, original bytes re-read from project, single undo/redo",
+        "reference and three options together in focus mode; selected by arrow key; authored reason, provenance and new asset linked to the response",
+        "3–4 · selected image → procedural character → 3D view; source hashes, rotation, animation frames, material, shader and explicit scene binding",
+        "5 · same 3D model and scene explicitly reviewed by local coder alongside the authorized TS entry; accepted the literal diff separately",
+        "6–7 · Three.js compiled and ran with the selected model and new TS; keyboard movement, choice and action, no overlay controls; separate HP channel and three CSV sliders matched recorded inputs",
+        "8–10 · reviewed local model plan with seed and count → four isolated 10,000 runs, independent seed/percentile/distribution checks and an actual failure seek, playback and saved tape",
+        "11 · selected a single measured alternative by distance to the target midpoint; remeasurement signature matches, all original arms retained",
+        "12 · closed and reopened the same .wa, compared inputs, files, TS, model, recorded play, trial data and adoption reasons; no automatic execution, explicit baseline rerun matches"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "audit",
+      "at": "2026-12-15T00:46:55.268Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "2fdc6e0bd66a2bf707a1559a58646cfecc38abc361541f833c68ec1b8e8e5a22",
+      "screenshots": 14,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "27 tool types · palette, zoom, Enter and Escape, local WCAG tags, no preview buttons, control overflow and focus"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "motion",
+      "at": "2026-12-15T00:48:39.189Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "fe83fa1b19ed5a857a02f0a99cca7c1a39bd869062ab935c6f073dc48bcf7ab6",
+      "screenshots": 1,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "two delivery markers reach downstream nodes during sustained input; reduced motion and live preference changes stop movement; chart still updates, Escape and undo both restore the initial value"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "rewire",
+      "at": "2026-12-15T00:48:52.339Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "bb7346f0ac250f70841b6ba8287359f790b8af2fe841530f7a61efc99da51592",
+      "screenshots": 3,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "pointer preview kept the old publisher alive, Escape and an incompatible drop changed nothing, one undo and redo restored the same ID and live data",
+        "keyboard endpoint selection replaced the source alone, all 201 points matched x squared, the former chart stayed disconnected",
+        "the edited link, both endpoints and derived data survived an actual .wa reopen"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "compose",
+      "at": "2026-12-15T00:49:09.901Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "86feddfe5ab48951353f4c8621da7f88c0805b1c2e67933deb4875edfc882469",
+      "screenshots": 3,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "blank drop offers only state bindings; Escape leaves the document untouched, new function and connection undo in one edit",
+        "downstream graph and reverse source creation skip occupied inputs, avoid collisions and produce all 201 expected points",
+        "three new objects and typed connections survive restart, no in-object controls in preview"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "levels",
+      "at": "2026-12-15T00:49:29.184Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "0b916084864a55d1a81f54ad90277c8bf186f7700b66a3ca0976db3e82f0a09a",
+      "screenshots": 5,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "mesh keyboard orbit and full view, 360px bounded static frame with colors sampled after disposal, re-entry and release off screen",
+        "plot cursor keyboard operation and compiled TypeScript notebook, compact output-only summary and full-screen Escape hierarchy",
+        "scene only in full view, real frame copied before WebGL release, stopped correctly and explicit resume at the retained tick",
+        "restarted owner retained notebook outputs without auto-starting the scene"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "channels",
+      "at": "2026-12-15T00:49:48.893Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "8364681c5fc93b1743298cb95c14228cf4d09b7c1e2b569cafea07b1ffaa78ec",
+      "screenshots": 5,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "no preview buttons; Enter and arrow edit; preview during drag did not persist; one undo and redo",
+        "removed a live wire, stale data disappeared, drag to compatible receiver, choose one of multiple ports",
+        "keyboard connection and crosshair, live CLI update f(0.25)=sin(pi)=0 matches the graph midline",
+        "reduced motion; reopen with only port contracts and source settings persisted, graph recomputed"
+      ],
+      "passed": true
+    },
+    {
+      "suite": "rules",
+      "at": "2026-12-15T00:50:12.170Z",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "electron": "44.9.2",
+      "web": "production",
+      "hashes": {
+        "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+        "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+        "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+      },
+      "archiveSHA256": "3366c5ae12391b191854b74e364dbdee5663d1f4e502942b75e1465bb8320c55",
+      "screenshots": 3,
+      "checks": [
+        "no-login .wa, two canvases, template and CLI edit through the same owner",
+        "one-step create and undo, two ordered branches, missing input withheld output, second cable, editable numeric result and fullscreen",
+        "independent state and event routes; 1.25 → 1.30 → 1.35 → 0.25 returned -1,12,12,0 with two changes, unlinked state cleared",
+        "reopen reconstructed state without replaying an event"
+      ],
+      "passed": true
+    }
+  ]
+}

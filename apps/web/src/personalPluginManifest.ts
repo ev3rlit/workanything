@@ -1,4 +1,5 @@
 import { valid, rcompare } from "semver";
+import { manifestPorts } from "@workanything/ade-sdk";
 import { validate as validatePatch, type Operation } from "fast-json-patch";
 import { validateJsonSchema } from "./jsonSchemaValidation";
 
@@ -319,6 +320,20 @@ export async function normalizePersonalPlugin(
     throw new Error(
       "PLUGIN_PERMISSION · document.read/write만 요청할 수 있습니다",
     );
+  if (Object.hasOwn(value, "channels")) {
+    const schema = manifestPorts(value.channels);
+    if (
+      !value.renderer ||
+      !value.permissions.includes("document.read") ||
+      ([...Object.values(schema.inputs), ...Object.values(schema.outputs)].some(
+        (p) => p.mode === "command",
+      ) &&
+        !value.permissions.includes("document.write"))
+    )
+      throw Error(
+        "PLUGIN_PERMISSION · 채널에는 렌더러와 읽기 권한, 명령에는 쓰기 권한이 필요합니다.",
+      );
+  }
   const assets: PluginManifest["assets"] = [],
     metadata: PluginManifest["assets"] = [],
     names = new Set<string>();

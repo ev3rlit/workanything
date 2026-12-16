@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-14T18:39:51.834Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "past canvas keyboard navigation, three isolated copies of code, art, table, scene, hypothesis, plan and prompt. Distinct WebGL pairs at shared yaw and image opacity slider",
+    "whole-branch adoption preserved original game links; one conflicting hypothesis stayed blocked until selected, other fields and all branches preserved after reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "18d95a5ad310d0ac367efb598d755efd085dd886a910385811aabf945f9c433a",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+    "past-canvas.png": "a968b2e5d444009cbde82ed5a8d6f37edad2391bfbf1511b833cfd50823326ed",
+    "branch-models.png": "5c29da317742439d2fc85641d6b6fbebfce70c2f49d1fb04fdb8d8805ef1ed84",
+    "branch-overlays.png": "1325c41a4b908742c246b92e26048907030327713c4f473784c4317514572717",
+    "branch-conflict.png": "86d628f3ecd51e557a66be6ff23b8420f9e1996c412ae064bf17e2eddcc4ffd9"
+  },
+  "electron": "44.9.2",
+  "base": "d184714eb4083b30e35c6c3c3c98a4b7699e8287066ae53fd7551dd20abb9e10",
+  "variants": [
+    {
+      "name": "아침",
+      "entry": "ba7fd896-4e1d-4296-ba7e-81180fb0997b",
+      "hashes": [
+        "58ec145a40b8c60638f6c3ebd43dc2be5b2e23361261e169006a2eb35235fa18",
+        "d6af406bb3992435ec7679c08c2ad3e07f46c495b6c80ccfacdcef4e986adc08"
+      ],
+      "source": "155491c5-b44d-4cfc-a47d-99120208b226",
+      "math": "ef56415a-3d4e-49e1-90bc-91aada344e85"
+    },
+    {
+      "name": "한낮",
+      "entry": "c0dc878b-c80d-4717-9ace-33eab5b6d755",
+      "hashes": [
+        "6e1265caa3dde271bfe184658fe944be39a8b7d2f0ef15c95321da11a497e8fd",
+        "31c977a0295245cb4cd73cd31e0f2de35c54a9173e7f87a1a8b664182abab9e9"
+      ],
+      "source": "b037bec5-0f34-41af-883f-329bd560a5b0",
+      "math": "0c2617ae-f804-404e-9a92-532be773f85f"
+    },
+    {
+      "name": "해질녘",
+      "entry": "1eca6871-4e5d-42d2-ab18-c4a037287912",
+      "hashes": [
+        "6e1265caa3dde271bfe184658fe944be39a8b7d2f0ef15c95321da11a497e8fd",
+        "6bc1b021b7d9f87117f67afb172439f8024fe4248dedc5c68b117b24358c8887"
+      ],
+      "source": "e6f5416c-397f-4d02-8828-73171aed2464",
+      "math": "1f2a4477-6172-4e44-b24f-aa1091bef648"
+    }
+  ],
+  "passed": true
+}

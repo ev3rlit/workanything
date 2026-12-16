@@ -1,0 +1,1903 @@
+{
+  "at": "2026-12-15T01:40:48.972Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "27 tool types · palette, zoom, Enter and Escape, local WCAG tags, no preview buttons, control overflow and focus"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "8b411ab06575b230297d208c1121c62a309a0a8b4c88851e71e4414d5ce55228",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "7cf5ae96e2d5646fffd2104f072daede442a03a1676baf0f51c35518642d9e4f",
+    "audit-formula.png": "60594af7fcea8e52f191a1dee7b340d24384e2294d41125a8c1e300d53ba3fb3",
+    "audit-agent.png": "e3746b7101cafff6be78460de71237e683395fb8ee50a79e0bcb9701d6303349",
+    "audit-simulation.png": "63198fd574e033a22a77c43319e482dc572c6159182294b84d2b7023c435dc05",
+    "audit-workflow.png": "435d18efd29d6648042baf5993bd2ab4e030ffdebb4a42f83402d5ae42702079",
+    "audit-history.png": "05eae9fe578641d5656e7134774f83c11abc86348166082b8d0008076c2d775c",
+    "audit-verification.png": "b67cc0b2aa2de6d45c96c145055aec9779bcfd94fd67a1ad345ca59b2e8dadc6",
+    "audit-document.png": "aef93627605ba1aed2d09ecc01bb2602ae31f3d15cecc19f476cec49f2f3aa0d",
+    "audit-application.png": "24cbd1665ed1fe64cc8a912ad1a7eaf0e4304c4f568527fb3d1e96853b26ea54",
+    "audit-timeline.png": "d1205242434d8255f4c2d9897d3179848239938c90fb285de470bb074ca4ec37",
+    "audit-planning.png": "b856f176563dcde489b3af19d481c788ac1150be2079189862199452867e0385",
+    "audit-laboratory.png": "7ed5f63905b71a0f9e42f46a5ebb5af2de5ba6f0d74cbbed14d51068bb55b0c8",
+    "audit-architecture.png": "1038f3105b7839a8a9f0dd19686bf8275c20c547274d5f9a47708ea4d2dede62",
+    "audit-devices.png": "839fdd345d2cedac875ee332bf3a92031329150779324f7713a1732f66aa1e41",
+    "audit-marketplace.png": "ca1846cd2082823391ae61ef6d49bc9b9daf606fbb0059071384a171b3ee5fe5"
+  },
+  "electron": "44.9.2",
+  "audit": {
+    "version": "4.14.1",
+    "levels": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "size": [
+      1000,
+      720
+    ],
+    "states": {
+      "parameter": {
+        "preview": {
+          "level": "preview",
+          "width": 242,
+          "height": 130,
+          "buttons": 0,
+          "controls": 1,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 11,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 83,
+          "height": 45,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 232,
+          "height": 125,
+          "buttons": 1,
+          "controls": 3,
+          "clipped": [],
+          "focus": "매개변수",
+          "overflow": [],
+          "passedRules": 13,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 1,
+          "controls": 3,
+          "clipped": [],
+          "focus": "매개변수",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "formula": {
+        "preview": {
+          "level": "preview",
+          "width": 258,
+          "height": 130,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 88,
+          "height": 45,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 258,
+          "height": 130,
+          "buttons": 1,
+          "controls": 4,
+          "clipped": [],
+          "focus": "함수 식",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 1,
+          "controls": 4,
+          "clipped": [],
+          "focus": "함수 식",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "metric": {
+        "preview": {
+          "level": "preview",
+          "width": 398,
+          "height": 262,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 2,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 136,
+          "height": 90,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 348,
+          "height": 229,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": "metric",
+          "overflow": [],
+          "passedRules": 2,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": "메트릭",
+          "overflow": [],
+          "passedRules": 10,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "decision": {
+        "preview": {
+          "level": "preview",
+          "width": 358,
+          "height": 296,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 123,
+          "height": 101,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 358,
+          "height": 296,
+          "buttons": 4,
+          "controls": 5,
+          "clipped": [],
+          "focus": "A 입력",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 4,
+          "controls": 5,
+          "clipped": [],
+          "focus": "규칙",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "profiler": {
+        "preview": {
+          "level": "preview",
+          "width": 488,
+          "height": 328,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 167,
+          "height": 112,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 381,
+          "height": 256,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "측정 대상",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "프로파일러",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "game": {
+        "preview": {
+          "level": "preview",
+          "width": 798,
+          "height": 448,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 273,
+          "height": 153,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 798,
+          "height": 448,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": "game",
+          "overflow": [],
+          "passedRules": 10,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": "달빛 정원",
+          "overflow": [],
+          "passedRules": 10,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "gameEditor": {
+        "preview": {
+          "level": "preview",
+          "width": 366,
+          "height": 514,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 125,
+          "height": 176,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 366,
+          "height": 514,
+          "buttons": 1,
+          "controls": 2,
+          "clipped": [],
+          "focus": "select",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 1,
+          "controls": 2,
+          "clipped": [],
+          "focus": "게임 편집기",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "agent": {
+        "preview": {
+          "level": "preview",
+          "width": 448,
+          "height": 498,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 153,
+          "height": 170,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 448,
+          "height": 498,
+          "buttons": 6,
+          "controls": 15,
+          "clipped": [],
+          "focus": "목표",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 6,
+          "controls": 15,
+          "clipped": [],
+          "focus": "목표",
+          "overflow": [],
+          "passedRules": 18,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "simulation": {
+        "preview": {
+          "level": "preview",
+          "width": 638,
+          "height": 508,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 218,
+          "height": 174,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 638,
+          "height": 508,
+          "buttons": 5,
+          "controls": 22,
+          "clipped": [],
+          "focus": "select",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 5,
+          "controls": 22,
+          "clipped": [],
+          "focus": "전투 실험실",
+          "overflow": [],
+          "passedRules": 18,
+          "palette": [
+            {
+              "pair": "#606b7b/#ffffff",
+              "ratio": 5.403
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 4,
+              "nodes": [
+                {
+                  "selector": ".ade-row:nth-child(1) > label:nth-child(1)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": ".ade-row:nth-child(1) > label:nth-child(2)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": ".ade-row:nth-child(1) > label:nth-child(3)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": ".ade-row:nth-child(1) > label:nth-child(4)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "workflow": {
+        "preview": {
+          "level": "preview",
+          "width": 638,
+          "height": 508,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 218,
+          "height": 174,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 638,
+          "height": 508,
+          "buttons": 5,
+          "controls": 10,
+          "clipped": [],
+          "focus": "연결 흐름",
+          "overflow": [],
+          "passedRules": 14,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 5,
+          "controls": 10,
+          "clipped": [],
+          "focus": "실행 흐름",
+          "overflow": [],
+          "passedRules": 17,
+          "palette": [
+            {
+              "pair": "#606b7b/#ffffff",
+              "ratio": 5.403
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": ".ade-row:nth-child(2) > label:nth-child(1)",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "history": {
+        "preview": {
+          "level": "preview",
+          "width": 638,
+          "height": 508,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 218,
+          "height": 174,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 638,
+          "height": 508,
+          "buttons": 5,
+          "controls": 9,
+          "clipped": [],
+          "focus": "시점 이름",
+          "overflow": [],
+          "passedRules": 19,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 5,
+          "controls": 9,
+          "clipped": [],
+          "focus": "버전 · 분기",
+          "overflow": [],
+          "passedRules": 19,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "verification": {
+        "preview": {
+          "level": "preview",
+          "width": 488,
+          "height": 420,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 167,
+          "height": 144,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 488,
+          "height": 420,
+          "buttons": 7,
+          "controls": 8,
+          "clipped": [],
+          "focus": "검증 대상",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 7,
+          "controls": 8,
+          "clipped": [],
+          "focus": "검증 대상",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "intelligence": {
+        "preview": {
+          "level": "preview",
+          "width": 518,
+          "height": 410,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 177,
+          "height": 140,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 518,
+          "height": 410,
+          "buttons": 6,
+          "controls": 8,
+          "clipped": [],
+          "focus": "탐색 기준",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 6,
+          "controls": 8,
+          "clipped": [],
+          "focus": "프로젝트 탐색",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "document": {
+        "preview": {
+          "level": "preview",
+          "width": 529,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 181,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 529,
+          "height": 522,
+          "buttons": 3,
+          "controls": 6,
+          "clipped": [],
+          "focus": "문서 내용",
+          "overflow": [],
+          "passedRules": 17,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 6,
+          "clipped": [],
+          "focus": "실행 문서",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "application": {
+        "preview": {
+          "level": "preview",
+          "width": 538,
+          "height": 478,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 184,
+          "height": 164,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 538,
+          "height": 478,
+          "buttons": 2,
+          "controls": 5,
+          "clipped": [],
+          "focus": "내보내기 형식",
+          "overflow": [],
+          "passedRules": 13,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 5,
+          "clipped": [],
+          "focus": "앱 내보내기",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [
+            {
+              "pair": "#606b7b/#ffffff",
+              "ratio": 5.403
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 1,
+              "nodes": [
+                {
+                  "selector": "fieldset > label",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "generator": {
+        "preview": {
+          "level": "preview",
+          "width": 482,
+          "height": 406,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 165,
+          "height": 139,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 482,
+          "height": 406,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "만들 도구",
+          "overflow": [],
+          "passedRules": 13,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "만들 도구",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "model": {
+        "preview": {
+          "level": "preview",
+          "width": 668,
+          "height": 492,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 229,
+          "height": 168,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 668,
+          "height": 492,
+          "buttons": 3,
+          "controls": 3,
+          "clipped": [],
+          "focus": "ade-file-open",
+          "overflow": [],
+          "passedRules": 10,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 3,
+          "clipped": [],
+          "focus": "ade-file-open",
+          "overflow": [],
+          "passedRules": 13,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "art": {
+        "preview": {
+          "level": "preview",
+          "width": 618,
+          "height": 510,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 212,
+          "height": 175,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 618,
+          "height": 510,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "ade-file-open",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 5,
+          "clipped": [],
+          "focus": "ade-file-open",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "timeline": {
+        "preview": {
+          "level": "preview",
+          "width": 678,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 232,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 562,
+          "height": 433,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "타임라인 편집",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "타임라인 편집",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "planning": {
+        "preview": {
+          "level": "preview",
+          "width": 665,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 228,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 665,
+          "height": 522,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "기획 작업",
+          "overflow": [],
+          "passedRules": 13,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "기획 · 제품",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "math": {
+        "preview": {
+          "level": "preview",
+          "width": 599,
+          "height": 522,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 205,
+          "height": 179,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 599,
+          "height": 522,
+          "buttons": 2,
+          "controls": 11,
+          "clipped": [],
+          "focus": "수학 작업",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [
+            {
+              "pair": "#202631/#ffffff",
+              "ratio": 15.184
+            },
+            {
+              "pair": "#606b7b/#ffffff",
+              "ratio": 5.403
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 15,
+              "nodes": [
+                {
+                  "selector": ".katex-base:nth-child(2) > .mbin",
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters"
+                },
+                {
+                  "selector": ".katex-base:nth-child(4) > .mbin",
+                  "reason": "Fix any of the following:\n  Element content contains only non-text characters"
+                },
+                {
+                  "selector": "text[x=\"43\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"103.25\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 11,
+          "clipped": [],
+          "focus": "수학 · 연구",
+          "overflow": [],
+          "passedRules": 16,
+          "palette": [
+            {
+              "pair": "#606b7b/#ffffff",
+              "ratio": 5.403
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 6,
+              "nodes": [
+                {
+                  "selector": "text[x=\"223.75\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"284\"]",
+                  "reason": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                },
+                {
+                  "selector": "text[x=\"344.25\"]",
+                  "reason": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                },
+                {
+                  "selector": "text[x=\"404.5\"]",
+                  "reason": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "laboratory": {
+        "preview": {
+          "level": "preview",
+          "width": 654,
+          "height": 514,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 224,
+          "height": 176,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 565,
+          "height": 444,
+          "buttons": 1,
+          "controls": 3,
+          "clipped": [],
+          "focus": "데이터 작업",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 1,
+          "controls": 3,
+          "clipped": [],
+          "focus": "데이터 분석",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "scenario": {
+        "preview": {
+          "level": "preview",
+          "width": 652,
+          "height": 440,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 223,
+          "height": 151,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 652,
+          "height": 440,
+          "buttons": 2,
+          "controls": 10,
+          "clipped": [],
+          "focus": "실험 모델",
+          "overflow": [],
+          "passedRules": 19,
+          "palette": [
+            {
+              "pair": "#202631/#ffffff",
+              "ratio": 15.184
+            },
+            {
+              "pair": "#606b7b/#ffffff",
+              "ratio": 5.403
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 21,
+              "nodes": [
+                {
+                  "selector": "text[x=\"44\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"151\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"262\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[x=\"304\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 10,
+          "clipped": [],
+          "focus": "시뮬레이션",
+          "overflow": [],
+          "passedRules": 19,
+          "palette": [
+            {
+              "pair": "#202631/#ffffff",
+              "ratio": 15.184
+            },
+            {
+              "pair": "#606b7b/#ffffff",
+              "ratio": 5.403
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 19,
+              "nodes": [
+                {
+                  "selector": "text[x=\"44\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"151\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[x=\"262\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[x=\"304\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "architecture": {
+        "preview": {
+          "level": "preview",
+          "width": 592,
+          "height": 482,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 0,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 203,
+          "height": 165,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 592,
+          "height": 482,
+          "buttons": 4,
+          "controls": 13,
+          "clipped": [],
+          "focus": "공간 보기",
+          "overflow": [],
+          "passedRules": 18,
+          "palette": [
+            {
+              "pair": "#637389/#ffffff",
+              "ratio": 4.834
+            },
+            {
+              "pair": "#374353/#ffffff",
+              "ratio": 10.047
+            },
+            {
+              "pair": "#5b6c80/#ffffff",
+              "ratio": 5.382
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 8,
+              "nodes": [
+                {
+                  "selector": "text[x=\"45\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[x=\"32\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+                },
+                {
+                  "selector": "text[y=\"31.4346875\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"35.17203125\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ]
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 4,
+          "controls": 13,
+          "clipped": [],
+          "focus": "평면도 · 공간",
+          "overflow": [],
+          "passedRules": 18,
+          "palette": [
+            {
+              "pair": "#374353/#ffffff",
+              "ratio": 10.047
+            },
+            {
+              "pair": "#5b6c80/#ffffff",
+              "ratio": 5.382
+            }
+          ],
+          "violations": [],
+          "incomplete": [
+            {
+              "rule": "color-contrast",
+              "impact": "serious",
+              "count": 6,
+              "nodes": [
+                {
+                  "selector": "text[y=\"31.4346875\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"35.17203125\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"17.4346875\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                },
+                {
+                  "selector": "text[y=\"21.17203125\"]",
+                  "reason": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+                }
+              ]
+            }
+          ],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "devices": {
+        "preview": {
+          "level": "preview",
+          "width": 584,
+          "height": 434,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 200,
+          "height": 149,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 584,
+          "height": 434,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "기기 작업",
+          "overflow": [],
+          "passedRules": 14,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 4,
+          "clipped": [],
+          "focus": "실행 기기",
+          "overflow": [],
+          "passedRules": 17,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "marketplace": {
+        "preview": {
+          "level": "preview",
+          "width": 496,
+          "height": 450,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 170,
+          "height": 154,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 496,
+          "height": 450,
+          "buttons": 3,
+          "controls": 4,
+          "clipped": [],
+          "focus": "확장 검색",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 3,
+          "controls": 4,
+          "clipped": [],
+          "focus": "확장 검색",
+          "overflow": [],
+          "passedRules": 15,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      },
+      "record": {
+        "preview": {
+          "level": "preview",
+          "width": 408,
+          "height": 288,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "passedRules": 1,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "overview": {
+          "level": "overview",
+          "width": 140,
+          "height": 99,
+          "buttons": 0,
+          "controls": 0,
+          "clipped": [],
+          "focus": null,
+          "overflow": [],
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "edit": {
+          "level": "edit",
+          "width": 408,
+          "height": 288,
+          "buttons": 2,
+          "controls": 2,
+          "clipped": [],
+          "focus": "record",
+          "overflow": [],
+          "passedRules": 10,
+          "palette": [],
+          "violations": [],
+          "incomplete": []
+        },
+        "full": {
+          "level": "full",
+          "width": 1000,
+          "height": 720,
+          "buttons": 2,
+          "controls": 2,
+          "clipped": [],
+          "focus": "실행 기록",
+          "overflow": [],
+          "passedRules": 12,
+          "palette": [],
+          "violations": [],
+          "incomplete": [],
+          "tab": true
+        },
+        "returnFocus": true
+      }
+    }
+  },
+  "passed": true
+}

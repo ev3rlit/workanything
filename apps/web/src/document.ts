@@ -1759,6 +1759,7 @@ export class DocumentSession {
   async prepareImage(
     value: CanvasObject,
     before?: CanvasObject,
+    fitIn?: { width: number; height: number },
   ): Promise<CanvasObject> {
     if (!needsImageInput(value, before)) return value;
     if (this.disposed || !this.editable || this.viewOnly)
@@ -1786,6 +1787,7 @@ export class DocumentSession {
           .url;
       },
       before,
+      fitIn,
     );
     if (
       this.disposed ||

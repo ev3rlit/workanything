@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-14T22:59:21.770Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "explicit call with one authorized WebP and original brief, previously generated ImageGen files prepared with external SDK, wrong file refused before changes, out-of-order matching by digest, original bytes re-read from project, single undo/redo",
+    "reference and three options together in focus mode; selected by arrow key; authored reason, provenance and new asset linked to the response",
+    "same selection, receipt, three original responses and authorized reference after reopening"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "8d25aee2ea29fc523a4f261bdfa51a0a3886371658875499e348ec2051a040ea",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "art-review-request.json": "6e4acd1f0a6daedf5932539a4c0cca5ca881871a0ada5c704502f6136b961c75",
+    "response-compare.png": "90a7c57ea75da8c4e805a7cd2dc98370f67ace992a99b7d9764cbfe4712acbbd",
+    "response-chosen.png": "accacf1322f1da59b9a1e61d6873b3c32884d9030b9afc42fb173380669d7a3e",
+    "response-art.png": "0acb4fcb74e0d185a833b5124aa6ebd90340c2df32a1062e045b268801a8cf6d"
+  },
+  "electron": "44.9.2",
+  "art": {
+    "source": "cbaed2dc891342d107d3c5e0aa91c767fb27f232336644f7bce06fe3b0052e6b",
+    "authorizedWebP": "312a44471ff631dab0329fdd8bc43173e2b12d0484cdd9b868a79d68df3818f0",
+    "provider": "ImageGen · reused original files; no fresh generation",
+    "files": [
+      "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+      "312867b71a418b5e0e53be870d98ae1d6546ae21962786c41c4f45cf6dd4aa30"
+    ],
+    "choice": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+    "note": "작은 화면에서도 노란 실루엣이 배경과 구분된다."
+  },
+  "passed": true
+}

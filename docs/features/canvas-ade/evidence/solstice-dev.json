@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-16T03:25:12.751Z",
+  "mode": "canvas",
+  "hashes": {
+    "solstice.node": "c069602214444565661c35082428f53b622575840113d2dd8e845841cccc08a4",
+    "canvas.png": "5f2d45d94ffb5bc7fecf7c13caa3e854eed41182c12ebe9362c2ea886f27d66d",
+    "evening.png": "557ccb6c63f3c36c466a2155a0c684d436996b90e8c1cdf99c33b88087cce7e2",
+    "orrery.png": "ffdaf3623a11010feb484f11cd12438d33df2abeb5c67d25908f9857d0eb29d1",
+    "bridge.png": "91af5455a0bc320a78be127e50d8ebf0879f089a8a8a12dfe7ccbeedc782c622",
+    "home.png": "88ab952d6f567be8c93cb72469ff99d798b15f9934eec68f88be3d998ea899e3",
+    "study-day.png": "090e0cdff6d3407b27713ff269638a4a5f51eef72c8a06c53daf1b38ff6806dc",
+    "study-night.png": "97bd1dc2c95f920e0a24fbd62d01a10a0a5b868fc9a35028a2e58de5fa909126",
+    "study.png": "30427cd486bd1c7fe77b8d0ee00e5e4f5db1da2770e92601f62bbd22e464c392",
+    "views.png": "02bab328bdb2b4806331b159996084f686b3380f5bd14306c2eeb48a16bfc99a",
+    "Solstice.wa": "c461a58addd29ef972640e8d8e561966062df12e4223fb04c32f662494e388d3",
+    "reopen.png": "fd232865143b69ec7defdafc29aec7be84415668c2fb0a322b0ee88374dabf43",
+    "reopened-views.png": "f4fc85e95bbdc149d010f046f298cdff1d5f0027e0bb745bb153ebfc190a9270"
+  },
+  "checks": [
+    "Palette created a live native object in a new personal .wa",
+    "Pointer, wheel and automatic flight changed actual Metal eye, direction and FOV",
+    "Edit, night, full screen, orrery, walk and escape",
+    "CLI created the scene graph and listed the three saved wa.number/v1 links",
+    "Second canvas with live dusk input, separate Metal GPU and submission-rate metrics",
+    "Saved four distinct opening views and kept local camera movement out of the project",
+    "Saved and independently reopened the same .wa object",
+    "Both signal links and the saved lighting input resumed after restarting Electron",
+    "Four assigned opening cameras and their light settings survived the restart"
+  ],
+  "errors": [],
+  "desktop": {
+    "electron": "44.9.2",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": false
+  },
+  "day": 140,
+  "night": 74,
+  "focusWidth": 2560,
+  "study": {
+    "day": 140,
+    "night": 73,
+    "samples": [
+      {
+        "gpu": 4.7861,
+        "fps": 29.2512
+      },
+      {
+        "gpu": 4.5781,
+        "fps": 29.2797
+      },
+      {
+        "gpu": 4.4292,
+        "fps": 30.0413
+      },
+      {
+        "gpu": 4.8695,
+        "fps": 30.6984
+      },
+      {
+        "gpu": 4.6569,
+        "fps": 29.8507
+      },
+      {
+        "gpu": 4.819,
+        "fps": 29.5741
+      }
+    ]
+  },
+  "notes": {
+    "768": {
+      "count": 245,
+      "gpuMs": 2.903,
+      "elapsedP50": 4.075,
+      "elapsedP95": 5.351,
+      "metalMax": 227147776
+    },
+    "1280": {
+      "count": 468,
+      "gpuMs": 4.544,
+      "elapsedP50": 5.86,
+      "elapsedP95": 9.409,
+      "metalMax": 263880704
+    },
+    "1920": {
+      "count": 172,
+      "gpuMs": 7.6,
+      "elapsedP50": 8.694,
+      "elapsedP95": 11.954,
+      "metalMax": 334577664
+    },
+    "2560": {
+      "count": 407,
+      "gpuMs": 9.401,
+      "elapsedP50": 10.796,
+      "elapsedP95": 14.552,
+      "metalMax": 341016576
+    }
+  }
+}

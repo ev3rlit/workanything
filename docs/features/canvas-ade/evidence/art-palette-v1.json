@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-14T21:12:46.601Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "development",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "selected another project canvas, excluded its private guide, copied the versioned reference and criteria into the active canvas",
+    "ComfyUI on CPU loaded two user-selected PNGs, blended at 50%, preview stayed private until adoption; reference checksums matched",
+    "seeded text-to-image sampling (SD 1.5, 384 square, 14 Euler steps), guide terms and palette included, no raw image or unselected guide in text workflow",
+    "independent region, palette and aspect comparison returned failed; human approval remains separate",
+    "same prompt, seed, 14 steps and threshold with VAE-encoded guide at 0.35, feathered face mask reduced portrait error to 4.10; total failed",
+    "independent generated assets and prompt history survived restart; machine credentials did not"
+  ],
+  "errors": [],
+  "hashes": {
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "image-library.png": "4fc68ea64371faa979f2355ccd5a1fde36aa4b45e8372079482bac8959314a35",
+    "image-comfy.png": "008997a2aa78ebb86ab7fcb356d5c20bb8912fa12b7f1766a734c57205912e14",
+    "image-criteria.png": "9f4eeb6d344245a45e6432ce239a3e1b5141fbcf70229af8cf1c0560aa89fa93",
+    "image-generated.png": "182861e8ce103e01337af5823ee7fe9b4461ab8630b1d2f3adc1dcf85f0635c1",
+    "image-variation.png": "38678d78cb671f78ba50a464a00dfc49f8fdb052da798612dee3244af68ac046",
+    "image-evaluation.png": "d305f2122da85d073829077510f8db8e85d81c2139f8256701ec9cd0b4d2a3f8",
+    "image-provenance.png": "902902d63070fe7675f018a9f6a3a0501f5ed8b6ce7ee65477e24175f3cc7c20"
+  },
+  "electron": "44.9.2",
+  "blend": {
+    "amount": 0.5,
+    "color": "#61be94",
+    "elapsedMs": 616,
+    "engine": "ComfyUI",
+    "guide": "fc023c8d-3d22-4b94-a693-d0fec7e92b19",
+    "keep": null,
+    "negative": "",
+    "prompt": "",
+    "recipe": "blend",
+    "reference": "ab3a436d93b9c925863fd32e7a01ff05bf6ac5b5bd2327d340a49fbef2888a03",
+    "result": "2114e956374447c66525be350c540b5a585087894a241d4f7719d2f5e95010cb",
+    "seed": 0,
+    "side": 256,
+    "source": "80db7bcfa65ae3c622358b3626b4a73d622762621a81d14fd2912c469a8d6b6a",
+    "steps": 1,
+    "version": "0.48.2",
+    "workflow": [
+      "LoadImage",
+      "ImageScale",
+      "LoadImage",
+      "ImageScale",
+      "ImageBlend",
+      "SaveImage"
+    ]
+  },
+  "render": {
+    "amount": 0.5,
+    "color": "#61be94",
+    "elapsedMs": 23383,
+    "engine": "ComfyUI",
+    "guide": "fc023c8d-3d22-4b94-a693-d0fec7e92b19",
+    "keep": null,
+    "model": "SD 1-5",
+    "negative": "text, logo, watermark, collage, noise",
+    "prompt": "A single cute forest spirit with a mint green hood, full body handcrafted toy sculpture, centered, soft studio lighting, smooth blue background\n새싹\n얼굴 · dark navy oval face with two glowing golden eyes\n비율 · two heads tall\n의상 · teal sprout hood and cape\n표현 · soft clay miniature\n색상 · #61be94 #e6bd58 #244768",
+    "recipe": "generate",
+    "reference": null,
+    "result": "b565602e82ffa003b7a2c8f7542babd73d9daf7a3ea060710a4993b38ce4f37e",
+    "seed": 513,
+    "side": 384,
+    "source": null,
+    "steps": 14,
+    "version": "0.48.2",
+    "workflow": [
+      "CheckpointLoaderSimple",
+      "CLIPTextEncode",
+      "CLIPTextEncode",
+      "EmptyLatentImage",
+      "KSampler",
+      "VAEDecode",
+      "SaveImage"
+    ]
+  },
+  "style": {
+    "status": "failed",
+    "measurements": {
+      "aspect": 0,
+      "clothing": 53.96221923828125,
+      "maximum": 73.70447737028739,
+      "palette": 73.70447737028739,
+      "portrait": 56.88531494140625
+    }
+  },
+  "variation": {
+    "amount": 0.35,
+    "color": "#61be94",
+    "elapsedMs": 20343,
+    "engine": "ComfyUI",
+    "guide": "fc023c8d-3d22-4b94-a693-d0fec7e92b19",
+    "keep": [
+      0.25,
+      0.25,
+      0.74,
+      0.54
+    ],
+    "model": "SD 1-5",
+    "negative": "text, logo, watermark, collage, noise",
+    "prompt": "A single cute forest spirit with a mint green hood, full body handcrafted toy sculpture, centered, soft studio lighting, smooth blue background\n새싹\n얼굴 · dark navy oval face with two glowing golden eyes\n비율 · two heads tall\n의상 · teal sprout hood and cape\n표현 · soft clay miniature\n색상 · #61be94 #e6bd58 #244768",
+    "recipe": "variation",
+    "reference": "ab3a436d93b9c925863fd32e7a01ff05bf6ac5b5bd2327d340a49fbef2888a03",
+    "result": "2182c9272bf8c0b93a4b11ab43c8a752aba5730b560367f9b95f9711eccf9f4d",
+    "seed": 513,
+    "side": 384,
+    "source": null,
+    "steps": 14,
+    "version": "0.48.2",
+    "workflow": [
+      "CheckpointLoaderSimple",
+      "CLIPTextEncode",
+      "CLIPTextEncode",
+      "LoadImage",
+      "ImageScale",
+      "VAEEncode",
+      "KSampler",
+      "VAEDecode",
+      "SolidMask",
+      "FeatherMask",
+      "SolidMask",
+      "MaskComposite",
+      "ImageCompositeMasked",
+      "SaveImage"
+    ]
+  },
+  "variantStyle": {
+    "status": "failed",
+    "measurements": {
+      "aspect": 0,
+      "clothing": 16.433349609375,
+      "maximum": 58.23544273364169,
+      "palette": 58.23544273364169,
+      "portrait": 4.09930419921875
+    }
+  },
+  "passed": true
+}

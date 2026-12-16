@@ -1,0 +1,164 @@
+{
+  "at": "2026-12-14T15:42:00.963Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "three TS build, actual key input, pause, bound CSV/HP readback, scene, profile, saved tape, stop and fresh reconnect",
+    "excalibur TS build, actual key input, pause, bound CSV/HP readback, scene, profile, saved tape, stop and fresh reconnect",
+    "babylon TS build, actual key input, pause, bound CSV/HP readback, scene, profile, saved tape, stop and fresh reconnect",
+    "three reopened replay checkpoints, final position and HP",
+    "excalibur reopened replay checkpoints, final position and HP",
+    "babylon reopened replay checkpoints, final position and HP"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "f5e4e13d35c50df22cc7a3fcbc28dc231248c4ca943bb83179d1e64bcc07a0a1",
+    "target/debug/wa-server": "2bc5badaa07e9535ddc109fcf69407d69199c0bb843774b2520064f513dcbbdd",
+    "target/debug/wa": "3a4f0719cb1ac9d3030a309874a77bdf1f01313e2b48c76abf5c9221ab138cb7",
+    "game-project.png": "b42b94e6bb2f81766c2eb37b0de360602cc79f723edf8502a32dd74bf4b8ba7c",
+    "three-running.png": "cd1b3671e1795016e9cad92a00282af885fe9350c840ca2c88d728bc4ddebd44",
+    "excalibur-running.png": "0fb5863a28bbf8ee11be4110b52c623ec267766ff938fc83e5d625d539ba28e7",
+    "babylon-running.png": "e9d91608a77345bcd630d96e0e1dc1fbdb6276a36040dad6f96b50d18aa56cc8",
+    "three-replay.png": "8d5d0245615a9af9cb0b0f1081e85cee500c0a6704134498b77237f0efd848b2",
+    "excalibur-replay.png": "faab95c9aa8942d732b99a39bc1a582d19d1cdbe66ff10784297d878f45d0aae",
+    "babylon-replay.png": "6eb0753f6ca04357c544f6c8b004b9360bdfc93fdaf97662eb6ac81467769002"
+  },
+  "electron": "44.9.2",
+  "games": [
+    {
+      "engine": "three",
+      "version": "Three.js r186",
+      "artifact": {
+        "artifactHash": "75736c9ff770275ce306525db99a642dd4dd5e51098fee7aede2511fd41f3345",
+        "sourceHash": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+        "version": "6.0.3"
+      },
+      "tick": 23,
+      "end": 36,
+      "base": 1200,
+      "hp": 1210,
+      "edited": 1210,
+      "keys": [
+        2,
+        80,
+        16,
+        0
+      ],
+      "sample": [
+        36,
+        1364191694,
+        1210,
+        883,
+        426667,
+        0,
+        1212309,
+        -853471,
+        0,
+        2,
+        97,
+        0
+      ],
+      "performance": {
+        "cpu": 0.2999999523162842,
+        "dps": 97,
+        "enemies": 1,
+        "gpu": 0.35775,
+        "hp": 1210,
+        "memory": 27.88466739654541,
+        "ms": 8.333333333333334,
+        "tick": 35
+      }
+    },
+    {
+      "engine": "excalibur",
+      "version": "Excalibur 1.0.1",
+      "artifact": {
+        "artifactHash": "75736c9ff770275ce306525db99a642dd4dd5e51098fee7aede2511fd41f3345",
+        "sourceHash": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+        "version": "6.0.3"
+      },
+      "tick": 30,
+      "end": 43,
+      "base": 1210,
+      "hp": 1150,
+      "edited": 1220,
+      "keys": [
+        2,
+        80,
+        16,
+        0
+      ],
+      "sample": [
+        43,
+        1089874844,
+        1150,
+        883,
+        1066667,
+        0,
+        1409983,
+        -722588,
+        0,
+        2,
+        97,
+        0
+      ],
+      "performance": {
+        "cpu": 0.3250000278155009,
+        "dps": 97,
+        "enemies": 1,
+        "gpu": 0.793791,
+        "hp": 1150,
+        "memory": 35.693116188049316,
+        "ms": 8.333333333333334,
+        "tick": 42
+      }
+    },
+    {
+      "engine": "babylon",
+      "version": "Babylon.js 9.39.0",
+      "artifact": {
+        "artifactHash": "75736c9ff770275ce306525db99a642dd4dd5e51098fee7aede2511fd41f3345",
+        "sourceHash": "8ed7f601b4166fbe1a057da9c3676f7adec631871a9eacc2c11b741d18728deb",
+        "version": "6.0.3"
+      },
+      "tick": 26,
+      "end": 39,
+      "base": 1220,
+      "hp": 1160,
+      "edited": 1230,
+      "keys": [
+        2,
+        80,
+        16,
+        0
+      ],
+      "sample": [
+        39,
+        1089874844,
+        1160,
+        883,
+        1066667,
+        0,
+        1447676,
+        -703443,
+        0,
+        2,
+        97,
+        0
+      ],
+      "performance": {
+        "cpu": 0.8083333174387614,
+        "dps": 97,
+        "enemies": 1,
+        "gpu": 0.684374,
+        "hp": 1160,
+        "memory": 56.1505241394043,
+        "ms": 8.416666666666666,
+        "tick": 38
+      }
+    }
+  ],
+  "passed": true
+}

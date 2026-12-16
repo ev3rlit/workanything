@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-14T18:46:26.776Z",
+  "client": "darwin arm64",
+  "node": "v22.16.0",
+  "hosting": "local",
+  "cli": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+  "meter": "653a765719ab2dae5328e19ff63a7438a1cf71cbc3a506539e7402d031907a39",
+  "web": "production",
+  "checks": [
+    "two authenticated browser contexts edited the input and function concurrently, converged on the plot; one author's undo preserved the other edit",
+    "package fields and edits synchronized, grants and sampled output stayed local, independent undo, redo and explicit command verified",
+    "offline formula merged with online slider, stale value cleared, old access not reused",
+    "live downgrade cleared access and blocked changes; revocation hid the document and rejected peer REST and CLI requests",
+    "stopped and restarted owner, merged in-flight edits, retained denial until explicit re-grant",
+    "earlier formula and input captured, three-sample failure retained, independent collaborator slider survived single-object restore, each user's undo, past branch remapped both channel endpoints",
+    "owner authored tool, second user updated live curve and applied all 300 cells. Viewer cannot change or apply, recalculates read-only, earlier table remains fixed.",
+    "session link stays in member profile, credential URL rejected, local test target has no opener/referrer and is absent from request and document",
+    "optional local model, collaborator project ACL and private object filtering, wrong actor denied, reviewed result synchronized without device endpoint",
+    "the same local-model result survived backup into a fresh store without any subsequent AI call",
+    "stopped backup restored to a fresh store, same object SHA-256, new browser reactivated installed renderer only on grant"
+  ],
+  "errors": [],
+  "hashes": {
+    "team-sender.png": "2d2ebfd656270997250b6152dcbb59f690595bb33b36c0be92f810f906b71a4e",
+    "team-receiver.png": "e2b13016f9302112cecd5e00ca8a09bf448a8895049b9e3158a0a5276c773d58",
+    "team-offline.png": "70f7defa50ca19085bf942643759b5ba024c0d78409a2ba243cefd6847b21229",
+    "team-revocation.png": "ce2f03e8c97a54b2062d92d328e6cc68cfc4781372477b96cd4223857bb5acb6",
+    "team-counterexample.png": "f326c73f4e77e1565e77978a930dd1c8110017386634e090c6906b216e6bd132",
+    "team-history.png": "dec5b05011b08aabaed8d383fba8d52dbe47cdfd1751ae76a7734ac8e1646bf7",
+    "team-fork.png": "b49a79b29303950975501808cbf3af838b4e9596dad171150f5a9cc8cf5bb932",
+    "team-generator.png": "a78e67be62a05b978f2d04156b2f9abcf2f29b93da564e9938bafa9a54658dfe",
+    "team-same-title.png": "14e82714b729f2e627fa13beaaf33f0b5b7efd9737b1689a3f41da33db3d3760",
+    "host-model.png": "13876657e0fc761410b9ac07fa9827fca2be5af70f4c5181d9bc94caecd639aa",
+    "team-restored.png": "7574dd4de4783c4929d45fcc4425120bef23a0b84f47339f79c094d9978aa213"
+  },
+  "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+  "server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+  "index": "bd49015cedb054be5c933a24c4dc72b89b5e02f32dcf4827c5f59fb028869e0b",
+  "browser": "156.0.8078.4",
+  "timeline": {
+    "failure": "b319bdb6-9341-4305-829a-2c10bee0754c",
+    "digest": "35f68c16d354004a01354375bdf76780a98201fc2226438e8c0205a6d52ca973",
+    "snapshot": "14dd8085cd04b914f3c4e0b80ddf5b473e3e91d79908b118579ce5ac6ebf5e1f",
+    "counterexample": {
+      "left": -1,
+      "right": 0,
+      "x": 0
+    },
+    "branch": "a500e2ad-cdaa-4bcc-b1d9-0ee6431881ad",
+    "unrelatedValue": 3.35
+  },
+  "generator": {
+    "id": "c04383fa-8b2c-453a-a3c2-6676df87d7d8",
+    "table": "74f51bb0-9308-4007-9ba8-01783d219b52",
+    "rows": 100,
+    "sha256": "a73c835bafe11b0575341c747af697f7578b5307a9326d7bd4e7b0078ad946b0",
+    "growth": 1.25
+  },
+  "optionalModel": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "objectId": "ade-result-9cddb15e-8fba-4cf1-afbc-731183bab78d",
+    "inputDigest": "cf9e8b3067a3ae44a82997cd70bc44efdb6af40dce9f67e0275a901a2dfe9e23",
+    "requestHash": "df3c516b6e8973cf729872ea90c56eddb6d6404e00f09bbcda7b17f8e31d53e8",
+    "resultHash": "0827f33b24fba07aa53be454e1919ac495ef503cf23a97d8dc1c84dd45eef61a",
+    "wrongActorRejected": true
+  },
+  "documentSha256": "603210582f919bcc1bdac2587946ebdd11384a3f18d98cd7cdbd0ee45fc3a288",
+  "passed": true,
+  "externalRequests": [],
+  "launches": 3
+}

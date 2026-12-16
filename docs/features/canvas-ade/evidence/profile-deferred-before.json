@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-15T02:05:06.317Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "c673eaeb28374cefdc5ecfe1d24821bb6b1095e77579e1b06b240c6fc4951834",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "7cf5ae96e2d5646fffd2104f072daede442a03a1676baf0f51c35518642d9e4f",
+    "profile-live.png": "9b071959931412dfc1a5ef853eafe43c6e98eb4b42bb9e0494edfff847a53307"
+  },
+  "electron": "44.9.2",
+  "resume": {
+    "wallTimeShiftMs": 2000,
+    "elapsedMs": 17,
+    "before": "connected",
+    "after": "connected",
+    "sameSamples": true
+  },
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'connected'\n- 'stale'\n"
+}

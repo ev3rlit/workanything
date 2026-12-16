@@ -141,3 +141,170 @@ test("editor atomic replacement and bounded local preview resources", async (t) 
     store.run("resource", { ...query, relative: "../secret.css" }),
   );
 });
+
+test("history reads only the attached TypeScript file and revisions that changed it", async (t) => {
+  const { directory, store, input, root } = await setup(t);
+  const git = (...args) =>
+    require("node:child_process")
+      .execFileSync(
+        "git",
+        [
+          "-c",
+          "user.name=Local",
+          "-c",
+          "user.email=local@example.invalid",
+          "-c",
+          "commit.gpgSign=false",
+          "-c",
+          "core.hooksPath=",
+          ...args,
+        ],
+        {
+          cwd: directory,
+          encoding: "utf8",
+          env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot },
+        },
+      )
+      .trim();
+  git("init", "-q");
+  const relative = "-요금 [a].ts";
+  const file = path.join(directory, relative);
+  const save = async (name, text) => {
+    await fs.writeFile(file, text);
+    git("--literal-pathspecs", "add", "--", relative);
+    git("commit", "-qm", name);
+    return git("rev-parse", "HEAD");
+  };
+  const first = await save("이전 요금", "const rate = 2;\r\n");
+  await fs.writeFile(path.join(directory, "unrelated.ts"), "private");
+  git("add", "unrelated.ts");
+  git("commit", "-qm", "unrelated");
+  const unrelated = git("rev-parse", "HEAD");
+  const latest = await save("새 요금", "const rate = 5;\n");
+  const { id } = await store.run("bind", { ...input, relative });
+  const query = { project: input.project, id };
+  const { entries } = await store.run("history", query);
+  assert.deepEqual(
+    entries.map((row) => row.hash),
+    [latest, first],
+  );
+  assert.equal(entries[1].subject, "이전 요금");
+  assert.equal(
+    (
+      await store.run("history", {
+        ...query,
+        at: first,
+        relative: "unrelated.ts",
+      })
+    ).text,
+    "const rate = 2;\r\n",
+  );
+  for (const at of [
+    unrelated,
+    "HEAD",
+    "",
+    first + ":unrelated.ts",
+    "--all",
+    null,
+  ]) {
+    await assert.rejects(store.run("history", { ...query, at }), /커밋/);
+  }
+  const nested = path.join(directory, "nested");
+  await fs.mkdir(nested);
+  await fs.writeFile(path.join(nested, relative), "other");
+  const second = await store.run("attach", {
+    project: input.project,
+    path: nested,
+  });
+  await assert.rejects(
+    store.run("history", { ...query, folderId: second.id }),
+    /연결이 없습니다/,
+  );
+  const sub = await store.run("bind", {
+    project: input.project,
+    folderId: second.id,
+    relative,
+  });
+  await assert.rejects(
+    store.run("history", { ...query, id: sub.id }),
+    /루트 폴더/,
+  );
+  await fs.writeFile(path.join(nested, ".git"), "gitdir: ../.git");
+  await assert.rejects(
+    store.run("history", { ...query, id: sub.id }),
+    /루트 폴더/,
+  );
+  await fs.writeFile(
+    path.join(directory, ".git", "objects", "info", "alternates"),
+    root,
+  );
+  await assert.rejects(store.run("history", query), /외부 저장소/);
+  await store.run("detach", input);
+  await assert.rejects(store.run("history", query), /연결/);
+});
+
+test("local proposals survive restart, require the matching review and never overwrite external edits", async (t) => {
+  const { directory, profile, input, store } = await setup(t);
+  const filename = path.join(directory, "quote.ts");
+  await fs.writeFile(filename, "const tax = 0;");
+  const { id } = await store.run("bind", { ...input, relative: "quote.ts" });
+  const query = { id, project: input.project };
+  const { version } = await store.run("read", query);
+  const value = {
+    version,
+    text: "const tax = 0.1;",
+    entry: "tax",
+    tests: "[]",
+  };
+  const { proposal } = await store.run("proposal", {
+    ...query,
+    value,
+    revision: null,
+  });
+  assert.equal(
+    (await new ProjectFiles(profile).run("read", query)).proposal.text,
+    value.text,
+  );
+  assert.equal((await store.run("read", query)).draft, undefined);
+  await assert.rejects(
+    store.run("proposal", { ...query, value: null, revision: null }),
+    /다른 창/,
+  );
+  const first = {
+    ...query,
+    text: value.text,
+    version,
+    proposalRevision: proposal.revision,
+  };
+  await assert.rejects(
+    store.run("save", { ...first, text: "other" }),
+    /다른 편집/,
+  );
+  await fs.writeFile(filename, "external");
+  await assert.rejects(store.run("save", first), /외부에서/);
+  assert.equal(await fs.readFile(filename, "utf8"), "external");
+  const base = await store.run("read", query);
+  const next = await store.run("proposal", {
+    ...query,
+    value: { ...value, version: base.version },
+    revision: proposal.revision,
+  });
+  const adopted = {
+    ...first,
+    version: base.version,
+    proposalRevision: next.proposal.revision,
+  };
+  await assert.rejects(
+    store.run("save", { ...adopted, proposalRevision: proposal.revision }),
+    /다른 편집/,
+  );
+  await store.run("save", adopted);
+  const final = await store.run("read", query);
+  assert.equal(final.text, value.text);
+  assert.equal(final.proposal, undefined);
+  assert.equal(final.draft, undefined);
+  assert.equal(
+    Buffer.from((await store.load()).previous[id].base64, "base64").toString(),
+    "external",
+  );
+});

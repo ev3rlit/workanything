@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-15T00:34:40.614Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "development",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "edge pan and blank-area picker both canceled with Escape, exact original camera, selection, zoom and document retained"
+  ],
+  "errors": [],
+  "hashes": {
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "reach-connection.png": "184b51f550261781095f610aec8f86a0f0432946339371642aeb04756462a78e"
+  },
+  "electron": "44.9.2",
+  "passed": false,
+  "failure": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"593403c5-4722-4aeb-9380-e2aa7f316287\"\nReceived: undefined\n\nCall Log:\n- Timeout 14000ms exceeded while waiting on the predicate"
+}

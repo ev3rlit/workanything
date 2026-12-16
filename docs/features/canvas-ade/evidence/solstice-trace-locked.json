@@ -1,0 +1,276 @@
+{
+  "at": "2026-12-16T02:47:56.726Z",
+  "mode": "trace",
+  "hashes": {
+    "bin/wa": "0102171dcdd54c899e88a640c3ca4ff78152ed8dcfcbcbbf6ec9ea451abe3073",
+    "bin/wa-server": "f6e2681c3169e977d9cfe2ed203d3565b0141d44e891ac218a774f7eb79986a0",
+    "bin/solstice.node": "bed0eea0dbe5bcc6028c90ac6177f1e2b12e1d520541b47694fd84551abffc44",
+    "web/index.html": "0302618213614a3c3cc2a0c116527341b93499b724cf46636d37dc046a54628d",
+    "web/offline-shell.json": "b3141c59c08621177280cefbb65d56d752ae6783f34c5f215249f3b0522ff226",
+    "standalone": "be02b6459e0086922fc337b0faee6d1af8db78bd2c880a8e20bd2ac00a4768e9",
+    "Coast.metal": "a0855f1e3a04b25c259690659c819b859d36850c123322a5bc24f1e140e1ef2a",
+    "Solstice.wa": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3"
+  },
+  "checks": [
+    "Standalone CAMetalLayer using the same scene and shaders at 1080p, 1440p and 2160p",
+    "Collected separate drawable and Chromium display feedback for one isolated window"
+  ],
+  "errors": [],
+  "standalone": {
+    "1920": {
+      "frames": 600,
+      "fps": 59.992,
+      "gapP50": 16.703,
+      "gapP95": 20.358,
+      "gapP99": 21.907,
+      "maxGap": 24.022,
+      "over34": 0,
+      "gpuP50": 4.925,
+      "gpuP95": 7.51,
+      "elapsedP50": 6.583,
+      "elapsedP95": 10.341,
+      "allocatedMin": 241795072,
+      "allocatedMax": 241795072,
+      "feedback": {
+        "callbacks": 600,
+        "visible": 0,
+        "valid": 0,
+        "display": null,
+        "requestToDisplayMs": null
+      }
+    },
+    "2560": {
+      "frames": 599,
+      "fps": 59.984,
+      "gapP50": 17.328,
+      "gapP95": 19.62,
+      "gapP99": 20.895,
+      "maxGap": 21.954,
+      "over34": 0,
+      "gpuP50": 6.526,
+      "gpuP95": 9.381,
+      "elapsedP50": 8.201,
+      "elapsedP95": 11.493,
+      "allocatedMin": 306642944,
+      "allocatedMax": 306642944,
+      "feedback": {
+        "callbacks": 599,
+        "visible": 0,
+        "valid": 0,
+        "display": null,
+        "requestToDisplayMs": null
+      }
+    },
+    "3840": {
+      "frames": 599,
+      "fps": 59.942,
+      "gapP50": 16.945,
+      "gapP95": 20.23,
+      "gapP99": 21.32,
+      "maxGap": 24.569,
+      "over34": 0,
+      "gpuP50": 8.552,
+      "gpuP95": 11.866,
+      "elapsedP50": 10.172,
+      "elapsedP95": 14.111,
+      "allocatedMin": 491913216,
+      "allocatedMax": 491913216,
+      "feedback": {
+        "callbacks": 599,
+        "visible": 0,
+        "valid": 0,
+        "display": null,
+        "requestToDisplayMs": null
+      }
+    }
+  },
+  "desktop": {
+    "electron": "44.9.2",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": true
+  },
+  "traces": {
+    "preview": {
+      "width": 1280,
+      "count": 1,
+      "elapsedMs": 6004.367,
+      "usage": {
+        "percentage": 0.03027723729610443,
+        "value": 0
+      },
+      "submitted": 181,
+      "perViewFps": 30.091,
+      "display": {
+        "event": "Display::FrameDisplayed",
+        "mergeWithinUs": 100,
+        "rawCount": 180,
+        "merged": 0,
+        "fps": 29.978,
+        "count": 180,
+        "intervalMs": {
+          "n": 179,
+          "min": 25,
+          "mean": 33.333,
+          "p50": 33.333,
+          "p95": 41.666,
+          "p99": 41.667,
+          "max": 41.667
+        },
+        "over17ms": 179,
+        "over34ms": 13
+      }
+    },
+    "motion": {
+      "width": 1280,
+      "count": 1,
+      "elapsedMs": 6441.631,
+      "usage": {
+        "percentage": 0.04851653799414635,
+        "value": 0
+      },
+      "submitted": 193,
+      "perViewFps": 29.908,
+      "display": {
+        "event": "Display::FrameDisplayed",
+        "mergeWithinUs": 100,
+        "rawCount": 420,
+        "merged": 24,
+        "fps": 61.475,
+        "count": 396,
+        "intervalMs": {
+          "n": 395,
+          "min": 8.333,
+          "mean": 16.287,
+          "p50": 16.666,
+          "p95": 33.333,
+          "p99": 41.667,
+          "max": 41.667
+        },
+        "over17ms": 145,
+        "over34ms": 4
+      }
+    },
+    "active": {
+      "width": 1920,
+      "count": 1,
+      "elapsedMs": 6003.119,
+      "usage": {
+        "percentage": 0.03915369510650635,
+        "value": 0
+      },
+      "submitted": 359,
+      "perViewFps": 59.599,
+      "display": {
+        "event": "Display::FrameDisplayed",
+        "mergeWithinUs": 100,
+        "rawCount": 358,
+        "merged": 0,
+        "fps": 59.636,
+        "count": 358,
+        "intervalMs": {
+          "n": 357,
+          "min": 8.333,
+          "mean": 16.76,
+          "p50": 16.667,
+          "p95": 16.667,
+          "p99": 25,
+          "max": 33.334
+        },
+        "over17ms": 10,
+        "over34ms": 0
+      }
+    },
+    "retina": {
+      "width": 2560,
+      "count": 1,
+      "elapsedMs": 6002.728,
+      "usage": {
+        "percentage": 0.03897130489349365,
+        "value": 0
+      },
+      "submitted": 360,
+      "perViewFps": 59.774,
+      "display": {
+        "event": "Display::FrameDisplayed",
+        "mergeWithinUs": 100,
+        "rawCount": 358,
+        "merged": 3,
+        "fps": 59.14,
+        "count": 355,
+        "intervalMs": {
+          "n": 354,
+          "min": 8.333,
+          "mean": 16.879,
+          "p50": 16.667,
+          "p95": 25,
+          "p99": 25,
+          "max": 33.334
+        },
+        "over17ms": 63,
+        "over34ms": 0
+      }
+    },
+    "uhd": {
+      "width": 3840,
+      "count": 1,
+      "elapsedMs": 6004.869,
+      "usage": {
+        "percentage": 0.03872811421751976,
+        "value": 0
+      },
+      "submitted": 359,
+      "perViewFps": 59.605,
+      "display": {
+        "event": "Display::FrameDisplayed",
+        "mergeWithinUs": 100,
+        "rawCount": 358,
+        "merged": 1,
+        "fps": 59.452,
+        "count": 357,
+        "intervalMs": {
+          "n": 356,
+          "min": 8.333,
+          "mean": 16.831,
+          "p50": 16.667,
+          "p95": 24.999,
+          "p99": 25,
+          "max": 33.333
+        },
+        "over17ms": 19,
+        "over34ms": 0
+      }
+    },
+    "four": {
+      "width": 768,
+      "count": 4,
+      "elapsedMs": 6002.902,
+      "usage": {
+        "percentage": 0.04571984335780144,
+        "value": 0
+      },
+      "submitted": 724,
+      "perViewFps": 29.958,
+      "display": {
+        "event": "Display::FrameDisplayed",
+        "mergeWithinUs": 100,
+        "rawCount": 504,
+        "merged": 43,
+        "fps": 76.796,
+        "count": 461,
+        "intervalMs": {
+          "n": 460,
+          "min": 8.333,
+          "mean": 13.007,
+          "p50": 8.334,
+          "p95": 25,
+          "p99": 33.333,
+          "max": 33.333
+        },
+        "over17ms": 62,
+        "over34ms": 0
+      }
+    }
+  }
+}

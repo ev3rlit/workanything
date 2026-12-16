@@ -7,12 +7,16 @@ export default function SelectionToolbar({
   width,
   height,
   children,
+  beside,
+  avoid,
   label = "선택 오브젝트 도구",
 }: {
   bounds: Bounds;
   width: number;
   height: number;
   children: ReactNode;
+  beside?: boolean;
+  avoid?: FloatingRect[];
   label?: string;
 }) {
   const toolbar = useRef<HTMLDivElement>(null);
@@ -21,6 +25,15 @@ export default function SelectionToolbar({
   useLayoutEffect(() => {
     const node = toolbar.current;
     if (!node) return;
+    const controls = Array.from(
+      node
+        .closest(".canvas-workspace")
+        ?.querySelectorAll(".canvas-toolbar,.zoom-controls") ?? [],
+    );
+    const restore = node
+      .closest(".dock-workspace")
+      ?.querySelector(".dock-restore-tools");
+    if (restore) controls.push(restore);
     const measure = () => {
       const rect = node.getBoundingClientRect();
       setSize((old) =>
@@ -30,19 +43,17 @@ export default function SelectionToolbar({
       );
       const canvas = node.parentElement?.getBoundingClientRect();
       if (canvas) {
-        const next = Array.from(
-          node
-            .closest(".canvas-workspace")
-            ?.querySelectorAll(".canvas-toolbar,.zoom-controls") ?? [],
-        ).map((control) => {
-          const bounds = control.getBoundingClientRect();
-          return {
-            left: bounds.left - canvas.left,
-            top: bounds.top - canvas.top,
-            right: bounds.right - canvas.left,
-            bottom: bounds.bottom - canvas.top,
-          };
-        });
+        const next = controls
+          .filter((control) => control.getClientRects().length)
+          .map((control) => {
+            const bounds = control.getBoundingClientRect();
+            return {
+              left: bounds.left - canvas.left,
+              top: bounds.top - canvas.top,
+              right: bounds.right - canvas.left,
+              bottom: bounds.bottom - canvas.top,
+            };
+          });
         setObstacles((old) =>
           JSON.stringify(old) === JSON.stringify(next) ? old : next,
         );
@@ -51,17 +62,15 @@ export default function SelectionToolbar({
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(node);
-    node
-      .closest(".canvas-workspace")
-      ?.querySelectorAll(".canvas-toolbar,.zoom-controls")
-      .forEach((control) => resize.observe(control));
+    controls.forEach((control) => resize.observe(control));
     return () => resize.disconnect();
   }, [width, height]);
   const { left, top } = placeSelectionTools(
     bounds,
     size,
     { width, height },
-    obstacles,
+    avoid ? [...obstacles, ...avoid] : obstacles,
+    beside,
   );
   return (
     <div

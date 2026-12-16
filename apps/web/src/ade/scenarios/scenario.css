@@ -1,0 +1,200 @@
+.ade[data-tool="scenario"] .ade-work-menu > select {
+  width: auto;
+  max-width: 25%;
+  field-sizing: content;
+}
+.ade .ade-work-menu > .ade-scenario-download {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  color: var(--ade-fg);
+  border-radius: 7px;
+}
+.ade-scenario-download select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.ade-scenario-download:hover {
+  background: var(--ade-soft);
+}
+.ade-scenario-download:focus-within {
+  outline: 2px solid var(--ade-accent);
+}
+.ade-scenario-layout {
+  display: grid;
+  grid-template-columns: minmax(166px, 30%) minmax(0, 1fr);
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px;
+  overflow: auto;
+  align-items: center;
+}
+.ade-scenario-fields {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+.ade-scenario-fields > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 49%;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+}
+.ade-scenario-fields small {
+  color: var(--ade-muted);
+}
+.ade-scenario-fields input {
+  text-align: right;
+}
+.ade-scenario-fields output {
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: var(--ade-accent);
+  font-weight: 570;
+  padding-right: 9px;
+}
+.ade-scenario-preview,
+.ade-scenario-result {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+}
+.ade-scenario-preview {
+  padding: 18px;
+}
+.ade-scenario-trace {
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  gap: 9px;
+}
+.ade-rc-schematic {
+  flex: none;
+  width: min(74%, 360px);
+  height: clamp(74px, 14cqw, 138px);
+  max-height: 29cqh;
+  color: var(--ade-fg);
+}
+.ade-rc-schematic text {
+  font: 13px var(--font-sans, system-ui);
+  fill: currentColor;
+}
+.ade-scenario-chart {
+  width: 100%;
+  max-width: 950px;
+}
+.ade-scenario-chart > div:first-child:not(.math-plot) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ade-muted);
+  font-size: 11px;
+}
+.ade-scenario-chart span:first-child {
+  color: var(--ade-accent);
+}
+.ade-scenario-chart span:last-child {
+  margin-left: auto;
+}
+.ade-scenario-key {
+  color: #008879;
+}
+.ade-scenario-chart .math-plot {
+  position: relative;
+  min-width: 0;
+}
+.ade-scenario-chart .math-plot svg {
+  display: block;
+  overflow: visible;
+  max-height: clamp(132px, 25cqw, 390px);
+  width: 100%;
+}
+.ade-scenario-chart .math-plot [tabindex] {
+  cursor: crosshair;
+}
+.ade-scenario-chart text {
+  fill: var(--ade-muted);
+  font-size: 13px;
+}
+.ade-scenario-chart .grid {
+  stroke: var(--ade-line);
+  stroke-width: 0.75;
+}
+.ade-scenario-chart .axis {
+  stroke: #909eb4;
+}
+.ade-scenario-chart output {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--ade-paper);
+  padding: 4px 7px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.ade-scenario-trace dl {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: space-around;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.ade-scenario-trace dt {
+  color: var(--ade-muted);
+  font-size: 11px;
+}
+.ade-scenario-trace dd {
+  font-size: 13px;
+  margin: 2px 0;
+  font-weight: 560;
+}
+.ade-scenario-trace dd small {
+  display: block;
+  color: #008879;
+}
+.ade-scenario-result > small {
+  color: var(--ade-muted);
+  margin-top: 6px;
+}
+.ade[data-zoom="full"] .ade-scenario-layout {
+  padding-inline: max(30px, calc((100% - 1040px) / 2));
+  gap: 48px;
+}
+@container (width<524px) {
+  .ade-scenario-layout {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: safe center;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .ade-scenario-layout > div {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-scenario-chart .math-trace,
+  .ade-rc-schematic {
+    animation: ade-focus-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}

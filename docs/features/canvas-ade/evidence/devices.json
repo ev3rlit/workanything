@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-14T21:17:23.545Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "wrong grant denied; two isolated native workers split 100003 samples into four disjoint ranges, result vs closed-form mean",
+    "changed .blend failed on one host before rendering; two failed parts retried on the healthy host; compared 1 and 4, played and adopted frame 4",
+    "number channel sets frame but cannot start Blender; out-of-range 25 refused; explicit frame 1 returned to a separate metric; disconnect clears it",
+    "restarted owner and Electron, explicit re-pair and receipt recovery, no device address, ID, grant, local path or repeated apply in .wa"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "2f6e36f58de290c80ab68cdcabacfdc1d50ef63571f82487bce9cfd42d6b57ce",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "device-pair.png": "2955f4ecdca551f58a0a33da41cd564afb2d16b8b0eddcf36ae789fb719c6130",
+    "device-simulation.png": "692dacd64f1f3eeef397514f8725c724793ddb8fef1b36b1375ea87d432be358",
+    "device-assignment.png": "4afa84ea75ef052f7f4168301117670160ade3fd936708d9ed462e1de0d5b469",
+    "device-refusal.png": "3bb26d4dfec3679bda1153fb7b0cc026ea67be9bed5e8d0d337eb45a9d40f108",
+    "device-compare.png": "18db30cf9f2d1c3fc01831d4b9ae6c9691df4515047aca0a3db4a0c70b106584",
+    "device-probe.png": "19a2b6a468e6e7496ffc274f2f2e9a8f4353ff292932aa5ec04f9b0204977512",
+    "device-recovered.png": "cc114783a89b39fccc41c183803019a570062a67e45553c3d47f37bfc39aeaa8"
+  },
+  "electron": "44.9.2",
+  "freeFall": {
+    "count": 100003,
+    "expected": 1.4254452631854968,
+    "max": 1.5641176264060361,
+    "mean": 1.4248952008203484,
+    "min": 1.277105474782752,
+    "stdev": 0.0828762759395343
+  },
+  "render": {
+    "elapsedMs": 1063,
+    "engine": "BLENDER_WORKBENCH",
+    "frame": 4,
+    "kind": "render",
+    "revision": "4fca52c824d58425dfe6843317bf6672b62d5da9c177c8e385c9c12f561b25c5",
+    "scene": "정원",
+    "sha256": "1b6461f3b48ce276783c830cbd3cad74bc848850c1d44dc299dc658fd1e5ecea",
+    "version": "5.2.4"
+  },
+  "passed": true
+}

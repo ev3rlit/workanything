@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { packager } from '@electron/packager'
 import { chromium } from 'playwright'
 import { validateWebBuild } from '../../apps/web/build-ready.mjs'
+import { buildSolstice } from './solstice-build.mjs'
 import { desktopPackageConfiguration, manifestExecutable, recordDesktopManifest } from './desktop-package-config.mjs'
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),APP=path.join(ROOT,'apps/desktop'),OUTPUT=path.join(APP,'dist'),require=createRequire(import.meta.url)
@@ -26,7 +27,14 @@ async function packageApp(){
   const hashes={},webHashes={};
   try{
     try{await stat(path.join(ROOT,'node_modules/electron/dist/LICENSES.chromium.html'));}catch{await command(process.execPath,[path.join(ROOT,'node_modules/electron/install.js')],{env:{...process.env,electron_config_cache:path.join(ROOT,'.cache/electron')}});}
-    const names=['package.json','main.cjs','updates.cjs','local-projects.cjs','project-files.cjs','html-input.cjs','policy.cjs','gateway.cjs','device-relay.cjs','development.cjs','progressive-stream.cjs','personal-preload.cjs','settings-preload.cjs','settings.html','settings.js','settings.css','icon.svg']
+    const names=['package.json','main.cjs','ade-tools.cjs','updates.cjs','local-projects.cjs','project-files.cjs','project-history.cjs','html-input.cjs','policy.cjs','gateway.cjs','device-relay.cjs','development.cjs','progressive-stream.cjs','personal-preload.cjs','settings-preload.cjs','settings.html','settings.js','settings.css','icon.svg']
+    const solstice=buildSolstice()
+    if(solstice){
+      names.push('solstice.cjs','solstice-preload.cjs')
+      const file=path.join(bin,'solstice.node')
+      await copyFile(solstice,file)
+      hashes['bin/solstice.node']=sha(await readFile(file))
+    }
     for(const name of names){const bytes=name==='package.json'?packageBytes:await readFile(path.join(APP,name));await writeFile(path.join(source,name),name==='package.json'?JSON.stringify(configuration.stagedPackage,null,2)+'\n':bytes);hashes[`apps/desktop/${name}`]=sha(bytes);}
     for(const base of ['wa-server','wa']){const name=base+(process.platform==='win32'?'.exe':''),original=path.join(ROOT,'target',profile,name),destination=path.join(bin,name);await copyFile(original,destination);await chmod(destination,(await stat(original)).mode&0o777);hashes[`target/${profile}/${name}`]=sha(await readFile(destination));}
     const sourceWeb=await validateWebBuild(path.join(ROOT,'apps/web/dist'));

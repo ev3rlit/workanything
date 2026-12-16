@@ -1,0 +1,128 @@
+{
+  "at": "2026-12-14T20:21:57.564Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "PRD and journey, prerequisites and cycle refusal, decision attached to the right task, keyboard and drag Kanban with one-step undo",
+    "three connected graphs, Gantt weekends, independent effort and cost, channel-driven capacity, saved baseline, linked metric after buffer",
+    "reopened .wa estimates, decision and channel, emitted a real markdown PRD document"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "d245a2760abee0b7961df60ecb0fb497e90ed1f265ac35c6007bce52443aba95",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "plan-requirement.png": "471b2b67587d93fcc2fb39450fd09340fe82d800e809784a06b403e10fafad8c",
+    "plan-journey.png": "0cd18e2d3bdc2cca7dc10a04e9cf7b6283b392b934f60d84cd8fc994a08c95f0",
+    "plan-kanban.png": "236522240407c8110dd9a35cffd7c7e95405147f49b1d7ff4c7929939469d3f1",
+    "plan-mind.png": "ca88546172d6df7485f32f7b899b947ad41c99461889c44e451e301eeb65b059",
+    "plan-flow.png": "27e2365b8366a716088d203856944a50f9b1441bdc902bb34b76d7380b4cb5ac",
+    "plan-architecture.png": "43581f8d1a1daf79d8ab0af19086eaa44bbfabd60f6bab64ee34291ca258d8e0",
+    "plan-schedule.png": "13de462538d75b0e4ed422e5405eaa1cb78797b37aa287f06b3b4063948cf41a"
+  },
+  "electron": "44.9.2",
+  "estimates": [
+    {
+      "complete": 0,
+      "config": {
+        "buffer": 0,
+        "fixed": 1200,
+        "people": 2,
+        "rate": 50000,
+        "start": "2026-12-11"
+      },
+      "cost": 451200,
+      "days": 5,
+      "effort": 9,
+      "finish": "2026-12-17",
+      "slots": [
+        {
+          "cost": 150000,
+          "duration": 3,
+          "end": 3,
+          "from": "2026-12-11",
+          "id": "48ebe1a3-b7ed-4093-883f-f61c0e2ff654",
+          "start": 0,
+          "title": "모임 만들기",
+          "to": "2026-12-15",
+          "worker": 1
+        },
+        {
+          "cost": 200000,
+          "duration": 4,
+          "end": 4,
+          "from": "2026-12-11",
+          "id": "982cdc88-7bf3-4721-8953-1f847ec1e022",
+          "start": 0,
+          "title": "참가자 목록",
+          "to": "2026-12-16",
+          "worker": 2
+        },
+        {
+          "cost": 100000,
+          "duration": 2,
+          "end": 5,
+          "from": "2026-12-16",
+          "id": "54ffd6c8-28d7-486f-b60b-372b4d5bd2fc",
+          "start": 3,
+          "title": "초대 링크",
+          "to": "2026-12-17",
+          "worker": 1
+        }
+      ]
+    },
+    {
+      "complete": 0,
+      "config": {
+        "buffer": 0,
+        "fixed": 1200,
+        "people": 1,
+        "rate": 50000,
+        "start": "2026-12-11"
+      },
+      "cost": 451200,
+      "days": 9,
+      "effort": 9,
+      "finish": "2026-12-23",
+      "slots": [
+        {
+          "cost": 150000,
+          "duration": 3,
+          "end": 3,
+          "from": "2026-12-11",
+          "id": "48ebe1a3-b7ed-4093-883f-f61c0e2ff654",
+          "start": 0,
+          "title": "모임 만들기",
+          "to": "2026-12-15",
+          "worker": 1
+        },
+        {
+          "cost": 100000,
+          "duration": 2,
+          "end": 5,
+          "from": "2026-12-16",
+          "id": "54ffd6c8-28d7-486f-b60b-372b4d5bd2fc",
+          "start": 3,
+          "title": "초대 링크",
+          "to": "2026-12-17",
+          "worker": 1
+        },
+        {
+          "cost": 200000,
+          "duration": 4,
+          "end": 9,
+          "from": "2026-12-18",
+          "id": "982cdc88-7bf3-4721-8953-1f847ec1e022",
+          "start": 5,
+          "title": "참가자 목록",
+          "to": "2026-12-23",
+          "worker": 1
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

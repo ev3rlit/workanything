@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-14T18:23:32.762Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "selection, actual frame membership, directed graph with protected edge, canvas IDE file, multi-canvas project and historical decision; device, private and deleted content excluded",
+    "explicit model render and art source reviewed as WebP, changed source forced review, CLI decoded both images, rejected wrong object binding and implicit vision",
+    "actual local vision model received both images with explicit --images, answer not graded",
+    "independent receipts, model settings, budgets, pause/resume and stop. Over-budget and late responses rejected, accepted result and separate stopped task survived relaunch"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "2e32ef9e5551d640c74f6a2161b0c5905be22130cb28b921a5604aae83fd04c9",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "8db19ec85969b747263004618c5fb1c0b9b190d03b5ca78dba846fd7757e2ddb",
+    "agent-linked-inputs.png": "fe80f1a3c13338ec38130a324cccdce2ad0e6a875b0784ffa9f7d0110ded1d8f",
+    "agent-project-review.png": "57b78d5637432b01e58378eee502db7063ffcd30550ba66c9fe8b2c6a10988ff",
+    "history.json": "d73c6c194d7979561288f8cb2de503b1cc0d5192392ba829183bbe6cc7b94aca",
+    "agent-visual-review.png": "815423f4310e146656989c83ecf78ceccf47d54dda305f8235d90232bcda8c32",
+    "visual.json": "9b781c778938a5b0733c95f5e0923330b8b99e2e23de3645bdd9900f1fa4ffb9"
+  },
+  "electron": "44.9.2",
+  "scopes": {
+    "selection": 2,
+    "frame": 1,
+    "connected": 2,
+    "canvas": 2,
+    "project": 2,
+    "history": 1
+  },
+  "visual": [
+    {
+      "id": "08b5bc88-75de-4309-8ab5-e97433df9e48",
+      "canvas": "7363a1f4-bf50-461e-8e31-e74eaf8d824b",
+      "width": 640,
+      "height": 640,
+      "mime": "image/webp",
+      "digest": "1d88d4c11fa82df1b774f9828261ece8c3bb6ee1c5f3492f2a2b5024089c0e39",
+      "sourceHash": "f1a00c601584d4ac0ef5828341f14cd7e40e62f2bcac12270d6dc6268d831cb4"
+    },
+    {
+      "id": "4bc65670-0820-408e-a894-ac3093e77574",
+      "canvas": "7363a1f4-bf50-461e-8e31-e74eaf8d824b",
+      "width": 640,
+      "height": 500,
+      "mime": "image/webp",
+      "digest": "dcece599f522fed362a0e6716d13d46f6f408783c4f70b5b184265755f403139",
+      "sourceHash": "51fd4ff562bd271e86bda68c0da77d27eb4fb51adef80c7d1d3fe1761735438a"
+    }
+  ],
+  "visionModel": {
+    "model": "SmolVLM-256M-Instruct-Q8_0.gguf",
+    "text": " Colorful cartoon character with black eyes and a blue robe on top is in pixel art mode."
+  },
+  "passed": true
+}

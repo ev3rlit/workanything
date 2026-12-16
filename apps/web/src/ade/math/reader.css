@@ -1,0 +1,111 @@
+.ade .math-lab[data-view="paper"] {
+  gap: 9px;
+}
+.ade .paper-scroll {
+  flex: 1 1 auto !important;
+  min-height: 175px;
+  overflow: auto;
+  background: var(--ade-wash);
+  padding: 12px;
+  border-radius: 8px;
+  position: relative;
+  outline-offset: -2px;
+}
+.ade .paper-scroll:focus-visible {
+  outline: 2px solid var(--ade-accent);
+}
+.ade .paper-scroll .paper-page {
+  position: relative;
+  margin-inline: auto;
+  box-shadow: 0 2px 8px #20335f18;
+}
+.ade .paper-page canvas {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.ade .paper-page [data-annotate="true"] {
+  cursor: crosshair;
+}
+.ade .paper-page .paper-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  min-height: 22px;
+  height: 22px;
+  padding: 0;
+  display: grid;
+  place-content: center;
+  border: none;
+  border-radius: 3px;
+  background: #e5b34826;
+  color: #954e05;
+  border-bottom: 2px solid #d19a22;
+}
+.ade .paper-page button.paper-marker:hover,
+.ade .paper-page .paper-marker[aria-pressed="true"] {
+  background: #ffd34149;
+  border-bottom-color: #bd7a14;
+}
+.ade .paper-page button.paper-marker span {
+  position: absolute;
+  right: -8px;
+  top: -19px;
+  display: none;
+  background: #8b5008;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 5px;
+  font: 600 11px/1.4 system-ui;
+}
+.ade .paper-page button.paper-marker:is(:hover, :focus-visible) span {
+  display: block;
+}
+.ade .paper-entry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ade .paper-entry textarea,
+.ade .paper-note .ade-inline-write,
+.ade .paper-tools > select,
+.ade .paper-choices select {
+  flex: 1;
+  min-width: 0;
+}
+.ade .paper-tools {
+  gap: 4px;
+}
+.ade .paper-tools :is(button, select, input),
+.ade .paper-link button,
+.ade .paper-choices button,
+.ade .paper-note button {
+  border-color: transparent;
+  padding: 5px 6px;
+}
+.ade .paper-tools input {
+  width: 48px;
+  appearance: textfield;
+  text-align: right;
+}
+.ade .paper-tools input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.ade .paper-tools > button:last-child {
+  margin-left: auto;
+}
+.ade .paper-text pre {
+  max-height: 145px;
+  overflow: auto;
+}
+.ade .paper-link button {
+  color: var(--ade-accent);
+}
+.ade .paper-link button[aria-label] {
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .paper-page canvas {
+    animation: ade-focus-in 0.15s ease-out;
+  }
+}

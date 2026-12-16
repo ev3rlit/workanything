@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-14T20:21:39.681Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "independent 112×112 sampling of three graphs, added invert, real pointer reroute, WebGL output changed at the same camera",
+    "refused dependency loop, keyboard alternative, delete and undo, exact pixel return, linked material and graph to the runtime input",
+    "reopened .wa independently reconstructed the same field across every texel"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "d245a2760abee0b7961df60ecb0fb497e90ed1f265ac35c6007bce52443aba95",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "field-small.png": "d39e9e9a726feee3f8c4a18b12ed097a3eb58c842d5c6132f0146c964f3c3b70",
+    "field-workspace.png": "e7086493c7bbb93d9cfe44e3eb63a7b08611b936814ed126e880034e7d17935e",
+    "field-linked.png": "96eabf76b60198d4cf538ae4492eb7504a766a843d366c1ee679635752f4faa1"
+  },
+  "electron": "44.9.2",
+  "graph": {
+    "nodes": [
+      {
+        "id": "u",
+        "op": "u"
+      },
+      {
+        "id": "v",
+        "op": "v"
+      },
+      {
+        "id": "x",
+        "inputs": [
+          "u"
+        ],
+        "op": "wave"
+      },
+      {
+        "id": "y",
+        "inputs": [
+          "v"
+        ],
+        "op": "wave"
+      },
+      {
+        "id": "bands",
+        "inputs": [
+          "x",
+          "y"
+        ],
+        "op": "multiply"
+      },
+      {
+        "id": "n8ce97164-7",
+        "inputs": [
+          "bands"
+        ],
+        "op": "invert"
+      }
+    ],
+    "output": "n8ce97164-7"
+  },
+  "pixels": {
+    "before": "06da022cbb759785af5a964848e85bf2a95c6c4f99be0e918b3fc78f2269fae9",
+    "invert": "53201ba5936118aebcb230e33ecfc4f9aa102a13b439b4b2a6762931c4599613",
+    "linked": "c1aad5d7541b1352536dc2e66d6fbd18abc9b5603bd6e9ff029a28ea64c2332a"
+  },
+  "count": 12544,
+  "passed": true
+}

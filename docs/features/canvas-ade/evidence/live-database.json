@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-14T19:47:20.234Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "preview, Enter, full, Esc, overview, worker cancellation, rolled-back failing batch, explicit publish and numeric channel by keyboard",
+    "column order changed but channel stayed with people, saved the copy separately from publishing, external SQLite sum is 136",
+    "reopened without re-executing SQL, imported and edited a local SQLite copy, discarded unsaved rows without modifying the source file"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "4f38bd96cf4127205bbe1c84e48a743ea838c71a6385ea62f1f5a6928d31f7b7",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "database-focus.png": "60a95a9abe465b3eb0e9b3cadc82d2772241b762a50ef867c2fc657806313748",
+    "database-overview.png": "dce2f96d248181833e57c88f2aa48d6179d5cb45ba698bae4589a1ebc4890453",
+    "database-channel.png": "af982087437230be24dbc2a445a88dfbeec295228e755c0b78eee2a68bb9139d",
+    "database-copy.png": "929efe784f1b10f1bb7c31c510db1a9abfb97e103604182d7fca17be138f34c4",
+    "visits.sqlite": "52994a3f519ff95b973ab183ab22c647422c9fabf30e8b6afa6e442ba9788e83"
+  },
+  "electron": "44.9.2",
+  "sqlite": {
+    "version": "3.54.1",
+    "first": "502e41ff46f38bb11be7d32143983b2bef6cbbbf1e2da1c500c3ae8ee4045d59",
+    "second": "b24949bb8bc65563001cbef4b356cd5c3b57bfe872b22de6ca83496047dccd30",
+    "file": "52994a3f519ff95b973ab183ab22c647422c9fabf30e8b6afa6e442ba9788e83",
+    "total": 136
+  },
+  "passed": true
+}

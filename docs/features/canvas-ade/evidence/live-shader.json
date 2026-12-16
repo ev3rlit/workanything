@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-14T19:47:45.023Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "GLSL editing in the object, three exact framebuffer values, compilation error and recovery, animated u_time, frozen overview, resumed after zoom and reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "4f38bd96cf4127205bbe1c84e48a743ea838c71a6385ea62f1f5a6928d31f7b7",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "shader-editor.png": "5185d12a1e46efd412a88be7ec01f6299583854223be7f2a9a53c6868c642931"
+  },
+  "electron": "44.9.2",
+  "shader": {
+    "exact": [
+      "#ff0000",
+      "#00ff00",
+      "#0000ff"
+    ],
+    "invalid": "not_defined",
+    "thumbnail": [
+      46,
+      139,
+      219,
+      255
+    ],
+    "resumed": true
+  },
+  "passed": true
+}

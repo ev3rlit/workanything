@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-14T20:10:04.103Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "React from a private opaque frame, area checked against Node; read and publish grants did not allow writes",
+    "explicit command grant wrote a parameter through the shared change path, including in focus mode; revoking it blocked the next request",
+    "source change revoked live data immediately, overview disposed the frame; stop and reopen never restored authority, new consent recovered state"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "6137abbce438239d67791a05986abfbbd9c85948a7d2f91d4ea6ecd630d8ab93",
+    "target/debug/wa-server": "5248e06e57a8c4f1022e18339fa1dda6b38c46483df57d05010964b92fc7f021",
+    "target/debug/wa": "a1fb8f66f05ba80b5e1c250c0941807a5c649c498817832ed513f422e39397e7",
+    "react-selected.png": "92040e931b7352f25ca1833a61ccd43b5a61fa37709080688511b1cf07706820",
+    "react-permissions.png": "dc68d8034189988e99888c0e1e1a4da90ed676456aad1028700f8fa0d44e1fa7",
+    "react-linked.png": "1e95a72a16d902a4a966ce192fc883336e96ff81512b3a3464dcf2c27ab20934",
+    "react-focus.png": "cc1b8c962c9a6581ffbc12b5be5881fc96f21025d1c388742b54a86c257179a7",
+    "react-editor.png": "d0bc6eaf28ae77758c7f8bf07623b03795280dfa4af5094c720a14d660c2ace5"
+  },
+  "electron": "44.9.2",
+  "react": {
+    "react": "19.3.1",
+    "api": [
+      "apiVersion",
+      "channels"
+    ],
+    "doc": true,
+    "origin": "null"
+  },
+  "passed": true
+}

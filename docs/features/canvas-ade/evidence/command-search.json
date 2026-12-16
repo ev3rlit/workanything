@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-15T00:43:58.508Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "one-gesture slider preview without opening an editor or selecting the card; live graph and Escape rollback, release and one-step undo",
+    "overview retains signal data, Enter focuses slider, invalid entry reverted, range and unit saved, Escape exits",
+    "smaller desktop, full-window graph, Tab containment, keyboard cursor, Escape twice and formula editing without clipped controls",
+    "palette collapsed outside search, four common actions and four groups, keyboard traversal, focus restored and synonym and Enter add an unobscured object with one undo",
+    "Ctrl or Meta+K, focus, normalized multiword aliases, exact ranking, IME guard, both add paths, one undo each",
+    "saved settings and recomputed formula survived reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "slider-direct.png": "48a16c94d45cd238da5c0b39a9d654b584e945bddb1928af72b190a99482fed7",
+    "ux-overview.png": "651002d905d28bd6a70e0b675517d7648d975b68c2d905614e267b1aa43b0595",
+    "ux-settings.png": "e2fe9c7329cfead0ef52d7cc8f0245e0fc73dc92f658223f84dbacfe4aa5ead8",
+    "ux-chart-focus.png": "d040adcf6e56640ed934416f8497dc150b045811cd6e6942eed151898549eba2",
+    "ux-narrow.png": "1644fea8822522c94d640b12d4bfbb88cdbca3b86fa9ae75efc16720997c037e",
+    "ux-palette.png": "8f6dc11d6856604336ac8eb90085aff28004c7e64cb04b0fb0ccbfdb25fc6f1e",
+    "ux-media-folder.png": "1e4d936188b1f5d46a548f2a5e1d459cd463a3526f001d7dad7121d7be4253df",
+    "command-find.png": "4a023a291815c9682a29987f225f56b6d156cd62c3a1cf0328273b7a22f30bde",
+    "command-add.png": "472ce3ce0b7a935a720383dc2602b88e1d5ff9e41cc4fa4882263f4459ec015c",
+    "command-result.png": "f081832f53242a2a7fdc0fcaec109a962ad5e25d5da44139131dcfe02713f880"
+  },
+  "electron": "44.9.2",
+  "views": {
+    "overview": {
+      "width": 83,
+      "height": 45,
+      "controls": 0,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "settings": {
+      "width": 242,
+      "height": 130,
+      "controls": 6,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "full": {
+      "width": 854,
+      "height": 682,
+      "controls": 1,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    },
+    "formula": {
+      "width": 258,
+      "height": 130,
+      "controls": 4,
+      "clipped": [],
+      "x": 0,
+      "y": 0
+    }
+  },
+  "small": [
+    960,
+    690
+  ],
+  "paletteBounds": {
+    "trigger": {
+      "x": 65,
+      "y": 311,
+      "width": 36,
+      "height": 36
+    },
+    "paletteBounds": {
+      "x": 113,
+      "y": 198,
+      "width": 300,
+      "height": 480
+    },
+    "anchor": {
+      "x": 121,
+      "y": 210,
+      "width": 269,
+      "height": 36
+    }
+  },
+  "commandSearch": {
+    "tools": 26,
+    "immediate": 6,
+    "originalPosition": "translate(-110.5px, 15px) scale(1)",
+    "movedPosition": "translate(-110.5px, -394px) scale(1)",
+    "cameraRestored": true,
+    "exact": "함수",
+    "related": "수학 · 연구",
+    "compound": "ADE 슬라이더",
+    "nfkc": "ｇＬＴＦ",
+    "composition": "Enter ignored until end",
+    "esc": true,
+    "undo": true
+  },
+  "passed": true
+}

@@ -1,3 +1,4 @@
+import { isLiveSurface } from "./ade/live/visibility";
 import { ActiveEditorSurface } from "./EditorActivity";
 import { safeUrl } from "./safeUrl";
 export { safeUrl } from "./safeUrl";
@@ -29,6 +30,8 @@ import ImageViewport from "./ImageViewport";
 import { useAssetSource } from "./useAssetSource";
 import { isImageDataUrl } from "./imageInput";
 const DataObjects = lazy(() => import("./DataObjectView"));
+const LiveSurface = lazy(() => import("./ade/live/LiveSurface"));
+const AdeSurface = lazy(() => import("./ade/Surface"));
 const DesignSystemObject = lazy(() => import("./DesignSystemObject"));
 const UiDesignObject = lazy(() => import("./UiDesignObject"));
 const HtmlSurface = lazy(() =>
@@ -368,7 +371,12 @@ export const ObjectContent = memo(function ObjectContent({
   plugin,
   selectedIds = [],
   onSelectObject,
+  onDirectEdit,
+  onEndEdit,
   interactionActive = true,
+  zoom = 1,
+  visible = true,
+  projectId,
 }: {
   object: CanvasObject;
   session: DocumentSession;
@@ -378,7 +386,12 @@ export const ObjectContent = memo(function ObjectContent({
   plugin?: PluginType;
   selectedIds?: string[];
   onSelectObject?: () => void;
+  onDirectEdit?: () => void;
+  onEndEdit?: () => void;
   interactionActive?: boolean;
+  zoom?: number;
+  visible?: boolean;
+  projectId?: string;
 }) {
   if (object.data.localFileId)
     return (
@@ -386,6 +399,67 @@ export const ObjectContent = memo(function ObjectContent({
         로컬 연결 파일은 원본 프로젝트의 캔버스에서 확인하세요.
       </div>
     );
+  if (object.kind === "ade")
+    return (
+      <Suspense fallback={null}>
+        <AdeSurface
+          {...{
+            session,
+            object,
+            editing,
+            zoom,
+            visible,
+            projectId,
+            selectedIds,
+            onEndEdit,
+          }}
+          active={interactionActive}
+          readOnly={readOnly || viewOnly}
+        />
+      </Suspense>
+    );
+  if (isLiveSurface(object.kind)) {
+    const locked = readOnly || viewOnly;
+    const body =
+      object.kind === "request" ? (
+        <DataObjects object={object} session={session} />
+      ) : object.kind === "shader" ? (
+        <ShaderContent object={object} session={session} />
+      ) : object.kind === "native-window" ? (
+        <NativeWindowContent
+          object={object}
+          session={session}
+          readOnly={locked}
+        />
+      ) : ["browser", "preview"].includes(object.kind) ? (
+        <BrowserContent object={object} session={session} readOnly={locked} />
+      ) : (
+        <RuntimeContent object={object} session={session} readOnly={locked} />
+      );
+    return (
+      <Suspense fallback={null}>
+        <LiveSurface
+          {...{
+            session,
+            object,
+            editing,
+            zoom,
+            visible,
+            projectId,
+            interactionActive,
+            onEndEdit,
+          }}
+          readOnly={locked}
+        >
+          {object.kind === "request" ? (
+            body
+          ) : (
+            <ActiveEditorSurface>{body}</ActiveEditorSurface>
+          )}
+        </LiveSurface>
+      </Suspense>
+    );
+  }
   if (object.kind === "design-system")
     return (
       <Suspense
@@ -397,7 +471,12 @@ export const ObjectContent = memo(function ObjectContent({
   if (object.kind === "html")
     return (
       <Suspense fallback={null}>
-        <HtmlSurface session={session} object={object} />
+        <HtmlSurface
+          session={session}
+          object={object}
+          zoom={zoom}
+          visible={visible}
+        />
       </Suspense>
     );
   if (["ide-project", "ide-view"].includes(object.kind))
@@ -425,17 +504,14 @@ export const ObjectContent = memo(function ObjectContent({
         <ProgressiveContent
           object={object}
           session={session}
-          selected={selectedIds.includes(object.id)}
+          editing={editing}
+          selected={
+            selectedIds.length === 1 &&
+            selectedIds.includes(object.id) &&
+            !object.data.locked
+          }
           onSelectObject={onSelectObject}
         />
-      </Suspense>
-    );
-  if (object.kind === "shader")
-    return (
-      <Suspense fallback={<div className="object-error">Shader 준비 중…</div>}>
-        <ActiveEditorSurface>
-          <ShaderContent object={object} session={session} />
-        </ActiveEditorSurface>
       </Suspense>
     );
   if (object.kind === "script")
@@ -449,33 +525,12 @@ export const ObjectContent = memo(function ObjectContent({
       <Suspense
         fallback={<div className="object-error">확장을 확인하는 중…</div>}
       >
-        <ExtensionView object={object} session={session} />
-      </Suspense>
-    );
-  if (object.kind === "native-window")
-    return (
-      <Suspense fallback={<div className="object-error">창 연결 확인 중…</div>}>
-        <ActiveEditorSurface>
-          <NativeWindowContent
-            object={object}
-            session={session}
-            readOnly={readOnly}
-          />
-        </ActiveEditorSurface>
-      </Suspense>
-    );
-  if (["browser", "preview"].includes(object.kind))
-    return (
-      <Suspense
-        fallback={<div className="object-error">브라우저 연결 확인 중…</div>}
-      >
-        <ActiveEditorSurface>
-          <BrowserContent
-            object={object}
-            session={session}
-            readOnly={readOnly}
-          />
-        </ActiveEditorSurface>
+        <ExtensionView
+          object={object}
+          session={session}
+          editing={editing}
+          onEndEdit={onEndEdit}
+        />
       </Suspense>
     );
   if (DATA_KINDS.has(object.kind))
@@ -483,7 +538,16 @@ export const ObjectContent = memo(function ObjectContent({
       <Suspense
         fallback={<div className="object-error">데이터 화면 준비 중…</div>}
       >
-        <DataObjects object={object} session={session} />
+        <DataObjects
+          object={object}
+          session={session}
+          preview={
+            object.kind === "table" &&
+            object.data.tablePreview === "values" &&
+            !editing
+          }
+          onEdit={readOnly ? undefined : onDirectEdit}
+        />
       </Suspense>
     );
   if (isDesignObject(object))
@@ -499,7 +563,7 @@ export const ObjectContent = memo(function ObjectContent({
         />
       </Suspense>
     );
-  if (["terminal", "database", "git", "workspace"].includes(object.kind))
+  if (["git", "workspace"].includes(object.kind))
     return (
       <Suspense
         fallback={<div className="object-error">실행 화면을 불러오는 중…</div>}

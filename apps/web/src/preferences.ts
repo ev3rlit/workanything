@@ -40,6 +40,33 @@ export function normalizePreferences(raw: unknown): DevicePreferences {
 }
 const listeners = new Set<() => void>();
 let state = { values: DEFAULT_PREFERENCES, error: "" };
+// Share one media query across the canvas. A local opt-out also stops effects
+// already in progress, even when the system preference stays unchanged.
+const systemMotion =
+  typeof window === "undefined"
+    ? undefined
+    : window.matchMedia?.("(prefers-reduced-motion: reduce)");
+export const motionReduced = () =>
+  state.values.reduceMotion || !!systemMotion?.matches;
+const motionListeners = new Set<() => void>();
+let lastMotion = motionReduced();
+function motionChanged() {
+  const current = motionReduced();
+  if (lastMotion === current) return;
+  lastMotion = current;
+  motionListeners.forEach((listener) => listener());
+}
+systemMotion?.addEventListener("change", motionChanged);
+export function watchMotion(listener: () => void) {
+  motionListeners.add(listener);
+  return () => {
+    motionListeners.delete(listener);
+  };
+}
+export function useReducedMotion() {
+  return useSyncExternalStore(watchMotion, motionReduced, motionReduced);
+}
+
 function apply() {
   if (typeof document === "undefined") return;
   document.documentElement.dataset.waContrast = state.values.highContrast
@@ -48,6 +75,7 @@ function apply() {
   document.documentElement.dataset.waMotion = state.values.reduceMotion
     ? "reduce"
     : "system";
+  motionChanged();
 }
 function read() {
   try {

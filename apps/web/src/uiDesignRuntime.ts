@@ -377,6 +377,8 @@ export function uiDesignRuntime(nonce: string) {
             : (event.target as HTMLInputElement).value;
         const direct = hit(event),
           binding = design.elements?.[direct]?.bind?.value;
+        if (direct && eventName !== "input")
+          send("interaction", { id: direct, key: eventName });
         if (binding && (eventName === "input" || eventName === "change")) {
           state[binding] = input ?? "";
           applyState();

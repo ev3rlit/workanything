@@ -1,0 +1,50 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "capture-entry-b",
+      "web": "3d466f5697ddd0e264bbb9f7249d8b48462559287f8191443d107d8a00e3283a",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts -g 빈 캔버스에서 --timeout=65000",
+      "status": {
+        "startTime": "2026-12-15T16:37:01.357Z",
+        "duration": 22782.211,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "43d9c70adf08977adfe2d8716f75ad6a856546152e4565cb2d2c927d37cab62d",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "빈 캔버스에서 슬라이더와 그래프를 만들고 포트로 연결해 연속 조절",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "connected.png": "26b31904dcb440cb3f8044393533f5ce4fbe3ec3350fb0bf1e85eea1e5b64f11"
+      },
+      "failures": []
+    }
+  ],
+  "record": {
+    "sourceSHA256": "c5b79a0275831c9e66332b5bb12752cfc2b29078cd0cb7ebfe92c41a4e3a1542",
+    "sha256": "7d7f9e037c73c8ed84fda5872c497d5658d0fd8071f8a17377a6c7b805f0bc62",
+    "file": "docs/screenshots/canvas-ade-2026-12-16/connect.mp4",
+    "content": "Playwright screencast with cursor. Real UI actions, no audio. Trace capture off. ffmpeg libx264 CRF 17, yuv420p, faststart.",
+    "env": "WA_ADE_CAPTURE=1",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "outputFps": 60,
+    "durationSeconds": 22.366667,
+    "frames": 1342
+  }
+}

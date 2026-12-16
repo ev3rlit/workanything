@@ -190,7 +190,10 @@ test("CLI·앱 문맥이 라이브러리 원본·별칭·범위 폰트·이미�
       auth,
     );
     await page.reload();
-    await expect(page.getByRole("status")).toContainText("서버에 저장됨");
+    await expect(page.locator(".save-status:visible")).toContainText(
+      "팀 서버에 동기화됨",
+    );
+    await page.getByRole("button", { name: "문서 메뉴", exact: true }).click();
     await page
       .getByRole("button", { name: "내 에이전트 작업", exact: true })
       .click();

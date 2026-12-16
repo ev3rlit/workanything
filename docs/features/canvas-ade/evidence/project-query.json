@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-14T17:30:27.998Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "followed explicit and stored links in the production UI, excluded the private node",
+    "linked authored decisions and hypotheses, ranked experiments by shared input, requirement mismatch and exact archived version, Alt+Left returns to query",
+    "geometry has no effect; changing, reopening and restoring the actual source invalidates then revalidates three immutable records"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "50afd4424e27537d10adcc891c935e62ad22563c018da7643c797df593eb4bda",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "explore-impact.png": "57a858f27a73a24fafa2bf6c2008ac43d089bf18aee834571278e354112b0436",
+    "explore-gaps.png": "9c1086e687e0b5d3c6c6530e83e01631c984227ff5a472f2416ced6297681d97",
+    "explore-changed.png": "7510b725789bdbaea27c37b9654d1fe209183ed661e757c6df4f1f7e94c69ba7"
+  },
+  "electron": "44.9.2",
+  "before": "d448ef5bd2d82c009dce336009046987ca85c8dd434b3528282e097c8ae9a052",
+  "paths": [
+    "게임 밸런스 디자이너fb3a4ba4b밸런스 · CSV → 입력",
+    "달빛 정원184ad4eb9밸런스 · CSV → 입력",
+    "전투 실험실530f0d643밸런스 · CSV → 입력"
+  ],
+  "stale": [
+    "달빛 정원 · 기획서 · 선택 이유원본 변경66a56cb14달빛 정원 · 기획서",
+    "요구사항 · 실패원본 변경eff1f01cc달빛 정원 · 기획서",
+    "요구사항 · 통과원본 변경7bb768d2d달빛 정원 · 기획서"
+  ],
+  "passed": true
+}

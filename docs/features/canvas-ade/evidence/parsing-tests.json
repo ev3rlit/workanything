@@ -1,0 +1,41 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "tests": [
+    {
+      "name": "parse-before-1797351529712",
+      "cmd": "npm run test --workspace @workanything/web -- src/ade/quickInput.test.ts src/ade/channels/geometry.test.ts tests/figjamDrawing.test.ts tests/dataObjects.test.ts",
+      "vitest": "5.0.5",
+      "sha256": "06b537130323711f522f8c395eebf369b95e3ee98c25a505871697bf18841a2b",
+      "cases": "17 failed | 52 passed (69)",
+      "failures": [
+        "src/ade/quickInput.test.ts > 값으로 만드는 오브젝트 > 숫자와 눈금 −23",
+        "src/ade/quickInput.test.ts > 값으로 만드는 오브젝트 > 범위 −50..50",
+        "src/ade/quickInput.test.ts > 값으로 만드는 오브젝트 > 스칼라 식 π × x",
+        "src/ade/quickInput.test.ts > 값으로 만드는 오브젝트 > 스칼라 식 2*x+1",
+        "src/ade/quickInput.test.ts > 값으로 만드는 오브젝트 > 스칼라 식 (x + a) / 2",
+        "src/ade/quickInput.test.ts > 값으로 만드는 오브젝트 > 스칼라 식 -x",
+        "src/ade/quickInput.test.ts > 값으로 만드는 오브젝트 > 스칼라 식 n % 10",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 a note",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 a short task,",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 Hello, world!",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 a + note",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 x axis",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 x-ray",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 a file name.ts",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 x",
+        "src/ade/quickInput.test.ts > 붙여넣기 > 자연어와 원문 유지 https://example.org/",
+        "src/ade/quickInput.test.ts > 새 작업의 카메라 > 두 번째 요청이 비어 있으면 이전 요청을 재사용하지 않는다"
+      ]
+    },
+    {
+      "name": "parse-v1-1797351579101",
+      "cmd": "npm run test --workspace @workanything/web -- src/ade/quickInput.test.ts src/ade/channels/geometry.test.ts tests/figjamDrawing.test.ts tests/dataObjects.test.ts",
+      "vitest": "5.0.5",
+      "sha256": "166ce848058523645ada64b7099a1a51571b153b780ede864353bfe40495d1b0",
+      "cases": "69 passed (69)",
+      "failures": []
+    }
+  ]
+}

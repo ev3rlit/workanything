@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-14T17:21:53.035Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "CSV → math → plot, duplicate refused, explicit rerun, saved subgraph with different SQLite input",
+    "two distinct concurrent CLI requests, exact approved source versions, TS type check + true, analyst → report without SQL text",
+    "concept 3 → procedural model descriptor → saved viewer object",
+    "statistical report gated by verification, exported file byte comparison, reopen .wa and call function with first dataset"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "d983b8b0e32cb063c6951f808690f645e4115e176b3071fb0d2cab8aca8092f9",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "workflow-plot.png": "370956c4671dc3ef178b196e0fc2a88d216b3ea2ca584bed0b570f39d4ed76df",
+    "developer-request.json": "b8c779cd2a46ea8ee7fc8ebc3df08f173bd4815bb10390e7a2103e25480b7fc1",
+    "analyst-request.json": "62126bf2e5568c44dfe6e7f5f85dd99ef6059a775ce458e64461cbf90437bcff",
+    "workflow-developer.png": "386d56773233dea78d4322d8c02c5806d5063bbaeea90662e7d02ed4a82740ac",
+    "report.md": "42f5fe500a353a80f42b46da231ba9a5b659ac4c16d17a7fd6fccb1831166b2c",
+    "workflow-report.png": "c1a017ff9163f91400cd28ee51385782e816a0ab8520eb0aa7223f47974af432"
+  },
+  "electron": "44.9.2",
+  "programs": {
+    "sheet": "88661cc500a886878b3832efba79860d6b87d5f3c6f28cbd2ccc6b081c0da3ed",
+    "fn": "b765cb58d489b6245978ebe9c9dce2dbc2aaea6faffc6882db5cbeca42d17fc6",
+    "build": {
+      "artifactHash": "0434c38825c8019ccd428e7109d46396313ee5bf51da930ef684c20a98cae901",
+      "sourceHash": "18367d85f8afd493abf054e862612bd5d10f8e51d907fdf579a82b6aa7709e2d",
+      "value": true,
+      "version": "6.0.3"
+    },
+    "character": "8bd963e66c2d5d70b0a7b7d8ca38f5f5d2b99f50086533be952d10dc18f2c60d"
+  },
+  "passed": true
+}

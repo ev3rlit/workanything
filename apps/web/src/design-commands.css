@@ -233,3 +233,16 @@ dialog.design-command-dialog {
     font-size: 10px;
   }
 }
+
+@media (forced-colors: active) {
+  .design-command-dialog ul {
+    scrollbar-color: auto;
+  }
+  .design-command-dialog li[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .design-command-dialog li[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

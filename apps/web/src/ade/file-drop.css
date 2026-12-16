@@ -1,0 +1,44 @@
+.ade .ade-file-drop {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  padding: clamp(10px, 5cqw, 28px);
+}
+.ade .ade-file-drop .ade-file-open {
+  width: min(100%, 360px);
+  min-height: 108px;
+  padding: 18px;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px dashed var(--ade-line);
+  background-color: var(--ade-wash);
+  color: var(--ade-accent);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.ade .ade-file-drop[data-over="true"] .ade-file-open,
+.ade .ade-file-drop .ade-file-open:enabled:hover {
+  border-color: var(--ade-accent);
+  background: var(--ade-tint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-file-open svg {
+    transition: transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ade-file-drop[data-over="true"] .ade-file-open svg,
+  .ade-file-open:enabled:hover svg {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ade .ade-file-drop .ade-file-open {
+    transition: none;
+  }
+}

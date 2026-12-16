@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-14T20:43:07.340Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "game → scene → actor → model → mesh → material → compiled GLSL → plotted equation; Alt+Left restored selection, scene focus and exact viewport",
+    "joint overlay and polygon budget; saved camera, same-angle split lighting and procedural changes, applied the chosen material and mesh to the game",
+    "4 typed views created, undone and redone as one edit; linked animation advanced and the new front projection survived reopen pixel-for-pixel"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "956917ab071d9f229e48fdba1a01bedc1d95a4f0b2e5e603ae9d696edf3563d0",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "microscope-scene.png": "23bfd2007b35d5ec4ee4331d5026248dcd437f2558ace284caa43c70425ec261",
+    "model-workspace.png": "59624b9514b7731af65ad624eb365e61e7911b8b022874f13ac06af4073acc55",
+    "model-uv.png": "befe9226270d291234c56aa3131ef5fda9315ab0682919ca584822a577e4565e",
+    "microscope-glsl.png": "7ae78214c81cb62feb7a49db8eae24b2285b1cd1e7da16c1f9739b1c729e9a3a",
+    "microscope-equation.png": "bbfdc770b185a6994917e5a5125d8184195b34a381ee5fc9eb03333e9a34d717",
+    "model-rig.png": "a1830ee36f2ef979303f8624cb3c3d02412c7ec6478329848adff6b703f282b6",
+    "model-light-compare.png": "fd953090f72fe1a3a3679bf4eab46fdfaea694d0b3e9de08b795028c2cf10379",
+    "model-assembly.png": "9e07ea6bf03fdc2c615579bf413cdee586d60795fd32e1c74cd98ad62bf8109e",
+    "model-views.png": "b7d8b80574a86f87fd4b683133c554214766ab7129eea8be98fd14d7958bad14",
+    "model-synced.png": "100788b1ad0bf1b2032cb8e1313914df0378b5f63925cc147bb66dd94d66c13a"
+  },
+  "electron": "44.9.2",
+  "compared": [
+    "8c2b1d196bb948876e8c240daf5038dea3886d2da0612dc198b0cdd704a9bfac",
+    "395f1e95118587d043b98f29c97a94f0bb0130aebf46ea4b025dff331142662c"
+  ],
+  "views": [
+    {
+      "id": "c74e942e-8fcb-455d-bf87-c67f7db144d2",
+      "view": "front",
+      "source": "4c3f082e-f56c-43b7-bfd0-2aeda9d54044"
+    },
+    {
+      "id": "5a0bbe23-f8db-4687-837b-9cfd0c6ed39d",
+      "view": "side",
+      "source": "4c3f082e-f56c-43b7-bfd0-2aeda9d54044"
+    },
+    {
+      "id": "b4b6f721-ee1b-434c-a777-faf5af912853",
+      "view": "material",
+      "source": "4c3f082e-f56c-43b7-bfd0-2aeda9d54044"
+    },
+    {
+      "id": "11a9db77-b7db-4042-af6c-83e2efce2cd1",
+      "view": "animation",
+      "source": "4c3f082e-f56c-43b7-bfd0-2aeda9d54044"
+    }
+  ],
+  "front": {
+    "prev": "715110470d25aa02895069c76bc10f6abfa35600cfb4ccd0b0e42c3865f00b0e",
+    "next": "7f211786aecaef8002e4821e6710cf4531bafdb6ff825f7b133dd9d09e651297"
+  },
+  "passed": true
+}

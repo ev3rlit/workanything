@@ -1,0 +1,90 @@
+{
+  "at": "2026-12-15T00:53:06.645Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "forward drag, reverse two-hop drag and the keyboard picker rejected back edges before a port was selected, server data unchanged",
+    "same-ID rewire rejected a two-hop cycle, kept old delivery during a valid two-port wait, Escape left it unchanged, Enter and undo restored the original ID"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "45a12cc92ae137a688f6605a4b3afaec6e81b626e91365d5913c5f5958f5d790",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "cycle-draft.png": "06831b48dddd180099d95bfede32ec9f80b105be4e7ccb7aaddb6d33ab2b07c5",
+    "cycle-rewire.png": "0c91b44b00ad217225cda6eec92a14693f5e7f2301e540f3360259e7bb031a39",
+    "cycle-recovery.png": "c7a64c7b812db929ea182f0b1d84aade64de45e4dd706431a423282188d1e200"
+  },
+  "electron": "44.9.2",
+  "cycle": {
+    "inputs": [
+      {
+        "fromId": "3a5b568c-8d0a-4dd1-b892-4ea920d16485",
+        "toId": "11456c76-74f9-4675-90f7-9cd6ce4b7101",
+        "relation": "input",
+        "adeGenerated": true,
+        "arrow": "none",
+        "channel": {
+          "namespace": "workanything.channel.v1",
+          "mode": "state",
+          "contract": "wa.number/v1",
+          "output": "last",
+          "input": "a"
+        }
+      },
+      {
+        "fromId": "11456c76-74f9-4675-90f7-9cd6ce4b7101",
+        "toId": "97b5d92b-8ed9-4431-a28e-74b9c6eeff8a",
+        "relation": "input",
+        "adeGenerated": true,
+        "arrow": "none",
+        "channel": {
+          "namespace": "workanything.channel.v1",
+          "mode": "state",
+          "contract": "wa.number/v1",
+          "output": "last",
+          "input": "a"
+        }
+      },
+      {
+        "fromId": "97b5d92b-8ed9-4431-a28e-74b9c6eeff8a",
+        "toId": "01ce2d8a-70cc-482b-a4b8-46c9ae47e92c",
+        "relation": "input",
+        "adeGenerated": true,
+        "arrow": "none",
+        "channel": {
+          "namespace": "workanything.channel.v1",
+          "mode": "state",
+          "contract": "wa.number/v1",
+          "output": "last",
+          "input": "a"
+        }
+      }
+    ],
+    "nodes": 5,
+    "links": 3,
+    "restored": {
+      "adeGenerated": true,
+      "arrow": "none",
+      "channel": {
+        "contract": "wa.number/v1",
+        "input": "a",
+        "mode": "state",
+        "namespace": "workanything.channel.v1",
+        "output": "last"
+      },
+      "fromId": "97b5d92b-8ed9-4431-a28e-74b9c6eeff8a",
+      "relation": "input",
+      "review": {
+        "comments": {},
+        "namespace": "workanything.review.v1",
+        "votes": {}
+      },
+      "toId": "01ce2d8a-70cc-482b-a4b8-46c9ae47e92c"
+    }
+  },
+  "passed": true
+}

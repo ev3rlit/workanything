@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-14T15:26:59.884Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "reviewed bytes match real download and credential-free CLI input, private canary excluded",
+    "rejected ungranted proposal and paused response; resumed receipt matches SHA-256",
+    "actual loopback model response, free-form quality not graded",
+    "separate reviewed result, three source edges, originals intact, duplicate refused",
+    "Electron close, reopen .wa, readback result, receipt and excluded note"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "9b164ffccb4fc58b0f8a2b8267200feebf6f12c60262d4eb01ec75a340415075",
+    "target/debug/wa-server": "2bc5badaa07e9535ddc109fcf69407d69199c0bb843774b2520064f513dcbbdd",
+    "target/debug/wa": "3a4f0719cb1ac9d3030a309874a77bdf1f01313e2b48c76abf5c9221ab138cb7",
+    "agent-selection.png": "a77f0693d25bc365142217a34aadb0a14a0d3b80f42dada7c6a9279c6a18ff1b",
+    "agent-result.png": "64620d65618510beaee8e7c4458064b258ab1a2a917d6299a24410999eb7356f"
+  },
+  "electron": "44.9.2",
+  "request": {
+    "inputs": [
+      {
+        "kind": "markdown",
+        "sha256": "f667363f0646250f24732f033786a545c95015ea0d9c460e164e24e2d5c94899"
+      },
+      {
+        "kind": "table",
+        "sha256": "13d45e31d125aacff4ef6460528c6bb9a5feb5cca895ade82250d0e712af4aaa"
+      }
+    ],
+    "hash": "2aad7d0900eec4ea5634bbdb24b70cff7b763cd67dfa47da8788df8cac7a9af7"
+  },
+  "model": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "status": "complete",
+    "text": "The user wants to compare the player's HP and speed. The provided data shows that the player's HP is 1200, and the player's speed is 3.2. The user wants to know if the player's speed is 65-80% of their HP."
+  },
+  "passed": true
+}

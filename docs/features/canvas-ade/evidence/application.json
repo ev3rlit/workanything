@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-14T17:39:14.369Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "scoped seven independently runnable HTML outputs, digest matched every file and omitted private or unselected objects",
+    "HTTP web navigation and literal script text; offline mobile and desktop dashboard, document slider, graded exercise and tool CSV",
+    "standalone offline Three.js canvas accepted move, pause and reset with zero overlay text or buttons",
+    "reviewed table diff before applying, rejected replay against stale version, one-step undo and reopen without storing executable HTML"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "0bf61d0147c01b20e9160697760d43589d1723a9193a0a0066d80bb464605459",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "web.html": "7da2ad585580c61a6f0aa397298d26074dd5dd9d5d20f35019a111d2ee83ad67",
+    "document.html": "68f100626700d12a4bd40bb476ea3261483cc34cb0daa08b5831b6800e6d8c8e",
+    "lesson.html": "1f3860d3d981d4447cee59195e8b75d46e4509548a4b7dd9f84b73c29cb0f711",
+    "app-source-scope.png": "19420911919aa4790690762179efa5a7b12392ca7b4717062d34a84543eb2158",
+    "app-sandbox.png": "38e4fd567a7eb8140ed0fe6fa1d3fbb3057d241eb29ab5923cb93993b7973360",
+    "dashboard.html": "7e5c0906532cfaed0114edaca157e914bec8bc75a94888a57f763cfdeb1aaa6b",
+    "tool.html": "368952989ed2ec7770fa258cb8cf9e2a4650aa26ebe2179d939494e8b9356100",
+    "game.html": "d8dbe6fc1e27796169ebae365b85063eb9f1c81efa3bfc13df0e39bf2551b7b5",
+    "team.html": "a5f1c269adc2283ee349fed4dc7f269491e2f827898d559fd39c786176af0bb5",
+    "app-dashboard-independent.png": "d9fa160edc3177eb322ae5551b3d38bc2674d52401106abc95bd33a8d67480c2",
+    "app-dashboard-mobile.png": "3176292fd09c2c58310a7c3e95f9ea8f29214cffa718c9df5a34b21b2b3db86d",
+    "app-game-independent.png": "ec2836529bb188363567531cf7dce43404dc2d6eb561e97172630df9dd50b96b",
+    "app-diff.png": "1b94a5537b6b99ef0aee1f68fdfe2bb344262a9802d0ef66ab990803dc837e61"
+  },
+  "electron": "44.9.2",
+  "browser": "156.0.8078.4",
+  "independent": {
+    "pageErrors": [],
+    "requests": 1,
+    "proposal": [
+      {
+        "row": 0,
+        "column": 1,
+        "before": "1200",
+        "after": "1410"
+      }
+    ]
+  },
+  "passed": true
+}

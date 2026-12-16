@@ -1,0 +1,80 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WorkAnything · 활동 통계 시안</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{--bg:#f6f7f4;--paper:#fff;--ink:#192820;--mut:#59675e;--line:#d9dfd9;--accent:#237d58;--heat:#29835d;margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;font-variant-numeric:tabular-nums}body.dark{--bg:#14181d;--paper:#1c2229;--ink:#ecf3f2;--mut:#a7b4be;--line:#35414b;--accent:#7fdabb;--heat:#67d6ac}body.blue{--accent:#3d62ae;--heat:#5283cf}button,select{font:inherit;color:inherit;cursor:pointer}button{border:none;background:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e58332}header{height:54px;display:flex;align-items:center;justify-content:space-between;background:#17231e;color:#edf3ef;padding:0 32px}header strong{font-size:17px;letter-spacing:-.7px}header strong i{display:inline-block;width:18px;height:18px;background:repeating-linear-gradient(120deg,#a9d7a8 0 4px,transparent 4px 6px);margin-right:9px;vertical-align:-3px}header span,.crumb,small,.muted{font-size:12px;color:var(--mut)}header span{color:#b9c8bf}header select{background:#2d3932;border:1px solid #4a574f;border-radius:6px;padding:5px 9px;color:#fff;margin-left:9px}.layout{display:grid;grid-template-columns:192px 1fr;max-width:1680px;margin:auto}aside{border-right:1px solid var(--line);padding:36px 17px}aside nav{position:sticky;top:28px}aside small{display:block;margin:15px 10px}aside b{display:block;margin:0 10px 32px}a{color:inherit;text-decoration:none}aside a{display:block;padding:9px 12px;border-radius:5px}aside a:hover{background:var(--line)}aside a:first-of-type{background:color-mix(in srgb,var(--heat) 13%,transparent);color:var(--accent);font-weight:650}main{min-width:0;padding:32px clamp(24px,4vw,72px) 80px}.heading,.row,.panelhead,.dates,.legend{display:flex;align-items:center;justify-content:space-between;gap:14px}.heading{align-items:end;margin:17px 0 21px}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.7px;line-height:1.25}h2{font-size:18px;letter-spacing:-.7px}h3{font-size:15px}p{color:var(--mut);margin-top:6px}.period{display:flex;border:1px solid var(--line);border-radius:7px;padding:3px;background:var(--paper)}.period button{font-size:12px;padding:5px 10px;border-radius:4px}.period .on{background:var(--ink);color:var(--paper)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-bottom:22px}.metric{padding:18px 12px 16px 0}.metric strong{display:block;font-size:29px;letter-spacing:-1px}.metric small{margin-left:4px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:16px;scroll-margin:12px}.panelhead{margin-bottom:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair>.panel{min-width:0}.calwrap{display:flex;gap:14px;align-items:center;overflow-x:auto;padding-bottom:8px}.cal{display:grid;grid-template-rows:repeat(7,15px);grid-auto-flow:column;grid-auto-columns:15px;gap:4px}.cell,.swatch{background:color-mix(in srgb,var(--heat) var(--level),var(--bg));border:1px solid var(--line);border-radius:3px}.cell{padding:0;width:15px;height:15px}.cell:hover,.cell.sel{outline:2px solid var(--ink);outline-offset:1px}.missing{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 4px)}.weekdays{font-size:11px;color:var(--mut);line-height:38px}.legend{justify-content:flex-end;font-size:11px;color:var(--mut);gap:5px}.swatch{width:12px;height:12px}.months{margin-left:42px;display:flex;gap:30px;font-size:11px;color:var(--mut)}.daybox{margin-top:18px;border-top:1px solid var(--line);padding-top:15px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px}.daybox b{color:var(--accent)}.table{width:100%;border-collapse:collapse}.table td,.table th{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-weight:400}.table th{font-size:12px;color:var(--mut);background:var(--bg)}.table td:first-child,.table th:first-child{text-align:left}.table tr:last-child td{border:0}.rank{display:grid;grid-template-columns:100px 1fr 50px;align-items:center;gap:12px;margin:13px 0}.track,.stack{background:var(--bg);height:8px;border-radius:3px;overflow:hidden}.track i,.stack i{display:block;height:100%;background:var(--heat)}.rank b{text-align:right}.stack{display:flex;height:21px;margin:24px 0 16px}.keys{display:flex;gap:16px;flex-wrap:wrap}.keys small:before{display:inline-block;content:'';width:8px;height:8px;background:var(--c);margin-right:5px}.trend{display:flex;align-items:end;height:130px;gap:2px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 31px,var(--line) 32px)}.trend button{flex:1;min-width:0;padding:0;background:var(--heat);border-radius:2px 2px 0 0}.dates{margin-top:5px;font-size:11px;color:var(--mut)}.lead{background:color-mix(in srgb,var(--heat) 8%,var(--paper));border-left:3px solid var(--heat)}.lead p{font-size:18px;line-height:1.8;color:var(--ink);max-width:850px}.sidecal .calwrap{justify-content:center}.sidecal .months{justify-content:center;margin:0}.table button{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.archive{max-height:360px;overflow:auto}.archive th{position:sticky;top:0}.pair.wide{grid-template-columns:1.35fr 1fr}footer{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:12px}
+@media(max-width:1000px){.layout{grid-template-columns:145px 1fr}main{padding:24px 20px}.pair,.pair.wide{grid-template-columns:1fr}.heading{flex-wrap:wrap}}@media(max-width:700px){aside{display:none}.layout{display:block}header{padding:0 12px}header span{display:none}.metrics{grid-template-columns:1fr 1fr}.panel{padding:15px}}
+</style>
+<header><strong><i></i>WorkAnything</strong><label><span>시안 비교</span><select id="variant" aria-label="시안 선택"></select></label></header><div class="layout"><aside><nav id="nav"></nav></aside><main id="main"></main></div>
+<script>
+const names=['활동 개요','활동 캘린더','기능 사용 분석','일별 활동 내역','활동 회고','기간별 추이'];
+const actions=['신규 작성','복제','가져오기','미리보기 실행','확장 도구 진입'];
+const sum=values=>values.reduce((a,b)=>a+b,0);
+const executions=day=>sum(day.counts);
+const days=Array.from({length:90},(_,i)=>{
+  const date=new Date(Date.UTC(2026,10,20)-(89-i)*86400000);
+  const ok=![24,25,26].includes(i), active=ok && i*37%11>3;
+  const counts=active?[i%7,i%3,i%8===0?1:0,(i*7)%9,i%4]:[0,0,0,0,0];
+  return {date,short:(date.getUTCMonth()+1)+'.'+date.getUTCDate(),ok,counts};
+});
+// Each count represents a completed user command. A batch is one command.
+[[4,1,0,1,0],[0,0,0,0,0],[3,0,1,2,1],[0,0,0,0,0],[6,1,0,1,0],[0,0,0,0,0],[5,0,0,3,2]]
+  .forEach((counts,i)=>{days[83+i].counts=counts});
+// Illustrative operation targets. Each successful command belongs to one bucket.
+const targets=[
+  ['UI 시안','포스트잇','Mermaid','문서','HTML'],
+  ['UI 시안','포스트잇','복합 유형'],
+  ['문서','HTML','복합 유형'],
+  ['UI 시안','HTML'],
+  ['주간 리뷰','다이어그램 도구']
+];
+let focusAction=3;
+const targetCounts=(range,action)=>{
+  const counts=targets[action].map(()=>0);
+  for(const day of range){
+    for(let run=0;run<day.counts[action];run++){
+      const group=(day.date.getUTCDate()+run)%counts.length;
+      counts[group]++;
+    }
+  }
+  return counts;
+};
+function targetPanel(range){
+  const counts=targetCounts(range,focusAction);
+  const buttons=actions.map((label,i)=>'<button type="button" aria-pressed="'+(i===focusAction)+'" class="'+(i===focusAction?'on':'')+'" data-action="'+i+'">'+label+'</button>').join('');
+  const rows=counts.map((value,i)=>'<div class="rank"><span>'+targets[focusAction][i]+'</span><div class="track"><i style="width:'+100*value/Math.max(...counts,1)+'%"></i></div><b>'+value+'회</b></div>').join('');
+  return panel('targets','기능별 대상',focusAction===4?'확장별 진입 횟수':'오브젝트 유형별 실행 횟수','<div class="period" style="width:fit-content;flex-wrap:wrap">'+buttons+'</div>'+rows);
+}
+const colors=['var(--heat)','#9b92bc','#dbad72','#7596be','#ae897a'];
+let v=Math.max(0,Math.min(5,Number(location.hash.slice(1))||0)),period=90,selected=89;const variant=document.querySelector('#variant'),main=document.querySelector('#main');
+variant.innerHTML=names.map((n,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' · '+n+'</option>').join('');variant.onchange=()=>{v=+variant.value;history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)};
+function panel(id,title,meta,body,cls=''){return '<section id="'+id+'" class="panel '+cls+'"><div class="panelhead"><h2>'+title+'</h2><small>'+meta+'</small></div>'+body+'</section>'}
+function detail(){
+  const day=days[selected];
+  const heading=day.short+' '+['일','월','화','수','목','금','토'][day.date.getUTCDay()]+'요일';
+  const rows=actions.map((name,i)=>day.counts[i]?'<span>'+name+' <strong>'+day.counts[i]+'회</strong></span>':'').join('');
+  const breakdown=day.ok?targetCounts([day],3).map((n,i)=>n?targets[3][i]+' '+n+'회':'').filter(Boolean).join(' · '):'';
+  const context=selected===85?'가져오기 대상　오브젝트 12개':'';
+  return '<div class="daybox"><b>'+heading+'</b>'+(day.ok?(rows||'기능 실행 0회'):'기록 중지 · 미수집')+'</div>'+(breakdown?'<p>미리보기 대상　'+breakdown+'</p>':'')+(context?'<p>'+context+'</p>':'');
+}
+function render(){
+  variant.value=v;
+  document.body.className=[1,3].includes(v)?'dark':v===5?'blue':'';
+  const slice=days.slice(-period),start=90-period;
+  const totals=actions.map((_,i)=>sum(slice.map(d=>d.counts[i])));
+  const n=sum(totals),count=slice.filter(d=>executions(d)>0).length;
+  const top=actions[totals.indexOf(Math.max(...totals))],span=slice[0].short+' – 11.20';
+  const stats=[['주요 기능 실행',n,'회'],['활동 일수',count,'일'],['미리보기 실행',totals[3],'회'],['확장 도구 진입',totals[4],'회']];
+const metrics='<div class="metrics">'+stats.map(([l,x,u])=>'<div class="metric">'+l+'<strong>'+x+'<small>'+u+'</small></strong></div>').join('')+'</div>';
+const lv=d=>!executions(d)?0:Math.min(4,Math.ceil(executions(d)/5)),levels=['0%','22%','48%','74%','100%'];const blank=(slice[0].date.getUTCDay()+6)%7;
+const cal=panel('calendar','활동 캘린더','색 농도 · 주요 기능 실행 횟수','<div class="months">'+[...new Set(slice.map(d=>(d.date.getUTCMonth()+1)+'월'))].map(m=>'<span>'+m+'</span>').join('')+'</div><div class="calwrap"><div class="weekdays">월<br>수<br>금</div><div class="cal">'+('<i></i>'.repeat(blank))+slice.map((d,j)=>'<button class="cell '+(d.ok?'':'missing ')+(selected===start+j?'sel':'')+'" style="--level:'+levels[lv(d)]+'" data-day="'+(start+j)+'" title="'+d.short+' · '+(d.ok?executions(d)+'회 실행':'미수집')+'" aria-label="'+d.short+' '+(d.ok?executions(d)+'회 실행':'미수집')+'"></button>').join('')+'</div></div><div class="legend">적음 '+levels.map(x=>'<i class="swatch" style="--level:'+x+'"></i>').join('')+' 많음　<i class="swatch missing"></i>미수집</div><div id="detail" aria-live="polite">'+detail()+'</div>');
+const rank=panel('actions','기능 사용 순위',n+'회',totals.map((x,i)=>[x,actions[i]]).sort((a,b)=>b[0]-a[0]).map(([x,t])=>'<div class="rank"><span>'+t+'</span><div class="track"><i style="width:'+x/Math.max(1,...totals)*100+'%"></i></div><b>'+x+'회</b></div>').join(''));
+const mix=panel('mix','기능별 실행 비중','실행 성공 기준','<div class="stack">'+totals.map((x,i)=>'<i style="width:'+100*x/Math.max(1,n)+'%;background:'+colors[i]+'"></i>').join('')+'</div><div class="keys">'+actions.map((s,i)=>'<small style="--c:'+colors[i]+'">'+s+' '+Math.round(100*totals[i]/Math.max(1,n))+'%</small>').join('')+'</div>');
+const max=Math.max(...slice.map(executions)),trend=panel('trend','일별 기능 실행', '단위 · 회　최대 '+max+'회','<div class="trend">'+slice.map((d,j)=>'<button data-jump="'+(start+j)+'" title="'+d.short+' · '+(d.ok?executions(d)+'회':'미수집')+'" aria-label="'+d.short+' 상세" style="height:'+Math.max(2,executions(d)/max*100)+'%;'+(!d.ok?'background:var(--line)':'')+'"></button>').join('')+'</div><div class="dates"><span>'+slice[0].short+'</span><span>'+slice[Math.floor(slice.length/2)].short+'</span><span>11.20</span></div>');
+const summary=panel('summary','기간 요약',span,'<div class="daybox" style="margin:0;padding:0;border:0"><span>최다 사용 기능　<strong>'+top+'</strong></span><span>실행 횟수　<strong>'+Math.max(...totals)+'회</strong></span><span>전체 실행 대비　<strong>'+Math.round(Math.max(...totals)*100/Math.max(n,1))+'%</strong></span></div>','lead');
+const log=panel('log','일별 사용 내역','최근 날짜순','<div class="archive"><table class="table"><thead><tr>'+['날짜',...actions].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+slice.map((d,j)=>'<tr><td><button data-jump="'+(start+j)+'">'+d.short+'</button></td>'+(d.ok?d.counts.map(x=>'<td>'+x+'회</td>').join(''):'<td colspan="5">미수집</td>')+'</tr>').reverse().join('')+'</tbody></table></div>');
+const pair=(a,b)=>'<div class="pair wide">'+a+b+'</div>';
+const target=targetPanel(slice);
+const bodies=[summary+pair(cal,rank)+target+trend+mix+log,cal+target+pair(trend,mix)+summary+rank+log,rank+target+pair(mix,summary)+cal+trend+log,log+cal+target+pair(rank,mix)+trend+summary,summary+pair(rank,mix)+target+trend+cal+log,trend+pair(summary,mix)+target+cal+rank+log];
+main.innerHTML='<div class="crumb">개인 작업 공간　/　장바구니 리뷰　/　내 통계</div><div class="heading"><div><h1>'+names[v]+'</h1><p>이 캔버스의 내 활동　·　예시 데이터</p></div><div class="period">'+[7,30,90].map(p=>'<button data-period="'+p+'" class="'+(p===period?'on':'')+'">'+(p===90?'전체 기간':p+'일')+'</button>').join('')+'</div></div><div class="row"><small>2026. '+span+'　·　한국 시간</small><small>'+slice.filter(d=>d.ok).length+'일 기록 가능'+(slice.some(d=>!d.ok)?'　·　부분 집계':'')+'</small></div>'+metrics+bodies[v]+'';
+document.querySelector('#nav').innerHTML='<small>작업 공간</small><b>장바구니 리뷰</b>'+[...main.querySelectorAll('section')].map(s=>'<a href="#'+s.id+'">'+s.querySelector('h2').textContent+'</a>').join('');}
+main.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.action!==undefined){focusAction=+b.dataset.action;document.querySelector('#targets').outerHTML=targetPanel(days.slice(-period));document.querySelector('[data-action="'+focusAction+'"]').focus({preventScroll:true});return}if(b.dataset.period){period=+b.dataset.period;selected=Math.max(selected,90-period);render();return}if(b.dataset.day!==undefined||b.dataset.jump!==undefined){selected=+(b.dataset.day??b.dataset.jump);document.querySelectorAll('.cell').forEach(c=>c.classList.toggle('sel',+c.dataset.day===selected));document.querySelector('#detail').innerHTML=detail();if(b.dataset.jump!==undefined)document.querySelector('#calendar').scrollIntoView({block:'center'})}};render();
+</script></html>

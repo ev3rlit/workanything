@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-14T19:15:36.532Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "stored two original PDFs, invalid binary and duplicate rejected, rendered two distinct pages and matched extracted text, zoom and normalized page note",
+    "citation source and reverse lookup, persisted study, .wa reopen page 2 and note, fullscreen, unlink and undo without changing original digest"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "7f5bb5e42154e3fe1a4960a3eba9d6a47243597fb7c0c85bff1c0afa414010d1",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "research-paper.png": "18663b079753c958507ddaa68a97500840ad7734279816a0ac111ea4ed8b728e",
+    "research-citations.png": "803532552ae8e6fd3023283c9d8296ce0939fdc9a8891e2dffed7b0fab956c52",
+    "research-reader.png": "c36b1271749e79e434289c8f072f1b49d4b800753dcc60d7141f22caed8b991e"
+  },
+  "electron": "44.9.2",
+  "papers": {
+    "count": 2,
+    "first": "aeb16ffb78660469c6df75764d30c309b9930328846db282f338bc817fdc08e4",
+    "second": "5388dd678ee021164b708a0047ebe7e41c3d5de7a5d61eb7d22364981a0eeb5b",
+    "pageImages": [
+      "a9241d92b0437d6ad219930ed047675275d406475d001c5119626e09e878e9bb",
+      "596c4faddbcd74a5906e4dbe6091d482a8186a5fb13daa068fcc2b34ad7cd956"
+    ],
+    "annotation": {
+      "x": 0.4598130841121495,
+      "y": 0.39977066296508645,
+      "page": 2
+    },
+    "citation": {
+      "page": 2,
+      "target": "c95afc88-4686-43aa-b221-fab64707d607",
+      "type": "cites"
+    }
+  },
+  "passed": true
+}

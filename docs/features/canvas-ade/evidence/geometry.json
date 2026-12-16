@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-14T17:52:52.209Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "GLB round trip and matching triangle count; glTF with attached buffer, FBX, OBJ and USD decoded 8 triangles each; external glTF resource rejected before a request",
+    "downloaded original GLB matches import byte for byte, mapped 5 motion tracks, played and scrubbed second clip, linear HDR environment changed the same camera pixels",
+    "project attachments, animation time, retarget and lighting reopened from .wa"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "25f560c95def6ea8fe46ede9baf3cd2bb61cba1631e3adf9962786d76e75db35",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "crystal.obj": "8e694c907d9638ffa875b154ebd5dfd220da3f13670f1dd7e5bce1e67d0faa71",
+    "crystal.usd": "53d747bf286d8eb617d3010e35b87d9c82cf33a0f989c8cfa79f5a0509c94440",
+    "crystal.fbx": "7e76645e74dd7e5f6e6f64431e92add3dd55ea6aa982cc6f64250a4061c36232",
+    "crystal.gltf": "916ff2087f8b7a5394af5bae98ea5a1db78f77d9f42e51988be8cb5b0f03b444",
+    "crystal.bin": "63e4b303010252cbcd9c3cd957f0ca980665dfb12272e6168a47837928fe1d8e",
+    "cool.hdr": "1ab698600410e3427c80b4122c63bcec4ad316c6015636f398aa9b9e3c9671ec",
+    "original.glb": "b4f12650458e159acb52d4243586e97e22367c14472f4f8922a197d8aad3b7b8",
+    "loaded-gltf.png": "e000f7b662b3f853e6b80cb966769d230978f8af533925b83b00c93a1d5eedfc",
+    "model-blocked-remote.png": "72c8b25843db9c5fc65b76f118c927407faa65e73e94508a135d03f757e58475",
+    "loaded-obj.png": "3b1f55d3e9c030d6e3dfb934f3fae793f223c810344d5c59cf2580489192903b",
+    "loaded-fbx.png": "33d7851e46182a9e7fba42bf76132bfe7e2e6736ed491242cdad89a16b264547",
+    "loaded-usd.png": "9aa47f2443b3431e7812b1bfc142ecdcc8f6d8662279947e397d063a8d83bb3b",
+    "loaded-glb.png": "3ed6904cf3a6a9023fe944b3d54a302bd0035fe2bf9ba7c3660fcc4d5b197c73",
+    "recover.glb": "b4f12650458e159acb52d4243586e97e22367c14472f4f8922a197d8aad3b7b8",
+    "model-motion.png": "0d253ac8dc39576fe68ca143197b5c431f1a7add1040f5cc35d4ae5aad1d05cd",
+    "model-hdr.png": "18e40d204b78e6bf81aac278081d21fdee67b241fd7caea31fd46ea8d4686b09"
+  },
+  "electron": "44.9.2",
+  "rig": {
+    "triangles": 6796,
+    "instances": 22,
+    "meshes": 12,
+    "animations": 1
+  },
+  "hdri": {
+    "before": "b3a357d6e9c1019c554e824eca6283784f6d7b22b7ee46ddaf240aaf3b9f9e7c",
+    "after": "6773471ca21f543b4d3927a493c8a33d32e23c922b4735be4581ce673ef878af"
+  },
+  "passed": true
+}

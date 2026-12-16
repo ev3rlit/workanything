@@ -1,4 +1,16 @@
+import { createPortal } from "react-dom";
 import {
+  Monitor,
+  MousePointer2,
+  RefreshCw,
+  Unplug,
+  Link2,
+  ArrowUp,
+  CornerDownLeft,
+} from "lucide-react";
+import { StreamControls } from "./ade/live/visibility";
+import {
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -180,6 +192,7 @@ export function NativeWindowContent({
   session,
   readOnly = false,
 }: Props) {
+  const stream = useContext(StreamControls);
   const { record, state, active } = useNative(object, session),
     frameCanvas = useRef<HTMLCanvasElement>(null),
     [interact, setInteract] = useState(false),
@@ -244,29 +257,51 @@ export function NativeWindowContent({
     !readOnly &&
     session.editable &&
     !!frame;
-  useEffect(() => setInteract(false), [active?.id, control]);
+  useEffect(() => setInteract(false), [active?.id, control, stream?.editing]);
+  const quick =
+    stream?.slot && stream.editing
+      ? createPortal(
+          <WindowControls
+            {...{
+              session,
+              object,
+              readOnly,
+              record,
+              state,
+              active,
+              control,
+              interact,
+              setInteract,
+            }}
+          />,
+          stream.slot,
+        )
+      : null;
   return (
     <div className="native-window-content">
-      <div
-        className="native-window-bar"
-        onPointerDown={(event) => event.stopPropagation()}
-      >
-        <span>
-          {active?.label ?? "외부 OS 창"} ·{" "}
-          {active ? (active.shared ? "팀 공유" : "개인") : "연결 안 됨"}
-        </span>
-        {active?.status === "live" ? (
-          <button
-            disabled={!control}
-            aria-pressed={interact}
-            onClick={() => setInteract(!interact)}
-          >
-            입력 모드
-          </button>
-        ) : (
-          <span>{snapshot?.assetUrl ? "정적 캡처" : "연결 안 됨"}</span>
-        )}
-      </div>
+      {quick}
+      {!stream ? (
+        <div
+          className="native-window-bar"
+          onPointerDown={(event) => event.stopPropagation()}
+        >
+          <span>
+            {active?.label ?? "외부 OS 창"} ·{" "}
+            {active ? (active.shared ? "팀 공유" : "개인") : "연결 안 됨"}
+          </span>
+          {active?.status === "live" ? (
+            <button
+              disabled={!control}
+              aria-pressed={interact}
+              onClick={() => setInteract(!interact)}
+            >
+              입력 모드
+            </button>
+          ) : (
+            <span>{snapshot?.assetUrl ? "정적 캡처" : "연결 안 됨"}</span>
+          )}
+        </div>
+      ) : null}
       <div
         className={`native-window-stage ${interact && control ? "interact" : ""}`}
         onPointerDown={(event) => {
@@ -321,6 +356,19 @@ export function NativeWindowContent({
               }}
               session={session}
             />
+          ) : stream ? (
+            <div className="wa-stream-idle">
+              <Monitor size={24} />
+              <span>
+                {stream.editing
+                  ? active?.notice ||
+                    state.error ||
+                    (active?.status === "ended"
+                      ? "등록한 창이 닫혔습니다."
+                      : "")
+                  : object.title}
+              </span>
+            </div>
           ) : (
             <p>
               {state.loading
@@ -336,14 +384,232 @@ export function NativeWindowContent({
           {error}
         </p>
       )}
-      <div className="native-window-state">
-        {active?.status === "live"
-          ? `Linux X11 · ${frame?.width ?? active.width}×${frame?.height ?? active.height} · 입력 담당 ${active.controller === session.auth.user.id ? "나" : "다른 참여자"}`
-          : snapshot?.assetUrl
-            ? `저장된 정적 PNG · ${snapshotTime(snapshot.capturedAt)}`
-            : "저장한 스냅샷은 창이나 호스트가 종료되어도 유지됩니다."}
-      </div>
+      {!stream ? (
+        <div className="native-window-state">
+          {active?.status === "live"
+            ? `Linux X11 · ${frame?.width ?? active.width}×${frame?.height ?? active.height} · 입력 담당 ${active.controller === session.auth.user.id ? "나" : "다른 참여자"}`
+            : snapshot?.assetUrl
+              ? `저장된 정적 PNG · ${snapshotTime(snapshot.capturedAt)}`
+              : "저장한 스냅샷은 창이나 호스트가 종료되어도 유지됩니다."}
+        </div>
+      ) : null}
     </div>
+  );
+}
+type Registration = { id: string; label: string };
+/** A deliberate text transfer must never implicitly submit a command in the app. */
+function WindowText({
+  record,
+  id,
+  busy,
+}: {
+  record: ReturnType<typeof createRecord>;
+  id: string;
+  busy: boolean;
+}) {
+  const [draft, setDraft] = useState("");
+  const [sending, send] = useState(false);
+  const [error, report] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const key = draft.length === 0;
+  const label = key ? "선택한 창에 Enter 키 보내기" : "선택한 창에 문자 보내기";
+  async function submit() {
+    if (sending || busy) return;
+    send(true);
+    report("");
+    try {
+      await record.act(
+        id,
+        key ? { type: "key", key: "Return" } : { type: "text", text: draft },
+      );
+      if (!key) setDraft("");
+    } catch (error) {
+      report(
+        error instanceof Error ? error.message : "문자를 보내지 못했습니다.",
+      );
+    } finally {
+      send(false);
+      input.current?.focus({ preventScroll: true });
+    }
+  }
+  return (
+    <>
+      <input
+        autoFocus
+        ref={input}
+        type="text"
+        value={draft}
+        autoComplete="off"
+        spellCheck={false}
+        aria-label="선택한 창에 보낼 문자"
+        aria-description="Enter로 문자만 보냅니다. 원격 창에 Enter 키를 보낼 때는 빈 입력 옆의 버튼을 누르세요."
+        readOnly={sending || busy}
+        maxLength={4096}
+        onChange={(e) => setDraft(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" || e.nativeEvent.isComposing || e.repeat)
+            return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (!key) void submit();
+        }}
+      />
+      <button
+        type="button"
+        aria-label={label}
+        title={label}
+        disabled={sending || busy}
+        onClick={(e) => {
+          if (e.detail < 2) void submit();
+        }}
+      >
+        {key ? <CornerDownLeft size={16} /> : <ArrowUp size={16} />}
+      </button>
+      {error ? <span role="alert">{error}</span> : null}
+    </>
+  );
+}
+function WindowControls({
+  session,
+  object,
+  readOnly,
+  record,
+  state,
+  active,
+  control,
+  interact,
+  setInteract,
+}: Props &
+  ReturnType<typeof useNative> & {
+    control: boolean;
+    interact: boolean;
+    setInteract: (v: boolean) => void;
+  }) {
+  const [busy, setBusy] = useState(false),
+    [error, setError] = useState(""),
+    [list, setList] = useState<Registration[]>([]),
+    [chosen, select] = useState("");
+  const canConnect =
+    state.enabled &&
+    state.localOwner &&
+    session.editable &&
+    !readOnly &&
+    !object.data.locked;
+  const [reload, refresh] = useState(0);
+  useEffect(() => {
+    if (active || !canConnect) return;
+    let current = true;
+    setError("");
+    void api<{ registrations: Registration[] }>(
+      record.root + "/registrations",
+      session.auth.token,
+    )
+      .then(({ registrations }) => {
+        if (current) {
+          setList(registrations);
+          select((id) => (registrations.some((r) => r.id === id) ? id : ""));
+        }
+      })
+      .catch((e) => {
+        if (current) setError(e.message);
+      });
+    return () => {
+      current = false;
+    };
+  }, [active, canConnect, record, session, reload]);
+  const run = async () => {
+    if (busy || !canConnect) return;
+    setBusy(true);
+    setError("");
+    try {
+      if (active?.canManage)
+        await api(record.root + "/" + active.id, session.auth.token, "DELETE");
+      else if (!active && chosen)
+        await api(record.root, session.auth.token, "POST", {
+          objectId: object.id,
+          registrationId: chosen,
+        });
+      select("");
+      setList([]);
+      await record.refresh();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "기기 상태를 확인하세요.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      {active ? (
+        <>
+          <span title={active.label}>
+            {active.label}
+            {active.shared ? " · 팀 공유" : ""}
+          </span>
+          {interact && control ? (
+            <WindowText
+              key={active.id}
+              record={record}
+              id={active.id}
+              busy={busy}
+            />
+          ) : null}
+          <button
+            title="창 입력"
+            aria-label="창 입력"
+            aria-pressed={interact}
+            disabled={!control}
+            onClick={() => setInteract(!interact)}
+          >
+            <MousePointer2 size={16} />
+          </button>
+          {active.canManage && !readOnly ? (
+            <button
+              title="창 연결 해제"
+              aria-label="창 연결 해제"
+              disabled={busy}
+              onClick={() => void run()}
+            >
+              <Unplug size={16} />
+            </button>
+          ) : null}
+        </>
+      ) : canConnect ? (
+        <>
+          <select
+            aria-label="등록한 창 선택"
+            value={chosen}
+            onChange={(e) => select(e.target.value)}
+          >
+            <option value="">
+              {list.length ? "등록한 창 선택" : "등록한 창 없음"}
+            </option>
+            {list.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.label}
+              </option>
+            ))}
+          </select>
+          <button
+            title="창 목록 새로 고침"
+            aria-label="창 목록 새로 고침"
+            disabled={busy}
+            onClick={() => refresh((n) => n + 1)}
+          >
+            <RefreshCw size={16} />
+          </button>
+          <button
+            title="개인 창 연결"
+            aria-label="개인 창 연결"
+            disabled={busy || !chosen}
+            onClick={() => void run()}
+          >
+            <Link2 size={16} />
+          </button>
+        </>
+      ) : null}
+      {error ? <span role="alert">{error}</span> : null}
+    </>
   );
 }
 export function NativeWindowPanel({

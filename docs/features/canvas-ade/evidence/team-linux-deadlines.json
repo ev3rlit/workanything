@@ -1,0 +1,1533 @@
+{
+  "at": "2026-12-15T02:15:37.274Z",
+  "client": "darwin arm64",
+  "node": "v22.16.0",
+  "hosting": "Docker",
+  "cli": "7cf5ae96e2d5646fffd2104f072daede442a03a1676baf0f51c35518642d9e4f",
+  "meter": "31566ca1d832ca2269ddbcd196db34782a23f493984efb4b0c923a0471f8c3c5",
+  "web": "production",
+  "checks": [
+    "1440×900 @1 · wheel zoom 50/100/200, slider drag rollback, formula focus, pointer expand, graph keyboard and focus recovery",
+    "forced colors kept both the slider rail and thumb, checked in PNG pixels",
+    "1024×768 @1 · wheel zoom 50/100/200, slider drag rollback, formula focus, pointer expand, graph keyboard and focus recovery",
+    "390×844 reduced motion · native touch pointer moved the canvas at the edge, touchCancel restored selection, center and all 5 routes",
+    "390×844 @2 · wheel zoom 50/100/200, slider drag rollback, formula focus, touch expand, graph keyboard and focus recovery",
+    "two live editors kept caret, draft, focus, and camera across 900×760 → 844×390 → 390×844 → 900×760",
+    "23 expanded panels at 390×844 on deliberate edit only; input reachable, no modal OS fullscreen, touch and Escape restore camera and focus",
+    "two authenticated browser contexts edited the input and function concurrently, converged on the plot; one author's undo preserved the other edit",
+    "same-ID rewire propagated to the second editor, both sessions denied delivery after swap and undo until the owner explicitly granted the original endpoint again",
+    "package fields and edits synchronized, grants and sampled output stayed local, independent undo, redo and explicit command verified",
+    "offline formula merged with online slider, stale value cleared, old access not reused",
+    "metric review displayed two data directions and no command, discarded grants and the open menu on loss of connectivity or edit rights; independent owner retained the current value",
+    "command search disabled matching ADE creation on live viewer downgrade; Enter did not alter the document",
+    "live downgrade cleared access and blocked changes; revocation hid the document and rejected peer REST and CLI requests",
+    "stopped and restarted owner, merged in-flight edits, retained denial until explicit re-grant",
+    "earlier formula and input captured, three-sample failure retained, independent collaborator slider survived single-object restore, each user's undo, past branch remapped both channel endpoints",
+    "fixture review retained a separate decision per account, blocked blank reasons and duplicate input, displayed both opinions and restored only the owner's vote",
+    "eight further bounded definitions authored in one profile and opened in the other, equal derived samples, frame 15, six colors, cell edit and undo",
+    "owner authored tool, second user updated live curve and applied all 300 cells. Viewer cannot change or apply, recalculates read-only, earlier table remains fixed.",
+    "session link stays in member profile, credential URL rejected, local test target has no opener/referrer and is absent from request and document",
+    "optional local model, collaborator project ACL and private object filtering, wrong actor denied, reviewed result synchronized without device endpoint",
+    "the same local-model result survived backup into a fresh store without any subsequent AI call",
+    "stopped backup restored to a fresh store, same object SHA-256, new browser reactivated installed renderer only on grant"
+  ],
+  "errors": [],
+  "hashes": {
+    "viewport-1440.png": "ff04570f1a2bdb31e13e871185780b6dc4dc9ee9c424cf447a923ba20c21c407",
+    "field-1440.png": "fdedfe470d2d3b11dd054b36a2b7561cebc212f8e9616f7299fb63130bb8b48c",
+    "graph-1440.png": "1fb46c6b167a950a1676a97bce4d9ec8e364b280d65352e074ae7c1846055dc3",
+    "tools-1440.png": "e3f66fd18711a0d9c9df28431ce39861cce7b9263ef57fccc9bdc593530847d1",
+    "viewport-1024.png": "6ae4f58b365d2aa32301b83a809441653f9b7885c87d9aacebef075344b5c5f2",
+    "contrast-rail.png": "6ae4f58b365d2aa32301b83a809441653f9b7885c87d9aacebef075344b5c5f2",
+    "field-1024.png": "b60c7ff2225c28c08c216f88b56aba4a4e61acf8bff2dba65010087ecab81c6b",
+    "graph-1024.png": "53682eabbd31ca139143f8a520390bf36075932ec605bcbf6678d5b1070b914d",
+    "tools-1024.png": "20d47ed5f88b76766e52b7396c29ceebe79d937091eea6754cd38906cff893ee",
+    "contrast-commands.png": "65bc5c6f996b1afb447b2b3be58a2498faf0f156db395c97a8c92cec9d57b4cb",
+    "viewport-390.png": "8d075a42f0858687c69ca75dff2dc37cb070d5361bc17fd730cf0ef7619bba96",
+    "field-390.png": "7d3a97aa01013f63b61b3b3122ae6e0d0dd456c804c024a8029f9dff4fea9c93",
+    "graph-390.png": "daab70a88502b77cec790e7ed5ad5023e5499cbf2d3907eb884d26d927d6eaa9",
+    "tools-390.png": "711127f04eaf42a6383a5def04bf00059ff2f77e684ec408cbca9cb3d96e9f84",
+    "touch-edge.png": "0475393db789f1c72f1de8b14f5ec8e978c095cf05c89f3020b40475f332d6e9",
+    "narrow-agent.png": "98f14ca91823b5158240e1622940b45f4d3fc3aa3e8fe2419d35b5ad33323b12",
+    "narrow-permissions.png": "a40bae5ee9832175fb9d4daf330d3e183d572742eb4660dd4cc3fb2fc1b87dce",
+    "narrow-history.png": "d4decd40a8863000a13c7aa2df5d6fb2be72785acc53b380bc981a2cdc5d5ca0",
+    "narrow-document.png": "238e02b6fa51e4a93486de43a4573f7e3673ecaea674574fc53c800759a82bad",
+    "narrow-commands.png": "604eae110cc58da780281ff6929fcf18d9053abdd4fc0c3a06c4b0c81c56239a",
+    "narrow-writing.png": "103d118bf400010c095cdb9dbfcb67bcc69fb23eed922171f93aaa02f96d09b8",
+    "narrow-format.png": "904ff6dace063fff3bb559512a6e4df4d0a0ad9d85d90379e0b56b76e3457245",
+    "narrow-bold.png": "9e9a212ab3e3e0e27364388237fb1e73a6dee6f042da6645933afd8eb66cb9d8",
+    "narrow-model.png": "268d3ec4d51c0d8c8fa5d3fd2c518c6c1961cd53a04220aa7444a244588b7a16",
+    "narrow-timeline.png": "a48ba5e91303baecc75a2dd2621e5fbb8f4b0c2c7e9b780d31b71e6bb011969f",
+    "narrow-planning.png": "8e3e9ecc99832ce3d8b29e0450a4922918b9ee9ea4abc48764da958b8d79e94c",
+    "narrow-math.png": "d49aa0eb844728206f071d70997881483b1851d7b91a0271c00e34aad28314e3",
+    "narrow-architecture.png": "ae9e047ac8524fd38c5e1ce7037a5ae6be9e73017e3f280f8ba82b2613ace95b",
+    "rotate-agent-844.png": "7ceabd2e48ea246f4ae0137ed041abd269f199bd066176889c56713b0aa90901",
+    "rotate-agent-390.png": "680d0a2fa6e0d98bcb178104ea58fb4293a70266a595428f6a92ff23761d297b",
+    "rotate-agent-900.png": "450195f7e90d8e53f0d72c8dc8bd648a5459ddd8c26c5ba0e6d75192f59ef157",
+    "rotate-document-844.png": "dcec95e3d852035e3a640e57c25e79a876b53a090598a5d4839356a6bda48788",
+    "rotate-document-390.png": "103d118bf400010c095cdb9dbfcb67bcc69fb23eed922171f93aaa02f96d09b8",
+    "rotate-document-900.png": "850ea00340b4bf5a23c488b55eaadd7b1fae2defffd4eed9b6d595dee79f5f90",
+    "team-rewired.png": "9521808f01559e168c08dca1379f974fe33ab74176d2167deeccf6b79b67d30d",
+    "team-sender.png": "ac5baf0ac27fc5e548d6170eb349ec4cb66cb5c3e2622c347e2ad7a7a08e260a",
+    "team-receiver.png": "ec4cd760260767f5e560210f3d29e8aed7a25f3ddc176ac47c30188c5a2579af",
+    "team-review-data.png": "79ff0b5671cc5b3f41fe4d467ed7e238aba3df73719b25e0a8630248e3d6495e",
+    "team-offline.png": "2197c54978d9eb6056c51db8dd5c7d84f3098488465b43e0b02fb98d789d034d",
+    "viewer-commands.png": "9b8af52b6c3ea7b5f7351c65dac07e5d091403c88bc8e7f7c64ff59b98fa9979",
+    "team-revocation.png": "8a02e5d1d8d9ee8abf354f768cb654bf32c7cf80257e304e5cfed5e7cbc7ddd2",
+    "team-counterexample.png": "99f0ec6c504dbfd65ff800854ce5fc05a87e7e7d6401732f6c070d706f791a28",
+    "team-history.png": "bbe10da6b4d0db5066d4d463189c100ea6631810c30991a22355cbf088946d6b",
+    "team-fork.png": "84c98e2095a022a6b2636750ba81ee3cd8c8128fad337298e8ed8969cb482c29",
+    "team-review-conflict.png": "83d64de85114558b25464de7904c60ce538127b50bcad8249d08f7293144a1eb",
+    "team-review-decisions.png": "25c1295a07363a9ce0edf92846b3e261d17cfd78587535c2cf2c1dffcdde83eb",
+    "team-generator.png": "add5bc7e7d55de20650a5600ba2c62bf2a8d2b0778ad07c536519a695cbb6a39",
+    "team-compact-links.png": "570db818970350df46da656ee7eb972ea0e9c88c7a0b25cc4623287aa93b4f74",
+    "team-expanded-links.png": "be806a054ed5e344b5e4eea499668cb9804c2db2990386619fecc99113b37a18",
+    "team-same-title.png": "343a235e8ad8794912d34b6a4fb89218eae80c6abf4d2cc7a30632509bde439f",
+    "host-model.png": "c705f919b7587beb85d1c5361dd2f97e604b884d33e639d1fe07b19dcff74c99",
+    "team-restored.png": "1394ccbaf84db7b6c94ed56bbb529d407c72161cbbb2f399e564bfd05f3fe637"
+  },
+  "condition": "loopback, no artificial delay, two new isolated Chromium profiles, HTTP and WebSocket, CDP offline plus service restart, fresh data, no external AI",
+  "image": "sha256:d218bc97fabdc8f21b5c054a0eb2cf96b897c732a7a3d12d6d042e8efc300008 linux/arm64",
+  "server": "70c36722c1bcd2f7f73b32981e0217808215b87a4c55cd0371eef7c37ef63ae0  /usr/local/bin/wa-server",
+  "index": "67e99adb89f0628525f657035b19adb866b074b8dbbb0d675b1a07cd7a83867d",
+  "browser": "156.0.8078.4",
+  "displays": [
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "reducedMotion": "no-preference",
+      "forcedColors": "none",
+      "checks": [
+        {
+          "name": "preview",
+          "x": 754,
+          "y": 413,
+          "width": 242,
+          "height": 130,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "toolbar",
+          "x": 800,
+          "y": 343,
+          "width": 155,
+          "height": 38,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "edit",
+          "x": 754,
+          "y": 413,
+          "width": 242,
+          "height": 130,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "formula",
+          "x": 736,
+          "y": 405,
+          "width": 278,
+          "height": 146,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "meter",
+          "x": 716,
+          "y": 362,
+          "width": 318,
+          "height": 233,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "add menu",
+          "x": 373,
+          "y": 136,
+          "width": 300,
+          "height": 536,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "search input",
+          "x": 381,
+          "y": 148,
+          "width": 269,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "add tools",
+          "x": 373,
+          "y": 136,
+          "width": 300,
+          "height": 410,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        }
+      ],
+      "zooms": [
+        50,
+        100,
+        200,
+        100
+      ],
+      "addMenu": {
+        "trigger": {
+          "x": 325,
+          "y": 148,
+          "width": 36,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        "openBounds": {
+          "x": 373,
+          "y": 136,
+          "width": 300,
+          "height": 536,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        "field": {
+          "x": 381,
+          "y": 148,
+          "width": 269,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        "filtered": {
+          "x": 381,
+          "y": 148,
+          "width": 269,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        }
+      },
+      "document": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "overflow": 0,
+        "reduced": false,
+        "contrast": false
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 1,
+      "reducedMotion": "reduce",
+      "forcedColors": "active",
+      "checks": [
+        {
+          "name": "preview",
+          "x": 546,
+          "y": 347,
+          "width": 242,
+          "height": 130,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "toolbar",
+          "x": 589,
+          "y": 276,
+          "width": 155,
+          "height": 38,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "edit",
+          "x": 546,
+          "y": 347,
+          "width": 242,
+          "height": 130,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "formula",
+          "x": 528,
+          "y": 339,
+          "width": 278,
+          "height": 146,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "meter",
+          "x": 508,
+          "y": 296,
+          "width": 318,
+          "height": 233,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "add menu",
+          "x": 373,
+          "y": 136,
+          "width": 300,
+          "height": 536,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "search input",
+          "x": 381,
+          "y": 148,
+          "width": 269,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "add tools",
+          "x": 373,
+          "y": 136,
+          "width": 300,
+          "height": 410,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        }
+      ],
+      "forcedRail": {
+        "visible": 190,
+        "width": 201,
+        "height": 25
+      },
+      "zooms": [
+        50,
+        100,
+        200,
+        100
+      ],
+      "panelOutline": [
+        "solid",
+        "1px"
+      ],
+      "addMenu": {
+        "trigger": {
+          "x": 325,
+          "y": 148,
+          "width": 36,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        "openBounds": {
+          "x": 373,
+          "y": 136,
+          "width": 300,
+          "height": 536,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        "field": {
+          "x": 381,
+          "y": 148,
+          "width": 269,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        "filtered": {
+          "x": 381,
+          "y": 148,
+          "width": 269,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        }
+      },
+      "currentOutline": [
+        "solid",
+        "2px"
+      ],
+      "document": {
+        "width": 1024,
+        "height": 768,
+        "dpr": 1,
+        "overflow": 0,
+        "reduced": true,
+        "contrast": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "reducedMotion": "reduce",
+      "forcedColors": "none",
+      "checks": [
+        {
+          "name": "preview",
+          "x": 120,
+          "y": 386,
+          "width": 239,
+          "height": 128,
+          "zoom": 99,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "toolbar",
+          "x": 150,
+          "y": 315,
+          "width": 179,
+          "height": 38,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "edit",
+          "x": 119,
+          "y": 385,
+          "width": 241,
+          "height": 130,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "formula",
+          "x": 120,
+          "y": 387,
+          "width": 239,
+          "height": 126,
+          "zoom": 86,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "meter",
+          "x": 120,
+          "y": 362,
+          "width": 239,
+          "height": 175,
+          "zoom": 75,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        {
+          "name": "full",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "add menu",
+          "x": 113,
+          "y": 136,
+          "width": 265,
+          "height": 536,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "search input",
+          "x": 121,
+          "y": 148,
+          "width": 234,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        {
+          "name": "add tools",
+          "x": 113,
+          "y": 136,
+          "width": 265,
+          "height": 482,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        }
+      ],
+      "zooms": [
+        50,
+        100,
+        200,
+        100
+      ],
+      "addMenu": {
+        "trigger": {
+          "x": 65,
+          "y": 148,
+          "width": 36,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        "openBounds": {
+          "x": 113,
+          "y": 136,
+          "width": 265,
+          "height": 536,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        "field": {
+          "x": 121,
+          "y": 148,
+          "width": 234,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        },
+        "filtered": {
+          "x": 121,
+          "y": 148,
+          "width": 234,
+          "height": 36,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": true
+        }
+      },
+      "touchEdge": {
+        "area": {
+          "x": 338,
+          "y": 428,
+          "width": 44,
+          "height": 44,
+          "zoom": 100,
+          "fits": true,
+          "overflow": 0,
+          "active": false
+        },
+        "home": {
+          "x": -48.524600982666016,
+          "y": 151.02499389648438,
+          "zoom": 0.9877049922943115
+        },
+        "panned": {
+          "x": -138.26100158691406,
+          "y": 151.02499389648438,
+          "zoom": 0.9877049922943115
+        },
+        "restored": {
+          "x": -48.524600982666016,
+          "y": 151.02499389648438,
+          "zoom": 0.9877049922943115
+        },
+        "objectCount": 10
+      },
+      "document": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2,
+        "overflow": 0,
+        "reduced": true,
+        "contrast": false
+      }
+    }
+  ],
+  "narrow": [
+    {
+      "key": "decision",
+      "before": {
+        "x": 120,
+        "y": 351,
+        "width": 240,
+        "height": 198,
+        "zoom": 67,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 5,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "profiler",
+      "before": {
+        "x": 119,
+        "y": 369,
+        "width": 240,
+        "height": 161,
+        "zoom": 49,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 4,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "gameEditor",
+      "before": {
+        "x": 120,
+        "y": 282,
+        "width": 240,
+        "height": 337,
+        "zoom": 65,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 2,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "agent",
+      "before": {
+        "x": 120,
+        "y": 317,
+        "width": 240,
+        "height": 267,
+        "zoom": 54,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 21,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "simulation",
+      "before": {
+        "x": 119,
+        "y": 354,
+        "width": 240,
+        "height": 191,
+        "zoom": 38,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 7,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "workflow",
+      "before": {
+        "x": 119,
+        "y": 354,
+        "width": 240,
+        "height": 191,
+        "zoom": 38,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 10,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "history",
+      "before": {
+        "x": 119,
+        "y": 354,
+        "width": 240,
+        "height": 191,
+        "zoom": 38,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 28,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "verification",
+      "before": {
+        "x": 119,
+        "y": 347,
+        "width": 240,
+        "height": 207,
+        "zoom": 49,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 8,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "intelligence",
+      "before": {
+        "x": 119,
+        "y": 355,
+        "width": 240,
+        "height": 190,
+        "zoom": 46,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 5,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "document",
+      "before": {
+        "x": 119,
+        "y": 332,
+        "width": 240,
+        "height": 237,
+        "zoom": 40,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 4,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "application",
+      "before": {
+        "x": 119,
+        "y": 343,
+        "width": 240,
+        "height": 213,
+        "zoom": 45,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 5,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "generator",
+      "before": {
+        "x": 119,
+        "y": 349,
+        "width": 240,
+        "height": 202,
+        "zoom": 50,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 5,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "model",
+      "before": {
+        "x": 119,
+        "y": 362,
+        "width": 240,
+        "height": 177,
+        "zoom": 36,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 9,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "art",
+      "before": {
+        "x": 119,
+        "y": 351,
+        "width": 240,
+        "height": 198,
+        "zoom": 39,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 5,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "timeline",
+      "before": {
+        "x": 119,
+        "y": 357,
+        "width": 240,
+        "height": 185,
+        "zoom": 34,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 3,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "planning",
+      "before": {
+        "x": 119,
+        "y": 356,
+        "width": 240,
+        "height": 188,
+        "zoom": 36,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 4,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "math",
+      "before": {
+        "x": 119,
+        "y": 345,
+        "width": 240,
+        "height": 209,
+        "zoom": 40,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 10,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "laboratory",
+      "before": {
+        "x": 119,
+        "y": 356,
+        "width": 240,
+        "height": 189,
+        "zoom": 37,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 3,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "scenario",
+      "before": {
+        "x": 119,
+        "y": 369,
+        "width": 240,
+        "height": 162,
+        "zoom": 37,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 9,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "architecture",
+      "before": {
+        "x": 119,
+        "y": 352,
+        "width": 240,
+        "height": 196,
+        "zoom": 41,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 8,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "devices",
+      "before": {
+        "x": 119,
+        "y": 361,
+        "width": 240,
+        "height": 178,
+        "zoom": 41,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 4,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "marketplace",
+      "before": {
+        "x": 119,
+        "y": 341,
+        "width": 240,
+        "height": 218,
+        "zoom": 48,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 4,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    },
+    {
+      "key": "record",
+      "before": {
+        "x": 120,
+        "y": 365,
+        "width": 240,
+        "height": 169,
+        "zoom": 59,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": true
+      },
+      "controls": 2,
+      "focus": true,
+      "outside": [],
+      "overflow": []
+    }
+  ],
+  "writingArea": {
+    "cm-content": 708,
+    "cm-scroller": 708,
+    "cm-editor": 708,
+    "collaborative-text": 708,
+    "markdown-editor": 708,
+    "ade-doc-text": 708,
+    "ade-body": 802,
+    "ade-panel": 802
+  },
+  "markdown": {
+    "slash": true,
+    "focusPreserved": true,
+    "strong": true,
+    "undo": true
+  },
+  "rotate": [
+    {
+      "key": "agent",
+      "before": {
+        "x": 251,
+        "y": 159,
+        "width": 448,
+        "height": 498,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "sizes": [
+        {
+          "width": 844,
+          "height": 390,
+          "body": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          },
+          "input": {
+            "x": 76,
+            "y": 115,
+            "width": 692,
+            "height": 66,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          }
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "body": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          },
+          "input": {
+            "x": 16,
+            "y": 99,
+            "width": 358,
+            "height": 66,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          }
+        },
+        {
+          "width": 900,
+          "height": 760,
+          "body": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 760,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          },
+          "input": {
+            "x": 104,
+            "y": 115,
+            "width": 692,
+            "height": 66,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          }
+        }
+      ],
+      "preservedCaret": true,
+      "after": {
+        "x": 251,
+        "y": 159,
+        "width": 448,
+        "height": 498,
+        "zoom": 100,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      }
+    },
+    {
+      "key": "document",
+      "before": {
+        "x": 190,
+        "y": 127,
+        "width": 570,
+        "height": 562,
+        "zoom": 95,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      },
+      "sizes": [
+        {
+          "width": 844,
+          "height": 390,
+          "body": {
+            "x": 0,
+            "y": 0,
+            "width": 844,
+            "height": 390,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          },
+          "input": {
+            "x": 24,
+            "y": 112,
+            "width": 796,
+            "height": 254,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          }
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "body": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          },
+          "input": {
+            "x": 24,
+            "y": 112,
+            "width": 342,
+            "height": 708,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          }
+        },
+        {
+          "width": 900,
+          "height": 760,
+          "body": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 760,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          },
+          "input": {
+            "x": 24,
+            "y": 112,
+            "width": 852,
+            "height": 624,
+            "zoom": 100,
+            "fits": true,
+            "overflow": 0,
+            "active": true
+          }
+        }
+      ],
+      "preservedCaret": true,
+      "after": {
+        "x": 190,
+        "y": 127,
+        "width": 570,
+        "height": 562,
+        "zoom": 95,
+        "fits": true,
+        "overflow": 0,
+        "active": false
+      }
+    }
+  ],
+  "timeline": {
+    "failure": "392d96ed-0872-4e50-8dc4-a1c3a09b25bd",
+    "digest": "bd52122f6a9c02d876379a784a99be09eed3cc1c3b5d78b6b8d9e86fec1f1e47",
+    "snapshot": "cc1ec8923b21ac49be0a052dd54a1867c118d84b88eb8e468e3b632186fcf3ff",
+    "counterexample": {
+      "left": -1,
+      "right": 0,
+      "x": 0
+    },
+    "branch": "77ae6742-fc7e-4fd6-9dfa-0a6fb0e3bb17",
+    "unrelatedValue": 3.35
+  },
+  "reviews": {
+    "fixture": true,
+    "initial": "997734e913b15e5f13f7bcf5a7dd7b24af3139ad36c4cf7c8cc38842390983a6",
+    "decisions": [
+      {
+        "actor": "3f03af80-17ee-4438-8151-9326723fe3b3",
+        "status": "passed",
+        "reason": "테스트 · 간격 1 확인"
+      },
+      {
+        "actor": "6564d389-2a57-4f26-aaf9-66658c77e2ac",
+        "status": "failed",
+        "reason": "테스트 · 다른 초깃값 요청"
+      }
+    ]
+  },
+  "sharedTools": {
+    "probability": "99.4079%",
+    "items": "53",
+    "easing": "1",
+    "formula": "-0.95892",
+    "conversion": "100",
+    "manager": "100 → 123 → 100",
+    "sprites": [
+      "314",
+      "314"
+    ],
+    "palette": [
+      "#2559d6",
+      "#4920b8",
+      "#be29da",
+      "#e04ea5",
+      "#e77275",
+      "#edc597"
+    ]
+  },
+  "generator": {
+    "id": "dc95e755-2ce7-414c-87c8-297a72e29673",
+    "table": "b0256bcc-2b75-4a66-bdb6-435a7290b2dd",
+    "rows": 100,
+    "sha256": "a73c835bafe11b0575341c747af697f7578b5307a9326d7bd4e7b0078ad946b0",
+    "growth": 1.25
+  },
+  "optionalModel": {
+    "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "objectId": "ade-result-f264a2a8-b7e2-4f36-95f7-bcf1eebe2d4b",
+    "inputDigest": "cf9e8b3067a3ae44a82997cd70bc44efdb6af40dce9f67e0275a901a2dfe9e23",
+    "requestHash": "b944a758277e5a62c7ac77d1fc1603e556a2e35aee38bfcb95651128dd6387ac",
+    "resultHash": "0827f33b24fba07aa53be454e1919ac495ef503cf23a97d8dc1c84dd45eef61a",
+    "wrongActorRejected": true
+  },
+  "documentSha256": "d583562999da6928ef70a73c1de33c2355d9d5faff85d102bf87b16cc5cd2548",
+  "passed": true,
+  "externalRequests": [],
+  "launches": 3
+}

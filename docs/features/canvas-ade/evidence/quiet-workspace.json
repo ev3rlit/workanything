@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-15T01:16:36.522Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "three idle tools, drawing and common objects in add, pen via keyboard search and Escape without any edit",
+    "one return button, same centre, command menu and Escape in order; identical panel, canvas, slider DOM and document after return",
+    "keyboard and pointer toggle, actual slider and graph changed in isolation, one undo restored both; no view command in undo",
+    "reopening the file while isolated restores the ordinary workspace and camera with the layer panel"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "08136aaabe8eab75e948d07b7f1a9dff06cb47c48251c885f70efefd1e1027f6",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "compact-tools.png": "5eeb11b59140a3d946c7cb5f1916e0e386de75e0e580078e5db84ff8d95c4186",
+    "canvas-only.png": "c36ca01dad98969dbb020644d17a783f34c4fe8bac600c6b55458dc9a3fcd043",
+    "canvas-return.png": "533ce5271eb1ea1c3c39b693a52d10b6025f5780e8080a182472ec73e985430f",
+    "canvas-adjust.png": "09aeb7bcc42855930ba3cbb7a0a6add61ff71bb14441a185974df7d09f4c5684"
+  },
+  "electron": "44.9.2",
+  "quiet": {
+    "normal": {
+      "bounds": [
+        49,
+        56,
+        1401,
+        894
+      ],
+      "win": [
+        1450,
+        950
+      ],
+      "zoom": 1,
+      "x": 630.5,
+      "y": 347,
+      "buttons": [
+        "문서함으로",
+        "프로젝트 패널 열기/닫기",
+        "캔버스 이름 변경",
+        "명령 검색",
+        "보기",
+        "발표 시작",
+        "댓글",
+        "팀에 공유",
+        "문서 메뉴",
+        "프로젝트 폴더",
+        "검색",
+        "하이어라키",
+        "선택",
+        "캔버스 이동",
+        "오브젝트 더 보기",
+        "단축키",
+        "축소",
+        "100%",
+        "확대",
+        "모두 보기"
+      ]
+    },
+    "prior": {
+      "bounds": [
+        49,
+        56,
+        1094.65625,
+        894
+      ],
+      "win": [
+        1450,
+        950
+      ],
+      "zoom": 1,
+      "x": 477.328125,
+      "y": 347,
+      "buttons": [
+        "문서함으로",
+        "프로젝트 패널 열기/닫기",
+        "캔버스 이름 변경",
+        "명령 검색",
+        "보기",
+        "발표 시작",
+        "댓글",
+        "팀에 공유",
+        "문서 메뉴",
+        "영역 최대화",
+        "프로젝트 폴더",
+        "검색",
+        "하이어라키",
+        "선택",
+        "캔버스 이동",
+        "오브젝트 더 보기",
+        "단축키",
+        "축소",
+        "100%",
+        "확대",
+        "모두 보기",
+        "파형",
+        "파동",
+        "주파수",
+        "함숫값 → 수열",
+        "값 → a",
+        "선택하지 않은 메모"
+      ]
+    },
+    "only": {
+      "bounds": [
+        0,
+        0,
+        1450,
+        950
+      ],
+      "win": [
+        1450,
+        950
+      ],
+      "zoom": 1,
+      "x": 477.328,
+      "y": 347,
+      "buttons": [
+        "도구 표시"
+      ]
+    },
+    "restored": {
+      "bounds": [
+        49,
+        56,
+        1094.65625,
+        894
+      ],
+      "win": [
+        1450,
+        950
+      ],
+      "zoom": 1,
+      "x": 477.328125,
+      "y": 347,
+      "buttons": [
+        "문서함으로",
+        "프로젝트 패널 열기/닫기",
+        "캔버스 이름 변경",
+        "명령 검색",
+        "보기",
+        "발표 시작",
+        "댓글",
+        "팀에 공유",
+        "문서 메뉴",
+        "영역 최대화",
+        "프로젝트 폴더",
+        "검색",
+        "하이어라키",
+        "선택",
+        "캔버스 이동",
+        "오브젝트 더 보기",
+        "단축키",
+        "축소",
+        "100%",
+        "확대",
+        "모두 보기",
+        "파형",
+        "파동",
+        "주파수",
+        "함숫값 → 수열",
+        "값 → a",
+        "선택하지 않은 메모"
+      ]
+    },
+    "panelBefore": {
+      "x": 1151.65625,
+      "y": 174,
+      "width": 298.34375,
+      "height": 776
+    },
+    "retained": true
+  },
+  "passed": true
+}

@@ -5,9 +5,13 @@ COPY package.json package-lock.json ./
 COPY apps/web/package.json ./apps/web/package.json
 COPY apps/desktop/package.json ./apps/desktop/package.json
 COPY apps/browser-host/package.json ./apps/browser-host/package.json
+COPY apps/compute-host/package.json ./apps/compute-host/package.json
 COPY apps/native-host/package.json ./apps/native-host/package.json
+COPY apps/mobile/package.json ./apps/mobile/package.json
+COPY packages/ ./packages/
 RUN ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 COPY apps/web/ ./apps/web/
+COPY apps/compute-host/protocol.ts ./apps/compute-host/protocol.ts
 # The web TypeScript project includes browser E2E source imports of this typed
 # host module; keep its source/declaration available without starting the host.
 COPY apps/ide-host/ ./apps/ide-host/

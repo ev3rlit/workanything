@@ -1,0 +1,356 @@
+.ade[data-tool="game"],
+.ade[data-tool="game"] .ade-panel {
+  background: #192747;
+}
+.ade[data-tool="game"] .ade-panel {
+  position: relative;
+}
+.garden-still,
+.garden-console[data-live="true"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.garden-still :is(canvas, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.garden-console[data-live="true"] .garden-screen {
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  outline-offset: -2px;
+}
+.garden-controls {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: auto;
+}
+.ade .garden-controls .ade-body {
+  padding: 18px;
+  gap: 15px;
+}
+.ade .garden-controls .ade-work-menu {
+  gap: 4px;
+  padding: 10px 12px;
+}
+.ade .garden-controls .ade-work-menu small {
+  white-space: nowrap;
+}
+.ade .garden-controls .ade-work-menu > button {
+  padding: 6px;
+  min-width: 29px;
+}
+.ade .garden-rules,
+.ade .ade-story,
+.ade .ade-story-player,
+.ade .garden-level,
+.ade .ade-story fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ade .garden-level,
+.ade .ade-story fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.ade .garden-rules > .ade-row:empty {
+  display: none;
+}
+.ade .garden-rules output {
+  color: var(--ade-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ade .garden-rules > .ade-row select {
+  margin-right: auto;
+  max-width: 62%;
+  field-sizing: content;
+}
+.ade .garden-map {
+  max-height: calc(62vh - 56px);
+}
+.ade .garden-map[data-drag="true"] {
+  cursor: grabbing;
+}
+.ade .garden-map [data-slot] {
+  cursor: grab;
+}
+.ade .garden-map [data-slot]:hover {
+  filter: drop-shadow(0 0 0.16px white);
+}
+.ade .ade-story-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+  align-items: center;
+  gap: 8px;
+}
+.ade .ade-story-choice select {
+  min-width: 0;
+}
+.ade .ade-story-player {
+  gap: 9px;
+  animation: ade-content-in 0.2s ease-out;
+}
+.ade .ade-story-player strong {
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 560;
+  white-space: pre-line;
+  padding: 14px 0;
+}
+.ade .ade-story-player output {
+  font-size: 23px;
+  text-align: center;
+  letter-spacing: -0.03em;
+  color: var(--ade-accent);
+  padding: 18px 0;
+}
+.ade .ade-story-player > button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@keyframes ade-content-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ade .ade-story-player {
+    animation: none;
+  }
+}
+.ade .garden-controls select {
+  width: 100%;
+}
+.ade .garden-controls :is(.ade-story-choice, .garden-level) .ade-row {
+  flex-wrap: nowrap;
+}
+.ade .garden-controls :is(.ade-story-choice, .garden-level) .ade-row select {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+}
+.ade .garden-level {
+  gap: 9px;
+}
+.ade .garden-level .garden-map {
+  max-height: min(420px, 48vh);
+}
+.ade .garden-rules .ade-row {
+  margin-bottom: 0;
+}
+.ade .garden-controls :is(.ade-story, .garden-level, .garden-rules) {
+  animation: ade-content-in 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ade .garden-controls :is(.ade-story, .garden-level, .garden-rules) {
+    animation: none;
+  }
+}
+.ade .garden-scenes {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ade .garden-scenes [data-tree] > button {
+  width: 100%;
+  justify-content: start;
+  border: 0;
+  border-radius: 7px;
+  min-height: 35px;
+}
+.ade .garden-scenes [data-tree] > button > span {
+  margin-left: auto;
+  font-size: 11px;
+  color: inherit;
+}
+.ade .garden-scenes [data-tree] > button[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.ade .garden-scenes .garden-children {
+  border-left: 1px solid var(--ade-line);
+  padding: 6px 0 6px 16px;
+  margin: 3px 0 6px 16px;
+}
+.ade .garden-children ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.ade .garden-children li {
+  line-height: 21px;
+  position: relative;
+}
+.ade .garden-children li:before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  border-top: 1px solid var(--ade-line);
+  left: -16px;
+  top: 10px;
+}
+.ade .garden-children output {
+  font-size: 12px;
+  display: block;
+  color: var(--ade-accent);
+  margin-bottom: 6px;
+}
+.ade .garden-children button {
+  margin-top: 6px;
+}
+.ade .garden-scenes details {
+  padding: 10px 8px;
+  border-top: 1px solid var(--ade-line);
+  margin-top: 6px;
+}
+.ade .garden-scenes details summary {
+  font-size: 11px;
+  font-weight: 450;
+}
+.ade .garden-editor-summary {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 22px;
+  gap: 18px;
+}
+.ade .garden-editor-summary div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ade .garden-editor-summary p {
+  padding-left: 16px;
+  border-left: 1px solid var(--ade-line);
+}
+.garden-fields {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+.garden-fields details[open],
+.garden-controls fieldset details[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ade .garden-fields summary,
+.ade .garden-controls summary {
+  font-weight: 600;
+}
+.garden-console {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
+}
+.garden-screen {
+  position: relative;
+  background: #18264c;
+  border-radius: 9px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  isolation: isolate;
+  outline-offset: 1px;
+  user-select: none;
+  touch-action: none;
+  min-height: 0;
+  flex: none;
+}
+.garden-screen:focus-visible {
+  outline: 2px solid #319a87;
+}
+.garden-render {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.garden-render canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  touch-action: none;
+}
+.garden-transport input[type="range"] {
+  flex: 1;
+  min-width: 80px;
+}
+.garden-transport output {
+  margin-left: auto;
+  font-size: 12px;
+}
+.ade .garden-map {
+  background-color: #245061;
+  background-image:
+    linear-gradient(#cde5e621 1px, transparent 1px),
+    linear-gradient(90deg, #cde5e621 1px, transparent 1px);
+  background-size: 10% 12.5%;
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+.garden-concepts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.ade .garden-concepts button {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  padding: 4px;
+}
+.ade .garden-concepts img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.garden-replay {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ade:is(:fullscreen, :popover-open) .garden-controls {
+  width: min(100%, 740px);
+  align-self: center;
+}
+.ade:is(:fullscreen, :popover-open) .garden-controls .ade-body {
+  padding: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garden-still canvas,
+  .garden-render canvas {
+    animation: garden-appear 0.24s ease-out;
+  }
+  @keyframes garden-appear {
+    from {
+      opacity: 0.55;
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "search-repeat",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-opening.e2e.ts /ade-create.e2e.ts /ade-canvas.e2e.ts -g 1024|1440|390|빈 캔버스에서|호버 --timeout=38000 --repeat-each=2",
+      "status": {
+        "startTime": "2026-12-15T16:44:38.396Z",
+        "duration": 93347.25899999999,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "5054b20c29024e0d5fd4310990e5bb502d13f42b7da9dff06c7682bda5145046",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "빈 캔버스에서 슬라이더와 그래프를 만들고 포트로 연결해 연속 조절",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "빈 캔버스에서 슬라이더와 그래프를 만들고 포트로 연결해 연속 조절",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "inline-agent.png": "f81535f40fed7c61bb5dd6d3a55a71cbf7f759ec215e914a99503dca1a05bd6b",
+        "phone-agent.png": "c731bcc2c64c7dc8b6ce8f71774e94afee75c3cb35b91b6c941e889f1122601a",
+        "inline-simulation.png": "61efb003af0dec20c19c2ff6969c7ea9e125ceb7e18a6986700421e5937aa0eb"
+      },
+      "failures": []
+    }
+  ]
+}

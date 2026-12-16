@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-14T18:08:34.617Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "denied a missing permission, installed the SDK-built JSON via file picker, instantiated the real sandbox in .wa",
+    "CLI metadata only; rejected stale revision and self route; documents and installed packages alone cannot disclose values",
+    "preview omits inputs and actions; Escape from the sandbox returns to the canvas without disconnecting",
+    "renderer revision edit, live fan-out to metric, persisted undo and redo",
+    "command from sandbox changed the slider; event arrived once; revocation cleared both values and blocked writes",
+    "reopen and package disable/restore kept data, dropped session grants and required re-approval"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "8503a97c26f79ecdca3c0f764a449115017330a7e2762dd5cb5d4bd65c5a4105",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "extension-linked.png": "33fba454ab0d7b5bd302867727fdfc352ea2001ed9ead5f009d3ee6020ac3a34",
+    "extension-revoked.png": "6b001fb12728473efc6a022bc042d7d8ae99c80821231ed8953ba4d60c243d93"
+  },
+  "electron": "44.9.2",
+  "extensionSha256": "653a765719ab2dae5328e19ff63a7438a1cf71cbc3a506539e7402d031907a39",
+  "declarations": [
+    {
+      "contract": "wa.pulse/v1",
+      "id": "26ba4d8f-26d9-439a-a3b9-6ed4ab9add12",
+      "input": "confirmed",
+      "mode": "event",
+      "output": "change",
+      "source": "853fd640-6358-4982-b32c-39d8df95f31f",
+      "target": "32e3e8b2-d58f-4a04-b95d-2fd360cabec9"
+    },
+    {
+      "contract": "wa.series/v1",
+      "id": "52b5db54-060c-4d12-af5b-08a1e845bdc9",
+      "input": "series",
+      "mode": "state",
+      "output": "samples",
+      "source": "f1a898de-bef2-4587-95a3-ddfa127f515b",
+      "target": "b1c1917f-4b2e-42a6-a15c-f3943e5f48fa"
+    },
+    {
+      "contract": "wa.set-number/v1",
+      "id": "7fff4313-118d-4249-8770-45201b2c883a",
+      "input": "apply",
+      "mode": "command",
+      "output": "set",
+      "source": "853fd640-6358-4982-b32c-39d8df95f31f",
+      "target": "32e3e8b2-d58f-4a04-b95d-2fd360cabec9"
+    },
+    {
+      "contract": "wa.number/v1",
+      "id": "857ae499-53cc-4b6c-b568-9a18e1031b34",
+      "input": "value",
+      "mode": "state",
+      "output": "scaled",
+      "source": "32e3e8b2-d58f-4a04-b95d-2fd360cabec9",
+      "target": "138f3e76-ca65-4530-83d3-a6093bd00632"
+    },
+    {
+      "contract": "wa.number/v1",
+      "id": "ccec1eb5-8754-4f73-9544-8b2e76956e49",
+      "input": "reading",
+      "mode": "state",
+      "output": "value",
+      "source": "853fd640-6358-4982-b32c-39d8df95f31f",
+      "target": "32e3e8b2-d58f-4a04-b95d-2fd360cabec9"
+    },
+    {
+      "contract": "wa.number/v1",
+      "id": "e56f5791-ad6b-4779-a58f-0ba3e8ca4d2c",
+      "input": "a",
+      "mode": "state",
+      "output": "value",
+      "source": "853fd640-6358-4982-b32c-39d8df95f31f",
+      "target": "f1a898de-bef2-4587-95a3-ddfa127f515b"
+    }
+  ],
+  "passed": true
+}

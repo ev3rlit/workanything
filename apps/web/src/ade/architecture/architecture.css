@@ -1,0 +1,233 @@
+.ade-floor,
+.ade-floor-compare {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-variant-numeric: tabular-nums;
+}
+.ade-floor-missing {
+  margin: auto;
+  max-width: 24em;
+  padding: 20px;
+  color: var(--ade-muted);
+  text-align: center;
+}
+.ade-floor-drawing {
+  display: block;
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  padding: clamp(8px, 3cqw, 25px);
+  font-family: inherit;
+  user-select: none;
+  color: #98a3b2;
+}
+.ade[data-zoom="edit"] .ade-floor-drawing {
+  min-height: 140px;
+}
+.ade-floor-drawing rect[role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+.ade-floor-drawing rect[role="button"]:hover {
+  fill: #eef4ff;
+}
+.ade-floor-drawing rect[role="button"]:focus-visible {
+  stroke: var(--ade-accent);
+  stroke-width: 1.85;
+}
+.ade-floor-drawing [data-floor-handle] {
+  cursor: ew-resize;
+  outline: none;
+  touch-action: none;
+}
+.ade-floor-drawing [data-axis="z"] {
+  cursor: ns-resize;
+}
+.ade-floor-drawing [data-floor-handle]:is(:hover, :focus-visible, :active) {
+  fill: #2559d64a;
+}
+.ade-floor-fields,
+.ade-floor-delta,
+.ade-floor-room-delta {
+  padding: 12px 18px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--ade-muted);
+}
+.ade-floor-fields {
+  border-top: 1px solid var(--ade-line);
+}
+.ade-floor-fields > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: none;
+  font-size: 12px;
+}
+.ade-floor-fields > div .ade-inline-write {
+  width: 62px;
+}
+.ade-floor-fields > div .ade-inline-write:has(button) {
+  width: 84px;
+}
+.ade-floor-fields > div > small {
+  font-size: 12px;
+}
+.ade-floor-fields > .ade-inline-write {
+  flex: 1;
+  min-width: 95px;
+  max-width: 220px;
+}
+.ade .ade-floor-fields > select {
+  field-sizing: content;
+  width: auto;
+  max-width: 38%;
+}
+.ade .ade-floor-fields > button {
+  border: 0;
+  padding: 7px;
+}
+.ade-floor-fields output,
+.ade-floor-delta output {
+  white-space: nowrap;
+  color: var(--ade-accent);
+  font-weight: 530;
+}
+.ade-floor-fields > output {
+  margin-inline: auto;
+}
+.ade .ade-floor-fields input {
+  background: var(--ade-wash);
+  border-color: transparent;
+  min-height: 32px;
+}
+.ade .ade-floor-fields input:focus-visible {
+  background: var(--ade-paper);
+}
+.ade-floor-fields > div input {
+  text-align: center;
+}
+.ade-space {
+  display: flex;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.ade-space canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  display: block;
+  filter: drop-shadow(0 9px 8px #21394b13);
+}
+.ade-space canvas[role="application"] {
+  touch-action: none;
+  cursor: grab;
+}
+.ade-space canvas[role="application"]:active {
+  cursor: grabbing;
+}
+.ade-space canvas:focus-visible {
+  outline: 2px solid #2559d66e;
+  outline-offset: -4px;
+}
+.ade-space [role="alert"] {
+  position: absolute;
+  top: 42%;
+  inset-inline: 12px;
+  text-align: center;
+  color: #a12c23;
+}
+.ade[data-tool="architecture"] .ade-work-menu > select {
+  field-sizing: content;
+  width: auto;
+  max-width: 35%;
+}
+.ade-floor-pair {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 156px;
+  padding: 6px 9px;
+}
+.ade-floor-pair figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+}
+.ade-floor-pair figcaption {
+  font-size: 12px;
+  text-align: center;
+  padding-block: 6px 12px;
+}
+.ade-floor-pair figcaption span {
+  color: var(--ade-muted);
+  margin-left: 5px;
+  white-space: nowrap;
+}
+.ade-floor-delta {
+  border-top: 1px solid var(--ade-line);
+  gap: 18px;
+}
+.ade-floor-delta button {
+  margin-left: auto;
+}
+.ade-floor-room-delta {
+  justify-content: flex-start;
+  padding-top: 0;
+  font-size: 12px;
+}
+.ade-floor-room-delta:empty {
+  display: none;
+}
+.ade-floor-room-delta b {
+  font-weight: 500;
+  color: var(--ade-fg);
+  white-space: nowrap;
+}
+.ade[data-zoom="full"]
+  :is(.ade-floor-fields, .ade-floor-delta, .ade-floor-room-delta) {
+  padding-inline: max(22px, calc((100% - 880px) / 2));
+  gap: 24px;
+}
+@container (max-width:390px) {
+  .ade-floor-pair {
+    min-height: 396px;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .ade-floor-fields {
+    gap: 6px;
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-floor-drawing rect[role="button"] {
+    transition: fill 0.16s ease;
+  }
+  .ade-floor-drawing [data-floor-handle] {
+    transition: fill 0.15s ease;
+  }
+  .ade-floor-fields,
+  .ade-floor-pair {
+    animation: ade-read-in 0.18s ease-out;
+  }
+}

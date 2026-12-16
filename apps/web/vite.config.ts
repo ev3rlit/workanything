@@ -31,7 +31,21 @@ export default defineConfig(({ command }) => {
       proxy: { "/api": { target: target.origin, ws: true } },
     },
     build: { sourcemap: true, manifest: true },
-    optimizeDeps: { include: ["typescript-language-service"] },
+    optimizeDeps: {
+      include: [
+        "sql.js",
+        "typescript-language-service",
+        "ajv",
+        "ajv/dist/2019",
+        "ajv/dist/2020",
+        "ajv-formats",
+        "nerdamer",
+        "mathjs",
+        "mathjs/number",
+        "quickjs-emscripten-core",
+        "@jitl/quickjs-wasmfile-release-sync",
+      ],
+    },
     worker: { format: "es", plugins: () => [ideLanguageAssets()] },
   };
 });

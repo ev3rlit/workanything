@@ -1,4 +1,9 @@
-import { fileCall, type FileSnapshot } from "./projectFiles";
+import {
+  fileCall,
+  type FileSnapshot,
+  type FileProposal,
+  type StoredProposal,
+} from "./projectFiles";
 import { currentProjectSession } from "./personalStore";
 
 export const FILE_AUTOSAVE_DELAY = 750;
@@ -138,6 +143,54 @@ export class FileController {
     this.update({ draft: text, version });
     void this.persistDraft(text, version);
     this.schedule();
+  }
+  async storeProposal(
+    value: FileProposal | null,
+    revision: string | null,
+    adopt = false,
+  ) {
+    const { file, draft, busy } = this.state;
+    if (
+      !file ||
+      busy ||
+      draft !== undefined ||
+      this.composing.size ||
+      (file.proposal?.revision ?? null) !== revision
+    )
+      throw Error("다른 변경이 있습니다. 원본과 변경안을 다시 확인하세요.");
+    if (adopt && (!value || value.version !== file.version))
+      throw Error("외부 변경을 먼저 검토하세요.");
+    this.writeEpoch++;
+    this.update({ busy: true });
+    const binding = { project: this.project, id: this.id };
+    try {
+      const { proposal } = await fileCall<{ proposal?: StoredProposal }>(
+        "proposal",
+        { ...binding, value, revision },
+        this.session,
+      );
+      this.update({ file: { ...file, proposal } });
+      if (adopt && proposal) {
+        const { version } = await fileCall<{ version: string }>(
+          "save",
+          {
+            ...binding,
+            text: proposal.text,
+            version: proposal.version,
+            proposalRevision: proposal.revision,
+          },
+          this.session,
+        );
+        this.update({
+          file: { ...file, version, text: proposal.text, proposal: undefined },
+          generation: this.state.generation + 1,
+          error: "",
+        });
+      }
+    } finally {
+      this.update({ busy: false });
+      await this.read();
+    }
   }
   async save() {
     clearTimeout(this.autosave);

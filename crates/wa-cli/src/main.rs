@@ -1,3 +1,4 @@
+mod ade;
 mod agent;
 mod agent_worker;
 mod api;
@@ -82,6 +83,9 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Action {
+    /// 검토한 ADE 요청·응답과 결과 연결. 문서 접근 권한은 외부 도구에 전달하지 않습니다.
+    #[command(subcommand)]
+    Ade(ade::Action),
     /// 자유 생성 Tailwind 시안의 생성·실제 내부 선택 조회·즉시 수정입니다.
     #[command(subcommand)]
     Design(design::Action),
@@ -400,6 +404,11 @@ fn emit_failure(request_id: &str, error: Failure) -> ! {
 }
 
 fn run(cli: Cli) -> Result<Value> {
+    if let Action::Ade(action) = &cli.command {
+        if let Some(result) = ade::offline(action, cli.timeout) {
+            return result;
+        }
+    }
     if let Action::Ui(action) = &cli.command {
         if let Some(result) = ui::offline(action) {
             return result;
@@ -480,6 +489,7 @@ fn run(cli: Cli) -> Result<Value> {
     match cli.command {
         Action::Design(action) => design::run(&api, action, &path, &mut config, cli.timeout),
         Action::Ui(action) => ui::run(&api, action),
+        Action::Ade(action) => ade::run(&api, action),
         Action::Ide(action) => ide::run(&api, action),
         Action::Personal(_) => unreachable!(),
         Action::Device(_) => unreachable!(),

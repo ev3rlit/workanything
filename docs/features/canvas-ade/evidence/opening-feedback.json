@@ -1,0 +1,175 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "summary-before",
+      "web": "3d466f5697ddd0e264bbb9f7249d8b48462559287f8191443d107d8a00e3283a",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-opening.e2e.ts -g 1440|390 --timeout=12500",
+      "status": {
+        "startTime": "2026-12-15T16:38:08.521Z",
+        "duration": 20625.846999999998,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "ecd0e29594a3179fed27fe5cd00366efc4eeb3db0b64ec9cbbfb9a8b72624f30",
+      "cases": [
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "timedOut"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "timedOut",
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "summary-inline",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-opening.e2e.ts --timeout=30000",
+      "status": {
+        "startTime": "2026-12-15T16:39:16.754Z",
+        "duration": 35353.208,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "465cf2b96602bb26993463dd976563e53d649216bef9952fbf555d4c2d2f5bf3",
+      "cases": [
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 768",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 360",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": []
+    },
+    {
+      "title": "summary-search",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-opening.e2e.ts -g 1440|1024|390 --timeout=40000",
+      "status": {
+        "startTime": "2026-12-15T16:40:41.792Z",
+        "duration": 70073.55900000001,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "a58799769d989302c2f29da93329b184075473ed7ddee67faa360fdfa0908e22",
+      "cases": [
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "failed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toBeFocused() failed",
+            "Locator:  getByTestId('canvas-surface')",
+            "Expected: focused",
+            "Received: inactive",
+            "Timeout:  15000ms"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "search-return",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-opening.e2e.ts -g 1024 --timeout=30000 --repeat-each=2",
+      "status": {
+        "startTime": "2026-12-15T16:43:37.933Z",
+        "duration": 14478.624000000002,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "a08b07f39a4be9ac83e63993d56bdfbe49e6add50a75c43a2e10a8570461bd88",
+      "cases": [
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "failed",
+          "observations": [
+            "Error: 기존 근거 파일을 덮어쓰지 않습니다: "
+          ]
+        }
+      ]
+    }
+  ]
+}

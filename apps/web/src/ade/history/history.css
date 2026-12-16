@@ -1,0 +1,267 @@
+.ade .ade-past-picks {
+  max-height: 240px;
+}
+.ade .ade-past {
+  width: 100%;
+  height: 143px;
+  background: var(--ade-wash);
+  border: 1px solid var(--ade-line);
+  border-radius: 8px;
+  padding: 7px;
+}
+.ade .ade-past g {
+  cursor: pointer;
+}
+.ade .ade-timeline {
+  display: flex;
+  gap: 5px;
+  overflow: auto;
+  padding-bottom: 3px;
+}
+.ade .ade-timeline button {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 225px;
+  word-break: break-word;
+}
+.ade .ade-timeline time {
+  font-size: 11px;
+}
+.ade .ade-diff {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.ade .ade-diff label {
+  grid-column: span 2;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ade .ade-diff pre {
+  max-height: 220px;
+  overflow: auto;
+}
+.ade .ade-overlay-images {
+  background: var(--ade-wash);
+  position: relative;
+  height: 230px;
+}
+.ade .ade-overlay-images span,
+.ade .ade-overlay-images img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ade .ade-model-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: clamp(160px, 48cqw, 340px);
+  overflow: hidden;
+  border-radius: 9px;
+  gap: 1px;
+}
+.ade .ade-timeline + small {
+  margin-top: 5px;
+}
+.ade .ade-past-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(196px, 100%), 1fr));
+  align-content: start;
+  gap: 3px;
+  overflow: auto;
+}
+.ade .ade-history-save > input {
+  flex: 1 1 130px;
+  width: auto;
+}
+.ade .ade-history-save > .ade-check {
+  flex: 0 0 auto;
+}
+.ade:is(:fullscreen, :popover-open) .ade-past-picks {
+  max-height: min(58dvh, 720px);
+  overscroll-behavior: contain;
+}
+@container (width < 370px) {
+  .ade .ade-history-save > input {
+    flex-basis: 100%;
+  }
+  .ade .ade-history-save button {
+    margin-left: auto;
+  }
+}
+.ade .ade-past-picks [role="option"] {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+.ade .ade-past-picks [role="option"] > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ade .ade-past-picks [role="option"]:hover {
+  background: var(--ade-wash);
+}
+.ade .ade-past-picks [aria-selected="true"] {
+  background: var(--ade-tint);
+  color: var(--ade-accent);
+}
+.ade .ade-past-picks [aria-selected="false"] svg {
+  opacity: 0;
+}
+.ade .ade-past-picks [role="option"]:focus-visible {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .ade-past-picks [role="option"] {
+    transition: background 0.14s;
+  }
+  .ade .ade-past-picks [role="option"] svg {
+    transition:
+      opacity 0.12s,
+      transform 0.18s ease-out;
+  }
+  .ade .ade-past-picks [aria-selected="false"] svg {
+    transform: translateY(2px) scale(0.86);
+  }
+}
+@media (forced-colors: active) {
+  .ade .ade-past-picks [role="option"]:focus-visible {
+    outline-color: Highlight;
+  }
+}
+.ade .ade-past-wrap {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.ade .ade-past-wrap > button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+.ade .ade-past {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  height: clamp(158px, 34cqw, 330px);
+  padding: 6px;
+}
+.ade .ade-past-wrap[data-focused="true"] .ade-past {
+  height: clamp(219px, 48cqw, 460px);
+}
+.ade .ade-past:active {
+  cursor: grabbing;
+}
+.ade .ade-past:focus-visible {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: -2px;
+}
+.ade .ade-past g:hover rect {
+  stroke: var(--ade-accent);
+}
+.ade .ade-past g text {
+  user-select: none;
+}
+.ade .ade-timeline {
+  gap: 0;
+  position: relative;
+}
+.ade .ade-timeline button {
+  position: relative;
+  gap: 2px;
+  margin-right: 3px;
+  padding: 8px 14px 9px;
+  min-width: 115px;
+  border: 0;
+  border-radius: 6px;
+  align-self: stretch;
+  justify-content: flex-start;
+}
+.ade .ade-timeline b {
+  font-weight: 550;
+}
+.ade .ade-timeline button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  left: 12px;
+  right: 12px;
+  background: var(--ade-accent);
+}
+.ade .ade-diff-tools button {
+  border-color: transparent;
+  color: var(--ade-muted);
+  font-size: 12px;
+}
+.ade .ade-diff {
+  padding: 8px 0;
+  border-top: 1px solid var(--ade-line);
+}
+.ade .ade-diff pre {
+  min-height: 36px;
+  background: #f6f8fa;
+}
+.ade .ade-diff .ade-before {
+  background: #fff0ef;
+  color: #843630;
+}
+.ade .ade-diff .ade-after {
+  background: #ecf8f3;
+  color: #17533c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .ade-past g rect {
+    transition:
+      fill 0.16s,
+      stroke 0.16s;
+  }
+  .ade .ade-past {
+    transition: height 0.18s ease;
+  }
+  .ade .ade-diff,
+  .ade .ade-past-wrap {
+    animation: ade-focus-in 0.18s ease-out;
+  }
+}
+.ade .ade-fork > input {
+  flex: 1 1 140px;
+  width: auto;
+  min-width: 0;
+}
+.ade .ade-model-pair {
+  position: relative;
+}
+.ade .ade-model-pair > small {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: var(--ade-paper);
+  color: var(--ade-fg);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 3px 6px;
+  pointer-events: none;
+}
+.ade .ade-model-pair > small:last-child {
+  left: calc(50% + 10px);
+}

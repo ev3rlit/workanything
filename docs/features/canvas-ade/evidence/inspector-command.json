@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-15T00:43:08.354Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "eight sandbox-to-wire transitions, inspector stayed read-only until explicit command permission, one key changed the slider by 0.05"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "336020e1e258c7ec8778790ccd34ff48a0d6f9080af2aaafb8423b7580a2db93",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "inspector-command.png": "94bea5e08c7169d64e9b167cdbc85d95a906d33b5d0890966d81fbcc4fd68a17"
+  },
+  "electron": "44.9.2",
+  "transitions": 8,
+  "passed": true
+}

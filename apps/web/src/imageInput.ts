@@ -55,7 +55,7 @@ export function imageInputBlob(url: string): Blob {
     throw Error("이미지 MIME과 실제 파일 형식이 일치하지 않습니다.");
   return new Blob([bytes], { type: mime });
 }
-export async function decodeImageInput(url: string): Promise<Blob> {
+async function decodedImage(url: string) {
   const blob = imageInputBlob(url);
   let bitmap: ImageBitmap;
   try {
@@ -72,10 +72,13 @@ export async function decodeImageInput(url: string): Promise<Blob> {
       bitmap.width * bitmap.height > 16_000_000
     )
       throw Error("이미지는 최대 1,600만 픽셀·가로/세로 8,192입니다.");
+    return { blob, width: bitmap.width, height: bitmap.height };
   } finally {
     bitmap.close();
   }
-  return blob;
+}
+export async function decodeImageInput(url: string): Promise<Blob> {
+  return (await decodedImage(url)).blob;
 }
 function replace(value: unknown, mapping: Map<string, string>): unknown {
   if (typeof value === "string") return mapping.get(value) ?? value;
@@ -90,15 +93,32 @@ export async function prepareImageInput(
   object: CanvasObject,
   save: (blob: Blob) => Promise<string>,
   before?: CanvasObject,
+  fitIn?: { width: number; height: number },
 ): Promise<CanvasObject> {
   if (!needsImageInput(object, before)) return object;
   const old = before?.kind === "image" ? sources(before.data) : [],
     mapping = new Map<string, string>();
   // Validate all sources before storing any; failed storage never publishes refs.
-  const decoded = new Map<string, Blob>();
+  const decoded = new Map<string, Awaited<ReturnType<typeof decodedImage>>>();
   for (const [i, value] of sources(object.data).entries())
     if (isImageDataUrl(value) && value !== old[i] && !decoded.has(value))
-      decoded.set(value, await decodeImageInput(value));
-  for (const [raw, blob] of decoded) mapping.set(raw, await save(blob));
+      decoded.set(value, await decodedImage(value));
+  const primary =
+    typeof object.data.url === "string"
+      ? decoded.get(object.data.url)
+      : undefined;
+  if (primary && fitIn) {
+    const scale = Math.min(
+      1,
+      fitIn.width / primary.width,
+      fitIn.height / primary.height,
+    );
+    object = {
+      ...object,
+      width: Math.max(1, Math.round(primary.width * scale)),
+      height: Math.max(1, Math.round(primary.height * scale)),
+    };
+  }
+  for (const [raw, { blob }] of decoded) mapping.set(raw, await save(blob));
   return { ...object, data: replace(object.data, mapping) as ObjectData };
 }

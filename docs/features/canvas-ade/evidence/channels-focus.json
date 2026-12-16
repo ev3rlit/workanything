@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-14T16:51:13.608Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "no preview buttons; Enter and arrow edit; preview during drag did not persist; one undo and redo",
+    "removed a live wire, stale data disappeared, drag to compatible receiver, choose one of multiple ports",
+    "keyboard connection and crosshair, live CLI update f(0.25)=sin(pi)=0 matches the graph midline",
+    "reduced motion; reopen with only port contracts and source settings persisted, graph recomputed"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "b881fcf1a1fde0d11021148c684a19455e0b1c6a569bae890be82cae666e1604",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "channels-canvas.png": "32b5e2c78d2b9d47d69f2efa38183ee8127821d73c57931f2a3712c2523733ca",
+    "channels-drag.png": "7c60da92adc766f68db7d74e6edd6f6fa8458091c312ba9d8c0797b67ccaabe6",
+    "channels-wire.png": "f9935bd92c14b6e8de728ddbdfd799bc360d20b0fea6b3b53f1d1114ec3dad76",
+    "channels-keyboard.png": "9271aaec641456cc94bdc4617859f12ea304947db01baa3537cdc501eabba25f",
+    "channels-reopen.png": "bb16bef014909263013704e80343992c549549de26cc7933d3e130ab0ca5d146"
+  },
+  "electron": "44.9.2",
+  "previewButtons": 0,
+  "inputs": {
+    "start": 1.25,
+    "key": 1.3,
+    "drag": 3
+  },
+  "links": [
+    {
+      "contract": "wa.number/v1",
+      "input": "a",
+      "mode": "state",
+      "namespace": "workanything.channel.v1",
+      "output": "value"
+    },
+    {
+      "contract": "wa.series/v1",
+      "input": "series",
+      "mode": "state",
+      "namespace": "workanything.channel.v1",
+      "output": "samples"
+    }
+  ],
+  "passed": true
+}

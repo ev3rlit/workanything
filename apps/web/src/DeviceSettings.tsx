@@ -114,9 +114,15 @@ export default function KeyboardShortcuts({
                 keys: [["N"], ["T"], ["R"]],
               },
               { action: "펜", keys: [["P"]] },
+              {
+                action: "빈 곳에서 빠른 생성",
+                keys: [["더블클릭"], ["Enter"]],
+              },
               { action: "캔버스 이동", keys: [["Space", "드래그"]] },
+              { action: "오브젝트 이동", keys: [[mod, "드래그"]] },
               { action: "전체 보기", keys: [["F"]] },
               { action: "명령 검색", keys: [[mod, "K"]] },
+              { action: "도구 숨기기 / 표시", keys: [[mod, "\\"]] },
               {
                 action: "선택 이동 / 크게 이동",
                 keys: [["방향키"], ["Shift", "방향키"]],

@@ -1,0 +1,179 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "sheet-before",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts --grep 코드와 --timeout=15000",
+      "status": {
+        "startTime": "2026-12-15T16:05:11.440Z",
+        "duration": 5080.2119999999995,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "3e4b3eaf2c3f811748804e7e59045cb1c926a3eafa8031887ca0b052895a2a9c",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "코드와 표를 확대해도 위치·편집 내용과 카메라가 유지된다",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "코드와 표를 확대해도 위치·편집 내용과 카메라가 유지된다",
+          "status": "failed",
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "sheet-v1",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts --grep 코드와 --timeout=24000",
+      "status": {
+        "startTime": "2026-12-15T16:06:12.270Z",
+        "duration": 3495.389,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "511108bb2184ff6e1bb540fd1f8f5e3c1c5fcf00ecb37c2e4f99ef274fa30326",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "코드와 표를 확대해도 위치·편집 내용과 카메라가 유지된다",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": []
+    },
+    {
+      "title": "rotate-before",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts -g 평면도|3D --timeout=30000",
+      "status": {
+        "startTime": "2026-12-15T16:10:33.999Z",
+        "duration": 7818.5960000000005,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "d15c80fedc48e03fff2385f173056197d86d5e8a0e63677594ffbe80644da69c",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "평면도에서 바로 벽을 움직이고 취소·실행 취소한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "3D 모델의 시점만 직접 회전하고 Esc로 복원한다",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "3D 모델의 시점만 직접 회전하고 Esc로 복원한다",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).toBeFocused() failed",
+            "Locator: getByRole('combobox', { name: '오브젝트 만들기' })",
+            "Expected: focused",
+            "Timeout: 3200ms",
+            "Error: element(s) not found"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "rotate-v0",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts -g 평면도|3D --timeout=30000",
+      "status": {
+        "startTime": "2026-12-15T16:11:01.971Z",
+        "duration": 20406.898,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "reportSHA256": "c20a579d1ce3ec98485c29d27682cc1d5b03c326e084b8aa86acc7fa29a4bd52",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "평면도에서 바로 벽을 움직이고 취소·실행 취소한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "3D 모델의 시점만 직접 회전하고 Esc로 복원한다",
+          "status": "failed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {},
+      "failures": [
+        {
+          "name": "3D 모델의 시점만 직접 회전하고 Esc로 복원한다",
+          "status": "failed",
+          "observations": [
+            "Error: expect(locator).not.toHaveClass(expected) failed",
+            "Locator: locator('.canvas-object[data-ade=\"model\"]')",
+            "Timeout: 15000ms"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "rotate-v1",
+      "web": "Vite dev (19585)",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts -g 평면도|3D --timeout=26000",
+      "status": {
+        "startTime": "2026-12-15T16:12:20.641Z",
+        "duration": 5882.795,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "07f5dfdc19c3ac649e567c3c3e7a0cadf69b3faf1fcc0c5e40dc1f20c0dd01ca",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "평면도에서 바로 벽을 움직이고 취소·실행 취소한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "3D 모델의 시점만 직접 회전하고 Esc로 복원한다",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "model-rotate.png": "854c995d993032012f0cc7144aa9740017e315c4a31ce6c2bc9cd49de03a52d0"
+      },
+      "failures": []
+    }
+  ]
+}

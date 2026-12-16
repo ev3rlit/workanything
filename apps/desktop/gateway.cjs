@@ -369,6 +369,34 @@ function installSessionGateway(targetSession, options) {
       url.pathname === "/api/logout" &&
       request.method === "POST" &&
       request.initiatorOrigin === authority.origin;
+    // A paired compute service has its own owner-supplied credential. Electron
+    // drops Origin on some intercepted GETs. Do not attach any desktop grant.
+    if (
+      request.initiatorOrigin === authority.origin &&
+      !request.headers.has("origin") &&
+      request.headers.get("x-wa-compute") === "1" &&
+      /^Bearer [\w-]{43}$/.test(request.headers.get("authorization") || "") &&
+      url.origin !== authority.origin &&
+      (url.protocol === "https:" ||
+        ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)) &&
+      !url.search &&
+      !url.hash &&
+      !url.username &&
+      !url.password &&
+      ((request.method === "GET" &&
+        /^\/v1\/(capabilities|pulse|history\/[a-f0-9]{64}|jobs\/[a-f0-9-]{36}(\/result)?)$/.test(
+          url.pathname,
+        )) ||
+        (["PUT", "DELETE"].includes(request.method) &&
+          /^\/v1\/jobs\/[a-f0-9-]{36}$/.test(url.pathname)))
+    ) {
+      const headers = new Headers(request.headers);
+      headers.set("origin", authority.origin);
+      headers.delete("cookie");
+      return fetchNetwork(new Request(request, { headers }), {
+        credentials: "omit",
+      });
+    }
     // protocol.handle -> session.fetch can lose Chromium's generated Origin.
     // Restore only a missing header for one explicit source-management origin,
     // using Chromium's unforgeable initiator; never grant an opaque run origin.

@@ -1,0 +1,177 @@
+.ade .ade-image-set,
+.ade .ade-contact-sheet {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+}
+.ade .ade-contact-sheet {
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+}
+.ade .ade-contact-sheet strong,
+.ade .ade-image-set strong {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ade .ade-image-options,
+.ade .ade-contact-sheet > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(76px, 45%), 1fr));
+  gap: 7px;
+  align-items: start;
+}
+.ade .ade-contact-sheet > div {
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.ade .ade-contact-sheet figure,
+.ade .ade-image-options > figure,
+.ade .ade-image-options > button {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  background: none;
+  box-shadow: none;
+}
+.ade .ade-contact-sheet figure {
+  min-height: 0;
+  height: 100%;
+  justify-content: center;
+}
+.ade .ade-image-options > button:hover:not(:disabled) {
+  background: none;
+}
+.ade .ade-image-options canvas,
+.ade .ade-contact-sheet canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 0;
+  max-height: 52vh;
+  object-fit: contain;
+  background: #f3f5f7;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #2026310a;
+}
+.ade .ade-image-options span,
+.ade .ade-image-original figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ade-muted);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ade .ade-image-options button:hover canvas {
+  transform: translateY(-2px);
+}
+.ade .ade-image-options button[aria-checked="true"] canvas,
+.ade .ade-contact-sheet figure[data-picked="true"] canvas {
+  outline: 2px solid var(--ade-accent);
+  outline-offset: 1px;
+}
+.ade .ade-image-options button[aria-checked="true"] span {
+  color: var(--ade-accent);
+  font-weight: 650;
+}
+.ade .ade-image-missing,
+.ade .ade-image-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ade .ade-image-actions > input,
+.ade .ade-image-missing > p {
+  flex: 1;
+  min-width: 96px;
+}
+.ade .ade-image-actions > button:last-child {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+}
+.ade .ade-image-missing > input[hidden] {
+  display: none;
+}
+@container (width>660px) {
+  .ade .ade-image-options {
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(165px, 22%), 1fr));
+  }
+  .ade .ade-image-set {
+    gap: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade .ade-image-options button canvas {
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ade .ade-image-options canvas,
+  .ade .ade-contact-sheet canvas {
+    animation: ade-image-arrive 0.23s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes ade-image-arrive {
+    from {
+      opacity: 0;
+      scale: 0.98;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ade .ade-image-options button:hover canvas {
+    transform: none;
+  }
+}
+.ade[data-zoom="full"] .ade-body.ade-agent-result:has(.ade-image-set) {
+  padding: clamp(18px, 4vw, 64px) max(24px, calc((100% - 1380px) / 2));
+}
+.ade[data-zoom="full"] .ade-image-set {
+  margin-block: auto;
+}
+.ade[data-zoom="full"] .ade-image-set strong {
+  font-size: 18px;
+}
+.ade[data-zoom="full"] .ade-image-set + .ade-answer-meta {
+  margin-top: 0;
+}
+.ade[data-zoom="full"] .ade-image-options span,
+.ade[data-zoom="full"] .ade-image-original figcaption {
+  font-size: 14px;
+  line-height: 24px;
+}
+.ade .ade-image-actions > details[open] {
+  flex: 1;
+  min-width: 72%;
+}
+@container (width<520px) {
+  .ade .ade-agent-result:has(.ade-image-set) {
+    padding-block: 8px;
+    gap: 6px;
+  }
+  .ade .ade-image-set {
+    gap: 6px;
+  }
+  .ade .ade-image-options > button span,
+  .ade .ade-image-original figcaption {
+    font-size: 11px;
+  }
+}

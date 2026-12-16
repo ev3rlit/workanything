@@ -112,7 +112,10 @@ try {
     (el) => getComputedStyle(el).color,
   );
   expect(keywordColor).not.toBe(bodyColor);
-  const internalMode = internal.getByRole("button", {
+  // The formatting toolbar is portaled beside the active selection.
+  const toolbar = page.getByRole("toolbar", { name: "문서 서식" });
+  await internalEditor.press("ControlOrMeta+a");
+  const internalMode = toolbar.getByRole("button", {
     name: "Markdown Raw 모드",
   });
   const internalHandle = await internalEditor.elementHandle();
@@ -150,9 +153,10 @@ try {
   await expect(object).toContainText("원본 문서");
   await object.dblclick();
   const editor = object.getByRole("textbox", { name: "문서 본문" });
-  const mode = object.getByRole("button", { name: "Markdown Raw 모드" });
+  await editor.press("ControlOrMeta+a");
+  const mode = toolbar.getByRole("button", { name: "Markdown Raw 모드" });
   await expect(
-    object.getByRole("button", { name: "굵게", exact: true }),
+    toolbar.getByRole("button", { name: "굵게", exact: true }),
   ).toBeVisible();
   const handle = await editor.elementHandle();
   await mode.click();
@@ -185,7 +189,7 @@ try {
     object.getByRole("alert").filter({ hasText: "외부에서 원본이 변경" }),
   ).toBeVisible();
   await expect(
-    object.getByRole("button", { name: "원본 파일 저장", exact: true }),
+    toolbar.getByRole("button", { name: "원본 파일 저장", exact: true }),
   ).toBeDisabled();
   await page.screenshot({ path: path.join(output, "conflict.png") });
   await page.reload();

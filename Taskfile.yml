@@ -11,6 +11,78 @@ env:
   WA_TASK_ARGS: '{{.CLI_ARGS}}'
 
 tasks:
+  build:ade-sdk:
+    desc: 독립 ESM·선언 파일·예제 SDK 묶음 생성
+    cmds:
+      - npm run build --workspace @workanything/ade-sdk
+      - node scripts/dev/package-ade-sdk.mjs
+
+  test:ade-sdk:
+    desc: 격리한 빈 프로젝트에 로컬 SDK 설치·타입·실행·확장 생성
+    cmds:
+      - npm run build --workspace @workanything/ade-sdk
+      - node scripts/dev/package-ade-sdk.mjs --test
+
+  test:ade:
+    desc: ADE 문맥·응답·실행·분야별 웹 단위 회귀와 Rust 계약
+    cmds:
+      - cargo test -p wa-core ade::tests
+      - cargo test -p wa-server live_actor_accepts_only
+      - 'cargo test -p wa-cli --bin wa ade::'
+      - npm run test --workspace @workanything/web -- src/ade
+
+  test:ade:paired:
+    desc: 허용한 실행 기기 두 곳의 작업 배정·재접속·결과 대조 (WA_ADE_PAIR_CONFIG 또는 --local)
+    cmds:
+      - node --experimental-strip-types scripts/dev/ade-paired.mjs
+
+  test:ade:linux-render:
+    desc: 격리 Linux amd64 Blender 작업·실행기 재시작·결과 복구 (전용 테스트 이미지와 장면 필요)
+    cmds:
+      - node scripts/dev/ade-linux-render.mjs
+
+  test:ade:x11:
+    desc: 격리 Linux Xvfb 및 실제 기기 서버에서 단일 창·입력·해제 인수 (WA_ADE_IMAGE)
+    cmds:
+      - node scripts/dev/ade-x11-e2e.mjs
+
+  test:ade:team:
+    desc: 격리한 생산 웹에서 두 사용자, 원격 권한, 재접속, 백업·복원 (선택 WA_ADE_IMAGE)
+    cmds:
+      - node scripts/dev/ade-team-e2e.mjs
+
+  ade:solstice:
+    desc: 천문항 예제 프로젝트를 별도 macOS 개발 프로필에서 열기
+    cmds:
+      - node scripts/dev/desktop-dev.mjs solstice
+
+  ade:solstice:frame:
+    desc: macOS Metal 천문항 레벨 카메라에서 한 장 렌더링
+    cmds:
+      - node scripts/dev/solstice-build.mjs frame
+
+  test:ade:solstice:
+    desc: macOS Electron 캔버스에서 천문항 추가·조작·저장·다시 열기
+    cmds:
+      - node --experimental-strip-types scripts/dev/solstice-build.mjs test
+      - node scripts/dev/solstice-e2e.mjs
+
+  test:ade:metal:
+    desc: macOS C++ Metal 독립 앱과 실제 Electron 캔버스의 IOSurface 성능 비교
+    cmds:
+      - node scripts/dev/metal-canvas/run.mjs
+
+  report:ade:metal:
+    desc: Metal 측정 원본에서 프레임 간격·입력 지연·메모리 추세와 파일 해시 집계
+    cmds:
+      - node --test scripts/dev/metal-canvas/metrics.test.mjs
+      - node scripts/dev/metal-canvas/report.mjs
+
+  test:ade:ui:
+    desc: 생산 웹과 debug 서버·CLI를 사용한 격리 Electron ADE 인수 (선택 WA_ADE_MODEL_PORT)
+    cmds:
+      - node scripts/dev/canvas-ade-e2e.mjs
+
   mobile:setup:
     desc: iPad 실험 의존성·Rust iOS target 준비 (네트워크, 출시 서명 없음)
     cmds:
@@ -159,6 +231,7 @@ tasks:
       - task: release:test
       - task: desktop:test
       - task: test:native-host
+      - task: test:compute-host
       - task: test:ide-host
       - task: docs:check
 
@@ -646,6 +719,21 @@ tasks:
     cmds:
       - node --test apps/browser-host/tests/*.test.mjs
 
+  compute:host:
+    desc: 개인 실행 기기 시작 (task compute:host -- --config PATH)
+    cmds:
+      - node --experimental-strip-types apps/compute-host/main.mjs {{.CLI_ARGS}}
+
+  test:compute-host:tools:
+    desc: 등록된 Blender 장면·ComfyUI와 ffmpeg 독립 대조 (실제 외부 도구 필요)
+    cmds:
+      - node --experimental-strip-types apps/compute-host/tests/tools.mjs
+
+  test:compute-host:
+    desc: 실행 기기의 원본·작업 허용 범위, 대기열·취소·복구 검사
+    cmds:
+      - node --experimental-strip-types --test apps/compute-host/tests/*.test.mjs
+
   native:host:
     desc: 운영자가 선택한 Linux X11 창만 공유하는 별도 opt-in 실행 호스트
     cmds:
@@ -757,6 +845,7 @@ tasks:
       - task: test
       - task: desktop:test
       - task: test:native-host
+      - task: test:compute-host
       - task: test:ide-host
       - task: build
       - task: docs:check

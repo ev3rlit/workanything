@@ -189,6 +189,20 @@ export function RequestObject({ object, session }: DataProps) {
   const [cancelling, setCancelling] = useState(false);
   const path = `/canvases/${session.canvasId}/runtime/http`;
   useEffect(() => {
+    if (!active) return;
+    // Device preferences are changed in a separate window. Refresh capability
+    // metadata on return without issuing a request or interrupting a running one.
+    const refresh = () => {
+      if (!running.current) setConnectionAttempt((value) => value + 1);
+    };
+    window.addEventListener("focus", refresh);
+    window.addEventListener("online", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("online", refresh);
+    };
+  }, [active]);
+  useEffect(() => {
     let current = true;
     live.current = active;
     setCaps(undefined);
@@ -370,6 +384,12 @@ export function RequestObject({ object, session }: DataProps) {
       >
         {busy ? "실행 중…" : "요청 실행"}
       </button>
+      {operator &&
+      !ready &&
+      (state.localError ||
+        (!session.personal && state.connection !== "online")) ? (
+        <p role="alert">{state.localError || "다시 연결한 뒤 실행하세요."}</p>
+      ) : null}
       {busy ? (
         <button
           disabled={cancelling}

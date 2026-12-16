@@ -126,7 +126,10 @@ pub fn rpc(app: &App, input: Value) -> ApiResult<Value> {
         return Ok(json!({"ok":true}));
     }
     let who = &input["actor"];
-    let user = id(&who["id"])?;
+    let user = match crate::device::scoped_personal_actor(&who["id"]) {
+        Some(actor) => actor,
+        None => id(&who["id"])?,
+    };
     let canvas = id(&input["canvasId"])?;
     if matches!(input["action"].as_str(), Some("register" | "registrations")) {
         if who["operator"] != true || who["editor"] != true {
@@ -420,9 +423,13 @@ mod x11 {
             .as_str()
             .filter(|v| !v.is_empty() && v.len() <= 500)
             .ok_or_else(invalid)?;
-        let bytes = property(&c, window, "_NET_WM_NAME", "UTF8_STRING")
-            .or_else(|_| property(&c, window, "WM_NAME", "STRING"))?;
-        if String::from_utf8_lossy(&bytes) != title {
+        // GetProperty succeeds with an empty value when an atom is absent.
+        // Older X11 clients (including xterm) may provide only WM_NAME.
+        let mut bytes = property(&c, window, "_NET_WM_NAME", "UTF8_STRING")?;
+        if bytes.is_empty() {
+            bytes = property(&c, window, "WM_NAME", "STRING")?;
+        }
+        if bytes != title.as_bytes() {
             return Err(invalid());
         }
         let t = Target {

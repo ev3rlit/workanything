@@ -1,0 +1,267 @@
+{
+  "command": "task test:web:e2e -- design-prototyping-states.e2e.ts design-prototyping-editing.e2e.ts progressive-renderer.e2e.ts progressive-responsive.e2e.ts progressive-ui.e2e.ts --max-failures=2",
+  "runs": [
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:14:35.270Z",
+        "duration": 94043.92400000001,
+        "expected": 13,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "specs": [
+        {
+          "file": "progressive-ui.e2e.ts",
+          "title": "Progressive UI: 두 사용자 Spec·연결·자식 순서·undo·개인 Play·권한 회수·서버 재시작과 정지 백업 복원",
+          "ok": false,
+          "errors": [
+            "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('dialog', { name: 'UI 프로토타입 Play' }).getByRole('dialog', { name: '확인 모달' })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found"
+          ]
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:16:59.675Z",
+        "duration": 21065.632999999998,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "specs": [
+        {
+          "file": "progressive-ui.e2e.ts",
+          "title": "Progressive UI: 두 사용자 Spec·연결·자식 순서·undo·개인 Play·권한 회수·서버 재시작과 정지 백업 복원",
+          "ok": false,
+          "errors": [
+            "Error: expect(locator).toBeEnabled() failed\n\nLocator:  getByRole('button', { name: '검토한 초안 적용', exact: true })\nExpected: enabled\nReceived: disabled\nTimeout:  15000ms"
+          ]
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:18:53.379Z",
+        "duration": 11923.851,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "specs": []
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-15T00:26:26.975Z",
+        "duration": 107034.672,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "specs": [
+        {
+          "file": "design-prototyping-editing.e2e.ts",
+          "title": "DP-08: 일반 제어·고급 JSON 정본·한 번 undo·초기화와 breakpoint 오류 보존",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "design-prototyping-editing.e2e.ts",
+          "title": "DP-08: 실제 두 사용자의 dirty field 충돌·무관한 수정 보존·개인 undo",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "design-prototyping-editing.e2e.ts",
+          "title": "DP-08/09: 일반 이미지 입력·Grid·줄바꿈·너비와 실제 반응형 Play",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 미선택·긴 한글 화면/요소·다중 선택·다른 종류와 검색 키보드",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 실제 viewer의 변경 명령 차단·서버 403·개인 시연 원문 보존",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 잘못된 JSON·외부 후속 변경의 초안 보존과 최신 원문 복구",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "design-prototyping-states.e2e.ts",
+          "title": "DP states: 고정 producer 중단·보존 초안 재열기·명시 재시도와 정본 불변",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "portable fixed renderer replays Korean input, navigation, overlays and reset without network",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "partial Input header stays a skeleton, edit clicks select without native input or disabled styling",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "catalog showcase: all 17 registered types render, Korean fields/select/checkbox/tabs work and authored disabled states hold",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "catalog boundary: unknown types/props/actions stay safe and a valid screen can recover",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "isolated renderer message to next-frame timing at 100/500 elements and 1/4/12 frames",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "JSONL pipeline timing: receiveBytes through actual ProgressiveFrame at 100/500 nodes, 1/4/12 frames, local/10ms chunks",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "setMockState updates an Input by ID or name before and after typing in product Player and portable replay",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-renderer.e2e.ts",
+          "title": "mock input reducer resolves canonical aliases and preserves per-screen state immutably",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-responsive.e2e.ts",
+          "title": "authored grocery layout reflows at four widths, retains rows and portable images",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-responsive.e2e.ts",
+          "title": "the same components can render a different user's typography and colors",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "file": "progressive-ui.e2e.ts",
+          "title": "Progressive UI: 두 사용자 Spec·연결·자식 순서·undo·개인 Play·권한 회수·서버 재시작과 정지 백업 복원",
+          "ok": true,
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "collaboration": {
+    "runtime": {
+      "node": "v22.16.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "browser": "chromium",
+      "browserVersion": "156.0.8078.4",
+      "client": "Vite development modules in independent fresh browser contexts"
+    },
+    "result": "pass",
+    "browserErrors": [],
+    "checks": [
+      {
+        "id": "V10-convergence-offline",
+        "result": "pass"
+      },
+      {
+        "id": "V10-personal-undo",
+        "result": "pass"
+      },
+      {
+        "id": "V11-private-play",
+        "result": "pass",
+        "checks": [
+          "owner-navigation",
+          "owner-input",
+          "owner-overlay",
+          "peer-stays-start",
+          "authored-document-unchanged"
+        ]
+      },
+      {
+        "id": "V10-revoke-draft",
+        "result": "pass",
+        "serverStatus": 403,
+        "draftPreserved": true
+      },
+      {
+        "id": "V10-server-restart",
+        "result": "pass"
+      },
+      {
+        "id": "V12-local-backup-restore",
+        "result": "pass",
+        "limits": "같은 호스트의 별도 저장소. 별도 OS 설치·외부 통신 차단은 이 시나리오에 포함하지 않음"
+      }
+    ],
+    "sourceSha256": {
+      "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+      "package-lock.json": "3a46393ff3eb9f3f9f0159d09409a20b8854498fdf3b8bed595a35b5e87bfa16",
+      "apps/web/src/document.ts": "18f6bfbe079cc7e1ce0657fb93924ad71602cd071ca3d55a118b54d875bf1ca8",
+      "apps/web/src/ProgressivePanel.tsx": "f6a54075ed09ece09fdab26fb75cecb9d2c84cd4f44304fee6a8b394ba616718",
+      "apps/web/src/progressiveUi.ts": "23ecc6fffb76aec94abb8209411fd0fd9a953d50b956fcdff70b4c0ea7cd4484",
+      "apps/web/src/progressiveSession.ts": "0affea6485638f4a44dd4f730e08ac156a37006a806f976b11f5e38f7b448ae2",
+      "apps/web/src/progressiveRenderer.tsx": "294b9f79b6611751e6880ba51d27251fc07f43dcc6f947caae739b5109ec3bcb",
+      "apps/web/src/progressive-frame.tsx": "350f9e68e169d1ceb2fa46f0f911f650cdde0d3e65085fa866883b0b7762a16b",
+      "crates/wa-core/src/progressive_ui.rs": "3879ba20515cb044c70bf1c9fa72f8c33ee94f9a725cf6a215bafaceb718ba7b"
+    }
+  },
+  "designStates": {
+    "sourceUnchangedDuringRun": true,
+    "initialSource": {
+      "package-lock.json": "3a46393ff3eb9f3f9f0159d09409a20b8854498fdf3b8bed595a35b5e87bfa16",
+      "apps/web/src/App.tsx": "a7a0ed16df153e96943c06c75c9a24d06d6dcddc86fc4375166a78e5f26e5ca0",
+      "apps/web/src/CanvasView.tsx": "d4103e0abf448fd614e9c0e6d7e7d1642bd100595d7ce199edf65467c3da2345",
+      "apps/web/src/canvas-chrome.css": "eb548db9c8a9b1b01d898726c3b4784e22873e9e68d897656145675635ff10f4",
+      "apps/web/src/PresentationView.tsx": "16c4c5fddf7c99e3661db4fd1f875d1f4c48c12cf10ede74eeabb98149b607ac",
+      "apps/web/src/DockWorkspace.tsx": "80a1e8659b3dbeebecfd582efa1d54ea4e6e1ee4bc766d290cddd3d1c18498d4",
+      "apps/web/src/docking.ts": "b85069b11602bb8e18c3bfe96d84af8585da09d6d763947080e69f2be0c63cb0",
+      "apps/web/src/Inspector.tsx": "f474c27b784d2c3bc677c1d8f564f0f8f71e7b4c295b5c803532c7c45e87d06c",
+      "apps/web/src/ProgressivePanel.tsx": "f6a54075ed09ece09fdab26fb75cecb9d2c84cd4f44304fee6a8b394ba616718",
+      "apps/web/src/DesignCommands.tsx": "0b450ba67c5557e8c60af8d4ed6ab44dead20ddadc2805dae147ac9a9b72fba6",
+      "apps/web/src/design-commands.css": "adfa15c40a8e912b35e9af020b40a8c755665fd7c89932fbf61bb14948883ef6",
+      "apps/web/src/UiStyleControls.tsx": "be60c7801052f00623f3140ae1d2335d857acef99aad6a604b60cf511290efdb",
+      "apps/web/src/uiStyleEditing.ts": "c583184b261129fa5a58ab9c008b0e91a401409228570d3a9269573f507a9a45",
+      "apps/web/src/ui-style-controls.css": "5c31e7acb0805c6b22e89f4704740998d4806905bfb522e148696619cbe3dec8",
+      "apps/web/src/progressiveSession.ts": "0affea6485638f4a44dd4f730e08ac156a37006a806f976b11f5e38f7b448ae2",
+      "apps/web/src/progressiveUi.ts": "23ecc6fffb76aec94abb8209411fd0fd9a953d50b956fcdff70b4c0ea7cd4484",
+      "apps/web/src/progressiveStream.ts": "81723507de268821dbf7b95b82a12f5a29b150f82541f5b9362fefd85126cdd7",
+      "apps/web/src/progressiveRenderer.tsx": "294b9f79b6611751e6880ba51d27251fc07f43dcc6f947caae739b5109ec3bcb",
+      "apps/web/src/progressive-frame.tsx": "350f9e68e169d1ceb2fa46f0f911f650cdde0d3e65085fa866883b0b7762a16b",
+      "apps/web/src/progressive-panel.css": "6658458234d556bf82b798872beef9faed5f8449508347d490e6554b548e75ef",
+      "apps/web/src/document.ts": "18f6bfbe079cc7e1ce0657fb93924ad71602cd071ca3d55a118b54d875bf1ca8",
+      "apps/web/src/style.css": "4ec83aad4d3ee4db5ea480ca9786dfee0bc60845011aba9eaff7077f2fc857f3",
+      "apps/web/src/docking.css": "35618eaf15a5b81e9b13a84ec15c0f97fd245b6553fb3200f50101d12bc8edce",
+      "crates/wa-core/src/progressive_ui.rs": "3879ba20515cb044c70bf1c9fa72f8c33ee94f9a725cf6a215bafaceb718ba7b",
+      "crates/wa-core/src/ui-presentation-rules.json": "48e1b02708db0acc09a96d9a21960d4e0ea3a1837c533b4ae077bdabc901eafd",
+      "apps/web/tests/design-prototyping-states.e2e.ts": "257f8b00496b5e69648a48d08c1f96afdc255b8c0dd3d49537f0ad75cb41acdc",
+      "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-14T18:49:24.298Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "opt-in second canvas and local CLI agent result, scoped input digest and stale after committed 9.81 → 1.62, private formula excluded",
+    "opened the precise offscreen source in its original canvas and checked its live expression"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "ab1d1154dcc942eb10126aa5a1f3a8bf2272c6c062ca5fa46093309f287d582b",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+    "gravity-request.json": "9d24cbf2922c544e273da66db2b12fed910f36e4faf6e8f2e432560907e2541c",
+    "project-two-canvases.png": "8b5e538fbdff3ce23000d66615aabb2fe0abfec28333cfa340209b44759fa149",
+    "project-new-version.png": "7389898776afe6da2ffbe2dc7da36a4b1e864ef63530a4a7df7ea23c4889980f",
+    "project-jump.png": "ff674bd97951c4b1db4e89e27dbac7cff668e4e1fe46a71f62581019052d9497"
+  },
+  "electron": "44.9.2",
+  "project": {
+    "digest": "3f17806ea814feca4fe76fff5ffef921e667b5cf6053cc120bceaeb55ecbd8d2",
+    "ownerCanvas": "67ad3791-a20f-4653-8fef-99be672f78e5",
+    "sourceCanvas": "9b718973-9e17-4376-8fb1-c638966a0365",
+    "input": "531118be-e15e-4da3-b93b-a6126c49c827",
+    "result": "ade-result-5f068675-b2e7-4c78-9250-63ac86791503"
+  },
+  "passed": true
+}

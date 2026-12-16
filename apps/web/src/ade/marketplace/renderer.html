@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      display: grid;
+      place-content: center;
+      gap: 14px;
+      margin: 0;
+      min-height: 100dvh;
+      font: 14px system-ui;
+      color: #202631;
+      text-align: center;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    small {
+      color: #a6411f;
+    }
+    small:empty {
+      display: none;
+    }
+    input {
+      accent-color: #2559d6;
+      width: clamp(90px, 72vw, 440px);
+    }
+    meter {
+      width: clamp(90px, 72vw, 440px);
+      height: 12px;
+      background: #ebeff5;
+      border: 0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    meter::-webkit-meter-bar {
+      background: #ebeff5;
+      border: none;
+    }
+    meter::-webkit-meter-optimum-value {
+      background: var(--tint);
+      border-radius: 8px;
+      transition: width 0.2s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      meter::-webkit-meter-optimum-value {
+        transition: none;
+      }
+    }
+  </style>
+  <output>—</output
+  ><meter hidden></meter
+  ><input aria-label="연결 값" hidden type="range" /><small
+    role="alert"
+  ></small>
+  <script type="module">
+    const api = window.workAnything;
+    const output = document.querySelector("output"),
+      range = document.querySelector("input"),
+      meter = document.querySelector("meter"),
+      error = document.querySelector("small");
+    let current,
+      settings,
+      previous,
+      data,
+      granted = false;
+    const show = (e) => {
+      error.textContent = String(e?.message ?? e);
+    };
+    async function draw() {
+      if (!settings) return;
+      const { kind, color, limit, min, max, step, scale, offset } = settings;
+      const n =
+        current === undefined
+          ? undefined
+          : kind === "integration"
+            ? current * scale + offset
+            : current;
+      const value = Number.isFinite(n) ? n : undefined;
+      output.value = value === undefined ? "—" : String(+value.toFixed(5));
+      meter.hidden = kind !== "renderer" || value === undefined;
+      if (!meter.hidden) {
+        meter.max = limit;
+        meter.value = value;
+        meter.style.setProperty("--tint", color);
+      }
+      range.hidden = kind !== "inspector" || !data.editing;
+      range.disabled = !!data.readOnly || !granted || value === undefined;
+      if (!range.hidden) {
+        range.min = min;
+        range.max = max;
+        range.step = step;
+        range.value = value ?? min;
+      }
+      if (kind === "integration" && previous !== value) {
+        previous = value;
+        if (value === undefined) await api.channels.clear("result");
+        else await api.channels.publish("result", value);
+      }
+    }
+    range.onchange = async () => {
+      error.textContent = "";
+      try {
+        await api.channels.request("apply", range.valueAsNumber);
+      } catch (e) {
+        show(e);
+        await draw();
+      }
+    };
+    await api.ready;
+    api.onState((s) => {
+      data = s;
+      settings = s.object.data.spec;
+      void draw().catch(show);
+    });
+    api.channels.subscribe("value", (p) => {
+      current = p.packet?.value;
+      void draw().catch(show);
+    });
+    if ((await api.read()).object.data.spec.kind === "inspector")
+      api.channels.subscribe("apply", (p) => {
+        granted = p.status === "connected";
+        void draw().catch(show);
+      });
+  </script>
+</html>

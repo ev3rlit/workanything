@@ -1,0 +1,30 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "collection error",
+      "web": "prior to extracting sandbox document builder",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /extensions-lifecycle.e2e.ts /extensions-sandbox.e2e.ts /agent-context.e2e.ts --max-failures=3",
+      "status": {
+        "startTime": "2026-12-15T02:00:42.685Z",
+        "duration": 861.7069999999999,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "aa417315faaa107d580de986778ed1a559b8af92bca12fc628bc03af864e760c",
+      "cases": [],
+      "measurements": {},
+      "hashes": {},
+      "collectionErrors": [
+        "SyntaxError: The requested module 'fast-json-patch' does not provide an export named 'validate'"
+      ]
+    }
+  ]
+}

@@ -28,6 +28,8 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
     memberContext = await browser.newContext();
   const owner = await ownerContext.newPage(),
     member = await memberContext.newPage();
+  owner.setDefaultTimeout(12000);
+  member.setDefaultTimeout(12000);
   const failures: string[] = [];
   owner.on("pageerror", (error) => failures.push(`owner: ${error.message}`));
   member.on("pageerror", (error) => failures.push(`member: ${error.message}`));
@@ -71,7 +73,9 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
         auth,
       );
       await page.reload();
-      await expect(page.getByRole("status")).toContainText("서버에 저장됨");
+      await expect(page.locator(".save-status:visible")).toContainText(
+        "팀 서버에 동기화됨",
+      );
     };
     await login(owner, alice);
     await login(member, bob);
@@ -112,16 +116,33 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
     };
     const v1 = await fixtures("counter-v1.json"),
       v2 = await fixtures("counter-v2.json");
-    await owner.getByRole("button", { name: "확장", exact: true }).click();
+    const toggleProject = owner.getByRole("button", {
+      name: "프로젝트 패널 열기/닫기",
+      exact: true,
+    });
+    const extensions = owner.getByRole("button", { name: "확장", exact: true });
+    const openExtensions = async () => {
+      if (!(await extensions.isVisible())) await toggleProject.click();
+      await extensions.click();
+    };
+    const closeExtensions = async () => {
+      await owner
+        .getByRole("dialog")
+        .getByRole("button", { name: "닫기", exact: true })
+        .click();
+      if (await extensions.isVisible()) await toggleProject.click();
+    };
+    await openExtensions();
     await owner.getByLabel("확장 manifest JSON").fill(JSON.stringify(v1));
     await owner.getByRole("button", { name: "확장 등록", exact: true }).click();
     await expect(
       owner.getByRole("dialog").getByText(`${id}@1.0.0`, { exact: true }),
     ).toBeVisible();
-    await owner.getByRole("button", { name: "닫기", exact: true }).click();
+    await closeExtensions();
     await owner
       .getByRole("button", { name: "오브젝트 더 보기", exact: true })
       .click();
+    await owner.getByLabel("추가할 오브젝트 검색").fill(v1.title);
     await owner.getByRole("button", { name: v1.title, exact: true }).click();
     const object = owner.getByTestId(`object-plugin:${id}`);
     await expect(object).toHaveCount(1);
@@ -162,8 +183,16 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
         .getByTestId(`object-plugin:${id}`)
         .frameLocator("iframe")
         .frameLocator("#renderer");
+    const editCounter = async (page: Page) => {
+      const target = page.getByTestId(`object-plugin:${id}`);
+      if (await target.locator(".object-body[inert]").count()) {
+        await target.dblclick({ position: { x: 28, y: 26 } });
+      }
+      await expect(target.locator(".object-body")).not.toHaveAttribute("inert");
+    };
     await expect(renderer(owner).locator("#count")).toHaveText("0");
     await expect(renderer(member).locator("#count")).toHaveText("0");
+    await editCounter(owner);
     await renderer(owner)
       .getByRole("button", { name: "카운터 1 증가" })
       .click();
@@ -189,6 +218,7 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
     expect((await read()).x).toBe(512);
     await owner.getByRole("button", { name: "다시 실행", exact: true }).click();
     await expect(renderer(owner).locator("#count")).toHaveText("1");
+    await editCounter(member);
     await renderer(member)
       .getByRole("button", { name: "카운터 1 증가" })
       .click();
@@ -196,7 +226,7 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
     const v2Path = join(root, "v2.json");
     await writeFile(v2Path, JSON.stringify(v2), "utf8");
     await cli(alice, ["plugin", "install", "--input", v2Path]);
-    await owner.getByRole("button", { name: "확장", exact: true }).click();
+    await openExtensions();
     await owner
       .getByRole("dialog")
       .getByText(`${id}@2.0.0`, { exact: true })
@@ -210,7 +240,7 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
       .getByRole("button", { name: "검토한 변환 적용", exact: true })
       .click();
     await expect.poll(async () => (await read()).contentVersion).toBe(2);
-    await owner.getByRole("button", { name: "닫기", exact: true }).click();
+    await closeExtensions();
     await expect(renderer(member).locator("#count")).toHaveText("2");
     await writeFile(
       patchPath,
@@ -260,25 +290,35 @@ test("실제 확장 lifecycle: 두 사용자 renderer·CLI·migration 검토·�
     ]);
     await expect.poll(async () => (await read()).contentVersion).toBe(2);
     await expect(renderer(member).locator("#count")).toHaveText("2");
-    await owner.getByRole("button", { name: "확장", exact: true }).click();
+    await openExtensions();
     await owner
       .getByRole("dialog")
       .getByText(`${id}@2.0.0`, { exact: true })
       .locator("..")
       .getByRole("button", { name: "제거 2.0.0", exact: true })
       .click();
-    await owner.getByRole("button", { name: "닫기", exact: true }).click();
+    await closeExtensions();
     await expect(
       member.getByTestId(`object-plugin:${id}`).locator(".object-fallback"),
     ).toContainText('"total": 2');
+    // Focus has returned to the project toggle, outside the canvas. Leave
+    // counter editing from its own surface before inspecting the missing version.
+    await owner.getByTestId("canvas-surface").press("Escape");
+    await object.click({ position: { x: 24, y: 25 } });
+    await expect(object.locator(".object-body")).toHaveAttribute("inert");
+    await owner
+      .getByRole("button", { name: "상세 속성 열기", exact: true })
+      .click();
     await expect(owner.getByLabel("오브젝트 JSON 데이터")).toHaveJSProperty(
       "readOnly",
       true,
     );
+    await owner.locator(".inspector-placement > summary").click();
     await owner.getByLabel("X", { exact: true }).fill("600");
     await owner.getByLabel("X", { exact: true }).press("Tab");
     await expect.poll(async () => (await read()).x).toBe(600);
     const opaque = (await read()).data;
+    await object.click({ position: { x: 24, y: 25 } });
     await owner.getByRole("button", { name: "선택 삭제", exact: true }).click();
     await expect(member.getByTestId(`object-plugin:${id}`)).toHaveCount(0);
     await owner.getByRole("button", { name: "실행 취소", exact: true }).click();

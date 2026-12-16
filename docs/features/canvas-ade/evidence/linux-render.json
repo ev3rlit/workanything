@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-14T21:17:10.978Z",
+  "checks": [
+    "isolated Linux x64 container started with two virtual CPUs, no external network, desktop mount or published port",
+    "authenticated Linux worker ready · Blender 5.2.4 LTS",
+    "verified Linux rendered PNG hash, source revision and selected frame",
+    "worker process killed during a CPU task; recovered completed output and identical receipt, interrupted task was not run again"
+  ],
+  "worker": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.14.0",
+    "version": "Blender 5.2.4 LTS",
+    "archive": "2fd14c50987426897ba60237ee996edf2b4151f4b1a72a460ca20be58c1d2d86"
+  },
+  "render": {
+    "sha256": "553bef39006541d6feb560138481a43ae04cee92c85987596b80fea2862aec26",
+    "width": 1920,
+    "height": 1080,
+    "kind": "render",
+    "scene": "정원",
+    "revision": "4fca52c824d58425dfe6843317bf6672b62d5da9c177c8e385c9c12f561b25c5",
+    "engine": "BLENDER_WORKBENCH",
+    "frame": 4,
+    "ms": 9206,
+    "version": "5.2.4"
+  }
+}

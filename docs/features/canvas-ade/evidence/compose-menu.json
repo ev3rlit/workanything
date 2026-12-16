@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-14T17:28:41.277Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "blank drop offers only state bindings; Escape leaves the document untouched, new function and connection undo in one edit",
+    "downstream graph and reverse source creation skip occupied inputs, avoid collisions and produce all 201 expected points",
+    "three new objects and typed connections survive restart, no in-object controls in preview"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "50afd4424e27537d10adcc891c935e62ad22563c018da7643c797df593eb4bda",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "ec8ed756b7050648bc3e1a141bf5d0d0fe2b3ed45c91a6267d18da1c84445431",
+    "compose-drop.png": "36909ea98e0f56c1297e4089070b3f213f98b05f7ca48e0f905c07a862b275d3",
+    "compose-created.png": "d49df2353e8507241e89384c0645ce0b046860e410c48f5071a459d03398370b",
+    "compose-reverse.png": "b35cbca8377e8c22996b2af9f564986a8b215ba6f0186d9d28e06f0e5fc25465"
+  },
+  "electron": "44.9.2",
+  "inserted": [
+    {
+      "id": "a03aebe6-04b7-41b4-b90c-374f5f5e3706",
+      "kind": "connector",
+      "x": 104,
+      "y": 236,
+      "width": 327,
+      "height": 227,
+      "wire": {
+        "contract": "wa.number/v1",
+        "input": "a",
+        "mode": "state",
+        "namespace": "workanything.channel.v1",
+        "output": "value"
+      }
+    },
+    {
+      "id": "f1b96a88-4d8e-40b5-a473-a7bbd9731d88",
+      "kind": "connector",
+      "x": 133,
+      "y": 549,
+      "width": 298,
+      "height": 86,
+      "wire": {
+        "contract": "wa.series/v1",
+        "input": "x",
+        "mode": "state",
+        "namespace": "workanything.channel.v1",
+        "output": "samples"
+      }
+    },
+    {
+      "id": "f3928618-bce1-4960-a320-14990fa19d17",
+      "kind": "connector",
+      "x": 431,
+      "y": 463,
+      "width": 350,
+      "height": 20,
+      "wire": {
+        "contract": "wa.series/v1",
+        "input": "series",
+        "mode": "state",
+        "namespace": "workanything.channel.v1",
+        "output": "samples"
+      }
+    },
+    {
+      "id": "6fc80635-6b57-4fc1-8add-a3e2b9c1a73a",
+      "kind": "ade",
+      "tool": "formula",
+      "x": 431,
+      "y": 463,
+      "width": 260,
+      "height": 132
+    },
+    {
+      "id": "e8de1cfb-d108-422a-b9a2-fe917a632e31",
+      "kind": "ade",
+      "tool": "metric",
+      "x": 781,
+      "y": 472,
+      "width": 400,
+      "height": 264
+    },
+    {
+      "id": "2d98176f-595c-4824-9c27-9fff2bad353e",
+      "kind": "ade",
+      "tool": "formula",
+      "x": 133,
+      "y": 549,
+      "width": 260,
+      "height": 132
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,29 @@
+{
+  "projects": {
+    "checks": [
+      "native cancel: no file/recent created",
+      "native new file → real sticky input → save; 3 canvases and attachment",
+      "save as: independent copy with preserved internal IDs",
+      "real CLI reads and edits the selected project file; same-ID copy stays unchanged",
+      "folder start: create once, next selection opens existing project",
+      "app closed: real CLI starts sibling owner, reads project, closes owned process",
+      "closed single file → new directory/fresh profile: 3 canvases, CRDT, attachment, disconnected logical links survive",
+      "root/overview menu Escape restores focus; an empty project keeps direct canvas creation without obsolete instructions",
+      "switching from expanded templates to a read-only file resets the expansion and disables creation",
+      "legacy project → file: both canvases, CRDT and attachment migrate; original and unrelated project remain intact"
+    ],
+    "errors": [],
+    "mode": "production web in development Electron host",
+    "platform": "darwin"
+  },
+  "linked": {
+    "mode": "Vite development in Electron",
+    "result": "PASS: Electron folder/create/place/edit/external/conflict/reload"
+  },
+  "hashes": {
+    "local-file-canvases.png": "0c42f267a38ff60b16538fda4b75b0f5cd50793b46406b0cb58f3595c030abfe",
+    "local-file-readonly.png": "d60edc5380953b64619db77a7895d49b33187a33df667e560360a139d2d3c375",
+    "local-links-conflict.png": "a54320a9d0497da6f64dc6c64803d470a0776c6ff016992db97fb32a74efd219",
+    "local-links-reopened.png": "4da479e387ed711d4b94ad723d34c2f237f0c0bad77939354475ee3af6f95a86"
+  }
+}

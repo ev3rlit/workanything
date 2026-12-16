@@ -1,0 +1,171 @@
+{
+  "run": "metal-trace-1797358750084",
+  "meta": {
+    "mode": "trace",
+    "at": "2026-12-15T18:19:11.193Z",
+    "macOS": "26.2",
+    "chip": "Apple M1 Max",
+    "memoryBytes": 34359738368,
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "hashes": {
+      "scripts/dev/metal-canvas/Bridge.mm": "a0be868b49b791fdb6071ebb6af9a9af040b3d64d648eb0caf728befc3a3c04b",
+      "scripts/dev/metal-canvas/Scene.hpp": "5e1392bb252211c3da3e54bfc02767a6c11a52bf5410ab4d0614b153ce694de1",
+      "scripts/dev/metal-canvas/Scene.metal": "1752066729d00e2b3b02ef323839df291d1e9cd525993be878dc5bee8b111367",
+      "scripts/dev/metal-canvas/Standalone.mm": "1d3e6b9ec10c786df52656343aea1be9ac7b29b4b8a55e1b95b4db7583b2c502",
+      "scripts/dev/metal-canvas/main.cjs": "52fd4e1499110fb39383b853ee3d541ffd953c7fd8c0bdcd290b5589b062b2cd",
+      "scripts/dev/metal-canvas/metrics.mjs": "637a25220143cc62fe58ca032a9c891c4bccf365806fbfa05658b9c44ecbccfb",
+      "scripts/dev/metal-canvas/metrics.test.mjs": "5e1eeaee6a81797347a93b64de02194ee780da0211f9947f16c8f0062dfabe43",
+      "scripts/dev/metal-canvas/preload.cjs": "5a4a4a8c8a55f3aee90d5664b9de9ff42907eb4f3535971dc53c3792faba420d",
+      "scripts/dev/metal-canvas/report.mjs": "7b740776188ba2c29fd5f8619329642a399ea4a8d5197927720483f2d10777c0",
+      "scripts/dev/metal-canvas/run.mjs": "aaac635eed160e82047c0fd0cad1af8abae971c678eb6e63d6720271e9bf467c",
+      "apps/web/dist/index.html": "d123ac9382c3a7f29945615e746f4aead85b9917961b3b8328d4b59d6e3eea6c",
+      "apps/desktop/main.cjs": "4c1c12cbddc71627bf59491b42e2af3f140319563ce07b76297892c66e33ab38",
+      "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+      "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+    },
+    "device": {
+      "ready": {
+        "sandbox": true,
+        "format": "bgra8unorm",
+        "vendor": "apple",
+        "arch": "metal-3"
+      },
+      "display": 120.00000762939453,
+      "scale": 2,
+      "gpu": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "raw_draw": "disabled_off_ok",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      },
+      "electron": "44.9.2",
+      "chrome": "152.0.7977.167"
+    },
+    "passed": true
+  },
+  "rawSHA256": {
+    "meta.json": "eca891cf89ddc37618191ccfdd7afbdfe56c4b62fba08fa804b8c212647bb354",
+    "compositor-1920-1.trace.json": "5725cee56f5bbff7ffe4ac2c4871d5559ff2db1f0def547da3e74bd5618ef565",
+    "compositor-1920-1.trace-buffer.json": "d8bc3c28afa6035cf7c67636aeb454dc97a4a069651f5e0e3c737f5eba05e51d",
+    "compositor-3840-1.trace.json": "01f98a3e58b493de683b2418e4ee9f8bd7c980b8fe0207501dc1a188dbd638f6",
+    "compositor-3840-1.trace-buffer.json": "42325e7590e039ccd7c05250ef93af3b893bd4d695268758e7951b084e210a42",
+    "compositor-1920-4.trace.json": "f208915139674b721936599b45b4478f6a97d27fd16994ddae23c5840e50dfc3",
+    "compositor-1920-4.trace-buffer.json": "d8bc3c28afa6035cf7c67636aeb454dc97a4a069651f5e0e3c737f5eba05e51d",
+    "compositor-motion.trace.json": "f575aeaa44fa92b1c347e03038ea4cd48176cdd00ed8b08e84e5e0cabe186aa6",
+    "compositor-motion.trace-buffer.json": "836b6634495fd42ac8022de60cd7c4862e3ba8780ddf8833e5c614e74e69646d"
+  },
+  "compositor-1920-1": {
+    "elapsedMs": 5002.174,
+    "buffer": {
+      "percentage": 0.03465466946363449,
+      "value": 0
+    },
+    "display": {
+      "event": "Display::FrameDisplayed",
+      "mergeWithinUs": 100,
+      "rawCount": 599,
+      "merged": 99,
+      "fps": 99.957,
+      "count": 500,
+      "intervalMs": {
+        "n": 499,
+        "min": 8.333,
+        "mean": 9.987,
+        "p50": 8.333,
+        "p95": 16.667,
+        "p99": 16.667,
+        "max": 16.667
+      },
+      "over17ms": 0,
+      "over34ms": 0
+    }
+  },
+  "compositor-3840-1": {
+    "elapsedMs": 5003.698,
+    "buffer": {
+      "percentage": 0.034837063401937485,
+      "value": 0
+    },
+    "display": {
+      "event": "Display::FrameDisplayed",
+      "mergeWithinUs": 100,
+      "rawCount": 595,
+      "merged": 132,
+      "fps": 92.532,
+      "count": 463,
+      "intervalMs": {
+        "n": 462,
+        "min": 8.333,
+        "mean": 10.786,
+        "p50": 8.334,
+        "p95": 16.667,
+        "p99": 16.667,
+        "max": 16.667
+      },
+      "over17ms": 0,
+      "over34ms": 0
+    }
+  },
+  "compositor-1920-4": {
+    "elapsedMs": 5004.196,
+    "buffer": {
+      "percentage": 0.03465466946363449,
+      "value": 0
+    },
+    "display": {
+      "event": "Display::FrameDisplayed",
+      "mergeWithinUs": 100,
+      "rawCount": 590,
+      "merged": 36,
+      "fps": 110.707,
+      "count": 554,
+      "intervalMs": {
+        "n": 553,
+        "min": 8.333,
+        "mean": 9.011,
+        "p50": 8.333,
+        "p95": 16.666,
+        "p99": 16.667,
+        "max": 25
+      },
+      "over17ms": 2,
+      "over34ms": 0
+    }
+  },
+  "compositor-motion": {
+    "elapsedMs": 5650.799,
+    "buffer": {
+      "percentage": 0.05599464848637581,
+      "value": 0
+    },
+    "display": {
+      "event": "Display::FrameDisplayed",
+      "mergeWithinUs": 100,
+      "rawCount": 677,
+      "merged": 65,
+      "fps": 108.303,
+      "count": 612,
+      "intervalMs": {
+        "n": 611,
+        "min": 8.333,
+        "mean": 9.22,
+        "p50": 8.333,
+        "p95": 16.667,
+        "p99": 16.667,
+        "max": 16.667
+      },
+      "over17ms": 0,
+      "over34ms": 0
+    }
+  }
+}

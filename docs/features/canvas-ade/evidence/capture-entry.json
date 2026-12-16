@@ -1,0 +1,36 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "capture-entry",
+      "web": "3d466f5697ddd0e264bbb9f7249d8b48462559287f8191443d107d8a00e3283a",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-create.e2e.ts -g 빈 캔버스에서 --timeout=65000",
+      "status": {
+        "startTime": "2026-12-15T16:32:52.768Z",
+        "duration": 16361.731000000002,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "53e8f65c496f284cf051cdc8f34a7644667a79a7a72c64023f512ee624b087ff",
+      "cases": [
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "빈 캔버스에서 슬라이더와 그래프를 만들고 포트로 연결해 연속 조절",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "from-blank.png": "92d21012d8fc93e7cbddfa7b9497d23d8d5a5cc2a70ff8e80ee4253acacec198"
+      },
+      "failures": []
+    }
+  ]
+}

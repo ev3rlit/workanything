@@ -1,0 +1,198 @@
+{
+  "at": "2026-12-14T20:59:31.378Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "assets": [
+    {
+      "kind": "render",
+      "revision": "4fca52c824d58425dfe6843317bf6672b62d5da9c177c8e385c9c12f561b25c5",
+      "engine": "BLENDER_WORKBENCH",
+      "frame": 1,
+      "version": "5.2.4",
+      "sha256": "d7d3841a94fe1f9bf29e2b6fbfb500fa95e3a5be5d9c203d5d402867ac0d7330",
+      "width": 1920,
+      "height": 1080,
+      "duration": 1954,
+      "request": "ce6337fe5e323ff2369cee96c147159742b5147cdfcb22f28cd19465b769b99d"
+    },
+    {
+      "kind": "render",
+      "revision": "4fca52c824d58425dfe6843317bf6672b62d5da9c177c8e385c9c12f561b25c5",
+      "engine": "BLENDER_WORKBENCH",
+      "frame": 4,
+      "version": "5.2.4",
+      "sha256": "e00fb55779dfaf223e023211b252930ceb261acf66a2a74cf5badc2740efc6cc",
+      "width": 1920,
+      "height": 1080,
+      "duration": 1030,
+      "request": "5f432ea8b7b2fa35d09843a66132bc477b7ca683a0dddf2529a558e253b977d4"
+    },
+    {
+      "kind": "image",
+      "recipe": "invert",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "ImageInvert",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "version": "0.48.2",
+      "promptId": "6438fae2-0454-40b5-9377-83dd5a532e4e",
+      "sha256": "83ee887c73a408cae53115a3f9aa9f0702b306101f8953e7eec30f5977eba01b",
+      "width": 1256,
+      "height": 1256,
+      "duration": 348,
+      "request": "1568d5eb87136ac7e8a58ae39fab5f206843b82da1126bfdb2c70345a96a7c6e"
+    },
+    {
+      "kind": "image",
+      "recipe": "blend",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "LoadImage",
+        "ImageScale",
+        "ImageBlend",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "reference": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+      "version": "0.48.2",
+      "promptId": "882dc75e-1a0d-4e4f-9c62-08c18adb24a3",
+      "sha256": "1867d46900a23968aef18c8a294508b8addf6786856ae280d1d9018abb334dc3",
+      "width": 256,
+      "height": 256,
+      "duration": 225,
+      "request": "f467e3a31d6cfeffbd1d1b91fb396a7298524e9100673e3d24a217e681abe43f"
+    },
+    {
+      "kind": "image",
+      "recipe": "blend",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "LoadImage",
+        "ImageScale",
+        "ImageBlend",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "reference": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+      "version": "0.48.2",
+      "promptId": "07a0201c-e9cc-48b6-8e15-ac08b4273c9f",
+      "sha256": "ea3e1ba0c229a857e2462d218e64e15e81b66987aef004a5f75d072782a027e6",
+      "width": 256,
+      "height": 256,
+      "duration": 226,
+      "request": "9c207baef4c8e8992c061058bf59b0652160f830b47687736bd57baa0cf5f693"
+    },
+    {
+      "kind": "image",
+      "recipe": "blend",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "LoadImage",
+        "ImageScale",
+        "ImageBlend",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "reference": "014dcfd357fcc5c98c623ab78b8a29d9b479348eae6b048ca1e30aef4c7bd8d6",
+      "version": "0.48.2",
+      "promptId": "0e639f34-5772-439a-94c7-dedc203e209b",
+      "sha256": "dbdcd4d02777a2277c650d5dbfc274b24f462499ebd4d00c384b8283a81aff88",
+      "width": 256,
+      "height": 256,
+      "duration": 219,
+      "request": "6b7c03c3164d17cadd4f42be98e82aa0a57516d348a711ad26ee8976631420fb"
+    },
+    {
+      "kind": "image",
+      "recipe": "tint",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "EmptyImage",
+        "ImageBlend",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "version": "0.48.2",
+      "promptId": "1243d75a-d0cf-4e7b-8bed-073ed1645ccc",
+      "sha256": "93fbb94ada9da9d20af2c5548897fee8a58b3621bd6b15c329aefc7db3e5c51b",
+      "width": 256,
+      "height": 256,
+      "duration": 202,
+      "request": "ac72ab30907d48c5a1d16952f8cb538fdff10d79868883258f50d7048cfe920c"
+    },
+    {
+      "kind": "image",
+      "recipe": "quantize",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "ImageQuantize",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "version": "0.48.2",
+      "promptId": "6b008ca8-fc63-4aed-a740-4eb3360d8bf6",
+      "sha256": "643e84b61a1f6e472ada730691a20d298349d6221d0292e3957189995190bfe5",
+      "width": 256,
+      "height": 256,
+      "duration": 205,
+      "request": "0439a8f75c2566d3d52abd58220bd0e8b9ca9c5f3bcf54aae292f6858c3f995a"
+    },
+    {
+      "kind": "image",
+      "recipe": "blur",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "ImageBlur",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "version": "0.48.2",
+      "promptId": "7ee6b7bb-3ba8-4af4-894a-c7edfd05a0eb",
+      "sha256": "b7d4c7ca144f16d925d40dc3bf2b368bea578575534de4d3fa7bc8c3307534eb",
+      "width": 256,
+      "height": 256,
+      "duration": 202,
+      "request": "86038e987adefbca1230310b99b2259c9b0f35a974e327188e1e6754257e55b5"
+    },
+    {
+      "kind": "image",
+      "recipe": "invert",
+      "workflow": [
+        "LoadImage",
+        "ImageScale",
+        "ImageInvert",
+        "SaveImage"
+      ],
+      "source": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca",
+      "version": "0.48.2",
+      "promptId": "0ed9d1bd-c789-4b05-a11b-9b0f5051b249",
+      "sha256": "93089634cfac42a5c401303180480f90bbfea366a19a445d9accf4f07a077d30",
+      "width": 256,
+      "height": 256,
+      "duration": 200,
+      "request": "822591cd8682cf92e6da973de163e442be358d4270652fcac4019161b9e4484d"
+    }
+  ],
+  "checks": [
+    "Registered file SHA-256, unapproved frame refused, stale revision failed before rendering",
+    "Workbench frame 1 vs direct Blender/FFmpeg RGB {\"changed\":0,\"mae\":0,\"max\":0}",
+    "Workbench frame 4 vs direct Blender/FFmpeg RGB {\"changed\":0,\"mae\":0,\"max\":0}",
+    "Different camera frames and intact source {\"changed\":1423812,\"mae\":8.571183609825104,\"max\":86}",
+    "ComfyUI ImageBlend at 0, 0.3 and 1 vs independent RGB {\"changed\":2131,\"mae\":0.010838826497395834,\"max\":1}",
+    "ComfyUI tint {\"changed\":196054,\"mae\":7.9454905192057295,\"max\":14}",
+    "ComfyUI quantize {\"changed\":174627,\"mae\":6.067352294921875,\"max\":125}",
+    "ComfyUI blur {\"changed\":143282,\"mae\":7.766611735026042,\"max\":156}",
+    "ComfyUI invert {\"changed\":192668,\"mae\":54.846038818359375,\"max\":255}",
+    "Original unchanged; keyed job retries returned the original completed receipts"
+  ]
+}

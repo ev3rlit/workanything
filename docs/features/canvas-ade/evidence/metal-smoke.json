@@ -1,0 +1,162 @@
+{
+  "run": "metal-smoke-1797356590656",
+  "meta": {
+    "mode": "smoke",
+    "at": "2026-12-15T17:43:11.998Z",
+    "macOS": "26.2",
+    "hashes": {
+      "scripts/dev/metal-canvas/Bridge.mm": "a0be868b49b791fdb6071ebb6af9a9af040b3d64d648eb0caf728befc3a3c04b",
+      "scripts/dev/metal-canvas/Scene.hpp": "5e1392bb252211c3da3e54bfc02767a6c11a52bf5410ab4d0614b153ce694de1",
+      "scripts/dev/metal-canvas/Scene.metal": "1752066729d00e2b3b02ef323839df291d1e9cd525993be878dc5bee8b111367",
+      "scripts/dev/metal-canvas/main.cjs": "d9ea74d3bd029f556e4c4d9a49723b6afd876d6b379397031327e086c1d892c8",
+      "scripts/dev/metal-canvas/preload.cjs": "94ad425ea10e2a619d09ab572274aa859383b853e5f366ea1a0e4a4bcf02fe3e",
+      "scripts/dev/metal-canvas/run.mjs": "d5d508e5b740178ecf13be96d231925c588f3b832e9e12a91830408337c4b919",
+      "apps/web/dist/index.html": "d123ac9382c3a7f29945615e746f4aead85b9917961b3b8328d4b59d6e3eea6c",
+      "apps/desktop/main.cjs": "4c1c12cbddc71627bf59491b42e2af3f140319563ce07b76297892c66e33ab38",
+      "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+      "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0"
+    },
+    "device": {
+      "ready": {
+        "sandbox": true,
+        "format": "bgra8unorm",
+        "vendor": "apple",
+        "arch": "metal-3"
+      },
+      "display": 120.00000762939453,
+      "scale": 2,
+      "gpu": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "raw_draw": "disabled_off_ok",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      },
+      "electron": "44.9.2",
+      "chrome": "152.0.7977.167"
+    },
+    "passed": true
+  },
+  "rawSHA256": {
+    "meta.json": "31d355c4709d4ad402c6b3276f383bc4e4f1f217ab93921a12e000f2a726895c",
+    "smoke.json": "861f4a5959a5ada42eb052cff4df3603c1c86d064663245af8ddbf6461b2a20f",
+    "smoke.png": "b1669e62d53ddc086648fdc0d510ce760c6e7e7539fa416b82482bdd615263c9"
+  },
+  "single": {
+    "windowMs": [
+      2500,
+      5000
+    ],
+    "views": [
+      {
+        "id": 0,
+        "completed": {
+          "fps": 119.6,
+          "count": 299,
+          "intervalMs": {
+            "n": 298,
+            "min": 5,
+            "mean": 8.347,
+            "p50": 8.3,
+            "p95": 9.8,
+            "p99": 10.7,
+            "max": 11.9
+          },
+          "over17ms": 0,
+          "over34ms": 0
+        },
+        "metalMs": {
+          "n": 299,
+          "min": 0.791,
+          "mean": 1.598,
+          "p50": 1.584,
+          "p95": 2.328,
+          "p99": 2.677,
+          "max": 2.934
+        },
+        "requestToGpuDoneMs": {
+          "n": 299,
+          "min": 3.6,
+          "mean": 4.663,
+          "p50": 4.6,
+          "p95": 5.7,
+          "p99": 6.4,
+          "max": 7.9
+        },
+        "sourceCommandMs": {
+          "n": 299,
+          "min": 1.241,
+          "mean": 2.349,
+          "p50": 2.335,
+          "p95": 3.148,
+          "p99": 3.56,
+          "max": 3.609
+        },
+        "receivedMs": {
+          "n": 299,
+          "min": 1.9,
+          "mean": 3.019,
+          "p50": 3,
+          "p95": 3.8,
+          "p99": 4.2,
+          "max": 4.3
+        },
+        "submittedMs": {
+          "n": 299,
+          "min": 2.1,
+          "mean": 3.202,
+          "p50": 3.2,
+          "p95": 4,
+          "p99": 4.4,
+          "max": 4.5
+        },
+        "postMetalMs": {
+          "n": 299,
+          "min": 1.638,
+          "mean": 2.314,
+          "p50": 2.258,
+          "p95": 2.944,
+          "p99": 3.932,
+          "max": 5.121
+        },
+        "freshAnimationTicks": {
+          "fps": 120,
+          "count": 300,
+          "intervalMs": {
+            "n": 299,
+            "min": 6.9,
+            "mean": 8.347,
+            "p50": 8.3,
+            "p95": 9.2,
+            "p99": 9.7,
+            "max": 10.3
+          },
+          "over17ms": 0,
+          "over34ms": 0
+        }
+      }
+    ],
+    "totalCompletedFps": 119.6,
+    "lifetime": {
+      "requested": 643,
+      "issued": 628,
+      "sent": 627,
+      "completed": 627,
+      "released": 628,
+      "high": 3,
+      "noFreeSlot": 15,
+      "stale": 0,
+      "metalBytes": 25657344,
+      "peakInFlight": 3
+    }
+  }
+}

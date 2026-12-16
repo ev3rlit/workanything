@@ -218,9 +218,15 @@ class LocalProjects {
     const record = await this.record(p.projectSession);
     if (
       record.readOnly &&
-      ["attach", "reconnect", "detach", "create", "bind", "save"].includes(
-        action,
-      )
+      [
+        "attach",
+        "reconnect",
+        "detach",
+        "create",
+        "bind",
+        "proposal",
+        "save",
+      ].includes(action)
     )
       throw Error("읽기 전용 프로젝트입니다. 사본을 저장하세요.");
     if (!this.links.has(record.session)) await this.prepare(record);

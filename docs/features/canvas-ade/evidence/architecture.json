@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-14T22:35:47.070Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "added by palette search, Enter, one-unit attachment undo/redo, 3D frame changed under a pointer, Escape restored exact pixels without persisting the preview",
+    "one undo per drag, keyboard step 0.1 m, invalid dimension rejected, split and join, independent area / volume differences, matched cameras, restore and undo",
+    "static SVG parsed back to the exact plan and GLTFLoader reloaded each slab at its real position, all door openings, full wall height and volume",
+    "slider input and separate volume output, invalid height removed derived frame and stale number, disconnect and undo, bounded poster",
+    "after owner restart the layout, typed override and historical baseline reloaded with synchronized measurements"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "98c220663906f498c149d11befd5aaddd4d1bd923b1aba5741f4c59d761a8810",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "floor-connected.png": "a8843bff19d87382e3e2e2a27aceac68b4be2f67dffca2c2141274141d1f51be",
+    "floor-split.png": "c3cf378fd4e8a2580da9a533fdd6e8c3508c0b0ddf176ea2647d9a6da1d975e1",
+    "floor-comparison.png": "d52218f874b81e90049b2352f388b02319dd946dec100b899d2812949aa59d05",
+    "floor.svg": "03e496ba6b971987687b2240c31f514d4032d1cd9666a1b36d229022a18ba662",
+    "space.glb": "f2cf441b803a1af21d2c7e5482e4dddeb84fdd36e89beb8523fc2059201acc14",
+    "floor-ports.png": "398faae3ea923b3b61f5875d3d828d7cfefe211c72636c715cef765eaac297fa",
+    "floor-overview.png": "6eaacc45a324bc2a0b9e21fda972c597968ce0897eb5b9b9b6925a083df029ee"
+  },
+  "electron": "44.9.2",
+  "model": {
+    "rooms": [
+      {
+        "name": "작업실",
+        "width": 5.9,
+        "depth": 6.4
+      },
+      {
+        "name": "회의실",
+        "width": 3.5999999999999996,
+        "depth": 3.6
+      },
+      {
+        "name": "서재",
+        "width": 3.5999999999999996,
+        "depth": 2.8000000000000003
+      }
+    ],
+    "wallCount": 10,
+    "top": 2.7,
+    "volume": 164.16000000000003
+  },
+  "passed": true
+}

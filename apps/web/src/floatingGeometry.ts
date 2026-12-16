@@ -15,21 +15,33 @@ export function placeSelectionTools(
   size: Size,
   viewport: Size,
   obstacles: FloatingRect[],
+  beside = false,
 ) {
   const clampX = (x: number) =>
     Math.max(8, Math.min(x, viewport.width - size.width - 8));
   const clampY = (y: number) =>
     Math.max(8, Math.min(y, viewport.height - size.height - 8));
-  const preferred = {
-    left: clampX((target.left + target.right - size.width) / 2),
-    top: clampY(
-      target.top >= size.height + 16
-        ? target.top - size.height - 8
-        : target.bottom + 8,
-    ),
-  };
+  const preferred = beside
+    ? {
+        left: clampX(
+          target.right + size.width + 16 <= viewport.width
+            ? target.right + 8
+            : target.left - size.width - 8,
+        ),
+        top: clampY((target.top + target.bottom - size.height) / 2),
+      }
+    : {
+        left: clampX((target.left + target.right - size.width) / 2),
+        top: clampY(
+          target.top >= size.height + 16
+            ? target.top - size.height - 8
+            : target.bottom + 8,
+        ),
+      };
   const xs = [
     preferred.left,
+    target.left - size.width - 8,
+    target.right + 8,
     8,
     viewport.width - size.width - 8,
     ...obstacles.flatMap((rect) => [

@@ -9,10 +9,14 @@ import {
   useSyncExternalStore,
 } from "react";
 import { api } from "./api";
+import { buildExtensionDocument } from "./extensionDocument";
+import { rendererBridge } from "./ade/channels/rendererBridge";
 import type { CanvasObject, DocumentSession } from "./document";
 import type { Auth } from "./api";
 import { personalPluginRevision } from "./personalPlugins";
 import { EditorActivity } from "./EditorActivity";
+
+export { buildExtensionDocument };
 
 type Asset = { path: string; mime: string; base64: string };
 type Package = {
@@ -21,6 +25,7 @@ type Package = {
   packageVersion: string;
   schemaVersion: number;
   permissions?: string[];
+  channels?: unknown;
   renderer?: { kind: "iframe"; entry: string };
   fields: { key: string; label?: string }[];
   assets: Asset[];
@@ -40,24 +45,6 @@ function packageMatches(object: CanvasObject, plugin?: Package) {
       plugin.packageVersion === object.data.pluginVersion),
   );
 }
-const packet = (value: unknown) =>
-  JSON.stringify(value).replace(/</g, "\\u003c");
-
-/** Nested opaque frames let the owned wrapper's frame-src policy block renderer navigation. */
-export function buildExtensionDocument(
-  source: string,
-  nonce: string,
-  hostOrigin: string,
-) {
-  const sdk = `(()=>{const nonce=${packet(nonce)};let reported=false;const report=failure=>{if(reported)return;reported=true;const message=String(failure?.message||failure||'확장 renderer 오류').slice(0,512);parent.postMessage({waExtension:1,nonce,requestId:'renderer-error',method:'renderer-error',message},'*')};addEventListener('error',event=>{report(event.error||event.message);event.preventDefault()});addEventListener('unhandledrejection',event=>{report(event.reason);event.preventDefault()});const pending=new Map(),listeners=new Set();let seq=0,current=null,resolveReady;const ready=new Promise(r=>resolveReady=r);const send=(method,body={})=>new Promise((resolve,reject)=>{const requestId=String(++seq);const timer=setTimeout(()=>{pending.delete(requestId);reject(Error('BRIDGE_TIMEOUT'))},5000);pending.set(requestId,{resolve,reject,timer});parent.postMessage({waExtension:1,nonce,requestId,method,...body},'*')});addEventListener('message',event=>{const m=event.data;if(event.source!==parent||event.origin!=='null'||!m||m.waExtension!==1||m.nonce!==nonce)return;if(m.method==='state'){current=m.state;resolveReady(current);clearInterval(retry);for(const callback of listeners){try{callback(current)}catch(failure){report(failure)}}}else if(typeof m.requestId==='string'){const p=pending.get(m.requestId);if(!p)return;pending.delete(m.requestId);clearTimeout(p.timer);m.ok?p.resolve(m.result):p.reject(Object.assign(Error(m.error?.message||'BRIDGE_ERROR'),{code:m.error?.code}));}});window.workAnything=Object.freeze({apiVersion:1,ready,read:()=>send('read'),patch:(changes,expectedRevision)=>send('patch',{changes,expectedRevision}),asset:path=>send('asset',{path}),onState:callback=>{listeners.add(callback);if(current)callback(current);return()=>listeners.delete(callback)}});const hello=()=>parent.postMessage({waExtension:1,nonce,requestId:'ready',method:'ready'},'*');const retry=setInterval(hello,500);hello();})();`;
-  const childPolicy =
-    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
-  const inner = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${childPolicy}"><script>${sdk}</script>${source}`;
-  const wrapperPolicy =
-    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
-  return `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${wrapperPolicy}"><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;overflow:hidden}</style><iframe id="renderer" title="확장 렌더러" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><script>(()=>{const nonce=${packet(nonce)},hostOrigin=${packet(hostOrigin)},child=document.getElementById('renderer');addEventListener('message',event=>{const m=event.data;if(!m||m.waExtension!==1||m.nonce!==nonce)return;let size;try{size=JSON.stringify(m).length}catch{return}if(event.source===child.contentWindow&&event.origin==='null'&&size<=65536){parent.postMessage(m,'*')}else if(event.source===parent&&event.origin===hostOrigin&&size<=3145728){child.contentWindow.postMessage(m,'*')}});child.srcdoc=${packet(inner)};})();</script>`;
-}
-
 function sourceOf(asset: Asset) {
   return new TextDecoder().decode(
     Uint8Array.from(atob(asset.base64), (c) => c.charCodeAt(0)),
@@ -68,7 +55,11 @@ export const ExtensionView = memo(function ExtensionView({
   object,
   session,
   refreshKey,
+  editing = false,
+  onEndEdit,
 }: {
+  editing?: boolean;
+  onEndEdit?: () => void;
   object: CanvasObject;
   session: DocumentSession;
   refreshKey?: unknown;
@@ -80,8 +71,18 @@ export const ExtensionView = memo(function ExtensionView({
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
   const frame = useRef<HTMLIFrameElement>(null);
-  const latest = useRef({ object, session, resolved, active });
-  latest.current = { object, session, resolved, active };
+  const channelApi = useRef<ReturnType<typeof rendererBridge> | undefined>(
+    undefined,
+  );
+  const latest = useRef({
+    object,
+    session,
+    resolved,
+    active,
+    editing,
+    onEndEdit,
+  });
+  latest.current = { object, session, resolved, active, editing, onEndEdit };
   const nonce = useMemo(
     () => crypto.randomUUID(),
     [object.id, object.contentVersion, object.data.pluginVersion, reload],
@@ -159,7 +160,7 @@ export const ExtensionView = memo(function ExtensionView({
   }, []);
 
   const state = useCallback(() => {
-    const { object, session, resolved, active } = latest.current;
+    const { object, session, resolved, active, editing } = latest.current;
     const current = session.snapshot();
     const saved =
       current.objects.find((value) => value.id === object.id) ?? object;
@@ -168,10 +169,14 @@ export const ExtensionView = memo(function ExtensionView({
       revision: session.personal
         ? personalPluginRevision(session)
         : current.revision,
+      editing,
       readOnly:
+        session.viewOnly ||
         !active ||
         !packageMatches(saved, resolved?.plugin) ||
         !session.editable ||
+        !!saved.data.locked ||
+        !current.objects.some((item) => item.id === object.id) ||
         (!session.personal && current.connection !== "online") ||
         (session.personal && !current.localStored) ||
         current.pending > 0 ||
@@ -188,8 +193,42 @@ export const ExtensionView = memo(function ExtensionView({
   useEffect(() => session.subscribe(publish), [session, publish]);
   useEffect(() => {
     publish();
-  }, [object, resolved, publish, active]);
+  }, [object, resolved, publish, active, editing]);
 
+  useEffect(() => {
+    const pkg = resolved?.plugin;
+    if (
+      !active ||
+      error ||
+      !resolved?.available ||
+      !pkg?.channels ||
+      !pkg.renderer ||
+      resolvedKey.current !== resolveKey ||
+      !packageMatches(object, pkg)
+    )
+      return;
+    try {
+      const bridge = rendererBridge(
+        session,
+        object.id,
+        pkg,
+        (message) => {
+          frame.current?.contentWindow?.postMessage(
+            { waExtension: 1, nonce, ...message },
+            "*",
+          );
+        },
+        () => state().readOnly,
+      );
+      channelApi.current = bridge;
+      return () => {
+        channelApi.current = undefined;
+        bridge.dispose();
+      };
+    } catch {
+      setError("확장의 포트와 문서 접근 권한을 확인하세요.");
+    }
+  }, [session, object.id, nonce, resolved, active, error, resolveKey, state]);
   useEffect(() => {
     let count = 0,
       since = Date.now(),
@@ -247,8 +286,13 @@ export const ExtensionView = memo(function ExtensionView({
         );
         return;
       }
+      if (message.method === "exit-edit") {
+        if (latest.current.editing) latest.current.onEndEdit?.();
+        return;
+      }
       if (message.method === "ready") {
         publish();
+        channelApi.current?.ready();
         return;
       }
       if (seen.has(message.requestId)) {
@@ -263,7 +307,15 @@ export const ExtensionView = memo(function ExtensionView({
           throw Error("PLUGIN_UNAVAILABLE");
         if (!packageMatches(state().object, resolved.plugin))
           throw Error("PLUGIN_VERSION_MISMATCH");
-        if (message.method === "read") result = state();
+        if (
+          typeof message.method === "string" &&
+          message.method.startsWith("channel.")
+        ) {
+          const bridge = channelApi.current;
+          if (!bridge || !latest.current.active)
+            throw Error("CAPABILITY_NOT_GRANTED");
+          result = await bridge.receive(message);
+        } else if (message.method === "read") result = state();
         else if (message.method === "asset") {
           const asset = resolved.plugin.assets.find(
             (asset) => asset.path === message.path,
@@ -287,8 +339,15 @@ export const ExtensionView = memo(function ExtensionView({
             typeof message.changes !== "object" ||
             Array.isArray(message.changes) ||
             Object.keys(message.changes).length > 128 ||
-            Object.keys(message.changes).some(
-              (key) => key === "pluginId" || key === "pluginVersion",
+            Object.keys(message.changes).some((key) =>
+              [
+                "pluginId",
+                "pluginVersion",
+                "review",
+                "__proto__",
+                "prototype",
+                "constructor",
+              ].includes(key),
             )
           )
             throw Error("INVALID_CHANGES");
@@ -354,22 +413,33 @@ export const ExtensionView = memo(function ExtensionView({
         : "",
     [entry, nonce],
   );
+  if (!active && resolved?.plugin?.channels) return null;
   if (error || resolved?.available === false)
     return (
-      <div className="object-fallback">
-        <strong>확장 원본 보존</strong>
+      <div className="object-fallback extension-fallback">
+        <strong>{object.title || object.kind.slice(7)}</strong>
         <span role={error ? "alert" : undefined}>
-          {error || "이 버전은 미설치·비활성 상태이거나 schema와 맞지 않습니다"}
+          {error ||
+            "사용할 수 없는 확장 · " +
+              object.kind.slice(7) +
+              (typeof object.data.pluginVersion === "string"
+                ? "@" + object.data.pluginVersion
+                : "")}
         </span>
-        <button onClick={() => setReload((value) => value + 1)}>
-          다시 확인
-        </button>
-        {object.text ? (
-          <pre aria-label="보존한 확장 본문">{object.text}</pre>
+        {editing || error ? (
+          <button onClick={() => setReload((value) => value + 1)}>
+            다시 확인
+          </button>
         ) : null}
-        <pre aria-label="보존한 확장 데이터">
-          {JSON.stringify(object.data, null, 2)}
-        </pre>
+        <details>
+          <summary>보존된 원본</summary>
+          {object.text ? (
+            <pre aria-label="보존한 확장 본문">{object.text}</pre>
+          ) : null}
+          <pre aria-label="보존한 확장 데이터">
+            {JSON.stringify(object.data, null, 2)}
+          </pre>
+        </details>
       </div>
     );
   if (

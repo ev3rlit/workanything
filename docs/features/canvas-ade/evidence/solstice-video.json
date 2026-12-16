@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-16T03:23:17.216Z",
+  "mode": "video",
+  "hashes": {
+    "bin/wa": "0102171dcdd54c899e88a640c3ca4ff78152ed8dcfcbcbbf6ec9ea451abe3073",
+    "bin/wa-server": "f6e2681c3169e977d9cfe2ed203d3565b0141d44e891ac218a774f7eb79986a0",
+    "bin/solstice.node": "bed0eea0dbe5bcc6028c90ac6177f1e2b12e1d520541b47694fd84551abffc44",
+    "web/index.html": "0302618213614a3c3cc2a0c116527341b93499b724cf46636d37dc046a54628d",
+    "web/offline-shell.json": "b3141c59c08621177280cefbb65d56d752ae6783f34c5f215249f3b0522ff226",
+    "Solstice.wa": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+    "opening.png": "5d9de1f9acef9905e8d9359194195212d84fad707ef1bf7d9160a4e201573bef",
+    "gallery.png": "0674453f598f536eed49eae9802aa71832bbc29354a894265139dcbea6f7f8ed"
+  },
+  "checks": [
+    "Recorded the ADE viewport, flight, lighting changes and four live cameras from the signed Electron renderer"
+  ],
+  "errors": [],
+  "desktop": {
+    "electron": "44.9.2",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": true
+  },
+  "recording": {
+    "frames": 4366,
+    "cuts": [
+      204,
+      242,
+      1470,
+      2124,
+      2316,
+      2694,
+      2994,
+      3636,
+      3882,
+      3970,
+      3998,
+      4037,
+      4115,
+      4365
+    ],
+    "stream": {
+      "codec_name": "h264",
+      "width": 1440,
+      "height": 810,
+      "duration": "43.266667",
+      "nb_frames": "1298"
+    }
+  },
+  "encoded": {
+    "sha256": "42c6e8b4ea9b3d54956e1f4d885d9bfdc38e3ac6d655b052592e3505cded3255",
+    "bytes": 16278066,
+    "file": "solstice.mp4",
+    "fps": 30,
+    "command": "ffmpeg 8.0.1, libx264, slow, CRF 23, yuv420p BT.709, faststart",
+    "note": "Selected original compositor frames using highlights.list, converted to 30 fps. No optical flow or time stretch. This is a recording, not a performance sample.",
+    "maxSourceGapMs": 49.085,
+    "checks": {
+      "blackSecondsAtLeast0p06": 0,
+      "freezesAtLeast0p16": 0,
+      "fullyDecodedFrames": 1298,
+      "filters": "blackdetect=d=0.06:pic_th=0.965:pix_th=0.06,freezedetect=n=-55dB:d=0.16"
+    }
+  }
+}

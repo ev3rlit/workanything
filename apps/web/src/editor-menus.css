@@ -74,3 +74,17 @@
     min-height: 44px;
   }
 }
+
+@media (forced-colors: active) {
+  .editor-menu-panel,
+  .canvas-context-toolbar,
+  .canvas-toolbar {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .editor-menu-trigger[aria-expanded="true"],
+  .editor-menu-panel :is(button, summary):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

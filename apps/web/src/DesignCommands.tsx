@@ -30,6 +30,9 @@ import {
   uiLocalSubscribe,
   type UiTool,
 } from "./progressiveSession";
+import { palette } from "./ade/Palette";
+import type { Tool as AdeTool } from "./ade/model";
+import { searchEntries } from "./ade/search";
 import "./design-commands.css";
 
 export type DesignTool = "edit" | "style" | "generate" | "connect" | "play";
@@ -38,6 +41,8 @@ type DesignCommand = {
   id: string;
   label: string;
   keywords: string;
+  toolName?: string;
+  onSearchOnly?: boolean;
   icon: LucideIcon;
   run: () => void | Promise<void>;
   reason?: string;
@@ -87,13 +92,17 @@ function CommandDialog({
   const composing = useRef(false);
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState(commands[0]?.id ?? "");
-  const filtered = commands.filter((command) =>
-    `${command.label} ${command.keywords}`
-      .toLocaleLowerCase()
-      .includes(query.trim().toLocaleLowerCase()),
-  );
+  const filtered = query.trim()
+    ? searchEntries(commands, query)
+    : commands.filter((item) => !item.onSearchOnly);
   const active =
     filtered.find((command) => command.id === activeId) ?? filtered[0];
+  const sharedReason =
+    active?.toolName &&
+    active.reason &&
+    filtered.every((row) => row.toolName && row.reason === active.reason)
+      ? active.reason
+      : undefined;
   useEffect(() => {
     const node = dialog.current;
     node?.showModal();
@@ -141,13 +150,14 @@ function CommandDialog({
           role="combobox"
           aria-label="명령 검색어"
           aria-controls="design-command-list"
+          aria-describedby="design-command-hint"
           aria-expanded="true"
           aria-autocomplete="list"
           aria-activedescendant={
             active ? `design-command-${active.id}` : undefined
           }
           value={query}
-          placeholder="시안, 스타일, 연결…"
+          placeholder="오브젝트 또는 명령 검색"
           onCompositionStart={() => {
             composing.current = true;
           }}
@@ -191,7 +201,18 @@ function CommandDialog({
           <X size={17} />
         </button>
       </div>
-      <p className="design-command-context">{context}</p>
+      {sharedReason ? (
+        <p
+          id="design-command-reason"
+          role="status"
+          className="design-command-context"
+        >
+          {sharedReason}
+        </p>
+      ) : null}
+      {active && !active.toolName && context ? (
+        <p className="design-command-context">{context}</p>
+      ) : null}
       <ul id="design-command-list" role="listbox" aria-label="사용 가능한 명령">
         {filtered.map((command) => {
           const Icon = command.icon;
@@ -202,6 +223,9 @@ function CommandDialog({
               role="option"
               aria-selected={active?.id === command.id}
               aria-disabled={!!command.reason}
+              aria-describedby={
+                sharedReason ? "design-command-reason" : undefined
+              }
               onPointerMove={() => setActiveId(command.id)}
               onPointerDown={(event) => event.preventDefault()}
               onClick={() => choose(command)}
@@ -209,7 +233,9 @@ function CommandDialog({
               <Icon size={17} aria-hidden="true" />
               <span>
                 <strong>{command.label}</strong>
-                {command.reason ? <small>{command.reason}</small> : null}
+                {command.reason && !sharedReason ? (
+                  <small>{command.reason}</small>
+                ) : null}
               </span>
             </li>
           );
@@ -217,10 +243,13 @@ function CommandDialog({
       </ul>
       {!filtered.length ? (
         <p className="design-command-empty" role="status">
-          맞는 명령이 없습니다. 시안·스타일·연결로 검색하세요.
+          일치하는 명령이 없습니다.
         </p>
       ) : null}
-      <p className="design-command-help">
+      <p
+        id="design-command-hint"
+        className={active?.toolName ? "sr-only" : "design-command-help"}
+      >
         방향키로 이동 · Enter 실행 · Escape 닫기
       </p>
     </dialog>,
@@ -237,6 +266,7 @@ export default function DesignCommands({
   workspace,
   viewKey,
   searchHost,
+  onAdd,
   onCreate,
   onCreateFoundation,
   onFoundationTool,
@@ -253,6 +283,7 @@ export default function DesignCommands({
   workspace: RefObject<HTMLDivElement | null>;
   viewKey: string;
   searchHost?: HTMLElement | null;
+  onAdd?: (tool: AdeTool) => void;
   onCreate: () => void;
   onCreateFoundation: () => Promise<void>;
   onFoundationTool: (tool: FoundationTool) => void;
@@ -351,7 +382,23 @@ export default function DesignCommands({
           (tool !== "play" ? mutationReason : "") ||
           (tool !== "edit" ? invalidReason : ""),
       }));
+  const addCommands: DesignCommand[] =
+    open && onAdd
+      ? palette.map(({ tool, label, Icon, keywords }) => ({
+          id: "ade-" + tool,
+          label: label + " 추가",
+          toolName: label,
+          icon: Icon,
+          keywords,
+          run: () => onAdd(tool),
+          reason: mutationReason,
+          onSearchOnly:
+            !!target ||
+            !["parameter", "formula", "metric", "agent"].includes(tool),
+        }))
+      : [];
   const commands: DesignCommand[] = [
+    ...(!target ? addCommands : []),
     {
       id: "create-foundation",
       label: "디자인 기준 만들기",
@@ -369,7 +416,10 @@ export default function DesignCommands({
       run: onCreate,
       reason: mutationReason,
     },
-    ...toolCommands,
+    ...toolCommands.map((command) => ({
+      ...command,
+      onSearchOnly: !target && !!onAdd,
+    })),
     ...(!foundationBoard && target
       ? [
           {
@@ -385,6 +435,7 @@ export default function DesignCommands({
     {
       id: "duplicate",
       label: "선택 복제",
+      onSearchOnly: !selectionCount && !!onAdd,
       keywords: "사본 복사 duplicate",
       icon: Copy,
       run: onDuplicate,
@@ -395,6 +446,7 @@ export default function DesignCommands({
     {
       id: "delete",
       label: "선택 삭제",
+      onSearchOnly: !selectionCount && !!onAdd,
       keywords: "제거 delete",
       icon: Trash2,
       run: onDelete,
@@ -402,6 +454,7 @@ export default function DesignCommands({
         mutationReason ||
         (!selectionCount ? "삭제할 오브젝트를 선택하세요" : ""),
     },
+    ...(target ? addCommands : []),
   ];
   useEffect(() => {
     if (!enabled) {
@@ -680,7 +733,7 @@ export default function DesignCommands({
       {open ? (
         <CommandDialog
           commands={commands}
-          context={context}
+          context={target || selectionCount ? context : ""}
           onClose={() => setOpen(false)}
           onRun={run}
         />

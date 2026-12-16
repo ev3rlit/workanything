@@ -21,6 +21,7 @@ import {
   PanelLeftClose,
 } from "lucide-react";
 import ProjectFolders from "./ProjectFolders";
+import { hasProjectFiles } from "./projectFiles";
 import LocalProjectHome, {
   ProjectAdd,
   ProjectMenu,
@@ -28,6 +29,7 @@ import LocalProjectHome, {
   type LocalProject,
   type ProjectAction,
 } from "./LocalProjectHome";
+import { frameNewWorkspace } from "./ade/opening";
 import { flushLinkedFiles } from "./projectFileController";
 import "./canvas-navigator.css";
 import { Brand, Dialog, NameDialog, PluginDialog } from "./App";
@@ -110,9 +112,18 @@ export default function PersonalWorkspace({
   const [dashboard, setDashboard] = useState(true);
   const [canvasQuery, setCanvasQuery] = useState("");
   const [homeNavigationOpen, setHomeNavigationOpen] = useState(false);
+  const folders = hasProjectFiles();
   const [homePane, setHomePane] = useState<"files" | "hierarchy" | null>(() =>
-    window.innerWidth < 700 ? null : "files",
+    folders && window.innerWidth > 700 ? "files" : null,
   );
+  useEffect(() => {
+    const small = matchMedia("(max-width: 700px)");
+    const fold = () => {
+      if (small.matches) setHomePane(null);
+    };
+    small.addEventListener("change", fold);
+    return () => small.removeEventListener("change", fold);
+  }, []);
   const searchInput = useRef<HTMLInputElement | null>(null);
   const [prompt, setPrompt] = useState<NamePrompt | null>(null);
   const [error, setError] = useState("");
@@ -390,6 +401,8 @@ export default function PersonalWorkspace({
       if (nextProjectId !== undefined) setProjectId(nextProjectId);
       setCanvasQuery("");
       setCreationError("");
+      setTemplatesOpen(false);
+      if (window.innerWidth <= 700) setHomePane(null);
       setDashboard(true);
     } catch (failure) {
       setError(
@@ -476,7 +489,11 @@ export default function PersonalWorkspace({
     setTemplatesOpen(false);
     await initialize();
     setProjectsHome(false);
-    setHomePane(file.folderConnected ? "files" : null);
+    setHomePane(
+      file.folderConnected && folders && window.innerWidth > 700
+        ? "files"
+        : null,
+    );
     setDashboard(!file.created);
     setError(
       file.folderError
@@ -651,11 +668,17 @@ export default function PersonalWorkspace({
       let title = base,
         index = 2;
       while (names.has(title)) title = `${base} ${index++}`;
+      const initialObjects = await loadCanvasTemplateObjects(template, {
+        project: projectId,
+        personal: true,
+      });
       const created = await createPersonalCanvas(
         projectId,
         title,
-        await loadCanvasTemplateObjects(template),
+        initialObjects,
       );
+      if (template === "ade-game")
+        frameNewWorkspace(created.id, initialObjects);
       setCanvases((current) => [
         ...current.filter((item) => item.id !== created.id),
         created,
@@ -1056,6 +1079,7 @@ export default function PersonalWorkspace({
           <div className="workspace-home-body">
             <aside
               className="canvas-navigator home-project-navigator"
+              data-folders={folders || undefined}
               data-open={homePane !== null}
               onKeyDown={(e) => {
                 if (e.key === "Escape" && !e.nativeEvent.isComposing) {
@@ -1065,22 +1089,26 @@ export default function PersonalWorkspace({
               }}
             >
               <nav className="canvas-activity-bar" aria-label="개인 작업 탐색">
-                <button
-                  title="프로젝트 폴더"
-                  aria-label="프로젝트 폴더"
-                  aria-expanded={homePane === "files"}
-                  aria-pressed={homePane === "files"}
-                  onClick={() =>
-                    setHomePane((value) => (value === "files" ? null : "files"))
-                  }
-                >
-                  <Folder size={21} />
-                </button>
+                {folders && (
+                  <button
+                    title="프로젝트 폴더"
+                    aria-label="프로젝트 폴더"
+                    aria-expanded={homePane === "files"}
+                    aria-pressed={homePane === "files"}
+                    onClick={() =>
+                      setHomePane((value) =>
+                        value === "files" ? null : "files",
+                      )
+                    }
+                  >
+                    <Folder size={21} />
+                  </button>
+                )}
                 <button
                   title="캔버스 검색"
                   aria-label="캔버스 검색"
                   onClick={() => {
-                    if (window.innerWidth < 700) setHomePane(null);
+                    if (window.innerWidth <= 700) setHomePane(null);
                     searchInput.current?.focus();
                   }}
                 >
@@ -1105,7 +1133,7 @@ export default function PersonalWorkspace({
                 hidden={homePane === null}
               >
                 <div className="navigator-view" hidden={homePane !== "files"}>
-                  {currentProject && (
+                  {folders && currentProject && (
                     <ProjectFolders
                       key={currentProject.id}
                       project={currentProject.id}

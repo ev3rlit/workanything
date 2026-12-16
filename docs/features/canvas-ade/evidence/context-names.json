@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-14T18:47:29.132Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "selection, actual frame membership, directed graph with protected edge, canvas IDE file, multi-canvas project and historical decision; device, private and deleted content excluded",
+    "explicit model render and art source reviewed as WebP, changed source forced review, CLI decoded both images, rejected wrong object binding and implicit vision",
+    "independent receipts, model settings, budgets, pause/resume and stop. Over-budget and late responses rejected, accepted result and separate stopped task survived relaunch"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "bd49015cedb054be5c933a24c4dc72b89b5e02f32dcf4827c5f59fb028869e0b",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "fa8768d3b26fc9f34d77423852cdd09dddad4a281f92c091a6b1db367189cb13",
+    "agent-linked-inputs.png": "cae71712eac5b140fe4a45c34deb51e80fa2d119215c0b5a6672a1db357d96ee",
+    "agent-project-review.png": "71443029a39d540877fa20b0a3936ab46a1a050c7343d47227e46393899b361b",
+    "history.json": "ab4d71cdae6150a61891418f748982eebd5ff4093afbf87b033326f79e9935e7",
+    "agent-visual-review.png": "45d2f5ba2e824f1d6476b5c1a7f5e445a39e5f2330ecaa06bcdca753f9dea88b",
+    "visual.json": "3ca876c466bb4acf681057eeab6185c74b4e85abb68d27633326880d7c78232f"
+  },
+  "electron": "44.9.2",
+  "scopes": {
+    "selection": 2,
+    "frame": 1,
+    "connected": 2,
+    "canvas": 2,
+    "project": 2,
+    "history": 1
+  },
+  "visual": [
+    {
+      "id": "e7036e26-7f17-47dc-bc6c-119aa47a41e6",
+      "canvas": "43f39870-8414-4c6e-bf3f-1a8799a15f57",
+      "width": 640,
+      "height": 500,
+      "mime": "image/webp",
+      "digest": "b60ac13366da9f5fbaf9fc7eab40256e92a43fc38cf12b6fa21e97d61d54d3bc",
+      "sourceHash": "51fd4ff562bd271e86bda68c0da77d27eb4fb51adef80c7d1d3fe1761735438a"
+    },
+    {
+      "id": "ec1fed4f-4582-423c-ab5f-b88373308894",
+      "canvas": "43f39870-8414-4c6e-bf3f-1a8799a15f57",
+      "width": 640,
+      "height": 640,
+      "mime": "image/webp",
+      "digest": "1d88d4c11fa82df1b774f9828261ece8c3bb6ee1c5f3492f2a2b5024089c0e39",
+      "sourceHash": "f1a00c601584d4ac0ef5828341f14cd7e40e62f2bcac12270d6dc6268d831cb4"
+    }
+  ],
+  "passed": true
+}

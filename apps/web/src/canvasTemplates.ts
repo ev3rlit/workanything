@@ -1,4 +1,5 @@
 import type { CanvasObject } from "./document";
+import { initialNavigator } from "./navigatorState";
 import {
   createUiScreen,
   demoUiScreens,
@@ -11,7 +12,13 @@ import {
   type UiScreen,
 } from "./progressiveUi";
 
-export type CanvasTemplateId = "blank" | "shadcn-showcase" | "html-threejs";
+export type CanvasTemplateId =
+  | "blank"
+  | "shadcn-showcase"
+  | "html-threejs"
+  | "ade-game"
+  | "ade-channels"
+  | "ade-web";
 
 export const CANVAS_TEMPLATES: {
   id: CanvasTemplateId;
@@ -22,6 +29,22 @@ export const CANVAS_TEMPLATES: {
     id: "blank",
     title: "빈 캔버스",
     description: "아무것도 배치하지 않고 자유롭게 시작합니다.",
+  },
+  {
+    id: "ade-channels",
+    title: "오브젝트 연결",
+    description: "주파수를 바꿔 파형을 조절합니다.",
+  },
+  {
+    id: "ade-web",
+    title: "React · 반지름과 넓이",
+    description: "슬라이더와 웹 화면, 메트릭을 연결합니다.",
+  },
+  {
+    id: "ade-game",
+    title: "달빛 정원 · 게임 개발",
+    description:
+      "기획서, 밸런스 표, 에이전트와 Three.js 게임을 한 캔버스에서 엽니다.",
   },
   {
     id: "html-threejs",
@@ -39,7 +62,26 @@ export const CANVAS_TEMPLATES: {
 /** Load the sizeable bundled HTML only after an explicit template selection. */
 export async function loadCanvasTemplateObjects(
   id: CanvasTemplateId,
+  context?: { project: string; personal: boolean },
 ): Promise<CanvasObject[]> {
+  if (id === "ade-channels" || id === "ade-web" || id === "ade-game") {
+    const viewport =
+      typeof window === "undefined"
+        ? undefined
+        : {
+            width:
+              window.innerWidth -
+              (context
+                ? initialNavigator(context.project, context.personal).inset
+                : 0),
+            height: window.innerHeight,
+          };
+    if (id === "ade-game")
+      return (await import("./ade/template")).gameProject(viewport);
+    return id === "ade-channels"
+      ? (await import("./ade/channels/contracts")).patchProject(viewport)
+      : (await import("./ade/live/webTemplate")).webProject(viewport);
+  }
   if (id !== "html-threejs") return createCanvasTemplateObjects(id);
   const root = new URL(
     `${import.meta.env.BASE_URL}html-templates/`,

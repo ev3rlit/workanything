@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-14T21:59:50.670Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "bound TypeScript and real local Git revisions, failing assertions, compiler rejection, no host fetch, interrupted test, original unchanged",
+    "device-only proposal and cases survived restart, external writes invalidated approval, revised source matched Node, CRLF preserved, no Git changes except unstaged working copy",
+    "live file restored after owner restart, folder path, source, tests and commit metadata absent from canvas snapshot and .wa bytes"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "634817a61435b70bd1af4bd1580be76684d67b6b77dabfdc0cd7b25fac7f1709",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "code-commits.png": "8cb78e81063a724f529059372ab68b1b28379e8e63c44ebd8f5b8c50876a3307",
+    "code-failed.png": "a82b2844cfca4e3d4f5c790d9b65c346053909798f1104d7115230c71d1d92dd",
+    "code-before-write.png": "b63db5a4ea30385334aac93809fc70418beedbca146ad930cb667c0666c63d14",
+    "code-conflict.png": "a913a3e83d7f89decf8810ccdc76c32a8ece2953cd09f673aeece53299f1f592",
+    "code-tested.png": "114ab85e6eed35814cfd536d61659a01d107f16e54a423ca181d5ba0734af5c0"
+  },
+  "electron": "44.9.2",
+  "software": {
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "source": "51035c52f593761dc4d4c3bb155f4b0e618c0003083cfe34eea2493e333e4139",
+    "adopted": "4ce7dc80a7cd9444e325c5fc093715d379e1259403adee543c3ea197ae211004",
+    "cases": [
+      {
+        "args": [
+          200,
+          3
+        ],
+        "want": 600
+      },
+      {
+        "args": [
+          99,
+          0
+        ],
+        "want": 0
+      },
+      {
+        "args": [
+          2,
+          2
+        ],
+        "want": 4
+      }
+    ],
+    "independent": [
+      600,
+      0,
+      4
+    ]
+  },
+  "passed": true
+}

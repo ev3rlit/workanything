@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { buildExtensionDocument } from "../src/ExtensionView";
+import { buildExtensionDocument } from "../src/extensionDocument";
 
 test("확장 renderer는 DOM·저장소·네트워크·탐색 권한 없이 동작한다", async ({
   page,
@@ -82,4 +82,82 @@ test("확장 renderer는 DOM·저장소·네트워크·탐색 권한 없이 동�
         frame.url().startsWith("https://extension-denied.invalid"),
       ),
   ).toBe(false);
+});
+
+test("확장 수신 시점의 만료 검사와 다음 측정·명령 복구", async ({ page }) => {
+  await page.goto("/");
+  const source = `<output id="readings"></output><output id="writes"></output>
+    <script>
+    const {channels} = workAnything;
+    channels.subscribe("sensor", change => {
+      document.querySelector("#readings").textContent += (change.packet?.value ?? change.status) + ";";
+    });
+    channels.handle("adjust", (value, ctx) => {
+      ctx.assertCurrent();
+      document.querySelector("#writes").textContent += ctx.id + ":" + value + ";";
+      return value;
+    });
+    </script>`;
+  const nonce = "expiry-example";
+  const html = buildExtensionDocument(
+    source,
+    nonce,
+    new URL(page.url()).origin,
+  );
+  await page.evaluate(
+    ({ html, nonce }) => {
+      const frame = document.createElement("iframe");
+      frame.id = "expiry";
+      frame.setAttribute("sandbox", "allow-scripts");
+      const post = (message: Record<string, unknown>) =>
+        frame.contentWindow?.postMessage(
+          { waExtension: 1, nonce, ...message },
+          "*",
+        );
+      window.addEventListener("message", (event) => {
+        const m = event.data;
+        if (
+          event.source !== frame.contentWindow ||
+          event.origin !== "null" ||
+          m?.nonce !== nonce
+        )
+          return;
+        if (m.method === "channel.handle") {
+          post({ requestId: m.requestId, ok: true });
+          for (const late of [true, false]) {
+            const id = late ? "expired" : "fresh";
+            const when = Date.now() + (late ? -100 : 60000);
+            const value = late ? 12 : 18;
+            post({
+              method: "channel.delivery",
+              mode: "state",
+              name: "sensor",
+              change: {
+                status: "connected",
+                packet: { value, expiresAt: when },
+              },
+            });
+            post({
+              method: "channel.invoke",
+              name: "adjust",
+              value,
+              id,
+              callId: id,
+              deadline: when,
+            });
+          }
+        } else if (m.method === "channel.reply") {
+          document.body.dataset.receipt = m.callId;
+          post({ requestId: m.requestId, ok: true });
+        }
+      });
+      frame.srcdoc = html;
+      document.body.append(frame);
+    },
+    { html, nonce },
+  );
+  const inside = page.frameLocator("#expiry").frameLocator("#renderer");
+  await expect(page.locator("body")).toHaveAttribute("data-receipt", "fresh");
+  await expect(inside.locator("#readings")).toHaveText("stale;18;");
+  await expect(inside.locator("#writes")).toHaveText("fresh:18;");
 });

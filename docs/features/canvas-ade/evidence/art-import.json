@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-15T00:04:46.479Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "two imported PNGs match stored SHA-256, reference attach, remove and undo, independent artwork compared per RGBA pixel",
+    "one gesture per stroke with Escape cancellation; vector path, pixel grid, keyboard translation, layer ordering, visibility and opacity; independent SVG decode and PNG flatten with inverted mask and transparent region",
+    "reopened original bindings, source versions and editable masks from the project file"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "7e37e3bfb8241700d9e3f9edd811042370465b59b630a6924254ebb0d0a86ee7",
+    "target/debug/wa-server": "111f78213e646ebf58ed50c9e97596595c443175eb5155af34154ef20905f4c7",
+    "target/debug/wa": "063173d15bd44618a8a65458ecf20b8fd2fbe0ff61b3dcae9034c2e7167871a0",
+    "art-first-drop.png": "2de6c04951fff98bec3f2e310c0b2226b5a10fc7d5c03045e4bbe58734c1a035",
+    "image-compare.png": "dbe3c88b15289278c0376c8936e4376133d75e624a4dde04b5be477575124a53",
+    "paint-mask.png": "450c7da2ce31b535a243925d13260573656ac7a46e93bdc51c147d3fd8fb14cd",
+    "paint-layers.png": "13ba71bf06a538711b5fdcd7416d8ac5690e076db5d65fade782f45d73e794ba",
+    "art.svg": "28922e57a6ecfd7eacd30f5c784673e38e33979df2316d8372757a6747929be0",
+    "art-pair.png": "96e2d2960bdbcfccd493287990490dffc052b176344fe8f208a2b8c3e577c45b"
+  },
+  "electron": "44.9.2",
+  "standalone": {
+    "rejectedTwoImages": true,
+    "drop": "18045f508ea74d3e9efff5d74dc88d2f4860ada8a8caccd775026d26d546f7ca"
+  },
+  "originalChanges": 1572437,
+  "svgPixels": [
+    [
+      37,
+      89,
+      215,
+      252
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      37,
+      89,
+      214,
+      255
+    ]
+  ],
+  "passed": true
+}

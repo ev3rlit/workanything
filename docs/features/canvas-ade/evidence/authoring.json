@@ -1,0 +1,149 @@
+{
+  "at": "2026-12-14T20:41:48.629Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "keyboard and pointer level editing, Escape cancels a drag without committing, point insertion and removal",
+    "runtime positions, active transition, path, objective and branching dialogue both ways, explicit command recorded in the verified replay",
+    "searchable original, visible references, derivation and game binding persisted with authoring inputs and replay after .wa reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "956917ab071d9f229e48fdba1a01bedc1d95a4f0b2e5e603ae9d696edf3563d0",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "layout-author.png": "9a760a5336598040048827175674dc5b4bf29b178a050378bd552798bd986872",
+    "branch-lines.png": "7366b066fa17e1ee27f0282116e04751e541e0508555d969ad8a0923d69bfd05",
+    "current-transition.png": "04822c109601277fc48ef9b061cc035eefdf86d9b19c5d123da29b0d9746d6a0",
+    "active-rule.png": "eaf7d76e618165d8bb1aa48c1650d32504269d394de49abff7b4c53119c0f56c",
+    "asset-search.png": "82639dce2fc3ca994bf1c99dc9bba561b9700d60841dec54cbf64ca3d1dad5f8"
+  },
+  "electron": "44.9.2",
+  "geometry": {
+    "level": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "garden-level",
+        330,
+        330
+      ]
+    ],
+    "transition": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        351,
+        351
+      ],
+      [
+        "ade-transition",
+        315,
+        315
+      ],
+      [
+        "ade-rule-actions",
+        296,
+        296
+      ]
+    ],
+    "story": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-story",
+        330,
+        330
+      ]
+    ],
+    "behavior": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ],
+      [
+        "ade-transition",
+        330,
+        330
+      ],
+      [
+        "ade-rule-actions",
+        311,
+        311
+      ]
+    ],
+    "assets": [
+      [
+        "ade",
+        366,
+        366
+      ],
+      [
+        "ade-work-menu",
+        366,
+        366
+      ],
+      [
+        "ade-body",
+        366,
+        366
+      ]
+    ]
+  },
+  "rules": {
+    "animation": "내 체력 ≤ 100%지침",
+    "behavior": "거리 > 2.5m ∧ 별빛 = 0순찰",
+    "quest": "정화 = 0정화"
+  },
+  "recordedChoice": 2,
+  "passed": true
+}

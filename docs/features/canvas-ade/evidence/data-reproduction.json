@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-14T21:58:29.269Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "published CSV projection with private source and unrelated column excluded, per-row errors, grouping, external multiplier, independent population SD and SHA-256",
+    "live source changed mean to 19, old report flagged, frozen original replays 11; independent verifier passes original, reproduces deliberate data failure, rejects altered report",
+    "restarted owner and Electron with current analysis, old input projection, saved conditions and output digest intact"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "634817a61435b70bd1af4bd1580be76684d67b6b77dabfdc0cd7b25fac7f1709",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "science-exceptions.png": "d9216dae914c0e33bbba7642f12def3f673d0bc090519a70d446469afa61fea3",
+    "science-accepted.png": "8bd8dd40b392017311eea7dc1417fec5f9b61c4d2da26d7eaf15ac25dc00a569",
+    "study.csv": "a55a2f2f6778f1e1c3250709cfc8a12fbc838a3dd00feedcc9beadd580e4b0d2",
+    "science-bound.png": "959f38a0cfdcb6c349b2b94cd946c2b76249c242b688f839fca746e6428a6eb0",
+    "science-history.png": "5585bb9eb715d0ad248f049525923e0b37fda0d18f44dee692d99aefa3bbed83",
+    "science-independent.png": "f48d8f59abc36e51a0d0d0745bc215c55bdb8768b74d5f7ed9a8a3c16f33d8b0"
+  },
+  "electron": "44.9.2",
+  "verified": {
+    "avg": 11,
+    "sd": 4.47213595499958,
+    "summary": {
+      "errors": 0,
+      "excluded": 2,
+      "groups": [
+        {
+          "count": 2,
+          "label": "A",
+          "max": 9,
+          "mean": 7,
+          "median": 7,
+          "min": 5,
+          "sd": 2
+        },
+        {
+          "count": 2,
+          "label": "B",
+          "max": 17,
+          "mean": 15,
+          "median": 15,
+          "min": 13,
+          "sd": 2
+        }
+      ],
+      "issues": [],
+      "stats": {
+        "count": 4,
+        "max": 17,
+        "mean": 11,
+        "median": 11,
+        "min": 5,
+        "sd": 4.47213595499958
+      },
+      "total": 6
+    },
+    "digest": "b03a7e500ebb4069dac6295261ffb7b380764eb1e75968d49c3d10ab7f9a0fc8"
+  },
+  "passed": true
+}

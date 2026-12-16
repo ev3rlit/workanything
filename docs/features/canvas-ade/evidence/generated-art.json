@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-14T21:17:53.567Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "selected another project canvas, excluded its private guide, copied the versioned reference and criteria into the active canvas",
+    "ComfyUI on CPU loaded two user-selected PNGs, blended at 50%, preview stayed private until adoption; reference checksums matched",
+    "seeded text-to-image sampling (SD 1.5, 384 square, 14 Euler steps), guide terms and palette included, no raw image or unselected guide in text workflow",
+    "independent region, palette and aspect comparison returned failed; human approval remains separate",
+    "same prompt, seed, 14 steps and threshold with VAE-encoded guide at 0.35, feathered face mask reduced portrait error to 4.10; total passed",
+    "recalled text generation controls, seed and selected guide without appending the guide twice or automatically starting a request",
+    "independent generated assets and prompt history survived restart; machine credentials did not"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "2f6e36f58de290c80ab68cdcabacfdc1d50ef63571f82487bce9cfd42d6b57ce",
+    "target/debug/wa-server": "6f3c7c9f651831033120a412fc63bc3cabce5a0b28099fdc97d0d07d81d4fdb0",
+    "target/debug/wa": "98119af1efaddf0ad1e184e0cbd5b4bf99c8f0447aac738652b1dcb46029e906",
+    "image-library.png": "4fc68ea64371faa979f2355ccd5a1fde36aa4b45e8372079482bac8959314a35",
+    "image-comfy.png": "008997a2aa78ebb86ab7fcb356d5c20bb8912fa12b7f1766a734c57205912e14",
+    "image-criteria.png": "179a732b3ea7c2bec426e490d628e8b6e9ffcd1297dc46f4e55111943d2befd1",
+    "image-generated.png": "1b139353f6731594ab99b56c7d79093038775b6c2e4e764bf50f81a288cca155",
+    "image-variation.png": "80f432588019f313f742b343a5059d448cae1633c1361e1626b98bbd51d1a834",
+    "image-evaluation.png": "600f6d2fbd642096d835bcad3ca4df7340cc7f595b1a88005d9ed4a54974f785",
+    "image-provenance.png": "c417b6c6e93853d48b90822bda03ba49341112c761845960a2975b2f7546dce1"
+  },
+  "electron": "44.9.2",
+  "blend": {
+    "amount": 0.5,
+    "baseLength": 0,
+    "color": "#61be94",
+    "elapsedMs": 735,
+    "engine": "ComfyUI",
+    "guide": "6d90bea2-76c9-411f-889f-c93bd6b967ca",
+    "keep": null,
+    "negative": "",
+    "recipe": "blend",
+    "reference": "ab3a436d93b9c925863fd32e7a01ff05bf6ac5b5bd2327d340a49fbef2888a03",
+    "result": "c88e78ea389d8750bfd12dd03bc29bcc31fe4f5768f3cafa66a46f1d04bdb04d",
+    "seed": 0,
+    "side": 256,
+    "source": "80db7bcfa65ae3c622358b3626b4a73d622762621a81d14fd2912c469a8d6b6a",
+    "steps": 1,
+    "version": "0.48.2",
+    "workflow": [
+      "LoadImage",
+      "ImageScale",
+      "LoadImage",
+      "ImageScale",
+      "ImageBlend",
+      "SaveImage"
+    ]
+  },
+  "render": {
+    "amount": 0.5,
+    "baseLength": 143,
+    "color": "#61be94",
+    "elapsedMs": 23220,
+    "engine": "ComfyUI",
+    "guide": "6d90bea2-76c9-411f-889f-c93bd6b967ca",
+    "keep": null,
+    "model": "SD 1-5",
+    "negative": "text, logo, watermark, collage, noise",
+    "recipe": "generate",
+    "reference": null,
+    "result": "c935e7bd37148cc43104ad729f54fe8adb166d96fe2359de22710c077bf3ed83",
+    "seed": 513,
+    "side": 384,
+    "source": null,
+    "steps": 14,
+    "version": "0.48.2",
+    "workflow": [
+      "CheckpointLoaderSimple",
+      "CLIPTextEncode",
+      "CLIPTextEncode",
+      "EmptyLatentImage",
+      "KSampler",
+      "VAEDecode",
+      "SaveImage"
+    ]
+  },
+  "style": {
+    "status": "failed",
+    "measurements": {
+      "aspect": 0,
+      "clothing": 53.96221923828125,
+      "maximum": 56.88531494140625,
+      "palette": 28.87737276920647,
+      "portrait": 56.88531494140625
+    }
+  },
+  "variation": {
+    "amount": 0.35,
+    "baseLength": 143,
+    "color": "#61be94",
+    "elapsedMs": 19591,
+    "engine": "ComfyUI",
+    "guide": "6d90bea2-76c9-411f-889f-c93bd6b967ca",
+    "keep": [
+      0.25,
+      0.25,
+      0.74,
+      0.54
+    ],
+    "model": "SD 1-5",
+    "negative": "text, logo, watermark, collage, noise",
+    "recipe": "variation",
+    "reference": "ab3a436d93b9c925863fd32e7a01ff05bf6ac5b5bd2327d340a49fbef2888a03",
+    "result": "b6a57d3cbca86b16ba5fa61b7f6e60b8027049152b203fbb94d9fb0b4d621fc5",
+    "seed": 513,
+    "side": 384,
+    "source": null,
+    "steps": 14,
+    "version": "0.48.2",
+    "workflow": [
+      "CheckpointLoaderSimple",
+      "CLIPTextEncode",
+      "CLIPTextEncode",
+      "LoadImage",
+      "ImageScale",
+      "VAEEncode",
+      "KSampler",
+      "VAEDecode",
+      "SolidMask",
+      "FeatherMask",
+      "SolidMask",
+      "MaskComposite",
+      "ImageCompositeMasked",
+      "SaveImage"
+    ]
+  },
+  "variantStyle": {
+    "status": "passed",
+    "measurements": {
+      "aspect": 0,
+      "clothing": 16.433349609375,
+      "maximum": 16.433349609375,
+      "palette": 14.38591250533429,
+      "portrait": 4.09930419921875
+    }
+  },
+  "passed": true
+}

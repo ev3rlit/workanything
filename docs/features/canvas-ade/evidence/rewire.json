@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T23:36:23.059Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "pointer preview kept the old publisher alive, Escape and an incompatible drop changed nothing, one undo and redo restored the same ID and live data",
+    "keyboard endpoint selection replaced the source alone, all 201 points matched x squared, the former chart stayed disconnected",
+    "the edited link, both endpoints and derived data survived an actual .wa reopen"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "e9bd528dd9c953758fa15f13b0656a59d1325ae5cb9054608c92149614bc1fe2",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "rewire-preview.png": "081636fd58044fde62fab7e77a3fbf5a27523353b2651d98cedbd103ab116549",
+    "rewire-keyboard.png": "1b79a2ac1e5a611c04c435ad946727c0e2f413cb1a52fdb7e20a817e33744cdc",
+    "rewire-result.png": "fca206591b1d17bcc658e0834af57db2d0ad778b27276745656efb7c155aeaad"
+  },
+  "electron": "44.9.2",
+  "rewire": {
+    "id": "ba33b0cb-557b-4356-a6cf-fded9da82a10",
+    "points": 201,
+    "original": [
+      "fab840f9-ffd7-492a-af7d-9bf8c8a2336f",
+      "51f0b698-5dc6-4c8e-ac9a-430331585f1d"
+    ],
+    "replaced": [
+      "f8b612c4-89c9-4422-95c1-d924f7a85e49",
+      "9c2f4a29-f9e3-4d38-8181-7f96e023baf7"
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,131 @@
+.ade .ade-flow-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-items: center;
+}
+.ade .ade-flow-path span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+.ade .ade-flow-path span svg {
+  color: var(--ade-muted);
+  flex: none;
+}
+.ade .ade-flow-path button {
+  font-size: 12px;
+  min-height: 28px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 6px;
+  border-color: transparent;
+  background: transparent;
+}
+.ade .ade-flow-path button[data-state="passed"] {
+  color: #17664c;
+}
+.ade .ade-flow-path button[data-state="failed"] {
+  color: #a73123;
+}
+.ade .ade-flow-path button[data-state="pending"] {
+  background: var(--ade-tint);
+  color: var(--ade-accent);
+}
+.ade .ade-flow-path button:disabled {
+  opacity: 1;
+}
+.ade .ade-flow-approval label {
+  min-width: min(180px, 100%);
+}
+.ade .ade-flow-actions button:not(.ade-primary),
+.ade .ade-flow-approval button {
+  border-color: transparent;
+}
+.ade .ade-flow-actions button[aria-label="실행 이력"] {
+  margin-inline-start: auto;
+}
+.ade .ade-flow-review summary {
+  font-variant-numeric: tabular-nums;
+  color: var(--ade-muted);
+}
+.ade .flow-a11y {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+.ade .ade-flow-values {
+  --ink: var(--ade-accent);
+  display: grid;
+  grid-template-rows: minmax(138px, 1fr) auto;
+  gap: 16px;
+  min-width: 0;
+  flex-grow: 1;
+  padding: 8px 10px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.ade .ade-flow-values .signal-chart {
+  min-height: 138px;
+}
+.ade .ade-flow-file {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: start;
+}
+.ade .ade-flow-file pre {
+  background: transparent;
+  padding: 0;
+  max-height: 180px;
+  color: var(--ade-fg);
+}
+.ade .ade-trace {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.ade .ade-trace li {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  grid-template-columns: minmax(70px, 1fr) 50px 70px minmax(80px, 2fr);
+  padding: 6px 8px;
+  border-left: 3px solid var(--ade-muted);
+  background: var(--ade-wash);
+  overflow-wrap: anywhere;
+}
+.ade .ade-trace li[data-state="passed"] {
+  border-color: #26805c;
+}
+.ade .ade-trace li[data-state="failed"] {
+  border-color: #b4422f;
+  background: #fff4ee;
+}
+.ade .ade-trace li b {
+  font-size: 12px;
+}
+.ade[data-tool="workflow"] details pre {
+  overflow: auto;
+  max-height: 220px;
+  margin: 4px 0;
+}
+.ade[data-tool="workflow"] details .ade-row {
+  margin-block: 7px;
+}
+@container (width < 370px) {
+  .ade .ade-trace li {
+    grid-template-columns: 1fr 55px 70px;
+  }
+  .ade .ade-trace li small:last-child {
+    grid-column: span 3;
+  }
+}

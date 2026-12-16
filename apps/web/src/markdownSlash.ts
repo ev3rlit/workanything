@@ -134,10 +134,11 @@ export function markdownSlash(options: {
   editable: () => boolean;
   isolate: () => void;
   onRaw: () => void;
+  overlay?: HTMLElement | null;
 }) {
   return [
     // A body parent escapes the canvas object's overflow and transformed viewport.
-    tooltips({ parent: document.body }),
+    tooltips({ parent: options.overlay ?? document.body }),
     EditorView.contentAttributes.of((view) => ({
       "data-editor-escape": completionStatus(view.state) ? "menu" : "",
     })),

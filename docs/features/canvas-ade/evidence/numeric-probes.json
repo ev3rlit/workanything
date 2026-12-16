@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-14T21:43:57.705Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "inlet created an aligned slider with receiver name, unit, range, tick and initial value; single undo/redo; three external controls reached the live runtime and independent readings without HUD",
+    "range refused without auto-resume, meter cleared, unlink restored source value, undo reattached, the saved replay contains actual settings while CSV and TypeScript remain unchanged"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "ea3695a9569a565b8de16492afa1e934a2c4c36547e2e90261d3a6d011f5eee1",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "1ff4500f6456228413a1f19a2a373cc84d41963e8c6a5ad15156a5e862de443c",
+    "probe-values.png": "1c921f158f6c045e9d0f252fb897b41d69fc45a33f4f56b83834115a8a652466",
+    "probe-refused.png": "220b3e1b1cf21be7119e7d63fb4ac2538e2be76d7207c4aba9e85e0fff7aeed0"
+  },
+  "electron": "44.9.2",
+  "channel": {
+    "min": 0.1,
+    "max": 8,
+    "value": 3.2,
+    "step": 0.05,
+    "unit": "m/s",
+    "initial": {
+      "critical": 0.18,
+      "echoInterval": 14,
+      "gravity": 9.81,
+      "interval": 18,
+      "power": 1,
+      "radius": 2.25,
+      "spawnRate": 0.75
+    },
+    "applied": {
+      "balance": {
+        "echo": {
+          "atk": 162,
+          "def": 72,
+          "hp": 980,
+          "speed": 1.85
+        },
+        "keeper": {
+          "atk": 150,
+          "def": 80,
+          "hp": 1200,
+          "speed": 3.25
+        }
+      },
+      "rules": {
+        "critical": 0.18,
+        "echoInterval": 14,
+        "gravity": 0,
+        "interval": 18,
+        "power": 1,
+        "radius": 2.25,
+        "spawnRate": 0.76
+      },
+      "tick": 12
+    }
+  },
+  "passed": true
+}

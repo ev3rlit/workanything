@@ -1,0 +1,190 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v22.16.0",
+  "engine": "chromium-1248",
+  "scope": "Headless browser. Isolated loopback server, fresh browser context per test. Touch input uses browser emulation. Web values are entry hashes or dev build descriptions.",
+  "runs": [
+    {
+      "title": "canvas-finish",
+      "web": "d123ac9382c3a7f29945615e746f4aead85b9917961b3b8328d4b59d6e3eea6c",
+      "playwright": "1.64.1",
+      "command": "task test:web:e2e -- /ade-canvas.e2e.ts /ade-create.e2e.ts /ade-opening.e2e.ts /ade-offline.e2e.ts /ade-motion.e2e.ts --max-failures=4",
+      "status": {
+        "startTime": "2026-12-15T16:50:24.068Z",
+        "duration": 132147.00999999998,
+        "expected": 31,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "reportSHA256": "5cd5575d4498e6df0bda2b4737e9fccb6a1bdfe318793be07989e2d4cc215afa",
+      "cases": [
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "직접 조작과 연결선 · 콘텐츠, 호버, 선택, 보기 기억",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 핸들, 보조키, 실행 취소는 매개변수를 변경하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "선택하기 전에 출력에서 직접 새 메트릭 생성",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "조절기를 사용한 직후에도 Space는 값 대신 캔버스를 이동한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-canvas.e2e.ts",
+          "title": "이동 중 Esc·창 전환은 위치를 되돌리고 다음 조작은 정상 동작한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "빈 곳에서 식, 범위, 숫자, 색을 만들고 직접 조작",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "열린 위치, 빠른 검색, 오류 취소와 기존 더블클릭",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "붙여넣은 표, TS, PNG와 웹 주소를 저장하되 실행하지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "작은 화면에서 IME 확정과 키보드 접근, 선택 위치",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "코드와 표를 확대해도 위치·편집 내용과 카메라가 유지된다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "평면도에서 바로 벽을 움직이고 취소·실행 취소한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "3D 모델의 시점만 직접 회전하고 Esc로 복원한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "떠 있는 설정에서 값과 범위를 한 번에 검증하고 되돌린다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-create.e2e.ts",
+          "title": "빈 캔버스에서 슬라이더와 그래프를 만들고 포트로 연결해 연속 조절",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "열린 React의 원과 메트릭은 앱과 OS의 동작 줄이기를 바로 반영한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "주파수 → 함수 → 파형 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "반지름 → 원 → 넓이 · 도구 숨김 중 연속 입력과 취소·저장·복구",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "원에서 끌던 중 Escape · 포인터를 놓아도 이전 값과 넓이를 유지한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "원의 키보드 슬라이더 · Home과 End로 범위의 양 끝을 선택한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "연결한 입력이 원의 범위를 벗어나면 지난 넓이를 지우고 유효한 값에서 복귀한다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "반지름 입력을 철회하면 독립 프리뷰의 값이 실제 넓이로 전송되지 않는다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "출력부터 허용하고 닫아도 메트릭에서 남은 입력을 검토할 수 있다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-motion.e2e.ts",
+          "title": "터치 미리보기와 취소, 손을 뗀 뒤 한 번만 반영",
+          "status": "passed"
+        },
+        {
+          "file": "ade-offline.e2e.ts",
+          "title": "오브젝트 연결 · 개인 저장 후 오프라인 재열기와 변경, 연결 권한 분리",
+          "status": "passed"
+        },
+        {
+          "file": "ade-offline.e2e.ts",
+          "title": "React · 반지름과 넓이 · 개인 저장 후 오프라인 재열기와 변경, 연결 권한 분리",
+          "status": "passed"
+        },
+        {
+          "file": "ade-offline.e2e.ts",
+          "title": "예제에서 채택한 이미지 원본을 네트워크 없이 프로젝트에서 다시 연다",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1440",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 1024",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 768",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 390",
+          "status": "passed"
+        },
+        {
+          "file": "ade-opening.e2e.ts",
+          "title": "처음 열 때 기획서·표·에이전트·실행 화면을 동시에 볼 수 있다 · 360",
+          "status": "passed"
+        }
+      ],
+      "measurements": {},
+      "hashes": {
+        "new-values.png": "4258b57a00884ca8eb3ec2a075fbd4f1240e5c80a65c1e3b7f734188cc5e8552",
+        "rest-prod.png": "b58c0c7e49397aca3fb80e8f5ca67ddcb2057ce300e7d6733f65d3fb83bdcb79",
+        "hover-prod.png": "242c378cd507fc0f80be073146d55ff970b29e8895c2a26a1d55e284ba0f9807",
+        "minimal-prod.png": "c9c3b4d8e27e4d37002caad8aee62894484eef82489f87fa7813662ad95dba63",
+        "turn-prod.png": "854c995d993032012f0cc7144aa9740017e315c4a31ce6c2bc9cd49de03a52d0"
+      },
+      "failures": []
+    }
+  ]
+}

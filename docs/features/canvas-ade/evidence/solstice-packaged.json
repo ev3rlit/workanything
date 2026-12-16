@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-16T02:35:01.329Z",
+  "mode": "packaged",
+  "hashes": {
+    "bin/wa": "0102171dcdd54c899e88a640c3ca4ff78152ed8dcfcbcbbf6ec9ea451abe3073",
+    "bin/wa-server": "f6e2681c3169e977d9cfe2ed203d3565b0141d44e891ac218a774f7eb79986a0",
+    "bin/solstice.node": "bed0eea0dbe5bcc6028c90ac6177f1e2b12e1d520541b47694fd84551abffc44",
+    "web/index.html": "0302618213614a3c3cc2a0c116527341b93499b724cf46636d37dc046a54628d",
+    "web/offline-shell.json": "b3141c59c08621177280cefbb65d56d752ae6783f34c5f215249f3b0522ff226",
+    "canvas.png": "aa9640d96a134f80bb405e297d8cf84e298b0e2ee882fec2936c2eba0b32e9ed",
+    "evening.png": "c983a6f5d1e31475b6a00009012541d6a132f35e9d93aa1387c3433b346e9b8b",
+    "orrery.png": "1e957e94cbac816684145fc9ef55c00169b9c94f9b64184e22d0908f14931c11",
+    "bridge.png": "d504e2f6345967234c5e9c773c7b0af6bc356aa23110b1289734d7bf088d9795",
+    "home.png": "d0c7a17cb00ff439b996d1f1b9e2d4f7066277892fb70a36899a44c1a3dd8fde",
+    "study-day.png": "f43f3b99f10387ea2193e67fc9b8d97f17e40b3da00a96d96642bd1a291baecf",
+    "study-night.png": "8171cb511ef373161868884e29e81f4a5144f4795faf5d89a02fcc43bbbac2a3",
+    "study.png": "f63f138288fb9670b41e0bfc3ff714f2ae2af3216b9fdc907b7ccb61037c2c71",
+    "views.png": "245f4cd71623433a1d36bd5b0aee8d2f4d01ce17329618556803feb97ccddeec",
+    "Solstice.wa": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+    "reopen.png": "27be5de7c8279dc56ec22a25dad01dc57dc7fd82ba6bfed92d393459f1a8a56a",
+    "reopened-views.png": "b777f396ee5501d91178b0f96135778043fdb5b0b118deab27306d0622a4b798"
+  },
+  "checks": [
+    "Palette created a live native object in a new personal .wa",
+    "Pointer, wheel and automatic flight changed actual Metal eye, direction and FOV",
+    "Edit, night, full screen, orrery, walk and escape",
+    "CLI created the scene graph and listed the three saved wa.number/v1 links",
+    "Second canvas with live dusk input, separate Metal GPU and submission-rate metrics",
+    "Saved four distinct opening views and kept local camera movement out of the project",
+    "Saved and independently reopened the same .wa object",
+    "Both signal links and the saved lighting input resumed after restarting Electron",
+    "Four assigned opening cameras and their light settings survived the restart"
+  ],
+  "errors": [],
+  "desktop": {
+    "electron": "44.9.2",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": true
+  },
+  "day": 140,
+  "night": 74,
+  "focusWidth": 2560,
+  "study": {
+    "day": 140,
+    "night": 72,
+    "samples": [
+      {
+        "gpu": 4.1705,
+        "fps": 27.5265
+      },
+      {
+        "gpu": 5.7762,
+        "fps": 30.0978
+      },
+      {
+        "gpu": 4.596,
+        "fps": 30.1375
+      },
+      {
+        "gpu": 4.5804,
+        "fps": 29.8389
+      },
+      {
+        "gpu": 5.5694,
+        "fps": 29.994
+      },
+      {
+        "gpu": 4.2928,
+        "fps": 29.994
+      }
+    ]
+  },
+  "notes": {
+    "768": {
+      "count": 219,
+      "gpuMs": 1.729,
+      "elapsedP50": 3.663,
+      "elapsedP95": 6.535,
+      "metalMax": 240566272
+    },
+    "1280": {
+      "count": 457,
+      "gpuMs": 4.849,
+      "elapsedP50": 6.919,
+      "elapsedP95": 10.512,
+      "metalMax": 263880704
+    },
+    "1920": {
+      "count": 177,
+      "gpuMs": 4.071,
+      "elapsedP50": 5.786,
+      "elapsedP95": 9.487,
+      "metalMax": 334577664
+    },
+    "2560": {
+      "count": 413,
+      "gpuMs": 6.321,
+      "elapsedP50": 8.079,
+      "elapsedP95": 10.823,
+      "metalMax": 341016576
+    }
+  }
+}

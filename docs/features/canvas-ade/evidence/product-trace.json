@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-14T19:32:49.085Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "screen, real TS source, latest QuickJS unit test and decision highlighted without selecting unrelated screens",
+    "prototype frame navigation captured without form content, mixed markdown and UI design deck, practice mode isolated from the saved user test",
+    "independent verification passed, then failed after source change for both obsolete tests and forbidden code, reopened the observed session"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "13fe4b56fa77a7c11324c073fe758f96cbe6b8c3f4b286ca6e85696569fc61c4",
+    "target/debug/wa-server": "80ea31bcc03e8081953422a68066d904aa81a2d8d6d57f8a8439956fe6fe0d75",
+    "target/debug/wa": "91a705b4a7d2efc1cd81435fbc777a1f52a2498c577c958ee11ed7db9d4d9070",
+    "plan-trace.png": "1e83f3a176c2b4d95177e13031e46d9e26b883607c2d747d5eef2a191d8bcb55",
+    "plan-prototype.png": "6ed89d3e529f325cc08c18286fdfdfe2ec9c32b14dca69ab928323ed09afaf9b",
+    "plan-slide.png": "83d5ce23ee90e596cbfaab9493435269ed66c91ddbc8383fd44229615dfaa9eb",
+    "plan-slide-try.png": "854da518be7a54f07d363e09aecb04d63834765255273fabef8a1456bfa07ff6",
+    "plan-difference.png": "a53fcd129a869e8c9810b533d911ca37c17c22155db40a23b06a7936f273337d"
+  },
+  "electron": "44.9.2",
+  "test": {
+    "duration": 240,
+    "actions": [
+      {
+        "action": "change",
+        "ms": 136,
+        "screen": "999d0ce6-f5a8-47a9-a3a7-448fdcb3c0ea",
+        "target": "destination"
+      },
+      {
+        "action": "click",
+        "ms": 136,
+        "screen": "999d0ce6-f5a8-47a9-a3a7-448fdcb3c0ea",
+        "target": "action"
+      },
+      {
+        "action": "navigate",
+        "ms": 136,
+        "screen": "999d0ce6-f5a8-47a9-a3a7-448fdcb3c0ea",
+        "target": "6f394cec-5ded-4a9d-bc7f-bc4d73a445e3"
+      }
+    ],
+    "inputStored": false
+  },
+  "trace": {
+    "passes": {
+      "count": 1,
+      "errors": 0
+    },
+    "failures": {
+      "count": 1,
+      "errors": 2
+    },
+    "issues": [
+      {
+        "kind": "difference",
+        "text": "제외할 코드 존재 · return false"
+      },
+      {
+        "id": "b427f285-b1e8-4cb2-ac15-445f8af4cd96",
+        "kind": "outdated",
+        "text": "테스트 뒤 원본 변경 · 단위 테스트 · 통과"
+      }
+    ]
+  },
+  "passed": true
+}

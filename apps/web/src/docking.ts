@@ -265,8 +265,10 @@ export function serializeDock(model: Model): string {
 export type EditorDockTargets = {
   presentationRequest: number;
   viewMenu: ReactNode;
+  restoreTools?: () => void;
   toolVisible: (tool: DockTool) => boolean;
   header: HTMLElement;
+  navigator?: HTMLElement;
   explorer: HTMLElement;
   layers: HTMLElement;
   inspector: HTMLElement;

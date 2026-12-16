@@ -1,6 +1,16 @@
 import { api, readScopedBinding, scopedLocalKey, writeLocal } from "./api";
 import type { DocumentSession } from "./document";
 
+/** Device::actor qualifies a personal project-file session before checking
+ * PTY ownership. Keep this transient identifier out of document changes. */
+export function terminalActor(
+  auth: Pick<DocumentSession["auth"], "scope" | "user" | "projectSession">,
+) {
+  return auth.scope === "personal" && auth.projectSession
+    ? auth.user.id + ":" + auth.projectSession
+    : auth.user.id;
+}
+
 export type RuntimeBinding = {
   terminalId?: string;
   databaseId?: string;

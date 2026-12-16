@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-14T23:24:23.030Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "single keyboard stop for the object list, search, arrows, Home, End, Space; selected input remains selected across filtering",
+    "created History from palette, inspected original snapshot and independent branch bindings",
+    "CLI edit outside reviewed hunk survived local partial merge, undo and redo; branch retained",
+    "reopen, select pre-merge time, restore only code and preserve original and branch history",
+    "whole editable canvas snapshot includes both versions without recursive history objects"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "f4456234b909e9dd45cc9aeb2dc95ebc097a1d4cadb63ba49c87e5dd318ce3bf",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "history-scope.png": "961f1794a6c22cb945b5264833e7fdf2f19ce29776294080cc18cb05e89e81a9",
+    "history-snapshot.png": "a19011641f97454f4a2267825f4d09ee9a3521e92d5516b7d9cf2f1770ada009",
+    "history-merge.png": "e38c2752a425ee2127974c8f077f107213246cd2c1b626923456463ef019c0fc"
+  },
+  "electron": "44.9.2",
+  "hash": "6ea7eaea9be8ba3db99f8cee569d874c5e0051de07e54f183887ef075b1dbb4e",
+  "all": {
+    "count": 18,
+    "sha256": "38fb7afc494d832545b9274912100b55e2d3513c80dc5f79754d32e071073527"
+  },
+  "passed": true
+}

@@ -1,0 +1,128 @@
+.ade-quick-picker {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(288px, calc(100vw - 20px));
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  padding: 6px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow:
+    0 10px 35px #192c4617,
+    0 2px 6px #192c460c;
+  font-size: 13px;
+  font-weight: 500;
+  overscroll-behavior: contain;
+}
+.ade-quick-picker > label,
+.ade-quick-picker [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  width: 100%;
+  min-height: 37px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+}
+.ade-quick-picker > label {
+  flex-direction: row;
+  padding: 2px 11px 6px;
+  color: var(--muted);
+}
+.ade-quick-picker > label input {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+  outline: none;
+  color: var(--text);
+  box-shadow: none;
+  font-size: 14px;
+  flex: 1;
+}
+.ade-quick-picker progress {
+  width: 28px;
+}
+.ade-quick-picker [role="listbox"] {
+  max-height: min(292px, calc(100dvh - 92px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ade-quick-picker [role="option"] > span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ade-quick-picker [role="option"] > svg:first-child {
+  color: var(--muted);
+}
+.ade-quick-picker [role="option"][aria-selected="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.ade-quick-picker [role="option"][aria-selected="true"] > svg {
+  color: inherit;
+}
+.ade-quick-picker [role="option"] i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.ade-quick-picker p {
+  padding: 8px 12px;
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ade-quick-picker [role="alert"] {
+  color: var(--error, #b42318);
+}
+.ade-quick-picker > label:focus-within {
+  color: var(--accent);
+}
+.ade-quick-picker > label:has(:focus-visible) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+.ade-quick-picker > label {
+  margin-bottom: 4px;
+  padding-block: 5px;
+}
+@media (forced-colors: active) {
+  .ade-quick-picker [role="option"][aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+@media (pointer: coarse) {
+  .ade-quick-picker [role="option"] {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion="reduce"]) .ade-quick-picker:popover-open {
+    animation: wa-picker-in 135ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+}
+@keyframes wa-picker-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

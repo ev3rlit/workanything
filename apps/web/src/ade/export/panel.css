@@ -1,0 +1,71 @@
+.ade .ade-application {
+  gap: 16px;
+}
+.ade .ade-application fieldset {
+  gap: 16px;
+}
+.ade-app-columns {
+  display: grid;
+  grid-template-columns: minmax(136px, 2fr) minmax(0, 3fr);
+  gap: 12px;
+}
+.ade-app-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ade .ade-app-list button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  background: var(--ade-wash);
+  font-size: 12px;
+  min-height: 26px;
+  border: 0;
+  padding: 5px 7px;
+}
+.ade-app-list button svg {
+  color: var(--ade-muted);
+}
+.ade-application > .ade-row {
+  margin-top: auto;
+}
+.ade :is(.ade-application, .ade-app-preview) > .ade-row .ade-primary {
+  margin-left: auto;
+}
+.ade-app-preview {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.ade-app-preview iframe {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: none;
+}
+.ade-app-preview > .ade-row {
+  padding: 10px 16px;
+  border-top: 1px solid var(--ade-line);
+}
+.ade-app-patches {
+  display: grid;
+  gap: 8px;
+  padding-block: 8px;
+}
+.ade-app-patches > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.ade-app-patches small {
+  grid-column: 1/-1;
+}
+.ade-app-patches button {
+  justify-self: end;
+}
+@container (max-width:330px) {
+  .ade-app-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

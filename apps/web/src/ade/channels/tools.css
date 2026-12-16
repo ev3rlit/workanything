@@ -1,0 +1,567 @@
+.canvas-surface .ade-plug {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 28;
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+.canvas-surface .ade-plug:is(:hover, :active) {
+  background: transparent;
+}
+.ade-plug:before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  background: white;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.15s;
+}
+.ade-plug[data-side="out"]:before {
+  background: var(--accent);
+  outline: 2px solid var(--surface);
+}
+.ade-plug:is(:hover, :focus-visible):before {
+  transform: scale(1.5);
+}
+.ade-wire-draft {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 29;
+}
+.ade-wire-draft circle {
+  transition: r 0.14s;
+}
+.ade-wire-menu {
+  font-variant-numeric: tabular-nums;
+  max-height: min(65vh, 490px) !important;
+}
+.canvas-context-toolbar:has(.ade-drop-menu:popover-open) {
+  visibility: hidden;
+}
+.canvas-context-toolbar .ade-drop-menu:popover-open {
+  visibility: visible;
+}
+.ade-wire-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ade-wire-menu > strong,
+.ade-wire-menu > small,
+.ade-wire-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ade-wire-menu button,
+.ade-wire-menu summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 10px;
+  font: inherit;
+  border: 0;
+  border-radius: 6px;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+}
+.ade-wire-menu summary:hover,
+.ade-wire-menu button:hover,
+.ade-wire-menu button[aria-pressed="true"] {
+  background: #edf3ff;
+  color: #204eaa;
+}
+.ade-wire-menu button small {
+  margin-left: auto;
+  text-align: right;
+}
+.ade-wire-menu button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 65%;
+}
+.ade-wire-menu small {
+  font-size: 12px;
+  color: #596678;
+  min-width: 0;
+}
+.ade-wire-menu details:not([open]) summary:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-right: 1px solid;
+  border-top: 1px solid;
+  transform: rotate(45deg);
+}
+.ade-wire-menu details > button {
+  padding-left: 30px;
+}
+.ade-wire-menu input {
+  margin-block: 3px 5px;
+  min-height: 34px;
+}
+.ade-wire-menu :is(.ade-switch, .ade-link-line) {
+  display: flex;
+  gap: 4px;
+}
+.ade-link-line button + button {
+  width: auto;
+}
+.ade-wire-error {
+  z-index: 42;
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 4px 17px #20263121;
+  border-radius: 9px;
+  color: var(--error);
+  padding: 8px 8px 8px 12px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  max-width: 260px;
+  font-size: 12px;
+}
+.ade-anchor-menu {
+  position: absolute;
+  z-index: 27;
+}
+.canvas-context-toolbar[aria-label="오브젝트 도구"] button,
+.canvas-context-toolbar[aria-label="채널 도구"] button {
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .canvas-context-toolbar[aria-label="오브젝트 도구"] {
+    animation: ade-toolbar-show 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes ade-toolbar-show {
+    from {
+      opacity: 0.45;
+      scale: 0.965;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ade-plug:before,
+  .ade-wire-draft circle {
+    transition: none;
+  }
+}
+@media (pointer: coarse) {
+  .canvas-surface .ade-plug {
+    width: 44px;
+    height: 44px;
+  }
+  .ade-wire-menu button,
+  .ade-wire-menu summary {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-busy {
+    animation: ade-rotate 0.9s linear infinite;
+  }
+  @keyframes ade-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+.editor-menu-panel .ade-palette > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  border-radius: 6px;
+  font-weight: 550;
+}
+.ade-palette > summary::-webkit-details-marker {
+  display: none;
+}
+.ade-palette > summary svg:last-child {
+  margin-left: auto;
+  transition: transform 0.18s ease-out;
+}
+.ade-palette[open] > summary svg:last-child {
+  transform: rotate(90deg);
+}
+.ade-palette > summary:hover,
+.ade-palette[open] > summary {
+  background: var(--hover, #f5f7fa);
+}
+.ade-palette > div {
+  padding: 3px 0 6px 12px;
+  margin: 2px 0 6px 16px;
+  border-left: 1px solid var(--line, #e1e5eb);
+}
+.ade-palette > div button {
+  gap: 10px;
+}
+.editor-menu-panel:has(> .object-menu-search) {
+  scrollbar-gutter: stable;
+}
+.editor-menu-panel .object-menu-search {
+  position: sticky;
+  top: -8px;
+  z-index: 1;
+  background: var(--surface);
+  padding: 4px 0 8px;
+}
+.object-menu-search > input {
+  width: 100%;
+  min-height: 36px;
+}
+.ade-wire-error {
+  max-height: min(180px, 40vh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ade-palette > summary svg:last-child {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ade-palette[open] > div {
+    animation: ade-open-palette 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes ade-open-palette {
+    from {
+      opacity: 0.4;
+      transform: translateY(-4px);
+    }
+  }
+}
+.canvas-surface .ade-back {
+  position: absolute;
+  top: 14px;
+  left: 75px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--surface, #fff);
+  border-radius: 8px;
+  border: 1px solid var(--line, #e1e5eb);
+  box-shadow: 0 2px 8px #2030510c;
+}
+.canvas-surface .ade-back:hover {
+  background: var(--canvas, #f5f7fa);
+}
+
+.ade-link-line > button:first-child {
+  flex: 1;
+  min-width: 0;
+  align-items: start;
+  flex-direction: column;
+  gap: 2px;
+}
+.ade-link-line > button:first-child > span {
+  max-width: 100%;
+}
+.ade-link-line > button:first-child > small {
+  margin-left: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.ade-link-line > button + button {
+  align-self: center;
+  flex: none;
+  white-space: nowrap;
+}
+.ade-link-line > button[aria-pressed="false"] {
+  color: #2559d6;
+  background: #f1f5ff;
+}
+.ade-link-line > button[aria-pressed="true"] {
+  background: transparent;
+}
+.ade-link-line > button[aria-pressed="true"]:hover {
+  background: #eaf0fc;
+}
+.ade-wire-menu .ade-switch > button {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+}
+.ade-wire-menu .ade-link-line > button {
+  width: auto;
+  min-width: 0;
+}
+.ade-wire-menu .ade-link-line {
+  align-items: center;
+  max-width: 100%;
+}
+.ade-tool-directory > button[data-group] > svg:last-child {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.ade-tool-directory > button[data-group="0"] {
+  margin-top: 5px;
+  border-top: 1px solid var(--line, #e1e5eb);
+}
+.ade-tool-directory > button.ade-fold-back {
+  font-weight: 550;
+  color: var(--muted);
+}
+.ade-tool-directory button,
+.ade-palette > summary,
+.editor-menu-panel:has(.object-menu-search) button {
+  scroll-margin-block-start: 56px;
+}
+@media (pointer: coarse) {
+  .editor-menu-panel .ade-tool-directory button,
+  .editor-menu-panel .ade-palette > summary {
+    min-height: 44px;
+  }
+}
+.editor-menu-panel > .ade-palette[open] ~ * {
+  display: none;
+}
+.editor-menu-panel .ade-palette > summary:focus-visible {
+  outline: 2px solid var(--accent, #2559d6);
+  outline-offset: -1px;
+}
+
+.ade-plug[data-dragging="true"]::before {
+  opacity: 0.3;
+}
+.canvas-surface:has(.ade-wire-draft[data-rewire])
+  .connector[data-channel-selected="true"] {
+  opacity: 0.22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .canvas-surface .connector[data-channel] {
+    transition: opacity 0.13s ease-out;
+  }
+  .ade-plug:before {
+    animation: ade-show-port 0.17s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes ade-show-port {
+    from {
+      opacity: 0.3;
+      scale: 0.72;
+    }
+  }
+}
+
+:root[data-wa-motion="reduce"] .ade-plug::before,
+:root[data-wa-motion="reduce"]
+  :is(
+    .ade-wire-draft circle,
+    .connector[data-channel],
+    .canvas-context-toolbar[aria-label="오브젝트 도구"],
+    .ade-busy,
+    .ade-palette > div,
+    .ade-palette > summary svg:last-child,
+    .ade-wire-menu,
+    .ade-wire-error
+  ) {
+  transition: none;
+  animation: none;
+}
+
+:root[data-wa-contrast="high"] .connector[data-channel] > path:first-of-type {
+  stroke: var(--muted);
+}
+:root[data-wa-contrast="high"]
+  .connector[data-channel-selected="true"]
+  > path:first-of-type {
+  stroke: var(--accent);
+}
+@media (forced-colors: active) {
+  .canvas-surface .connector[data-channel] > path:first-of-type {
+    stroke: CanvasText;
+  }
+  .canvas-surface .connector[data-channel-selected="true"] > path:first-of-type,
+  .canvas-surface .ade-wire-draft path,
+  .canvas-surface .ade-wire-draft circle {
+    stroke: Highlight;
+  }
+  .canvas-surface .ade-wire-draft circle {
+    fill: Canvas;
+  }
+  .canvas-surface .ade-plug[data-side="out"]::before {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    outline-color: Canvas;
+  }
+}
+
+/* A channel can disappear visually without changing subscriptions or
+   rewriting the diagram's own manual connectors. */
+.canvas-surface
+  .connector:is([data-channel], [data-relation]):not([data-related]):not(
+    :hover
+  ) {
+  opacity: 0.48;
+}
+.canvas-surface[data-wires="related"]
+  .connector:is([data-channel], [data-relation]):not([data-related]):not(
+    :hover
+  ) {
+  opacity: 0;
+  pointer-events: none;
+}
+.canvas-surface
+  .connector:is([data-channel], [data-relation]):is([data-related], :hover)
+  > path:first-child {
+  stroke: var(--accent);
+}
+:root[data-wa-contrast="high"]
+  .canvas-surface[data-wires="ambient"]
+  .connector:is([data-channel], [data-relation]) {
+  opacity: 1;
+}
+.canvas-surface .canvas-object > .ade-grip {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 50% 33%;
+}
+.canvas-surface .canvas-object > .ade-grip:is(:hover, :focus-visible, :active) {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 5px #192c4624;
+}
+.canvas-surface .canvas-object > .ade-grip:active {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion="reduce"]) .canvas-surface .ade-grip {
+    animation: wa-grip-in 120ms ease-out both;
+    transition:
+      background-color 120ms,
+      color 120ms;
+  }
+  :root:not([data-wa-motion="reduce"])
+    .canvas-surface
+    .connector[data-relation] {
+    transition: opacity 140ms ease;
+  }
+}
+@keyframes wa-grip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.editor-menu-panel.ade-parameter-menu {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.ade-parameter-menu .signal-settings {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px 8px;
+}
+.ade-parameter-menu .signal-settings label {
+  grid-column: span 2;
+  gap: 4px;
+  padding: 0;
+  min-width: 0;
+  font-size: 12px;
+  text-align: left;
+}
+.ade-parameter-menu .signal-settings label:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.ade-parameter-menu .signal-settings input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 14px;
+  padding: 5px 7px;
+  font-variant-numeric: tabular-nums;
+}
+.ade-parameter-menu .signal-settings [role="alert"] {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--error, #b42318);
+  font-size: 12px;
+}
+.ade-parameter-menu .signal-settings > div {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+.ade-parameter-menu .signal-settings button {
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  border-radius: 8px;
+}
+.ade-parameter-menu .signal-settings button.ade-primary {
+  background: var(--accent);
+  color: var(--surface);
+}
+@media (pointer: coarse) {
+  .ade-parameter-menu .signal-settings :is(button, input) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+.canvas-surface[data-hold-pan],
+.canvas-surface[data-hold-pan] .canvas-object,
+.canvas-surface[data-hold-pan] .object-body * {
+  cursor: grab;
+}
+.canvas-surface[data-hold-pan]:active {
+  cursor: grabbing;
+}

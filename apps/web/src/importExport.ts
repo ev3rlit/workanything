@@ -1,4 +1,5 @@
 import * as Y from "yjs";
+import { adeReferences, compositionReferences } from "./ade/objectRefs";
 import { apiUrl } from "./api";
 import { readAsset } from "./assetSource";
 import { putPersonalAsset } from "./personalStore";
@@ -280,6 +281,12 @@ export function remapObjects(
   return objects.map((o) => {
     const cloned = jsonClone(o);
     const rewrite = (value: unknown, key = ""): unknown => {
+      if (o.kind === "ade" && key === "ade" && value === cloned.data.ade) {
+        return adeReferences(value, ids, true);
+      }
+      if (key === "adeComposition" && value === cloned.data.adeComposition) {
+        return compositionReferences(value, ids);
+      }
       if (
         o.kind === "ui-design" &&
         key === "uiDesign" &&
@@ -415,6 +422,15 @@ export function remapObjects(
       if (typeof value === "string")
         return [
           "sourceId",
+          "entryId",
+          "modelId",
+          "gameId",
+          "originalId",
+          "experimentId",
+          "checkpointId",
+          "documentOwner",
+          "checker",
+          "generator",
           "fromId",
           "toId",
           "from",

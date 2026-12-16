@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-14T23:35:46.535Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v22.16.0",
+  "web": "production",
+  "checks": [
+    "no-login .wa, two canvases, template and CLI edit through the same owner",
+    "two delivery markers reach downstream nodes during sustained input; reduced motion and live preference changes stop movement; chart still updates, Escape and undo both restore the initial value"
+  ],
+  "errors": [],
+  "hashes": {
+    "apps/web/dist/index.html": "e9bd528dd9c953758fa15f13b0656a59d1325ae5cb9054608c92149614bc1fe2",
+    "target/debug/wa-server": "b9c05de8064ded2045df0b06bddf48f4c212dce528069ea3dab110dbb815ab28",
+    "target/debug/wa": "93446eda09c71e8e8ea15224718bf6bfe310b3d50facf0f5c1b660c94c860297",
+    "motion-reduced.png": "a85f5292c29f55838d34361ea738ef8305d1976bd5edf916a5e890dfc8bb5e16"
+  },
+  "electron": "44.9.2",
+  "activity": [
+    {
+      "motion": true,
+      "values": 61,
+      "spanMs": 508,
+      "wires": [
+        {
+          "frames": 60,
+          "from": 3,
+          "to": 99
+        },
+        {
+          "frames": 58,
+          "from": 3,
+          "to": 99
+        }
+      ]
+    },
+    {
+      "motion": false,
+      "values": 60,
+      "spanMs": 500,
+      "wires": [
+        {
+          "frames": 0
+        },
+        {
+          "frames": 0
+        }
+      ]
+    }
+  ],
+  "passed": true
+}
