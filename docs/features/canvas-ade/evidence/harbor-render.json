@@ -1,0 +1,727 @@
+{
+  "platform": "macOS 26.2 arm64 · Apple M1 Max",
+  "windowsHardwareTested": false,
+  "three": "0.186.1",
+  "sha256AtWebTestStart": {
+    "apps/web/dist/offline-shell.json": "941ee1c1c3ed1ef355856f8dce44fe728b0c27a1e626bb12eb551c4b19b85a35",
+    "target/debug/wa-server": "c0e11c8cdf784dbf8197d871c0a96de5cfe83614056066256717cc4f22368f38",
+    "target/debug/wa": "12064e704ce51781c43a140f380f36f22124b54341d2fe9ef7fe2be878baebf9"
+  },
+  "sampleProvenance": "studio-three.json",
+  "run": {
+    "browser": "Chromium 156.0.8078.4",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)",
+    "viewportCss": [
+      1440,
+      900
+    ],
+    "productionWeb": true,
+    "localDebugServer": true,
+    "newPersonalCanvasCount": 1,
+    "cleanStorage": true,
+    "peers": 0,
+    "injectedLatencyMs": 0,
+    "reconnections": 0,
+    "trafficGenerator": false
+  },
+  "submissions": {
+    "at": "2026-12-17T08:33:41.128Z",
+    "method": "CanvasRenderingContext2D.drawImage into visible Three.js views",
+    "warmupMs": 1900,
+    "sampleMs": 5000,
+    "frames": [
+      {
+        "mode": "preview",
+        "view": "bridge",
+        "width": 960,
+        "height": 540,
+        "sampledIntervals": 149,
+        "fps": 30.010675,
+        "p50ms": 33.3,
+        "p95ms": 35.2
+      },
+      {
+        "mode": "preview",
+        "view": "overlook",
+        "width": 960,
+        "height": 540,
+        "sampledIntervals": 149,
+        "fps": 30.011884,
+        "p50ms": 33.3,
+        "p95ms": 35.1
+      },
+      {
+        "mode": "edit",
+        "view": "bridge",
+        "width": 960,
+        "height": 540,
+        "sampledIntervals": 149,
+        "fps": 29.984706,
+        "p50ms": 33.2,
+        "p95ms": 35.6
+      },
+      {
+        "mode": "edit",
+        "view": "overlook",
+        "width": 1600,
+        "height": 900,
+        "sampledIntervals": 299,
+        "fps": 60.086009,
+        "p50ms": 12.4,
+        "p95ms": 27.8
+      },
+      {
+        "mode": "full",
+        "view": "overlook",
+        "width": 1920,
+        "height": 1080,
+        "sampledIntervals": 299,
+        "fps": 59.995586,
+        "p50ms": 16.7,
+        "p95ms": 18.2
+      }
+    ]
+  },
+  "tour": {
+    "at": "2026-12-17T08:34:44.013Z",
+    "targets": [
+      "overlook 1920x1080"
+    ],
+    "durationMs": 57097.5,
+    "count": 3426,
+    "fps": 59.985113,
+    "p95ms": 18.2,
+    "maxIntervalMs": 32.5,
+    "clampedTourSeconds": 57.0975,
+    "sourceContexts": 1,
+    "releaseWithinMs": 1801,
+    "contextLostAfterReopen": [
+      true,
+      false
+    ],
+    "liveViewsAfterReopen": 2,
+    "errors": [],
+    "warnings": [],
+    "rgbSamples64x36": [
+      {
+        "seconds": 3.5119,
+        "rgbMean": 144.620949,
+        "hash": 1319769579
+      },
+      {
+        "seconds": 7.0209,
+        "rgbMean": 142.6739,
+        "hash": -508164019
+      },
+      {
+        "seconds": 10.5329,
+        "rgbMean": 142.267506,
+        "hash": -821268710
+      },
+      {
+        "seconds": 14.0417,
+        "rgbMean": 142.048466,
+        "hash": -878191994
+      },
+      {
+        "seconds": 17.5535,
+        "rgbMean": 150.048177,
+        "hash": -926531454
+      },
+      {
+        "seconds": 21.0615,
+        "rgbMean": 152.172309,
+        "hash": -1982408686
+      },
+      {
+        "seconds": 24.5706,
+        "rgbMean": 133.576389,
+        "hash": -46649476
+      },
+      {
+        "seconds": 28.0785,
+        "rgbMean": 125.025752,
+        "hash": -891374963
+      },
+      {
+        "seconds": 31.6109,
+        "rgbMean": 133.019242,
+        "hash": 229575607
+      },
+      {
+        "seconds": 35.141,
+        "rgbMean": 133.023727,
+        "hash": 1750153912
+      },
+      {
+        "seconds": 38.6527,
+        "rgbMean": 128.199797,
+        "hash": -1679449608
+      },
+      {
+        "seconds": 42.1613,
+        "rgbMean": 122.223669,
+        "hash": -1945029422
+      },
+      {
+        "seconds": 45.6721,
+        "rgbMean": 116.898872,
+        "hash": 1064041673
+      },
+      {
+        "seconds": 49.1796,
+        "rgbMean": 124.575376,
+        "hash": 2052693581
+      },
+      {
+        "seconds": 52.6873,
+        "rgbMean": 139.405527,
+        "hash": 1149046773
+      },
+      {
+        "seconds": 56.1954,
+        "rgbMean": 148.8261,
+        "hash": -1803218272
+      }
+    ]
+  },
+  "lighting": {
+    "viewportCss": [
+      1440,
+      900
+    ],
+    "reducedMotion": true,
+    "downsample": [
+      64,
+      36
+    ],
+    "viewOrder": [
+      "overlook",
+      "bridge"
+    ],
+    "engines": [
+      {
+        "name": "webkit",
+        "errors": [],
+        "version": "26.0",
+        "gpu": {
+          "renderer": "Apple GPU",
+          "api": "WebGL 2.0",
+          "hdr": true
+        },
+        "day": [
+          148,
+          152
+        ],
+        "night": [
+          61,
+          69
+        ]
+      },
+      {
+        "name": "firefox",
+        "errors": [],
+        "version": "146.0.1",
+        "gpu": {
+          "renderer": "Apple M1, or similar",
+          "api": "WebGL 2.0",
+          "hdr": true
+        },
+        "day": [
+          147,
+          151
+        ],
+        "night": [
+          61,
+          68
+        ]
+      },
+      {
+        "name": "chromium",
+        "errors": [],
+        "version": "156.0.8078.4",
+        "gpu": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+          "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "hdr": true
+        },
+        "day": [
+          147,
+          151
+        ],
+        "night": [
+          61,
+          68
+        ]
+      }
+    ]
+  },
+  "fixedTimeWindChange": {
+    "viewport": [
+      960,
+      540
+    ],
+    "speed": [
+      0.4,
+      0.41
+    ],
+    "timeUnit": "seconds",
+    "changedPixelsThresholdMeanAbsoluteRgb": 12,
+    "skyRows": 80,
+    "before": [
+      {
+        "time": 10,
+        "meanDelta": 2.061673,
+        "skyDelta": 0.843845,
+        "changedPixels": 20302
+      },
+      {
+        "time": 1800,
+        "meanDelta": 12.812613,
+        "skyDelta": 28.281832,
+        "changedPixels": 157968
+      },
+      {
+        "time": 7200,
+        "meanDelta": 11.583654,
+        "skyDelta": 24.909644,
+        "changedPixels": 145160
+      }
+    ],
+    "after": [
+      {
+        "time": 10,
+        "meanDelta": 0.35443,
+        "skyDelta": 0.097027,
+        "changedPixels": 4378
+      },
+      {
+        "time": 1800,
+        "meanDelta": 0.305026,
+        "skyDelta": 0.104245,
+        "changedPixels": 3881
+      },
+      {
+        "time": 7200,
+        "meanDelta": 0.534063,
+        "skyDelta": 0.047504,
+        "changedPixels": 6899
+      }
+    ]
+  },
+  "inspector": {
+    "method": "Isolated renderer and camera, first frame stats including sun map and reflection",
+    "drawingBuffer": [
+      1600,
+      900
+    ],
+    "clockSeconds": 4,
+    "advisoryLimits": {
+      "calls": 300,
+      "triangles": 750000,
+      "geometries": 300,
+      "textures": 60
+    },
+    "views": [
+      {
+        "view": "overlook",
+        "dusk": 0,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 952,
+          "colorEntropyBits": 8.12,
+          "edgeDensity": 0.557,
+          "luminance": {
+            "mean": 147.6,
+            "p5": 65.5,
+            "p95": 218.7,
+            "contrast": 153.2
+          },
+          "dominantColorShare": 0.03,
+          "nonBackgroundShare": 0.97
+        },
+        "renderBudget": {
+          "calls": 28,
+          "triangles": 743773,
+          "geometries": 13,
+          "textures": 8,
+          "withinBudget": true
+        }
+      },
+      {
+        "view": "overlook",
+        "dusk": 0.35,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 882,
+          "colorEntropyBits": 7.96,
+          "edgeDensity": 0.552,
+          "luminance": {
+            "mean": 145.7,
+            "p5": 63.2,
+            "p95": 217.8,
+            "contrast": 154.6
+          },
+          "dominantColorShare": 0.036,
+          "nonBackgroundShare": 0.964
+        },
+        "renderBudget": {
+          "calls": 28,
+          "triangles": 743773,
+          "geometries": 13,
+          "textures": 8,
+          "withinBudget": true
+        }
+      },
+      {
+        "view": "overlook",
+        "dusk": 0.62,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 856,
+          "colorEntropyBits": 8.2,
+          "edgeDensity": 0.565,
+          "luminance": {
+            "mean": 130.2,
+            "p5": 58.5,
+            "p95": 201.2,
+            "contrast": 142.7
+          },
+          "dominantColorShare": 0.028,
+          "nonBackgroundShare": 0.972
+        },
+        "renderBudget": {
+          "calls": 29,
+          "triangles": 743773,
+          "geometries": 14,
+          "textures": 8,
+          "withinBudget": true
+        }
+      },
+      {
+        "view": "overlook",
+        "dusk": 1,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 649,
+          "colorEntropyBits": 7.48,
+          "edgeDensity": 0.407,
+          "luminance": {
+            "mean": 60.6,
+            "p5": 17.2,
+            "p95": 145,
+            "contrast": 127.9
+          },
+          "dominantColorShare": 0.043,
+          "nonBackgroundShare": 0.957
+        },
+        "renderBudget": {
+          "calls": 29,
+          "triangles": 743773,
+          "geometries": 14,
+          "textures": 8,
+          "withinBudget": true
+        }
+      },
+      {
+        "view": "bridge",
+        "dusk": 0,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 711,
+          "colorEntropyBits": 7.52,
+          "edgeDensity": 0.463,
+          "luminance": {
+            "mean": 150.9,
+            "p5": 65.1,
+            "p95": 221.2,
+            "contrast": 156.1
+          },
+          "dominantColorShare": 0.031,
+          "nonBackgroundShare": 0.969
+        },
+        "renderBudget": {
+          "calls": 24,
+          "triangles": 702846,
+          "geometries": 11,
+          "textures": 8,
+          "withinBudget": true
+        }
+      },
+      {
+        "view": "bridge",
+        "dusk": 0.35,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 702,
+          "colorEntropyBits": 7.37,
+          "edgeDensity": 0.468,
+          "luminance": {
+            "mean": 144.1,
+            "p5": 62.9,
+            "p95": 211.4,
+            "contrast": 148.5
+          },
+          "dominantColorShare": 0.037,
+          "nonBackgroundShare": 0.963
+        },
+        "renderBudget": {
+          "calls": 24,
+          "triangles": 702846,
+          "geometries": 11,
+          "textures": 8,
+          "withinBudget": true
+        }
+      },
+      {
+        "view": "bridge",
+        "dusk": 0.62,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 729,
+          "colorEntropyBits": 7.54,
+          "edgeDensity": 0.488,
+          "luminance": {
+            "mean": 128.2,
+            "p5": 57.1,
+            "p95": 196.4,
+            "contrast": 139.3
+          },
+          "dominantColorShare": 0.045,
+          "nonBackgroundShare": 0.955
+        },
+        "renderBudget": {
+          "calls": 25,
+          "triangles": 702846,
+          "geometries": 12,
+          "textures": 8,
+          "withinBudget": true
+        }
+      },
+      {
+        "view": "bridge",
+        "dusk": 1,
+        "nonBlank": true,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "hdr": true,
+        "metrics": {
+          "colorBuckets": 614,
+          "colorEntropyBits": 7.43,
+          "edgeDensity": 0.364,
+          "luminance": {
+            "mean": 67.7,
+            "p5": 16,
+            "p95": 158.2,
+            "contrast": 142.2
+          },
+          "dominantColorShare": 0.055,
+          "nonBackgroundShare": 0.945
+        },
+        "renderBudget": {
+          "calls": 25,
+          "triangles": 702846,
+          "geometries": 12,
+          "textures": 8,
+          "withinBudget": true
+        }
+      }
+    ]
+  },
+  "studio": {
+    "at": "2026-12-17T08:37:36.469Z",
+    "electron": "44.9.2",
+    "platform": "darwin",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": false,
+    "checks": [
+      "Created six canvases via the desktop gallery and read each back with the project CLI",
+      "Two Three.js cameras responded to the saved lighting input in captured pixels without native frame events",
+      "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits"
+    ],
+    "errors": [],
+    "brightness80x45": {
+      "day": [
+        147,
+        150
+      ],
+      "dusk": [
+        60,
+        68
+      ]
+    },
+    "compatibility": [
+      {
+        "name": "Studio.wa",
+        "original": "856550144613ca084da8be91a49eec70f42cc5e6519f8b6f82c5fcaa68a13129",
+        "documents": 6,
+        "threeViews": 2,
+        "metalViews": 0,
+        "nativeEvents": 0,
+        "errors": [],
+        "sourceUnchanged": true,
+        "openedCopySha256": "856550144613ca084da8be91a49eec70f42cc5e6519f8b6f82c5fcaa68a13129",
+        "screenshotSha256": "7e1728b3178cac6e77cd885272fdb5a5063363b90beda8d76d90c908373a036e"
+      },
+      {
+        "name": "Studio-Metal.wa",
+        "original": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93",
+        "documents": 6,
+        "threeViews": 0,
+        "metalViews": 2,
+        "nativeEvents": 70,
+        "errors": [],
+        "sourceUnchanged": true,
+        "openedCopySha256": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93",
+        "screenshotSha256": "4661341bfa7f31233d629fe0a32bde9a5970c580c192f7e877f5a90019487096"
+      },
+      {
+        "name": "Solstice.wa",
+        "original": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+        "documents": 3,
+        "threeViews": 0,
+        "metalViews": 1,
+        "nativeEvents": 34,
+        "errors": [],
+        "sourceUnchanged": true,
+        "openedCopySha256": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+        "screenshotSha256": "83b6ef2b7e2c94f96534073fddce02319c363eaab3ec232f0d6998e3c4053b1b"
+      }
+    ]
+  },
+  "metalRegression": {
+    "at": "2026-12-17T08:38:52.708Z",
+    "checks": [
+      "Palette created a live native object in a new personal .wa",
+      "Pointer, wheel and automatic flight changed actual Metal eye, direction and FOV",
+      "Edit, night, full screen, orrery, walk and escape",
+      "CLI created the scene graph and listed the three saved wa.number/v1 links",
+      "Second canvas with live dusk input, separate Metal GPU and submission-rate metrics",
+      "Saved four distinct opening views and kept local camera movement out of the project",
+      "Saved and independently reopened the same .wa object",
+      "Both signal links and the saved lighting input resumed after restarting Electron",
+      "Four assigned opening cameras and their light settings survived the restart"
+    ],
+    "errors": [],
+    "day": 140,
+    "night": 74,
+    "solsticeNodeSha256": "067f05a743353795ff9b628039d338d8a98ac45a0a5688ced0f050c4f7464850"
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 900,
+    "r_frame_rate": "60/1",
+    "duration": "38.183333",
+    "nb_frames": "2291",
+    "bytes": 25986322,
+    "sha256": "e9bccdf0dcb4490bd77d46f940cab49e93b4b50565a5f6b85f3f6510aae80fc9",
+    "blackIntervalsOver50ms": 0,
+    "freezeIntervalsOnTourOver180ms": 0,
+    "capture": {
+      "version": "156.0.8078.4",
+      "invalidSize": 0,
+      "marks": [
+        {
+          "title": "gallery",
+          "seconds": 1.346
+        },
+        {
+          "title": "views",
+          "seconds": 1.853
+        },
+        {
+          "title": "황혼 0",
+          "seconds": 4.054
+        },
+        {
+          "title": "황혼 0.62",
+          "seconds": 6.319
+        },
+        {
+          "title": "안개 0.67",
+          "seconds": 7.563
+        },
+        {
+          "title": "안개 0.24",
+          "seconds": 8.448
+        },
+        {
+          "title": "구름 0.88",
+          "seconds": 9.396
+        },
+        {
+          "title": "구름 0.39",
+          "seconds": 10.283
+        },
+        {
+          "title": "바람 0.82",
+          "seconds": 11.216
+        },
+        {
+          "title": "황혼 1",
+          "seconds": 12.782
+        },
+        {
+          "title": "등불 0.04",
+          "seconds": 14.364
+        },
+        {
+          "title": "등불 0.9",
+          "seconds": 15.414
+        },
+        {
+          "title": "full",
+          "seconds": 16.346
+        },
+        {
+          "title": "tour",
+          "seconds": 17.449
+        },
+        {
+          "title": "end",
+          "seconds": 38.174
+        }
+      ],
+      "frames": 2009,
+      "duration": 38.165129,
+      "tourFrames": 1243,
+      "maximumTourFrameGap": 0.016668,
+      "errors": []
+    }
+  },
+  "webE2E": {
+    "target": "role-templates ade-solstice",
+    "isolatedBuildCopy": true,
+    "startTime": "2026-12-17T08:36:50.632Z",
+    "duration": 277511.172,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

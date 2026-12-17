@@ -1,5 +1,11 @@
 import type { CanvasObject } from "./document";
-import { aroundStack, socket, stacked, wirePath } from "./ade/channels/curve";
+import {
+  aroundStack,
+  controlPath,
+  socket,
+  stacked,
+  wirePath,
+} from "./ade/channels/curve";
 export type InkPoint = { x: number; y: number };
 export const MAX_INK_POINTS = 2048;
 /** Native pointer samples become ordinary editable path points; no fitting algorithm is substituted. */
@@ -76,6 +82,16 @@ export function connectorGeometry(
         ? lookup.get(object.data.toId)
         : undefined;
   const generated = object.data.adeGenerated === true;
+  if (
+    generated &&
+    object.data.channel &&
+    from &&
+    to &&
+    object.data.channelLayout
+  ) {
+    const path = controlPath(from, to, object.data.channelLayout);
+    if (path) return path;
+  }
   const vertical = !!(
     (generated || object.data.channel) &&
     from &&

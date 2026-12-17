@@ -66,26 +66,31 @@ export default function progressiveFrameAssets(): Plugin {
   const virtual = "virtual:progressive-frame-runtime";
   const portable = "virtual:ade-app-runtime";
   const react = "virtual:wa-html-react-runtime";
+  const level = "virtual:wa-level-runtime";
   const root = fileURLToPath(new URL("../../", import.meta.url));
   return {
     name: "workanything-progressive-frame",
     resolveId(id) {
-      if (id === virtual || id === portable || id === react) return `\0${id}`;
+      if (id === virtual || id === portable || id === react || id === level)
+        return `\0${id}`;
     },
     async load(id) {
       const app = id === `\0${portable}`;
       const htmlReact = id === `\0${react}`;
-      if (!app && !htmlReact && id !== `\0${virtual}`) return;
+      const scene = id === `\0${level}`;
+      if (!scene && !app && !htmlReact && id !== `\0${virtual}`) return;
       const result = await build({
         absWorkingDir: root,
         entryPoints: [
           fileURLToPath(
             new URL(
-              htmlReact
-                ? "./src/ade/live/reactRuntime.ts"
-                : app
-                  ? "./src/ade/export/offline.ts"
-                  : "./src/progressive-frame.tsx",
+              scene
+                ? "./src/ade/levels/frame.ts"
+                : htmlReact
+                  ? "./src/ade/live/reactRuntime.ts"
+                  : app
+                    ? "./src/ade/export/offline.ts"
+                    : "./src/progressive-frame.tsx",
               import.meta.url,
             ),
           ),
@@ -107,7 +112,8 @@ export default function progressiveFrameAssets(): Plugin {
       const inputs = Object.keys(
         Object.values(result.metafile.outputs)[0].inputs,
       );
-      const notices = app || htmlReact ? await thirdParty(root, inputs) : "";
+      const notices =
+        scene || app || htmlReact ? await thirdParty(root, inputs) : "";
       return `export default ${JSON.stringify(source)};export const notices=${JSON.stringify(notices)};`;
     },
   };

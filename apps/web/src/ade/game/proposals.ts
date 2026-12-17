@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { canonical } from "../model";
 import type { Balance } from "./garden";
+import type { TrialPlan } from "./trialPlan";
 import { variants, variantSchema, type Variant } from "./experiment";
 export const comparisonLabels = {
   domain: "직접 조정",
@@ -45,8 +46,9 @@ export function proposals(plan: Plan, base: Balance, seed: unknown): Variant[] {
 export function propose(
   mode: Exclude<keyof typeof comparisonLabels, "agent">,
   base: Balance,
+  plan?: TrialPlan,
 ) {
-  if (mode === "domain") return variants(base);
+  if (mode === "domain") return variants(base, plan);
   return [
     {
       label: "A · 한계 체력",

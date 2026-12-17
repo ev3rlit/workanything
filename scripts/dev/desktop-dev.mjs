@@ -18,7 +18,13 @@ const require = createRequire(import.meta.url);
 const templates = process.argv[2] === "templates";
 const demo = templates || process.argv[2] === "solstice";
 const demoName = templates ? "canvas-templates" : "solstice";
-const demoDir = path.join(root, ".analysis", demoName, "demo");
+// Keep already edited Metal demo files and their profile available.
+const demoDir = path.join(
+  root,
+  ".analysis",
+  demoName,
+  templates ? "demo-three" : "demo",
+);
 const project = path.join(demoDir, templates ? "Studio.wa" : "천문항.wa");
 if (demo) {
   if (!templates && process.platform !== "darwin")
@@ -30,7 +36,7 @@ if (demo) {
         root,
         "examples",
         demoName,
-        templates ? "Studio.wa" : "Solstice.wa",
+        templates ? "Templates.wa" : "Solstice.wa",
       ),
       project,
       constants.COPYFILE_EXCL,
@@ -111,7 +117,7 @@ try {
   else if (result.code !== 0)
     throw new Error(`Rust 빌드 실패 (${result.code ?? result.signal})`);
   else {
-    buildSolstice();
+    if (!templates) buildSolstice();
     const selectedPort =
       process.env.WA_DEV_PORT === undefined ? await availablePort(port) : port;
     vite = await createServer({

@@ -1,5 +1,6 @@
 import { _electron as electron, expect } from "@playwright/test";
 import assert from "node:assert/strict";
+import { examples, editTemplate, replayEdits } from "./template-edits.mjs";
 import { preview } from "vite";
 import { buildSolstice } from "./solstice-build.mjs";
 import { execFile } from "node:child_process";
@@ -22,13 +23,17 @@ const file = path.join(
   output,
   mode === "templates" ? "Studio.wa" : "천문항.wa",
 );
-assert.equal(process.platform, "darwin");
+if (mode !== "templates") assert.equal(process.platform, "darwin");
 const measuring = ["soak", "performance", "video", "trace"].includes(mode);
 assert(["canvas", "packaged", "templates"].includes(mode) || measuring);
 await mkdir(output, { recursive: true, mode: 0o700 });
 console.log(output);
 let app, page, canvas, web, executablePath;
-let cliPath = path.join(root, "target/debug/wa");
+let cliPath = path.join(
+  root,
+  "target/debug",
+  process.platform === "win32" ? "wa.exe" : "wa",
+);
 const errors = [];
 const evidence = {
   at: new Date().toISOString(),
@@ -322,11 +327,15 @@ async function templates() {
   const created = new Map();
   const lighting = "레벨 조명";
   const release = "출시 일정과 비용";
-  const ready = (light) =>
-    galleryReady([
-      [-20.3, 39, light],
-      [-9.9, 33, light],
-    ]);
+  const ready = async (light) => {
+    for (const name of ["overlook", "bridge"]) {
+      await expect(
+        surface().locator('canvas[data-harbor="' + name + '"][data-live]'),
+      ).toHaveAttribute("data-dusk", String(light), { timeout: 30000 });
+    }
+    await expect(surface().locator("canvas[data-solstice]")).toHaveCount(0);
+    assert.equal(await app.evaluate(() => globalThis.solsticeEvents.length), 0);
+  };
   const metric = () =>
     surface()
       .getByRole("group", { name: "작업일", exact: true })
@@ -384,17 +393,32 @@ async function templates() {
   }
   await add(release, 5);
   await expect(metric()).toHaveText("16 일");
-  const id = await add(lighting, 3);
+  const id = await add(lighting, 7);
+  const scenes = (await cli("canvas", "show", id)).objects
+    .map((object) => object.data?.ade)
+    .filter((data) => data?.renderer === "three");
+  assert.equal(scenes.length, 2);
+  for (const { levelSource } of scenes) {
+    assert.equal(levelSource.version, 1);
+    assert.equal(Object.keys(levelSource.files).length, 14);
+    assert.equal(JSON.parse(levelSource.files["settings.json"]).exposure, 1);
+    assert.match(levelSource.files["renderer.ts"], /createHarbor/);
+    assert.match(levelSource.files["grade.ts"], /gl_FragColor/);
+    assert.ok(levelSource.files["camera.ts"].length);
+  }
+  mark("Read both editable level source sets from the project via CLI");
   mark(
     "Created six canvases via the desktop gallery and read each back with the project CLI",
   );
   const { links } = await cli("ade", "channels", "--canvas", id);
-  assert.deepEqual(
-    links.map((l) => l.input),
-    ["dusk", "dusk"],
-  );
+  assert.equal(links.length, 10);
   assert.equal(new Set(links.map((l) => l.target)).size, 2);
-  assert.equal(new Set(links.map((l) => l.source)).size, 1);
+  assert.equal(new Set(links.map((l) => l.source)).size, 5);
+  for (const key of ["dusk", "clouds", "wind", "fog", "lights"]) {
+    const connected = links.filter((l) => l.input === key);
+    assert.equal(new Set(connected.map((l) => l.target)).size, 2);
+    assert.equal(new Set(connected.map((l) => l.source)).size, 1);
+  }
   // The only non-template canvas is the empty one created by the new
   // project dialog above. Remove it through this temporary project's owner.
   const [project] = await call("listProjectFiles");
@@ -411,6 +435,22 @@ async function templates() {
   // Keep the distributable sample at the gallery defaults. Exercise edits
   // on the separate working copy, including a restart in a different profile.
   await launch(true, release);
+  for (const name of examples) {
+    await button("문서함으로").click();
+    await button("템플릿…").click();
+    await button(name + "로 시작").click();
+    await expect(page.locator(".canvas-title:visible")).toHaveText(name);
+    await stored();
+    const item = (await list()).find((c) => c.title === name);
+    assert(item);
+    created.set(name, item.id);
+  }
+  await app.close();
+  app = undefined;
+  const collection = path.join(output, "sample", "Templates.wa");
+  await copyFile(file, collection);
+  evidence.hashes["Templates.wa"] = await sha(collection);
+  await launch(true, release);
   await expect(metric()).toHaveText("16 일");
   await page.getByRole("slider", { name: "투입 인원" }).press("Home");
   await expect(metric()).toHaveText("25 일");
@@ -425,7 +465,7 @@ async function templates() {
     await ready(value);
     await stored();
     const img = await shot(name);
-    const live = surface().locator("canvas[data-solstice][data-live]");
+    const live = surface().locator("canvas[data-harbor][data-live]");
     return Promise.all([
       brightness(img, live.nth(0)),
       brightness(img, live.nth(1)),
@@ -437,10 +477,57 @@ async function templates() {
   for (const i of [0, 1])
     assert(
       day[i] > dusk[i] + 30,
-      "Each Metal viewport must respond to its input",
+      "Each Three.js viewport must respond to its input",
     );
   mark(
-    "Both distinct Metal cameras followed the saved lighting input in native frame events and captured pixels",
+    "Two Three.js cameras responded to the saved lighting input in captured pixels without native frame events",
+  );
+  // An agent writes a revision-guarded data patch. The owner keeps control
+  // of the run decision and of each signal grant on this device.
+  const before = await cli("canvas", "show", id);
+  const overlook = before.objects.find((o) => o.data?.ade?.view === "overlook");
+  const changes = structuredClone(overlook.data);
+  const files = changes.ade.levelSource.files;
+  files["settings.json"] = JSON.stringify({
+    ...JSON.parse(files["settings.json"]),
+    tint: [0.1, 0.5, 1],
+  });
+  evidence.agentEdits = [await editTemplate(cli, output, id)];
+  const after = await cli("canvas", "show", id);
+  assert.notEqual(after.revision, before.revision);
+  for (const obj of before.objects)
+    assert.deepEqual(
+      after.objects.find((o) => o.id === obj.id)?.data,
+      obj.id === overlook.id ? changes : obj.data,
+    );
+  const runEdited = async () => {
+    const level = surface()
+      .locator('[data-ade="solstice"]')
+      .filter({ has: page.getByRole("status") });
+    await expect(level).toContainText("수정된 소스", { timeout: 25000 });
+    await expect(surface().locator("canvas[data-live]")).toHaveCount(1);
+    await level.click();
+    await expect(button("레벨 소스")).toHaveCount(0);
+    await button("레벨 실행").click();
+    await expect(
+      surface().locator('canvas[data-harbor="overlook"][data-live]'),
+    ).toHaveAttribute("data-dusk", "0.35", { timeout: 30000 });
+    await expect(
+      surface().locator('canvas[data-harbor="bridge"][data-live]'),
+    ).toHaveAttribute("data-dusk", "1");
+  };
+  await runEdited();
+  await shot("templates-agent");
+  await button("문서함으로").click();
+  for (const target of created.values()) {
+    if (target !== id)
+      evidence.agentEdits.push(await editTemplate(cli, output, target));
+  }
+  assert.equal(new Set(evidence.agentEdits).size, 11);
+  assert.equal(await sha(collection), evidence.hashes["Templates.wa"]);
+  mark("Applied isolated CLI edits and read back all eleven gallery templates");
+  mark(
+    "A CLI agent changed only the overlook. The user started it without an editor or a rebuild",
   );
   await app.close();
   app = undefined;
@@ -449,9 +536,9 @@ async function templates() {
   assert.equal(all.length, created.size);
   for (const [title, id] of created)
     assert(all.some((c) => c.id === id && c.title === title));
-  await ready(1);
+  await runEdited();
   await shot("templates-fresh");
-  for (const level of await surface().locator("canvas[data-solstice]").all())
+  for (const level of await surface().locator("canvas[data-harbor]").all())
     await expect(level).toBeInViewport({ ratio: 0.99, timeout: 3500 });
   await expect(page.getByRole("slider", { name: "황혼" })).toHaveValue("1");
   await button("문서함으로").click();
@@ -466,6 +553,22 @@ async function templates() {
   ]) {
     await button("문서함으로").click();
     await openCanvas(name);
+    if (name === "플레이 테스트") {
+      await expect(page.getByRole("slider", { name: "이동 속도" })).toHaveValue(
+        "4.2",
+      );
+    } else if (name === "밸런스 실험") {
+      await expect(surface().locator(".trial-inputs")).toContainText("1255");
+    } else {
+      for (const screen of await surface().locator(".object-ui-design").all()) {
+        await expect(
+          screen.frameLocator("iframe").getByRole("heading", {
+            name: name === "예약 흐름" ? "오후의 잔향" : "새벽의 잔향",
+            exact: true,
+          }),
+        ).toBeVisible();
+      }
+    }
     const nodes = surface().locator(".canvas-object");
     await expect(nodes).toHaveCount(n);
     for (const item of await nodes.all())
@@ -477,7 +580,13 @@ async function templates() {
   await stored();
   assert.equal(await sha(sample), evidence.hashes["Studio.wa"]);
   mark(
-    "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits",
+    "A fresh Electron profile found eleven canvases and recovered the edits in all six role workspaces",
+  );
+  await replayEdits(page, expect, openCanvas, shot);
+  await stored();
+  assert.equal(await sha(collection), evidence.hashes["Templates.wa"]);
+  mark(
+    "Rendered five edited examples, ran both games, and completed four groups of 40 trials",
   );
 }
 async function makeGallery() {
@@ -599,6 +708,8 @@ async function launch(open = false, first = title, userData = profile) {
     const gpu = app.getGPUFeatureStatus();
     return {
       electron: process.versions.electron,
+      platform: process.platform,
+      webgl: gpu.webgl,
       webgpu: gpu.webgpu,
       compositing: gpu.gpu_compositing,
       sandbox: view.getLastWebPreferences().sandbox,
@@ -608,8 +719,9 @@ async function launch(open = false, first = title, userData = profile) {
   console.log(info);
   assert.equal(info.packaged, !!executablePath);
   assert.equal(info.sandbox, true);
-  assert.equal(info.webgpu, "enabled");
   evidence.desktop = info;
+  if (mode === "templates") return;
+  assert.equal(info.webgpu, "enabled");
   assert(
     await page.evaluate(
       () => typeof window.workanythingSolstice?.draw === "function",
@@ -751,7 +863,8 @@ try {
       evidence.hashes[f] = await sha(path.join(resources, f));
     }
   } else {
-    evidence.hashes["solstice.node"] = await sha(buildSolstice());
+    if (mode !== "templates")
+      evidence.hashes["solstice.node"] = await sha(buildSolstice());
     web = await preview({
       root: path.join(root, "apps/web"),
       configFile: path.join(root, "apps/web/vite.config.ts"),

@@ -1,7 +1,8 @@
 import { createDataObject, tableFromCsv } from "../dataObjects";
 import { block, link } from "./model";
 import type { CanvasObject } from "../document";
-import { exampleSource } from "./game/entry";
+import { exampleSource, gardenData } from "./game/entry";
+import { initialTrialPlan } from "./game/trialPlan";
 
 export const initialBalance =
   "id,hp,atk,def,speed\nkeeper,1200,150,80,3.2\necho,980,162,72,1.85";
@@ -68,7 +69,7 @@ export function gameProject(viewport?: {
     1020,
     68,
     4,
-    { sourceId: table.id, entryId: entry.id, engine: "three", seed: 7341 },
+    gardenData(table.id, entry.id),
     "달빛 정원",
   );
   const sim = block(
@@ -76,7 +77,7 @@ export function gameProject(viewport?: {
     1020,
     696,
     5,
-    { sourceId: table.id, targetId: game.id },
+    { sourceId: table.id, targetId: game.id, trialPlan: initialTrialPlan() },
     "전투 실험실",
   );
   // Arrange only newly authored items. Later viewport changes never move them.

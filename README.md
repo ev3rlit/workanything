@@ -38,7 +38,7 @@ npx skills add https://github.com/ev3rlit/workanything --skill workanything -g
 
 UI 시안은 앱 테마와 독립된 [사용자 스타일·이미지·반응형 배치](docs/features/progressive-ui/presentation.md)를 문서에 저장한다. Play에서 원본 크기와 여러 너비·창 너비를 비교할 수 있으며, 하루장 예제로 실제 배치와 이미지 표시를 검사한다.
 
-개인 프로젝트를 열고 **템플릿…**을 누르면 [게임 개발자·기획자·UI 개발자용 캔버스](docs/features/canvas-ade/templates.md)를 하나씩 만들 수 있다. `task ade:templates`는 [Studio.wa](examples/canvas-templates/README.md)의 작업 복사본을 별도 데스크톱 프로필에서 연다. **새 캔버스**와 기존 shadcn/ui 쇼케이스 등 다섯 예제도 그대로 사용할 수 있다.
+프로젝트에서 **템플릿…**을 누르면 직군별 캔버스 6종과 추가 예제 5종을 만들 수 있다. [Templates.wa](examples/canvas-templates/Templates.wa)에는 11종이 모두 들어 있다. [에이전트가 사본의 데이터와 원문을 수정](docs/features/canvas-ade/templates.md#에이전트로-11종-수정하기)하면 앱을 다시 빌드하지 않고 결과를 확인할 수 있다. [Three.js 천문항 II의 낮과 밤](docs/screenshots/harbor-2026-12-17/README.md)도 비교할 수 있다. 개발 환경에서는 `task ade:templates`로 [작업 복사본](examples/canvas-templates/README.md)을 연다.
 
 [Git 제외 목록](docs/development/source-control.md)과 [검사·빌드·게시를 분리한 데스크톱 릴리즈](docs/development/releases.md)를 제공한다. `v*` 태그 push 시 Taskfile을 통해 Electron 앱을 빌드하고 완성된 산출물을 GitHub Release로 게시한다. 이번 `v0.1.0-rc.2`은 macOS ARM64만 배포한다.
 

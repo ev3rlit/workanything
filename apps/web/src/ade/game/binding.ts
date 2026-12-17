@@ -105,7 +105,9 @@ export function sourceFor(objects: CanvasObject[], game?: CanvasObject) {
   const entry = objects.find((o) => o.id === data.entryId);
   if (data.entryId && entry?.kind !== "code")
     throw Error("TypeScript 진입점 연결이 끊겼습니다.");
-  const source = entry?.text ?? exampleSource;
+  const source = entry?.text ?? data.gameSource ?? exampleSource;
+  if (typeof source !== "string" || !source.trim())
+    throw Error("게임 규칙 원문을 확인하세요.");
   const design = designSchema.parse(data.design ?? defaultDesign);
   const seed = data.seed ?? 7341;
   const overrides = data.parameters ?? {};

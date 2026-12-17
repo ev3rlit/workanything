@@ -138,36 +138,7 @@ export function changes(base: Balance, next: Balance) {
       .map((field) => ({ side, field, value: next[side][field] })),
   );
 }
-export function variants(base: Balance): Variant[] {
-  const { hp, atk, def, speed } = base.keeper;
-  return [
-    {
-      label: "A · 여유 체력",
-      balance: {
-        ...base,
-        keeper: { ...base.keeper, hp: hp > 4970 ? hp - 30 : hp + 30 },
-      },
-    },
-    {
-      label: "B · 방어",
-      balance: {
-        ...base,
-        keeper: { ...base.keeper, def: def > 395 ? def - 5 : def + 5 },
-      },
-    },
-    {
-      label: "C · 빠른 돌파",
-      balance: {
-        ...base,
-        keeper: {
-          ...base.keeper,
-          atk: atk > 496 ? atk - 4 : atk + 4,
-          speed: speed > 7.8 ? speed - 0.2 : Number((speed + 0.2).toFixed(3)),
-        },
-      },
-    },
-  ];
-}
+export { variants } from "./trialPlan";
 export async function runTrial(
   request: Trial,
   signal: AbortSignal,

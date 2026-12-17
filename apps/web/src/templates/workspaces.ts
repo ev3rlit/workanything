@@ -1,7 +1,11 @@
 import type { CanvasObject } from "../document";
 import { createDataObject, tableFromCsv } from "../dataObjects";
 import { block, link } from "../ade/model";
+import { initialLevelSource } from "../ade/levels/source";
+import { lightingPlugin } from "../ade/levelPlugins";
 import { initialBalance } from "../ade/template";
+import { gardenData } from "../ade/game/entry";
+import { initialTrialPlan } from "../ade/game/trialPlan";
 import { cable } from "../ade/channels/contracts";
 import { requirements } from "../ade/planning/schedule";
 import type { RoleId } from "./catalog";
@@ -57,14 +61,7 @@ function gameWorkspace(mode: "game-playtest" | "plan-balance", view: View) {
   table.data.tablePreview = "values";
   const width = small ? 416 : balance ? 672 : 800;
   const game = size(
-    block(
-      "game",
-      0,
-      0,
-      2,
-      { sourceId: table.id, engine: "three", seed: 7341 },
-      "달빛 정원",
-    ),
+    block("game", 0, 0, 2, gardenData(table.id), "달빛 정원"),
     width,
     (width * 9) / 16,
   );
@@ -75,7 +72,11 @@ function gameWorkspace(mode: "game-playtest" | "plan-balance", view: View) {
         0,
         0,
         3,
-        { sourceId: table.id, targetId: game.id },
+        {
+          sourceId: table.id,
+          targetId: game.id,
+          trialPlan: initialTrialPlan(),
+        },
         "승률 비교",
       ),
       390,
@@ -122,42 +123,41 @@ function gameWorkspace(mode: "game-playtest" | "plan-balance", view: View) {
 }
 
 function lighting(view: View) {
-  const small = view.width < 780 || view.height < 515;
-  const stacked = view.width < view.height;
-  const width = small ? 400 : 720;
-  const scene = (shot: string, title: string, z: number) =>
+  const { cameras, dials, layout } = lightingPlugin.template(view);
+  const views = cameras.map(({ view, title, x, y, width, height }, i) =>
     size(
-      block("solstice", 0, 0, z, { view: shot }, title),
+      block(
+        "solstice",
+        x,
+        y,
+        i + 1,
+        {
+          view,
+          renderer: lightingPlugin.renderer,
+          levelSource: initialLevelSource(),
+        },
+        title,
+      ),
       width,
-      (width * 9) / 16,
-    );
-  const harbor = scene("overlook", "천문항 · 전망대", 1);
-  const bridge = scene("bridge", "천문항 · 다리", 2);
-  const dusk = block(
-    "parameter",
-    0,
-    0,
-    3,
-    { min: 0, max: 1, step: 0.01, value: 0.35 },
-    "황혼",
+      height,
+    ),
   );
-  const items = [harbor, bridge, dusk];
-  if (stacked) {
-    dusk.width = small ? 292 : 398;
-    dusk.x = (width - dusk.width) / 2;
-    dusk.y = harbor.height + 48;
-    bridge.y = dusk.y + dusk.height + 48;
-  } else {
-    bridge.x = width + 40;
-    dusk.width = 380;
-    dusk.x = (bridge.x + width - dusk.width) / 2;
-    dusk.y = harbor.height + (small ? 42 : 84);
-  }
-  return [
-    ...items,
-    cable(dusk, harbor, "value", "dusk"),
-    cable(dusk, bridge, "value", "dusk"),
-  ];
+  const parameters = dials.map(
+    ({ key: _, title, x, y, width, height, ...range }, i) =>
+      size(
+        block("parameter", x, y, views.length + i + 1, range, title),
+        width,
+        height,
+      ),
+  );
+  const links = parameters.flatMap((dial, i) =>
+    views.map((target) => {
+      const wire = cable(dial, target, "value", dials[i].key);
+      wire.data.channelLayout = layout;
+      return wire;
+    }),
+  );
+  return [...views, ...parameters, ...links];
 }
 
 function release(view: View) {

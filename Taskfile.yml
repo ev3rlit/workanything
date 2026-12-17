@@ -51,8 +51,14 @@ tasks:
     cmds:
       - node scripts/dev/ade-team-e2e.mjs
 
+  build:harbor-plugin:
+    desc: 천문항 II 개인·팀 확장 JSON 패키지 생성
+    cmds:
+      - node node_modules/typescript/bin/tsc -p packages/harbor-plugin
+      - node scripts/dev/package-harbor.mjs
+
   ade:templates:
-    desc: 별도 Electron 개발 프로필에서 직군별 캔버스 여섯 개가 든 Studio.wa 작업 복사본 열기
+    desc: 별도 Electron 개발 프로필에서 11종 템플릿 프로젝트의 작업 복사본 열기 (기존 복사본 유지)
     cmds:
       - node scripts/dev/desktop-dev.mjs templates
 
@@ -67,7 +73,7 @@ tasks:
       - node scripts/dev/solstice-build.mjs frame
 
   test:ade:solstice:
-    desc: macOS Electron 천문항 추가·조작·저장·다시 열기 (-- templates로 직군별 예제 생성과 검사)
+    desc: macOS Metal 천문항 검사 (-- templates는 Windows·macOS용 Three.js 직군별 예제 생성과 검사)
     cmds:
       - node --experimental-strip-types scripts/dev/solstice-build.mjs test
       - node scripts/dev/solstice-e2e.mjs

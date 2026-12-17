@@ -285,6 +285,7 @@ export function Preview({
       object.height >= 230 ? (
         <Suspense fallback={null}>
           <TrialInputs
+            plan={data.trialPlan}
             game={objects.find((o) => o.id === data.targetId)}
             objects={objects}
           />

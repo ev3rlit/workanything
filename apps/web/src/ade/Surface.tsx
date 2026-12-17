@@ -35,6 +35,7 @@ const AgentResult = lazy(() => import("./agent/Result"));
 const ContactSheet = lazy(() =>
   import("./agent/ImageSet").then((m) => ({ default: m.ContactSheet })),
 );
+const LevelPluginView = lazy(() => import("./LevelPluginView"));
 const panels: Partial<Record<Tool, ComponentType<SurfaceProps>>> = {
   architecture: lazy(() => import("./architecture/Architecture")),
   scenario: lazy(() => import("./scenarios/Scenario")),
@@ -163,7 +164,10 @@ export default function Surface({
         <pre>{object.text}</pre>
       </details>
     );
-  const Panel = panels[data.tool];
+  const Panel =
+    data.tool === "solstice" && data.renderer !== undefined
+      ? LevelPluginView
+      : panels[data.tool];
   const Icon = icons[data.tool as keyof typeof icons] ?? Blocks;
   const compact = zoom < 0.42 && !editing && !full;
   const level = full

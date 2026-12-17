@@ -75,6 +75,7 @@ import { extendCanvas, extensions } from "./extend";
 import { useEdgePan } from "./edgePan";
 import { stacked, wirePath } from "./curve";
 import { matchName } from "../search";
+import { LevelFiles, LevelRun } from "../levels/Controls";
 import "./tools.css";
 
 const HtmlControls = lazy(() => import("../live/HtmlControls"));
@@ -844,6 +845,9 @@ export default function Tools(props: ToolProps) {
               <Pencil size={16} />
             </button>
           )}
+          {self?.tool === "solstice" && self.renderer === "three" ? (
+            <LevelRun key={item.id} session={session} item={item} />
+          ) : null}
           {picker}
           {self ? (
             <button
@@ -882,6 +886,15 @@ export default function Tools(props: ToolProps) {
           >
             {(close) => (
               <>
+                {self?.tool === "solstice" && self.renderer === "three" && (
+                  <LevelFiles
+                    key={item.id}
+                    session={session}
+                    item={item}
+                    close={close}
+                    report={fail}
+                  />
+                )}
                 {html ? (
                   <button
                     onClick={() => {

@@ -18,6 +18,11 @@ async function offlineShell(directory) {
     for(const dependency of [...(item.imports??[]),...(item.dynamicImports??[])])visit(dependency);
   };
   for(const [key,item]of Object.entries(manifest))if(item.isEntry)visit(key);
+  // Vite emits the compiler as a standalone worker outside the page import
+  // graph. A level opened offline still needs to compile its project sources.
+  const compiler=(await readdir(path.join(directory,'assets'))).filter(name=>/^compile\.worker-[\w-]+\.js$/.test(name));
+  assert.equal(compiler.length,1,'레벨 소스 컴파일러가 하나 필요합니다.');
+  assets.add('/assets/'+compiler[0]);
   assert(assets.size>0,'앱 entry가 없습니다');
   let bytes=0;for(const file of assets)bytes+=(await readFile(path.join(directory,file.slice(1)))).length;
   const shell={version:sha(await readFile(path.join(directory,'index.html'))).slice(0,24),assets:[...assets].sort(),bytes};

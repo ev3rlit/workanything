@@ -10,12 +10,14 @@
     "apps/compute-host",
     "apps/native-host",
     "packages/ade-sdk",
+    "packages/harbor-camera",
+    "packages/harbor-plugin",
     "packages/personal-bridge",
     "apps/mobile"
   ],
   "scripts": {
-    "fmt": "prettier --check apps/web/src apps/web/tests apps/web/*.ts apps/web/*.json apps/web/index.html package.json \"apps/desktop/*.{cjs,js,json,css,html}\" \"apps/desktop/tests/*.cjs\" \"apps/compute-host/{,tests/}*.{mjs,ts,json}\" \"apps/native-host/*.{cjs,mjs,js,json,css,html}\" \"apps/native-host/tests/*.cjs\" \"apps/ide-host/*.{mjs,mts}\" \"apps/ide-host/tests/*.mjs\"",
-    "fmt:write": "prettier --write apps/web/src apps/web/tests apps/web/*.ts apps/web/*.json apps/web/index.html package.json \"apps/desktop/*.{cjs,js,json,css,html}\" \"apps/desktop/tests/*.cjs\" \"apps/compute-host/{,tests/}*.{mjs,ts,json}\" \"apps/native-host/*.{cjs,mjs,js,json,css,html}\" \"apps/native-host/tests/*.cjs\" \"apps/ide-host/*.{mjs,mts}\" \"apps/ide-host/tests/*.mjs\"",
+    "fmt": "prettier --check apps/web/src apps/web/tests apps/web/*.ts apps/web/*.json apps/web/index.html package.json packages/harbor-camera packages/harbor-plugin scripts/dev/package-harbor.mjs \"apps/desktop/*.{cjs,js,json,css,html}\" \"apps/desktop/tests/*.cjs\" \"apps/compute-host/{,tests/}*.{mjs,ts,json}\" \"apps/native-host/*.{cjs,mjs,js,json,css,html}\" \"apps/native-host/tests/*.cjs\" \"apps/ide-host/*.{mjs,mts}\" \"apps/ide-host/tests/*.mjs\"",
+    "fmt:write": "prettier --write apps/web/src apps/web/tests apps/web/*.ts apps/web/*.json apps/web/index.html package.json packages/harbor-camera packages/harbor-plugin scripts/dev/package-harbor.mjs \"apps/desktop/*.{cjs,js,json,css,html}\" \"apps/desktop/tests/*.cjs\" \"apps/compute-host/{,tests/}*.{mjs,ts,json}\" \"apps/native-host/*.{cjs,mjs,js,json,css,html}\" \"apps/native-host/tests/*.cjs\" \"apps/ide-host/*.{mjs,mts}\" \"apps/ide-host/tests/*.mjs\"",
     "dev": "npm run dev --workspace @workanything/web",
     "build": "npm run build --workspace @workanything/web",
     "lint": "npm run lint --workspace @workanything/web",

@@ -4,8 +4,7 @@ import CanvasTemplateThumbnail from "../CanvasTemplateThumbnail";
 import { isRoleTemplate, roles, type RoleId } from "./catalog";
 import { scorePath } from "./score";
 import garden from "./garden.jpg";
-import harbor from "../ade/solstice/bridge.jpg";
-import dusk from "../ade/solstice/bridge-dusk.jpg";
+import { lightingPlugin } from "../ade/levelPlugins";
 import "./gallery.css";
 
 type Choice = (typeof CANVAS_TEMPLATES)[number];
@@ -27,8 +26,12 @@ function Preview({ id }: { id: RoleId }) {
     case "game-lighting":
       return (
         <>
-          <img src={harbor} alt="" />
-          <img className="role-dusk" src={dusk} alt="" />
+          <img src={lightingPlugin.preview.bridge} alt="" />
+          <img
+            className="role-dusk"
+            src={lightingPlugin.preview.night}
+            alt=""
+          />
         </>
       );
     case "plan-release":
@@ -135,10 +138,6 @@ function ChoiceTile({ item, ...props }: Props & { item: Choice }) {
   const { id, title, description } = item;
   const role = isRoleTemplate(id);
   const busy = props.busy === id;
-  const detail =
-    id === "game-lighting" && !window.workanythingSolstice
-      ? "정지 화면 비교 · 실시간 탐색은 macOS 앱에서"
-      : description;
   const content = (
     <>
       {role ? (
@@ -152,14 +151,14 @@ function ChoiceTile({ item, ...props }: Props & { item: Choice }) {
         <strong className="personal-template-title">
           {busy ? "캔버스 만드는 중…" : title}
         </strong>
-        <span className="personal-template-description">{detail}</span>
+        <span className="personal-template-description">{description}</span>
       </span>
     </>
   );
   if (props.selected !== undefined)
     return (
       <label
-        title={role ? undefined : detail}
+        title={role ? undefined : description}
         className={
           "canvas-template-choice" + (props.selected === id ? " selected" : "")
         }
@@ -170,7 +169,7 @@ function ChoiceTile({ item, ...props }: Props & { item: Choice }) {
           name="canvas-template"
           value={id}
           aria-label={title}
-          aria-description={detail}
+          aria-description={description}
           checked={props.selected === id}
           onChange={() => props.onChoose(id)}
         />
@@ -182,10 +181,10 @@ function ChoiceTile({ item, ...props }: Props & { item: Choice }) {
       type="button"
       className={role ? "role-choice" : "personal-template-tile"}
       disabled={props.disabled}
-      title={role ? undefined : detail}
+      title={role ? undefined : description}
       aria-busy={busy}
       aria-label={role ? `${title} 캔버스 만들기` : `${title}로 시작`}
-      aria-description={detail}
+      aria-description={description}
       onClick={() => props.onChoose(id)}
     >
       {content}

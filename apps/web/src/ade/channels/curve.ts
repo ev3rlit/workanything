@@ -31,6 +31,34 @@ export function wirePath(
   return `M${a.x} ${a.y} C${c1.join(" ")},${c2.join(" ")},${b.x} ${b.y}`;
 }
 
+// Keep a row of shared controls clear of its own cables. For a pair of
+// columns, use the outside gutter while the edges are still aligned. Moving
+// a control next to a view restores ordinary sockets.
+export function controlPath(a: Rect, b: Rect, layout: unknown) {
+  if (layout !== "row" && layout !== "columns") return;
+  const down = a.y + a.height <= b.y;
+  if (!down && b.y + b.height > a.y) return;
+  const start = { x: a.x + a.width / 2, y: a.y + (down ? a.height : 0) };
+  const end = { x: b.x + b.width / 2, y: b.y + (down ? 0 : b.height) };
+  const mid = (start.y + end.y) / 2;
+  const label = { x: (start.x + end.x) / 2, y: mid - 10 };
+  if (layout === "row") {
+    return { start, end, label, vertical: true, d: wirePath(start, end, true) };
+  }
+  const left = a.x === b.x,
+    right = a.x + a.width === b.x + b.width;
+  if (left === right) return;
+  const sign = left ? -1 : 1;
+  start.x = left ? a.x : a.x + a.width;
+  start.y = a.y + a.height / 2;
+  end.x = left ? b.x : b.x + b.width;
+  end.y = b.y + b.height / 2;
+  const lane = start.x + sign * 22,
+    turn = down ? 20 : -20;
+  const d = `M${start.x} ${start.y} Q${lane} ${start.y} ${lane} ${start.y + turn} V${end.y - turn} Q${lane} ${end.y} ${end.x} ${end.y}`;
+  return { start, end, label: { x: lane, y: mid }, vertical: true, d };
+}
+
 /** A generated reference can skip several rows on a small screen. Use a side
  * lane rather than painting its path through the intermediate previews.
  * Channel endpoints remain tied to their draggable sockets. */

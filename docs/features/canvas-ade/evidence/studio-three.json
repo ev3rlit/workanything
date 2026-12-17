@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-17T08:13:33.195Z",
+  "mode": "templates",
+  "hashes": {
+    "offline-shell.json": "fdb9fd55c9c631a08d2df31a87adabd7c982916e7c658b5180e6399a8251dadd",
+    "templates.png": "ac08cda1f4ffa5dda929d7555c847223d781f9c4cb7a0de8c3f8ec0765baf51b",
+    "Studio.wa": "856550144613ca084da8be91a49eec70f42cc5e6519f8b6f82c5fcaa68a13129",
+    "templates-day.png": "914c6105f387ee5ad594dabd5607c80170658b89a7b8acd8ba6e4717bb248f2a",
+    "templates-dusk.png": "1be380681ecbff736046122e6a85ca94c9afcb00baa2aade32c0d1bcdefe91c6",
+    "templates-fresh.png": "96ebbb8c87c339a0fcddce5afb1d4d20b6d123d9e2f1596f3e7a4293f349f916",
+    "templates-reopened.png": "97947dea0d33f969573c946d1607b8722d5d35a407348da224e84755a0c7ab0b"
+  },
+  "checks": [
+    "Created six canvases via the desktop gallery and read each back with the project CLI",
+    "Two Three.js cameras responded to the saved lighting input in captured pixels without native frame events",
+    "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits"
+  ],
+  "errors": [],
+  "desktop": {
+    "electron": "44.9.2",
+    "platform": "darwin",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": false
+  },
+  "light": {
+    "day": [
+      147,
+      150
+    ],
+    "dusk": [
+      60,
+      68
+    ]
+  }
+}

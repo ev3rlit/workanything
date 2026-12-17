@@ -4,6 +4,8 @@
 
 ## 가장 중요한 제품 요구
 
+- **2026-12-17 편집 가능한 템플릿 데이터:** 사용자가 기본 예제를 자기 프로젝트에 복제하고 원문과 설정을 바꿔 앱 재빌드 없이 실행할 수 있어야 한다. [직군별 6종과 추가 예제 5종](docs/features/canvas-ade/templates.md)에 적용한다. `wa template inspect`로 사본을 읽고 `wa template edit`로 지정한 필드만 변경한다. 레벨 조명에 코드 편집기를 두지 않는다. 에이전트가 프로젝트에 보관된 화면별 원문을 수정하고 앱은 실행 환경을 제공한다. 수정본의 실행과 연결 허용은 기기에서 결정한다. 이전 예제를 열기만 해도 자동 변환하거나 덮어쓰지 않는다.
+
 - **2026-11-14 로컬 프로젝트 파일 방향:** 프로젝트 하나를 파일 하나에 저장하고 내부에 여러 캔버스를 둔다. 프로젝트 생성 시 기존 폴더 사용 / 새 프로젝트 파일을 선택할 수 있어야 한다. [구현 계획](docs/features/local-project-files/README.md)·[LPF TODO](docs/features/local-project-files/TODO.md)를 따른다. 프로젝트 목록 → 프로젝트 안의 캔버스 목록을 기본 탐색으로 사용한다. 현재 구현은 .wa SQLite v1과 폴더 내 workanything.wa를 사용하며 [실행 기록](docs/features/local-project-files/implementation.md)의 macOS 부분 인수·미실행 플랫폼을 구분한다. 기존 폴더 연결 근거만으로 프로젝트 파일 저장 완료를 판단하지 않는다. 기존 개인 저장·연결 파일·협업 경로를 보존하고 자동 변환·원본 삭제를 하지 않는다.
 
 - **2026-10-30 불필요한 UI 텍스트 금지:** 아이콘·색상 견본·배치·현재 화면만으로 의미가 충분히 전달되면 같은 뜻의 이름·설명·안내를 화면에 덧붙이지 않는다. 색상 견본 옆의 색 이름, 아이콘 옆의 자명한 동작명, 중복 제목, 선택을 유도하는 빈 상태 문구, 정상 저장 안내를 관성적으로 추가하지 않는다. 색상 선택은 **원형 견본 그리드 + 무지개 원형의 직접 색상 선택**을 기본으로 한다. 접근성 이름·키보드 포커스·필요할 때 표시하는 툴팁은 유지하며, 판단에 필요한 실제 상태·오류·복구 안내와 의미가 불명확한 기능의 필수 이름은 생략하지 않는다. 새 UI와 리뷰 모두에서 불필요한 가시 텍스트를 제거한다.
@@ -69,7 +71,8 @@ workanything/
 ├── apps/                     # 협업 UI와 데스크톱 호스트
 │   ├── rust-desktop/         # 보존하는 독립 egui/eframe Rust 클라이언트
 │   ├── web/                  # 주 React·TypeScript 개인 작업·협업 앱
-│   │   └── src/templates/    # 직군별 캔버스 목록·미리보기와 편집 가능한 초기 구성
+│   │   ├── src/templates/    # 직군별 캔버스 목록·미리보기와 편집 가능한 초기 구성
+│   │   └── src/ade/levels/   # 레벨 소스 복제·교환·격리 실행
 │   ├── ide-host/             # opt-in 별도 origin의 정적 웹 snapshot 읽기 호스트
 │   ├── desktop/              # Electron 셸·서버 수명·장치별 endpoint 설정
 │   │   └── solstice/         # macOS 천문항 오브젝트의 C++ 지형·이동과 Metal 렌더러
@@ -77,9 +80,11 @@ workanything/
 │   ├── browser-host/         # opt-in 격리 Chromium 세션·화면·입력 host
 │   ├── compute-host/         # 선택 실행 기기의 허용 작업·렌더 큐와 소유자 전용 API
 │   └── native-host/          # opt-in Linux X11 창 등록·캡처·단일 입력 담당 host
+├── packages/harbor-plugin/   # 천문항 II의 Three.js 장면·템플릿 구성과 설치용 확장
+├── packages/harbor-camera/   # 천문항과 천문항 II가 공유하는 카메라 이동
 ├── packages/ade-sdk/         # 오브젝트 채널 계약, 앱 독립 TS API와 호스트
 ├── examples/solstice/        # 천문항·조명과 메트릭·네 시점의 예제 .wa
-├── examples/canvas-templates/ # 게임 개발·기획·UI 작업 여섯 캔버스의 Studio.wa
+├── examples/canvas-templates/ # 11종을 담은 Templates.wa와 이전 Studio 예제
 ├── packages/personal-bridge/ # 앱 독립 TS 개인 저장 bridge 계약
 ├── skills/                   # 설치형 workanything 대표 스킬과 기존 기능별 에이전트 절차
 ├── deploy/                   # 소스 빌드 Docker·Compose·TLS·운영 절차
@@ -120,7 +125,8 @@ workanything/
 - `task deps`는 Rust·npm 의존성을 설치하며 최초 다운로드에는 네트워크를 사용한다. 캐시는 `.cache/cargo`·`.cache/npm`에 둔다. `fmt`, `lint`, `test`, `build`는 실제 Rust·웹 workspace를 검사한다. 웹의 해당 script가 없는 경우 SKIP을 성공 검증으로 표현하지 않는다.
 - 개발은 `task dev`, 빌드된 앱 실행은 `task build` 후 `task run`, CLI는 `task cli -- <인자>`를 사용한다. 기본 bind는 `127.0.0.1:4780`, 데이터는 `var/`다. `WA_BIND`, `WA_DATA_DIR`, `WA_WEB_DIR`로 설정한다. 서버가 저장 owner이며 앱·CLI는 SQLite 원본을 직접 덮어쓰지 않는다.
 - `task ade:solstice`는 별도 macOS 개발 프로필에서 [천문항](docs/features/canvas-ade/solstice.md) 예제의 작업 복사본을 연다. `task test:ade:solstice`로 실제 Electron 연결을 검사한다. 프로젝트에는 기기별 텍스처 핸들·실행 코드·경로를 넣지 않는다.
-- `task ade:templates`는 [직군별 캔버스](docs/features/canvas-ade/templates.md) 예제의 작업 복사본을 별도 개발 프로필에서 연다. `task test:ade:solstice -- templates`로 macOS의 새 프로젝트 생성·CLI 대조·두 프로필에서의 실시간 조명과 저장 복구를 검사한다.
+- `task build:harbor-plugin`은 [천문항 II](docs/features/canvas-ade/harbor-plugin.md)를 검사하고 개인 확장용 `.analysis/canvas-ade/harbor.json`을 만든다. 기본 레벨 조명의 소스 편집·실행에는 이 명령이 필요 없다. 더 보기에서 주고받는 원문은 `harbor.source.json`이다.
+- `task ade:templates`는 [직군별 캔버스](docs/features/canvas-ade/templates.md) 11종의 작업 복사본을 `.analysis/canvas-templates/demo-three/`에 둔다. 이전 `demo/`와 C++·Metal 천문항을 보존한다. `task test:ade:solstice -- templates`로 예제 생성·CLI 변경·두 프로필에서의 실행과 저장 복구를 검사한다. Windows와 macOS의 실기 결과를 구분한다.
 - 데스크톱 개발은 `task desktop:dev`로 현재 Electron 소스와 Vite 화면을 실행한다. Rust 서버·CLI만 debug로 증분 빌드하며 패키징하지 않는다. React·CSS는 즉시 반영하고 Rust·Electron 변경은 다시 실행한다. 기본 개발 프로필은 `.analysis/desktop-dev/profile/`이며 기존 패키지의 문서·설정과 분리한다. `WA_DEV_PORT`·`WA_DESKTOP_DEV_PROFILE`은 [개발 실행 절차](docs/development/desktop-dev.md)를 따른다.
 - macOS 로컬 앱 설치는 `task desktop:install`로 Rust 서버/CLI release·웹 빌드·패키징·응용 프로그램 폴더 설치를 연속 수행한다. 이번 실행의 manifest만 사용하며 실행 중인 앱은 강제 종료하지 않는다. 기본 `/Applications/WorkAnything.app`, 위치 변경·교체/복원·검사는 [설치 절차](docs/development/desktop-install.md)를 따른다.
 - 백업·복원은 서버를 정지한 뒤 `task backup -- --output PATH`, `task restore -- --input PATH`로 수행한다. 실행·배포·TLS·복구 범위는 [운영 절차](deploy/README.md)를 따른다.

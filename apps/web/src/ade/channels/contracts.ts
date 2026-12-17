@@ -17,6 +17,7 @@ import {
   type Port,
 } from "@workanything/ade-sdk";
 import { z } from "zod";
+import { levelPlugin } from "../levelPlugins";
 import { arrangeExample } from "./starter";
 import { planSchema } from "../architecture/plan";
 import {
@@ -310,15 +311,16 @@ export const gameEditorPorts = definePorts({
   outputs: {},
 });
 export function builtIn(o: CanvasObject): Definition | undefined {
-  switch (ade(o)?.tool) {
+  const data = ade(o);
+  switch (data?.tool) {
     case "model":
-      return ade(o)?.viewer ? viewPorts : modelPorts;
+      return data.viewer ? viewPorts : modelPorts;
     case "decision":
       return decisionPorts;
     case "architecture":
-      return ade(o)?.viewer ? spacePorts : floorPorts;
+      return data.viewer ? spacePorts : floorPorts;
     case "scenario":
-      return scenarios[scenarioMode(ade(o)?.scenario)];
+      return scenarios[scenarioMode(data.scenario)];
     case "laboratory":
       return studyPorts;
     case "timeline":
@@ -340,7 +342,9 @@ export function builtIn(o: CanvasObject): Definition | undefined {
     case "metric":
       return metricPorts;
     case "solstice":
-      return solsticePorts;
+      return data.renderer === undefined
+        ? solsticePorts
+        : levelPlugin(data)?.ports;
     case "game":
       return gamePorts;
     case "gameEditor":

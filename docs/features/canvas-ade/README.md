@@ -1,8 +1,10 @@
 # WorkAnything — The Agentic Canvas
 
-**[직군별 캔버스 템플릿](templates.md)**　프로젝트에서 **템플릿…**으로 작업 한 가지를 만든다. `task ade:templates`는 게임 개발자·기획자·UI 개발자가 써 볼 [여섯 캔버스](../../../examples/canvas-templates/README.md)를 별도 Electron 프로필로 연다.
+**[직군별 캔버스 템플릿](templates.md)**　프로젝트에서 **템플릿…**으로 작업 한 가지를 만든다. `task ade:templates`는 게임 개발자·기획자·UI 개발자가 써 볼 [직군별 6종과 추가 예제 5종](../../../examples/canvas-templates/README.md)를 별도 Electron 프로필로 연다.
 
 [기능별 구현과 검증 근거](acceptance.md) · [사용법과 실제 화면](ux.md) · [실기 인수 조건](devices.md) · [macOS Metal 성능 실험](metal-canvas.md)
+
+**[천문항 II · Three.js 레벨 조명](templates.md#게임-개발자)**　게임 개발자의 **레벨 조명**에서 전망대와 다리의 빛과 날씨를 함께 바꾼다. Windows와 macOS에서 같은 WebGL 2 코드를 사용한다. [조작 영상과 실제 화면](../../screenshots/harbor-2026-12-17/README.md) · [에이전트 작업과 개인 확장 설치](harbor-plugin.md)
 
 **[천문항 · C++와 Metal로 만든 3D 레벨](solstice.md)**　Mac에서 `task ade:solstice`로 [예제 프로젝트](../../../examples/solstice/Solstice.wa)를 연다. 첫 캔버스에는 섬과 바다만 보인다. 두 번째 캔버스에서는 조명을 바꾸고 두 메트릭의 변화를 볼 수 있다. 세 번째 캔버스에서는 네 시점을 비교한다.
 

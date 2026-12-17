@@ -84,7 +84,7 @@ export async function loadCanvasTemplateObjects(
   const objects = await createObjects(id, context);
   // Store the origin on the existing document record. Camera coordinates
   // are device-local and never written into a template or sent to a peer.
-  if (context?.category || isRoleTemplate(id))
+  if (context?.category || id !== "blank")
     objects.push({
       id: CANVAS_INFO_ID,
       kind: "canvas-info",
@@ -103,7 +103,7 @@ export async function loadCanvasTemplateObjects(
           status: "draft",
           category: context?.category ?? "board",
         },
-        ...(isRoleTemplate(id) ? { canvasTemplate: { id, version: 1 } } : {}),
+        ...(id !== "blank" ? { canvasTemplate: { id, version: 1 } } : {}),
       },
     });
   return objects;

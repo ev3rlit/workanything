@@ -12,7 +12,7 @@ export const roles = [
       {
         id: "game-lighting",
         title: "레벨 조명",
-        description: "천문항의 두 시점에서 같은 조명을 비교합니다.",
+        description: "Three.js 천문항의 빛과 날씨를 조절합니다.",
       },
     ],
   },

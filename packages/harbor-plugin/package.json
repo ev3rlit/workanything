@@ -1,0 +1,19 @@
+{
+  "name": "@workanything/harbor-plugin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./manifest.ts",
+    "./bundled": "./bundled.ts"
+  },
+  "dependencies": {
+    "@workanything/ade-sdk": "0.1.0",
+    "@workanything/harbor-camera": "1.0.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/three": "0.186.0",
+    "esbuild": "0.25.12"
+  }
+}

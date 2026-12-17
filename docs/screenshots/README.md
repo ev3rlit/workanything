@@ -1,5 +1,9 @@
 # 화면 참고 자료
 
+[템플릿 사본 수정](template-edits-2026-12-17/README.md)은 CLI로 게임 규칙·비교안·수식·HTML·화면을 바꾸고 다른 프로필에서 실행한 결과다.
+
+[천문항 II](harbor-2026-12-17/README.md)는 레벨 조명 템플릿의 전망대와 다리, 조명 편집과 자동 비행, [개인 확장으로 추가한 화면](harbor-2026-12-17/plugin.png)을 보여 준다.
+
 [직군별 캔버스](canvas-roles-2026-12-16/README.md)에서 여섯 작업의 배치, 팀 생성 창, macOS Metal 조명과 브라우저 시안 테스트를 확인한다.
 
 [Canvas ADE 직접 조작](canvas-ade-2026-12-16/README.md)에서 콘텐츠 중심 보기, 이동 핸들과 연결선의 상태별 화면을 비교한다. [천문항 영상](canvas-ade-2026-12-16/solstice.mp4)은 실제 Electron 캔버스에서 C++·Metal 레벨을 탐색하는 과정이다.

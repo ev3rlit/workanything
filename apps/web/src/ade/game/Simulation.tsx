@@ -24,6 +24,7 @@ import { bounds, sides, stats, type Balance } from "./garden";
 import { experiment, runArms, summary, type Variant } from "./experiment";
 import { Review } from "./TrialReview";
 import { comparisonLabels, propose, proposals, readPlan } from "./proposals";
+import { trialPlan, initialTrialPlan } from "./trialPlan";
 import "./simulation.css";
 
 export default function Simulation(props: SurfaceProps) {
@@ -40,15 +41,20 @@ export default function Simulation(props: SurfaceProps) {
   const game = games.find((o) => o.id === data.targetId);
   const input = useMemo(() => {
     try {
-      return { source: sourceFor(objects, game) };
+      return {
+        source: sourceFor(objects, game),
+        plan: trialPlan(data.trialPlan),
+      };
     } catch (e) {
       return { error: errorText(e) };
     }
-  }, [game, objects]);
+  }, [game, objects, data.trialPlan]);
   const source = input.source;
-  const [count, rounds] = useState(10000);
-  const [lower, low] = useState(65),
-    [upper, high] = useState(80);
+  const plan = input.plan ?? initialTrialPlan();
+  const planKey = canonical(data.trialPlan ?? null);
+  const [count, rounds] = useState(plan.count);
+  const [lower, low] = useState(plan.lower),
+    [upper, high] = useState(plan.upper);
   const [progress, setProgress] = useState<number[]>([]),
     [running, setRunning] = useState(false);
   const [plans, setPlans] = useState<Variant[]>(),
@@ -98,11 +104,23 @@ export default function Simulation(props: SurfaceProps) {
   const n = brief?.count ?? count;
   const stale = useOutdated(objects, selectedPlan?.object);
   const original = source ? versionOf(source) : "";
-  useEffect(() => setPlans(undefined), [game?.id, original]);
+  useEffect(() => setPlans(undefined), [game?.id, original, planKey]);
+  useEffect(() => {
+    rounds(plan.count);
+    low(plan.lower);
+    high(plan.upper);
+  }, [planKey]);
   const preview = useMemo(() => {
     if (!source) return { arms: [] };
-    if (automatic !== "agent")
-      return { arms: plans ?? propose(automatic, source.binding.balance) };
+    if (automatic !== "agent") {
+      try {
+        return {
+          arms: plans ?? propose(automatic, source.binding.balance, plan),
+        };
+      } catch (error) {
+        return { arms: [], error: errorText(error) };
+      }
+    }
     if (!selectedPlan)
       return {
         arms: [],
@@ -121,7 +139,7 @@ export default function Simulation(props: SurfaceProps) {
     } catch (error) {
       return { arms: [], error: errorText(error) };
     }
-  }, [automatic, source, stale, selectedPlan, proposal, plans]);
+  }, [automatic, source, stale, selectedPlan, proposal, plans, planKey]);
   const arms = preview.arms;
   useEffect(() => {
     mounted.current = true;
@@ -200,6 +218,7 @@ export default function Simulation(props: SurfaceProps) {
       const target = assertExecution(session, game.id);
       if (
         ade(live)?.targetId !== target.id ||
+        canonical(ade(live)?.trialPlan ?? null) !== planKey ||
         versionOf(sourceFor(session.snapshot().objects, target)) !== condition
       )
         throw Error("실험 중 연결 또는 조건이 변경되었습니다.");

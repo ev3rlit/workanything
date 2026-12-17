@@ -10,7 +10,7 @@ test("팀 초안에서 직군별 캔버스를 만들고 두 사용자가 다른 
   request,
   baseURL,
 }) => {
-  test.setTimeout(135000);
+  test.setTimeout(210000);
   const errors: string[] = [];
   async function register(name: string) {
     const r = await request.post("/api/register", {
@@ -137,6 +137,49 @@ test("팀 초안에서 직군별 캔버스를 만들고 두 사용자가 다른 
     await expect(page.locator(".canvas-object:visible")).toHaveCount(
       body.filter((o) => o.kind !== "connector").length,
     );
+    if (id === "game-lighting") {
+      const peer = await browser.newPage({
+        viewport: { width: 1440, height: 900 },
+        reducedMotion: "reduce",
+      });
+      const checkLight = async (client: Page, dusk: string, fog: string) => {
+        await expect(client.getByRole("slider", { name: "안개" })).toHaveValue(
+          fog,
+        );
+        await expect(
+          client.locator(`canvas[data-harbor][data-live][data-dusk="${dusk}"]`),
+        ).toHaveCount(2, { timeout: 30000 });
+      };
+      try {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await open(peer, editor, created.id);
+        await Promise.all([
+          checkLight(peer, "0.35", "0.26"),
+          checkLight(page, "0.35", "0.26"),
+        ]);
+        await Promise.all([
+          page.getByRole("slider", { name: "황혼" }).press("End"),
+          peer.getByRole("slider", { name: "안개" }).press("Home"),
+        ]);
+        await Promise.all([
+          checkLight(peer, "1", "0"),
+          checkLight(page, "1", "0"),
+        ]);
+        await page
+          .getByTestId("canvas-surface")
+          .filter({ visible: true })
+          .press("ControlOrMeta+z");
+        await Promise.all([
+          checkLight(page, "0.35", "0"),
+          checkLight(peer, "0.35", "0"),
+        ]);
+        await peer.reload();
+        await checkLight(peer, "0.35", "0");
+      } finally {
+        await peer.close();
+        await page.emulateMedia({ reducedMotion: null });
+      }
+    }
     if (id === "plan-release") {
       const peer = await browser.newPage({
         viewport: { width: 1440, height: 900 },

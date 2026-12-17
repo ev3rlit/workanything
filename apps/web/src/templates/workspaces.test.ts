@@ -10,6 +10,9 @@ import { templateCamera } from "../ade/opening";
 import { builtIn, channel, pairs } from "../ade/channels/contracts";
 import { forecast } from "../ade/planning/schedule";
 import { sourceFor } from "../ade/game/binding";
+import { initialTrialPlan, trialPlan, variants } from "../ade/game/trialPlan";
+import { defaultDesign } from "../ade/game/garden";
+import { exampleSource } from "../ade/game/entry";
 import {
   readUiDesign,
   resolveUiDesign,
@@ -22,7 +25,7 @@ import { designWorkspace } from "./booking";
 
 const counts: Record<RoleId, [cards: number, channels: number]> = {
   "game-playtest": [5, 4],
-  "game-lighting": [3, 2],
+  "game-lighting": [7, 10],
   "plan-release": [5, 4],
   "plan-balance": [3, 0],
   "ui-responsive": [2, 0],
@@ -32,6 +35,50 @@ const cards = (objects: CanvasObject[]) =>
   objects.filter((o) => o.kind !== "connector" && o.kind !== "canvas-info");
 
 describe("직군별 캔버스", () => {
+  it.each(["game-playtest", "plan-balance", "ade-game"] as const)(
+    "%s · 저장한 게임 규칙과 장면만 사용하고 다른 사본은 보존한다",
+    async (id) => {
+      const items = await loadCanvasTemplateObjects(id);
+      const game = items.find((o) => ade(o)?.tool === "game")!;
+      const data = ade(game)!;
+      const source = sourceFor(items, game);
+      expect(data.design).toEqual(defaultDesign);
+      expect(data.design).not.toBe(defaultDesign);
+      expect(source.entry?.text ?? data.gameSource).toBe(exampleSource);
+      const changed = exampleSource.replace('"power": 1,', '"power": 1.25,');
+      if (source.entry) source.entry.text = changed;
+      else data.gameSource = changed;
+      (data.design as typeof defaultDesign).palette[0] = "#215ac9";
+      const next = sourceFor(items, game);
+      expect(next.source).toContain('"power": 1.25');
+      expect(next.design.palette[0]).toBe("#215ac9");
+      const second = await loadCanvasTemplateObjects(id);
+      const original = sourceFor(
+        second,
+        second.find((o) => ade(o)?.tool === "game"),
+      );
+      expect(original.design.palette[0]).toBe("#62e3bb");
+      expect(original.source).toBe(exampleSource);
+    },
+  );
+  it("실험 횟수와 조정안은 문서에서 읽으며 표의 최신 값에서 계산한다", () => {
+    const items = roleWorkspace("plan-balance");
+    const base = sourceFor(
+      items,
+      items.find((o) => ade(o)?.tool === "game"),
+    ).binding.balance;
+    const data = items.map(ade).find((d) => d?.tool === "simulation")!;
+    expect(data.trialPlan).toEqual(initialTrialPlan());
+    const plan = trialPlan(data.trialPlan);
+    plan.count = 50;
+    plan.arms[0].delta.hp = 55;
+    base.keeper.hp = 1320;
+    expect(variants(base, trialPlan(plan))[0].balance.keeper.hp).toBe(1375);
+    expect(variants(base)[0].balance.keeper.hp).toBe(1350);
+    expect(trialPlan(undefined)).toEqual(initialTrialPlan());
+    expect(() => trialPlan({ ...plan, count: 0 })).toThrow();
+    expect(() => trialPlan({ ...plan, lower: 90 })).toThrow();
+  });
   it("갤러리의 모든 선택지는 하나의 이름과 ID를 사용한다", async () => {
     for (const key of ["id", "title"] as const)
       expect(new Set(CANVAS_TEMPLATES.map((o) => o[key])).size).toBe(

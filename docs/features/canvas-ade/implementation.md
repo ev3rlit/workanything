@@ -4,9 +4,71 @@
 
 [추적표](TODO.md) · [분야별 인수](domains.md) · [제품 요구](README.md)
 
+## 2026-12-17 · 전체 갤러리 사본을 CLI로 편집
+
+[11종 예제](../../../examples/canvas-templates/Templates.wa) · [필드별 사용법](templates.md#에이전트로-11종-수정하기) · [화면](../../screenshots/template-edits-2026-12-17/README.md) · [프로필과 파일별 해시](evidence/template-edits.json)
+
+- [조회와 변경](../../../crates/wa-cli/src/template.rs)은 기존 캔버스 조회 API와 공통 문서 명령을 쓴다. JSON Pointer로 지정한 필드만 교체하고 같은 대상의 변경을 합친다. 본문은 공통 UTF-16 변경 계산을 사용한다. 이전 revision, 잠긴 대상, 모호한 문자열 찾기, 타입 불일치와 부분 실패를 검사했다.
+- [게임 초기값](../../../apps/web/src/ade/game/entry.ts)과 [실험 설정](../../../apps/web/src/ade/game/trialPlan.ts)을 프로젝트에 복제했다. 게임 개발 예제는 기존 연결 코드가 원문이다. 플레이 테스트와 밸런스 실험에는 규칙 함수 원문을 게임 데이터에 직접 넣었다. 화면·표·일정·HTML은 기존 문서 형식을 그대로 쓴다. 이전 사본은 새 필드가 없으면 기존 기본값으로 동작한다.
+- `task test:ade:solstice -- templates`에서 macOS 개발용 Electron으로 앱의 갤러리 11종을 만들었다. 기본 상태를 따로 보관하고 각 작업 사본에서 [드라이런·저장·재조회](../../../scripts/dev/template-edits.mjs)를 수행했다. 새 프로필에서 두 게임과 React·HTML을 실행하고 비교 조건 3개와 기준을 40회씩 실행했다. 두 시안의 정본 수정이 각각 2개와 3개 화면에 반영됐다. 조명 수정본은 직접 실행할 때까지 대기했다. 일정 고정비는 재조회로 확인하고 화면에서는 인원 변경에 따른 작업일을 확인했다. 전환 중 Chromium의 GPU 오버레이 경고가 있었으며 검사에서 수집한 페이지 오류는 없었다.
+- `task build:services`, `task build:web`, `task test:cli`(57건), `task lint:web`, `task test:web`(821건), `task test:web:e2e -- role-templates`(15건), `task skills:check`를 통과했다. 실행 검사는 외부 에이전트가 쓰는 CLI 명령으로 수행했다. 모델 호출, Windows 실기, 배포 패키지 및 모든 템플릿의 다인 동시 편집 인수는 포함하지 않았다.
+
+## 2026-12-17 · 에이전트로 레벨 조명 수정
+
+레벨 전용 코드 편집기와 미리보기 창을 제거했다. 기존 IDE와 다른 도구의 편집기를 유지했다. [CLI 절차](../../../skills/workanything/references/canvas-ade.md)는 최신 revision과 전체 data를 보존하는 `object patch`를 사용한다. 프로젝트에 직접 연결하지 못하는 경우 **더 보기**에서 원문 JSON을 주고받는다. 가져오기는 구문을 확인한 뒤 문서에 저장한다. 수정본의 실행과 채널 허용은 사용자에게 남는다.
+
+[Electron 검사](../../../scripts/dev/solstice-e2e.mjs)는 작업 복사본에서 CLI로 전망대의 색조를 바꾼 뒤 나머지 데이터가 그대로인지 대조한다. [브라우저 검사](../../../apps/web/tests/level-source.e2e.ts)는 오프라인 파일 교환과 실행·정지·복원을 다룬다. 첫 검사에서 기본 소스로 복원하고 실행 취소하면 예전 실행 상태가 살아났다. 소스 교체나 삭제 시 해당 실행 권한을 해제하도록 수정하고 [회귀 검사](../../../apps/web/src/ade/levels/source.test.ts)를 추가했다.
+
+수정 후 `task build:web`, `task lint:web`, `task test:web`(817개), `task skills:check`(Node 24 격리 설치), 프로덕션 웹의 `level-source` 오프라인 검사와 macOS의 `task test:ade:solstice -- templates`를 통과했다. [실제 실행 화면](../../screenshots/harbor-2026-12-17/templates-agent.png)과 [실행 기록](evidence/level-agent.json)은 마지막 Electron 검사에서 생성했다. 이 검사는 테스트용 프로젝트에서 외부 에이전트가 사용할 CLI 명령을 실행했다. 모델 호출, Windows 실기와 패키지 실행은 포함하지 않았다.
+
+## 2026-12-17 · 프로젝트 안의 레벨 소스 (편집기 제거 전)
+
+[원문 편집 방법](harbor-plugin.md) · [기본 프로젝트](../../../examples/canvas-templates/Studio-Source.wa) · [실제 화면](../../screenshots/harbor-2026-12-17/level-source-applied.png) · [예제 해시와 프로필별 결과](evidence/level-source.json)
+
+- `task build:web`, `task lint:web`, `task test:web`(118개 파일, 816개 테스트), `task build:harbor-plugin`을 통과했다. 첫 프로덕션 검사에서 Vite의 모듈 목록에 빠진 변환 워커가 오프라인에서 로드되지 않았다. 오프라인 캐시 생성 시 워커 파일을 확인하고 포함하도록 수정했다. 재빌드한 `offline-shell.json`의 SHA-256은 `4908014b8f582d5b7fcec6115727115906140681a11dcc48be75b601a8248911`이다.
+- 프로덕션 웹의 [소스 편집](../../../apps/web/tests/level-source.e2e.ts)과 [개인 확장](../../../apps/web/tests/harbor-plugin.e2e.ts) 검사 2건을 통과했다. 캐시 준비 후 네트워크를 끊고 캔버스를 생성했다. JSON·TypeScript 구문 오류, 미리보기, 두 화면의 픽셀 차이, 연결 허용, 재열기 후 실행 대기와 권한 초기화, 원본 복원과 실행 취소, 다른 화면에 원문을 가져와 실행하는 과정을 검사했다.
+- `role-templates`의 조명 관련 검사 6건도 통과했다. 두 사용자가 각각 조절기 값을 바꾸는 흐름, 실행 취소, 오프라인 재진입, 카메라와 전체 화면, WebGL 2 미지원과 복구, 부동소수점 버퍼와 MSAA가 없는 조건 및 공유 컨텍스트 복구를 검사했다. 수정 원문의 동시 편집과 권한 회수 등 전체 협업 인수는 별도다.
+- macOS 개발용 Electron에서 `task test:ade:solstice -- templates`로 생성한 프로젝트를 CLI로 읽었다. 두 화면 각각 파일 14개와 셰이더, 카메라, 설정 원문을 확인했다. 기본 상태의 예제 SHA-256은 `011e522e41de93a2cb9ec05d1a6ce9baafe1cadd229bf9066b16ebfc72612052`다. 별도 프로필에서 기존 `Studio.wa`의 작업 복사본을 열어 원문이 없는 두 시점 중 하나만 노출 0.6으로 수정했다. 다른 프로필에서 같은 파일을 열었을 때 수정한 화면만 실행을 기다렸다. 직접 실행한 뒤 두 화면이 동작했고 CLI에서 저장된 원문도 한 벌만 확인했다.
+- 새 예제와 기존 `Studio.wa`, `Studio-Metal.wa`, `Solstice.wa` 각각의 복사본을 열어 Three.js와 Metal 경로를 구분했고 원본 해시가 유지됐다. `task test:ade:solstice`에서 기존 C++·Metal의 카메라와 조명, 메트릭, 재시작 복구도 통과했다. Windows 실기와 설치 배포본은 검사하지 않았다.
+
+## 2026-12-17 · 천문항 II 플러그인 분리
+
+[소스와 설치](harbor-plugin.md) · [실행 화면](../../screenshots/harbor-2026-12-17/plugin.png) · [빌드 해시와 프로젝트별 결과](evidence/harbor-plugin.json)
+
+- `task build:harbor-plugin`으로 만든 JSON과 [브라우저 검사](../../../apps/web/tests/harbor-plugin.e2e.ts)가 같은 소스에서 만든 JSON이 바이트 단위로 일치했다. 실행 HTML은 Three.js와 MIT 고지를 포함해 592,795바이트였다. 웹 타입 검사·빌드와 단위 테스트 813개를 통과했다.
+- 내장 렌더러 식별자를 바꾼 첫 시도에서 CLI 검색 자료와 입력 정의 비교가 실패했다. 기존 `three` 값과 입력 정의 순서를 유지했다. 별도 확장은 `plugin:org.workanything.harbor`로 등록된다.
+- 개인 확장 테스트에서 파일 설치, 실제 픽셀과 카메라 전환, 황혼 입력의 허용과 철회, 오프라인 재열기, 비활성화와 복귀를 검사했다. 처음에 최근 항목 순서에 의존해 다른 캔버스를 연 경우가 있었다. 만든 캔버스의 이름으로 다시 열도록 수정하고 두 번 연속 통과했다. 브라우저 검사 18건 중 직군별 템플릿 15건이 첫 실행에서 통과했다. 서버 준비 전 접속이 거부된 천문항 검사 두 건과 수정한 개인 확장 검사를 묶어 같은 프로덕션 웹에서 다시 실행해 세 건 모두 통과했다.
+- macOS의 개발용 Electron에서 JSON을 개인 확장으로 설치하고 새 `.wa`에 추가했다. 재시작 후 설치본이 다시 그려졌고 CLI가 입력 다섯 개를 찾았다. 미설치 프로필에서는 실행 프레임을 만들지 않았고 CLI로 읽은 오브젝트 종류·버전·시점이 같았다.
+- `task test:ade:solstice -- templates`의 세 항목과 `task test:ade:solstice`의 아홉 항목을 통과했다. 기존 예제 세 개를 각각 새 프로필에서 복사본으로 열어 Three.js와 Metal 화면 수, 네이티브 프레임 이벤트, 원본과 복사본의 SHA-256을 대조했다. Windows 실기, 배포 앱, 설치용 JSON의 팀 서버 등록은 검사하지 않았다.
+
+## 2026-12-17 · 게임 개발자의 Three.js 레벨 조명
+
+[조작법](templates.md) · [천문항 II 영상과 캡처](../../screenshots/harbor-2026-12-17/README.md) · [실제 예제](../../../examples/canvas-templates/Studio.wa) · [생성 기록](evidence/studio-three.json) · [렌더링 측정값](evidence/harbor-render.json)
+
+1. [새 템플릿](../../../apps/web/src/templates/workspaces.ts)만 두 오브젝트에 `renderer: "three"`를 넣는다. [표면](../../../apps/web/src/ade/Surface.tsx)과 [포트](../../../apps/web/src/ade/channels/contracts.ts)가 같은 값을 읽는다. 황혼·안개·구름·바람·등불 채널을 전망대와 다리에 각각 연결한다. 카메라 위치와 GPU 자원은 저장하지 않는다. 이전 [Studio-Metal.wa](../../../examples/canvas-templates/Studio-Metal.wa)는 12월 16일 생성한 원본과 SHA-256이 같다. 기존 팔레트와 [천문항](solstice.md)은 기존 경로로 열린다.
+2. [장면](../../../packages/harbor-plugin/renderer.ts)은 이미 사용하는 Three.js로 작성했다. [천문대와 다리](../../../packages/harbor-plugin/observatory.ts), [해안과 범선](../../../packages/harbor-plugin/coast.ts)의 정적 표면을 합치고 움직이는 부품을 따로 둔다. [하늘과 바다](../../../packages/harbor-plugin/atmosphere.ts)에는 입체 구름, 달과 별, 평면 반사와 선체·해안선의 거품을 넣었다. [표면](../../../packages/harbor-plugin/surfaces.ts)의 금속과 석재, [후처리](../../../packages/harbor-plugin/grade.ts)의 접촉 음영·빛 번짐·톤 매핑을 조절했다. 외부 파일을 내려받거나 별도 실행 기기를 연결할 필요가 없다.
+3. [렌더링 세션](../../../packages/harbor-plugin/session.ts)은 탭 안에서 WebGL 2 컨텍스트 한 개와 2048px 그림자 맵을 공유한다. 카메라마다 수면 반사를 다시 계산한다. 사용 중인 버퍼는 두 가지 크기까지 유지한다. 색과 깊이 버퍼가 함께 지원하는 MSAA 표본 수를 쓰고 부동소수점 렌더 타깃이 없으면 8비트로 전환한다. 느린 기기에서는 해상도를 낮춘다. 전체 화면에 가린 보기와 숨겨진 탭은 렌더링을 멈춘다. WebGL 2를 열 수 없을 때와 컨텍스트를 잃었을 때는 실제 장면에서 얻은 정지 화면에 복구 방법을 표시한다.
+4. [바람 조절](../../../packages/harbor-plugin/light.ts) 시 변경 직전의 구름·깃발·물결 위치를 유지한다. 960×540에서 시간을 1,800초로 고정하고 풍속을 0.40에서 0.41로 한 칸 바꿨다. 이전에는 새 속도를 처음부터 적용해 RGB 채널의 평균 절대 차이가 12를 넘는 픽셀이 157,968개였다. 같은 입력의 두 시점이 이동량을 함께 누적하도록 바꾼 뒤 3,881개로 줄었다. 10초와 7,200초도 별도로 비교했다. 이 검사는 경과 시간을 지정한 렌더링이다.
+5. Mac의 Apple M1 Max, macOS 26.2, Chromium 156.0.8078.4, ANGLE Metal에서 프로덕션 웹과 로컬 debug 서버를 실행했다. 별도 데이터 폴더와 빈 브라우저 저장소에서 개인 레벨 조명 캔버스 하나를 만들었다. 두 번째 참여자, 트래픽 부하, 인위적 지연이나 재접속은 없었다. 창은 1440×900이었다. 모드마다 1.9초 준비 후 5초간 대상 캔버스에 `drawImage`를 호출한 시각을 수집했다. 꽃·담쟁이·거품을 더하기 전 두 미리보기는 각각 약 29.99fps, 전체 화면은 60.01fps였다. 최종 미리보기 두 개는 960×540에서 각각 30.01fps, 편집 화면은 1600×900에서 60.09fps, 단독 전체 화면은 1920×1080에서 60.00fps였다. 전체 화면의 제출 간격 95백분위는 18.2ms였다. 이 수치는 합성 후 표시율이나 원격 입력 지연을 측정하지 않는다.
+6. 전체 화면에서 P로 자동 비행을 시작하고 57.10초 동안 3,426프레임을 제출했다. 3.5초 간격으로 뽑은 16개 화면의 픽셀 서명이 모두 달랐다. 문서함으로 나간 뒤 약 1.8초에 첫 컨텍스트 해제를 확인했고, 다시 열어 새 컨텍스트 하나로 두 화면이 작동했다. 렌더러 단독으로 두 구도의 네 가지 광량을 검사했을 때 첫 그림자와 반사를 포함해 24~29회 그리기, 삼각형 702,846~743,773개, 지오메트리 11~14개, 텍스처 8개였다. 삼각형이 참고 상한 75만 개에 가까워 프레임마다 정적인 그림자를 갱신하지 않는다.
+7. [브라우저 검사](../../../apps/web/tests/role-templates.e2e.ts)는 다섯 조절기와 픽셀 변화, 실행 취소, 독립 카메라, 전체 화면, 동작 줄이기, 오프라인 재열기를 다룬다. WebGL 2를 차단한 경우와 HDR·MSAA 기능을 숨긴 경우를 구분했다. `WEBGL_lose_context`로 컨텍스트를 잃은 뒤 재진입했다. [팀 검사](../../../apps/web/tests/role-templates-team.e2e.ts)는 두 사용자의 황혼·안개 동시 변경, 소유자의 변경만 취소하기, 편집자의 새로 고침을 확인했다. 협업 전체와 장치별 장애 복구 검사는 별도다.
+8. Mac의 개발용 Electron 44.9.2에서 [여섯 작업을 직접 생성](../../../scripts/dev/solstice-e2e.mjs)하고 CLI로 다섯 입력과 연결 열 개를 대조했다. 기본값인 상태에서 앱을 닫아 배포용 Studio.wa를 복사했다. 작업본의 두 화면에서 낮의 평균 밝기 147·150과 밤의 60·68을 확인했다. 네이티브 프레임 이벤트는 없었다. 새 프로필에서 여섯 작업, 조명과 기획 변경이 복구됐다. `task ade:templates`를 두 번 실행해 전용 작업 복사본이 재사용되고 원본이 그대로인지 확인했다. Windows 실기, portable ZIP과 macOS 설치 패키지의 새 화면은 [후속 검증](TODO.md)에 남긴다.
+
+9. 풍속 개선 뒤 같은 프로덕션 웹으로 `task test:ade:solstice -- templates`와 `task test:ade:solstice`를 다시 통과했다. 새 템플릿 검사 세 항목과 기존 네이티브 검사 아홉 항목을 구분했다. 저장소에 포함한 예제 세 개의 복사본도 각각 새 프로필에서 열었다. 새 Studio는 Three.js 화면 두 개와 네이티브 이벤트 0개, 이전 Studio와 Solstice는 각각 Metal 화면 두 개와 한 개가 확인됐다. 세 복사본 모두 닫은 뒤 SHA-256이 원본과 같았다.
+
+**검사 범위**
+
+`task lint:web`, `task build:web`, `task test:web`의 117개 파일·812개 테스트, `task desktop:test`의 77개 데스크톱 검사와 설치 정책 9개, `task test:web:e2e -- role-templates ade-solstice`의 17개 시나리오가 통과했다. 별도 브라우저 검사에서 동작 줄이기를 켜고 황혼에 Home과 End를 입력했다. 두 시점의 화면을 64×36으로 줄여 비교한 밝기는 WebKit 26.0에서 148·152 → 61·69, Firefox 146.0.1과 Chromium 156의 SwiftShader에서 147·151 → 61·68이었다. 세 브라우저 모두 이 Mac에서 실행했다.
+
+**재실행 기록**
+
+예제를 만드는 과정에서 두 번째 프로필이 개인 저장소를 읽을 때 `desktop:personal` 시간 초과가 한 차례 발생했다. 같은 빌드로 이어진 두 번의 검사에서 재현되지 않았으며 원인은 미확정이다. 기존 Metal 검사를 마치고 창을 닫을 때도 기본 편집 화면 밖의 개인 저장소 요청 거부가 한 번 기록됐다. 재실행에서는 나타나지 않았다. 개인 저장소의 접근 조건과 시간 제한은 변경하지 않았다.
+
+다른 웹 빌드가 출력 디렉터리를 교체하던 중 별도 재검사에서 팀원 브라우저의 `GET /` 요청과 Electron 창이 404를 받았다. 웹 검사를 중단하고 해당 테스트 전용 Electron 프로세스를 종료했다. 웹은 같은 해시의 별도 복사본으로, Electron은 빌드 완료 이후 다시 검사했다. [생성 기록](evidence/studio-three.json)은 예제 파일과 초기 캡처를 만든 시점 기준이고 [렌더링 측정값](evidence/harbor-render.json)은 풍속 개선 후 기준이다.
+
 ## 2026-12-16 · 프로젝트 안에서 직군별 작업 시작
 
-[여섯 템플릿 사용법](templates.md) · [화면 기록](../../screenshots/canvas-roles-2026-12-16/README.md) · [프로젝트 파일](../../../examples/canvas-templates/Studio.wa)
+[여섯 템플릿 사용법](templates.md) · [화면 기록](../../screenshots/canvas-roles-2026-12-16/README.md) · [당시 프로젝트 파일](../../../examples/canvas-templates/Studio-Metal.wa)
 
 1. 개인 생성과 팀 라디오 선택에서 [같은 목록](../../../apps/web/src/templates/Gallery.tsx)을 쓴다. 모바일 팀 생성 창의 저장 버튼이 목록을 가리는 문제를 재현했다. 이름과 하단 동작을 유지하고 목록만 스크롤하도록 수정했다. 키보드로 기존 다섯 예제까지 이동하고 Esc로 포커스를 복귀시켰다. 그림은 실제 게임 렌더와 직접 작성한 SVG다. 목록을 둘러보는 동안 iframe과 게임 캔버스는 생성되지 않는다.
 2. [기존 채널·게임·기획 모델을 조합](../../../apps/web/src/templates/workspaces.ts)했다. 휴대폰의 세로 연결선이 수치를 통과하던 배치를 입력·출력별 두 열로 바꿨다. 실제 Three.js 이동, 별도 프레임 표본, 50회 조건의 네 실험 결과, 팀원 두 명의 동시 입력과 재접속 후 19일·668만 원을 확인했다. [UI 원본](../../../apps/web/src/templates/booking.ts)은 반응형 보기와 전환형 흐름 양쪽에 사용한다. 18시에서 15시로 바꾸고 확정한 뒤 뒤로 가기와 초기화를 검사했다.

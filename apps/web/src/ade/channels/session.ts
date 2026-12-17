@@ -18,6 +18,7 @@ import {
   current,
   writable,
 } from "../model";
+import { customSource, levelRun } from "../levels/source";
 import { referenceIndex } from "../versions";
 import { builtIn, cable, channel, parameters, type Pair } from "./contracts";
 import { replaceLink } from "./editLink";
@@ -91,7 +92,11 @@ export class CanvasChannels {
   }
   private isolated(id: string) {
     const kind = this.objects.get(id)?.kind;
-    return kind === "html" || !!kind?.startsWith("plugin:");
+    return (
+      kind === "html" ||
+      !!kind?.startsWith("plugin:") ||
+      customSource(ade(this.objects.get(id)))
+    );
   }
   involvesExtension(w: Link) {
     return [w.source, w.target].some((id) => this.isolated(id));
@@ -194,11 +199,28 @@ export class CanvasChannels {
       this.lastRole = role;
       const previous = this.objects;
       this.objects = referenceIndex(state.objects);
+      // Replacing or removing a running source ends its local run grant,
+      // even if a later undo brings back identical text.
+      const replaced = new Set<string>();
+      for (const [id, old] of previous) {
+        const next = this.objects.get(id);
+        if (next === old || !customSource(ade(old))) continue;
+        if (
+          !customSource(ade(next)) ||
+          canonical(ade(next)?.levelSource) !== canonical(ade(old)?.levelSource)
+        ) {
+          replaced.add(id);
+          const run = levelRun(this.session, id);
+          if (run.read().source) run.set("");
+        }
+      }
       for (const id of this.extensions.keys()) {
         const item = this.objects.get(id);
         if (
-          item?.kind === "html" &&
-          (item.text !== previous.get(id)?.text || item.data.locked)
+          (item?.kind === "html" &&
+            (item.text !== previous.get(id)?.text || item.data.locked)) ||
+          replaced.has(id) ||
+          (customSource(ade(item)) && item?.data.locked)
         ) {
           for (const w of this.links)
             if (w.source === id || w.target === id)

@@ -1,6 +1,6 @@
 # 직군별 캔버스의 첫 화면과 상호작용
 
-[사용법](../../features/canvas-ade/templates.md) · [실행 기록](../../features/canvas-ade/implementation.md) · [Studio.wa](../../../examples/canvas-templates/Studio.wa)
+[사용법](../../features/canvas-ade/templates.md) · [실행 기록](../../features/canvas-ade/implementation.md) · [당시 프로젝트](../../../examples/canvas-templates/Studio-Metal.wa) · [현재 Three.js 레벨 조명](../harbor-2026-12-17/README.md)
 
 [여섯 템플릿 시연 영상 보기](studio-tour.mp4) · 30초 · 1440×900 · 무음
 

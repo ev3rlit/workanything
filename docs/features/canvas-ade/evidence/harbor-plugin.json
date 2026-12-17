@@ -1,0 +1,145 @@
+{
+  "testedAt": "2026-12-17T09:03:54.011Z",
+  "desktop": {
+    "electron": "44.9.2",
+    "platform": "darwin",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": false
+  },
+  "webShellSha256": "cc9017ed96a5165b93c8b2d99e3b05c45cf5585696a80f6375af636974bd0a15",
+  "plugin": {
+    "id": "org.workanything.harbor",
+    "version": "1.0.0",
+    "permissions": [
+      "document.read"
+    ],
+    "sha256": "ec163627964df3732f070abf68b030a34f1f1568be0ecaeed8d5dce43ab15be6",
+    "assets": [
+      {
+        "path": "index.html",
+        "bytes": 592795
+      },
+      {
+        "path": "bridge.jpg",
+        "bytes": 263665
+      },
+      {
+        "path": "overlook.jpg",
+        "bytes": 315588
+      }
+    ]
+  },
+  "personalExtension": {
+    "errors": [],
+    "checks": [
+      {
+        "mode": "create",
+        "kind": "plugin:org.workanything.harbor",
+        "data": {
+          "pluginId": "org.workanything.harbor",
+          "pluginVersion": "1.0.0",
+          "review": {
+            "comments": {},
+            "namespace": "workanything.review.v1",
+            "votes": {}
+          },
+          "view": "overlook"
+        }
+      },
+      {
+        "mode": "reopen",
+        "kind": "plugin:org.workanything.harbor",
+        "data": {
+          "pluginId": "org.workanything.harbor",
+          "pluginVersion": "1.0.0",
+          "review": {
+            "comments": {},
+            "namespace": "workanything.review.v1",
+            "votes": {}
+          },
+          "view": "overlook"
+        }
+      },
+      {
+        "mode": "missing",
+        "kind": "plugin:org.workanything.harbor",
+        "data": {
+          "pluginId": "org.workanything.harbor",
+          "pluginVersion": "1.0.0",
+          "review": {
+            "comments": {},
+            "namespace": "workanything.review.v1",
+            "votes": {}
+          },
+          "view": "overlook"
+        }
+      }
+    ],
+    "inputs": [
+      "clouds",
+      "dusk",
+      "fog",
+      "lights",
+      "wind"
+    ]
+  },
+  "templateChecks": [
+    "Created six canvases via the desktop gallery and read each back with the project CLI",
+    "Two Three.js cameras responded to the saved lighting input in captured pixels without native frame events",
+    "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits"
+  ],
+  "nativeChecks": [
+    "Palette created a live native object in a new personal .wa",
+    "Pointer, wheel and automatic flight changed actual Metal eye, direction and FOV",
+    "Edit, night, full screen, orrery, walk and escape",
+    "CLI created the scene graph and listed the three saved wa.number/v1 links",
+    "Second canvas with live dusk input, separate Metal GPU and submission-rate metrics",
+    "Saved four distinct opening views and kept local camera movement out of the project",
+    "Saved and independently reopened the same .wa object",
+    "Both signal links and the saved lighting input resumed after restarting Electron",
+    "Four assigned opening cameras and their light settings survived the restart"
+  ],
+  "existingProjects": [
+    {
+      "name": "Studio.wa",
+      "original": "856550144613ca084da8be91a49eec70f42cc5e6519f8b6f82c5fcaa68a13129",
+      "documents": 6,
+      "threeViews": 2,
+      "metalViews": 0,
+      "nativeEvents": 0,
+      "errors": [],
+      "sourceUnchanged": true,
+      "openedCopySha256": "856550144613ca084da8be91a49eec70f42cc5e6519f8b6f82c5fcaa68a13129"
+    },
+    {
+      "name": "Studio-Metal.wa",
+      "original": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93",
+      "documents": 6,
+      "threeViews": 0,
+      "metalViews": 2,
+      "nativeEvents": 70,
+      "errors": [],
+      "sourceUnchanged": true,
+      "openedCopySha256": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93"
+    },
+    {
+      "name": "Solstice.wa",
+      "original": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+      "documents": 3,
+      "threeViews": 0,
+      "metalViews": 1,
+      "nativeEvents": 35,
+      "errors": [],
+      "sourceUnchanged": true,
+      "openedCopySha256": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3"
+    }
+  ],
+  "notTested": [
+    "Windows hardware",
+    "packaged app",
+    "team installation of the optional extension"
+  ]
+}

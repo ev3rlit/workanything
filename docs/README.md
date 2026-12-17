@@ -1,6 +1,6 @@
 # WorkAnything 문서
 
-[직군별 캔버스 사용법](features/canvas-ade/templates.md) · [Studio 예제](../examples/canvas-templates/README.md) · [처음 열었을 때의 배치와 조작 결과](screenshots/canvas-roles-2026-12-16/README.md)
+[직군별 캔버스 사용법](features/canvas-ade/templates.md) · [Studio 예제](../examples/canvas-templates/README.md) · [Three.js 레벨 조명](screenshots/harbor-2026-12-17/README.md) · [처음 열었을 때의 배치와 조작 결과](screenshots/canvas-roles-2026-12-16/README.md)
 
 [Canvas 기반 ADE](features/canvas-ade/README.md)는 Three.js와 TypeScript 기반 게임 엔진을 활용한 게임 개발부터 시작한다. [분야별 기능](features/canvas-ade/domains.md)과 [전체 구현 추적표](features/canvas-ade/TODO.md)를 [단일 구현 메타프롬프트](features/canvas-ade/implementation-prompt.md)로 진행하기 위한 기획이다.
 

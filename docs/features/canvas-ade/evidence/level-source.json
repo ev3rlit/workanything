@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-17T09:27:02.057Z",
+  "mode": "templates",
+  "checks": [
+    "Read both editable level source sets from the project via CLI",
+    "Created six canvases via the desktop gallery and read each back with the project CLI",
+    "Two Three.js cameras responded to the saved lighting input in captured pixels without native frame events",
+    "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits"
+  ],
+  "errors": [],
+  "desktop": {
+    "electron": "44.9.2",
+    "platform": "darwin",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": false
+  },
+  "light": {
+    "day": [
+      147,
+      150
+    ],
+    "dusk": [
+      60,
+      68
+    ]
+  },
+  "sha256": {
+    "offline-shell.json": "4908014b8f582d5b7fcec6115727115906140681a11dcc48be75b601a8248911",
+    "Studio-Source.wa": "011e522e41de93a2cb9ec05d1a6ce9baafe1cadd229bf9066b16ebfc72612052",
+    "level-source.png": "7cfbe8fbb60464444efe30e1075d97418647a95bbeeca583817aabb997c5ebd7",
+    "level-source-applied.png": "74c771fc3ad50cc1f9752f110751dc7ec265437c99551ab34bc0d545c59de410"
+  },
+  "compatibility": [
+    {
+      "name": "Studio-Source.wa",
+      "original": "011e522e41de93a2cb9ec05d1a6ce9baafe1cadd229bf9066b16ebfc72612052",
+      "documents": 6,
+      "threeViews": 2,
+      "metalViews": 0,
+      "nativeEvents": 0,
+      "errors": [],
+      "sourceUnchanged": true,
+      "openedCopySha256": "011e522e41de93a2cb9ec05d1a6ce9baafe1cadd229bf9066b16ebfc72612052"
+    },
+    {
+      "name": "Studio.wa",
+      "original": "856550144613ca084da8be91a49eec70f42cc5e6519f8b6f82c5fcaa68a13129",
+      "documents": 6,
+      "threeViews": 2,
+      "metalViews": 0,
+      "nativeEvents": 0,
+      "errors": [],
+      "sourceUnchanged": true,
+      "openedCopySha256": "856550144613ca084da8be91a49eec70f42cc5e6519f8b6f82c5fcaa68a13129"
+    },
+    {
+      "name": "Studio-Metal.wa",
+      "original": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93",
+      "documents": 6,
+      "threeViews": 0,
+      "metalViews": 2,
+      "nativeEvents": 69,
+      "errors": [],
+      "sourceUnchanged": true,
+      "openedCopySha256": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93"
+    },
+    {
+      "name": "Solstice.wa",
+      "original": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3",
+      "documents": 3,
+      "threeViews": 0,
+      "metalViews": 1,
+      "nativeEvents": 34,
+      "errors": [],
+      "sourceUnchanged": true,
+      "openedCopySha256": "80e434a4d886bce4eab904f0733aa974644be1275f42ce0ade0bd352d0d448c3"
+    }
+  ],
+  "legacyCopyExposureByProfile": [
+    {
+      "profile": 1,
+      "editedOnlyOne": [
+        0.6
+      ],
+      "live": 2
+    },
+    {
+      "profile": 2,
+      "editedOnlyOne": [
+        0.6
+      ],
+      "live": 2
+    }
+  ],
+  "untested": [
+    "Windows hardware",
+    "packaged desktop"
+  ]
+}

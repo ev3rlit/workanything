@@ -8,3 +8,8 @@ declare module "virtual:ade-app-runtime" {
   export const notices: string;
   export default source;
 }
+declare module "virtual:wa-level-runtime" {
+  const source: string;
+  export const notices: string;
+  export default source;
+}

@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-17T09:38:57.472Z",
+  "mode": "templates",
+  "hashes": {
+    "offline-shell.json": "9726c5315729fe1686f3b66e900601fef6993b63ec8a36f8ece75d798716b89d",
+    "templates.png": "ac08cda1f4ffa5dda929d7555c847223d781f9c4cb7a0de8c3f8ec0765baf51b",
+    "Studio.wa": "777c03658ba2eeccdc476652869ce3a307a61704082a3064c00461a927aa89cb",
+    "templates-day.png": "fe18354315cbc78d4bbcb0fac513af77a22f917ffea39b132b5ea53f4cccd86b",
+    "templates-dusk.png": "ba1509680b0fee43f35e9afead5c10ba82a6d176cbe33e17c9a63bee23429b40",
+    "templates-agent.png": "58b20c1538bb95c635957ca1b534316794260fa138ee10e1e02cd21e832c0714",
+    "templates-fresh.png": "2abd185cf5ed120b5f7a8f30d338e6210945fdd8f579cbf31686830bdb5c8e88",
+    "templates-reopened.png": "3fdf537e81e1a4736946eca52764136b7834841fdfa0ebc94e15231e4bb5847a"
+  },
+  "checks": [
+    "Read both editable level source sets from the project via CLI",
+    "Created six canvases via the desktop gallery and read each back with the project CLI",
+    "Two Three.js cameras responded to the saved lighting input in captured pixels without native frame events",
+    "A CLI agent changed only the overlook. The user started it without an editor or a rebuild",
+    "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits"
+  ],
+  "errors": [],
+  "desktop": {
+    "electron": "44.9.2",
+    "platform": "darwin",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": false
+  },
+  "light": {
+    "day": [
+      147,
+      150
+    ],
+    "dusk": [
+      60,
+      68
+    ]
+  }
+}

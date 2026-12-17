@@ -65,18 +65,11 @@ for (const [width, height] of [
             current.locator(".garden-still :is(canvas,img)"),
           ).toBeVisible();
         } else if (id === "game-lighting") {
-          await expect(current.locator("img[data-dusk]")).toHaveCount(2);
-          await expect
-            .poll(() =>
-              current
-                .locator(".solstice-level img")
-                .evaluateAll((images) =>
-                  images.every(
-                    (el) => (el as HTMLImageElement).naturalWidth > 0,
-                  ),
-                ),
-            )
-            .toBe(true);
+          await expect(
+            current.locator("canvas[data-harbor][data-live]"),
+          ).toHaveCount(2);
+          await expect(current.locator("canvas[data-solstice]")).toHaveCount(0);
+          await expect(current.locator("g[data-channel]")).toHaveCount(10);
         } else if (id === "plan-release") {
           await expect(
             current.locator(".signal-metric[data-status=connected]"),
@@ -165,31 +158,77 @@ test("게임 실행과 프레임 측정은 별개 오브젝트에 남는다", as
   await shot(page, "game-running");
 });
 
+// Sample the two composited views, independent of channel attributes or posters.
+async function sampleViews(page: Page) {
+  return surface(page)
+    .locator("canvas[data-harbor][data-live]")
+    .evaluateAll((els) =>
+      els.map((el) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 64;
+        canvas.height = 36;
+        const ctx = canvas.getContext("2d")!;
+        ctx.drawImage(el as HTMLCanvasElement, 0, 0, 64, 36);
+        const pixels = ctx.getImageData(0, 0, 64, 36).data;
+        let sum = 0,
+          signature = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          const l =
+            pixels[i] * 0.2126 +
+            pixels[i + 1] * 0.7152 +
+            pixels[i + 2] * 0.0722;
+          sum += l;
+          signature = (Math.imul(signature, 31) + Math.round(l)) | 0;
+        }
+        return { mean: sum / (64 * 36), signature };
+      }),
+    );
+}
+
 test("레벨의 두 조명 입력은 같은 조절기를 따르고 실행 취소로 복귀한다", async ({
   page,
 }) => {
+  test.setTimeout(95000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await start(page, "game-lighting");
   const slider = page.getByRole("slider", { name: "황혼" });
-  const plates = surface(page).locator("img[data-dusk]");
+  const views = surface(page).locator("canvas[data-harbor][data-live]");
   const at = async (value: string) => {
     await expect(slider).toHaveValue(value);
-    await expect
-      .poll(() =>
-        plates.evaluateAll((els) =>
-          els.map((e) => getComputedStyle(e).opacity),
-        ),
-      )
-      .toEqual([value, value]);
-    await expect(surface(page).locator("canvas[data-live]")).toHaveCount(0);
+    await expect(views).toHaveCount(2);
+    for (const view of await views.all())
+      await expect(view).toHaveAttribute("data-dusk", value);
   };
   await at("0.35");
+  const first = await sampleViews(page);
+  expect(first[0]).not.toEqual(first[1]);
   await slider.press("End");
   await at("1");
+  const night = await sampleViews(page);
   await shot(page, "game-dusk");
   await surface(page).press("ControlOrMeta+z");
   await at("0.35");
   await slider.press("Home");
   await at("0");
+  const day = await sampleViews(page);
+  for (const i of [0, 1])
+    expect(day[i].mean).toBeGreaterThan(night[i].mean + 24);
+  let before = day;
+  for (const name of ["안개", "구름", "바람", "등불"]) {
+    const input = page.getByRole("slider", { name });
+    await input.press("End");
+    await expect(input).toHaveValue("1");
+    await expect
+      .poll(async () => {
+        const after = await sampleViews(page);
+        return (
+          after.length === 2 &&
+          after.every((view, i) => view.signature !== before[i].signature)
+        );
+      })
+      .toBe(true);
+    before = await sampleViews(page);
+  }
 });
 
 test("일정과 비용을 바꾸고 다시 열어도 다른 복사본에 영향을 주지 않는다", async ({
@@ -418,19 +457,11 @@ test("처음 연 프로덕션 앱을 오프라인으로 전환한 후에도 새 
     await choose(page, "game-lighting").click();
     const slider = page.getByRole("slider", { name: "황혼" });
     await slider.press("End");
-    await expect
-      .poll(() =>
-        surface(page)
-          .locator("img[data-dusk]")
-          .evaluateAll((els) =>
-            els.map(
-              (el) =>
-                getComputedStyle(el).opacity === "1" &&
-                (el as HTMLImageElement).naturalWidth > 0,
-            ),
-          ),
-      )
-      .toEqual([true, true]);
+    await expect(
+      surface(page).locator('canvas[data-harbor][data-live][data-dusk="1"]'),
+    ).toHaveCount(2);
+    for (const view of await sampleViews(page))
+      expect(view.mean).toBeGreaterThan(15);
     await button(page, "문서함으로").first().click();
     await button(page, "템플릿…").click();
     await choose(page, "plan-balance").click();
@@ -515,4 +546,158 @@ test("키보드와 동작 줄이기 설정으로도 목록을 둘러보고 취�
     await tile.press("Escape");
   }
   await expect(page.locator(".personal-recent-grid button")).toHaveCount(1);
+});
+
+test("Three.js 조명 · 카메라는 독립적이고 전체 화면 뒤의 보기는 쉬었다가 재개한다", async ({
+  page,
+}) => {
+  test.setTimeout(95000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await start(page, "game-lighting");
+  const live = surface(page).locator("canvas[data-harbor][data-live]");
+  await expect(live).toHaveCount(2);
+  const first = surface(page).locator('[data-ade="solstice"]').first();
+  await first.dblclick();
+  const canvas = first.locator("canvas");
+  await expect(canvas).toBeFocused();
+  await expect(canvas).toHaveAttribute("width", "1600");
+  const original = await sampleViews(page);
+  await page.keyboard.press("4");
+  await expect
+    .poll(async () => (await sampleViews(page))[0].signature)
+    .not.toBe(original[0].signature);
+  expect((await sampleViews(page))[1].signature).toEqual(original[1].signature);
+  await page.keyboard.press("r");
+  await expect
+    .poll(async () => (await sampleViews(page))[0].signature)
+    .toBe(original[0].signature);
+  const box = (await canvas.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.42, box.y + box.height * 0.56);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.56, box.y + box.height * 0.59, {
+    steps: 3,
+  });
+  await page.mouse.up();
+  await expect
+    .poll(async () => (await sampleViews(page))[0].signature)
+    .not.toBe(original[0].signature);
+  await page.keyboard.press("Escape");
+  await first.click();
+  await button(page, "전체 화면").first().click();
+  await expect(
+    page.locator('[data-tool="solstice"][data-zoom="full"]'),
+  ).toBeVisible();
+  await expect(live).toHaveCount(1);
+  await expect(canvas).toBeFocused();
+  const before = await sampleViews(page);
+  await page.keyboard.press("p");
+  await expect
+    .poll(async () => (await sampleViews(page))[0].signature)
+    .not.toBe(before[0].signature);
+  await page.keyboard.press("Escape");
+  await expect(live).toHaveCount(2);
+});
+
+test("WebGL 2를 쓸 수 없으면 정지 화면을 알리고 장치 복구 후 재진입한다", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const proto = HTMLCanvasElement.prototype;
+    const get = proto.getContext;
+    Object.defineProperty(proto, "getContext", {
+      configurable: true,
+      writable: true,
+      value: function (this: HTMLCanvasElement, ...args: unknown[]) {
+        if (
+          args[0] === "webgl2" &&
+          !document.documentElement.hasAttribute("data-gpu-restored")
+        )
+          return null;
+        return Reflect.apply(get, this, args);
+      },
+    });
+  });
+  await start(page, "game-lighting");
+  const levels = surface(page).locator('[data-ade="solstice"]');
+  await expect(levels.getByRole("status")).toHaveCount(2);
+  await expect(levels.getByRole("status").first()).toContainText("WebGL 2");
+  await expect(levels.locator("canvas[data-live]")).toHaveCount(0);
+  for (const img of await levels.locator("img").all())
+    expect(
+      await img.evaluate(async (e: HTMLImageElement) => {
+        await e.decode();
+        return e.naturalWidth;
+      }),
+    ).toBeGreaterThan(600);
+  // The retried renderer starts in a new opaque frame.
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () =>
+      document.documentElement.setAttribute("data-gpu-restored", ""),
+    );
+  });
+  for (const frame of page.frames())
+    await frame.evaluate(() =>
+      document.documentElement.setAttribute("data-gpu-restored", ""),
+    );
+  await levels.first().dblclick();
+  await expect(levels.first().locator("canvas[data-live]")).toHaveCount(1);
+  await expect(levels.first().getByRole("status")).toHaveCount(0);
+});
+
+test("부동소수점과 MSAA 없이 두 화면을 그리며 공유 컨텍스트가 끊기면 두 보기 모두 정지한다", async ({
+  page,
+}) => {
+  test.setTimeout(95000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    const proto = WebGL2RenderingContext.prototype;
+    const extension = proto.getExtension,
+      format = proto.getInternalformatParameter;
+    const contexts = new Set<WebGL2RenderingContext>();
+    Object.defineProperty(proto, "getExtension", {
+      value: function (this: WebGL2RenderingContext, name: string) {
+        if (name === "EXT_color_buffer_float") {
+          contexts.add(this);
+          return null;
+        }
+        return Reflect.apply(extension, this, [name]);
+      },
+    });
+    proto.getInternalformatParameter = function (target, formatId, query) {
+      return query === this.SAMPLES
+        ? new Int32Array()
+        : format.call(this, target, formatId, query);
+    };
+    window.addEventListener(
+      "test-context-lost",
+      () => {
+        for (const gl of contexts)
+          gl.getExtension("WEBGL_lose_context")!.loseContext();
+      },
+      { once: true },
+    );
+  });
+  await start(page, "game-lighting");
+  const levels = surface(page).locator('[data-ade="solstice"]');
+  await expect(levels.locator("canvas[data-live]")).toHaveCount(2);
+  for (const view of await levels.all())
+    await expect(view).toBeInViewport({ ratio: 0.99 });
+  const day = await sampleViews(page);
+  await page.getByRole("slider", { name: "황혼" }).press("End");
+  await expect(levels.locator('canvas[data-dusk="1"]')).toHaveCount(2);
+  const night = await sampleViews(page);
+  for (const i of [0, 1])
+    expect(day[i].mean).toBeGreaterThan(night[i].mean + 20);
+  await shot(page, "game-night-320");
+  for (const frame of page.frames())
+    await frame.evaluate(() =>
+      window.dispatchEvent(new Event("test-context-lost")),
+    );
+  await expect(levels.getByRole("status")).toHaveCount(2);
+  await expect(levels.locator("canvas[data-live]")).toHaveCount(0);
+  await levels.first().dblclick();
+  await expect(
+    levels.first().locator('canvas[data-live][data-dusk="1"]'),
+  ).toHaveCount(1);
 });

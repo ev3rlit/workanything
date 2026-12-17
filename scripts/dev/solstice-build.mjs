@@ -125,6 +125,13 @@ async function testNavigation() {
   });
 }
 if (path.resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
+  // The role gallery uses only Three.js. The standalone Solstice run still
+  // exercises the native navigation and Metal targets on macOS.
+  if (
+    process.argv[2] === "test" &&
+    process.env.WA_TASK_ARGS?.trim() === "templates"
+  )
+    process.exit(0);
   if (process.platform !== "darwin") throw Error("macOS Metal이 필요합니다.");
   if (process.argv[2] === "frame") {
     const dest = path.join(root, ".analysis/solstice");

@@ -105,3 +105,16 @@ export async function buildEntry(
     artifactHash: await sha256(js),
   };
 }
+
+export function compileScene(
+  files: Record<string, string>,
+  signal?: AbortSignal,
+) {
+  return isolated<Record<string, string>>(
+    new Worker(new URL("./compile.worker.ts", import.meta.url), {
+      type: "module",
+    }),
+    { files },
+    signal,
+  );
+}

@@ -19,6 +19,7 @@ mod process_guard;
 mod progressive_stream;
 mod runtime;
 mod snapshots;
+mod template;
 mod ui;
 
 use api::{Api, Failure, Result};
@@ -133,6 +134,9 @@ enum Action {
     Project(ProjectAction),
     #[command(subcommand)]
     Canvas(CanvasAction),
+    /// 생성된 템플릿 사본의 데이터와 소스를 조회하고 앱 재빌드 없이 수정합니다.
+    #[command(subcommand)]
+    Template(template::Action),
     #[command(subcommand)]
     Object(ObjectAction),
     /// wa-core Command JSON을 원자적으로 적용합니다. --input - 는 stdin.
@@ -490,6 +494,7 @@ fn run(cli: Cli) -> Result<Value> {
         Action::Design(action) => design::run(&api, action, &path, &mut config, cli.timeout),
         Action::Ui(action) => ui::run(&api, action),
         Action::Ade(action) => ade::run(&api, action),
+        Action::Template(action) => template::run(&api, action),
         Action::Ide(action) => ide::run(&api, action),
         Action::Personal(_) => unreachable!(),
         Action::Device(_) => unreachable!(),

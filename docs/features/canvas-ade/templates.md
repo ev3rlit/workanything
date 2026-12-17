@@ -1,6 +1,6 @@
 # 직군별 캔버스 템플릿
 
-[30초 시연](../../screenshots/canvas-roles-2026-12-16/studio-tour.mp4) · [예제 프로젝트](../../../examples/canvas-templates/README.md) · [실제 화면](../../screenshots/canvas-roles-2026-12-16/README.md) · [구현 기록](implementation.md) · [검사 목록](TODO.md)
+[Three.js 레벨 조명 영상](../../screenshots/harbor-2026-12-17/harbor.mp4) · [예제 프로젝트](../../../examples/canvas-templates/README.md) · [여섯 작업의 첫 화면](../../screenshots/canvas-roles-2026-12-16/README.md) · [구현 기록](implementation.md) · [검사 목록](TODO.md)
 
 ## 시작하기
 
@@ -10,11 +10,71 @@
 
 빈 문서는 기존 **새 캔버스**로 즉시 만든다. 오브젝트 연결, React 반지름과 넓이, 달빛 정원 게임 개발, Three.js 작은 블록 월드, shadcn/ui 쇼케이스는 목록 아래 **예제**에 있다. 개인 작업에서 Tab으로 항목을 훑고 Enter로 만든다. Esc로 접으면 목록을 연 버튼에 포커스가 돌아간다.
 
+## 에이전트로 11종 수정하기
+
+[Templates.wa](../../../examples/canvas-templates/Templates.wa)를 복사해 열거나 갤러리에서 원하는 예제를 만든다. 프로젝트에 연결한 에이전트에게 “밸런스 실험에서 첫 번째 안의 체력을 기준보다 55 높이고 각 실험을 40회로 바꿔 줘”라고 요청할 수 있다. 앱과 예제 패키지를 다시 빌드할 필요가 없다.
+
+에이전트는 [작업 절차](../../../skills/workanything/references/canvas-ade.md)에 따라 해당 캔버스에서 오브젝트를 찾는다. 아래 명령은 이미 선택한 저장소에 연결한 상태를 가정한다. 개인 프로젝트는 [연결 안내](../../../skills/workanything/references/connection.md)의 같은 owner와 프로젝트 파일 옵션을 모든 명령에 사용한다.
+
+```sh
+wa template inspect --canvas CANVAS_ID
+wa template inspect --canvas CANVAS_ID --object SIM_ID --path /data/ade/trialPlan
+```
+
+`result.objects`에서 `tool`이 `simulation`인 대상의 실제 ID를 확인한다. 변경할 두 필드만 `changes.json`에 넣는다.
+
+```json
+[
+  {"id":"SIM_ID","path":"/data/ade/trialPlan/arms/0/delta/hp","value":55},
+  {"id":"SIM_ID","path":"/data/ade/trialPlan/count","value":40}
+]
+```
+
+```sh
+wa template edit --canvas CANVAS_ID --expected-revision REVISION --input changes.json --dry-run
+wa template edit --canvas CANVAS_ID --expected-revision REVISION --input changes.json
+wa template inspect --canvas CANVAS_ID --object SIM_ID --path /data/ade/trialPlan
+```
+
+`REVISION`은 원문을 조회한 응답의 `result.revision`이다. 변경은 한 명령으로 저장한다. 동일한 값이면 추가 저장하지 않는다. 충돌하면 최신 값을 다시 확인한다. `--dry-run`은 변경 경로와 공통 문서 형식을 확인한다. 코드 실행이나 화면 확인은 포함하지 않는다. 앱에서 **승률 비교**를 열고 **기준 + 세 안 병렬 실행**을 누르면 네 그룹을 실행한다.
+
+| 예제 | 에이전트가 바꿀 수 있는 항목 |
+| --- | --- |
+| 플레이 테스트 | 게임 규칙 함수 원문, 시작 위치·색상·목표·대화, 이동 속도와 능력치 표 |
+| 레벨 조명 | 시점별 장면·셰이더 원문 14개와 조절기 |
+| 출시 일정과 비용 | 일정의 선행 조건, 공수, 단가, 고정비, 인원과 예비 일수 |
+| 밸런스 실험 | 게임과 공유하는 표, 규칙, 횟수와 목표 범위, 비교안별 이름과 증감량 |
+| 반응형 화면 | 두 너비가 공유하는 요소, 색, 문구, 반응형 CSS |
+| 예약 흐름 | 회차 선택·확인·완료의 정본과 상태별 변경값 |
+| 오브젝트 연결 | 계산식과 주파수, 표본 개수 |
+| React · 반지름과 넓이 | HTML 안의 React 원문과 반지름 |
+| 달빛 정원 · 게임 개발 | 연결된 TypeScript 진입점, 게임 장면, 기획서, 표와 실험 설정 |
+| Three.js · 작은 블록 월드 | 단일 HTML 안의 게임 원문 |
+| shadcn/ui 쇼케이스 | 화면별 컴포넌트 속성, 문구, 동작 |
+
+일정과 수식은 입력이 바뀌면 다시 계산한다. 게임의 **빌드 · 플레이**는 저장된 규칙을 실행할 때만 변환한다. HTML과 수정한 레벨은 사용자가 실행하고 필요한 데이터 연결을 허용한다. 기존 문서에 새 필드가 없으면 기존 기본값을 사용한다. 자동 변환은 하지 않는다. 다른 프로젝트에서 만든 사본은 별도로 유지되고 팀에서 같은 사본에 적용한 변경은 공유된다.
+
 ## 게임 개발자
 
 **플레이 테스트**는 달빛 정원 화면을 중심으로 왼쪽에 밸런스 표와 이동 속도, 오른쪽에 장면 편집기와 프레임 분석을 배치한다. 화면을 선택해 **빌드 · 플레이**를 누르고 방향키로 움직인다. 게임 본문에는 플레이만 보인다. 실행 중 프레임 값은 별도 오브젝트에 쌓인다. 전체 소스와 기획서까지 필요한 경우 기존 **달빛 정원 · 게임 개발** 예제를 선택한다.
 
-**레벨 조명**은 [천문항](solstice.md)의 전망대와 다리를 나란히 보여 준다. **황혼** 하나로 두 시점을 함께 조절한다. 숫자 0은 낮, 1은 황혼이다. macOS 데스크톱에서는 각 화면이 독립된 C++·Metal 카메라를 사용한다. 두 번 눌러 들어간 뒤 드래그로 둘러보고 Esc로 나온다. 브리지 없는 클라이언트에서는 같은 구도로 렌더한 낮·황혼 이미지의 혼합 비율을 바꾼다. 이 비교에서는 실시간 프레임 수치를 보내지 않는다.
+**레벨 조명**을 열면 [천문항 II](../../screenshots/harbor-2026-12-17/README.md)의 전망대와 다리에서 같은 항구를 본다. **황혼**을 0에서 0.62까지 올리면 낮 하늘에 노을이 번지고, 1에서 달과 별이 뜬다. **안개**로 원경의 대비를, **구름**으로 구름의 양과 햇빛을, **바람**으로 깃발·돛·수면의 움직임을 바꾼다. 밤에 **등불**을 낮추면 다리 조명과 창문 불빛의 차이가 잘 보인다. 다섯 조절기는 각각 두 카메라에 연결된다.
+
+시점 하나를 두 번 누르거나 선택 도구에서 **전체 화면**을 연다. 카메라 조작은 다른 보기나 다른 사용자의 카메라를 움직이지 않는다.
+
+| 입력 | 결과 |
+| --- | --- |
+| 드래그 또는 방향키, 휠 | 둘러보기, 화각 변경 |
+| W·A·S·D, Shift | 이동, 가속 |
+| Q·E | 자유 비행으로 전환해 하강·상승 |
+| 1~6 | 전망대, 다리, 해협, 천구의, 상공, 등대 |
+| P, R, Esc | 56초 자동 비행 시작·중지, 처음 시점, 조작 종료 |
+
+Windows와 macOS의 앱과 브라우저에서 같은 [Three.js 렌더러](../../../packages/harbor-plugin/renderer.ts)를 사용한다. WebGL 2가 꺼져 있으면 정지 화면과 복구 안내를 표시한다. 그래픽 가속을 켠 뒤 다시 진입한다. 동작 줄이기를 켜면 정지한 카메라에서는 조절기를 조작할 때만 장면이 바뀐다. 웹은 프로덕션 앱의 최초 로딩과 오프라인 캐시 준비 이후 외부 자산 서버 없이 사용할 수 있다.
+
+에이전트에게 “전망대만 푸른빛으로 바꿔 줘”라고 요청한다. 수정한 화면을 선택해 **레벨 실행**을 누른다. 재빌드 없이 프로젝트의 원문을 사용한다. 신뢰하는 수정본만 실행하고 연결별로 데이터 전달을 허용한다. [에이전트 작업과 파일 교환](harbor-plugin.md)을 참고한다.
+
+기존 [C++·Metal 천문항](solstice.md)과 [이전 Studio 예제](../../../examples/canvas-templates/Studio-Metal.wa)는 유지된다. 기존 프로젝트 안의 카메라는 자동으로 바뀌지 않는다. 같은 프로젝트에서 **템플릿… → 게임 개발자 → 레벨 조명**으로 새 캔버스를 만든다.
 
 ## 기획자
 
@@ -46,7 +106,7 @@
 | 캔버스 | 보이는 오브젝트 | 연결 |
 | --- | --- | --- |
 | 플레이 테스트 | 5 | 표 → 게임, 이동 속도 → 게임, 게임의 장면·제어·프로파일 → 편집기·분석기 |
-| 레벨 조명 | 3 | 황혼 → 전망대, 황혼 → 다리 |
+| 레벨 조명 | 7 | 황혼·안개·구름·바람·등불 → 전망대와 다리, 총 10개 |
 | 출시 일정과 비용 | 5 | 인원·예비율 → 기획, 기획의 일수·비용 → 각각의 메트릭 |
 | 밸런스 실험 | 3 | 표 → 게임 → 실험, 게임과 실험이 같은 표를 참조 |
 | 반응형 화면 | 2 | 모바일의 `baseId`가 데스크톱 원본을 참조 |
@@ -60,7 +120,7 @@
 task ade:templates
 ```
 
-[Studio.wa](../../../examples/canvas-templates/Studio.wa)는 수정 전 기본값을 담은 예제다. 새 캔버스가 필요한 경우 일반 앱에서도 **템플릿…**을 사용할 수 있다. 소스에서 일반 앱 실행은 [데스크톱 개발](../../development/desktop-dev.md) 절차를 따른다.
+처음 실행하면 [Templates.wa](../../../examples/canvas-templates/Templates.wa)의 작업 복사본을 만든다. 기존 작업 복사본이 있으면 계속 사용한다. [Studio-Source.wa](../../../examples/canvas-templates/Studio-Source.wa)는 두 시점의 원문을 담은 이전 여섯 캔버스 예제다. 새 캔버스가 필요한 경우 일반 앱에서도 **템플릿…**을 사용할 수 있다. 소스에서 일반 앱 실행은 [데스크톱 개발](../../development/desktop-dev.md) 절차를 따른다.
 
 웹 검사는 프로덕션 빌드와 별도 데이터 폴더를 사용한다. 첫 터미널에서 다음을 실행한다.
 
@@ -69,13 +129,15 @@ task build
 WA_BIND=127.0.0.1:48298 WA_DATA_DIR=.analysis/templates-test/store task run
 ```
 
-다른 터미널에서 웹 검사를 실행한다. 마지막 명령은 macOS에서 Metal과 Electron을 검사하고 격리된 실행별 디렉터리의 `sample/Studio.wa`를 만든다.
+다른 터미널에서 웹 검사를 실행한다. 마지막 명령은 Electron에서 11종을 만들고 [CLI 편집과 재실행](../../../scripts/dev/template-edits.mjs)을 검사한다. 격리된 실행별 디렉터리의 `sample/Studio.wa`와 `sample/Templates.wa`에 각각 여섯 가지와 열한 가지 기본값을 보존하고 별도 작업본의 수정값을 두 번째 프로필에서 확인한다. 이 경로는 Metal 빌드와 네이티브 프레임을 사용하지 않는다. 원래 천문항의 별도 macOS 검사는 `task test:ade:solstice`다.
 
 ```sh
-WA_TEST_URL=http://127.0.0.1:48298 task test:web:e2e -- role-templates
+WA_TEST_URL=http://127.0.0.1:48298 task test:web:e2e -- role-templates ade-solstice level-source harbor-plugin
 task test:ade:solstice -- templates
 ```
 
 ## 설계 참고
 
 [비교 자료](../../../reference/README.md)에 기록된 소스를 정적으로 읽었다. FigCraft `594dc8c6cf50a03b6d88abce877794f286f759b9`의 `crates/engine/src/templates/mod.rs`에서 편집 가능한 명령 기반 구성을, Desigma `db4a3cdcac0a2445d2d5ee06c79ef5451c2405ab`의 `crates/desigma-app/src/demo.rs`에서 새 ID와 초기 배치를, OpenPencil `d155cd08c09cdb79f4c0a2c733dc5f9376765abd`의 `crates/op-editor-core/src/scene_template_palette.rs`에서 문서에 기반한 미리보기 구성을 비교했다. 여기서는 WorkAnything의 문서 생성 경로로 시작 상태 전체를 저장하고 같은 캔버스 안의 채널과 시안 참조를 새 ID로 구성했다. 비교 프로젝트 실행이나 외부 코드·자산 복사는 하지 않았다.
+
+레벨 조명에서는 같은 세 리비전의 FigCraft `crates/ui-egui/src/canvas.rs`에 있는 가시 영역과 텍스처 크기 제한, Desigma `crates/desigma-gpu/src/lib.rs`의 프레임 구성과 GPU 실행 분리, OpenPencil `crates/op-host-native/src/lib.rs`의 네이티브 컨텍스트와 웹 빌드 경계를 참고했다. 여기서는 화면에 보이는 크기와 장치 한도에 맞춰 버퍼를 고르고, 같은 탭의 시점들이 WebGL 2 컨텍스트 하나를 사용한다. 선택한 렌더러와 조명 입력만 문서에 남기고 GPU 자원은 마지막 화면이 닫히면 해제한다.
