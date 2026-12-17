@@ -1,9 +1,11 @@
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CanvasObject, DocumentSession } from "./document";
 import { readUiDesign, resolveUiDesign, type MockValue } from "./uiDesign";
 import UiDesignFrame, { type DesignFrameMessage } from "./UiDesignFrame";
 import { designView } from "./uiDesignSession";
 import "./ui-design.css";
+
+const deviceHeight = 800;
 
 /** One content engine inside the existing presentation frame; state never enters the document. */
 export default function UiDesignViewer({
@@ -41,6 +43,17 @@ export default function UiDesignViewer({
     [mock, setMock] = useState<Record<string, MockValue>>({}),
     [error, setError] = useState("");
   const container = useRef<HTMLDivElement>(null);
+  const [available, setAvailable] = useState({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    // The toolbar can wrap and the presentation may occupy a split pane.
+    // Use the content box so the frame also clears the viewer's padding.
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      const { width, height } = contentRect;
+      if (width > 0 && height > 0) setAvailable({ width, height });
+    });
+    observer.observe(container.current!);
+    return () => observer.disconnect();
+  }, []);
   const [full, setFull] = useState(false),
     [height, setHeight] = useState(900);
   const target = snapshot.find(
@@ -174,9 +187,17 @@ export default function UiDesignViewer({
       setHistory(history.slice(0, -1));
     }
   };
-  const available =
-    container.current?.clientWidth ?? Math.min(innerWidth - 120, 1440);
-  const scale = Math.min(1, available / width, full ? 660 / height : 1);
+  const frameHeight = mode === "test" ? deviceHeight : height;
+  // Keep the device's CSS viewport fixed while resizing its outside frame.
+  // On very short screens allow scrolling before controls get too small.
+  const fitHeight = available.height / frameHeight;
+  const scale = available.width
+    ? Math.min(
+        1,
+        available.width / width,
+        mode === "test" ? Math.max(0.75, fitHeight) : full ? fitHeight : 1,
+      )
+    : 1;
   return (
     <div
       className="ui-design-viewer"
@@ -270,7 +291,8 @@ export default function UiDesignViewer({
           <div
             style={{
               width: width * scale,
-              height: (mode === "test" ? 800 : height) * scale,
+              height: frameHeight * scale,
+              overflow: "clip",
               margin: "0 auto",
             }}
           >
@@ -287,8 +309,8 @@ export default function UiDesignViewer({
                 session={session}
                 mode={mode}
                 width={width}
-                height={mode === "test" ? 800 : height}
-                viewportHeight={800}
+                height={frameHeight}
+                viewportHeight={deviceHeight}
                 state={mode === "test" ? mock : undefined}
                 onMessage={receive}
               />

@@ -6,6 +6,8 @@
 task desktop:dev
 ```
 
+[직군별 캔버스 여섯 개](../features/canvas-ade/templates.md)를 바로 열려면 `task ade:templates`를 쓴다. 첫 실행에만 [원본](../../examples/canvas-templates/Studio.wa)을 `.analysis/canvas-templates/demo/Studio.wa`로 복사한다. 같은 디렉터리의 `profile/`에서 실행하며 다음 실행은 기존 복사본을 연다. 별도 프로젝트에서는 프로젝트 안의 **템플릿…**에서 하나씩 추가할 수 있다.
+
 macOS에서는 Xcode Command Line Tools의 `xcrun clang++`와 Node 설치의 C 헤더로 [천문항](../features/canvas-ade/solstice.md) 모듈을 빌드한다. C++·Metal 소스를 바꾼 뒤에는 실행 명령을 다시 시작한다. 렌더러는 해당 오브젝트가 보일 때 로드된다.
 
 예제 프로젝트로 시작하려면 `task ade:solstice`를 실행하고 **천문항**, **황혼과 렌더링 지표**, **네 시점** 중 하나를 선택한다. 첫 실행 시 `examples/solstice/Solstice.wa`를 `.analysis/solstice/demo/천문항.wa`로 복사하고 이후에는 작업 복사본을 그대로 연다. 이 명령의 프로필은 같은 폴더의 `profile/`이다.

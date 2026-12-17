@@ -17,11 +17,14 @@ const sha = async (file) =>
     .digest("hex");
 const output = path.join(root, ".analysis/solstice/run-" + Date.now());
 const profile = path.join(output, "profile");
-const file = path.join(output, "천문항.wa");
 const mode = process.env.WA_TASK_ARGS?.trim() || "canvas";
+const file = path.join(
+  output,
+  mode === "templates" ? "Studio.wa" : "천문항.wa",
+);
 assert.equal(process.platform, "darwin");
 const measuring = ["soak", "performance", "video", "trace"].includes(mode);
-assert(["canvas", "packaged"].includes(mode) || measuring);
+assert(["canvas", "packaged", "templates"].includes(mode) || measuring);
 await mkdir(output, { recursive: true, mode: 0o700 });
 console.log(output);
 let app, page, canvas, web, executablePath;
@@ -100,8 +103,8 @@ const rename = async (name) => {
   await titleInput.press("Enter");
   await expect(page.locator(".canvas-title:visible")).toHaveText(name);
 };
-async function brightness(file) {
-  const box = await screen().boundingBox();
+async function brightness(file, target = screen()) {
+  const box = await target.boundingBox();
   const region = Object.fromEntries(
     Object.entries(box).map(([k, n]) => [k, Math.round(n)]),
   );
@@ -271,9 +274,9 @@ const shots = [
   ["bay", "해협", -19.4, 15, 0],
   ["lighthouse", "등대", -10, 34, 1],
 ];
-async function galleryReady() {
+async function galleryReady(expected = shots.map((item) => item.slice(2))) {
   const live = page.locator("canvas[data-solstice][data-live]:visible");
-  await expect(live).toHaveCount(4, { timeout: 18000 });
+  await expect(live).toHaveCount(expected.length, { timeout: 18000 });
   // Match screen positions with independent native replies. Four active
   // canvases displaying one duplicated frame should fail this check.
   const ids = await live.evaluateAll((list) =>
@@ -301,7 +304,181 @@ async function galleryReady() {
         ids,
       ),
     )
-    .toEqual(shots.map((item) => item.slice(2)));
+    .toEqual(expected);
+}
+async function templates() {
+  await launch();
+  await createProject();
+  const list = async () => {
+    const [project] = await call("listProjectFiles");
+    const { canvases } = await call("readPersonalWorkspace", {
+      projectSession: project.session,
+    });
+    return canvases;
+  };
+  const initial = await list();
+  assert.equal(initial.length, 1);
+  assert.equal((await cli("canvas", "show", initial[0].id)).objects.length, 0);
+  const created = new Map();
+  const lighting = "레벨 조명";
+  const release = "출시 일정과 비용";
+  const ready = (light) =>
+    galleryReady([
+      [-20.3, 39, light],
+      [-9.9, 33, light],
+    ]);
+  const metric = () =>
+    surface()
+      .getByRole("group", { name: "작업일", exact: true })
+      .getByLabel("현재 값");
+  const add = async (name, count) => {
+    await button("문서함으로").click();
+    await button("템플릿…").click();
+    await expect(page.locator(".role-choice")).toHaveCount(6);
+    if (!created.size) {
+      await page.mouse.move(6, 6);
+      await expect
+        .poll(() =>
+          page
+            .locator(".role-choice img")
+            .evaluateAll((imgs) =>
+              imgs.every((img) => img.complete && img.naturalWidth > 0),
+            ),
+        )
+        .toBe(true);
+      await shot("templates");
+    }
+    await button(name + " 캔버스 만들기").click();
+    await expect(page.locator(".canvas-title:visible")).toHaveText(name);
+    await expect(surface().locator(".canvas-object")).toHaveCount(count);
+    await stored();
+    const item = (await list()).find((c) => c.title === name);
+    assert(item);
+    created.set(name, item.id);
+    const { objects } = await cli("canvas", "show", item.id);
+    assert.equal(
+      objects.filter((o) => o.kind !== "connector" && o.kind !== "canvas-info")
+        .length,
+      count,
+    );
+    return item.id;
+  };
+  await add("플레이 테스트", 5);
+  await expect(page.getByRole("slider", { name: "이동 속도" })).toHaveValue(
+    "3.2",
+  );
+  await add("밸런스 실험", 3);
+  await expect(surface().locator(".trial-inputs")).toContainText("1230");
+  for (const [name, n] of [
+    ["반응형 화면", 2],
+    ["예약 흐름", 3],
+  ]) {
+    await add(name, n);
+    for (const screen of await surface().locator(".object-ui-design").all()) {
+      await expect(
+        screen
+          .frameLocator("iframe")
+          .getByRole("heading", { name: "잔향", exact: true }),
+      ).toBeVisible();
+    }
+  }
+  await add(release, 5);
+  await expect(metric()).toHaveText("16 일");
+  const id = await add(lighting, 3);
+  mark(
+    "Created six canvases via the desktop gallery and read each back with the project CLI",
+  );
+  const { links } = await cli("ade", "channels", "--canvas", id);
+  assert.deepEqual(
+    links.map((l) => l.input),
+    ["dusk", "dusk"],
+  );
+  assert.equal(new Set(links.map((l) => l.target)).size, 2);
+  assert.equal(new Set(links.map((l) => l.source)).size, 1);
+  // The only non-template canvas is the empty one created by the new
+  // project dialog above. Remove it through this temporary project's owner.
+  const [project] = await call("listProjectFiles");
+  await call("deletePersonalCanvas", {
+    id: initial[0].id,
+    projectSession: project.session,
+  });
+  await app.close();
+  app = undefined;
+  const sample = path.join(output, "sample", "Studio.wa");
+  await mkdir(path.dirname(sample));
+  await copyFile(file, sample);
+  evidence.hashes["Studio.wa"] = await sha(sample);
+  // Keep the distributable sample at the gallery defaults. Exercise edits
+  // on the separate working copy, including a restart in a different profile.
+  await launch(true, release);
+  await expect(metric()).toHaveText("16 일");
+  await page.getByRole("slider", { name: "투입 인원" }).press("Home");
+  await expect(metric()).toHaveText("25 일");
+  await stored();
+  await button("문서함으로").click();
+  await openCanvas(lighting);
+  const slider = page.getByRole("slider", { name: "황혼" });
+  await expect(slider).toHaveValue("0.35");
+  const sampleLighting = async (key, value, name) => {
+    await slider.press(key);
+    await expect(slider).toHaveValue(String(value));
+    await ready(value);
+    await stored();
+    const img = await shot(name);
+    const live = surface().locator("canvas[data-solstice][data-live]");
+    return Promise.all([
+      brightness(img, live.nth(0)),
+      brightness(img, live.nth(1)),
+    ]);
+  };
+  const day = await sampleLighting("Home", 0, "templates-day");
+  const dusk = await sampleLighting("End", 1, "templates-dusk");
+  evidence.light = { day, dusk };
+  for (const i of [0, 1])
+    assert(
+      day[i] > dusk[i] + 30,
+      "Each Metal viewport must respond to its input",
+    );
+  mark(
+    "Both distinct Metal cameras followed the saved lighting input in native frame events and captured pixels",
+  );
+  await app.close();
+  app = undefined;
+  await launch(true, lighting, path.join(output, "second-profile"));
+  const all = await list();
+  assert.equal(all.length, created.size);
+  for (const [title, id] of created)
+    assert(all.some((c) => c.id === id && c.title === title));
+  await ready(1);
+  await shot("templates-fresh");
+  for (const level of await surface().locator("canvas[data-solstice]").all())
+    await expect(level).toBeInViewport({ ratio: 0.99, timeout: 3500 });
+  await expect(page.getByRole("slider", { name: "황혼" })).toHaveValue("1");
+  await button("문서함으로").click();
+  await openCanvas(release);
+  await expect(metric()).toHaveText("25 일");
+  await shot("templates-reopened");
+  for (const [name, n] of [
+    ["플레이 테스트", 5],
+    ["밸런스 실험", 3],
+    ["반응형 화면", 2],
+    ["예약 흐름", 3],
+  ]) {
+    await button("문서함으로").click();
+    await openCanvas(name);
+    const nodes = surface().locator(".canvas-object");
+    await expect(nodes).toHaveCount(n);
+    for (const item of await nodes.all())
+      await expect(item).toBeInViewport({ ratio: 0.99 });
+    await stored();
+  }
+  await button("문서함으로").click();
+  await expect(button("템플릿…")).toBeVisible();
+  await stored();
+  assert.equal(await sha(sample), evidence.hashes["Studio.wa"]);
+  mark(
+    "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits",
+  );
 }
 async function makeGallery() {
   await newCanvas(gallery);
@@ -368,7 +545,7 @@ function frameSummary(events) {
   }
   return stats;
 }
-async function launch(open = false) {
+async function launch(open = false, first = title, userData = profile) {
   app = await electron.launch({
     executablePath,
     args: [
@@ -378,8 +555,8 @@ async function launch(open = false) {
     env: {
       ...process.env,
       WA_DESKTOP_DEV_URL: web?.resolvedUrls.local[0],
-      WA_DESKTOP_DEV_PROFILE: profile,
-      WA_DESKTOP_TEST_PROFILE: profile,
+      WA_DESKTOP_DEV_PROFILE: userData,
+      WA_DESKTOP_TEST_PROFILE: userData,
       WA_DESKTOP_TEST_MODE: "1",
     },
   });
@@ -410,7 +587,7 @@ async function launch(open = false) {
     BrowserWindow.getAllWindows()[0].setContentSize(1440, 900),
   );
   if (open) {
-    await openCanvas(title);
+    await openCanvas(first);
     await expect(surface()).toBeVisible();
   } else {
     await expect(
@@ -439,7 +616,7 @@ async function launch(open = false) {
     ),
   );
 }
-async function create() {
+async function createProject() {
   await app.evaluate(({ dialog }, file) => {
     dialog.showSaveDialog = async () => ({ canceled: false, filePath: file });
   }, file);
@@ -451,6 +628,9 @@ async function create() {
     projectSession: project.session,
   });
   canvas = ws.canvases[0].id;
+}
+async function create() {
+  await createProject();
   await rename(title);
   await button("오브젝트 더 보기").click();
   const search = page.getByLabel("추가할 오브젝트 검색");
@@ -578,7 +758,12 @@ try {
       preview: { host: "127.0.0.1", port: 0 },
     });
   }
-  if (measuring) {
+  if (mode === "templates") {
+    evidence.hashes["offline-shell.json"] = await sha(
+      path.join(root, "apps/web/dist/offline-shell.json"),
+    );
+    await templates();
+  } else if (measuring) {
     const study = await import("./solstice-measure.mjs");
     if (mode === "performance" || mode === "trace")
       await study.standalone({

@@ -15,23 +15,30 @@ import {
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(import.meta.url);
-const demo = process.argv[2] === "solstice";
-const demoDir = path.join(root, ".analysis/solstice/demo");
-const project = path.join(demoDir, "천문항.wa");
+const templates = process.argv[2] === "templates";
+const demo = templates || process.argv[2] === "solstice";
+const demoName = templates ? "canvas-templates" : "solstice";
+const demoDir = path.join(root, ".analysis", demoName, "demo");
+const project = path.join(demoDir, templates ? "Studio.wa" : "천문항.wa");
 if (demo) {
-  if (process.platform !== "darwin")
+  if (!templates && process.platform !== "darwin")
     throw Error("천문항 실시간 탐색에는 macOS와 Metal이 필요합니다.");
   await mkdir(demoDir, { recursive: true, mode: 0o700 });
   try {
     await copyFile(
-      path.join(root, "examples/solstice/Solstice.wa"),
+      path.join(
+        root,
+        "examples",
+        demoName,
+        templates ? "Studio.wa" : "Solstice.wa",
+      ),
       project,
       constants.COPYFILE_EXCL,
     );
   } catch (e) {
     if (e.code !== "EEXIST") throw e;
   }
-  console.log("천문항 예제 · " + project);
+  console.log((templates ? "직군별 캔버스" : "천문항") + " 예제 · " + project);
 }
 const port = Number(process.env.WA_DEV_PORT ?? 5173);
 if (!Number.isInteger(port) || port < 1 || port > 65535)

@@ -1,5 +1,7 @@
 # WorkAnything 문서
 
+[직군별 캔버스 사용법](features/canvas-ade/templates.md) · [Studio 예제](../examples/canvas-templates/README.md) · [처음 열었을 때의 배치와 조작 결과](screenshots/canvas-roles-2026-12-16/README.md)
+
 [Canvas 기반 ADE](features/canvas-ade/README.md)는 Three.js와 TypeScript 기반 게임 엔진을 활용한 게임 개발부터 시작한다. [분야별 기능](features/canvas-ade/domains.md)과 [전체 구현 추적표](features/canvas-ade/TODO.md)를 [단일 구현 메타프롬프트](features/canvas-ade/implementation-prompt.md)로 진행하기 위한 기획이다.
 
 [GPT Intelligence UI 도입](features/gpt-intelligence-ui.md)은 외부 에이전트가 생성한 인터랙티브 UI 코드를 기존 HTML 오브젝트에서 표시·조작·저장한다. 내부 스킬 `wa-gpt-intelligence-ui`·대표 스킬 라우팅을 구현하고 GIU-01~05의 생산 웹/macOS Electron·CLI·협업·격리 Linux ARM64 셀프호스팅 인수 근거와 플랫폼 제한을 기록했다.

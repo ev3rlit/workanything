@@ -753,3 +753,30 @@
 .canvas-surface .object-ade[data-ade="simulation"] .ade-preview > div {
   max-width: 100%;
 }
+
+.ade-preview .trial-inputs {
+  margin: 0;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.trial-inputs > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--ade-line);
+}
+.trial-inputs dt {
+  color: var(--ade-muted);
+}
+.trial-inputs dd {
+  display: grid;
+  margin: 0;
+  text-align: right;
+}
+.trial-inputs b {
+  font-weight: 600;
+  color: var(--ade-accent);
+}

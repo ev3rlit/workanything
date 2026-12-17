@@ -1,5 +1,5 @@
 import { reviewSummary } from "./verification/reviews";
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import {
   Package,
   AppWindow,
@@ -28,6 +28,7 @@ import { referenceIndex } from "./versions";
 import { Freshness } from "./freshness";
 import { Sparkline } from "./widgets";
 import type { CanvasObject } from "../document";
+const TrialInputs = lazy(() => import("./game/TrialInputs"));
 const pictures = {
   marketplace: Package,
   application: AppWindow,
@@ -276,6 +277,19 @@ export function Preview({
         ) : null}
       </div>
       {content.body ? <p>{content.body}</p> : null}
+      {tool === "simulation" &&
+      typeof data.targetId === "string" &&
+      !content.series?.length &&
+      !compact &&
+      object.width >= 340 &&
+      object.height >= 230 ? (
+        <Suspense fallback={null}>
+          <TrialInputs
+            game={objects.find((o) => o.id === data.targetId)}
+            objects={objects}
+          />
+        </Suspense>
+      ) : null}
       {content.series?.length ? (
         <Sparkline
           label={data.kind === "profile" ? "프레임 시간" : "실험 승률"}

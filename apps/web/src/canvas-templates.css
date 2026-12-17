@@ -1,25 +1,73 @@
+dialog:has(.canvas-template-picker) {
+  width: 940px;
+}
+dialog > form:has(.canvas-template-picker) {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  max-height: calc(100dvh - 122px);
+}
 .canvas-template-picker {
   border: 0;
   padding: 0;
-  margin: 20px 0 0;
+  margin: 18px -6px 0;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
-.canvas-template-picker legend {
-  font-size: 13px;
-  font-weight: 600;
-  padding: 0;
-  margin-bottom: 8px;
+.canvas-template-picker .canvas-gallery {
+  padding: 5px 6px;
+  gap: 16px;
 }
 .canvas-template-picker .canvas-template-choice {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px;
-  margin: 0 0 8px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
+  color: var(--text);
   background: var(--surface);
+  min-height: 46px;
+}
+.canvas-template-picker .role-groups {
+  gap: 12px;
+}
+.canvas-template-picker .role-groups section {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  row-gap: 8px;
+  min-width: 0;
+}
+.canvas-template-picker .role-groups h3 {
+  margin: 0;
+}
+.canvas-template-picker .role-groups label {
+  grid-template-columns: auto 56px minmax(0, 1fr);
+}
+.canvas-template-picker .role-cover {
+  aspect-ratio: 1.27;
+}
+.canvas-template-picker .personal-create-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.canvas-template-picker
+  :is(
+    .personal-template-thumbnail,
+    .personal-create-grid .personal-template-description,
+    .canvas-gallery > .canvas-template-choice .personal-template-description
+  ) {
+  display: none;
+}
+.canvas-template-picker .canvas-template-choice:hover {
+  border-color: var(--accent);
 }
 .canvas-template-picker .canvas-template-choice.selected {
   border-color: var(--accent);
@@ -30,29 +78,56 @@
   height: 16px;
   min-width: 16px;
   min-height: 16px;
-  flex: 0 0 auto;
-  margin: 2px 0 0;
+  margin: 0;
   padding: 0;
   accent-color: var(--accent);
   appearance: auto;
 }
-.canvas-template-choice strong {
+.canvas-template-picker strong {
   display: block;
   font-size: 13px;
   font-weight: 600;
 }
-.canvas-template-choice small {
+.canvas-template-picker .personal-template-description {
   display: block;
   font-size: 12px;
   line-height: 1.5;
   color: var(--muted);
   margin-top: 4px;
+  word-break: keep-all;
 }
-.canvas-template-choice:focus-within {
+.canvas-template-choice:has(:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.canvas-template-picker:disabled .canvas-template-choice {
+.canvas-template-picker[aria-busy="true"] .canvas-template-choice {
   cursor: default;
   opacity: 0.65;
+}
+@media (max-width: 820px) {
+  .canvas-template-picker .canvas-gallery .role-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .canvas-template-picker .role-groups section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 10px;
+  }
+  .canvas-template-picker .role-groups h3 {
+    grid-column: 1/-1;
+  }
+  .canvas-template-picker .personal-create-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .canvas-template-picker .role-groups section,
+  .canvas-template-picker .personal-create-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 480px) {
+  dialog > form:has(.canvas-template-picker) {
+    max-height: none;
+  }
 }

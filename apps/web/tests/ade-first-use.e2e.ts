@@ -377,6 +377,13 @@ for (const width of [390, 1280]) {
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await expect(options).toBeVisible();
     await page.keyboard.press("Tab");
+    const workspaces = page.locator("#personal-templates .role-choice");
+    await expect(workspaces).toHaveCount(6);
+    for (const option of await workspaces.all()) {
+      await expect(option).toBeFocused();
+      await expect(option).toBeInViewport({ ratio: 0.97 });
+      await page.keyboard.press("Tab");
+    }
     const first = btn(page, "오브젝트 연결로 시작");
     await expect(first).toBeFocused();
     await expect(first).toBeInViewport({ ratio: 0.98 });

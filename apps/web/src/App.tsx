@@ -80,6 +80,7 @@ import {
   type CanvasTemplateId,
 } from "./canvasTemplates";
 import "./canvas-templates.css";
+import { TemplateGallery } from "./templates/Gallery";
 import {
   documentSaveState,
   NO_CURRENT_DOCUMENT,
@@ -91,8 +92,6 @@ import Inspector, { InspectorDocumentTools } from "./Inspector";
 import type { Plugin, PluginType } from "./content";
 import { METADATA_KINDS, isLibraryDefinition } from "./design";
 import {
-  CANVAS_INFO_ID,
-  CANVAS_INFO_NAMESPACE,
   readFrameLink,
   recoveryKey,
   landingKey,
@@ -419,37 +418,28 @@ export function NameDialog({
           />
         </label>
         {prompt.type === "canvas" ? (
-          <fieldset className="canvas-template-picker" disabled={busy}>
-            <legend>템플릿</legend>
-            {CANVAS_TEMPLATES.map((item) => (
-              <label
-                key={item.id}
-                className={`canvas-template-choice ${template === item.id ? "selected" : ""}`}
-              >
-                <input
-                  type="radio"
-                  name="canvas-template"
-                  value={item.id}
-                  checked={template === item.id}
-                  onChange={() => {
-                    if (
-                      !name.trim() ||
-                      name ===
-                        CANVAS_TEMPLATES.find(
-                          (candidate) => candidate.id === template,
-                        )?.title
-                    )
-                      setName(item.title);
-                    setTemplate(item.id);
-                  }}
-                />
-                <span>
-                  <strong>{item.title}</strong>
-                  <small>{item.description}</small>
-                </span>
-              </label>
-            ))}
-          </fieldset>
+          <div
+            className="canvas-template-picker"
+            role="radiogroup"
+            aria-label="템플릿"
+            aria-busy={busy}
+          >
+            <TemplateGallery
+              selected={template}
+              disabled={busy}
+              onChoose={(id) => {
+                if (
+                  !name.trim() ||
+                  name ===
+                    CANVAS_TEMPLATES.find((item) => item.id === template)?.title
+                )
+                  setName(
+                    CANVAS_TEMPLATES.find((item) => item.id === id)!.title,
+                  );
+                setTemplate(id);
+              }}
+            />
+          </div>
         ) : null}
         {error ? (
           <p className="field-error" role="alert">
@@ -2587,28 +2577,8 @@ function WorkspaceApp({
               const initialObjects = await loadCanvasTemplateObjects(template, {
                 project: projectId,
                 personal: false,
+                category: prompt.category,
               });
-              if (prompt.category)
-                initialObjects.push({
-                  id: CANVAS_INFO_ID,
-                  kind: "canvas-info",
-                  title: "문서 분류",
-                  x: 0,
-                  y: 0,
-                  width: 1,
-                  height: 1,
-                  z: 0,
-                  color: "#ffffff",
-                  text: "",
-                  contentVersion: 1,
-                  data: {
-                    canvasInfo: {
-                      namespace: CANVAS_INFO_NAMESPACE,
-                      status: "draft",
-                      category: prompt.category,
-                    },
-                  },
-                });
               const result = await api<{ canvas: Canvas }>(
                 `/projects/${projectId}/canvases`,
                 auth.token,

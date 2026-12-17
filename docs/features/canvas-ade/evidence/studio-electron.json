@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-16T08:13:17.591Z",
+  "mode": "templates",
+  "hashes": {
+    "solstice.node": "c05d8b948ca6a059010efb5f4bf4bd3d6222c6b9f1fccbccee9a7dadec5c7fed",
+    "offline-shell.json": "5865aef4a8712f1fb9b8c997fcef8cd1106f11fdfbcf48b0b902c5132ab7d556",
+    "templates.png": "e84b7c4d193147f834ec869032ce4603cd52c98f4886022301ca8806c6767dad",
+    "Studio.wa": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93",
+    "templates-day.png": "224f8d74518c7506b74cf940c92b82fa60eea463a4e11196447155c047afdeb7",
+    "templates-dusk.png": "b5a249f4d35387126a595a605584613be140e14a18f1f9c4bfc90b6b8c824d01",
+    "templates-fresh.png": "17eb29e2b5d1787804fc42a4c6ea3efd803f9c22ccb47866302f2b7066396fb1",
+    "templates-reopened.png": "55150a90f8a04e7782f14ae93b5c0c458cd4ebbd18be8aa8b1f910759126bbd5"
+  },
+  "checks": [
+    "Created six canvases via the desktop gallery and read each back with the project CLI",
+    "Both distinct Metal cameras followed the saved lighting input in native frame events and captured pixels",
+    "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits"
+  ],
+  "errors": [],
+  "desktop": {
+    "electron": "44.9.2",
+    "webgpu": "enabled",
+    "compositing": "enabled",
+    "sandbox": true,
+    "packaged": false
+  },
+  "light": {
+    "day": [
+      141,
+      140
+    ],
+    "dusk": [
+      73,
+      69
+    ]
+  }
+}

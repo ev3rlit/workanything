@@ -1,0 +1,209 @@
+.stage {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(356px, 1fr);
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
+  word-break: keep-all;
+}
+
+.poster {
+  background: #2329bc;
+  color: #ecffce;
+  isolation: isolate;
+}
+.poster svg {
+  position: absolute;
+  inset: 22% 0 auto;
+  width: 100%;
+  height: 64%;
+  z-index: -1;
+}
+.mark {
+  font:
+    italic clamp(84px, 11.5vw, 170px)/0.92 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.04em;
+  padding: 6% 0 0 6%;
+}
+.edition {
+  position: absolute;
+  inset: auto 6% 6%;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.booking {
+  align-self: center;
+  padding: 50px clamp(28px, 5.2vw, 86px);
+}
+.booking h1 {
+  font-size: clamp(40px, 5vw, 66px);
+  line-height: 1.1;
+}
+.muted {
+  font-size: 16px;
+  margin-top: 14px;
+  color: #555965;
+}
+.info {
+  grid-template-columns: 68px 1fr;
+  row-gap: 14px;
+  line-height: 1.45;
+  padding: 28px 0;
+  margin: 34px 0;
+  border-block: 1px solid #e4e6ef;
+}
+.info dt {
+  color: #656a77;
+}
+.info dd {
+  font-weight: 500;
+}
+.booking h2 {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.booking strong {
+  color: #2329bc;
+}
+.booking button {
+  min-height: 54px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #c1c7d4;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 550;
+  color: #161832;
+  cursor: pointer;
+}
+.booking button.primary,
+.booking button:enabled:hover {
+  background: #2329bc;
+  border-color: #2329bc;
+  color: white;
+}
+.booking button.primary:hover {
+  background: #1a209b;
+}
+.booking button:disabled {
+  background: #f4f5f8;
+  color: #666d7b;
+  cursor: default;
+  border-color: transparent;
+}
+.booking button small {
+  display: block;
+  font-size: 12px;
+}
+.receipt {
+  color: #12644f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .booking button {
+    transition:
+      background-color 140ms ease-out,
+      color 140ms ease-out;
+  }
+}
+@media (max-width: 720px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(278px, 43vh, 412px) 1fr;
+  }
+  .mark {
+    font-size: clamp(55px, 16vw, 78px);
+  }
+  .poster svg {
+    inset: 26% 0 auto;
+    height: 61%;
+  }
+  .edition {
+    font-size: 10px;
+  }
+  .booking {
+    padding: 28px clamp(16px, 6vw, 40px) 34px;
+  }
+  .booking h1 {
+    font-size: 36px;
+  }
+  .muted {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .info {
+    margin: 22px 0;
+    padding: 20px 0;
+    row-gap: 9px;
+    font-size: 15px;
+  }
+  .booking button {
+    padding: 5px 6px;
+    font-size: 15px;
+  }
+}
+
+/* The three storyboard panels share one design. The responsive preview
+   has no fixed panel and follows its local test state instead. */
+.stage[data-flow="select"] [data-panel]:not([data-panel="select"]),
+.stage[data-flow="review"] [data-panel]:not([data-panel="review"]),
+.stage[data-flow="issued"] [data-panel]:not([data-panel="issued"]) {
+  display: none;
+}
+.stage:is([data-flow="review"], :not([data-flow]):has(.review:not([hidden])))
+  .poster {
+  background: #dcff92;
+  color: #2027ad;
+}
+.stage:is([data-flow="review"], :not([data-flow]):has(.review:not([hidden])))
+  .poster
+  path {
+  stroke: currentColor;
+  transform: translateX(512px) scaleX(-1);
+}
+.stage:is([data-flow="issued"], :not([data-flow]):has(.issued:not([hidden])))
+  .poster {
+  background: #10133d;
+  color: #e3ff9e;
+}
+.stage:is([data-flow="issued"], :not([data-flow]):has(.issued:not([hidden])))
+  .poster
+  svg {
+  transform: rotate(-9deg) scale(1.08);
+}
+.issued .receipt {
+  padding: 18px 0;
+  border-block: 1px dashed #9ea5ba;
+}
+.review h2,
+.issued h2 {
+  align-items: center;
+}
+.review strong,
+.issued strong {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+.stage:is([data-flow="issued"], :not([data-flow]):has(.issued:not([hidden])))
+  .info {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+.booking button:focus-visible {
+  outline: 3px solid #464dbc;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster {
+    transition:
+      color 220ms ease-out,
+      background-color 220ms ease-out;
+  }
+  .poster svg {
+    transition: transform 380ms ease-out;
+  }
+}

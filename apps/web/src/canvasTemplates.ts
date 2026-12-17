@@ -1,5 +1,15 @@
 import type { CanvasObject } from "./document";
+import {
+  isRoleTemplate,
+  roleTemplates,
+  type RoleId,
+} from "./templates/catalog";
 import { initialNavigator } from "./navigatorState";
+import {
+  CANVAS_INFO_ID,
+  CANVAS_INFO_NAMESPACE,
+  type CanvasInfo,
+} from "./teamModel";
 import {
   createUiScreen,
   demoUiScreens,
@@ -13,6 +23,7 @@ import {
 } from "./progressiveUi";
 
 export type CanvasTemplateId =
+  | RoleId
   | "blank"
   | "shadcn-showcase"
   | "html-threejs"
@@ -30,6 +41,7 @@ export const CANVAS_TEMPLATES: {
     title: "빈 캔버스",
     description: "아무것도 배치하지 않고 자유롭게 시작합니다.",
   },
+  ...roleTemplates,
   {
     id: "ade-channels",
     title: "오브젝트 연결",
@@ -59,12 +71,55 @@ export const CANVAS_TEMPLATES: {
   },
 ];
 
-/** Load the sizeable bundled HTML only after an explicit template selection. */
+type TemplateContext = {
+  project: string;
+  personal: boolean;
+  category?: CanvasInfo["category"];
+};
+
 export async function loadCanvasTemplateObjects(
   id: CanvasTemplateId,
-  context?: { project: string; personal: boolean },
+  context?: TemplateContext,
 ): Promise<CanvasObject[]> {
-  if (id === "ade-channels" || id === "ade-web" || id === "ade-game") {
+  const objects = await createObjects(id, context);
+  // Store the origin on the existing document record. Camera coordinates
+  // are device-local and never written into a template or sent to a peer.
+  if (context?.category || isRoleTemplate(id))
+    objects.push({
+      id: CANVAS_INFO_ID,
+      kind: "canvas-info",
+      title: "문서 분류",
+      x: 0,
+      y: 0,
+      width: 1,
+      height: 1,
+      z: 0,
+      color: "#ffffff",
+      text: "",
+      contentVersion: 1,
+      data: {
+        canvasInfo: {
+          namespace: CANVAS_INFO_NAMESPACE,
+          status: "draft",
+          category: context?.category ?? "board",
+        },
+        ...(isRoleTemplate(id) ? { canvasTemplate: { id, version: 1 } } : {}),
+      },
+    });
+  return objects;
+}
+
+/** Load each workspace or the bundled HTML only after an explicit selection. */
+async function createObjects(
+  id: CanvasTemplateId,
+  context?: TemplateContext,
+): Promise<CanvasObject[]> {
+  if (
+    isRoleTemplate(id) ||
+    id === "ade-channels" ||
+    id === "ade-web" ||
+    id === "ade-game"
+  ) {
     const viewport =
       typeof window === "undefined"
         ? undefined
@@ -76,6 +131,17 @@ export async function loadCanvasTemplateObjects(
                 : 0),
             height: window.innerHeight,
           };
+    if (isRoleTemplate(id)) {
+      if (id === "ui-booking" || id === "ui-responsive")
+        return (await import("./templates/booking")).designWorkspace(
+          id,
+          viewport,
+        );
+      return (await import("./templates/workspaces")).roleWorkspace(
+        id,
+        viewport,
+      );
+    }
     if (id === "ade-game")
       return (await import("./ade/template")).gameProject(viewport);
     return id === "ade-channels"

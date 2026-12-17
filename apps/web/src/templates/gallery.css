@@ -1,0 +1,243 @@
+.canvas-gallery {
+  display: grid;
+  min-width: 0;
+  gap: 24px;
+}
+.canvas-gallery h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--text);
+}
+.canvas-gallery .role-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.personal-home .role-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 85px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  gap: 12px;
+  text-align: left;
+  background: none;
+  color: var(--text);
+  white-space: normal;
+  border: none;
+  border-radius: var(--radius);
+}
+.personal-home .role-choice:first-of-type {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 16px;
+}
+.role-cover {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  border-radius: var(--radius);
+  pointer-events: none;
+  background: #edf2fc;
+}
+.role-cover > :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.role-choice:first-of-type .role-cover {
+  aspect-ratio: 2.65;
+}
+.role-cover[data-cover="ui-responsive"] {
+  background: #e0e1fa;
+}
+.role-cover[data-cover="ui-booking"] {
+  background: #2329bc;
+}
+.role-cover[data-cover="plan-balance"] {
+  background: #d5efe5;
+}
+.role-cover .role-dusk {
+  opacity: 0.3;
+}
+.role-choice .personal-template-arrow {
+  top: 6px;
+  right: 0;
+}
+.role-choice:first-of-type .personal-template-arrow {
+  top: auto;
+  bottom: 23px;
+}
+.role-choice .personal-template-title {
+  padding-right: 18px;
+}
+.role-choice .personal-template-description {
+  word-break: keep-all;
+}
+.personal-home .role-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.personal-home .role-choice:not(:disabled):is(:hover, :focus-visible) {
+  background: none;
+  color: var(--accent);
+}
+.role-choice:not(:disabled):is(:hover, :focus-visible)
+  .personal-template-arrow {
+  opacity: 1;
+  transform: none;
+}
+.personal-home .role-choice:disabled {
+  opacity: 0.58;
+  cursor: wait;
+}
+.personal-home .canvas-gallery .personal-create-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.personal-home .canvas-gallery .personal-template-tile {
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px;
+  border-color: transparent;
+}
+.personal-home .canvas-gallery .personal-template-tile:not(:disabled):hover {
+  background: var(--canvas);
+}
+.personal-home .canvas-gallery .personal-template-thumbnail {
+  width: 48px;
+}
+.personal-home
+  .canvas-gallery
+  .personal-template-tile
+  .personal-template-title {
+  font-size: 13px;
+  word-break: keep-all;
+}
+.personal-home
+  .canvas-gallery
+  .personal-template-tile
+  :is(.personal-template-description, .personal-template-arrow) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-wa-motion="reduce"])
+    .role-cover
+    :is(
+      .role-stage,
+      .role-dusk,
+      .role-milestone,
+      .role-task,
+      .role-device,
+      .role-phone,
+      .role-target,
+      .role-wave
+    ) {
+    transition:
+      transform 380ms cubic-bezier(0.2, 0.8, 0.24, 1),
+      opacity 380ms ease-out;
+  }
+  :root:not([data-wa-motion="reduce"])
+    :is(.role-choice:enabled, .canvas-template-choice):is(
+      :hover,
+      :focus-visible,
+      :focus-within
+    ) {
+    .role-stage {
+      transform: scale(1.09);
+    }
+    .role-dusk {
+      opacity: 1;
+    }
+    .role-milestone {
+      transform: translateX(-22px);
+    }
+    .role-task {
+      transform: translateX(8px);
+    }
+    .role-device {
+      transform: translateX(-8px);
+    }
+    .role-phone {
+      transform: translateX(-18px);
+    }
+    .role-target {
+      transform: translateY(12px);
+    }
+    .role-wave {
+      transform: translateY(-30px);
+    }
+  }
+}
+@container personal-home (max-width:1000px) {
+  .personal-home .canvas-gallery .personal-create-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .personal-home .canvas-gallery .role-groups {
+    gap: 16px;
+  }
+  .personal-home .role-choice {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+}
+@container personal-home (max-width:780px) {
+  .personal-home .canvas-gallery .role-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .personal-home .role-groups section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+  .personal-home .role-groups h3 {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .personal-home .role-choice:is(:first-of-type, :last-of-type) {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+  }
+  .role-choice:first-of-type .role-cover {
+    aspect-ratio: 1.5;
+  }
+  .role-choice:first-of-type .role-cover svg {
+    transform: scale(1.04);
+  }
+  .role-choice .personal-template-arrow {
+    display: none;
+  }
+  .role-choice .personal-template-title {
+    padding-right: 0;
+  }
+  .personal-home .canvas-gallery .personal-create-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container personal-home (max-width:560px) {
+  .personal-home .role-groups section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .personal-home .canvas-gallery .personal-template-tile {
+    padding: 4px;
+    gap: 8px;
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .personal-home .canvas-gallery .personal-template-thumbnail {
+    width: 40px;
+  }
+}
+@media (forced-colors: active) {
+  .personal-home .role-choice {
+    outline: 1px solid ButtonText;
+  }
+}

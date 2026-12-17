@@ -10,6 +10,8 @@ import bay from "./bay.jpg";
 import orrery from "./orrery.jpg";
 import aerial from "./aerial.jpg";
 import lighthouse from "./lighthouse.jpg";
+import overlookDusk from "./overlook-dusk.jpg";
+import bridgeDusk from "./bridge-dusk.jpg";
 import "./level.css";
 
 const posters: Record<HarborView, string> = {
@@ -73,6 +75,29 @@ export default function Level({
       document.removeEventListener("toggle", update, true);
     };
   }, []);
+  // On clients without Metal, compare two renders taken from the same
+  // camera. Never publish frame timings or synthesize a live 3D session.
+  const plate =
+    view === "overlook"
+      ? overlookDusk
+      : view === "bridge"
+        ? bridgeDusk
+        : undefined;
+  const [mix, setMix] = useState<number>();
+  useEffect(() => {
+    if (bridge || !plate || !running) return;
+    const endpoint = graph.host.mount(object.id, solsticePorts);
+    endpoint.subscribe("dusk", (change) => {
+      const light = change.packet?.value;
+      setMix(
+        change.status === "connected" && typeof light === "number"
+          ? Math.max(0, Math.min(1, light))
+          : undefined,
+      );
+    });
+    return () => endpoint.dispose();
+  }, [bridge, graph, object.id, plate, running]);
+
   const quality = useRef(1280);
   const failed = useRef(false);
   const preview = object.width * zoom < 640 ? 768 : 1280;
@@ -253,6 +278,15 @@ export default function Level({
   return (
     <div className="solstice-level">
       <img alt="" src={posters[view]} draggable={false} />
+      {!bridge && plate && mix !== undefined && (
+        <img
+          alt=""
+          src={plate}
+          data-dusk={mix}
+          draggable={false}
+          style={{ opacity: mix }}
+        />
+      )}
       <canvas
         ref={canvas}
         data-solstice={id}
@@ -304,6 +338,7 @@ export default function Level({
       />
       {!bridge && exploring ? (
         <span role="status">
+          {plate && mix !== undefined ? "낮과 황혼의 정지 화면 비교 · " : ""}
           macOS 데스크톱에서 실시간으로 탐색할 수 있습니다.
         </span>
       ) : null}

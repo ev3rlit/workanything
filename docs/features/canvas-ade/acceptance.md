@@ -1,5 +1,7 @@
 # Canvas ADE 인수 근거 찾기
 
+[게임 개발자·기획자·UI 개발자용 캔버스](templates.md) · [웹과 데스크톱 화면](../../screenshots/canvas-roles-2026-12-16/README.md) · [두 Electron 프로필과 네이티브 화면 검사](evidence/studio-electron.json)
+
 [작업 순서와 상태](TODO.md) · [세부 기능](domains.md) · [조작과 화면](ux.md) · [SDK 사용법](channels.md) · [실행 조건과 이력](implementation.md)
 
 2026-12-16 KST. 우선순위는 캔버스 사용성, 데이터 연결과 확장 API, 이를 다른 분야에서 재사용하는 과정이다. 각 링크는 해당 실행의 입력과 결과다. 서로 다른 날짜나 빌드에서 얻은 측정값은 합산하지 않는다. 현재 남은 실기 조건은 아래 X05와 D10에 함께 해당한다.

@@ -7,7 +7,7 @@ import {
 import { createValue, clipboardImage } from "./ade/quickInput";
 import { useRelatedWires } from "./ade/channels/wireView";
 import { canWire, needsGrip, useWireHover } from "./ade/channels/interaction";
-import { openingCamera } from "./ade/opening";
+import { openingCamera, templateCamera } from "./ade/opening";
 import { isLiveSurface } from "./ade/live/visibility";
 import { DEFAULT_SHADER } from "./shaderPolicy";
 import { DEFAULT_SHADER_SPEC } from "./materials";
@@ -649,12 +649,16 @@ export default function CanvasView({
     [session],
   );
   const [cameraReady, setCameraReady] = useState(!session.personal);
+  const initialViewResolved = useRef(false);
   useEffect(() => {
     if (!session.personal) return;
     let active = true;
     void getPersonalView(session.canvasId, session.auth.projectSession ?? null)
       .then((view) => {
-        if (active && view) setCamera(view);
+        if (active && view) {
+          initialViewResolved.current = true;
+          setCamera(view);
+        }
       })
       .catch((failure) => {
         if (active) reportViewFailure(failure);
@@ -666,17 +670,27 @@ export default function CanvasView({
       active = false;
     };
   }, [session, reportViewFailure]);
+  const pendingViewSave = useRef<(() => void) | null>(null);
   useEffect(() => {
-    if (!session.personal || !cameraReady) return;
-    const timer = setTimeout(() => {
+    if (!session.personal || !cameraReady || !active) return;
+    const save = () => {
+      pendingViewSave.current = null;
       void setPersonalView(
         session.canvasId,
         savedCamera,
         session.auth.projectSession ?? null,
       ).catch(reportViewFailure);
-    }, 120);
+    };
+    pendingViewSave.current = save;
+    const timer = setTimeout(save, 120);
     return () => clearTimeout(timer);
-  }, [savedCamera, cameraReady, session, reportViewFailure]);
+  }, [active, savedCamera, cameraReady, session, reportViewFailure]);
+  // Coalesce pan/zoom, but don't discard the last change if the user
+  // leaves for another document before the debounce timer fires.
+  useEffect(() => {
+    if (!active || !session.personal) return;
+    return () => pendingViewSave.current?.();
+  }, [active, session]);
   const [viewportSize, setViewportSize] = useState({
     width: 1024,
     height: 768,
@@ -691,7 +705,10 @@ export default function CanvasView({
       if (width <= 0 || height <= 0) return;
       // A dock portal may still have no bounds at mount. Use its first real size.
       const initial = openingCamera(session.canvasId, width, height);
-      if (initial) setCamera(initial);
+      if (initial) {
+        initialViewResolved.current = true;
+        setCamera(initial);
+      }
       setViewportSize((previous) =>
         previous.width === width && previous.height === height
           ? previous
@@ -701,6 +718,40 @@ export default function CanvasView({
     observer.observe(node);
     return () => observer.disconnect();
   }, [session.canvasId]);
+  // A project file doesn't include the previous machine's private view. Wait
+  // for local restoration and a visible pane. Later peer edits or resizes
+  // must never pull the canvas away from the user's current position.
+  useLayoutEffect(() => {
+    const pane = surface.current;
+    if (
+      initialViewResolved.current ||
+      !cameraReady ||
+      !active ||
+      !pane?.clientWidth ||
+      !pane.clientHeight
+    )
+      return;
+    if (
+      !state.objects.length &&
+      !(session.personal ? state.localReady : state.connection === "online")
+    )
+      return;
+    initialViewResolved.current = true;
+    const initial = templateCamera(
+      state.objects,
+      pane.clientWidth,
+      pane.clientHeight,
+    );
+    if (initial) setCamera(initial);
+  }, [
+    active,
+    cameraReady,
+    session.personal,
+    state.objects,
+    state.localReady,
+    state.connection,
+    viewportSize,
+  ]);
   const toolsHidden = !!restoreTools;
   const previouslyHidden = useRef(false);
   useLayoutEffect(() => {

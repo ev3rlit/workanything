@@ -1,0 +1,551 @@
+{
+  "date": "2026-12-16",
+  "scope": "직군별 캔버스 템플릿 6종과 기존 경로의 로컬 검증",
+  "environment": {
+    "os": "macOS 26.2",
+    "arch": "arm64",
+    "node": "v22.16.0",
+    "chromium": "156.0.8078.4",
+    "source": "main + local worktree",
+    "servedOfflineShellSha256": "4ee4c1dc1adcb2850b97b7fa12bfedd6bde7019989da93a5af185021c9205c8c",
+    "baseCommitAtValidation": "75833038095ae71ddeab7cf044479792be43d66c"
+  },
+  "sample": {
+    "file": "examples/canvas-templates/Studio.wa",
+    "sha256": "eda98ec562bd74fccbd97f35983163995a01be69e64e5240ec69f3e70b320d93",
+    "sqliteIntegrity": "ok",
+    "records": {
+      "canvases": 6,
+      "projects": 1,
+      "meta": 1
+    },
+    "twoStarts": {
+      "command": "task ade:templates",
+      "sameInodeMtimeAndHashes": true,
+      "sameCliReadback": true,
+      "canvases": [
+        {
+          "id": "0ac9c4c3-f6f6-4f27-bab9-2c7fb4b8bf78",
+          "title": "플레이 테스트"
+        },
+        {
+          "id": "2b7d2ea2-18ce-4af8-b33d-8bd74e733ce8",
+          "title": "밸런스 실험"
+        },
+        {
+          "id": "08c99edf-cdf9-48d4-bf81-47aea6538cb2",
+          "title": "반응형 화면"
+        },
+        {
+          "id": "83a4a9fa-8dbd-4cb1-a0c4-af8f0b374059",
+          "title": "예약 흐름"
+        },
+        {
+          "id": "4df30c9e-7126-4dfb-8e23-e3e42c84c959",
+          "title": "출시 일정과 비용"
+        },
+        {
+          "id": "0611e6a1-f0fc-466f-853b-863cda179abd",
+          "title": "레벨 조명"
+        }
+      ],
+      "lightingLinks": [
+        {
+          "contract": "wa.number/v1",
+          "id": "a34ae585-77d3-4c41-9554-5fae6b7ef7ba",
+          "input": "dusk",
+          "mode": "state",
+          "output": "value",
+          "source": "8820803f-dca7-4054-ba64-9cc4913d0863",
+          "target": "ec5e8e63-d0e9-4b50-8e65-4d788f9ad211"
+        },
+        {
+          "contract": "wa.number/v1",
+          "id": "bc257c99-c894-479b-bdb7-c93a929a5b1c",
+          "input": "dusk",
+          "mode": "state",
+          "output": "value",
+          "source": "8820803f-dca7-4054-ba64-9cc4913d0863",
+          "target": "42db40c9-950a-4d48-996f-78a9b158d090"
+        }
+      ]
+    }
+  },
+  "check": {
+    "command": "task check",
+    "exitCode": 0,
+    "rust": {
+      "passed": 403,
+      "ignored": 21
+    },
+    "web": {
+      "files": 115,
+      "passed": 804
+    },
+    "desktop": 77,
+    "desktopInstall": 9,
+    "nativeHost": 34,
+    "computeHost": 6,
+    "ideHost": 2,
+    "formatAndLint": "passed",
+    "productionBuild": "passed",
+    "notes": [
+      "Rust worker_stops_when_owning_desktop_pipe_closes_even_in_native_intrinsic timed out on the initial run. Its suite and two full reruns passed without editing the worker or timeout.",
+      "Repeated task fmt and task lint after adding explicit assertions for both users' workdays and cost."
+    ]
+  },
+  "integration": {
+    "command": "task e2e",
+    "run": "2026-12-16T08-16-49-402Z-5b8be141",
+    "startedAt": "2026-12-16T08:16:49.402Z",
+    "status": "passed",
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v22.16.0",
+      "transport": "loopback HTTP/WebSocket"
+    },
+    "cases": [
+      "자체 계정·프로젝트·다중 캔버스·ACL",
+      "실제 WebSocket 두 사용자 CRUD·presence·본문 동시 입력",
+      "오프라인 양쪽 편집·재접속·중복 재전달",
+      "개인별 undo·redo는 상대 변경 보존",
+      "원자적 batch·검증·idempotency·revision 사전 조건",
+      "실제 CLI 인증·문맥 조회·변경·JSON export",
+      "plan-feature·review-frame·link-workspace skill 실제 CLI 절차",
+      "자산·커스텀 확장 schema·미설치 payload 보존",
+      "활성 연결 viewer 전환·쓰기 거부·권한 회수",
+      "저장 성공 ACK 후 프로세스 강제 종료·재시작 복구",
+      "정지 SQLite 백업·새 디렉터리 복원·계정·권한·자산·확장·재편집"
+    ]
+  },
+  "web": {
+    "production": {
+      "command": "WA_TEST_URL=http://127.0.0.1:48298 task test:web:e2e -- ade- role-templates decisions-templates.e2e.ts navigation.e2e.ts",
+      "run": "2026-12-16T08-44-19-873Z-67337-da77992a",
+      "stats": {
+        "startTime": "2026-12-16T08:44:19.877Z",
+        "duration": 223056.971,
+        "expected": 63,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "files": [
+        "ade-canvas.e2e.ts",
+        "ade-create.e2e.ts",
+        "ade-first-use.e2e.ts",
+        "ade-motion.e2e.ts",
+        "ade-offline.e2e.ts",
+        "ade-opening.e2e.ts",
+        "ade-solstice.e2e.ts",
+        "decisions-templates.e2e.ts",
+        "navigation.e2e.ts",
+        "role-templates-team.e2e.ts",
+        "role-templates.e2e.ts"
+      ],
+      "roleTests": [
+        {
+          "title": "팀 초안에서 직군별 캔버스를 만들고 두 사용자가 다른 입력을 함께 바꾼다",
+          "status": "passed",
+          "durationMs": 6819
+        },
+        {
+          "title": "직군별 캔버스 시작 화면 · 1440",
+          "status": "passed",
+          "durationMs": 12375
+        },
+        {
+          "title": "직군별 캔버스 시작 화면 · 768",
+          "status": "passed",
+          "durationMs": 11982
+        },
+        {
+          "title": "직군별 캔버스 시작 화면 · 375",
+          "status": "passed",
+          "durationMs": 11968
+        },
+        {
+          "title": "게임 실행과 프레임 측정은 별개 오브젝트에 남는다",
+          "status": "passed",
+          "durationMs": 7586
+        },
+        {
+          "title": "레벨의 두 조명 입력은 같은 조절기를 따르고 실행 취소로 복귀한다",
+          "status": "passed",
+          "durationMs": 1110
+        },
+        {
+          "title": "일정과 비용을 바꾸고 다시 열어도 다른 복사본에 영향을 주지 않는다",
+          "status": "passed",
+          "durationMs": 1617
+        },
+        {
+          "title": "게임과 같은 표로 기준과 세 조건을 실행해 결과를 저장한다",
+          "status": "passed",
+          "durationMs": 11839
+        },
+        {
+          "title": "실제 시안 테스트에서 회차를 변경하고 확정한다 · ui-booking",
+          "status": "passed",
+          "durationMs": 1892
+        },
+        {
+          "title": "실제 시안 테스트에서 회차를 변경하고 확정한다 · ui-responsive",
+          "status": "passed",
+          "durationMs": 1393
+        },
+        {
+          "title": "처음 연 프로덕션 앱을 오프라인으로 전환한 후에도 새 캔버스와 시안 원본을 편집할 수 있다",
+          "status": "passed",
+          "durationMs": 5333
+        },
+        {
+          "title": "키보드와 동작 줄이기 설정으로도 목록을 둘러보고 취소할 수 있다",
+          "status": "passed",
+          "durationMs": 1669
+        }
+      ],
+      "details": "Only the twelve role template cases are listed individually. The counts include the existing ADE and navigation regressions.",
+      "summary": {
+        "game": "A connected Three.js game with keyboard movement and a separate frame profiler",
+        "simulation": {
+          "conditions": 4,
+          "runsPerCondition": 50,
+          "restoredSameIdAndReportText": true
+        },
+        "booking": {
+          "disabled": "20:00",
+          "first": "18:00",
+          "changedAndConfirmed": "15:00"
+        }
+      }
+    },
+    "teamFollowup": {
+      "run": "2026-12-16T08-47-13-097Z-68114-024e1c5b",
+      "stats": {
+        "startTime": "2026-12-16T08:47:13.102Z",
+        "duration": 10699.214,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "files": [
+        "role-templates-team.e2e.ts"
+      ],
+      "tests": [
+        {
+          "title": "팀 초안에서 직군별 캔버스를 만들고 두 사용자가 다른 입력을 함께 바꾼다",
+          "status": "passed",
+          "durationMs": 10032
+        }
+      ],
+      "expectedAfterEdits": {
+        "people": 1,
+        "bufferPercent": 0,
+        "days": 19,
+        "krw": 6680000
+      },
+      "verifiedOn": [
+        "owner",
+        "editor",
+        "reloaded editor"
+      ],
+      "command": "WA_TEST_URL=http://127.0.0.1:48298 task test:web:e2e -- role-templates-team.e2e.ts"
+    },
+    "viewer": {
+      "run": "2026-12-16T08-45-43-978Z-67790-eee5aeb5",
+      "stats": {
+        "startTime": "2026-12-16T08:45:43.986Z",
+        "duration": 6382.316,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "files": [
+        "ui-design-surface.e2e.ts"
+      ],
+      "tests": [
+        {
+          "title": "전체 길이·반응형·실제 요소 선택 CLI 수정·undo·통합 발표 테스트",
+          "status": "passed"
+        },
+        {
+          "title": "목적 상태 변형의 시작값과 뒤로 가기 복구는 다른 모의 값을 보존",
+          "status": "passed"
+        }
+      ],
+      "extraChecks": {
+        "before": {
+          "window": "1440x900",
+          "frameIntersection": 0.8925
+        },
+        "after": {
+          "window": [
+            "1440x900",
+            "1024x960"
+          ],
+          "minFrameIntersection": 0.99,
+          "innerDeviceHeight": 800,
+          "shortWindow": "1024x620",
+          "shortWindowScrolledToAndClickedLastButton": true
+        },
+        "coveredBy": "role-templates.e2e.ts"
+      },
+      "command": "WA_UDS_PRODUCTION=1 WA_TEST_URL=http://127.0.0.1:48298 task test:web:e2e -- ui-design-surface.e2e.ts -g '목적 상태 변형|전체 길이·반응형'",
+      "originalSourceHashesUnchanged": true
+    },
+    "devModules": {
+      "run": "2026-12-16T08-26-53-767Z-61645-e4e79ae0",
+      "stats": {
+        "startTime": "2026-12-16T08:26:53.771Z",
+        "duration": 3515.176,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "files": [
+        "personalPersistence.e2e.ts"
+      ],
+      "tests": [
+        {
+          "title": "개인 IndexedDB 문서·첨부·작업자·뷰포트를 재열기하고 준비된 앱에서 오프라인 편집한다",
+          "status": "passed"
+        },
+        {
+          "title": "최초 IndexedDB 거부에서 메모리 편집을 유지하고 저장소 복구 뒤 같은 ID로 저장한다",
+          "status": "passed"
+        },
+        {
+          "title": "quota 초과 문서·첨부 실패에서 저장 성공을 표시하지 않고 재시도한다",
+          "status": "passed"
+        },
+        {
+          "title": "동일 ID의 팀 캐시를 endpoint로 격리하고 인증된 원래 origin에서만 legacy를 이행한다",
+          "status": "passed"
+        },
+        {
+          "title": "다른 탭의 개인 문서 삭제가 열린 메모리를 보존하고 문서·첨부·전송 이력을 되살리지 않는다",
+          "status": "passed"
+        },
+        {
+          "title": "문서 설명은 본문 저장 뒤 500 Unicode 문자로 투영하며 metadata 실패도 저장 실패로 남긴다",
+          "status": "passed"
+        }
+      ],
+      "server": "Vite /src imports",
+      "command": "WA_TEST_URL=http://127.0.0.1:5297 task test:web:e2e -- personalPersistence.e2e.ts"
+    }
+  },
+  "screenEvidence": {
+    "folder": "docs/screenshots/canvas-roles-2026-12-16",
+    "sha256": {
+      "before-1280.png": "651c469ea5e94a65d6a01f8a070bac68ed1586f11f2c4c5172864bbd7afd0ff6",
+      "role-balance-record.png": "d8e1cffc1f511c135063dcb45184c73be5dba9414c98da142fdaec1584ce8e54",
+      "role-gallery-1440.png": "224f1c9f3a3ce5d56ef1eabcd3c72de4d9e231796883f50bfac1bd0eb01bee44",
+      "role-gallery-375.png": "cf270fed062dcc9890454befebf05cb2a23ba87c62c70475c93a6e54880b7c75",
+      "role-game-dusk.png": "6ef2c0c4edfefa35223f413074c595e6832b1bbaacf5d4c14abf6abe250f92c9",
+      "role-game-playtest-1440.png": "0e1ae7219ab47310a8cb0f159e7033a237e7a6e480d55a4d4ac3f15639b0f015",
+      "role-game-running.png": "dd4598bdfdf0ba1f28a6ce744976b9c6b1f19c49cde76fea8139d0465ecf95ab",
+      "role-offline-edit.png": "f0bc35eb3ed78fe25af4fdd79ddffede6ebe54b6d335d6200b472076130c07e2",
+      "role-plan-balance-1440.png": "e86fcc7d70397f8375e9162f6d44d91f3a475bfc3c6035567f3a7b58060a0b71",
+      "role-plan-release-375.png": "68c23511fed673ba2583c5b5b1f7183bc4f34c569799d33104be54d5165c01d7",
+      "role-plan-release-768.png": "0fc500c90dbad1f03306fb3ae77c16c06c530da9a6f27df034ddfcf72c7f3244",
+      "role-team-1440.png": "239c35197655ddebe9667b3b26a16ae0420a24492708ca42834209696c895e6e",
+      "role-team-375.png": "38a65eea7ca982e1787aa4a7da86f4105823cad47538aaebcc5a83be3da2a3e4",
+      "role-team-peer.png": "6df1a18685a40327e8c1f98782b3fd89dd9d0832ba698f1140693f55cd3a4986",
+      "role-team-reopened.png": "e904f08b49266db1f58ffd9ab333eeeb74193a51c965449bd9090ec16bae66f3",
+      "role-ui-booking-1440.png": "36bd4e7bd4838bd63a9a13b1a27484801b196a764689ac3b552c930387ab5542",
+      "role-ui-booking-complete.png": "ef5f9139ee5d942bb2325c7d8a6057cc526882185f1fbda7b25cdaf61c0fbffc",
+      "role-ui-responsive-1440.png": "25dad5e62dac1a8113a128f208179576827983f03e9e442d7a233c59a6694b38",
+      "templates-day.png": "224f8d74518c7506b74cf940c92b82fa60eea463a4e11196447155c047afdeb7",
+      "templates-dusk.png": "b5a249f4d35387126a595a605584613be140e14a18f1f9c4bfc90b6b8c824d01",
+      "templates-fresh.png": "17eb29e2b5d1787804fc42a4c6ea3efd803f9c22ccb47866302f2b7066396fb1",
+      "templates-reopened.png": "55150a90f8a04e7782f14ae93b5c0c458cd4ebbd18be8aa8b1f910759126bbd5",
+      "templates.png": "e84b7c4d193147f834ec869032ce4603cd52c98f4886022301ca8806c6767dad",
+      "studio-tour.mp4": "c15aad50d417eefa37ef6fd3b1dc395311249e07318ae7f1cd26053985f82987"
+    },
+    "video": {
+      "file": "studio-tour.mp4",
+      "environment": "Local Chromium against the production build. Browser lighting uses two rendered stills per camera.",
+      "codec": "h264",
+      "width": 1440,
+      "height": 900,
+      "framesDecoded": 914,
+      "durationSeconds": 30.466667,
+      "fpsEncoded": 30,
+      "segments": [
+        {
+          "name": "gallery",
+          "startMs": 0,
+          "durationMs": 1986,
+          "frames": 26
+        },
+        {
+          "name": "playtest",
+          "startMs": 1986,
+          "durationMs": 4156,
+          "frames": 121
+        },
+        {
+          "name": "three",
+          "startMs": 6142,
+          "durationMs": 3337,
+          "frames": 71
+        },
+        {
+          "name": "lighting",
+          "startMs": 9479,
+          "durationMs": 3520,
+          "frames": 105
+        },
+        {
+          "name": "schedule",
+          "startMs": 12999,
+          "durationMs": 3265,
+          "frames": 74
+        },
+        {
+          "name": "variants",
+          "startMs": 16264,
+          "durationMs": 2889,
+          "frames": 81
+        },
+        {
+          "name": "results",
+          "startMs": 19153,
+          "durationMs": 3659,
+          "frames": 79
+        },
+        {
+          "name": "responsive",
+          "startMs": 22812,
+          "durationMs": 1853,
+          "frames": 2
+        },
+        {
+          "name": "states",
+          "startMs": 24665,
+          "durationMs": 1902,
+          "frames": 16
+        },
+        {
+          "name": "test",
+          "startMs": 26567,
+          "durationMs": 3899,
+          "frames": 34
+        }
+      ]
+    }
+  },
+  "exclusions": [
+    "physical phones and tablets",
+    "Windows and Linux desktops",
+    "installer or release",
+    "live orders or payments"
+  ],
+  "electron": {
+    "command": "task test:ade:solstice -- templates",
+    "sampleEvidence": "studio-electron.json",
+    "note": "The distributed sample and desktop screenshots come from the original run. Repetitions create different IDs and separate test files. The three runs below use the final web build.",
+    "checks": [
+      "Created six canvases via the desktop gallery and read each back with the project CLI",
+      "Both distinct Metal cameras followed the saved lighting input in native frame events and captured pixels",
+      "A fresh Electron profile opened all six canvases and recovered the lighting and planning edits"
+    ],
+    "desktop": {
+      "electron": "44.9.2",
+      "webgpu": "enabled",
+      "compositing": "enabled",
+      "sandbox": true,
+      "packaged": false
+    },
+    "repetitions": [
+      {
+        "run": "run-1797410694441",
+        "at": "2026-12-16T08:44:54.443Z",
+        "concurrentBrowserTests": true,
+        "light": {
+          "day": [
+            141,
+            140
+          ],
+          "dusk": [
+            73,
+            69
+          ]
+        },
+        "addonSha256": "c795319953acd9cf9e4ec911afff9b2911e33a41f29a66e7f58730d6bcb3c7bb",
+        "offlineShellSha256": "4ee4c1dc1adcb2850b97b7fa12bfedd6bde7019989da93a5af185021c9205c8c",
+        "checksPassed": 3,
+        "errors": [],
+        "chromiumErrorLog": [
+          "SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.",
+          "Invalid mailbox."
+        ]
+      },
+      {
+        "run": "run-1797410902655",
+        "at": "2026-12-16T08:48:22.656Z",
+        "concurrentBrowserTests": false,
+        "light": {
+          "day": [
+            141,
+            140
+          ],
+          "dusk": [
+            73,
+            69
+          ]
+        },
+        "addonSha256": "0026f12471aa6f9d4cfc5cdcac0df52e28ac75512ef588ce2600ff656e2bbbb1",
+        "offlineShellSha256": "4ee4c1dc1adcb2850b97b7fa12bfedd6bde7019989da93a5af185021c9205c8c",
+        "checksPassed": 3,
+        "errors": [],
+        "chromiumErrorLog": []
+      },
+      {
+        "run": "run-1797410938413",
+        "at": "2026-12-16T08:48:58.414Z",
+        "concurrentBrowserTests": false,
+        "light": {
+          "day": [
+            141,
+            140
+          ],
+          "dusk": [
+            73,
+            69
+          ]
+        },
+        "addonSha256": "a375727022a216b47e22bf0c1671cefd962e6b8dc525f8882c4c967f378bce7f",
+        "offlineShellSha256": "4ee4c1dc1adcb2850b97b7fa12bfedd6bde7019989da93a5af185021c9205c8c",
+        "checksPassed": 3,
+        "errors": [],
+        "chromiumErrorLog": []
+      }
+    ],
+    "noteOnStderr": "A Chromium GPU mailbox diagnostic occurred during one overlapping run. The frame, pixel, persistence and restart checks passed. Two further runs without browser tests did not reproduce the diagnostic. Cause undetermined.",
+    "priorSolsticeRegression": {
+      "command": "task test:ade:solstice",
+      "run": "run-1797409475205",
+      "at": "2026-12-16T08:24:35.206Z",
+      "checks": [
+        "Palette created a live native object in a new personal .wa",
+        "Pointer, wheel and automatic flight changed actual Metal eye, direction and FOV",
+        "Edit, night, full screen, orrery, walk and escape",
+        "CLI created the scene graph and listed the three saved wa.number/v1 links",
+        "Second canvas with live dusk input, separate Metal GPU and submission-rate metrics",
+        "Saved four distinct opening views and kept local camera movement out of the project",
+        "Saved and independently reopened the same .wa object",
+        "Both signal links and the saved lighting input resumed after restarting Electron",
+        "Four assigned opening cameras and their light settings survived the restart"
+      ],
+      "errors": [],
+      "build": "Before the final UI design viewer adjustment"
+    }
+  }
+}

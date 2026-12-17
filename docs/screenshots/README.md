@@ -1,5 +1,7 @@
 # 화면 참고 자료
 
+[직군별 캔버스](canvas-roles-2026-12-16/README.md)에서 여섯 작업의 배치, 팀 생성 창, macOS Metal 조명과 브라우저 시안 테스트를 확인한다.
+
 [Canvas ADE 직접 조작](canvas-ade-2026-12-16/README.md)에서 콘텐츠 중심 보기, 이동 핸들과 연결선의 상태별 화면을 비교한다. [천문항 영상](canvas-ade-2026-12-16/solstice.mp4)은 실제 Electron 캔버스에서 C++·Metal 레벨을 탐색하는 과정이다.
 
 [Canvas ADE](canvas-ade-2026-12-15/README.md)는 로그인 없는 .wa, 검토한 입력과 실제 로컬 모델 결과, 게임·분야별 실행 화면을 기록한다.

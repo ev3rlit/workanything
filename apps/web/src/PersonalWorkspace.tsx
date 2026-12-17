@@ -11,7 +11,6 @@ import {
   Users,
   Pencil,
   Puzzle,
-  ArrowUpRight,
   ChevronDown,
   LayoutGrid,
   Search,
@@ -41,9 +40,8 @@ import {
   loadCanvasTemplateObjects,
   type CanvasTemplateId,
 } from "./canvasTemplates";
-import CanvasTemplateThumbnail, {
-  PersonalCanvasThumbnail,
-} from "./CanvasTemplateThumbnail";
+import { TemplateGallery } from "./templates/Gallery";
+import { PersonalCanvasThumbnail } from "./CanvasTemplateThumbnail";
 import type { PluginType } from "./content";
 import {
   listPersonalPlugins,
@@ -106,6 +104,7 @@ export default function PersonalWorkspace({
   const [projectsHome, setProjectsHome] = useState(true);
   const [projectBusy, setProjectBusy] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const templatesButton = useRef<HTMLButtonElement>(null);
   const [canvases, setCanvases] = useState<Canvas[]>([]);
   const [projectId, setProjectId] = useState("");
   const [canvas, setCanvas] = useState<Canvas | null>(null);
@@ -1222,55 +1221,38 @@ export default function PersonalWorkspace({
                     </button>
                     <button
                       disabled={auth?.readOnly}
+                      ref={templatesButton}
                       aria-expanded={templatesOpen}
+                      aria-controls="personal-templates"
                       onClick={() => setTemplatesOpen((value) => !value)}
                     >
                       템플릿…
                     </button>
                   </div>
                 </div>
-                <div className="personal-create-grid" hidden={!templatesOpen}>
-                  {CANVAS_TEMPLATES.filter((item) => item.id !== "blank").map(
-                    (item) => (
-                      <button
-                        type="button"
-                        key={item.id}
-                        className={`personal-template-tile${item.id === "blank" ? " personal-template-blank" : ""}`}
-                        disabled={
-                          !auth ||
-                          !currentProject ||
-                          Boolean(auth?.readOnly) ||
-                          deleting ||
-                          creatingTemplate !== null
-                        }
-                        aria-busy={creatingTemplate === item.id}
-                        aria-label={
-                          item.id === "blank"
-                            ? "빈 캔버스로 시작"
-                            : `${item.title}로 시작`
-                        }
-                        onClick={() => void createFromTemplate(item.id)}
-                      >
-                        <CanvasTemplateThumbnail template={item.id} />
-                        <span className="personal-template-copy">
-                          <strong className="personal-template-title">
-                            {creatingTemplate === item.id
-                              ? "캔버스 만드는 중…"
-                              : item.id === "blank"
-                                ? "새 캔버스"
-                                : item.title}
-                          </strong>
-                          <span className="personal-template-description">
-                            {item.description}
-                          </span>
-                        </span>
-                        <ArrowUpRight
-                          className="personal-template-arrow"
-                          size={17}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    ),
+                <div
+                  id="personal-templates"
+                  hidden={!templatesOpen}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.stopPropagation();
+                      setTemplatesOpen(false);
+                      templatesButton.current?.focus();
+                    }
+                  }}
+                >
+                  {templatesOpen && (
+                    <TemplateGallery
+                      disabled={
+                        !auth ||
+                        !currentProject ||
+                        !!auth.readOnly ||
+                        deleting ||
+                        creatingTemplate !== null
+                      }
+                      busy={creatingTemplate}
+                      onChoose={(id) => void createFromTemplate(id)}
+                    />
                   )}
                 </div>
                 <p

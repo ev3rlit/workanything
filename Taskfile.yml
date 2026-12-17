@@ -51,6 +51,11 @@ tasks:
     cmds:
       - node scripts/dev/ade-team-e2e.mjs
 
+  ade:templates:
+    desc: 별도 Electron 개발 프로필에서 직군별 캔버스 여섯 개가 든 Studio.wa 작업 복사본 열기
+    cmds:
+      - node scripts/dev/desktop-dev.mjs templates
+
   ade:solstice:
     desc: 천문항 예제 프로젝트를 별도 macOS 개발 프로필에서 열기
     cmds:
@@ -62,7 +67,7 @@ tasks:
       - node scripts/dev/solstice-build.mjs frame
 
   test:ade:solstice:
-    desc: macOS Electron 캔버스에서 천문항 추가·조작·저장·다시 열기
+    desc: macOS Electron 천문항 추가·조작·저장·다시 열기 (-- templates로 직군별 예제 생성과 검사)
     cmds:
       - node --experimental-strip-types scripts/dev/solstice-build.mjs test
       - node scripts/dev/solstice-e2e.mjs

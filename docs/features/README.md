@@ -5,6 +5,7 @@
 | 기획 | 범위 | 현재 상태 |
 | --- | --- | --- |
 | [Canvas 기반 ADE](canvas-ade/README.md) | Three.js·TypeScript 기반 게임 개발부터 시작하는 범용 에이전트 작업 환경과 [분야별 기능](canvas-ade/domains.md) | 2026-12-15 전체 구현 목표 확정. [추적표](canvas-ade/TODO.md)·[구현 메타프롬프트](canvas-ade/implementation-prompt.md) 작성 |
+| [직군별 캔버스 템플릿](canvas-ade/templates.md) | 게임 개발, 기획, UI 개발 작업을 편집 가능한 한 캔버스 단위로 생성 | 2026-12-16 개인·팀 생성, [Studio.wa](../../examples/canvas-templates/README.md)와 [실제 화면](../screenshots/canvas-roles-2026-12-16/README.md) |
 | [웹 도구 화면 배치](web-tool-screens.md) | 개인 프로젝트 화면 목록·장치별 URL·캔버스 배치와 재사용·독립 Three.js VFX 데모 | 2026-12-04 첫 단계 구현. 분할·전체화면·기기 전환은 후속 |
 | [Base64 이미지 입력](base64-images.md) | PNG·JPEG·WebP 검증·기존 첨부 저장·CLI 공통 명령·기존 Base64 읽기 전용 표시 | 신규 구현·격리 인수. 설치 앱 업데이트와 LPF 전체 인수는 별도 |
 | [모바일 앱](mobile-app/README.md) | 모바일 자체 프로젝트·캔버스/터치 UX·오프라인 저장·파일 교환·앱 수명·출시 | 2026-11-16 [공통 코어 최소 실험](mobile-app/implementation.md). [MA TODO](mobile-app/TODO.md)의 채택·실기·출시는 미완료 |

@@ -69,24 +69,43 @@ async function open(page: Page, base: string, canvas: string, auth: Auth) {
     auth,
   );
   await page.reload();
-  await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+  await expect(page.locator(".save-status")).toContainText(
+    "팀 서버에 동기화됨",
+  );
 }
 async function add(page: Page, title: string) {
   await page
     .getByRole("button", { name: "오브젝트 더 보기", exact: true })
     .click();
+  await page.getByRole("textbox", { name: "추가할 오브젝트 검색" }).fill(title);
   await page
-    .locator(".object-menu")
+    .locator(".editor-menu-panel")
     .getByRole("button", { name: title, exact: true })
     .click();
 }
+async function rename(page: Page, title: string) {
+  const input = page.getByRole("textbox", {
+    name: "오브젝트 이름",
+    exact: true,
+  });
+  if (!(await input.isVisible()))
+    await page.getByRole("button", { name: "상세 속성 열기" }).click();
+  await input.fill(title);
+}
 async function select(page: Page, title: string) {
-  await page
-    .getByRole("listbox", { name: "캔버스 오브젝트", exact: true })
-    .getByRole("option", { name: title, exact: true })
-    .click();
+  const layers = page.getByRole("listbox", { name: "캔버스 오브젝트" });
+  if (!(await layers.isVisible())) {
+    await page.getByRole("button", { name: "보기", exact: true }).click();
+    await page
+      .getByRole("button", { name: "레이어 패널", exact: true })
+      .click();
+  }
+  await layers.getByRole("option", { name: title, exact: true }).click();
 }
 async function commit(page: Page, label: string, value: string) {
+  const placement = page.locator(".inspector-placement");
+  if ((await placement.getAttribute("open")) === null)
+    await placement.locator("summary").click();
   const input = page.getByLabel(label, { exact: true });
   await input.fill(value);
   await input.press("Tab");
@@ -176,6 +195,7 @@ test("가져온 결정·연결선의 현재 참조는 새 ID를 따르고 과거
   try {
     await open(page, baseURL!, canvas.id, f.alice);
     await open(peer, baseURL!, canvas.id, f.bob);
+    await page.getByRole("button", { name: "문서 메뉴" }).click();
     await page
       .getByRole("button", { name: "가져오기/내보내기", exact: true })
       .click();
@@ -190,8 +210,9 @@ test("가져온 결정·연결선의 현재 참조는 새 ID를 따르고 과거
     await panel
       .getByRole("button", { name: "캔버스에 추가", exact: true })
       .click();
-    await panel
-      .getByRole("button", { name: "입출력 닫기", exact: true })
+    await page
+      .getByRole("dialog", { name: "문서 입출력" })
+      .getByRole("button", { name: "닫기", exact: true })
       .click();
     await expect
       .poll(async () => (await f.read(canvas.id)).objects.length)
@@ -260,13 +281,9 @@ test("결정의 실제 이유·담당자·관련 프레임·검토 revision과 �
     await open(page, baseURL!, canvas.id, f.alice);
     await open(peer, baseURL!, canvas.id, f.bob);
     await add(page, "섹션");
-    await page
-      .getByLabel("오브젝트 이름", { exact: true })
-      .fill("로그인 기능 프레임");
+    await rename(page, "로그인 기능 프레임");
     await add(page, "검토와 의사결정");
-    await page
-      .getByLabel("오브젝트 이름", { exact: true })
-      .fill("로그인 정책 결정");
+    await rename(page, "로그인 정책 결정");
     await commit(page, "X", "80");
     await commit(page, "Y", "80");
     await commit(page, "너비", "560");
@@ -275,6 +292,8 @@ test("결정의 실제 이유·담당자·관련 프레임·검토 revision과 �
       b = peer.getByTestId("object-decision");
     await expect(b).toHaveCount(1);
     await select(peer, "로그인 정책 결정");
+    await a.press("Enter");
+    await b.press("Enter");
     await a.getByText("결정의 이유 · 공동 편집", { exact: true }).click();
     await b.getByText("결정의 이유 · 공동 편집", { exact: true }).click();
     const reason =
@@ -301,7 +320,9 @@ test("결정의 실제 이유·담당자·관련 프레임·검토 revision과 �
     await a.getByLabel("관련 오브젝트", { exact: true }).selectOption(frame.id);
     await a.getByRole("button", { name: "연결", exact: true }).click();
     await expect(b.locator("li")).toContainText("로그인 기능 프레임");
-    await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+    await expect(page.locator(".save-status")).toContainText(
+      "팀 서버에 동기화됨",
+    );
     const reviewedRevision = (await f.read(canvas.id)).revision;
     await a
       .getByRole("button", {
@@ -330,9 +351,7 @@ test("결정의 실제 이유·담당자·관련 프레임·검토 revision과 �
       (object) => object.kind === "decision",
     )!;
     await add(page, "작업 보드");
-    await page
-      .getByLabel("오브젝트 이름", { exact: true })
-      .fill("로그인 구현 보드");
+    await rename(page, "로그인 구현 보드");
     await commit(page, "X", "720");
     await commit(page, "Y", "80");
     await commit(page, "너비", "800");
@@ -340,6 +359,8 @@ test("결정의 실제 이유·담당자·관련 프레임·검토 revision과 �
     const boardA = page.getByTestId("object-board"),
       boardB = peer.getByTestId("object-board");
     await select(peer, "로그인 구현 보드");
+    await boardA.press("Enter");
+    await boardB.press("Enter");
     await boardA
       .getByLabel("새 카드 제목", { exact: true })
       .fill("만료 안내와 재로그인 검증");
@@ -407,7 +428,9 @@ test("결정의 실제 이유·담당자·관련 프레임·검토 revision과 �
         },
       });
     await peer.reload();
-    await expect(peer.locator(".save-status")).toContainText("서버에 저장됨");
+    await expect(peer.locator(".save-status")).toContainText(
+      "팀 서버에 동기화됨",
+    );
     await select(peer, "로그인 정책 결정");
     await expect(peer.getByTestId("object-decision")).toContainText(
       `검토한 문서 버전: ${reviewedRevision}`,
@@ -518,11 +541,15 @@ test("기능 검토·API 설계·버그 재현 템플릿을 각각 GUI로 생성
           .map((object) => object.id)
           .sort(),
       );
+      const activePeer = peer
+        .getByTestId("canvas-surface")
+        .filter({ visible: true });
       for (const kind of template.kinds)
-        await expect(peer.getByTestId(`object-${kind}`)).toHaveCount(1);
-      await expect(peer.getByTestId("object-decision")).toHaveCount(1);
+        await expect(activePeer.getByTestId(`object-${kind}`)).toHaveCount(1);
+      const decisionB = activePeer.getByTestId("object-decision");
+      await expect(decisionB).toHaveCount(1);
       await select(peer, decision.title);
-      const decisionB = peer.getByTestId("object-decision");
+      await decisionB.press("Enter");
       await decisionB
         .getByText("결정의 이유 · 공동 편집", { exact: true })
         .click();
@@ -541,9 +568,15 @@ test("기능 검토·API 설계·버그 재현 템플릿을 각각 GUI로 생성
         )
         .toContain(`한국어 실제 ${template.title} 원문 검토`);
       await page.reload();
-      await expect(page.locator(".save-status")).toContainText("서버에 저장됨");
+      await expect(page.locator(".save-status")).toContainText(
+        "팀 서버에 동기화됨",
+      );
       await select(page, decision.title);
-      const decisionA = page.getByTestId("object-decision");
+      const decisionA = page
+        .getByTestId("canvas-surface")
+        .filter({ visible: true })
+        .getByTestId("object-decision");
+      await decisionA.press("Enter");
       await decisionA
         .getByText("결정의 이유 · 공동 편집", { exact: true })
         .click();
